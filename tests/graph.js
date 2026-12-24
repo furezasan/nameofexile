@@ -56,6 +56,6 @@ for (const [a, b] of pairs) {
   });
 }
 if (ways(one("Acolyte of Chayula"), one("The Maven")).length < 2) bad.push("only one path to The Maven");
-for (const l of D.links) if (l[2] === 19 && (/ Oil$/.test(name(l[0])) ? l[5] !== 1 : /Liquid/.test(name(l[0])) && l[5] !== 2)) bad.push("anointing in the wrong game: " + name(l[0]));
+for (const l of D.links) if (l[2] === 19 && (/ Oil$/.test(name(l[0])) ? l[5] !== 1 : /^Ancient/.test(name(l[0])) || /Liquid/.test(name(l[0])) && l[5] !== 2)) bad.push("anointing in the wrong game: " + name(l[0]));
 if (has("Tujen", "appears in", "Delirium") || !D.also.some(a => /Tekaru/.test(a[1]))) bad.push("Tangmazu's other names, or Tujen in the wrong league");
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");

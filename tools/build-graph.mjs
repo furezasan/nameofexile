@@ -254,13 +254,13 @@ for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat
   link(n, l, IN, /Emotions$/.test(e.name) ? "come from" : "comes from", "is where you find", g); if (process.argv.includes("--from")) console.log("from", e.cat, g, "|", e.name, "->", l.name);
 }
 
-// Anointing: with oils by Cassia in the first game, with liquid emotions at The Withered Willow in the second
+// Anointing: with oils by Cassia in the first game, with liquid emotions at The Withered Willow in the second. The ancient ones are for Time-Lost jewels only
 const USED = 19;
 {
   const cassia = exact("Cassia", ["boss"]), willow = exact("The Withered Willow", ["place"]), sim = exact("Simulacrum", ["mechanic"]), all = exact("Liquid Emotions", ["mechanic"]), alva = exact("Alva", ["boss"]);
   const said = line("Bring me a few phials of those oils and I'll anoint your amulet and rings, as is tradition among the clergy.", "Cassia");
   link(all, willow, USED, "are used at", "is where you instil amulets with", "2");
-  for (const n of nodes.filter(n => n.cat === "currency").sort((a, b) => /^Ancient/.test(a.name) - /^Ancient/.test(b.name))) if (/^\w+ Oil$/.test(n.name)) link(n, cassia, USED, "is used by", "anoints with", "1", said); else if (EMOTION.test(n.name)) link(n, willow, USED, "is used at", "is where you instil amulets with", "2");
+  for (const n of nodes.filter(n => n.cat === "currency")) if (/^\w+ Oil$/.test(n.name)) link(n, cassia, USED, "is used by", "anoints with", "1", said); else if (EMOTION.test(n.name) && !/^Ancient/.test(n.name)) link(n, willow, USED, "is used at", "is where you instil amulets with", "2");
   for (const g of ["1", "2"]) link(exact("Simulacrum Splinter", ["currency"]), sim, USED, "combines into", "is made from", g);
   link(alva, all, 2, "speaks of", "are spoken of by", "2", line("It appeared as if they were teaching their children new knowledge by imbuing emotions in a piece of jewellery.", "Alva"));
   link(exact("Tangmazu, the Raven Trickster"), sim, 0, "lives in", "is the home of", "2", line("Now we know where we might find our unwelcome guest. Let's hit the trickster where he lives, in his so-called 'Simulacrum.'", "Alva"));
