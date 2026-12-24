@@ -185,7 +185,7 @@ main { flex: 1; padding-bottom: 33px; }
 .split.short .pane { padding-bottom: var(--pad); }      /* the edge of the block, so as wide as its left side; the button starts where Reroll does */
 a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 
-.split { display: grid; grid-template-columns: 11fr 10fr; border-top: 1px solid var(--line-soft); min-height: 298px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-soft); min-height: 298px; }
 @media (min-width: 861px) { .split:has(#variantsWrap[hidden]) .main-pane { grid-column: 1; } }  /* no ideas to show: the buttons still stay put */
 .pane { padding: 30px var(--pad); min-width: 0; }
 .variants { display: flex; flex-direction: column; background: var(--panel-deep); border-left: 1px solid var(--line-soft); border-bottom-right-radius: 19px; }
@@ -263,7 +263,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 /* ---------- filters ---------- */
 .filters {
   margin-top: 20px;
-  display: grid; grid-template-columns: 11fr 10fr;
+  display: grid; grid-template-columns: 1fr 1fr;
   background: var(--panel);
   border: 1px solid var(--line-soft);
   border-radius: 20px;
