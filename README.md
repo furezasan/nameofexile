@@ -65,7 +65,7 @@ Bad names, wrong game info and missing words are the most useful things to repor
 
 ## Credits
 
-Game data comes from [PoEDB](https://poedb.tw), [PoE2DB](https://poe2db.tw), Path of Building for [PoE1](https://github.com/PathOfBuildingCommunity/PathOfBuilding) and [PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), [RePoE](https://github.com/repoe-fork/repoe), Grinding Gear Games' [atlas tree export](https://github.com/grindinggear/atlastree-export) and the community wikis for [PoE1](https://www.poewiki.net) and [PoE2](https://www.poe2wiki.net). The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
+Game data comes from [PoEDB](https://poedb.tw), [PoE2DB](https://poe2db.tw), Path of Building for [PoE1](https://github.com/PathOfBuildingCommunity/PathOfBuilding) and [PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), [RePoE](https://github.com/repoe-fork/repoe), Grinding Gear Games' own exports of the [PoE1 passive tree](https://github.com/grindinggear/skilltree-export), the [PoE1 atlas tree](https://github.com/grindinggear/atlastree-export) and the [PoE2 passive tree](https://github.com/grindinggear/poe2-skilltree-export) and the community wikis for [PoE1](https://www.poewiki.net) and [PoE2](https://www.poe2wiki.net). The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
 
 This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names and its text belong to Grinding Gear Games.
 

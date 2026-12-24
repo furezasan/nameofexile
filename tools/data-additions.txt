@@ -615,16 +615,16 @@ b Elemental Ailments | Keyword
 1 Impurity {chaos} | Ultimatum
 1 Unhallowed Ground | Ultimatum
 1 Trials of Chaos {chaos} | Ultimatum
-1 Chaotic Whims {chaos} | Atlas passive, Ultimatum
-1 Conquer The Stones | Atlas passive, Ultimatum
-1 Face The Ultimatum | Atlas passive, Ultimatum
-1 Protect The Altar | Atlas passive, Ultimatum
-1 Slaughter Them All | Atlas passive, Ultimatum
-1 Survive The Assault | Atlas passive, Ultimatum
-1 Worthy of the Future | Atlas passive, Ultimatum
-1 Worthy of the Past | Atlas passive, Ultimatum
-1 Worthy of the Present | Atlas passive, Ultimatum
-1 Wrack and Ruin {chaos} | Atlas passive, Ultimatum
+1 Chaotic Whims {chaos} | Former atlas passive, Ultimatum
+1 Conquer The Stones | Former atlas passive, Ultimatum
+1 Face The Ultimatum | Former atlas passive, Ultimatum
+1 Protect The Altar | Former atlas passive, Ultimatum
+1 Slaughter Them All | Former atlas passive, Ultimatum
+1 Survive The Assault | Former atlas passive, Ultimatum
+1 Worthy of the Future | Former atlas passive, Ultimatum
+1 Worthy of the Past | Former atlas passive, Ultimatum
+1 Worthy of the Present | Former atlas passive, Ultimatum
+1 Wrack and Ruin {chaos} | Former atlas passive, Ultimatum
 2 Forgemark {forge} | Conquerors of Wraeclast
 2 Bloodmark {blood} | Conquerors of Wraeclast
 2 Bloodmoon {blood,night} | Conquerors of Wraeclast
@@ -642,7 +642,22 @@ b Elemental Ailments | Keyword
 2 Runeforging | Crafting
 2 Runic Ward | Defence
 2 Honour | Trial of the Sekhemas
-1 Abyssal Weaving | Atlas passive
+1 Ruinous Wager | Atlas passive
+1 Gruelling Gauntlet | Atlas passive
+1 Blind Allegiance | Atlas passive
+1 Occult Devotion | Atlas passive
+1 Dogmatic Fervour | Atlas passive
+1 Sacrificial Due | Atlas passive
+1 Exacting Tribute | Atlas passive
+1 Blood Pact | Atlas passive
+1 Burial Rites | Atlas passive
+1 Prolonged Struggle | Atlas passive
+1 Spoils of War | Atlas passive
+1 Battle-Tested | Atlas passive
+1 Leader of Men | Atlas passive
+1 Chain of Command | Atlas passive
+1 Reactive Swarm | Atlas passive
+1 Abyssal Weaving | Abyss, Chest full of threads
 1 Crowkeeper {storm} | Covens Fate
 1 Sanguine {blood} | Covens Fate
 1 Incandescent {fire} | Covens Fate
@@ -1288,7 +1303,7 @@ b Xoph's Blood <bleed,amulet,aura>
 1 Shaper [scion] {void} <mana> | Mana Regeneration Rate, Regenerate Life second
 1 Shaper of Flames [witch] {fire,void} <ignite> | Hits always Ignite, All Damage can Ignite
 b Shaper of Storms [sorceress,witch] {lightning,void} <storm,shock> | Hits always Shock, Shocks Hits always increase Damage, All Damage Hits Contributes Shock
-b Shaper of Winter [sorceress,witch] {cold,void} <freeze> | All Damage Hits can Chill, Chills can reduce Action Speed up, All Damage Hits Contributes Chill
+1 Shaper of Winter [sorceress,witch] {cold,void} <freeze> | All Damage Hits can Chill, Chills can reduce Action Speed up, All Damage Hits Contributes Chill
 2 The Grand Heist [shadow]
 1 Undertaker [shadow] {undead} <corpse> | Damage if Consumed corpse Recently, Desecrate Unearth Maximum number
 2 Unmoving Craiceann [duelist,mercenary] {azmeri,physical} | Armour stationary, Life Regeneration Rate stationary

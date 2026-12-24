@@ -1,6 +1,7 @@
 // Makes graph/data.js, what the name graph shows: names, how they are joined, and the game's own line for it.
 // Run: node tools/build-graph.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
 // Ties between people come from tools/lore-ties.tsv, each read against its line; who is in which town from tools/town-folk.tsv. The rest comes from the game's data.
+import { readTree2 } from "./ggg-tree.mjs";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -238,7 +239,8 @@ for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for 
 }
 
 // The Kalguur: what their old warriors, kings and orders left on items, who trades for which artefacts, and what leads to the four heroes
-const USED = 19;
+const recipes = [];
+const USED = 19, PASSIVE = 21, RECIPE = 22;
 {
   const get = (w, cats) => { const n = exact(w, cats); if (!n) throw new Error("no " + w); return n; }, own = ["faction", "boss", "place", "league", "mechitem", "currency"];
   const sea = get("Expedition", ["league"]), add = (name, cat) => { let n = exact(name, [cat]); if (!n) { const e = entries.find(e => e.name === name && e.cat === cat); if (!e) throw new Error("no " + name); nodes.push(n = { name, cat, game: e.game }); call(name, n); } return n; };
@@ -269,6 +271,25 @@ const USED = 19;
   made(["Shipping", "mechanic"], "sails to", "is a port for", "Riben Fell; Ngakanu; Pondium; Te Onui; Moti Aro; Kalguur"); made(["Shipping", "mechanic"], "can bring back", "can come from", "Cadigan's Authority; Ynda's Stand; Tawhoa's Felling; Kaom's Command"); made(["Shipping", "mechanic"], "carries", "is shipped by", "Thaumaturgic Dust; Smelted Bars");
   for (const w of ["Weapon", "Armour", "Jewellery"]) made([w + " Recombinator", "mechitem"], "first came with", "is where you first find", "Sentinel", IN); made(["Recombinator", "mechanic"], "does the work of", "came back as", "Weapon Recombinator; Armour Recombinator; Jewellery Recombinator");
   for (const w of ["Smelting", "Runesmithing", "Disenchanting", "Farming", "Shipping", "Recombinator", "Recruitment", "Currency Exchange"]) made([w, "mechanic"], "is found in", "is where you find", "Kingsmarch", IN);
+  // What a passive is anointed with, as GGG's trees list it: three oils in PoE1, three emotions in PoE2
+  for (const g of ["1", "2"]) {
+    const t = JSON.parse(readFileSync(new URL(`raw/ggg${g}-tree.json`, import.meta.url), "utf8")), all = Object.values(g === "2" ? readTree2(t).nodes : t.nodes), here = entries.filter(e => e.game === "b" || e.game === g), of = new Map(here.filter(e => e.cat === "currency").map(e => [e.name.replace(/ /g, ""), e.name])), had = new Set(), lost = [];
+    for (const n of all) if (n.recipe && (n.isNotable || n.isKeystone) && !had.has(n.name)) {
+      had.add(n.name); const cat = n.isKeystone ? "keystone" : "notable", name = n.name.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), e = here.find(e => e.cat === cat && e.name.toLowerCase() === name.toLowerCase()); if (!e) { lost.push(n.name); continue; }
+      let p = exact(e.name, [cat]); if (!p) { nodes.push(p = { name: e.name, cat, game: e.game }); call(e.name, p); }
+      const l = n.recipe.map(r => { const x = of.get(r); if (!x) throw new Error("no " + r); return add(x, "currency"); }); recipes.push([p, l, g]); for (const o of new Set(l)) link(p, o, RECIPE, "is anointed with", "is in the recipe for", g);
+    }
+    console.log({ anointed: had.size, game: g, notOurs: lost.join("; ") });
+  }
+  // Passives named for somebody: PoE1's bloodlines, the Knight's banners and the warbands of the Master at Arms
+  const BLOOD = { Catarina: "Catarina", Aul: "Aul", Lycia: "Lycia", Olroth: "Olroth", Farrul: "Farrul", Oshabi: "Oshabi", Saresh: "Saresh", Velka: "Velka", Chaos: "The Trialmaster", Nameless: "The King in the Mists", Delirious: "Delirium", Breachlord: "Breach", Abyssal: "Abyss" }, passive = name => add(name, "notable");
+  for (const e of entries) if (e.cat === "notable" && e.game !== "2") {
+    const m = /(?:^|, )(\w+) Bloodline\b/.exec(e.desc || ""), of = m ? BLOOD[m[1]] : (/(?:^|, )(Warden of the Maji|Warlock of the Mists|Wildwood Primalist)\b/.exec(e.desc || "") || [])[1]; if (!of) continue;
+    const to = who(of) || get(of, ["league"]); link(passive(e.name), to, PASSIVE, m ? "is a bloodline passive of" : "is a passive of", m ? "has the bloodline passive" : "has the passive", "1");
+  }
+  for (const [name, asc, to] of [["Bannerlord of the Kalguur", "Knight", "Kalguur"], ["Bannerlord of the Karui", "Knight"], ["Bannerlord of the Maraketh", "Knight", "Maraketh"], ["Bannerlord of the Vaal", "Knight"], ["Bannerlord of the Ezomyte", "Knight"], ["Crusade of Faith", "Knight"], ["Crusade of Justice", "Knight"], ["Blackguard Training", "Master at Arms"], ["Mutewind", "Master at Arms"], ["Redblade", "Master at Arms"], ["Brinerot", "Master at Arms"], ["Slumborn Cunning", "Master at Arms"], ["Pit Fighter", "Master at Arms"], ["Surrender to K'Tash", "Infernalist", "K'Tash"], ["Surrender to Ghorr", "Infernalist", "Ghorr"], ["Surrender to Beidat", "Infernalist", "Beidat"], ["Steward of Kulemak", "Abyssal Lich"], ["Izaro's Prototype", "Infiltrator"], ["Maligaro's Perfection", "Infiltrator"], ["Cadigan's Masterwork", "Infiltrator"]]) {
+    link(passive(name), get(asc, ["class"]), PASSIVE, "is a passive of", "can take", "2"); const n = to && (exact(to, ["faction", "place"]) || who(to)); if (to && !n) throw new Error("no " + to); if (n) link(passive(name), n, 18, "is named after", "gave a name to", "2");
+  }
   made(["The Living Blade", "unique"], "is dropped in", "is where you find", "Settlers of Kalguur", IN);
   link(add("Shattered Triskelion", "currency"), get("Triskelion Flame"), IN, "is what is left of", "ended up as", "2");
   for (const e of [...nodes]) if (isPerson(e) || e.cat === "monster") { const to = /of the Broken Circle$/.test(e.name) ? "Druids of the Broken Circle" : /^Priest of the Chalice$/.test(e.name) ? "Order of the Chalice" : e.name === "Knight of the Sun" ? "Knights of the Sun" : /^Black Scythe (Arbalest|Arbalist|Mercenary)$/.test(e.name) ? "Black Scythe Mercenaries" : /\bAfarud\b/.test(e.name) ? "Afarud" : null; if (to) link(e, get(to, ["faction"]), IN, "is one of", "counts among its own", e.game); }
@@ -379,7 +400,7 @@ const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const t
 const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "faction" ? "league" : c === "act" ? "place" : c === "quest" ? "notable" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
-  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|"), rows = use.map(l => [num(ids, call(l.a)), num(ids, call(l.b)), l.type, num(says, l.ab + "|" + l.ba), l.game === "b" ? 0 : l.game].join());
   writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";") }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
   console.log({ tiesForNames: rows.length });
@@ -406,7 +427,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -426,6 +447,9 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && (l[2] !==
   writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });
 }
+// Recipes go in short: [game, the oils, "passive:abc;..."]. The page spells them out
+data.links = data.links.filter(l => l[2] !== RECIPE);
+data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), parts = [...new Set(l.flatMap(r => r[1]))]; return [+g, parts.map(o => at.get(o)), l.map(([p, o]) => at.get(p) + ":" + o.map(x => String.fromCharCode(97 + parts.indexOf(x))).join("")).join(";")]; });
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 // The rest: a list of names for each kind and game, in the same order as here
 {

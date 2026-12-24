@@ -10,6 +10,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readTree2 } from "./ggg-tree.mjs";
 import { parseLuaTable } from "./lua-table.mjs";
 import { createRequire } from "node:module";
 
@@ -139,7 +140,7 @@ for (const f of (await readdir(join(RAW, "bases"))).filter(f => /^pob[12]-/.test
   for (const [, name, body] of (await read("bases/" + f)).matchAll(/itemBases\["([^"]+)"\] = \{\n([\s\S]*?)\n\}/g)) { const m = /\timplicit = "((?:[^"\\]|\\.)*)"/.exec(body); if (m) give("base", f[3], name, m[1].split("\\n")); }
 }
 /* passives: what they give, and who is next to them */
-const tree = { 1: parseLuaTable((await read("pob1-tree.lua")).replace(/^[\s\S]*?return\s*/, "return ")), 2: JSON.parse(await read("pob2-tree.json")) };
+const tree = { 1: parseLuaTable((await read("pob1-tree.lua")).replace(/^[\s\S]*?return\s*/, "return ")), 2: readTree2(JSON.parse(await read("ggg2-tree.json"))) };
 const SIDE = { marauder: "s", warrior: "s", ranger: "d", huntress: "d", witch: "i", sorceress: "i", duelist: "sd", mercenary: "sd", templar: "si", druid: "si", shadow: "di", monk: "di", scion: "" };
 const treeRows = [];
 for (const g of ["1", "2"]) {
@@ -192,14 +193,19 @@ if (existsSync(join(RAW, "pob1-spectres.lua"))) for (const row of (await read("p
 const ATLAS_SIGNS = {
   abyss: /\babyss/i, syndicate: /syndicate|betrayal|interrogat|\bbargain/i, menagerie: /\beinhar|bestiary|(?:red|yellow) beast|\bbeasts?\b/i, blight: /\bblight/i, breach: /\bbreach|hiveblood|wombgift|ailith/i, delirium: /delirium|mirror of delirium|simulacrum/i, sulphite: /sulphite|\bniko|azurite/i,
   essence: /imprisoned monster|\bessence/i, expedition: /expedition|\bremnants?\b|logbook|runic monster|explosive/i, harbinger: /harbinger/i, harvest: /harvest|sacred (?:flora|fauna)|lifeforce/i, heist: /smuggler|heist|rogue's marker/i, incursion: /incursion|\balva\b|atzoatl/i, labyrinth: /labyrinth|lord's|trial of ascend/i,
-  legion: /\blegion|timeless|stasis/i, mercenary: /mercenar/i, mirage: /\bmirage/i, torment: /tormented/i, ritual: /\britual|favours?\b/i, ore: /ore deposit|\bore\b|shipment|verisium/i, wildwood: /wildwood|\bwisps?\b/i, strongbox: /strongbox/i, shrine: /shrine/i, synthesis: /synthesis|memory (?:tear|trace|strand|influence|thread)|incarnation/i,
+  legion: /\blegion|timeless|stasis/i, mercenary: /mercenar/i, mirage: /\bmirage/i, torment: /tormented/i, ritual: /\britual|favours?\b/i, ore: /ore deposit|\bore\b|shipment|verisium/i, wildwood: /wildwood|\bwisps?\b/i, strongbox: /strongbox/i, shrine: /shrine/i, synthesis: /synthesis/i, memory: /memory (?:tear|trace|strand|influence|thread)|incarnation/i,
   ultimatum: /ultimatum|trialmaster/i, demons: /demonic|beyond (?:demon|portal)/i, rogueexile: /rogue exile/i, exarch: /exarch/i, eater: /eater of worlds/i, conqueror: /conqueror/i, maven: /\bmaven|witness/i, scarab: /scarab/i, sentinel: /sentinel/i, cards: /divination/i, thread: /\bthreads?\b/i,
   corrupt: /corrupt|vaal vessel/i, mapboss: /map boss|unique monster/i, rare: /rare monster/i, quantity: /quantity|rarity|duplicat|\bgold\b/i, packs: /pack size|packs? of|monster packs|magic monsters/i, gamble: /random|unpredict/i, experience: /experience/i
 };
+// GGG groups the atlas passives itself: every wheel has a mastery in the middle that says what it is about
+const MASTERY = { "Rogue Exiles": "rogueexile", Blight: "blight", Abyss: "abyss", Threads: "thread", Bestiary: "menagerie", Delirium: "delirium", "Sacred Flora": "harvest", Shrines: "shrine", Strongboxes: "strongbox", Mercenaries: "mercenary", Expedition: "expedition", "The Eater of Worlds": "eater", Legion: "legion", "Atlas Memories": "memory", Labyrinth: "labyrinth", "Settlers of Kalguur": "ore", Betrayal: "syndicate",
+  "Divination Cards": "cards", Torment: "torment", Incursion: "incursion", Mirage: "mirage", Breach: "breach", "Viridian Wildwood": "wildwood", Ultimatum: "ultimatum", "The Shaper and Elder": "mapboss", Beyond: "demons", Essence: "essence", Ritual: "ritual", Sentinels: "sentinel", Conquerors: "conqueror", "The Searing Exarch": "exarch", Synthesis: "synthesis" };
 const GENERAL = new Set(["corrupt", "mapboss", "rare", "quantity", "packs", "gamble", "experience", "thread"]), homes = [], atlasRows = [];
 {
-  const all = JSON.parse(await read("ggg1-atlastree.json")).nodes, bare = l => (l || []).join(" ").replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1").replace(/\s+/g, " "), nodes = Object.entries(all).filter(([, n]) => n.name), big = nodes.filter(([, n]) => (n.isNotable || n.isKeystone) && has("mechanic", "1", n.name));
-  const about = n => { const t = n.name + ". " + bare(n.stats), l = Object.keys(ATLAS_SIGNS).filter(k => ATLAS_SIGNS[k].test(t)); return l.filter(k => !GENERAL.has(k)).concat(l.filter(k => GENERAL.has(k))); }, wheel = new Map();
+  const all = JSON.parse(await read("ggg1-atlastree.json")).nodes, bare = l => (l || []).join(" ").replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1").replace(/\s+/g, " "), nodes = Object.entries(all).filter(([, n]) => n.name).map(([k, n]) => [k, Object.assign(n, { name: n.name.trim() })]), big = nodes.filter(([, n]) => (n.isNotable || n.isKeystone) && has("mechanic", "1", n.name));
+  const heart = new Map(nodes.filter(([, n]) => n.isMastery && MASTERY[n.name]).map(([, n]) => [n.group, MASTERY[n.name]]));
+  // By its wheel first, then by its mods. Its name only counts where neither the wheel nor the mods say: Fortune's Favour is about ore, not Ritual's favours
+  const about = n => { const lead = heart.get(n.group), find = t => Object.keys(ATLAS_SIGNS).filter(k => ATLAS_SIGNS[k].test(t)), mods = find(bare(n.stats)), l = lead || mods.some(k => !GENERAL.has(k)) ? mods : find(n.name + ". " + bare(n.stats)); return [...new Set([...(lead ? [lead] : []), ...l.filter(k => !GENERAL.has(k)), ...l.filter(k => GENERAL.has(k))])]; }, wheel = new Map();
   for (const [, n] of nodes) if (!n.isNotable && !n.isKeystone && n.group !== undefined) { const c = wheel.get(n.group) || {}; for (const k of about(n)) c[k] = (c[k] || 0) + 1; wheel.set(n.group, c); }
   const next = new Map(); for (const [id, n] of nodes) for (const o of [...(n.out || []), ...(n.in || [])]) { into(next, id, String(o)); into(next, String(o), id); }
   const names = [...new Set(big.map(([, n]) => n.name))], num = new Map(names.map((n, i) => [n, i])), rows = names.map(() => ({ signs: [], near: new Set() }));

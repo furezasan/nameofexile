@@ -1,4 +1,4 @@
-// Downloads from Path of Building (PoE1 and PoE2) into tools/raw/: the latest passive tree,
+// Downloads from Path of Building (PoE1 and PoE2) into tools/raw/: PoE1's passive tree (GGG's own are in fetch-ggg.mjs),
 // the gem list (skills and supports), the item / flask / jewel / charm mod lists and unique flavour text.
 // With "effects": only the uniques' effect text and the skills' descriptions (tools/raw/effects/).
 // Usage: node tools/fetch-pob.mjs [effects]     then: node tools/build-data.mjs
@@ -11,7 +11,7 @@ const UA = "NameOfExile-datafetch/0.1";
 const REPOS = {
   1: { repo: "PathOfBuildingCommunity/PathOfBuilding", branch: "dev", file: "tree.lua",
        data: ["Gems.lua", "ModExplicit.lua", "ModFlask.lua", "ModJewel.lua", "FlavourText.lua"] },
-  2: { repo: "PathOfBuildingCommunity/PathOfBuilding-PoE2", branch: "dev", file: "tree.json",
+  2: { repo: "PathOfBuildingCommunity/PathOfBuilding-PoE2", branch: "dev",
        data: ["Gems.lua", "ModItem.lua", "ModFlask.lua", "ModCharm.lua", "ModJewel.lua", "FlavourText.lua"] }
 };
 
@@ -43,6 +43,7 @@ for (const [game, { repo, branch, file, data }] of Object.entries(REPOS)) {
     await writeFile(join(OUT, `pob${game}-${name.toLowerCase()}`), text);
     console.log(`poe${game} ${name}: ${(text.length / 1e6).toFixed(1)} MB`);
   }
+  if (!file) continue;
   // Newest plain version folder, e.g. 3_30 or 1_0 (skip ruthless / alternate / legion).
   const dirs = await get(`https://api.github.com/repos/${repo}/contents/src/TreeData?ref=${branch}`, true);
   const versions = dirs.filter(d => d.type === "dir" && /^\d+_\d+$/.test(d.name))
