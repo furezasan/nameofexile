@@ -22,6 +22,7 @@
   --serif: Spectral, Georgia, serif;
   --sans: Archivo, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+  --page: 1440px;      /* how wide every page may get */
   --pad: 40px;
 
   --c-skill: #3cbfb4;
@@ -80,7 +81,7 @@ ol { list-style: none; margin: 0; padding: 0; }
 .label, .row-label { line-height: 1; }     /* no spare room above the letters, so equal padding looks equal */
 .num { color: var(--accent); letter-spacing: 0; flex: none; white-space: nowrap; }
 
-.top, main { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
+.top, main { width: 100%; max-width: var(--page); margin: 0 auto; padding-inline: 20px; }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
 .brand { font: 500 21px/1 var(--serif); white-space: nowrap; }
 .brand, .brand a { color: inherit; text-decoration: none; }
@@ -115,7 +116,7 @@ main { flex: 1; padding-bottom: 33px; }
   position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: 19px 19px 0 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 80%); mask-image: linear-gradient(90deg, transparent 38%, #000 80%);
 }
-.art img { position: absolute; top: 0; right: -110px; width: 720px; opacity: 0.42; animation: art 0.7s backwards; }
+.art img { position: absolute; top: 0; right: -130px; width: 792px; opacity: 0.42; animation: art 0.7s backwards; }
 .art img.out { opacity: 0; animation: art-out 0.4s; }
 @keyframes art { from { opacity: 0; } }
 @keyframes art-out { from { opacity: 0.42; } }
@@ -384,7 +385,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 footer { border-top: 1px solid var(--line-soft); }
 .foot {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px;
-  max-width: 1160px; margin: 0 auto; padding: 48px calc(var(--edge) + var(--pad)) 40px;
+  max-width: var(--page); margin: 0 auto; padding: 48px calc(var(--edge) + var(--pad)) 40px;
 }
 /* Wide enough: the first column on the left, the links on the right */
 @media (min-width: 801px) { .foot { display: flex; gap: 40px clamp(36px, 6vw, 88px); } .foot > :first-child { margin-right: auto; } }
@@ -404,7 +405,7 @@ footer { border-top: 1px solid var(--line-soft); }
 .coffee:hover { background: rgba(226, 189, 116, 0.13); }
 footer { --edge: 21px; }      /* from the window to the inside of the panels above */
 .disclaimer {
-  width: calc(100% - 2 * (var(--edge) + var(--pad))); max-width: calc(1160px - 2 * (var(--edge) + var(--pad)));
+  width: calc(100% - 2 * (var(--edge) + var(--pad))); max-width: calc(var(--page) - 2 * (var(--edge) + var(--pad)));
   margin: 0 auto; padding: 28px 0 36px; border-top: 1px solid var(--line-soft);
   color: var(--muted); font-size: 13px;
 }
@@ -415,6 +416,12 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
 .headline em { font-weight: 400; color: var(--gold); }
 .credits section { padding: 28px var(--pad); border-top: 1px solid var(--line-soft); }      /* edge to edge, like the rows of the filters */
 .credits section:last-child { padding-bottom: var(--pad); }
+/* two columns: the game and the fonts, and beside them where the data is from */
+@media (min-width: 861px) {
+  .credits { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; border-top: 1px solid var(--line-soft); }
+  .credits section:first-child, .credits section:nth-child(2) { border-top: 0; }
+  .credits section:nth-child(2) { grid-area: 1 / 2 / 3; border-left: 1px solid var(--line-soft); }
+}
 .credits h2 { margin: 0 0 16px; }
 .credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .credits li span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
@@ -449,7 +456,7 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
   .disclaimer { padding-block: 22px 28px; }
   .keys { display: none; }
   .title { padding-block: 13px 16px; }
-  .art img { right: -90px; width: 430px; }
+  .art img { right: -106px; width: 473px; }
   .pane, .row, .credits section { padding-block: 20px; }
   .made-from li:last-child, .variant:last-child { padding-bottom: 0 !important; }
   .spotlight.corrupted #eyebrow { display: none; }  /* no room for both it and the tag */

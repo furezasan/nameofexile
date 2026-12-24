@@ -26,7 +26,7 @@ for (const c of p2.classes) {
   for (const [i, name] of [c.name, ...c.ascendancies.map(a => a.name)].entries()) if (name) { const z = cell(i); jobs.push(name === "Warbringer" ? ["2", slug(name), fileURLToPath(new URL("warbringer.png", RAW)), 0, 0, 1500] : ["2", slug(name), file, z.x, z.y, z.w]); }
 }
 const make = async ([game, name, file, x, y, w]) => {
-  const [, top, left] = HEAD[game].split(", ").map(t => t.split(" ")).find(t => t[0] === name) || [], S = game === "1" ? 720 : 1080; if (!top) throw new Error("where is the head: " + game + " " + name);
+  const [, top, left] = HEAD[game].split(", ").map(t => t.split(" ")).find(t => t[0] === name) || [], S = game === "1" ? 792 : 1188; if (!top) throw new Error("where is the head: " + game + " " + name);
   const shift = Math.max(-0.2, Math.min(0.2, left / 100 - 0.5)), up = Math.max(0, top / 100 - 0.05), r = game === "1" ? [0.6, 0.88] : [0.6, 0.94];      // the round edge fades out, PoE1's stone rim with it
   const fade = `geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip((${r[1]}-hypot(X/W-0.5,Y/H-0.5)*2)/${(r[1] - r[0]).toFixed(2)},0,1)'`;
   await run("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", `crop=${w}:${w}:${x}:${y},scale=${S}:${S},format=rgba,${fade},pad=${S * 1.4}:${S}:${S * 0.2}:0:color=black@0,crop=${S}:${Math.round(S * 0.45)}:${Math.round(S * (0.2 + shift))}:${Math.round(S * up)}`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "62", fileURLToPath(new URL(`${game}-${name}.webp`, OUT))]);

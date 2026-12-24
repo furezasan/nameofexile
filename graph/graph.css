@@ -1,5 +1,4 @@
 /* The name graph. Colours, fonts and the parts it shares with the generator come from css/style.css */
-.graph .top, .graph main { max-width: 1440px; }
 .graph .top { flex-wrap: wrap; gap: 14px 20px; }
 .graph .top .tabs { flex-wrap: nowrap; }
 .graph .tabs button { padding-inline: 14px; }
@@ -130,9 +129,6 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
 .base p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
 .base a { color: var(--gold-bright); text-underline-offset: 3px; }
 
-/* the footer of every page, as wide as this one */
-.graph .foot { max-width: 1440px; }
-.graph .disclaimer { max-width: calc(1440px - 2 * (var(--edge) + var(--pad))); }
 .graph footer { margin-top: 44px; }
 
 /* Phones and narrow windows: the name on top, the list below it does the work of the picture */
