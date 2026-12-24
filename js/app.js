@@ -54,23 +54,24 @@
     return p.length || r.pattern ? { p, t: TOLD.includes(r.template) ? r.template : null, q: r.pattern || null } : r.refs || null;
   }
   // A name brought back, with its words tied to their sources again. When any of that is missing or no longer fits, all of it is worked out anew
-  function withRefs(r, refs) {
+  function withRefs(from, refs, game = gameNow()) {
+    const r = { ...from, game };
     if (refs && refs.v) return { ...r, refs, notes: refs.v };
     const parts = (refs ? refs.p : []).map(([word, key, kin, whole]) => { const e = entryFor(key); return e && { word, source: { id: e.id, name: e.name, cat: e.cat }, ...(kin ? { kin: true } : {}), ...(whole && gen.wholeOk(whole) ? { whole } : {}) }; }).filter(Boolean);
     if (r.corrupted) return r;
-    if (!refs || parts.length < refs.p.length) return { ...r, refs: null, parts: gen.partsAgain(r.name, { game: state.game, cls: state.cls, asc: state.asc, chips: filterIds().chips }), pattern: null };
+    if (!refs || parts.length < refs.p.length) return { ...r, refs: null, parts: gen.partsAgain(r.name, { game, cls: state.cls, asc: state.asc, chips: filterIds().chips }), pattern: null };
     return { ...r, refs, parts, pattern: refs.q, template: refs.t || r.template };
   }
   function cleanName(x) {
     const it = x;
     if (!it || typeof it.n !== "string" || !VALID.test(it.n)) return null;
     const s = it.s, texts = l => (Array.isArray(l) ? l.filter(k => typeof k === "string") : []);
-    return { n: it.n, c: it.c ? 1 : 0, r: cleanRefs(it.r, it.n), s: s && typeof s === "object" ? { game: s.game, tone: s.tone, cls: s.cls, asc: s.asc, chips: texts(s.chips), never: texts(s.never) } : null };
+    return { n: it.n, c: it.c ? 1 : 0, r: cleanRefs(it.r, it.n), s: s && typeof s === "object" ? { game: s.game, made: s.made, tone: s.tone, cls: s.cls, asc: s.asc, chips: texts(s.chips), never: texts(s.never) } : null };
   }
   const state = { game: "1", cls: "any", asc: null, tone: "mixed", chips: [], never: [], history: [], current: null, locks: [] };      // locks: words of the current name to keep, [{ w, id }]
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-    if (saved.game === "1" || saved.game === "2") state.game = saved.game;
+    if (["1", "2", "any"].includes(saved.game)) state.game = saved.game;
     if (typeof saved.cls === "string") state.cls = saved.cls;
     if (typeof saved.asc === "string") state.asc = saved.asc;
     if (["epic", "mixed", "silly"].includes(saved.tone)) state.tone = saved.tone;
@@ -88,8 +89,10 @@
   }
 
   const inGame = e => e.game === "b" || e.game === state.game;
-  const classesForGame = () => CLASSES[state.game];
-  const GAME_LABEL = { "1": "PoE1", "2": "PoE2" };
+  const classesForGame = () => CLASSES[state.game] || [];      // Any game goes with any class
+  // The game a name was made in: the chosen one, or with Any whichever its roll landed on
+  const gameNow = () => state.game !== "any" ? state.game : state.current && state.current.game || "1";
+  const GAME_LABEL = { "1": "PoE1", "2": "PoE2", any: "Any Game" };
   const otherGameBadge = e => (inGame(e) ? "" : `<span class="game-badge">${GAME_LABEL[e.game]}</span>`);
 
   /* ---------- helpers ---------- */
@@ -135,8 +138,21 @@
 
   // The next name is made while this one is being read, so a tap has it at once. Any other setting, and it is made anew
   let ready = null, readyTimer = 0;
+  // With Any, each roll lands on a game. What has to be in the name settles it when it all comes from one of them
+  const toss = () => (Math.random() < 0.5 ? "1" : "2");
+  let landed = toss();
+  function gameToRoll() {
+    if (state.game !== "any") return state.game;
+    const games = new Set([...state.chips.map(entryFor), ...state.locks.map(l => gen.byId.get(l.id))].filter(e => e && (e.game === "1" || e.game === "2")).map(e => e.game));
+    return games.size === 1 ? [...games][0] : landed;
+  }
+  function make(w) {
+    let game = w.game, r = gen.generate(w);
+    if (!r && state.game === "any") r = gen.generate({ ...w, game: game = game === "1" ? "2" : "1" });
+    return r && { ...r, game };
+  }
   const wanted = () => ({
-    game: state.game,
+    game: gameToRoll(),
     cls: state.cls,
     asc: state.asc,
     tone: state.tone,
@@ -149,14 +165,14 @@
   const wantedKey = w => JSON.stringify({ ...w, from: w.from && w.from.name });
   function prepare() {
     clearTimeout(readyTimer);
-    readyTimer = setTimeout(() => { const w = wanted(), key = wantedKey(w); if (!ready || ready.key !== key || ready.gen !== gen) ready = { key, gen, result: gen.generate(w) }; }, 400);      // after the name has popped in (0.35s)
+    readyTimer = setTimeout(() => { const w = wanted(), key = wantedKey(w); if (!ready || ready.key !== key || ready.gen !== gen) ready = { key, gen, result: make(w) }; }, 400);      // after the name has popped in (0.35s)
   }
   function roll() {
     undoStack = [];
     rollWhenLoaded = loading && (pendingPicks.length > 0 || state.chips.some(k => !entryFor(k)));   // a pick that is only in the full list
     if (rollWhenLoaded) return;
-    const w = wanted(), result = ready && ready.gen === gen && ready.key === wantedKey(w) && ready.result || gen.generate(w);
-    ready = null;
+    const w = wanted(), result = ready && ready.gen === gen && ready.key === wantedKey(w) && ready.result || make(w);
+    ready = null; landed = toss();
     if (!result && state.locks.length) { toast("Nothing fits. Try unlocking a word"); return; }
     if (!result) {
       state.current = null;
@@ -170,7 +186,7 @@
       el.variantsWrap.hidden = true;
       return;
     }
-    show({ ...result, setup: setupNow() });
+    show({ ...result, setup: setupNow(result.game) });
   }
 
   // Vaal it: corrupt the current name (swap, add, drop, reverse, scramble words...)
@@ -179,13 +195,13 @@
   let vaalSeen = [];
   function vaalIt() {
     if (!state.current) return;
-    const r = gen.vaal(state.current.name, { game: state.game, cls: state.cls, asc: state.asc, from: state.current, locks: state.locks, never: neverList(),
+    const r = gen.vaal(state.current.name, { game: gameNow(), cls: state.cls, asc: state.asc, from: state.current, locks: state.locks, never: neverList(),
       mule: state.chips.some(k => /mule/i.test(k)),      // mules get the keyboard-mashing corruptions
       skip: vaalSeen.concat(state.current.corrupted ? "reroll" : []) });
     if (r) vaalSeen = vaalSeen.concat(r.notes[0] === "nothing happened" ? "nothing" : (r.last && r.last.ops) || []).slice(-6);
     if (!r) { toast("Nothing happened."); return; }
     undoStack.push(state.current);
-    show({ ...r, setup: setupNow() });
+    show({ ...r, game: gameNow(), setup: setupNow() });
   }
   function undoVaal() {
     if (undoStack.length) show(undoStack.pop());
@@ -270,7 +286,7 @@
     if (!it || !it.s) return;
     useSetup(it.s);
     renderFilters();
-    show({ ...withRefs(gen.fromName(it.n, !!it.c, filterIds()), it.r), back: true, setup: setupNow() });
+    show({ ...withRefs(gen.fromName(it.n, !!it.c, filterIds()), it.r, madeIn(it.s.made)), back: true, setup: setupNow(madeIn(it.s.made)) });
     if (el.spotlight.getBoundingClientRect().top < 0) el.spotlight.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   function renderSaved() {
@@ -287,9 +303,10 @@
   }
 
   /* ---------- filters as one bundle: what a name was made with, kept beside it and sent in its link ---------- */
-  const setupNow = () => ({ game: state.game, tone: state.tone, cls: state.cls, asc: state.asc, chips: state.chips.slice(), never: state.never.slice() });
+  const madeIn = g => state.game !== "any" ? state.game : g === "2" ? "2" : "1";
+  const setupNow = (made = gameNow()) => ({ game: state.game, made, tone: state.tone, cls: state.cls, asc: state.asc, chips: state.chips.slice(), never: state.never.slice() });
   function useSetup(s) {
-    state.game = s.game === "2" ? "2" : "1";
+    state.game = ["2", "any"].includes(s.game) ? s.game : "1";
     state.tone = ["epic", "mixed", "silly"].includes(s.tone) ? s.tone : "mixed";
     const c = classesForGame().find(c => c.key === s.cls);
     state.cls = c ? c.key : "any";
@@ -320,6 +337,7 @@
     const { name, corrupted } = state.current, s = state.current.setup || setupNow();
     const p = [["tone", s.tone]];
     if (s.game !== "1") p.push(["game", s.game]);
+    if (s.game === "any") p.push(["made", s.made]);
     if (s.cls !== "any") p.push(["class", s.cls]);
     if (s.asc) p.push(["asc", slug(s.asc)]);
     if (s.chips.length) p.push(["with", s.chips.map(pickText).join(",")]);
@@ -373,7 +391,7 @@
     if (loading) pendingPicks = missing;
     renderFilters();
     if (!m[1]) return false;       // only filters, as from the name graph: a fresh name with them
-    show({ ...withRefs(gen.fromName(m[1], p.get("vaal") === "1", filterIds()), linkRefs(p, m[1])), shared: true, link: p, setup: setupNow() });
+    show({ ...withRefs(gen.fromName(m[1], p.get("vaal") === "1", filterIds()), linkRefs(p, m[1]), madeIn(p.get("made"))), shared: true, link: p, setup: setupNow(madeIn(p.get("made"))) });
     return true;
   }
 
@@ -419,9 +437,9 @@
   // Who says a line. Classes share some: with one chosen, the others who say it too aren't worth a mention.
   function lineCredit(e) {
     let desc = (e && e.desc) || "";
-    const mine = classesForGame().find(c => c.key === state.cls);
+    const here = CLASSES[gameNow()], mine = here.find(c => c.key === state.cls);
     // Nobody from the other game, when somebody of this one says it too
-    const here = classesForGame(), names = here.map(c => c.name + " line"), away = new Set(Object.values(CLASSES).flat().map(c => c.name + " line").filter(n => !names.includes(n)));
+    const names = here.map(c => c.name + " line"), away = new Set(Object.values(CLASSES).flat().map(c => c.name + " line").filter(n => !names.includes(n)));
     if (e && desc.split(", ").some(l => away.has(l))) {
       const rest = desc.split(", ").filter(l => !away.has(l)), own = here.filter(c => e.classes.includes(c.key)).map(c => c.name + " line").filter(l => !rest.includes(l)).slice(0, 3 - Math.min(3, rest.length));
       if (rest.length || own.length) desc = [...own, ...rest].join(", ");
@@ -465,7 +483,7 @@
       const w = flat(p.word), stem = w.replace(/(?:ies|es|s|y)$/, "");
       if (flat(p.source.name).includes(stem.length > 2 ? stem : w)) return true;
       if (e && (e.tokens || []).some(t => !t.loose && !t.derived && flat(t.w) === w)) return true;      // MB is Mageblood
-      return p.source.cat === "class" && ((window.NOE_THEMES.gearOf(state.game, state.cls) || [[]])[0]).some(g => flat(g) === w);      // a Druid's Talisman
+      return p.source.cat === "class" && ((window.NOE_THEMES.gearOf(gameNow(), state.cls) || [[]])[0]).some(g => flat(g) === w);      // a Druid's Talisman
     };
     // The same for a word with a reason: "of the Walrus" is a real cold resistance suffix and Meginord's Girdle a real belt, a Beltmaker is ours
     const inReason = (word, why) => {
@@ -484,16 +502,16 @@
     };
     // Tied by way of somebody else: "dropped by Kosis, appears in Delirium"
     const wayOf = p => {
-      const way = gen.wayTo(p.source.id, picks, state.game); if (!way || way.length < 3 || way.length > 4) return "";
-      const hops = way.slice(1).map((to, i) => [gen.trace(way[i], [to], state.game), gen.byId.get(way[i])]);
+      const way = gen.wayTo(p.source.id, picks, gameNow()); if (!way || way.length < 3 || way.length > 4) return "";
+      const hops = way.slice(1).map((to, i) => [gen.trace(way[i], [to], gameNow()), gen.byId.get(way[i])]);
       return hops.every(([t]) => t && !t.theme && !t.shared) ? hops.map(([t, x], i) => tieSaid(t, x, i < hops.length - 1)).join("") : "";
     };
     const traced = p => {
       if (picked.has(p.source.id) || p.source.cat === "class" || p.source.cat === "own") return "";
-      let t = gen.trace(p.source.id, picks, state.game);
+      let t = gen.trace(p.source.id, picks, gameNow());
       if (p.source.cat === "quote" && (!t || t.say === "spoken by")) return "";      // the line says whose it is
       const way = !t || t.theme || t.shared ? wayOf(p) : ""; if (way) return way;
-      t = t || (classId !== undefined ? gen.trace(p.source.id, [classId], state.game) : null);
+      t = t || (classId !== undefined ? gen.trace(p.source.id, [classId], gameNow()) : null);
       return t ? tieSaid(t, p.source) : !picks.length && classId === undefined ? "" : r.template === "told-reshaped" ? ", lends its shape" : r.template === "mix-letter" ? ", for the same first letter" : "";
     };
     /* What a name has of a line: Gale and TheMoon are not in "I give you to the earth", IGiveYouToThe is. A line that gave no more than an "I am" is not worth a row */
@@ -513,7 +531,7 @@
     const READY = { meme: "player meme", chat: "bit of chat", excuse: "player excuse", "socket joke": "socket joke", job: "joke job", title: "title", saying: "saying" };
     // "the body of Oswald", not "Body on Oswald"
     const OF_IT = /^(?:body|lair|colours|flavour text|voice lines)$/;
-    const besides = p => { const e = gen.entries.find(x => (x.cat === "boss" || x.cat === "god") && !x.hidden && x.name.replace(/^The /, "").split(/[ ,]/)[0] === p.word && (x.game === "b" || x.game === state.game)), t = e && gen.trace(e.id, [p.source.id], state.game); return t && t.say; };
+    const besides = p => { const e = gen.entries.find(x => (x.cat === "boss" || x.cat === "god") && !x.hidden && x.name.replace(/^The /, "").split(/[ ,]/)[0] === p.word && (x.game === "b" || x.game === gameNow())), t = e && gen.trace(e.id, [p.source.id], gameNow()); return t && t.say; };
     const srcs = r.parts.filter((p, i, l) => p.source && !(p.source.cat === "quote" && l.findIndex(x => x.source && x.source.id === p.source.id) < i)).map(p => (p.whole ? { ...p, word: p.whole } : p)).filter((p, i, l) => !(p.source.cat === "quote" && r.template !== "remix" && (r.pattern || l.some(x => x.source.cat !== "quote")) && borrowed(p).weak)).map(p => {      // a line around a word counts once; Skelferno lists Skeletal and Inferno
       const e = gen.byId.get(p.source.id);
       // Remixes and quotes read better told whole: "remix of The King in the Mists", "“Scatter before me” Witch line".
@@ -524,8 +542,8 @@
         return b.whole || !b.words.length ? `<span class="src said">${dot("quote")}${line}</span> ${by}${b.whole ? "" : ", lends its shape"}` : `<span class="src">${dot("quote")}${b.words.map(esc).join(", ")}</span> from <span class="src said">${line}</span> ${by}`;
       }
       if (p.kin && p.word === r.name) return JOKE_ALONE.test(r.template) ? `<span class="src">${dot("meta")}${esc(p.word)}</span> is a player joke` : `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> plays on ${named(p)}`;
-      const why = !p.kin && gen.why(p.source.id, p.word, state.game);      // Walrus from Cold Resistance on Mageblood Unique
-      const tie = why && gen.whyLink(p.source.id, p.word, state.game);
+      const why = !p.kin && gen.why(p.source.id, p.word, gameNow());      // Walrus from Cold Resistance on Mageblood Unique
+      const tie = why && gen.whyLink(p.source.id, p.word, gameNow());
       if (tie === "with") return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${besides(p) || "related to"} ${named(p)}`;      // Kaom beside Kitava
       if (why && OF_IT.test(why)) return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${inReason(p.word, why) ? "from" : "inspired by"} the ${kw(why)} of ${named(p)}`;
       if (why) return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${inReason(p.word, why) ? "from" : "inspired by"} ${kw(title(why))}${tie === "near" ? ", related to" : " " + tie} ${named(p)}`;
@@ -544,12 +562,13 @@
   }
 
   /* ---------- tabs ---------- */
+  // "Any" carries a shuffle icon: it is no filter at all, not one more class
+  const ANY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.2 3.9-2.7M13.6 9.7c1-1.5 2.2-2.7 3.9-2.7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Any';
+  el.gameTabs.querySelector("[data-game=any]").innerHTML = ANY;
   function renderGameTabs() {
     for (const b of el.gameTabs.querySelectorAll("button")) b.setAttribute("aria-selected", String(b.dataset.game === state.game));
   }
 
-  // "Any" carries a shuffle icon: it is no filter at all, not one more class
-  const ANY = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.2 3.9-2.7M13.6 9.7c1-1.5 2.2-2.7 3.9-2.7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Any';
   function renderClassTabs() {
     const list = classesForGame();
     if (state.cls !== "any" && !list.some(c => c.key === state.cls)) state.cls = "any";

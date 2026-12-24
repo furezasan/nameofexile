@@ -85,6 +85,7 @@ ol { list-style: none; margin: 0; padding: 0; }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
 .brand { font: 500 21px/1 var(--serif); white-space: nowrap; }
 .brand, .brand a { color: inherit; text-decoration: none; }
+a.brand:hover, .brand a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .brand span { margin: 0 0.15em; color: var(--muted); }
 .brand:focus-visible, .brand a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 4px; }
 .brand em { font-weight: 400; color: var(--gold); }
@@ -449,6 +450,8 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
   .row.pick + .row.pick { border-left: 0; }
 }
 @media (max-width: 560px) {
+  .game-tabs { column-gap: 6px; }      /* the three on one line */
+  .game-tabs button { padding-inline: 12px; }
   :root { --pad: 18px; }
   .top, main { padding-inline: 10px; }
   .top { padding-inline: 18px; }

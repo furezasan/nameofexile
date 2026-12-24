@@ -328,7 +328,7 @@
         else if (fuzzy(n, q)) score = 20;
         if (score < 0) continue;
         if (e.cat === "base" && n !== q) score -= 6;      // plain gear after the things with a story
-        if (!(e.game === "b" || e.game === game)) score -= 30;   // other game: still listed, lower down
+        if (!(game === "any" || e.game === "b" || e.game === game)) score -= 30;   // other game: still listed, lower down
         scored.push([score, e]);
       }
       scored.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
