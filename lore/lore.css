@@ -25,6 +25,11 @@
 .back:hover { border-color: var(--gold); }
 .back:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .stage.whole .back, .stage:has(.thread) .back, .stage:not(.whole) .zoom { display: none; }
+.key { position: absolute; left: 26px; bottom: 20px; display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 1.3; pointer-events: none; }
+.key li { display: flex; align-items: center; gap: 9px; }
+.key .dot { margin: 0; }
+.key .tie { width: 10px; height: 0; border-top: 2px solid var(--gold); }
+.stage:not(.whole) .key { display: none; }
 .zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
 .zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 .zoom button:hover { border-color: var(--gold); }
@@ -132,6 +137,7 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
   .me { position: relative; left: auto; top: auto; transform: none !important; width: auto; padding: 24px 20px 34px; background: linear-gradient(var(--panel-deep) 60%, transparent); }
   .me::before { display: none; }
   .trail { display: none; }
+  .key { left: 18px; right: 18px; top: 16px; bottom: auto; display: flex; flex-wrap: wrap; gap: 5px 16px; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
   .thread { position: static; }
   .base { grid-template-columns: minmax(0, 1fr); gap: 24px; }

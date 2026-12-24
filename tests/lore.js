@@ -14,6 +14,7 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
 for (const [text, by] of D.lines) if (!text || !by || /[<>{}]|\bDNT\b|undefined/.test(text + by)) bad.push("untidy line: " + text.slice(0, 50));
 const joined = (a, b, how) => D.links.some(l => ((name(l[0]) === name(find(a)) && name(l[1]) === name(find(b)) && l[3] === how) || (name(l[1]) === name(find(a)) && name(l[0]) === name(find(b)) && l[4] === how)));
 for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", "Kaom"], ["Zana", "is the daughter of", "Valdo"], ["The Coven Queen", "leads", "The Covenites"], ["Mora", "is", "The Coven Queen"], ["Sin", "is the brother of", "Innocence"], ["Hinekora", "imprisoned", "Kitava"], ["Headhunter", "names", "Kaom"]]) if (!joined(a, b, how)) bad.push([a, how, b].join(" "));
+for (const g of ["Kitava", "Sin", "Innocence", "Solaris", "Lunaris", "Hinekora", "Tukohama"]) if (D.cats[D.nodes[find(g)][1]][0] !== "God") bad.push(g + " is a god");
 const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
 const css = readFileSync(join(root, "lore/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "lore/lore.js"), "utf8"))) bad.push("a wiki named outside the credits");
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");

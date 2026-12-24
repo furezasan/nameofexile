@@ -124,11 +124,15 @@ for (const l of forms.values()) for (let i = 0; i < l.length; i++) for (let j = 
 
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "People", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place" };
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place" };
+// The generator files the gods you fight under bosses. Here a god is a god
+const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
+for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
 const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = new Map(shown.map((n, i) => [n, i])), cats = [...new Set(shown.map(n => n.cat))], G = g => (g === "b" ? 0 : +g);
 // What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
 const pick = n => (n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
+const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
 data.map = layOut(data.nodes, data.links, i => data.cats[data.nodes[i][1]][3] === "class");
 writeFileSync(new URL("lore/data.js", root), "// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_LORE_MAP = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });

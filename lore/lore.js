@@ -12,7 +12,7 @@
     const [short, ...rest] = name.split(", "), [kind, colour, alive, key] = D.cats[cat];
     const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [] };
     // "The Witch slew ...", but Kaom is just Kaom
-    n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "People" ? "the " + short : short;
+    n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
     n.pick = pick === undefined ? key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : pick;      // as the generator's links write it
     return n;
   });
@@ -266,6 +266,8 @@
     m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
     m.addEventListener("keydown", e => { if (me) return; const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
   }
+  // What the colours mean, from the data itself; the gold line is for kin, friends and foes
+  $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique items"], ["Place", "Places and keys"]].map(([k, text]) => `<li><i class="dot" style="--c:${D.cats.find(c => c[0] === k)[1]}"></i>${text}</li>`).join("") + '<li><i class="tie"></i>Kin, friends and foes</li>';
   $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; mine(); fly(+b.dataset.zoom ? zoomed(map.w / 2, map.h / 2, +b.dataset.zoom) : whole(), 0, 320); });
   $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (b) { mine(); const r = regions[b.dataset.region]; fly(around(r.dots.map(d => d.home), 70), 0, 800); } });
 
