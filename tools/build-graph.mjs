@@ -36,6 +36,8 @@ for (const [keep, short] of [["Alira Darktongue", "Alira"], ["Hector Titucius", 
   const n = byKey.get("boss|" + keep) || byKey.get("god|" + keep); if (!n) throw new Error("no " + keep); n.short = short; byKey.delete("boss|" + short);
 }
 // Known by a second name, which finds them too
+const TRICKSTER = ["Tekaru", "The Strange Voice", "The Raven"];      // to the Karui, in the first game, in the second
+byKey.get("boss|Tangmazu, the Raven Trickster").also = ["The Raven Trickster", ...TRICKSTER].join(" / ");
 for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
 const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites)$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
@@ -71,6 +73,7 @@ const link = (a, b, type, ab, ba, game, proof) => {
 // How a tie reads from each side: "Kaom slew Akoya", "Akoya was slain by Kaom"
 const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old friend": "was once a friend of", "old bunkmate": "is an old bunkmate of" };
 const READS = {
+  mother: ["is the mother of", "is the child of"], disguise: ["is a disguise of", "took the shape of"], acquaintance: ["knows", "is known by"], fooler: ["fooled", "was fooled by"], warner: ["warns you about", "is warned about by"],
   slayer: ["slew", "was slain by"], sister: ["is the sister of", "is the sibling of"], brother: ["is the brother of", "is the sibling of"], daughter: ["is the daughter of", "is the parent of"], son: ["is the son of", "is the parent of"], father: ["is the father of", "is the child of"],
   granddaughter: ["is the granddaughter of", "is the grandparent of"], grandmother: ["is the grandmother of", "is the grandchild of"], "great-grandson": ["is the great-grandson of", "is the great-grandfather of"], uncle: ["is the uncle of", "is the nephew of"],
   husband: ["is the husband of", "is the wife of"], consort: ["is the consort of", "is the consort of"], beloved: ["is the beloved of", "is in love with"], suitor: ["has eyes for", "caught the eye of"], admirer: ["admires", "is admired by"], spurner: ["turned down", "was turned down by"],
@@ -140,10 +143,12 @@ for (const g of ["1", "2"]) {
     const n = act(g, a.act); link(area(a.name, g), n, ACT, "is in", "is where you find", g);
     for (const b of a.bosses) link(fought(b, g), n, MEET, "is fought in", "is where you fight", g);
   }
+  // Who hands out a quest, where the line that says so is unfinished in the game's files
+  const GIVEN = { "2Dark Mists": "Tujen" };
   // Not the ones a league or a master hands out: those have no act of their own
   for (const q of placesOf(g, "quests")) if (!/^(Master|Hideout)/.test(q.kind)) {
     const k = g + q.name; if (!quests.has(k)) { const n = { name: q.name, cat: "quest", game: g, own: true, lines: [] }; nodes.push(n); quests.set(k, n); }
-    const n = quests.get(k), a = act(g, q.act), at = a.name.split(", ")[0]; link(n, a, STEP, "is a quest in", "is where you take on", g);
+    const n = quests.get(k), a = act(g, q.act), at = a.name.split(", ")[0]; link(n, a, STEP, "is a quest in", "is where you take on", g); if (GIVEN[k]) link(n, exact(GIVEN[k], ["boss"]), QUEST, "is given by", "gives you", g);
     const had = says.get(n) || []; says.set(n, had); if (q.says && !n.lines.includes(q.says)) { n.lines.push(q.says); had.push([at, q.says, g]); } else if (!had.length) had.push([at, "", g]);
   }
 }
@@ -242,10 +247,24 @@ const NAMED = 18;
   for (const f of flavour) if (/\bthe blight\b/i.test(f.text) || f.name === "Sporeguard") link(exact(f.name, ["unique"]), blight, 1, "tells of", "is told of on", f.game, line(f.text.replace(/\n*\^8[^]*$/, ""), f.name));
 }
 // What a league brought besides its uniques: Blight's oils and scarabs, Breach's splinters
+const EMOTION = /^(Ancient )?((Diluted |Concentrated |Potent )?Liquid (?!Verisium)[A-Z][a-z]+)$/;
 for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat)) for (const g of ["1", "2"]) if (e.game === g || e.game === "b") {
-  const l = nodes.find(n => n.cat === "league" && (n.game === g || n.game === "b") && !/^(Domination|Beyond|Torment|Anarchy|Onslaught|Invasion|Mirage|Tempest|Descent|Rampage)$/.test(n.name) && (e.name.startsWith(n.name + " ") || e.name.startsWith("Blighted ") && n.name === "Blight")) || (g === "1" && /^\w+ Oil$|^Oil Extractor$/.test(e.name) ? exact("Blight", ["league"]) : g === "1" && /\bEssence of /.test(e.name) ? exact("Essence", ["league"]) : null); if (!l) continue;
+  const l = / Delirium Orb$/.test(e.name) || g === "2" && EMOTION.test(e.name) || /^(Simulacrum( Splinter)?|Simulacrum of Delusion|Mirror of Delirium)$/.test(e.name) ? exact("Delirium", ["league"]) : nodes.find(n => n.cat === "league" && (n.game === g || n.game === "b") && !/^(Domination|Beyond|Torment|Anarchy|Onslaught|Invasion|Mirage|Tempest|Descent|Rampage)$/.test(n.name) && (e.name.startsWith(n.name + " ") || e.name.startsWith("Blighted ") && n.name === "Blight")) || (g === "1" && /^\w+ Oil$|^Oil Extractor$/.test(e.name) ? exact("Blight", ["league"]) : g === "1" && /\bEssence of /.test(e.name) ? exact("Essence", ["league"]) : null); if (!l) continue;
   let n = exact(e.name, [e.cat]); if (!n) { if (exact(e.name)) continue; nodes.push(n = { name: e.name, cat: e.cat, game: e.game }); call(n.name, n); }
-  link(n, l, IN, "comes from", "is where you find", g); if (process.argv.includes("--from")) console.log("from", e.cat, g, "|", e.name, "->", l.name);
+  link(n, l, IN, /Emotions$/.test(e.name) ? "come from" : "comes from", "is where you find", g); if (process.argv.includes("--from")) console.log("from", e.cat, g, "|", e.name, "->", l.name);
+}
+
+// Anointing: with oils by Cassia in the first game, with liquid emotions at The Withered Willow in the second
+const USED = 19;
+{
+  const cassia = exact("Cassia", ["boss"]), willow = exact("The Withered Willow", ["place"]), sim = exact("Simulacrum", ["mechanic"]), all = exact("Liquid Emotions", ["mechanic"]), alva = exact("Alva", ["boss"]);
+  const said = line("Bring me a few phials of those oils and I'll anoint your amulet and rings, as is tradition among the clergy.", "Cassia");
+  link(all, willow, USED, "are used at", "is where you instil amulets with", "2");
+  for (const n of nodes.filter(n => n.cat === "currency").sort((a, b) => /^Ancient/.test(a.name) - /^Ancient/.test(b.name))) if (/^\w+ Oil$/.test(n.name)) link(n, cassia, USED, "is used by", "anoints with", "1", said); else if (EMOTION.test(n.name)) link(n, willow, USED, "is used at", "is where you instil amulets with", "2");
+  for (const g of ["1", "2"]) link(exact("Simulacrum Splinter", ["currency"]), sim, USED, "combines into", "is made from", g);
+  link(alva, all, 2, "speaks of", "are spoken of by", "2", line("It appeared as if they were teaching their children new knowledge by imbuing emotions in a piece of jewellery.", "Alva"));
+  link(exact("Tangmazu, the Raven Trickster"), sim, 0, "lives in", "is the home of", "2", line("Now we know where we might find our unwelcome guest. Let's hit the trickster where he lives, in his so-called 'Simulacrum.'", "Alva"));
+  link(sim, exact("Delirium", ["league"]), IN, "comes from", "is where you find", "1"); sim.game = "b"; const t = exact("Tangmazu, the Raven Trickster"); t.game = "b"; says.set(t, [["Also called " + TRICKSTER.slice(0, -1).join(", ").replace("The S", "the S") + " and " + TRICKSTER[2], "", "b"]]);
 }
 
 // Who and what a quest's line names, in its own game. Of two entries for one person, the one you meet in that act
@@ -306,20 +325,25 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
   });
   for (const [w, l] of byWord) if (l.size === 1 && !whole.has(w)) whole.set(w, whole.get([...l][0]));
   const NOT = /^(Fidelity|Chaos|Decay|Tangle)$/, keys = [...whole.keys()].filter(k => !NOT.test(k)).sort((a, b) => b.length - a.length), rx = new RegExp("\\b(" + keys.map(k => k.replace(/[^\w ']/g, "\\$&")).join("|") + ")\\b", "g");
-  for (const l of data.lines) { const by = whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? first.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
+  const trickster = first.findIndex(n => n.name.startsWith("Tangmazu,")); whole.set("Tekaru", trickster);
+  for (const l of data.lines) { const by = /^(The Raven|Strange Voice)$/.test(l[1]) ? trickster : whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? first.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
 }
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== MEET || onWay.has(l[1])), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+// What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
+data.map = layOut(data.nodes, data.links.filter(l => (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
+  // What a talk is about, where its title is only a code
+  const ABOUT = [[/^AlvaOnDelirium$/, "Delirium"], [/^AlvaOnCollectingDeliSplinter$|^AlvaDreamSequence/, "Simulacrum Splinter"], [/^AlvaOnFindDistilledEmotion$/, "Liquid Emotions"], [/^AlvaOn(First)?Simulacrum/, "Simulacrum"], [/^AlvaOnUnidentifiedRuins$/, "Tangmazu, the Raven Trickster"], [/^(Tujen|Freya)_Wild_FreyaTrapped/, "Freya Hartlin"], [/^G4CaptainOnG4_2_1$/, "Kedge Bay"]];
+  const about = t => { const a = ABOUT.find(([re]) => re.test(t)); return a && at.get(shown.find(n => n.name === a[1])); };
   for (const g of ["1", "2"]) {
     const by = new Map(), had = new Set(), put = (w, n) => { if (!by.has(key(w))) by.set(key(w), n); };
     for (const [k, q] of quests) if (k[0] === g) put(q.name, at.get(q));
     const story = new Set(links.filter(l => l.type === ACT && l.b.game === g).map(l => l.a));      // The Wetlands you go through, not the map
     for (const n of [...story, ...shown]) if (n.cat === "place" ? story.has(n) || n.game === "b" && !everywhere.has(n.name) || n.game === g && !everywhere.has(n.name) : (n.game === g || n.game === "b") && (isPerson(n) || n.cat === "faction")) { const short = n.name.split(", ")[0], main = isPerson(n) && who(short); put(short, at.get(main && at.has(main) ? main : n)); if (n.short) put(n.short, at.get(n)); }
-    for (const r of placesOf(g, "talk")) { const q = by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
+    for (const r of placesOf(g, "talk")) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
   }
   // An item's own text, where no tie shows it already
   const quoted = new Set(links.filter(l => l.type === 1).map(l => l.a)), wrote = {}; for (const n of shown) if ((n.cat === "unique" || n.cat === "card") && !quoted.has(n)) { const l = [...new Map((textOf.get(plain(n.name)) || []).map(f => [f.text, [f.text, +f.game || 0]])).values()]; if (l.length) wrote[at.get(n)] = l; }
@@ -337,4 +361,4 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
 }
-console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
+console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
