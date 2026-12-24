@@ -40,7 +40,7 @@ for (const [keep, short] of [["Alira Darktongue", "Alira"], ["Hector Titucius", 
 const TRICKSTER = ["Tekaru", "The Strange Voice", "The Raven"];      // to the Karui, in the first game, in the second
 byKey.get("boss|Tangmazu, the Raven Trickster").also = ["The Raven Trickster", ...TRICKSTER].join(" / ");
 for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
-const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites)$/;
+const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites|House (Keita|Cyaxan|Azadi|Bardiya))$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
 // Peoples the generator knows only by where they live: the Ardura have their caravan, the Azak their bog
 for (const name of ["Ardura", "Azak", "Orok", "Abyssals", "Meridian Free Traders", "First Ones", "Afarud"]) byKey.set("faction|" + name, { name, cat: "faction", game: /^(Abyssals|Meridian Free Traders|First Ones)$/.test(name) ? "b" : name === "Afarud" ? "1" : "2", own: true });
@@ -123,7 +123,12 @@ for (const row of window.NOE_REACTS.split("\n")) {
   }
 }
 
-for (const g of ["1", "2"]) for (const [boss, items] of Object.entries(window.NOE_DROPS_IN[g] || {})) { const b = exact(boss, ["boss", "god", "monster"]) || who(boss.split(/[ ,]/)[0]); for (const i of items) link(b, exact(i, ["unique"]), 3, "drops", "is dropped by", g); }
+// Who the lists of drops mean, where that is not a name: never guess from the first word (Uber Incarnation of Fear is not the Uber Elder). "" is nobody to point at: the league has the tie
+const DROPPED_BY = { "Altered/Augmented/Rewritten/Twisted Synthete": ["Altered Synthete", "Augmented Synthete", "Rewritten Synthete", "Twisted Synthete"], "Oshabi, Avatar of the Grove": ["Oshabi"], "K'Tash, the Hate Shepherd": ["K'Tash, Hateful in Death"], Breachlord: [], Mercenary: [], "Atziri's Vault": [] };
+for (const g of ["1", "2"]) for (const [boss, items] of Object.entries(window.NOE_DROPS_IN[g] || {})) for (const i of items) {
+  const bare = boss.replace(/^Uber (?=Incarnation )/, ""), names = / Leaders$/.test(boss) ? ["Immortal Syndicate"] : boss === "Abyssal Liches" ? [i.split("'s ")[0]] : DROPPED_BY[boss] || [bare];
+  for (const w of names) { const b = exact(w, ["boss", "god", "monster", "faction"]) || exact(w, ["place", "league", "quest", "mechitem"]) || people.find(n => isPerson(n) && n.name.split(", ")[0].replace(/^The /, "") === w.split(", ")[0].replace(/^The /, "")); if (!b) throw new Error("who drops it: " + boss); link(b, exact(i, ["unique"]), 3, "drops", "is dropped by", g); }
+}
 // Places: who you meet in a town, who you fight in an area, what it leads to, and the game's line for it
 const placesOf = (g, k) => JSON.parse(readFileSync(new URL(`raw/poedb${g}-${k}.json`, import.meta.url), "utf8")), everywhere = new Set(["1", "2"].flatMap(g => [...placesOf(g, "areas"), ...placesOf(g, "maps")].map(a => a.name)));
 const twins = new Set([...everywhere].filter(w => /^The /.test(w) && everywhere.has(w.slice(4))));      // The Crypt in the story and Crypt, a map, are two places
@@ -213,13 +218,17 @@ for (const g of ["1", "2"]) {
 }
 for (const row of readFileSync(new URL("league-things.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
-  const [name, g, all, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster", "beast"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place"], to = exact(name, ["league"]);
+  const [name, g, listed, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster", "beast", "class"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place", "base", "viscera", "skill"], to = exact(name, ["league"]);
   if (!to) throw new Error("no league " + name);
-  for (const w of all.split("; ")) {
-    let n = exact(w, FOLK_CATS) || exact(w, THING_CATS); const e = !n && entries.filter(e => e.name === w && (e.game === "b" || e.game === g)).find(e => [...FOLK_CATS, ...THING_CATS].includes(e.cat));
+  for (const w0 of listed.split("; ")) {
+    // Of this league's own game first: PoE2 has a rune called Amanamu's Gaze and PoE1 a unique. "mechanic:" says which of two is meant
+    const [, only, w] = /^(?:([a-z]+):)?(.*)$/.exec(w0), cats = only ? [only] : [...FOLK_CATS, ...THING_CATS], here = n => n.game === "b" || n.game === g, among = l => cats.map(c => l.find(n => n.cat === c)).find(Boolean), all = (named.get(w.toLowerCase()) || []).filter(n => cats.includes(n.cat));
+    let n = all.find(n => n.cat === "faction") || among(all.filter(here)); if (n && !here(n)) n.game = "b";      // a group is the same one in both games
+    const e = !n && among(entries.filter(e => e.name === w && here(e)));
     if (e) { nodes.push(n = { name: w, cat: e.cat, game: e.game }); call(w, n); }
+    if (!n && (n = among(all))) n.game = "b";      // filed under the other game only, but this league has it too
     if (!n) throw new Error("no " + w);
-    const folk = FOLK_CATS.includes(n.cat), thing = ["unique", "mechitem", "currency", "socket"].includes(n.cat);
+    const folk = FOLK_CATS.includes(n.cat), thing = ["unique", "mechitem", "currency", "socket", "base", "viscera", "skill"].includes(n.cat);
     link(n, to, ab === "came out with" ? CAME : IN, ab || (folk ? "appears in" : thing ? "comes from" : "is part of"), ba || (folk ? "is where you meet" : "is where you find"), g);
   }
 }
@@ -271,6 +280,10 @@ const USED = 19, PASSIVE = 21, RECIPE = 22;
   made(["Shipping", "mechanic"], "sails to", "is a port for", "Riben Fell; Ngakanu; Pondium; Te Onui; Moti Aro; Kalguur"); made(["Shipping", "mechanic"], "can bring back", "can come from", "Cadigan's Authority; Ynda's Stand; Tawhoa's Felling; Kaom's Command"); made(["Shipping", "mechanic"], "carries", "is shipped by", "Thaumaturgic Dust; Smelted Bars");
   for (const w of ["Weapon", "Armour", "Jewellery"]) made([w + " Recombinator", "mechitem"], "first came with", "is where you first find", "Sentinel", IN); made(["Recombinator", "mechanic"], "does the work of", "came back as", "Weapon Recombinator; Armour Recombinator; Jewellery Recombinator");
   for (const w of ["Smelting", "Runesmithing", "Disenchanting", "Farming", "Shipping", "Recombinator", "Recruitment", "Currency Exchange"]) made([w, "mechanic"], "is found in", "is where you find", "Kingsmarch", IN);
+  // The mercenaries of Trarthus: whose house each one is from, and the skill only that one gives up
+  for (const [house, l] of [["House Keita", "Earthshaker; Eruptor; Ripper; Smoulderstrike; Striker; Cardinal; Fallen Reverend; Flaming Charlatan; Storming Zealot; Warpriest; Winter Deacon; Chaplain of the Well"], ["House Cyaxan", "Flamequiver; Manyshot; Sniper; Thunderquiver; Toxicologist; Cruel Mistress; Flamehand; Frosthand; Reanimator; Stormhand; Withertouch"], ["House Azadi", "Bastion; Bloodletter; Combatant; Shattersword; Swiftblade; Bladebitter; Bladecaster; Blade Ambusher; Frost Ambusher; Shock Ambusher; Mysterious Diver"], ["House Bardiya", "Kineticist; Sanguimancer"]]) for (const w of l.split("; ")) link(add(w, "monster"), get(house, ["faction"]), IN, "is a mercenary of", "hires out", "1");
+  for (const [w, who] of [["Chain Hook", "Ripper"], ["Heavy Strike", "Winter Deacon"], ["Sunder", "Earthshaker"], ["Bladefall", "Bladecaster"], ["Blast Rain", "Flamequiver"], ["Siege Ballista", "Sniper"], ["Spectral Helix", "Blade Ambusher"], ["Spectral Shield Throw", "Bastion"], ["Spectral Throw", "Blade Ambusher"], ["Dark Bargain", "Cruel Mistress"], ["Storm Call", "Sanguimancer"], ["Wave of Conviction", "Flaming Charlatan"]]) link(add(w + " of Trarthus", "skill"), add(who, "monster"), 3, "is won from", "gives up", "1");
+  link(add("Mysterious Diver", "monster"), get("The Fathomless Depths", ["place"]), IN, "is met in", "is where you meet", "1");
   // What a passive is anointed with, as GGG's trees list it: three oils in PoE1, three emotions in PoE2
   for (const g of ["1", "2"]) {
     const t = JSON.parse(readFileSync(new URL(`raw/ggg${g}-tree.json`, import.meta.url), "utf8")), all = Object.values(g === "2" ? readTree2(t).nodes : t.nodes), here = entries.filter(e => e.game === "b" || e.game === g), of = new Map(here.filter(e => e.cat === "currency").map(e => [e.name.replace(/ /g, ""), e.name])), had = new Set(), lost = [];

@@ -15,6 +15,13 @@ for (const [n, c, cls, v, want] of [["Izaro", "boss", "Scion", "1", "Eternal Emp
 for (const [n, c, cls, v, not] of [["Chaos Recipe", "mechanic", "Trickster", "1", "Chaos"], ["Chaos Recipe", "mechanic", "Occultist", "1", "Chaos"], ["Pain Attunement", "keystone", "Duelist", "1", "Dexterity"]]) if (new RegExp("^" + not + "$", "i").test(tie(n, c, cls, v))) bad.push(n + " to " + cls + " by " + not);
 // Newts and starfish are life regeneration, which neither of these has
 for (const n of ["Headhunter", "Svalinn"]) for (const m of g.around(find(n, "unique").id, "1")) for (const w of m.n) if (/^(?:Newt|Hydra|Starfish)$/.test(w)) bad.push(w + " on " + n);
+// Who drops what and who came with which league, on the graph. A guess by the first word once gave the Incarnation of Fear's drops to the Uber Elder, and PoE1's Mercenaries' to PoE2's Mercenary
+{
+  require("../graph/data.js"); const G = window.NOE_GRAPH, name = i => G.nodes[i][0], kind = i => G.cats[G.nodes[i][1]][0], tied = (a, b, type) => G.links.some(l => l[2] === type && [name(l[0]), name(l[1])].sort().join() === [a, b].sort().join());
+  for (const [a, b, type] of [["Wing of the Wyvern", "Incarnation of Fear", 3], ["Nebulis", "Synthete Nightmare", 3], ["Original Sin", "The Original Scripture", 3], ["Drakhaina, Sentinel of the Sands", "Crucible", 15], ["Mysterious Diver", "Curse of the Allflame", 15], ["Luminary", "Mercenaries of Trarthus", 15], ["Raok, the Bloodthirsty", "Dawn of the Hunt", 15], ["Demon Harpy", "Scourge", 15]]) if (!tied(a, b, type)) bad.push(a + " is not tied to " + b);
+  for (const [a, b] of [["Wing of the Wyvern", "Uber Elder"], ["Vivinsect", "Prosthetic Research"], ["Drillneck", "Atziri's Pride"]]) if (tied(a, b, 3)) bad.push(b + " drops " + a);
+  for (const l of G.links) if (l[2] === 3 && (kind(l[0]) === "Class" || kind(l[1]) === "Class")) bad.push("a class drops something: " + name(l[0]) + ", " + name(l[1]));
+}
 // A corruption says what it did, and only what it can do in that game
 const T0 = Date.now(); let n = 0, buffs = 0;
 while (Date.now() - T0 < 12000) {

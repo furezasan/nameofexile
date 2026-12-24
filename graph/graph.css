@@ -159,4 +159,3 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
   .more .btn { flex: 1; }
   .graph .tabs button { padding-inline: 11px; }
 }
-@media (prefers-reduced-motion: reduce) { .thread > *, .step { animation: none; } }

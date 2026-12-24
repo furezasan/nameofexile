@@ -3,6 +3,70 @@
 // The order of the sections is the order in js/data.game.js.
 
 # mechanic
+1 House @Keita {oath} | Trarthan house of mercenaries
+1 House @Cyaxan {oath} | Trarthan house of mercenaries
+1 House @Azadi {oath} | Trarthan house of mercenaries
+1 House @Bardiya {oath} | Trarthan house of mercenaries
+1 Reflection of Flame {mirror} | Lake of Kalandra
+1 Reflection of Frost {mirror} | Lake of Kalandra
+1 Reflection of the Storm {mirror} | Lake of Kalandra
+1 Reflection of Brutality {mirror} | Lake of Kalandra
+1 Reflection of Chaos {mirror} | Lake of Kalandra
+1 Reflection of Torment {mirror} | Lake of Kalandra
+1 Reflection of Possession {mirror} | Lake of Kalandra
+1 Reflection of Guilt {mirror} | Lake of Kalandra
+1 Reflection of Ambush {mirror} | Lake of Kalandra
+1 Reflection of Entrapment {mirror} | Lake of Kalandra
+1 Reflection of the Trove {mirror} | Lake of Kalandra
+1 Reflection of Domination {mirror} | Lake of Kalandra
+1 Reflection of Occultism {mirror} | Lake of Kalandra
+1 Reflection of Perverted Faith {mirror} | Lake of Kalandra
+1 Reflection of Essence {mirror} | Lake of Kalandra
+1 Reflection of Imprisonment {mirror} | Lake of Kalandra
+1 Reflection of Thralldom {mirror} | Lake of Kalandra
+1 Reflection of Breach {mirror} | Lake of Kalandra
+1 Reflection of the Dream {mirror} | Lake of Kalandra
+1 Reflection of the Breachlord {mirror} | Lake of Kalandra
+1 Reflection of Legion {mirror} | Lake of Kalandra
+1 Reflection of Stasis {mirror} | Lake of Kalandra
+1 Reflection of the Monolith {mirror} | Lake of Kalandra
+1 Reflection of the Harbingers {mirror} | Lake of Kalandra
+1 Reflection of Fractured Dimensions {mirror} | Lake of Kalandra
+1 Reflection of Phaaryl {mirror} | Lake of Kalandra
+1 Reflection of Delve {mirror} | Lake of Kalandra
+1 Reflection of Sulphite {mirror} | Lake of Kalandra
+1 Reflection of Azurite {mirror} | Lake of Kalandra
+1 Reflection of Demonfire {mirror} | Lake of Kalandra
+1 Reflection of Delirium {mirror} | Lake of Kalandra
+1 Reflection of Paradise {mirror} | Lake of Kalandra
+1 Reflection of Angling {mirror} | Lake of Kalandra
+1 Reflection of Kalandra {mirror} | Lake of Kalandra
+1 Reflection of Conflict {mirror} | Lake of Kalandra
+1 Reflection of Power {mirror} | Lake of Kalandra
+1 Reflection of Tyranny {mirror} | Lake of Kalandra
+1 Reflection of Catalysis {mirror} | Lake of Kalandra
+1 Reflection of Experimentation {mirror} | Lake of Kalandra
+1 Crucible Forge {forge} | Crucible
+1 Bearers of the Guardian {blood} | Bloodlines
+1 Corrupted Bloodline {blood} | Bloodlines
+1 Flame Bearers {blood} | Bloodlines
+1 Frost Bearers {blood} | Bloodlines
+1 Storm Bearers {blood} | Bloodlines
+1 Flaring Pulseblood {blood} | Bloodlines
+1 Rime Pulseblood {blood} | Bloodlines
+1 Static Pulseblood {blood} | Bloodlines
+1 Keepers of the Trove {blood} | Bloodlines
+1 Legacy of Vigour {blood} | Bloodlines
+1 Legacy of Zeal {blood} | Bloodlines
+1 Living Blood {blood} | Bloodlines
+1 Mark of Cannibalism {blood} | Bloodlines
+1 Order of the Frozen Sky {blood} | Bloodlines
+1 Shared Boon {blood} | Bloodlines
+1 Union of Souls {blood} | Bloodlines
+1 Bond of Chaos {blood} | Bloodlines
+1 Cult of the Elements {blood} | Bloodlines
+1 Necrovigil {blood} | Bloodlines
+1 Phylacteral Link {blood} | Bloodlines
 1 Ore Deposit {forge,kalguur} | Settlers of Kalguur
 1 Lost Shipment {sea,wealth} | Settlers of Kalguur
 1 Crimson Iron Ore {forge,blood} | Settlers of Kalguur
@@ -1276,6 +1340,11 @@ b Xoph's Blood <bleed,amulet,aura>
 1 Zana's Ingenuity <ring,leech,shock,charge>
 
 # currency
+2 Exotic Coinage {kalguur} | Expedition
+2 Broken Circle Artifact {kalguur} | Expedition
+2 Black Scythe Artifact {kalguur} | Expedition
+2 Order Artifact {kalguur} | Expedition
+2 Sun Artifact {kalguur} | Expedition
 2 Crimson Copper {blood} | Conquerors of Wraeclast
 2 Crimson Leather {blood} | Conquerors of Wraeclast
 2 Crimson Silver {blood} | Conquerors of Wraeclast
@@ -1313,6 +1382,35 @@ b Shaper of Storms [sorceress,witch] {lightning,void} <storm,shock> | Hits alway
 # keystone
 
 # boss
+1 Effulgent Blightworm {nature} | Blight
+2 @Taua, the Ruthless {karui} | Rogue Exile
+2 @Raok, the Bloodthirsty {karui,blood} | Rogue Exile
+2 @Bronnach, the Manhunter {hunt} | Rogue Exile
+2 @Adrienne, the Malignant Rose {poison} | Rogue Exile
+2 @Vasa, of the Death Akhara {death} | Rogue Exile
+2 @Ciara, the Curse Weaver {curse} | Rogue Exile
+2 @Nyassa, the Flaming Hand {fire} | Rogue Exile
+2 @Hesperia, the Arcane Tempest {lightning} | Rogue Exile
+2 @Ulfred, the Afflicted | Rogue Exile
+2 @Drusian, the Artillerist | Rogue Exile
+2 @Sondar, the Stormbinder {wind} | Rogue Exile
+2 @Doran, the Deft | Rogue Exile
+1 The Last to Die | Scourge
+1 Autonomir, Reaver of Drones | Crucible
+1 Exodos, the Lich Hunter | Crucible
+1 Agnosia, Arbiter of the Hollow | Crucible
+1 Lakhos, Champion of the Fissure | Crucible
+1 Khroma, Warden of the Vents | Crucible
+1 Therion, Beast of the Caverns | Crucible
+1 Ikhnos, Crusher of Abysses | Crucible
+1 Ataxia, Forged in the Fissure | Crucible
+1 Ankhona, Runner of the Hollow | Crucible
+1 Metallon, Banisher of Darkness | Crucible
+1 Drakhaina, Sentinel of the Sands | Crucible
+1 Knepha, Crawler of the Caverns | Crucible
+1 The Incarnation of Agony | Affliction
+1 Witch of the Woods | Affliction
+1 Blackhowl, Prime Stalker | Delve
 1 @Ridan, @Afarud Commander | Mirage
 1 @Rukh, of the @Afarud | Mirage
 1 @Batoor, of the @Afarud | Mirage
@@ -1788,6 +1886,17 @@ b The King in the Mists
 1 Zacharie Desmarais | Anarchy
 
 # mechitem
+1 The Original Scripture {holy} | Sanctum
+1 Blood Crucible {blood} | Scourge
+1 Dream Furnace {blood} | Scourge
+1 Viscera Cauldron {blood} | Scourge
+1 Metamorph Brain | Metamorph
+1 Metamorph Eye | Metamorph
+1 Metamorph Heart | Metamorph
+1 Metamorph Liver | Metamorph
+1 Metamorph Lung | Metamorph
+2 Omen of Refreshment {fate} | Ritual
+2 Omen of Amelioration {fate} | Ritual
 1 Gold {wealth} | Settlers of Kalguur
 2 Venom Draught {poison} | Venom Crypts
 2 Torn Map Piece {pirate} | Forgotten Bounty
@@ -5498,6 +5607,138 @@ b Vaal Greaves
 2 Idol of Estazunti
 
 # monster
+1 Earthshaker | Hireable mercenary
+1 Eruptor | Hireable mercenary
+1 Ripper | Hireable mercenary
+1 Smoulderstrike | Hireable mercenary
+1 Striker | Hireable mercenary
+1 Cardinal | Hireable mercenary
+1 Fallen Reverend | Hireable mercenary
+1 Flaming Charlatan | Hireable mercenary
+1 Storming Zealot | Hireable mercenary
+1 Warpriest | Hireable mercenary
+1 Winter Deacon | Hireable mercenary
+1 Chaplain of the Well | Hireable mercenary
+1 Flamequiver | Hireable mercenary
+1 Manyshot | Hireable mercenary
+1 Sniper | Hireable mercenary
+1 Thunderquiver | Hireable mercenary
+1 Toxicologist | Hireable mercenary
+1 Cruel Mistress | Hireable mercenary
+1 Flamehand | Hireable mercenary
+1 Frosthand | Hireable mercenary
+1 Stormhand | Hireable mercenary
+1 Withertouch | Hireable mercenary
+1 Bastion | Hireable mercenary
+1 Bloodletter | Hireable mercenary
+1 Combatant | Hireable mercenary
+1 Shattersword | Hireable mercenary
+1 Swiftblade | Hireable mercenary
+1 Bladebitter | Hireable mercenary
+1 Bladecaster | Hireable mercenary
+1 Blade Ambusher | Hireable mercenary
+1 Frost Ambusher | Hireable mercenary
+1 Shock Ambusher | Hireable mercenary
+1 Mysterious Diver | Hireable mercenary
+1 Kineticist | Hireable mercenary
+1 Sanguimancer | Hireable mercenary
+1 Effigy of the Wilderness {mirror} | Lake of Kalandra
+1 Effigy of the Imperium {mirror} | Lake of Kalandra
+1 Effigy of the Lunar Warrior {mirror} | Lake of Kalandra
+1 Effigy of Barbarism {mirror} | Lake of Kalandra
+1 Effigy of Ire {mirror} | Lake of Kalandra
+1 Effigy of Whirling Undeath {mirror} | Lake of Kalandra
+1 Effigy of Death {mirror} | Lake of Kalandra
+1 Effigy of the Wretched {mirror} | Lake of Kalandra
+1 Effigy of Peril {mirror} | Lake of Kalandra
+1 Effigy of Revulsion {mirror} | Lake of Kalandra
+1 Effigy of the Buccaneer {mirror} | Lake of Kalandra
+1 Effigy of Artifice {mirror} | Lake of Kalandra
+1 Effigy of the Chieftain {mirror} | Lake of Kalandra
+1 Effigy of Vulcanism {mirror} | Lake of Kalandra
+1 Effigy of Constriction {mirror} | Lake of Kalandra
+1 Effigy of the Devourer {mirror} | Lake of Kalandra
+1 Effigy of Ensnarement {mirror} | Lake of Kalandra
+1 Effigy of Iridescence {mirror} | Lake of Kalandra
+1 Effigy of the Depths {mirror} | Lake of Kalandra
+1 Effigy of Wintry Undeath {mirror} | Lake of Kalandra
+1 Effigy of Virulent Undeath {mirror} | Lake of Kalandra
+1 Effigy of Fiery Undeath {mirror} | Lake of Kalandra
+1 Effigy of Menace {mirror} | Lake of Kalandra
+1 Effigy of Venom {mirror} | Lake of Kalandra
+1 Effigy of the Slavemaster {mirror} | Lake of Kalandra
+1 Forged Elemental {forge} | Crucible
+1 Forged Orb Elemental {forge} | Crucible
+1 Forged Titan Snake {forge} | Crucible
+1 Forged Devourer {forge} | Crucible
+1 Tattooed Tuatara {karui} | Ancestor
+1 Honoured Warrior {karui} | Ancestor
+1 Troll Shaman {nature} | Affliction
+1 Shamanic Vine {nature} | Affliction
+1 Wildwood Abomination {nature} | Affliction
+1 Giant Ugly Toad {nature} | Affliction
+1 Fractal Suppressor {memory} | Synthesis
+1 Fractal Watcher {memory} | Synthesis
+1 Fractal Pelter {memory} | Synthesis
+1 Fractal Perforator {memory} | Synthesis
+1 Fractal Gargantuan {memory} | Synthesis
+1 Fractal Titan {memory} | Synthesis
+1 Fractal Giant {memory} | Synthesis
+1 Fractal Golem {memory} | Synthesis
+1 Synthete Masterpiece {memory} | Synthesis
+1 Synthete Nightmare {memory} | Synthesis
+1 Undying Acolyte {memory} | Synthesis
+1 Undying Student {memory} | Synthesis
+1 Forgotten Sinner {memory} | Synthesis
+1 Forgotten Phantasm {memory} | Synthesis
+1 Forgotten Rattler {memory} | Synthesis
+1 Forgotten Wraith {memory} | Synthesis
+1 Skulking Wretch | Sanctum
+1 Greater Wraith | Sanctum
+1 Crimson Archbishop | Sanctum
+1 Crimson Priest | Sanctum
+1 Colossal Lithomancer | Sanctum
+1 Aureate Guardian | Sanctum
+1 Ossified Gargoyle | Sanctum
+1 Aureate Gargoyle | Sanctum
+1 Azure Wraith | Sanctum
+1 Harrowed Wraith | Sanctum
+1 Deathly Archmage | Sanctum
+1 Azure Assassin | Sanctum
+1 Obsidian Sentinel | Sanctum
+1 Entombing Warden | Sanctum
+1 Undying Archmage | Sanctum
+1 Deadly Bladedancer | Sanctum
+1 Crimson Archmage | Sanctum
+1 Masked Combatant | Sanctum
+1 Pulsing Heart {chaos} | Ultimatum
+1 Heart Eater {chaos} | Ultimatum
+1 Chaos Disciple {chaos} | Ultimatum
+1 Harmonised Locus {chaos} | Ultimatum
+1 Flesh of Bameth {dark} | Delve
+1 Blood of Haast {dark} | Delve
+1 Eye of Tzteosh {dark} | Delve
+1 Hand of Na'em {dark} | Delve
+1 Worshipper of Bameth {dark} | Delve
+1 Hound of Tzteosh {dark} | Delve
+1 Servant of Haast {dark} | Delve
+1 Mouth of Ephij {dark} | Delve
+1 Fanatic of Ephij {dark} | Delve
+1 Disciple of Haast {dark} | Delve
+1 Zealot of Tzteosh {dark} | Delve
+1 Living Azurite {dark} | Delve
+1 Lion of the Tunnels {dark} | Delve
+1 Priest of the Blood Covenant {dark} | Delve
+1 Unwilling Thrall {forge} | Heist
+1 Oscillotron {forge} | Heist
+1 Labra-tomaton {forge} | Heist
+1 Labora-dor {forge} | Heist
+1 Lab Rat {forge} | Heist
+1 Clockwork Sentry {forge} | Heist
+1 Head Enforcer {forge} | Heist
+1 Stalker Sentinel {forge} | Sentinel
+1 Pandemonium Sentinel {forge} | Sentinel
+1 Apex Sentinel {forge} | Sentinel
 1 Corrupted Growth | Settlers of Kalguur
 1 Tormented Deserter {spirit} | Mirage
 1 Rotheld Warden {undead} | Mirage

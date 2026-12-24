@@ -44,7 +44,9 @@
   let game = 0, me = null, end = null, turn = 0, trail = [];
   const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" || o.type === CAME && o.to.kind === "League" && o.to.game ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
-  const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b));
+  // In a list of one sort, whoever has a name of their own comes before the monsters, and a league's people and drops before the body parts
+  const plenty = o => (o.to.kind === "Monster" || o.to.kind === "Viscera" ? 1 : 0);
+  const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b) || plenty(a) - plenty(b));
   // A place or base of both games: which game each one is from
   const mixed = (n, type) => [1, 2].every(g => n.out.some(o => o.type === type && o.game === g)), from = (o, n) => (!game && o.game && [MEET, NEXT, BASE].includes(o.type) && mixed(n, o.type) ? " (" + GAMES[o.game] + ")" : "");
   const caption = (o, n) => o.done.replace(/^(is|are|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
@@ -251,7 +253,8 @@
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     map.style.filter = shade > 0.01 ? `blur(${(shade * 5).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
-    const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
+    const tied = s => s.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean), near = chosen ? new Set(tied(chosen)) : null, next = new Set(over ? [...near].flatMap(tied) : []),      // pointing at a dot: what it is tied to stays bright, and what comes after that is a hint
+       hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
@@ -269,13 +272,14 @@
       const [a, b, c, d, e, f] = bend(l), fade = g.createLinearGradient(a, b, e, f), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.25, t + "50"); fade.addColorStop(0.75, t + "50"); fade.addColorStop(1, t);
       g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); g.stroke();
     }
+    if (over) for (const l of lit) if (l.a !== chosen && l.b !== chosen && (near.has(l.a) || near.has(l.b))) strokes([l], 0.5, 1, (near.has(l.a) ? l.b : l.a).n.colour);      // the way to each dot of the hint
     if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) strokes([l], 0.95, 1.6, (l.a === chosen ? l.b : l.a).n.colour);
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
     for (const s of spots) {
       if (hidden && hidden.has(s)) continue;
       const x = px(s), y = py(s); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
-      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? 0.25 : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen ? 2 : 0); g.fillStyle = s.n.colour;
+      const a = (!on(s) ? 0.1 : !near || s === chosen || near.has(s) ? 1 : next.has(s) ? 0.5 : 0.25) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen ? 2 : 0); g.fillStyle = s.n.colour;
       // Out of focus, a dot opens into a disc of light, as in a photo
       if (wideOpen > 0.1) { const R = r + wideOpen * (0.5 + (s.rank * 7 % 10) / 10), f = a / light * thin; g.globalAlpha = f * 0.1 * shade; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill(); g.globalAlpha = f * 0.15 * shade; g.lineWidth = 2; g.strokeStyle = s.n.colour; g.stroke(); }
       if (s.rank < 90 || s === chosen) { g.globalAlpha = a * 0.14; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.3); g.fill(); }
