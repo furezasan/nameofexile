@@ -1,0 +1,56 @@
+# Name of Exile
+
+A character name generator for Path of Exile 1 and 2: **[nameofexile.com](https://nameofexile.com)**
+
+Pick a game, a class and anything the name must include, such as a skill, unique, boss or league. It rolls names like `BreachedWhale`, `RiteResto` and `BaitedByHexBlast`, and says where each word comes from. If you don't like a name, reroll it, or Vaal it and hope.
+
+It's a static site in plain HTML, CSS and JavaScript. There is no framework, no server code and nothing to install.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```sh
+node tools/build-generator.mjs
+npx http-server -p 5173 -c-1 .
+```
+
+Then open <http://localhost:5173>.
+
+The first command makes `js/generator.js`, and the page doesn't work without it. Run it again after changing anything in `src/generator/`. Any other local web server will do in place of `http-server`.
+
+## Test it
+
+```sh
+node tests/run.mjs                # everything: about five minutes on a fast computer
+node tests/run.mjs rush blocked   # only these
+```
+
+Names are random, so a check can now and then miss by chance. Add `--twice` to run whatever fails once more.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `js/data.js` | Words written by hand: items, bosses, leagues, player terms. The format is explained at the top |
+| `js/themes.js` | Themes, related words, short forms and slang |
+| `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
+| `src/generator/shared/` | Patterns and word lists |
+| `src/generator/making/` | How a name is made, step by step |
+| `js/app.js`, `index.html`, `css/` | The page |
+| `tests/` | The checks. `tests/run.mjs` runs them |
+| `tools/` | Scripts that download game data and build the site |
+
+The numbered files in `src/generator/` are joined in order into one program, so any of them can use what another one has.
+
+`node tools/build-site.mjs` puts the finished site in `dist/`.
+
+## Contributing
+
+Bad names, wrong game info and missing words are the most useful things to report. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits
+
+Game data comes from Path of Building, RePoE, poedb.tw, poe2db.tw and the community wikis. The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
+
+This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names and its text belong to Grinding Gear Games.

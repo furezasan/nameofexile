@@ -1,0 +1,33 @@
+name: Wrong game info
+description: A word credited to the wrong item, class, mechanic or game
+title: "Wrong info: "
+labels: ["game info"]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Path of Exile 1
+        - Path of Exile 2
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does the site say?
+      placeholder: "Fossils from Breach League"
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can we check it?
+      description: A link to patch notes or poedb helps, or just say you've seen it in game.

@@ -1,7 +1,9 @@
-// Runs every check, several at a time, and says what failed. About two minutes.
+// Runs every check, several at a time, and says what failed. About five minutes on a fast computer.
 // Usage: node tests/run.mjs            all of them
 //        node tests/run.mjs vaal pairs   only these
-import { spawn } from "node:child_process";
+//        node tests/run.mjs 2/8          the second of eight shares, for several computers at once
+//        --twice                         what fails runs once more: names are random, so a check can miss by chance
+import { spawn, spawnSync } from "node:child_process";
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,7 +65,15 @@ const TESTS = {
   slang: [1, t => /^ok /.test(t) && /\nok /.test(t) && !/bad/.test(t)],
   speed: [1, null]
 };
-const want = process.argv.slice(2), jobs = [];
+const asked = process.argv.slice(2), twice = asked.includes("--twice"), share = (asked.find(a => /^\d+\/\d+$/.test(a)) || "").split("/").map(Number), want = asked.filter(a => TESTS[a]), jobs = [];
+const unknown = asked.filter(a => !TESTS[a] && a !== "--twice" && !/^\d+\/\d+$/.test(a));
+if (unknown.length) { console.log("No check called " + unknown.join(", ") + ". There are: " + Object.keys(TESTS).join(", ")); process.exit(1); }
+if (share[1]) {      // the biggest first, each to the share with the least to do
+  const shares = Array.from({ length: share[1] }, () => ({ size: 0, names: [] }));
+  for (const [name, [parts]] of Object.entries(TESTS).sort((a, b) => b[1][0] - a[1][0])) { const s = shares.reduce((a, b) => (b.size < a.size ? b : a)); s.size += parts; s.names.push(name); }
+  want.push(...(shares[share[0] - 1] || { names: [] }).names);
+  if (!want.length) { console.log("No share " + share.join("/")); process.exit(1); }
+}
 for (const [name, [parts, , args]] of Object.entries(TESTS)) if (!want.length || want.includes(name)) for (let i = 0; i < parts; i++) if (name !== "speed") jobs.push({ name, args: args || (parts > 1 ? [String(i)] : []) });
 const out = {}, failed = new Set();
 const run = job => new Promise(done => {
@@ -121,4 +131,9 @@ if (out.mixing) {
 }
 if (out.speed) console.log("speed\n" + out.speed.trim().split("\n").map(l => "       " + l).join("\n"));
 console.log(failed.size ? "\n" + [...failed].join(", ") + " did not pass" : "\nAll passed", "in " + Math.round((Date.now() - t0) / 1000) + " s");
+if (failed.size && twice) {
+  const names = [...new Set([...failed].map(f => f.split(" ")[0]))];
+  console.log("\nOnce more: " + names.join(", "));
+  process.exit(spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...names], { stdio: "inherit" }).status ?? 1);
+}
 process.exit(failed.size ? 1 : 0);

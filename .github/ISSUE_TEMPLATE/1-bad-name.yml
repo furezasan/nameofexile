@@ -1,0 +1,33 @@
+name: Bad name
+description: A name that reads broken, or shouldn't be allowed
+title: "Bad name: "
+labels: ["bad name"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: The name
+      placeholder: TheKitavaTheRush
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong with it?
+      options:
+        - It reads broken
+        - It's offensive
+        - It names a real person
+        - A word is repeated
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: link
+    attributes:
+      label: Link, or what you had picked
+      description: The site can copy a link to a name. If you don't have one, list the game, class, tone and anything in "Must include".
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?

@@ -1,0 +1,32 @@
+name: Missing word
+description: Something from the game, or something players say, that isn't in the search
+title: "Missing: "
+labels: ["missing word"]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: The word or phrase
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Path of Exile 1
+        - Path of Exile 2
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What is it?
+      description: An item, a boss, slang? Short forms and other names for it help too.
+    validations:
+      required: true
+  - type: textarea
+    id: names
+    attributes:
+      label: Names you'd like to see from it
