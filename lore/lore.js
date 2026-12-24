@@ -10,7 +10,7 @@
   const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
   const N = D.nodes.map(([name, cat, game, pick]) => {
     const [short, ...rest] = name.split(", "), [kind, colour, alive, key] = D.cats[cat];
-    const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [] };
+    const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [], tells: [] };
     // "The Witch slew ...", but Kaom is just Kaom
     n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
     n.pick = pick === undefined ? key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : pick;      // as the generator's links write it
@@ -28,6 +28,7 @@
     const line = l < 0 ? null : D.lines[l];
     N[a].out.push({ to: N[b], type, does: ab, done: ba, game, line });
     N[b].out.push({ to: N[a], type, does: ba, done: ab, game, line });
+    if (line && line[2] >= 0 && line[2] !== a && line[2] !== b && type === PEOPLE) N[line[2]].tells.push({ from: N[a], to: N[b], does: ab, game, line });
   }
 
   let game = 0, me = null, end = null, trail = [];
@@ -35,7 +36,15 @@
   const inGame = o => !game || !o.game || o.game === game;
   const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b));
   const caption = (o, n) => o.done.replace(/^(is|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
-  const quote = o => (o.line ? `<blockquote>${esc(o.line[0])}<cite>${esc(o.line[1])}</cite></blockquote>` : "");
+  // The game's line, with the names in it and the one who says it as links, but not to the page we are on
+  const link = (n, text, here) => (n && n !== here ? `<button type="button" data-go="${n.slug}">${esc(text)}</button>` : esc(text));
+  const quote = (o, here) => {
+    if (!o.line) return "";
+    const [text, by, who, named] = o.line; let s = "", at = 0; for (const [i, len, n] of named) { s += esc(text.slice(at, i)) + link(N[n], text.substr(i, len), here); at = i + len; }
+    return `<blockquote>${s + esc(text.slice(at))}<cite>${link(N[who], by, here)}</cite></blockquote>`;
+  };
+  // What someone says of others: their lines behind ties they are not part of
+  const tells = n => n.tells.filter(inGame);
   const cap = s => s[0].toUpperCase() + s.slice(1);
 
   /* ---------- one name ---------- */
@@ -55,7 +64,8 @@
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
-      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o)}</li>`).join("")}</ul>` : ""; }).join("");
+      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+      (tells(n).length ? `<h2 class="label">Tells Of</h2><ul>${tells(n).map(o => `<li><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(o.does)} ${esc(o.to.said)}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : "");
     $("told").scrollTop = 0;
     document.title = n.short + ": Knowledge Graph";
     cast = newCast(n, P, was);

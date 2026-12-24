@@ -11,6 +11,8 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
   if (type < 3 && !D.lines[l]) bad.push("no line: " + name(a) + ", " + name(b));
   if (![0, 1, 2].includes(game)) bad.push("no game: " + name(a));
 }
+const helena = D.lines.find(l => l[1] === "Helena"); if (!helena || name(helena[2]) !== "Helena") bad.push("Helena's lines do not lead to her");
+for (const [text, , , named] of D.lines) for (const [i, len, n] of named) if (!D.nodes[n] || !name(n).split(/[ ,]+/).some(w => text.substr(i, len).split(" ").includes(w))) bad.push("a wrong link: " + text.substr(i, len));
 for (const [text, by] of D.lines) if (!text || !by || /[<>{}]|\bDNT\b|undefined/.test(text + by)) bad.push("untidy line: " + text.slice(0, 50));
 const joined = (a, b, how) => D.links.some(l => ((name(l[0]) === name(find(a)) && name(l[1]) === name(find(b)) && l[3] === how) || (name(l[1]) === name(find(a)) && name(l[0]) === name(find(b)) && l[4] === how)));
 for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", "Kaom"], ["Zana", "is the daughter of", "Valdo"], ["The Coven Queen", "leads", "The Covenites"], ["Mora", "is", "The Coven Queen"], ["Sin", "is the brother of", "Innocence"], ["Hinekora", "imprisoned", "Kitava"], ["Headhunter", "names", "Kaom"]]) if (!joined(a, b, how)) bad.push([a, how, b].join(" "));

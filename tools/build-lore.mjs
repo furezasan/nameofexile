@@ -133,6 +133,20 @@ const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = n
 const pick = n => (n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+// Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it
+{
+  const many = shown.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
+  const best = (map, k, i) => { const j = map.get(k); if (j === undefined || many[i] > many[j]) map.set(k, i); };
+  const TITLES = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
+  shown.forEach((n, i) => {
+    if (!isPerson(n) && n.cat !== "faction") return;
+    const short = n.name.split(", ")[0]; best(whole, short, i); if (/^The /.test(short)) { best(whole, "the" + short.slice(3), i); if (short.length > 9) best(whole, short.slice(4), i); }
+    if (isPerson(n)) for (const w of short.split(" ")) if (w.length > 3 && /^[A-Z]/.test(w) && !TITLES.test(w)) { if (!byWord.has(w)) byWord.set(w, new Set()); byWord.get(w).add(short); }
+  });
+  for (const [w, l] of byWord) if (l.size === 1 && !whole.has(w)) whole.set(w, whole.get([...l][0]));
+  const NOT = /^(Fidelity|Chaos|Decay|Tangle)$/, keys = [...whole.keys()].filter(k => !NOT.test(k)).sort((a, b) => b.length - a.length), rx = new RegExp("\\b(" + keys.map(k => k.replace(/[^\w ']/g, "\\$&")).join("|") + ")\\b", "g");
+  for (const l of data.lines) { const by = whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? shown.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
+}
 data.map = layOut(data.nodes, data.links, i => data.cats[data.nodes[i][1]][3] === "class");
 writeFileSync(new URL("lore/data.js", root), "// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_LORE_MAP = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });
