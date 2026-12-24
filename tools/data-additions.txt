@@ -980,6 +980,118 @@ b Large Strongbox | Strongbox
 1 Voidstone
 1 Threads of Creation
 1 Allflame Ember
+1 Stinging Tempest | Tempest
+1 Scathing Tempest | Tempest
+1 Restorative Tempest | Tempest
+1 Echoing Tempest | Tempest
+1 Divine Tempest | Tempest
+1 Shining Tempest | Tempest
+1 Radiating Tempest | Tempest
+1 Enlarging Tempest | Tempest
+1 Shrinking Tempest | Tempest
+1 Seething Tempest | Tempest
+1 Shivering Tempest | Tempest
+1 Freezing Tempest | Tempest
+1 Galvanizing Tempest | Tempest
+1 Brisk Tempest | Tempest
+1 Shimmering Tempest | Tempest
+1 Quickening Tempest | Tempest
+1 Impure Tempest | Tempest
+1 Obscuring Tempest | Tempest
+1 Ethereal Tempest | Tempest
+1 Devouring Tempest | Tempest
+1 Shielding Tempest | Tempest
+1 Sharding Tempest | Tempest
+1 Veiling Tempest | Tempest
+1 Abyssal Tempest | Tempest
+1 Consuming Tempest | Tempest
+1 Molten Tempest | Tempest
+1 Infernal Tempest | Tempest
+1 Glacial Tempest | Tempest
+1 Arctic Tempest | Tempest
+1 Static Tempest | Tempest
+1 Electrocuting Tempest | Tempest
+1 Ghastly Tempest | Tempest
+1 Morbid Tempest | Tempest
+1 Battering Tempest | Tempest
+1 Crushing Tempest | Tempest
+1 Blasphemous Tempest | Tempest
+1 Corrupting Tempest | Tempest
+1 Transmogrifying Tempest | Tempest
+1 Refining Tempest | Tempest
+1 Energising Tempest | Tempest
+1 Revealing Tempest | Tempest
+1 Poisonous Tempest | Tempest
+1 Arcane Tempest | Tempest
+1 Resisting Tempest | Tempest
+1 Volatile Flameblood | Nemesis
+1 Soul Conduit | Nemesis
+1 Apparition | Nemesis
+1 Fractured | Nemesis
+1 Corrupting Blood | Nemesis
+1 Inner Treasure | Nemesis
+1 Blessing of Elements | Nemesis
+1 Berserk Fury | Nemesis
+1 Bringer of Bones | Nemesis
+1 Proximity Shield | Nemesis
+1 Vile Touch | Nemesis
+1 Bringer of Weakness | Nemesis
+1 Bringer of Fragility | Nemesis
+1 Chronophage | Nemesis
+1 Hexfont | Nemesis
+1 Ancestral Power | Nemesis
+1 Storm Herald | Nemesis
+1 Camouflaged Predator | Nemesis
+1 Vine Snare | Nemesis
+1 Final Gasp | Nemesis
+1 Light Bolt | Nemesis
+1 Inferno Bolt | Nemesis
+1 Lightning Mirage | Nemesis
+1 Snow Bolt | Nemesis
+1 Benevolent Guardian | Nemesis
+1 Toxic | Archnemesis
+1 Chaosweaver | Archnemesis
+1 Frostweaver | Archnemesis
+1 Flameweaver | Archnemesis
+1 Arcane Buffer | Archnemesis
+1 Echoist | Archnemesis
+1 Bonebreaker | Archnemesis
+1 Bloodletter | Archnemesis
+1 Steel-infused | Archnemesis
+1 Gargantuan | Archnemesis
+1 Opulent | Archnemesis
+1 Malediction | Archnemesis
+1 Consecrator | Archnemesis
+1 Frenzied | Archnemesis
+1 Heralding Minions | Archnemesis
+1 Empowering Minions | Archnemesis
+1 Hexer | Archnemesis
+1 Drought Bringer | Archnemesis
+1 Entangler | Archnemesis
+1 Treant Horde | Archnemesis
+1 Frost Strider | Archnemesis
+1 Ice Prison | Archnemesis
+1 Flame Strider | Archnemesis
+1 Corpse Detonator | Archnemesis
+1 Mirror Image | Archnemesis
+1 Storm Strider | Archnemesis
+1 Mana Siphoner | Archnemesis
+1 Corrupter | Archnemesis
+1 Crystal-skinned | Archnemesis
+1 Empowered Elements | Archnemesis
+1 Lunaris-touched | Archnemesis
+1 Solaris-touched | Archnemesis
+1 Arakaali-touched | Archnemesis
+1 Brine King-touched | Archnemesis
+1 Tukohama-touched | Archnemesis
+1 Abberath-touched | Archnemesis
+1 Shakari-touched | Archnemesis
+1 Innocence-touched | Archnemesis
+1 Kitava-touched | Archnemesis
+1 Heralds of the Obelisk | Archnemesis
+1 Spirit Walkers | Archnemesis
+1 Voidspawn of Abaxoth | Archnemesis
+1 Splinterer | Archnemesis
 
 # skill
 1 Goreblossom {blood} <plant> | From Corpse Rose
@@ -1132,6 +1244,11 @@ b Xoph's Blood <bleed,amulet,aura>
 2 Crimson Copper {blood} | Conquerors of Wraeclast
 2 Crimson Leather {blood} | Conquerors of Wraeclast
 2 Crimson Silver {blood} | Conquerors of Wraeclast
+2 Essence of the Sanguar
+2 Bloodbound Essence
+2 Petition Splinter
+2 Runic Splinter
+2 Preserved Vertebrae
 
 # notable
 2 Archon of Chayula [monk] {void} | Skill Archon Chayula
@@ -1546,6 +1663,94 @@ b @Varashta | Mirage
 1 Guardian of the South | The Vinktar Square map boss
 1 Guardian of the West | The Vinktar Square map boss
 b The King in the Mists
+1 Lussi "Rotmother" Roth | Warbands
+1 Musky "Two-Eyes" Grenn | Warbands
+1 Alpha Paradisae | Invasion
+1 Avatar of Pain | Invasion
+1 Balus Stoneskull | Invasion
+1 Bladeback Guardian | Invasion
+1 Bladetooth | Invasion
+1 Blinkflame | Invasion
+1 Blood Morpher | Invasion
+1 Blood Stasis | Invasion
+1 Bluntslag | Invasion
+1 Corpsestitch | Invasion
+1 Corrector Draconides | Invasion
+1 Deathflutter | Invasion
+1 Docere Incarnatis | Invasion
+1 Droolscar | Invasion
+1 Evocata Apocalyptica | Invasion
+1 Genesis Paradisae | Invasion
+1 Ghostram | Invasion
+1 Glassmaul | Invasion
+1 Granitecrush | Invasion
+1 Grath | Invasion
+1 Graveblood | Invasion
+1 Guardian of the Mound | Invasion
+1 Harbinger of Elements | Invasion
+1 Hatespitter | Invasion
+1 Jikeji | Invasion
+1 Judgement Apparatus | Invasion
+1 Junglemare | Invasion
+1 Kall Foxfly | Invasion
+1 Mammothcage | Invasion
+1 Marrowcrush | Invasion
+1 Mirageblast | Invasion
+1 Mother of the Swarm | Invasion
+1 Nighteater | Invasion
+1 Nightsight | Invasion
+1 Pewterfang | Invasion
+1 Rancor | Invasion
+1 Razorleaf | Invasion
+1 Shivershell | Invasion
+1 Spinesnap | Invasion
+1 Stranglecrawl | Invasion
+1 Stranglecreep | Invasion
+1 Strangledrift | Invasion
+1 Tailsinger | Invasion
+1 The Bolt Juggler | Invasion
+1 The Book Burner | Invasion
+1 The Cadaver Bull | Invasion
+1 The Callous Mask | Invasion
+1 The Capricious Mask | Invasion
+1 The Duchess | Invasion
+1 The Firestarter | Invasion
+1 The Furious Mask | Invasion
+1 The Raging Mask | Invasion
+1 The Revenant | Invasion
+1 The Sanguine Wave | Invasion
+1 The Spiritless | Invasion
+1 The Teetering Mask | Invasion
+1 The Walking Waste | Invasion
+1 Wonderwalker | Invasion
+1 Wrigglechaw | Invasion
+1 Ailentia Rac | Anarchy
+1 Ainsley Varrich | Anarchy
+1 Antalie Napora | Anarchy
+1 Antonio Bravadi | Anarchy
+1 Aria Vindicia | Anarchy
+1 Aurelio Voidsinger | Anarchy
+1 Baracus Phraxisanct | Anarchy
+1 Dena Lorenni | Anarchy
+1 Doven Falsetongue | Anarchy
+1 Haki Karukaru | Anarchy
+1 Jarek Irontrap | Anarchy
+1 Kirmes Olli | Anarchy
+1 Lael Furia | Anarchy
+1 Magnus Stonethorn | Anarchy
+1 Mevia | Anarchy
+1 Ohne Trix | Anarchy
+1 Oyra Ona | Anarchy
+1 Sevet Tetherein | Anarchy
+1 Silva Fearsting | Anarchy
+1 Thom Imperial | Anarchy
+1 Tinevin Highdove | Anarchy
+1 Ultima Thule | Anarchy
+1 Ulysses Morvant | Anarchy
+1 Vanth Agiel | Anarchy
+1 Vickas Giantbone | Anarchy
+1 Xandro Blooddrinker | Anarchy
+1 Zacharie Desmarais | Anarchy
 
 # mechitem
 2 Venom Draught {poison} | Venom Crypts
@@ -2273,6 +2478,46 @@ b The King in the Mists
 2 Weathered Crisis Fragment
 b Lavish Wombgift
 b Omen of Resurgence
+1 Breach Leaguestone | Legacy
+1 Perandus Leaguestone | Legacy
+1 Nemesis Leaguestone | Legacy
+1 Ambush Leaguestone | Legacy
+1 Bloodlines Leaguestone | Legacy
+1 Anarchy Leaguestone | Legacy
+1 Beyond Leaguestone | Legacy
+1 Essence Leaguestone | Legacy
+1 Warbands Leaguestone | Legacy
+1 Onslaught Leaguestone | Legacy
+1 Invasion Leaguestone | Legacy
+1 Domination Leaguestone | Legacy
+1 Talisman Leaguestone | Legacy
+1 Rampage Leaguestone | Legacy
+1 Prophecy Leaguestone | Legacy
+1 Torment Leaguestone | Legacy
+1 Tempest Leaguestone | Legacy
+1 Primitive Chaotic Resonator | Delve
+1 Potent Chaotic Resonator | Delve
+1 Powerful Chaotic Resonator | Delve
+1 Prime Chaotic Resonator | Delve
+1 Stone of Passage | Incursion
+1 Flashpowder Keg | Incursion
+2 Makoru's Logbook | Expedition
+2 Vorana's Logbook | Expedition
+2 Uhtred's Logbook | Expedition
+2 Olroth's Logbook | Expedition
+2 Twilight Reliquary Key | Dawn of the Hunt
+2 Xesht's Reliquary Key | Dawn of the Hunt
+2 The Trialmaster's Reliquary Key | Dawn of the Hunt
+2 Ritualistic Reliquary Key | Dawn of the Hunt
+2 Tangmazu's Reliquary Key | Dawn of the Hunt
+2 Olroth's Reliquary Key | Dawn of the Hunt
+2 The Arbiter's Reliquary Key | Dawn of the Hunt
+2 Ritualistic Book of Knowledge | Ritual
+2 Otherworldly Book of Knowledge | Breach
+2 Deranging Book of Knowledge | Delirium
+2 Runic Book of Knowledge | Expedition
+2 Sacred Bloom | Forbidden Rites
+2 The Triskelion Reforged | Runes of Aldur
 
 # card
 1 Hope
@@ -5213,6 +5458,8 @@ b Vaal Greaves
 2 Xipocado's Soul Core of Dominion
 2 Xopec's Soul Core of Power
 2 Zalatl's Soul Core of Insulation
+2 Bat Idol
+2 Idol of Estazunti
 
 # monster
 1 Tormented Deserter {spirit} | Mirage
@@ -5252,6 +5499,16 @@ b Vaal Greaves
 2 Bloodbound Retinue | League troops
 2 Bloodbound Soldier | League troops
 2 Wyvern Bat | League troops
+1 Brinerot Raider | Warbands
+1 Brinerot Soothsayer | Warbands
+1 Brinerot Stormhand | Warbands
+1 Mutewind Hexbinder | Warbands
+1 Mutewind Lynx | Warbands
+1 Mutewind Snow-singer | Warbands
+1 Mutewind Wildrunner | Warbands
+1 Redblade Flamelord | Warbands
+1 Redblade Skullbreaker | Warbands
+1 Redblade Warmonger | Warbands
 
 # place
 b @Kalguur {kalguur,sea} | Home of the Kalguurans

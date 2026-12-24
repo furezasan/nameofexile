@@ -237,7 +237,7 @@
       }
       const attr = e.cat === "base" ? baseAttr.get(game + "|" + e.name) || "" : branchOf(e), circles = e.themes.filter(t => t[0] === "@"), tags = circles.length ? circles : e.themes.filter(t => t[0] === "#");
       // Those that share its people or its league: the ones with the most in common first
-      const near = cats => { const c = new Map(); for (const t of tags) { const l = tagged.get(t) || []; if (l.length < 260) for (const x of l) if (x !== e && cats.includes(x.cat) && here(x) && !x.name.toLowerCase().includes(e.name.toLowerCase())) c.set(x, (c.get(x) || 0) + 10 / (l.length + 5)); } return [...c].sort((p, q) => q[1] - p[1] || !!p[0].extra - !!q[0].extra).map(x => x[0]); };
+      const near = cats => [...new Set([...nearRow(e, game, 24, cats).filter(([x, d]) => d < 4 && !x.name.toLowerCase().includes(e.name.toLowerCase())).map(([x]) => x), ...sharing(cats)])], sharing = cats => { const c = new Map(); for (const t of tags) { const l = tagged.get(t) || []; if (l.length < 260) for (const x of l) if (x !== e && cats.includes(x.cat) && here(x) && !x.name.toLowerCase().includes(e.name.toLowerCase())) c.set(x, (c.get(x) || 0) + 10 / (l.length + 5)); } return [...c].sort((p, q) => q[1] - p[1] || !!p[0].extra - !!q[0].extra).map(x => x[0]); };
       const people = (l, most) => [...new Set(l.map(x => (x.tokens.find(t => t.pos === "p" && THEMES.NAMES.has(t.w)) || {}).w).filter(w => w && okWord(w) && !own.has(w.toLowerCase())))].slice(0, most);
       if (e.cat === "skill") {
         for (const t of e.themes.filter(t => DAMAGE.has(t))) { const m = MOOD_THEME[t] ? moodOf(t) : { n: (THEMES.WORDS[t] || []).slice(0, 10).filter(okWord), a: [], who: [] }; put("damage", { ...m, why: t + " damage", idea: "", hues: [] }, 1, "mood"); }
@@ -279,7 +279,7 @@
         from("related", same.concat(near([e.cat, "currency", "mechitem"])), 8);
       }
       if (e.cat === "league") {
-        const its = cats => nearLeague(e, game, 24, cats).filter(x => x !== e), folk = its(["boss", "god"]);
+        const its = cats => nearTo(e, game, 24, cats).filter(x => x !== e), folk = its(["boss", "god"]);
         put("people", { why: "its people", who: people(folk, 8), people: true }, 1.5);
         from("people", folk, 8);
         from("mechanics", its(["mechanic", "monster", "beast"]), 8);

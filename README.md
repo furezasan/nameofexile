@@ -39,13 +39,25 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
-| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv`, `tools/league-folk.tsv` and the game's text |
+| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv`, `tools/league-things.tsv` and the game's text |
+| `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
 
 The numbered files in `src/generator/` are joined in order into one program, so any of them can use what another one has.
 
 `node tools/build-site.mjs` puts the finished site in `dist/`.
+
+## Adding a league
+
+The names and the graph use the same connections, so a new league is added once:
+
+1. Add its name to `js/data.js`, and anything new in it to `tools/data-additions.txt`.
+2. Run `node tools/league-gaps.mjs 2 "League Name"` (1 for PoE1). It lists what the league's page on PoEDB or PoE2DB has that is still missing here.
+3. Add what belongs to it to `tools/league-things.tsv`, and how its people know each other to `tools/lore-ties.tsv`, with the line from the game that says so.
+4. Run `node tools/build-data.mjs`, `node tools/build-graph.mjs` and then the tests.
+
+How often something turns up in a name depends on how closely it is connected, so there is nothing to rank by hand.
 
 ## Contributing
 

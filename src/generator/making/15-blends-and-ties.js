@@ -427,29 +427,8 @@
     function bondsOf(e, game) {
       const key = game + "|" + e.id;
       if (bondsSeen.has(key)) return bondsSeen.get(key);
-      const out = [], had = new Set([e.id]), here = x => x.game === "b" || x.game === game, put = (rel, x, w) => { const free = x && here(x) && !had.has(x.id), ws = free ? goodWords(x).filter(v => !e.full.toLowerCase().includes(v.w.toLowerCase())) : [], o = free && (ws[0] || companyWord(x)); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) { had.add(x.id); out.push({ rel, x, w: o.w, name: o.name, weight: w, ws }); } };
-      const named = (n, cats) => (byName.get(n) || []).find(x => here(x) && cats.includes(x.cat)), WHO = ["boss", "god", "monster"];
-      if (e.cat === "league") {      // by the length of the way, as everywhere: what is in it, what its bosses drop, who they are tied to
-        for (const [x, d, kind] of leagueRow(e, game, 40)) if (x.cat !== "quote") put(kind === "drops" ? "loot" : kind === "inIt" ? "content" : "kin", x, 12 * FADES ** (d - 1));
-        bondsSeen.set(key, out);
-        return out;
-      }
-      for (const who of dropFrom.get(e.name) || []) if (!dropsElsewhere(who, e.name, game)) put("drops", named(who, WHO) || named(who.split(",")[0], WHO), 12);
-      if (WHO.includes(e.cat)) for (const n of shuffled([...(dropsOf.get(e.name) || []), ...(dropsOf.get(e.name.split(",")[0]) || [])]).filter(n => !dropsElsewhere(e.name, n, game)).slice(0, 14)) put("loot", named(n, ["unique", "viscera", "base", "mechitem"]), 3);
-      // An atlas passive with its league, its people and what is next to it; and the other way round
-      for (const [x, w] of atlasTied(e, game)) put("content", x, w);
-      if (game === "1") for (const x of shuffled(homeOf().get(e.id) || []).slice(0, 10)) put(e.cat === "place" ? "lives" : "home", x, e.cat === "place" ? 3 : 10);
-      for (const x of bossAt.get(e.id) || []) put(e.cat === "place" ? "boss" : "area", x, 10);
-      const FROM = { support: "fits", fits: "fits", uniques: "made", people: "folk", allies: "folk", maker: "folk", area: "area", rewards: "loot", near: "near", related: "kin", mechanics: "kin" }, CATS = { fits: ["skill", "support"], made: ["unique"], folk: ["boss", "god"], area: ["place"], loot: ["mechitem", "currency", "socket"], near: ["notable", "keystone"], kin: ["mechanic", "monster", "beast", "mechitem", "currency", "socket", "place"] };
-      if (TABLES[e.cat] || e.cat === "unique") for (const g of groupsOf(e, game)) if (FROM[g.cell] && g.why && !g.people) put(FROM[g.cell], named(g.why, CATS[FROM[g.cell]]), g.cell === "maker" ? 1 : 4);
-      if (e.cat === "unique") for (const b of wornOn.get(game + "|" + e.name) || []) put("worn", named(b, ["base"]), 4);
-      if (e.cat === "god" || e.cat === "boss" || e.cat === "unique") for (const t of loreOf(e)) for (const n of [t.P]) put("folk", entries.find(x => here(x) && (x.cat === "boss" || x.cat === "god") && x.name.split(/[ ,]/)[0] === n), 5);
-      if (out.length < 5) for (const x of siblings(e, game).slice(0, 12)) put("kin", x, 2);
-      if (out.length < 3) {      // nothing recorded: those of its own people or league
-        if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);
-        const tags = e.themes.filter(t => t[0] === "@").concat(e.themes.filter(t => t[0] === "#"));
-        for (const t of tags) { const l = ((tagged && tagged.get(t)) || []).filter(x => here(x) && x.cat !== e.cat); if (l.length < 260) for (const x of shuffled(l).slice(0, 5)) put("kin", x, 1); }
-      }
+      const out = [];
+      for (const [x, , rel, weight] of nearRow(e, game, 60)) if (!["quote", "class", "mtx"].includes(x.cat)) { const ws = goodWords(x).filter(v => !e.full.toLowerCase().includes(v.w.toLowerCase())), o = ws[0] || companyWord(x); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) out.push({ rel, x, w: o.w, name: o.name, weight, ws }); }
       if (bondsSeen.size > 300) bondsSeen.clear();
       bondsSeen.set(key, out);
       return out;

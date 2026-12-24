@@ -477,12 +477,24 @@
     };
     /* Something you did not pick says what brought it in: Kitava from Kitava's Thirst Unique, linked to Svalinn by Triggered Skills */
     const setup = r.setup || setupNow(), classId = (gen.entries.find(x => x.cat === "class" && x.name.toLowerCase() === String(setup.asc || setup.cls).toLowerCase()) || {}).id, picks = setup.chips.map(entryFor).filter(Boolean).map(e => e.id), picked = new Set(picks), title = s => s.replace(/(^|\s)(?!and\b|of\b|the\b)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    const same = (a, b) => flat(a).replace(/^the/, "") === flat(b).replace(/^the/, "");
+    const tieSaid = (t, x, brief) => {      // x: the one it is said of
+      const name = gen.byId.get(t.to).name, to = kw(brief ? name.split(",")[0] : name), item = /^(?:unique|currency|base|mechitem|card|skill|socket|viscera)$/.test(x.cat);
+      return t.say ? `, ${t.say} ${gen.byId.get(t.to).cat === "class" ? "the " : ""}${to}` : t.theme ? `, shares the ${kw(t.by.replace(/^The /, ""))} theme with ${to}` : t.text ? `, linked to ${to} by “${kw(t.by)}” in the flavour text` : t.by === "its base" ? (x.cat === "base" ? `, used by ${to}` : `, made on ${to}`) : t.by === "drops" ? (item ? `, dropped by ${to}` : `, drops ${to}`) : same(t.by, gen.byId.get(t.to).name) || same(t.by, x.name) ? `, linked to ${to}` : `, linked to ${to} by ${kw(title(t.by))}`;
+    };
+    // Tied by way of somebody else: "dropped by Kosis, appears in Delirium"
+    const wayOf = p => {
+      const way = gen.wayTo(p.source.id, picks, state.game); if (!way || way.length < 3 || way.length > 4) return "";
+      const hops = way.slice(1).map((to, i) => [gen.trace(way[i], [to], state.game), gen.byId.get(way[i])]);
+      return hops.every(([t]) => t && !t.theme && !t.shared) ? hops.map(([t, x], i) => tieSaid(t, x, i < hops.length - 1)).join("") : "";
+    };
     const traced = p => {
       if (picked.has(p.source.id) || p.source.cat === "class" || p.source.cat === "own") return "";
-      const same = (a, b) => flat(a).replace(/^the/, "") === flat(b).replace(/^the/, ""), t = gen.trace(p.source.id, picks, state.game) || (r.via && gen.trace(p.source.id, r.via.filter(id => id !== p.source.id), state.game)) || (classId !== undefined ? gen.trace(p.source.id, [classId], state.game) : null);
-      const to = t && kw(gen.byId.get(t.to).name), item = /^(?:unique|currency|base|mechitem|card|skill|socket)$/.test(p.source.cat);
+      let t = gen.trace(p.source.id, picks, state.game);
       if (p.source.cat === "quote" && (!t || t.say === "spoken by")) return "";      // the line says whose it is
-      return t ? t.say ? `, ${t.say} ${gen.byId.get(t.to).cat === "class" ? "the " : ""}${to}` : t.theme ? `, shares the ${kw(t.by.replace(/^The /, ""))} theme with ${to}` : t.text ? `, linked to ${to} by “${kw(t.by)}” in the flavour text` : t.by === "its base" ? (p.source.cat === "base" ? `, used by ${to}` : `, made on ${to}`) : t.by === "drops" ? (item ? `, dropped by ${to}` : `, drops ${to}`) : same(t.by, gen.byId.get(t.to).name) || same(t.by, p.source.name) ? `, linked to ${to}` : `, linked to ${to} by ${kw(title(t.by))}` : !picks.length && classId === undefined ? "" : r.template === "told-reshaped" ? ", lends its shape" : r.template === "mix-letter" ? ", for the same first letter" : "";
+      const way = !t || t.theme || t.shared ? wayOf(p) : ""; if (way) return way;
+      t = t || (classId !== undefined ? gen.trace(p.source.id, [classId], state.game) : null);
+      return t ? tieSaid(t, p.source) : !picks.length && classId === undefined ? "" : r.template === "told-reshaped" ? ", lends its shape" : r.template === "mix-letter" ? ", for the same first letter" : "";
     };
     /* What a name has of a line: Gale and TheMoon are not in "I give you to the earth", IGiveYouToThe is. A line that gave no more than an "I am" is not worth a row */
     const PLAIN = /^(?:the|and|for|with|from|into|that|this|you|your|are|was|were|has|have|had|not|but|its|his|her|our|they|them|will|can|all|one|who|what|when|where|how|did|does|now|then|there|here|too|just|more|once)$/;
@@ -501,6 +513,7 @@
     const READY = { meme: "player meme", chat: "bit of chat", excuse: "player excuse", "socket joke": "socket joke", job: "joke job", title: "title", saying: "saying" };
     // "the body of Oswald", not "Body on Oswald"
     const OF_IT = /^(?:body|lair|colours|flavour text|voice lines)$/;
+    const besides = p => { const e = gen.entries.find(x => (x.cat === "boss" || x.cat === "god") && !x.hidden && x.name.replace(/^The /, "").split(/[ ,]/)[0] === p.word && (x.game === "b" || x.game === state.game)), t = e && gen.trace(e.id, [p.source.id], state.game); return t && t.say; };
     const srcs = r.parts.filter((p, i, l) => p.source && !(p.source.cat === "quote" && l.findIndex(x => x.source && x.source.id === p.source.id) < i)).map(p => (p.whole ? { ...p, word: p.whole } : p)).filter((p, i, l) => !(p.source.cat === "quote" && r.template !== "remix" && (r.pattern || l.some(x => x.source.cat !== "quote")) && borrowed(p).weak)).map(p => {      // a line around a word counts once; Skelferno lists Skeletal and Inferno
       const e = gen.byId.get(p.source.id);
       // Remixes and quotes read better told whole: "remix of The King in the Mists", "“Scatter before me” Witch line".
@@ -513,7 +526,7 @@
       if (p.kin && p.word === r.name) return JOKE_ALONE.test(r.template) ? `<span class="src">${dot("meta")}${esc(p.word)}</span> is a player joke` : `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> plays on ${named(p)}`;
       const why = !p.kin && gen.why(p.source.id, p.word, state.game);      // Walrus from Cold Resistance on Mageblood Unique
       const tie = why && gen.whyLink(p.source.id, p.word, state.game);
-      if (tie === "with") return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> related to ${named(p)}`;      // Kaom beside Kitava
+      if (tie === "with") return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${besides(p) || "related to"} ${named(p)}`;      // Kaom beside Kitava
       if (why && OF_IT.test(why)) return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${inReason(p.word, why) ? "from" : "inspired by"} the ${kw(why)} of ${named(p)}`;
       if (why) return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${inReason(p.word, why) ? "from" : "inspired by"} ${kw(title(why))}${tie === "near" ? ", related to" : " " + tie} ${named(p)}`;
       return `<span class="src">${dot(p.source.cat)}${esc(p.word)}</span> ${p.kin ? "related to" : inGame(p, e) ? "from" : "inspired by"} ${named(p)}${p.kin ? "" : traced(p)}`;      // Elevore stands in for Mageblood
@@ -876,7 +889,9 @@
     pickers.forEach(p => p.refresh());
   }
   function loadFullList() {
-    const s = document.createElement("script");
+    const t = document.createElement("script"), s = document.createElement("script");
+    t.src = "js/ties.js";      // read when a name first needs it: a name can do without
+    document.body.append(t);
     s.src = "js/data.game.js";
     s.onload = () => window.NOE.createGeneratorAsync(window.NOE_DATA, CLASSES, window.NOE_GAME_DATA).then(useFullList, () => useFullList(null));
     s.onerror = () => { useFullList(null); toast("Couldn't load the full list. Reload to try again."); };

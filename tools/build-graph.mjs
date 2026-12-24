@@ -208,9 +208,17 @@ for (const g of ["1", "2"]) {
   const homes = new Map(); for (const [id, name] of ids) { const l = (AREAS[g].find(([re]) => new RegExp("^(" + re + ")").test(id)) || [])[1] || (/Hideout/.test(id) ? null : ""); if (l === null) continue; if (!homes.has(name)) homes.set(name, new Set()); homes.get(name).add(l); }
   for (const [name, l] of homes) if (l.size === 1 && ![...l].includes("")) { const n = exact(name, ["place"]); if (n) link(n, league([...l][0]), IN, "is part of", "is where you find", g); }
 }
-for (const row of readFileSync(new URL("league-folk.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+for (const row of readFileSync(new URL("league-things.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
-  const [name, g, folk] = row.split("\t"); for (const w of folk.split("; ")) { const n = exact(w, ["god", "boss", "faction"]); if (!n) throw new Error("no " + w); link(n, exact(name, ["league"]), IN, "appears in", "is where you meet", g); }
+  const [name, g, all, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place"], to = exact(name, ["league"]);
+  if (!to) throw new Error("no league " + name);
+  for (const w of all.split("; ")) {
+    let n = exact(w, FOLK_CATS) || exact(w, THING_CATS); const e = !n && entries.filter(e => e.name === w && (e.game === "b" || e.game === g)).find(e => [...FOLK_CATS, ...THING_CATS].includes(e.cat));
+    if (e) { nodes.push(n = { name: w, cat: e.cat, game: e.game }); call(w, n); }
+    if (!n) throw new Error("no " + w);
+    const folk = FOLK_CATS.includes(n.cat), thing = ["unique", "mechitem", "currency", "socket"].includes(n.cat);
+    link(n, to, ab === "came out with" ? CAME : IN, ab || (folk ? "appears in" : thing ? "comes from" : "is part of"), ba || (folk ? "is where you meet" : "is where you find"), g);
+  }
 }
 
 // The base type of each unique: Headhunter is a Leather Belt
@@ -335,6 +343,13 @@ const pick = n => (n.cat === "quest" ? inNames(n) : n.own ? [/ /.test(n.name) ? 
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const two = new Set(l.map(x => x[2])).size > 1; return [at.get(n), l.map(([act, text, g]) => [two ? "PoE" + g + " " + act : act, text])]; });
 const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c === "act" ? "place" : c === "quest" ? "notable" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
+// The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
+{
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|"), rows = use.map(l => [num(ids, call(l.a)), num(ids, call(l.b)), l.type, num(says, l.ab + "|" + l.ba), l.game === "b" ? 0 : l.game].join());
+  writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";") }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
+  console.log({ tiesForNames: rows.length });
+}
 // Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it
 {
   const many = first.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }

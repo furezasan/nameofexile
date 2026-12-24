@@ -1,7 +1,7 @@
 // The page must not freeze while the full list is built: the longest wait for anything else, and rolling meanwhile
 const { join } = require("node:path");
 global.window = {};
-for (const f of ["themes", "data", "data.game", "classes.game", "generator"]) require(join(__dirname, "../js", f + ".js"));
+for (const f of ["themes", "data", "data.game", "classes.game", "ties", "generator"]) require(join(__dirname, "../js", f + ".js"));
 const small = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, "");
 let bad = 0, n = 0;
 const pieces = [], t0 = performance.now();
