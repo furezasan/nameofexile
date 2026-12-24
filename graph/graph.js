@@ -102,8 +102,9 @@
   // The link is the generator's own icon; another path is a road that forks
   const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, LINK = icon('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>');
   const OTHER = icon('<circle cx="4.5" cy="12" r="2"/><path d="M6.5 12c5.5 0 4-6.5 9.5-6.5h4.5M17.5 2.5l3 3-3 3M6.5 12c5.5 0 4 6.5 9.5 6.5h4.5M17.5 15.5l3 3-3 3"/>');
+  const SPARKLE = icon('<path d="M11 4c.8 5 2.5 6.7 7.5 7.5-5 .8-6.7 2.5-7.5 7.5-.8-5-2.5-6.7-7.5-7.5C8.5 10.7 10.2 9 11 4zM19 3v4M17 5h4M19.5 17v3M18 18.5h3"/>');
   const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
-  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
+  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
   const passed = (x, n) => { for (; x; x = x.back) if (x.n === n) return true; return false; };      // never the same name twice
@@ -244,6 +245,7 @@
   }
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize();
+    map.style.filter = shade > 0.01 ? `blur(${(shade * 3).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
     const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region

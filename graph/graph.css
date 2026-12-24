@@ -19,9 +19,7 @@
 .map.over { cursor: pointer; }
 .map.drag { cursor: grabbing; }
 .map:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 19px 0 0 19px; }
-.map { transition: filter 0.4s; }
-.stage:not(.whole) .map { cursor: zoom-out; filter: blur(3px); }      /* behind a name or a path, the map is only a backdrop */
-.stage:not(.whole) .map:focus-visible { filter: none; }
+.stage:not(.whole) .map { cursor: zoom-out; }
 .stage:not(.whole) .map.over { cursor: pointer; }
 .scene { position: absolute; inset: 0; pointer-events: none; }
 .scene :is(button, .thread) { pointer-events: auto; }
@@ -36,8 +34,8 @@
 .stage:not(.whole) .key { display: none; }
 .zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
 .zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
-#motion { display: inline-flex; align-items: center; gap: 8px; }
-:is(#motion, .told .does) .ic { width: 16px; height: 16px; }
+:is(#motion, .back) { display: inline-flex; align-items: center; gap: 8px; }
+:is(#motion, .back, .told .does) .ic { width: 16px; height: 16px; }
 .zoom button:hover { border-color: var(--gold); }
 .zoom button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .big { margin: 0; font: 500 24px/1.2 var(--serif); }
@@ -145,7 +143,6 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
   .back { top: 14px; right: 14px; bottom: auto; height: 36px; padding: 0 11px; font-size: 13px; }
   .stage:not(.whole) .map { touch-action: pan-y; }
   .stage.close { height: 52vh; min-height: 330px; }
-  .stage.close:not(.whole) .map { filter: none; }      /* here the map is the picture, names and all */
   .scene { position: static; }
   .me { position: relative; left: auto; top: auto; transform: none !important; width: auto; padding: 24px 20px 34px; background: linear-gradient(var(--panel-deep) 60%, transparent); }
   .me::before { display: none; }
