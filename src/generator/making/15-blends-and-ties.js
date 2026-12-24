@@ -16,7 +16,9 @@
       if (c.picks && (c.picks.length > 1 || /^(?:own|quote|meta|build)$/.test(c.picks[0].cat))) return null;
       const [p] = curClass && !c.picks ? [knitClass(c)] : sidesFor(c), l = [...p.n, ...p.o, ...p.w], x = l.length ? inTurn(l, p) : null;
       if (!x || HUE.test(x.w)) return null;
-      const f = pick(c.tone !== "epic" && Math.random() < 0.15 ? FORES_TODAY : FORES), joined = foreJoin(f, x.w), name = joined && (x.name || THEMES.NAMES.has(x.w)) ? f + x.w : joined, src = sourceOf(p.src(x.w));
+      const f = pick(c.tone !== "epic" && Math.random() < 0.15 ? FORES_TODAY : FORES), joined = foreJoin(f, x.w), name = joined && (x.name || THEMES.NAMES.has(x.w)) ? f + x.w : joined, src = sourceOf(p.src(x.w)), m = src && Math.random() < 0.6 && /^[A-Z][a-z]{6,}$/.test(x.w) && !/(?:ness|ist)$/.test(x.w) ? blendWords(f, x.w, true) : null;
+      if (!m && src && x.w === "Delirium" && Math.random() < 0.6) { const d = deliriumTale(f, null, src, c); if (d) return d; }
+      if (m) return madeOf(m.w, "blend", null, [{ word: f, source: null }, { word: m.b, whole: x.w, source: src }], c);      // Protolirium
       return name && src ? madeOf(name, "fore", f + " {" + (PATTERN_SAID[src.cat] || "word") + "}", [{ word: f, source: null }, { word: x.w, source: src }], c) : null;
     }
     /* Straight there, nothing else: ExarchRush, Mavenrush, LabRush, ActSixRush. With nothing picked it is one of the things players do rush */
@@ -75,6 +77,7 @@
     const FARM_FORMS = { mixed: ["{x}Farmer:7", "Farmer{x}:6", "{x}farmer:2.5", "The{x}Farmer:1.5", "{x}Farm:1", "Farming{x}:1.2", "Old{x}Farmer:1", "{x}Grinder:0.8", "{x}Harvester:1", "FarmerOf{x}:1.2", "{x}TheFarmer:1.5", "{x}Farmhand:0.7", "LastFarmerOf{x}:0.6"],
       silly: ["{x}Farmer:4", "Farmer{x}:4", "{x}farmer:1.5", "Simple{x}Farmer:1.2", "Honest{x}Farmer:1.2", "Retired{x}Farmer:1.2", "Broke{x}Farmer:1.2", "Local{x}Farmer:1", "Organic{x}Farmer:1", "FreeRange{x}:1.2", "GrassFed{x}:1.2", "OldMac{x}:1.2", "StillFarming{x}:1.3", "BornToFarm{x}:1.2",
         "{x}CropsFailed:0.8", "PlantedMy{x}:0.8", "{x}FarmSim:0.8", "{x}FarmerAndy:0.8", "{x}TheFarmer:1.2", "FarmersMarket{x}:0.7", "WillFarm{x}ForDivs:0.8", "{x}Tractor:0.7"] };
+    const FARM_SHORT = new Map(THEMES.SHORTS.filter(([w]) => /^(?:Delirium|Expedition|Simulacrum)$/.test(w)));      // DeliFarmer, as players say it: the short form goes in front, never FarmerDeli
     function farmTale(c) {
       const e = c.e, forms = FARM_FORMS[c.tone]; let of = e, x = null;
       if (!forms || c.picks && !e || e && (!FARM_CATS.has(e.cat) || /\bfarm|\bharvester/i.test(e.name))) return null;
@@ -84,14 +87,15 @@
       else if (!e) { const [name, w] = pick(RUSHED[c.game]).split(":"); x = w; of = entries.find(o => o.name === name && ["boss", "god", "place", "mechanic"].includes(o.cat) && here(o)); }
       else { const w = e.name === "Labyrinth" ? { w: "Lab" } : mixNoun(e); x = w && w.w; }
       if (!of || !x || x.length > 12) return null;
+      const whole = x, short = of.cat !== "own" && Math.random() < 0.65 && FARM_SHORT.get(x); if (short) x = short;
       const who = THEMES.NAMES.has(x) || ["boss", "god", "class"].includes(of.cat);
-      const f = pickWeighted(forms.map(s => s.split(":")), s => (me && !/^(?:Farmer\{x\}|\{x\}TheFarmer)$/.test(s[0]) || /TheFarmer/.test(s[0]) && (!who || curClass && !me) || /^The\{/.test(s[0]) && (curClass || THEMES.NAMES.has(x)) || /Harvester/.test(s[0]) && /Harvest/.test(x) ||
+      const f = pickWeighted(forms.map(s => s.split(":")), s => (short && !/^(?:[A-Z][a-z]+)?\{x\}[Ff]armer$/.test(s[0]) || /^The\{/.test(s[0]) && short && curClass || me && !/^(?:Farmer\{x\}|\{x\}TheFarmer)$/.test(s[0]) || /TheFarmer/.test(s[0]) && (!who || curClass && !me) || /^The\{/.test(s[0]) && (curClass || THEMES.NAMES.has(x)) || /Harvester/.test(s[0]) && /Harvest/.test(x) ||
         /\{x\}farmer/.test(s[0]) && (e && e.cat === "own" || !/^[A-Z][a-z]{2,8}$/.test(x) || /[fs]$/.test(x)) ? 0 : +s[1]))[0];
       const front = curClass && !me ? classFirst(c, x, /^(?:Farming|Still|BornTo|WillFarm|Planted|FarmerOf|LastFarmer|OldMac)/.test(f)) : null;
       if (curClass && !me && !front) return null;
       const name = (front ? front.said : "") + f.replace("{x}", /Of\{x\}$|Farming\{x\}$|ToFarm|WillFarm/.test(f) && !e && FARMED.some(o => (o[1] || o[0]) === x) && !/^(?:Gold|Chaos|Lifeforce)$/.test(x) ? plural(x) : x);
       if (RUDE.test(name)) return null;
-      return madeOf(name, "farm", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: x, source: { id: of.id, name: of.name, cat: of.cat } }], c);
+      return madeOf(name, "farm", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: x, ...(short ? { whole } : {}), source: { id: of.id, name: of.name, cat: of.cat } }], c);
     }
     /* What it is all for: DelvingForFossils, BreachingForWombgifts, GrindingForDivs. Each mechanic with what it really drops.
        game | what is picked | what you are doing | the loot */
@@ -238,11 +242,19 @@
       const fresh = ways.filter(w => !c.recent.has(w[0].toLowerCase()) && !RUDE.test(w[0]) && w[0].length >= MIN_LEN && w[0].length <= MAX_LEN);
       return fresh.length ? madeOf(...(([n, t, l]) => [n, t, null, l, c])(pick(fresh))) : null;
     }
+    // After a hard sound Delirium needs a vowel to hold on to: Zealotrilirium, Bloodelirium
+    function deliriumTale(w, from, src, c) {
+      if (!/^[A-Z][a-z]{2,4}[tdkpgbmh]$/.test(w) || /(?:ed|ing)$/.test(w)) return null;
+      const [link, tail] = /m$/.test(w) || Math.random() < 0.5 ? ["", "elirium"] : ["ri", "lirium"], name = w + link + tail;
+      return RUDE.test(name) ? null : madeOf(name, "blend", null, [{ word: w, source: from }, { word: tail, whole: "Delirium", source: src }], c);
+    }
     const melted = [];      // the last blends: a pick with few words would give the same ones again and again
     function meltTale(c) {
       if (c.picks && (c.picks.length > 2 || c.picks.length > 1 && curClass || c.picks.some(e => /^(?:own|quote|meta|build)$/.test(e.cat)))) return null;
       const [p, q] = sidesFor(c), single = x => /^[A-Z][a-z]+$/.test(x.w), A = [...p.a, ...p.n, ...p.w].filter(single), B = [...q.n, ...q.o, ...q.w].filter(single);
       if (!A.length || !B.length) return null;
+      const d = c.picks && c.picks.find(e => e.full === "Delirium"), hard = d && Math.random() < 0.3 ? [[p, A], [q, B]].flatMap(([side, l]) => l.map(x => [x.w, side])).filter(([w]) => w !== "Delirium") : [];
+      if (hard.length) { const [w, side] = pick(hard), from = sourceOf(side.src(w)), r = from && deliriumTale(w, from, sourceOf(d), c); if (r) return r; }
       let best = null, top = 0;
       for (let k = 0; k < 30; k++) {
         const a = inTurn(A, p), b = inTurn(B, q);
@@ -417,6 +429,11 @@
       if (bondsSeen.has(key)) return bondsSeen.get(key);
       const out = [], had = new Set([e.id]), here = x => x.game === "b" || x.game === game, put = (rel, x, w) => { const free = x && here(x) && !had.has(x.id), ws = free ? goodWords(x).filter(v => !e.full.toLowerCase().includes(v.w.toLowerCase())) : [], o = free && (ws[0] || companyWord(x)); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) { had.add(x.id); out.push({ rel, x, w: o.w, name: o.name, weight: w, ws }); } };
       const named = (n, cats) => (byName.get(n) || []).find(x => here(x) && cats.includes(x.cat)), WHO = ["boss", "god", "monster"];
+      if (e.cat === "league") {      // by the length of the way, as everywhere: what is in it, what its bosses drop, who they are tied to
+        for (const [x, d, kind] of leagueRow(e, game, 40)) if (x.cat !== "quote") put(kind === "drops" ? "loot" : kind === "inIt" ? "content" : "kin", x, 12 * FADES ** (d - 1));
+        bondsSeen.set(key, out);
+        return out;
+      }
       for (const who of dropFrom.get(e.name) || []) if (!dropsElsewhere(who, e.name, game)) put("drops", named(who, WHO) || named(who.split(",")[0], WHO), 12);
       if (WHO.includes(e.cat)) for (const n of shuffled([...(dropsOf.get(e.name) || []), ...(dropsOf.get(e.name.split(",")[0]) || [])]).filter(n => !dropsElsewhere(e.name, n, game)).slice(0, 14)) put("loot", named(n, ["unique", "viscera", "base", "mechitem"]), 3);
       // An atlas passive with its league, its people and what is next to it; and the other way round

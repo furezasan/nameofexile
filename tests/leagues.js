@@ -10,7 +10,7 @@ for (const v of ["1", "2"]) for (const [n, cat] of picks) {
 // The league itself still shows, by name, and does not turn into the other one
 for (const [n, other] of [["Abyss", "Breach"], ["Breach", "Abyss"]]) {
   const e = g.entries.find(x => x.name === n && x.cat === "league"); let own = 0, wrong = 0;
-  for (let i = 0; i < 160; i++) { const r = g.generate({ game: i % 2 ? "1" : "2", cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: [] }); if (!r) continue; if (r.parts.some(p => p.source && p.source.id === e.id)) own++; if (r.parts.some(p => p.word === other && p.source && p.source.id === e.id)) wrong++; }
+  for (let i = 0; i < 160; i++) { const r = g.generate({ game: i % 2 ? "1" : "2", cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: [] }); if (!r) continue; if (r.tells === e.id || r.parts.some(p => p.source && p.source.id === e.id)) own++; if (r.parts.some(p => p.word === other && p.source && p.source.id === e.id)) wrong++; }
   if (own < 140) bad.push(n + " shows in only " + own + " of 160"); if (wrong) bad.push(n + " became " + other + " " + wrong + " times"); out.push(n + " shows " + own + "/160");
 }
 console.log((bad.length ? "bad " + bad.slice(0, 10).join("; ") + " | " : "ok ") + out.join(", "));

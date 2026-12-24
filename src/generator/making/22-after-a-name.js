@@ -362,7 +362,7 @@
     }
     gemPartner = partnerHere;
     /* Two words of a finished name run into one: SkeletalInferno -> Skelferno, StormArmageddon -> Stormageddon. The start of the first, the end of the second */
-    const BLEND_LEAST = 2.3;
+    const BLEND_LEAST = 2.3, FRONT_LEAST = 2.65;
     const VOWEL = /[aeiouy]/, ONSET = /^(?:[bcdfghjklmnprstvwz]|[bcdfgkpt]r|[bcfgps]l|s[cklmnptw]|th|sh|ch|wh|wr|kn|qu|thr|shr|str|spr|scr)(?=[aeiouy])/, CODA = /(?:st|rk|lt|nt|rn|nd|rd|ck|ng|sk|ss|ll|rs|ft)$/;
     const BAD_JOIN = /[^aeiouy]{4}|[aeiou]{3}|(.)\1\1|[^aeiouylnrs][^aeiouylrh](?=[^aeiouy])|[bcdfgkpt][bcdfgkmpt]|[jqv][^aeiouy]|uu|ii|aa|hh|wh$|n[lrm]|m[lrngkhtdfcs]|z[^aeiouyz]|w[bcdfgjkmpqtvwxz]|h[bcdfgjkmpqstvxz]|y[aeiouy]|[aeiou]y[^aeiouy]{2}/;
     const beats = w => (w.replace(/e$/, "").match(/[aeiouy]+/g) || []).length;
@@ -371,25 +371,29 @@
       if (!seams.has(w)) { let at = 0; for (let i = 4; i <= w.length - 4 && !at; i++) if (realWords.has(w.slice(0, i)) && realWords.has(w.slice(i))) at = i; seams.set(w, at); }
       return seams.get(w);
     };
-    function blendWords(a, b) {
+    // front: the first word stays whole and most of the second is kept, Proto and Delirium -> Protolirium, not Cybervest
+    function blendWords(a, b, front) {
       const x = a.toLowerCase(), y = b.toLowerCase();
       if (!/^[a-z]{4,12}$/.test(x) || !/^[a-z]{4,12}$/.test(y) || x.slice(0, 4) === y.slice(0, 4)) return null;
       const sx = seamOf(x), sy = seamOf(y);
       let best = null;
       for (let i = 3; i <= x.length; i++) for (let j = 0; j <= y.length - 4; j++) {
         const p = x.slice(0, i), s = y.slice(j), wa = i === x.length, wb = j === 0, pv = VOWEL.test(p[i - 1]), sv = VOWEL.test(s[0]), o = p + s;
+        if (front && (!wa || wb || s.length < 6 || s.length / y.length < 0.7)) continue;
         if ((wa && wb) || (wa && i > 6) || (wb && y.length > 7) || (pv && sv) || (!sv && !ONSET.test(s)) || (!pv && !sv && !/[lnrs]$/.test(p)) || !VOWEL.test(p)) continue;
         const meet = j && y[j - 1] === p[i - 1];      // a letter they share: Voi(d) and Amb(i)tion
         if (!wa && (x.length < 6 || (sx && i !== sx) || (i < 4 && !meet) || /s$/.test(x) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(x.slice(i - 1, i + 1)))) continue;
         if (!wb && (y.length < 6 || (sy && j !== sy) || s.length / y.length < 0.55 || (!sv && !VOWEL.test(y.slice(0, j))) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(y.slice(j - 1, j + 1)))) continue;
         if (!wa && !pv && ((/[^aeiouy]{2}$/.test(p) && !CODA.test(p)) || x[i] === p[i - 1])) continue;
-        if (i / x.length < 0.45 || s.length / y.length < 0.5 || o.length < 6 || o.length > 12 || o.length > Math.max(x.length, y.length) + 2 || o.length >= x.length + y.length - 1) continue;
+        if (i / x.length < 0.45 || s.length / y.length < 0.5 || o.length < 6 || o.length > 12 || o.length > Math.max(x.length, y.length) + (front ? 3 : 2) || o.length >= x.length + y.length - 1) continue;
         if (BAD_JOIN.test(o.slice(Math.max(0, i - 3), i + 3)) || beats(o) > 4 || realWords.has(o) || RUDE.test(o)) continue;
         const score = i / x.length + s.length / y.length + (meet ? 0.9 : 0) + (j > 1 && y.slice(j - 2, j) === p.slice(-2) ? 0.7 : 0) + (!wa && x[i] === s[0] ? 0.3 : 0) + (wa || wb ? 0.35 : 0) +
           (beats(o) <= Math.max(beats(x), beats(y)) ? 0.3 : 0) + (!sv ? 0.5 : 0) + (beats(s) > 1 || wb ? 0.35 : 0) - Math.max(0, o.length - 9) * 0.12 - (!wa && pv && /[lrn]/.test(x[i]) && !VOWEL.test(x[i + 1] || "") ? 0.5 : 0);      // Whisperveil, not Whispeveil
         if (!best || score > best.score) best = { w: cap(o), a: cap(p), b: s, score };
       }
-      return best && best.score >= BLEND_LEAST ? best : null;
+      if (!best || best.score < (front ? FRONT_LEAST : BLEND_LEAST)) return null;
+      if (front && best.a.slice(-1).toLowerCase() === best.b[0]) { best.b = best.b.slice(1); best.w = best.a + best.b; }      // Angelirium, not Angellirium
+      return best;
     }
     const fitting = r => (r && r.variants && r.variants.some(v => v.length > MAX_LEN) ? { ...r, variants: r.variants.filter(v => v.length <= MAX_LEN) } : r);
     const wholeOk = w => /^[A-Z][a-z]{3,11}$/.test(w) && !blocked(w);      // the word a link says a piece came from
@@ -419,7 +423,7 @@
     return { entries, byId, search, partsAgain, fromName: (name, corrupted, opts) => {
         const r = suggest(fromName(name, corrupted), opts);
         return { ...r, variants: r.variants.filter(v => !holdsAny(v.replace(/_/g, ""), opts && opts.never)) };
-      }, ownWord, blocked, segments, holdsAny, shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo,
+      }, ownWord, blocked, segments, holdsAny, heaps: (id, game) => heapsOf(byId.get(id), game).map(h => ({ d: h.l[0].d, kind: h.l[0].kind, cat: h.l[0].x.cat, w: h.w, names: h.l.map(b => b.x.name) })), shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo,
       // for the tests: the words that belong to a class, an ascendancy or a game
       passives: (cls, game, asc) => new Set(cls && cls !== "any" ? classIds(game, cls, asc) : []),      // ids of all that the class draws on
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,

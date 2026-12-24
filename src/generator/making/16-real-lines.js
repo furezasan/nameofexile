@@ -135,14 +135,14 @@
       const side = !e && curClass ? classSide(c.eyes, c.game) : null, kin = e ? bondsOf(e, c.game).filter(b => b.name).slice(0, 5).map(b => b.x) : [];
       let words = !e ? (side ? [...side.n.map(w => ({ w, name: false, src: side.src(w) })), ...side.who.map(w => ({ w, name: true, src: side.src(w) }))].filter(w => okWord(w.w) && w.w.length < 11 && w.src && !REMAKE_DULL.test(w.w)) : []) : e.cat === "own" ? [{ w: e.name, name: true, src: e }] : wordsFor(e, c.game);
       if (e && !words.length) return null;
-      const mine = e ? e.themes.filter(t => /^[a-z]/.test(t)) : words.length ? THEMES.themesOfWord(pick(words).w) : [], theme = mine.length ? pick(mine) : pick([...P.theme.keys()]);
+      const league = e && e.cat === "league", mine = e ? e.themes.filter(t => /^[a-z]/.test(t)) : words.length ? THEMES.themesOfWord(pick(words).w) : [], theme = mine.length ? pick(mine) : pick([...P.theme.keys()]);
       if (Math.random() < 0.5) {      // a name's shape
-        const tied = kin.length && Math.random() < 0.4 ? P.all.filter(x => kin.includes(x.e)) : [], l = tied.length ? tied : P.theme.get(theme) || P.all;
+        const tied = kin.length && Math.random() < (league ? 0.85 : 0.4) ? P.all.filter(x => kin.includes(x.e)) : [], l = tied.length ? tied : P.theme.get(theme) || P.all;
         if (!words.length) words = some(l, 14).filter(x => !REMAKE_DULL.test(x.head)).map(x => ({ w: x.head, name: THEMES.NAMES.has(x.head), src: x.e }));
         for (const x of some(l, 6)) { const w = pick(words); if (!w || w.src === x.e || !okWord(w.w) || shapesUsed.includes(x.e.id)) continue; const r = reshape(x, w, c, e && e.id); if (r) { shapesUsed.push(x.e.id); if (shapesUsed.length > 40) shapesUsed.shift(); return r; } }
         return null;
       }
-      const said = !e && curClass && Math.random() < 0.6 ? bySpeaker.get(cap(curAsc || curClass)) || bySpeaker.get(cap(curClass)) || [] : kin.length && Math.random() < 0.5 ? kin.flatMap(x => bySpeaker.get(x.name) || []) : [], l = said.length > 3 ? said : P.lines.get(theme) || [];
+      const said = !e && curClass && Math.random() < 0.6 ? bySpeaker.get(cap(curAsc || curClass)) || bySpeaker.get(cap(curClass)) || [] : league && Math.random() < 0.85 ? [...quotesIn(e, c.game)] : kin.length && Math.random() < 0.5 ? kin.flatMap(x => bySpeaker.get(x.name) || []) : [], l = said.length > 3 ? said : P.lines.get(theme) || [];
       return l.length ? remake(some(l, 40).filter(q => !(c.tone === "epic" && SALTY.test(q.full))), e || words.length ? words : null, c, e && e.id) : null;
     }
     /* A line that was picked: "You'll need luck for that" -> IllNeedLuckForThat, YouWontNeedLuckForThat, YoullNeedLuckForKitava, YoullNeedGoldForThat, NeedLuckForTheFallen.

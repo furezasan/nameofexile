@@ -8,10 +8,16 @@ import { fileURLToPath } from "node:url";
 const root = new URL("../", import.meta.url), PARTS = new URL("src/generator/", root), OUT = new URL("js/generator.js", root);
 const lf = text => text.replace(/\r\n/g, "\n");
 
+// The ties between people and who belongs to which league, from the same two lists the Name Graph is made from. Only names of one word: those a character name can use
+function ties() {
+  const rows = f => lf(readFileSync(new URL("tools/" + f, root), "utf8")).split("\n").filter(r => r && r[0] !== "#").map(r => r.split("\t")), one = /^[A-Z][a-z]+$/;
+  const told = rows("lore-ties.tsv").filter(([a, how, b]) => one.test(a) && one.test(b) && a !== b && how !== "is").map(([a, how, b, game]) => a + " " + (how === "speaks of" ? "speaks" : how.split(" ").pop()) + " " + b + (game === "b" ? "" : " " + game));
+  return "  // Made by tools/build-generator.mjs from tools/lore-ties.tsv and tools/league-folk.tsv\n  const TOLD_TIES = " + JSON.stringify(told.join(";")) + ";\n  const LEAGUE_FOLK = " + JSON.stringify(rows("league-folk.tsv").map(r => r.join("|")).join("\n")) + ";\n";
+}
 export function joined() {
   const read = dir => readdirSync(new URL(dir, PARTS)).filter(f => /^\d\d-.*\.js$/.test(f)).sort().map(f => lf(readFileSync(new URL(dir + f, PARTS), "utf8"))).join("");
   return "/* Name of Exile - name generator. Pure logic, no DOM. Made from src/generator by tools/build-generator.mjs: change it there */\n(function () {\n  \"use strict\";\n" +
-    read("shared/") + "  function* generatorSteps(entries) {\n" + read("making/") + "  }\n\n  window.NOE = { createGenerator, createGeneratorAsync };\n})();\n";
+    read("shared/") + ties() + "  function* generatorSteps(entries) {\n" + read("making/") + "  }\n\n  window.NOE = { createGenerator, createGeneratorAsync };\n})();\n";
 }
 export function buildGenerator() {
   const text = joined();

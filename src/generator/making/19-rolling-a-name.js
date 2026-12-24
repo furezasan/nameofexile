@@ -44,8 +44,78 @@
       }
       return best;
     }
+    /* A league is more than its name: it is also told by its people, passives and drops, and by what those are tied to (TangmazuRush, SimulacrumFarmer).
+       Nothing is ranked by hand. Each kind of connection has a length, lengths add up along the way, and the longer the way the rarer. So what a boss of the league drops (1 + 1)
+       comes before an item whose flavour text names that boss (1 + 3). A connection many things share is worth less to each of them */
+    const FAR = { inIt: 1, drops: 1, lives: 1.5, story: 2, cameWith: 3, mention: 3, theme: 4 }, FARTHEST = 6, FADES = 0.45, LEAGUE_KIN = 0.65, leagueWays = new Map();
+    const personHere = (w, game) => entries.find(x => (x.cat === "boss" || x.cat === "god") && !x.hidden && (x.game === "b" || x.game === game) && (x.name === w || x.name.replace(/^The /, "").split(/[ ,]/)[0] === w && !NAMESAKES.test(x.name)));
+    let mentionedOn = null;
+    // The connections of one thing: [kind, all it connects to]
+    function waysFrom(o, game) {
+      const who = o.cat === "boss" || o.cat === "god", here = x => x && !x.hidden && (x.game === "b" || x.game === game), first = o.name.replace(/^The /, "").split(/[ ,]/)[0];
+      const items = names => names.map(n => (byName.get(n) || []).find(x => here(x) && ["unique", "viscera", "base", "mechitem", "currency"].includes(x.cat))).filter(Boolean);
+      const drops = ["drops", items([...(dropsOf.get(o.name) || []), ...(dropsOf.get(o.name.split(",")[0]) || [])].filter(n => !dropsElsewhere(o.name, n, game)))];
+      if (o.cat === "league") {
+        const said = o.name.toLowerCase(), marks = o.themes.filter(t => t[0] === "@" || t[0] === "#" && said.includes(t.slice(1))), inIt = atlasTied(o, game).map(([x]) => x), cameWith = [], theme = [], folk = new Set();
+        for (const x of entries) if ((here(x) || !x.hidden && metIn(x, o, game)) && x !== o && x.cat !== "quote" && x.cat !== "class" && x.cat !== "league" && x.cat !== "mtx") {
+          const person = x.cat === "boss" || x.cat === "god", marked = x.themes.some(t => marks.includes(t));
+          if (person && metIn(x, o, game)) { inIt.push(x); folk.add(lettersOnly(x.name.split(",")[0])); }
+          else if (x.cat !== "unique" && leaguesOf(x, game).includes(o.name) || marked && ["boss", "god", "place", "mechanic", "mechitem", "currency", "monster"].includes(x.cat)) inIt.push(x);
+          else if (leaguesOf(x, game).includes(o.name)) cameWith.push(x);
+          else if (marked || o.themes.some(t => x.themes.includes(t))) theme.push(x);
+        }
+        for (const x of entries) if (x.cat === "quote" && here(x) && (folk.has(speakerOf(x)) || x.themes.some(t => t[0] === "@" && marks.includes(t)))) inIt.push(x);
+        return [["inIt", inIt], drops, ["cameWith", cameWith], ["theme", theme]];
+      }
+      if (!who) return [];
+      if (!mentionedOn) { mentionedOn = new Map(); for (const x of entries) if (x.cat === "unique" && !x.hidden) for (const t of loreFor(x)) if (t.P) keepIn(mentionedOn, t.P, x); }
+      const story = [...BONDS, ...TOLD].filter(([a, , b, only]) => (a === first || b === first) && (!only || String(only) === game)).map(([a, , b]) => personHere(a === first ? b : a, game));
+      return [drops, ["lives", (bossAt.get(o.id) || []).filter(here)], ["story", story.filter(here)], ["mention", NAMESAKES.test(o.name) ? [] : (mentionedOn.get(first) || []).filter(here)]];
+    }
+    // Everything within reach of a league by the shortest way to it, in heaps of one kind and one length
+    function heapsOf(league, game) {
+      const key = league.id + "|" + game;
+      if (leagueWays.has(key)) return leagueWays.get(key);
+      const words = new Set(league.name.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 4)), own = x => x.name.toLowerCase().split(/[^a-z]+/).some(w => words.has(w)), best = new Map([[league.id, { x: league, d: 0, way: [] }]]), done = new Set();
+      for (;;) {
+        let at = null; for (const b of best.values()) if (!done.has(b.x.id) && (!at || b.d < at.d)) at = b;
+        if (!at) break;
+        done.add(at.x.id);
+        if (at.d + FAR.drops > FARTHEST || at.x !== league && at.x.cat !== "boss" && at.x.cat !== "god") continue;
+        for (const [kind, l] of waysFrom(at.x, game)) for (const x of new Set(l)) { const d = at.d + FAR[kind], b = best.get(x.id); if (d <= FARTHEST && (!b || d < b.d)) best.set(x.id, { x, d, kind, way: [...at.way, x] }); }
+      }
+      const heaps = new Map();
+      for (const b of best.values()) if (b.x !== league && !own(b.x)) keepIn(heaps, b.d + "|" + b.kind + "|" + (b.kind === "theme" ? "" : b.x.cat === "god" ? "boss" : b.x.cat), b);
+      const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (l[0].kind !== "theme" && ["boss", "god"].includes(l[0].x.cat) ? 3 : 1) / (l.length > 40 ? Math.log(l.length / 40) + 1 : 1) }));
+      leagueWays.set(key, out);
+      return out;
+    }
+    // The same ranking for whoever needs a league's company: [entry, length, kind], the nearest first, some of each heap
+    function leagueRow(e, game, max, cats) {
+      const heaps = heapsOf(e, game).filter(h => !cats || cats.includes(h.l[0].x.cat) || h.l[0].kind === "theme").sort((a, b) => a.l[0].d - b.l[0].d || b.w - a.w);
+      return heaps.flatMap(h => shuffled(h.l.filter(b => !cats || cats.includes(b.x.cat))).slice(0, h.l[0].d < 3 ? 12 : 4)).slice(0, max).map(b => [b.x, b.d, b.kind]);
+    }
+    const leagueLines = new Map();      // what is said in it
+    function quotesIn(e, game) {
+      const key = e.id + "|" + game;
+      if (!leagueLines.has(key)) leagueLines.set(key, new Set(heapsOf(e, game).filter(h => h.l[0].d === 1 && h.l[0].x.cat === "quote").flatMap(h => h.l.map(b => b.x))));
+      return leagueLines.get(key);
+    }
+    const nearLeague = (e, game, max, cats) => leagueRow(e, game, max, cats).map(([x]) => x);
+    function byItsKin(opts) {
+      const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && e.cat === "league"), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
+      const game = opts.game === "2" ? "2" : "1", heaps = heapsOf(e, game); if (Math.random() > Math.min(LEAGUE_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 ? h.l.length : 0), 0) * 0.15)) return null;
+      for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps); if (r) return r; }
+      return null;
+    }
+    function kinRoll(opts, e, heaps) {
+      let at = Math.random() * heaps.reduce((n, h) => n + h.w, 0), i = 0; while (i < heaps.length - 1 && (at -= heaps[i].w) > 0) i++;
+      const { x, kind, way } = pick(heaps[i].l), from = way.length > 1 && (kind === "story" || kind === "mention" || Math.random() < 0.4) ? way[way.length - 2] : null;      // somebody further off comes with the one they are tied to
+      const via = from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
+      return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, tells: e.id, via: way.map(y => y.id) } : null;
+    }
     function generateOnce(opts) {
-      let r = null;
+      let r = byItsKin(opts); if (r) return r;
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
         if (!r || reads(r, opts)) return r;

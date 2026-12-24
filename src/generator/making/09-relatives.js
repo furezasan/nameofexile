@@ -17,6 +17,7 @@
       return labelled;
     }
     function siblings(e, game, also) {
+      if (e.cat === "league" && !also) return nearLeague(e, game, 24, [...KIN_CATS]);
       const labelled = labelsIn(game);
       const key = e.id + "|" + game + "|" + (also ? also.id : "");
       if (kinSeen.has(key)) return kinSeen.get(key);
@@ -75,7 +76,7 @@
         bondPairs = new Map(); const at = new Map(), put = (k, x) => { if (!at.has(k)) at.set(k, []); at.get(k).push(x.id); };
         for (const x of entries) if (["boss", "god", "place", "league", "monster"].includes(x.cat)) { const n = x.name.replace(/^The /, ""), first = n.split(/[ ,]/)[0]; put(n, x); if (["boss", "god"].includes(x.cat) && first !== n && !NAMESAKES.test(x.name)) put(first, x); }
         const ids = w => at.get((BOND_AS[w] || w.replace(/([a-z])(?=[A-Z])/g, "$1 ")).replace(/^The /, "")) || [];
-        for (const [a, rel, b, only] of BONDS) if (BOND_SAID[rel]) for (const x of ids(a)) for (const y of ids(b)) if (x !== y) { const s = [BOND_SAID[rel], only]; if (!bondPairs.has(x + "|" + y)) bondPairs.set(x + "|" + y, [s[0][0], only]); if (!bondPairs.has(y + "|" + x)) bondPairs.set(y + "|" + x, [s[0][1], only]); }
+        for (const [a, rel, b, only] of [...BONDS, ...TOLD]) for (const x of ids(a)) for (const y of ids(b)) if (x !== y) { const s = [BOND_SAID[rel] || (rel === "speaks" ? ["speaks of", "spoken of by"] : ["in the same story as", "in the same story as"]), only]; if (!bondPairs.has(x + "|" + y)) bondPairs.set(x + "|" + y, [s[0][0], only]); if (!bondPairs.has(y + "|" + x)) bondPairs.set(y + "|" + x, [s[0][1], only]); }
       }
       const s = bondPairs.get(e.id + "|" + p.id); return s && (!s[1] || String(s[1]) === gameNow) ? s[0] : null;
     }
@@ -140,11 +141,17 @@
     }
     /* Is this the one in the list? Una is, and Lachlann of Endless Lament; Ambrosia, Daughter of Merveil is not Merveil, nor is Doedre's Cesspool Doedre. A place only by its whole name */
     const isOne = (e, l) => ["boss", "god", "monster"].includes(e.cat) ? e.name.split(",")[0].replace(/ of .*$/, "").split(" ").some(w => l.has(w)) : (w => w.length > 0 && w.every(x => l.has(x)))(e.name.split(" ").filter(x => !/^(?:The|the|of|City)$/.test(x)));
+    // Who you meet in a league, where the game's files don't say so
+    let folkAt = null;
+    function metIn(e, league, game) {
+      if (!folkAt) { folkAt = new Map(); for (const r of LEAGUE_FOLK.split("\n").map(r => r.split("|"))) { const k = r[0] + "|" + r[1]; folkAt.set(k, (folkAt.get(k) || []).concat(r[2].split("; "))); } }
+      return (folkAt.get(league.name + "|" + game) || []).some(n => e.name === n || e.name.startsWith(n + ","));
+    }
     function traceTo(id, picks, game) {
       const e = byId.get(id); if (!e) return null;
       gameNow = game;
       const WHO = ["boss", "god"], lore = (x, y) => loreOf(x).some(t => [t.I, t.P].some(w => w && (lettersOnly(y.name).toLowerCase() === w.toLowerCase() || y.name.split(/[ ,]/)[0].replace(/'s$/, "") === w && !(NO_NAME.test(w) && WHO.includes(y.cat)))));
-      const drops = (x, y) => (dropsIn(game)[x.name] || []).includes(y.name), madeOn = (x, y) => x.cat === "base" && (wornOn.get(game + "|" + y.name) || []).includes(x.name);
+      const drops = (x, y) => (dropsIn(game)[x.name] || []).includes(y.name) || y.cat === "viscera" && [x.name, x.name.split(",")[0]].some(n => (dropsOf.get(n) || []).includes(y.name)), madeOn = (x, y) => x.cat === "base" && (wornOn.get(game + "|" + y.name) || []).includes(x.name);
       let best = null; const put = (score, to, by, more) => { if (by && (!best || score > best.score)) best = { score, to: to.id, by, ...more }; };
       const firstOf = nameOf, signs = (x, who) => WHO.includes(who.cat) && firstOf(who).length > 3 && !NO_NAME.test(firstOf(who)) && new RegExp("\\b" + firstOf(who) + "\\b").test(voiceOf(signOf(x, game)));
       const loreSaid = (x, y) => signs(x, y) ? ["quotes", "quoted on"] : NO_NAME.test(firstOf(y)) || /'s$/.test(firstOf(y)) ? null : x.name.split(/[^A-Za-z]+/).includes(firstOf(y)) ? ["named after", "namesake of"] : x.cat === "unique" && toldOf(x, game).has(firstOf(y)) ? ["mentions", "mentioned on"] : null;
@@ -165,6 +172,7 @@
         else if (game === "1" && (homeOf().get(e.id) || []).includes(p)) put(17, p, "its home", { say: e.cat === "place" ? "home of" : "lives in" });
         if (e.cat === "support" && p.cat === "skill" && gemFits(p, e) || p.cat === "support" && e.cat === "skill" && gemFits(e, p)) put(5, p, "support gems", { say: e.cat === "support" ? "supports" : "supported by" });
         if (atlasTied(e, game).some(([x]) => x === p) || atlasTied(p, game).some(([x]) => x === e)) put(13, p, "the atlas");
+        if (p.cat === "league" && WHO.includes(e.cat) && metIn(e, p, game)) put(10.5, p, "league", { say: "met in" });
         for (const n of leaguesOf(e, game)) if (leaguesOf(p, game).includes(n)) put(11, p, n + (/ (?:of|the) /.test(n) ? "" : " league"));
         const of = x => new Set([...themesIn(x, game), ...branchLabels(x), ...signsFor(x, gameOf(x, game)).map(s => "!" + s), ...[...traitsFor(x, gameOf(x, game))].map(q => "+" + q), ...(x.classes || []).map(c => "%" + c)]), theirs = of(p), all = labelsIn(game);
         for (const t of of(e)) {

@@ -1,6 +1,7 @@
 // Two words run into one, SkeletalInferno -> Skelferno: often enough, still readable, with the picks in it and both words in the list
 const g = require("./load.js"), id = (n, c) => g.entries.find(e => e.name === n && e.cat === c).id, bad = [], out = [], fused = (a, b) => (g.blendWords(a, b) || { w: null }).w;
 for (const [a, b, want] of [["Skeletal", "Inferno", "Skelferno"], ["Storm", "Armageddon", "Stormageddon"], ["Curse", "Mageblood", "Curseblood"], ["Necrotic", "Venom", "Necrovenom"], ["Fire", "Ice", null]]) if (fused(a, b) !== want) bad.push(a + b + " gives " + fused(a, b));
+for (const [a, b, want] of [["Proto", "Delirium", "Protolirium"], ["Cyber", "Harvest", null]]) { const w = (g.blendWords(a, b, true) || { w: null }).w; if (w !== want) bad.push(a + " before " + b + " gives " + w); }
 const any = l => l[Math.floor(Math.random() * l.length)], ITEMS = g.entries.filter(e => e.cat === "unique" && !e.hidden && e.game === "b"), WHO = g.entries.filter(e => (e.cat === "god" || e.cat === "boss") && !e.extra && e.game === "b");
 const mage = id("Mageblood", "unique"), kit = id("Kitava", "god");
 for (const [what, o, least] of [["nothing", {}, 5], ["a class", { cls: "witch" }, 4], ["an item", { chips: [mage] }, 7], ["two picks", { chips: [mage, kit], pairs: true }, 4]]) {

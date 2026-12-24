@@ -232,7 +232,8 @@
         for (const b of bondsOf(e, c.game).filter(b => b.name).slice(0, 4)) put(5, saidBy(b.x.name));
       }
       const about = [...themes].filter(t => lineSlots.theme.has(t));
-      if (about.length) put(5, lineSlots.theme.get(pick(about)));
+      if (e && e.cat === "league") { const its = quotesIn(e, c.game); if (its.size) put(12, lineSlots.all.filter(s => its.has(s.q))); }
+      if (about.length) put(e && e.cat === "league" ? 1.5 : 5, lineSlots.theme.get(pick(about)));
       if (!from.length || Math.random() < 0.04) put(3, lineSlots.all);
       }
       if (!from.length) return null;

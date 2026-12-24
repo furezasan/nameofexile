@@ -279,13 +279,13 @@
         from("related", same.concat(near([e.cat, "currency", "mechitem"])), 8);
       }
       if (e.cat === "league") {
-        const folk = near(["boss", "god"]);
+        const its = cats => nearLeague(e, game, 24, cats).filter(x => x !== e), folk = its(["boss", "god"]);
         put("people", { why: "its people", who: people(folk, 8), people: true }, 1.5);
         from("people", folk, 8);
-        from("mechanics", near(["mechanic", "monster", "beast"]), 8);
-        from("rewards", near(["mechitem", "currency", "socket"]), 8);
-        from("area", near(["place"]), 6);
-        for (const t of e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 2)) put("about", { n: THEMES.WORDS[t].slice(0, 12).filter(fine) }, 6, "theme");
+        from("mechanics", its(["mechanic", "monster", "beast"]), 8);
+        from("rewards", its(["unique", "viscera", "mechitem", "currency", "socket"]), 8);
+        from("area", its(["place"]), 6);
+        for (const t of e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 2)) put("about", { n: THEMES.WORDS[t].slice(0, 12).filter(fine) }, 2, "theme");
       }
       for (const a of attr) if (BRANCHES[a]) put("attribute", { why: cap(BRANCHES[a].name), n: BRANCHES[a].words.split(" ").filter(w => w !== "Arrow") });
       if (PAIRS[attr]) put("attribute", { why: [...attr].map(a => cap(BRANCHES[a].name)).join(" and "), n: PAIRS[attr].split(" ") }, 4);
