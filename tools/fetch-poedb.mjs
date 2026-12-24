@@ -1,7 +1,8 @@
 // Downloads item affix names and monster names from poedb.tw (PoE1) and poe2db.tw (PoE2)
 // into tools/raw/. Polite: one request at a time with a pause.
-// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas|maps|quests|talk] [1|2]     then: node tools/build-data.mjs
+// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas|maps|quests|talk|leagues] [1|2]     then: node tools/build-data.mjs
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +48,29 @@ for (const game of games) {
     }
     await writeFile(join(OUT, `poedb${game}-areas.json`), JSON.stringify(rows, null, 1));
     console.log(`poe${game} areas: ${rows.length}, with a boss ${rows.filter(r => r.bosses.length).length}, with a line ${rows.filter(r => r.says).length}`);
+    if (only) continue;
+  }
+  if (!only || only === "leagues") {
+    // Every league with its version and first day; the league each unique came out in; and the league folders the game keeps a character's files in
+    const table = [...(await get(base + "League")).replace(/<script[\s\S]*?<\/script>/g, "").matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => plain(c[1]).replace(/&lt;/g, "<").replace(/&gt;/g, ">")));
+    const leagues = table.filter(r => /^\d\.\d+(\.\d+)?$/.test(r[0]) && /^\d{4}-\d\d-\d\d$/.test(r[3] || "")).map(r => ({ version: r[0], name: r[1].replace(/ ?<.*>/, ""), with: (/<(.*)>/.exec(r[1]) || [])[1] || "", from: r[3] }));
+    await writeFile(join(OUT, `poedb${game}-leagues.json`), JSON.stringify(leagues, null, 1));
+    await writeFile(join(OUT, `poedb${game}-areaids.json`), JSON.stringify((await areasOf(game)).filter(a => a.name && !/unused|DNT/i.test(a.name)).map(a => [a.id, a.name])));
+    globalThis.window = {}; for (const f of ["themes", "data", "data.game", "classes.game", "generator"]) createRequire(import.meta.url)("../js/" + f + ".js");
+    const { entries } = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, window.NOE_GAME_DATA), file = join(OUT, `poedb${game}-since.json`), done = JSON.parse(await readFile(file, "utf8").catch(() => "{}"));
+    const todo = entries.filter(e => (e.game === "b" || e.game === String(game)) && ["unique", "boss", "god"].includes(e.cat) && !(e.cat + "|" + e.name in done)); let n = 0;
+    const work = async () => {
+      for (let e; (e = todo.shift());) {
+        let html = null;
+        for (const url of new Set([pageOf(e.name), encodeURIComponent(e.name.replace(/ /g, "_").replace(/['’]/g, "")), encodeURIComponent(e.name.replace(/ /g, "_").replace("Mjolner", "Mjölner").replace("Doppelganger", "Doppelgänger").replace("Maelstrom", "Maelström"))])) { const res = await fetch(base + url, { headers: { "User-Agent": UA } }).catch(() => null); if (!res) continue; if (res.status === 429 || res.status === 403) { console.log("told to stop: " + res.status); todo.length = 0; return; } if (res.ok) { html = await res.text(); if (html) break; } await sleep(300); }
+        const of = {}; if (html && e.cat !== "unique") for (const m of html.matchAll(/Metadata\/(?:Monsters|NPC)\/(?:League\/)?([A-Za-z]+)\//g)) of[m[1]] = (of[m[1]] || 0) + 1;
+        done[e.cat + "|" + e.name] = html === null ? null : e.cat === "unique" ? plain((/Release Version<\/div>\s*<div class="value">([\s\S]*?)<\/div>/.exec(html) || [])[1] || "") : of;
+        if (++n % 50 === 0) await writeFile(file, JSON.stringify(done, null, 1)); await sleep(300);
+      }
+    };
+    await Promise.all([work(), work()]);
+    await writeFile(file, JSON.stringify(done, null, 1));
+    console.log(`poe${game} leagues: ${leagues.length}, looked up ${Object.keys(done).length}, no page ${Object.values(done).filter(v => v === null).length}`);
     if (only) continue;
   }
   if (!only || only === "quests") {

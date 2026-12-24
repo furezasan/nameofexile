@@ -82,8 +82,10 @@ ol { list-style: none; margin: 0; padding: 0; }
 
 .top, main { width: 100%; max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
-.brand { font: 500 21px/1 var(--serif); color: inherit; text-decoration: none; }
-.brand:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 4px; }
+.brand { font: 500 21px/1 var(--serif); white-space: nowrap; }
+.brand, .brand a { color: inherit; text-decoration: none; }
+.brand span { margin: 0 0.15em; color: var(--muted); }
+.brand:focus-visible, .brand a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 4px; }
 .brand em { font-weight: 400; color: var(--gold); }
 kbd {
   font: inherit; color: var(--text);

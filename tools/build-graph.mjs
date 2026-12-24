@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
+import { AREAS, FOLK, FULL as LONG } from "./league-names.mjs";
 import { buildGenerator } from "./build-generator.mjs";
 
 buildGenerator();
@@ -23,7 +24,7 @@ for (const e of entries) {
   if (had) { if (had.game !== e.game) had.game = "b"; } else byKey.set(k, { name: e.name, cat: e.cat, game: e.game });
 }
 // Mora, who asks for help, and the Coven Queen are one, but the game has a name for each: both are listed
-byKey.delete("boss|Mora, The Coven Queen"); byKey.set("boss|Mora", { name: "Mora", cat: "boss", game: "1" });
+byKey.delete("boss|Veruso"); byKey.delete("boss|Mora, The Coven Queen"); byKey.set("boss|Mora", { name: "Mora", cat: "boss", game: "1" });
 // "Kitava" and "Kitava, the Insatiable" are one and the same
 const isPerson = n => n.cat === "god" || n.cat === "boss";
 for (const [k, n] of [...byKey]) if (isPerson(n) && !/[ ,]/.test(n.name)) {
@@ -34,6 +35,8 @@ for (const [k, n] of [...byKey]) if (isPerson(n) && !/[ ,]/.test(n.name)) {
 for (const [keep, short] of [["Alira Darktongue", "Alira"], ["Hector Titucius", "Hector Titucius, Eternal Servant"], ["Kaom", "King Kaom"], ["Tolman, the Exhumer", "Tolman"], ["Lussi", "Lussi \"Rotmother\" Roth"], ["Diamora, Song of Death", "Diamora, the Song of Death"], ["Tangmazu, the Raven Trickster", "The Raven Trickster"], ["Stormgore", "Stormgore, the Guardian"]]) {
   const n = byKey.get("boss|" + keep) || byKey.get("god|" + keep); if (!n) throw new Error("no " + keep); n.short = short; byKey.delete("boss|" + short);
 }
+// Known by a second name, which finds them too
+for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
 const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites)$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
 // Peoples the generator knows only by where they live: the Ardura have their caravan, the Azak their bog
@@ -116,7 +119,7 @@ const placesOf = (g, k) => JSON.parse(readFileSync(new URL(`raw/poedb${g}-${k}.j
 const twins = new Set([...everywhere].filter(w => /^The /.test(w) && everywhere.has(w.slice(4))));      // The Crypt in the story and Crypt, a map, are two places
 // Who is fought there, by the exact name. One we have no entry for gets one
 const fought = (b, game) => { const cats = ["boss", "god", "monster"], n = exact(b, cats) || exact(b.replace(/^The /, ""), cats); if (n) { if (n.game !== game) n.game = "b"; return n; } const made = { name: b, cat: "boss", game, own: true }; nodes.push(made); call(b, made); unmet.add(b); return made; };
-const MEET = 9, NEXT = 10, says = new Map(), unmet = new Set(), area = (name, game) => { const w = name.replace(/ Level \d+$/, ""); let n = exact(w, ["place"]) || (twins.has(w) ? null : exact(w.replace(/^The /, ""), ["place"])); if (!n) call(w, n = { name: w, cat: "place", game, own: true }), nodes.push(n), unmet.add(w); else if (n.game !== game) n.game = "b"; return n; };
+const MEET = 9, NEXT = 10, says = new Map(), unmet = new Set(), lost = new Set(), area = (name, game) => { const w = name.replace(/ Level \d+$/, ""); let n = exact(w, ["place"]) || (twins.has(w) ? null : exact(w.replace(/^The /, ""), ["place"])); if (!n) call(w, n = { name: w, cat: "place", game, own: true }), nodes.push(n), unmet.add(w); else if (n.game !== game) n.game = "b"; return n; };
 for (const g of ["1", "2"]) {
   const areas = placesOf(g, "areas");
   const maps = placesOf(g, "maps").filter(m => m.bosses.length && !areas.some(a => a.name === m.name));
@@ -169,6 +172,38 @@ for (const [first, ...later] of [["Captain Fairgraves", "Fairgraves, Never Dying
   ["Doedre Darktongue", "Doedre the Vile", "Doedre, Darksoul", "Doedre the Defiler"], ["Shavronne of Umbra", "Shavronne the Returned", "Shavronne, Unbound", "Shavronne the Sickening"], ["Maligaro, The Inquisitor", "Maligaro the Mutilator"]])
   for (const w of later) { const a = exact(first), b = exact(w); if (!a || !b) throw new Error("no " + first + " or " + w); link(b, a, 8, "is another name of", "is another name of", "b"); }
 
+// Leagues: when each began, the uniques that came out with it, and the people and places the game files under it
+const CAME = 14, IN = 15, AFTER = 16;
+for (const g of ["1", "2"]) {
+  const list = placesOf(g, "leagues").reverse(), since = placesOf(g, "since"), ids = placesOf(g, "areaids"), told = new Map(), long = w => LONG[g][w] || w;
+  const league = w => { let n = exact(w, ["league"]); if (!n) nodes.push(n = { name: w, cat: "league", game: g, own: true }), call(w, n), unmet.add(w); return n; };
+  let before = [];
+  for (const l of list) {
+    const now = l.name === "Early Access" ? [] : l.name.split(" and ").map(w => league(long(w)));
+    for (const w of l.name.split(" and ")) told.set(w, now);
+    told.set(l.name, now); told.set(l.version, now);
+    const day = new Date(l.from + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    for (const n of now) { says.set(n, [...(says.get(n) || []), ["Version " + l.version + ", from " + day + (l.with ? ", with " + l.with : ""), "", g]]); for (const b of before) link(n, b, AFTER, "came after", "came before", g); }
+    if (l.with && now.length) for (const n of now) link(exact(l.with, ["expansion"]) || exact(l.with.replace(/^The /, ""), ["expansion"]), n, CAME, "came out with", "came out with", g);
+    if (now.length) before = now;
+  }
+  const of = v => told.get(v) || told.get(v.replace(/^Version /, "")) || told.get((/^(?:Version )?(\d\.\d+)\./.exec(v) || [])[1]) || [];
+  for (const [k, v] of Object.entries(since)) {
+    if (!v) continue;
+    const [cat, name] = k.split("|");
+    if (cat === "unique") { const u = exact(name, ["unique"]); for (const n of of(v)) link(u, n, CAME, "came out with", "brought", g); if (u && !of(v).length) says.set(u, [...(says.get(u) || []), ["Came out in " + (g === "2" ? "early access, " : "") + "version " + v.replace(/^Version /, ""), "", g]]); if (!of(v).length && !/^(Version )?0\.[1-9]/.test(v)) lost.add(v); continue; }
+    const main = Object.entries(v).sort((a, b) => b[1] - a[1]).find(([f, n], i, all) => FOLK[g][f] && n > 1 && n / all.reduce((s, x) => s + x[1], 0) > 0.1), who = exact(name, ["god", "boss"]);
+    if (main && who) link(who, league(FOLK[g][main[0]]), IN, "appears in", "is where you meet", g);
+  }
+  // A name that areas outside the league have too (Cemetery, Mansion) is not the league's
+  const homes = new Map(); for (const [id, name] of ids) { const l = (AREAS[g].find(([re]) => new RegExp("^(" + re + ")").test(id)) || [])[1] || (/Hideout/.test(id) ? null : ""); if (l === null) continue; if (!homes.has(name)) homes.set(name, new Set()); homes.get(name).add(l); }
+  for (const [name, l] of homes) if (l.size === 1 && ![...l].includes("")) { const n = exact(name, ["place"]); if (n) link(n, league([...l][0]), IN, "is part of", "is where you find", g); }
+}
+for (const row of readFileSync(new URL("league-folk.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+  if (!row || row[0] === "#") continue;
+  const [name, g, folk] = row.split("\t"); for (const w of folk.split("; ")) { const n = exact(w, ["god", "boss", "faction"]); if (!n) throw new Error("no " + w); link(n, exact(name, ["league"]), IN, "appears in", "is where you meet", g); }
+}
+
 // Who and what a quest's line names, in its own game. Of two entries for one person, the one you meet in that act
 {
   const COMMON = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Captain|Brother|Sister|Black|Great|Father|Mother|Elder|Sun|Moon|Beast|Knight|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Spirit|Count|Master|Hand|Heart|Order|Vaal|Eternal|Labyrinth|Temple|Oriath|Chaos|Forest|Mountain|River|Ruins|Bridge|Prison|Library|Rose|Thorn|Tyrant|Dawn|Dusk|Oak|Thane|Exile|Hideout|Goddess|God|Banner|Blade|Core|Desert|Emperor|Feast|Fields|Fury|Gardens|Gemling|Graveyard|Purity|Seal|Siren|Star|Storm|Terror|Warden|Mistress)$/i;
@@ -198,21 +233,28 @@ const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divinati
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
-const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = new Map(shown.map((n, i) => [n, i])), cats = [...new Set(shown.map(n => n.cat))], G = g => (g === "b" ? 0 : +g);
+// First the names that are joined to something: those are on the page from the start. Then every other name in our data, so that nothing from the game is missing from the search
+const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].map(n => n.name.toLowerCase()));
+const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOOSE = new Set(["mechanic", "ailment", "mechitem", "socket", "expansion", "viscera"]), others = new Map();
+for (const n of [...nodes, ...entries]) {
+  if (tied.has(n) || OURS_NOT_GAME.has(n.cat) || n.cat === "faction" || there.has(bare(n)) || isPerson(n) && known.has(n.name.replace(/^The /, "").toLowerCase()) || LOOSE.has(n.cat) && names.has(n.name.toLowerCase())) continue;      // Breach the mechanic is Breach the league's page
+  const k = bare(n), had = others.get(k); if (!had) others.set(k, n.links && !nodes.includes(n) ? { name: n.name, cat: n.cat, game: n.game } : n); else if (had.game !== n.game) had.game = "b";
+}
+const rest = [...others.values()].map((n, i) => [n, i]).sort(([a, i], [b, j]) => a.cat.localeCompare(b.cat) || String(a.game).localeCompare(String(b.game)) || i - j).map(x => x[0]), first = nodes.filter(n => tied.has(n)), shown = [...first, ...rest], at = new Map(shown.map((n, i) => [n, i])), cats = [...new Set(first.map(n => n.cat))], G = g => (g === "b" ? 0 : +g);
 // What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
 // A quest the generator has under another kind (The Storm Blade is an item) goes by that
 const inNames = n => { const bare = s => s.replace(/^The /, "").toLowerCase(), l = entries.filter(e => bare(e.name) === bare(n.name) && !["quote", "prefix", "suffix"].includes(e.cat)), e = l.find(e => e.cat === "quest") || l[0]; return [e ? e.cat + ":" + slug(e.name) : ""]; };
 const pick = n => (n.cat === "quest" ? inNames(n) : n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const two = new Set(l.map(x => x[2])).size > 1; return [at.get(n), l.map(([act, text, g]) => [two ? "PoE" + g + " " + act : act, text])]; });
-const data = { places, cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c === "act" ? "place" : c === "quest" ? "notable" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c === "act" ? "place" : c === "quest" ? "notable" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it
 {
-  const many = shown.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
+  const many = first.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
   const best = (map, k, i) => { const j = map.get(k); if (j === undefined || many[i] > many[j]) map.set(k, i); };
   const TITLES = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
   const PLACES = /^(Lioneye's Watch|The Twilight Strand|Highgate|Overseer's Tower|Kingsmarch|Oriath|Sarn|Theopolis|Ogham|Keth|Axiom Prison|The Halani Gates|Arastas|The Grelwood|Prisoner's Gate|The Rogue Harbour|Utzaal|Aggorat|The Sceptre of God)$/;
-  shown.forEach((n, i) => {
+  first.forEach((n, i) => {
     if (n.cat === "place" && PLACES.test(n.name)) { best(whole, n.name, i); if (/^The /.test(n.name)) best(whole, "the" + n.name.slice(3), i); }
     if (!isPerson(n) && n.cat !== "faction") return;
     const short = n.name.split(", ")[0]; best(whole, short, i); if (/^The /.test(short)) { best(whole, "the" + short.slice(3), i); if (short.length > 9) best(whole, short.slice(4), i); }
@@ -220,11 +262,11 @@ const data = { places, cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god
   });
   for (const [w, l] of byWord) if (l.size === 1 && !whole.has(w)) whole.set(w, whole.get([...l][0]));
   const NOT = /^(Fidelity|Chaos|Decay|Tangle)$/, keys = [...whole.keys()].filter(k => !NOT.test(k)).sort((a, b) => b.length - a.length), rx = new RegExp("\\b(" + keys.map(k => k.replace(/[^\w ']/g, "\\$&")).join("|") + ")\\b", "g");
-  for (const l of data.lines) { const by = whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? shown.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
+  for (const l of data.lines) { const by = whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? first.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
 }
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== MEET || onWay.has(l[1])), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== MEET || onWay.has(l[1])), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -235,8 +277,20 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== MEET || onWay.has(
     for (const n of [...story, ...shown]) if (n.cat === "place" ? story.has(n) || n.game === "b" && !everywhere.has(n.name) || n.game === g && !everywhere.has(n.name) : (n.game === g || n.game === "b") && (isPerson(n) || n.cat === "faction")) { const short = n.name.split(", ")[0], main = isPerson(n) && who(short); put(short, at.get(main && at.has(main) ? main : n)); if (n.short) put(n.short, at.get(n)); }
     for (const r of placesOf(g, "talk")) { const q = by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
   }
-  writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
+  // An item's own text, where no tie shows it already
+  const quoted = new Set(links.filter(l => l.type === 1).map(l => l.a)), wrote = {}; for (const n of shown) if ((n.cat === "unique" || n.cat === "card") && !quoted.has(n)) { const l = [...new Map((textOf.get(plain(n.name)) || []).map(f => [f.text, [f.text, +f.game || 0]])).values()]; if (l.length) wrote[at.get(n)] = l; }
+  console.log({ flavourTexts: Object.keys(wrote).length });
+  writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });
 }
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
-console.log({ names: shown.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });
+// The rest: a list of names for each kind and game, in the same order as here
+{
+  const MORE = { boss: "Character", god: "God", place: "Place", card: "Divination Card" }, groups = [];
+  for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : colour(c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
+  writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
+  console.log({ otherNames: rest.length });
+}
+console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });

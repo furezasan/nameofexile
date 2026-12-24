@@ -13,7 +13,20 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
 }
 const has = (a, how, b) => D.links.some(l => D.nodes[l[0]][0] === a && l[3] === how && D.nodes[l[1]][0] === b);
 for (const [a, how, b] of [["The Shaper", "is fought in", "The Shaper's Realm"], ["Diamora, Song of Death", "is fought in", "Singing Caverns"], ["Lioneye's Watch", "is in", "Act 1, Path of Exile"], ["The Ardura Caravan", "is in", "Act 2, Path of Exile 2"], ["The Caged Brute", "is a quest in", "Act 1, Path of Exile"], ["The Caged Brute", "names", "Brutus, Lord Incarcerator"], ["Treacherous Ground", "is a quest in", "Act 1, Path of Exile 2"]]) if (!has(a, how, b)) bad.push(a + " " + how + " " + b);
-require(join(root, "graph/talk.js")); for (const [i, l] of Object.entries(window.NOE_TALK)) for (const [w, by, text, g] of l) if (!D.nodes[i] || w >= D.nodes.length || !by || !text || ![1, 2].includes(g) || /[<>{}]|\bDNT\b/.test(text)) bad.push("untidy talk of " + (D.nodes[i] || i)[0]);
+// Every other name in our data can be looked up: none missing, none there twice
+require(join(root, "graph/rest.js")); const R = window.NOE_REST, more = R.groups.flatMap(([c, g, l]) => l.split("|").map(n => [n, c, g])), total = D.nodes.length + more.length, low = s => s.replace(/^The /, "").toLowerCase();
+require(join(root, "graph/talk.js")); for (const [i, l] of Object.entries(window.NOE_TALK)) for (const [w, by, text, g] of l) if (+i >= total || w >= total || !by || !text || ![1, 2].includes(g) || /[<>{}]|\bDNT\b/.test(text)) bad.push("untidy talk of " + (D.nodes[i] || i)[0]);
+// Leagues: what came out with each, who you meet there, and nobody from another league
+for (const [a, how, b] of [["Mageblood", "came out with", "Scourge"], ["Mageblood", "came out with", "Runes of Aldur"], ["Headhunter", "came out with", "Nemesis"], ["Cinderswallow Urn", "came out with", "Betrayal"], ["Karst", "appears in", "Heist"], ["Catarina, Master of Undeath", "appears in", "Betrayal"], ["Zilquapa, Architect of the Breach", "appears in", "Incursion"], ["Kosis, The Revelation", "appears in", "Delirium"], ["Kingsmarch", "is part of", "Settlers of Kalguur"], ["Heist", "came after", "Harvest"], ["Fate of the Vaal", "came after", "Rise of the Abyssal"]]) if (!has(a, how, b)) bad.push(a + " " + how + " " + b);
+if (has("Zilquapa, Architect of the Breach", "appears in", "Breach") || has("Kosis, The Revelation", "appears in", "Affliction")) bad.push("in the wrong league");
+const leagues = D.nodes.map((n, i) => i).filter(i => D.cats[D.nodes[i][1]][3] === "league"); if (leagues.length < 48) bad.push("only " + leagues.length + " leagues");
+for (const i of leagues) if (!D.places.some(p => p[0] === i)) bad.push("no date for " + name(i));
+const listed = new Set([...D.nodes.map(n => low(n[0])), ...more.map(n => low(n[0])), ...D.also.map(a => low(a[1]))]), firsts = new Set([...D.nodes, ...more].map(n => low(n[0].split(", ")[0])));
+for (const w of ["Enfolding Dawn", "Andvarius", "Hope", "Colossal Bonestalker", "Divine Orb", "Fireball", "Heavy Belt", "Chaos Inoculation"]) if (!listed.has(low(w))) bad.push("cannot find " + w);
+for (const e of require("./load.js").entries) if (!["quote", "concept", "meta", "build", "own"].includes(e.cat) && !listed.has(low(e.name)) && !firsts.has(low(e.name)) && !D.nodes.some(n => n[0].toLowerCase().includes(e.name.toLowerCase()))) bad.push("not listed: " + e.name);
+if (new Set(more.map(n => n[0] + n[1])).size !== more.length) bad.push("a name listed twice");
+for (const [n, c] of more) if (!n || !R.cats[c] || /[<>{}]|\bDNT\b/.test(n)) bad.push("untidy name: " + n);
+for (const w of ["Alva Valai", "Jun Ortoi"]) if (!D.also.some(a => a[1] === w)) bad.push("cannot find " + w);
 const helena = D.lines.find(l => l[1] === "Helena"); if (!helena || name(helena[2]) !== "Helena") bad.push("Helena's lines do not lead to her");
 const met = (who, where) => D.links.some(l => l[2] === 9 && name(l[0]).startsWith(who) && name(l[1]) === where);
 for (const [w, p] of [["Tarkleigh", "Lioneye's Watch"], ["Hillock", "The Twilight Strand"], ["Una", "Clearfell Encampment"], ["Beira", "Clearfell"], ["Leitis", "Clearfell Encampment"], ["Kurai", "The Rogue Harbour"]]) if (!met(w, p)) bad.push(w + " is not in " + p);

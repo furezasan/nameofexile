@@ -3,24 +3,26 @@
   "use strict";
   const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13;
-  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [NEXT, "Nearby"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5];      // how far a step takes you: ties between people read best
+  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16;
+  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [NEXT, "Nearby"], [IN, n => (n.kind === "League" ? "Who And Where" : "Leagues")], [CAME, n => (n.kind === "League" ? "Uniques" : "League")], [AFTER, "Before And After"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6];      // how far a step takes you: ties between people read best
 
   const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
-  const N = D.nodes.map(([name, cat, game, pick]) => {
-    const [short, ...rest] = name.split(", "), [kind, colour, alive, key] = D.cats[cat];
+  const N = D.nodes.map(([name, cat, game, pick]) => make(name, D.cats[cat], game, pick));
+  function make(name, [kind, colour, alive, key], game, pick) {
+    const [short, ...rest] = name.split(", ");
     const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [], tells: [], heard: [] };
     // "The Witch slew ...", but Kaom is just Kaom
     n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Ardura|Azak|Orok|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
     n.pick = pick === undefined ? key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : pick;      // as the generator's links write it
     return n;
-  });
+  }
   // The address: the short name, for the one with the most ties if several share it
-  for (const [n] of N.map((n, i) => [n, many[i]]).sort((a, b) => b[1] - a[1])) {
+  for (const [n] of N.map((n, i) => [n, many[i]]).sort((a, b) => b[1] - a[1])) address(n);
+  function address(n) {
     const { short, name, kind } = n;
     let s = short.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (slugs.has(s)) { const full = name.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-"); s = slugs.has(full) ? full + "-" + kind.toLowerCase().replace(/\W+/g, "-") : full; }
+    if (slugs.has(s)) { const full = name.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-"); s = slugs.has(full) ? full + "-" + kind.toLowerCase().replace(/\W+/g, "-") : full; for (let i = 2, one = s; slugs.has(s); i++) s = one + "-" + i; }
     slugs.set(s, n); n.slug = s;
   }
   // Each end keeps the tie in its own words: does = what this one does to the other, done = what the other does to this one
@@ -33,8 +35,9 @@
   }
 
   for (const [i, l] of D.places) N[i].says = l;
+  for (const [i, w] of D.also) N[i].also = w;      // Alva Valai, for Alva
   let game = 0, me = null, end = null, trail = [];
-  const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
+  const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" || o.type === CAME && o.to.kind === "League" && o.to.game ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
   const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b));
   const caption = (o, n) => o.done.replace(/^(is|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
@@ -65,20 +68,26 @@
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
-    $("told").innerHTML = tools(n) + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
-      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> ${n.kind === "Act" || n.kind === "Quest" ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+    $("told").innerHTML = tools(n) + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) +
+      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="talk"></div>`;
     $("told").scrollTop = 0; talk(n);
     document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
   }
   // What the people in the towns say of a name. There is a lot of it, so it comes when the first name is opened
-  let asked = null;
+  const files = {}, file = name => files[name] ||= new Promise((done, fail) => { const s = document.createElement("script"); s.src = name; s.onload = done; s.onerror = () => { files[name] = null; fail(); }; document.head.append(s); });
+  // Every other name in our data, with nothing joined to it and no dot on the map. Many, so they come after the page is up
+  let all = null;
+  const others = () => all ||= file("rest.js").then(() => {
+    const R = window.NOE_REST; for (const [cat, game, names] of R.groups) for (const name of names.split("|")) N.push(make(name, [...R.cats[cat], cat], game));
+    for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
+    for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
+  }, () => { all = null; });
   function talk(n) {
-    asked ||= new Promise((done, fail) => { const s = document.createElement("script"); s.src = "talk.js"; s.onload = done; s.onerror = () => { asked = null; fail(); }; document.head.append(s); });
-    asked.then(() => {
-      const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game); if (me !== n || !l.length || !$("talk")) return;
-      $("talk").innerHTML = `<h2 class="label">What They Say</h2>` + l.map(([who, by, text]) => `<blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote>`).join("");
+    file("talk.js").then(() => {
+      const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game), f = ((window.NOE_FLAVOUR || {})[N.indexOf(n)] || []).filter(x => !game || !x[1] || x[1] === game); if (me !== n || !(l.length || f.length) || !$("talk")) return;
+      $("talk").innerHTML = (f.length ? `<h2 class="label">Flavour Text</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2>` + l.map(([who, by, text]) => `<blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote>`).join(""));
     }, () => {});
   }
   // Too many for the picture: some of every sort, the closest first
@@ -323,8 +332,10 @@
   }
   const seePath = ms => { sized($("stage")); const l = path.filter(n => n.spot).map(n => n.spot.home); fly(l.length ? around(l, 160, view.least * 4) : whole(), 1, ms); };
   const sized = stage => { if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; } };
+  let tried = false;
   function open(place) {
     const [a, b] = place.split("/").map(s => slugs.get(s));
+    if (place && (!a || place.includes("/") && !b) && !tried) { tried = true; others().then(() => open(location.hash.slice(1))); }      // one of the many others
     me = a || null; end = a && b && b !== a ? b : null;
     if (me && !end) { trail = trail.filter(t => t !== me); trail.push(me); trail = trail.slice(-6); }
     show();
@@ -335,19 +346,19 @@
   /* ---------- search ---------- */
   function find(q) {
     q = q.toLowerCase().trim(); if (!q) return [];
-    return N.map(n => { const t = n.name.toLowerCase(), i = t.indexOf(q); return [n, i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
+    return N.map(n => { const t = (n.name + (n.also ? " / " + n.also : "")).toLowerCase(), i = t.indexOf(q); return [n, i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
       .filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 7).map(x => x[0]);
   }
   for (const [id, pick] of [["from", n => go(n.slug)], ["to", n => go(me ? me.slug + "/" + n.slug : n.slug)]]) {
-    const box = $(id), list = $(id + "List"); let hits = [], at = 0;
+    const box = $(id), list = $(id + "List"); let hits = [], at = 0, typed = false;
     const draw = () => {
       list.innerHTML = hits.map((n, i) => `<div role="option" id="${id}${i}" aria-selected="${i === at}" data-i="${i}"><i class="dot" style="--c:${n.colour}"></i>${esc(n.name)}<small>${esc(n.kind)}</small></div>`).join("");
       box.setAttribute("aria-expanded", !!hits.length); if (hits.length) box.setAttribute("aria-activedescendant", id + at); else box.removeAttribute("aria-activedescendant");
     };
-    const close = () => { hits = []; draw(); };
+    const close = () => { typed = false; hits = []; draw(); };
     const take = n => { close(); if (n) pick(n); };
-    box.addEventListener("focus", () => box.select());
-    box.addEventListener("input", () => { hits = find(box.value); at = 0; draw(); });
+    box.addEventListener("focus", () => { box.select(); others().then(() => { if (box.value && document.activeElement === box && typed) { hits = find(box.value); at = 0; draw(); } }); });
+    box.addEventListener("input", () => { typed = true; hits = find(box.value); at = 0; draw(); });
     box.addEventListener("blur", () => { close(); box.value = id === "from" ? (me ? me.short : "") : end ? end.short : ""; });
     box.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (hits.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw(); } }
