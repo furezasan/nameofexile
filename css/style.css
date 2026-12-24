@@ -383,7 +383,8 @@ footer { text-align: center; }
 .credits li:first-child { border-top: 0; }
 .credits li span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
 .credits a:not(.btn) { color: var(--gold-bright); text-underline-offset: 3px; }
-.credits a:not(.btn):hover { color: var(--text); }
+.credits li span a:not(.btn) { color: inherit; }
+.credits a:not(.btn):hover, .credits li span a:hover { color: var(--text); }
 .credits a:focus-visible, .disclaimer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 .coffee:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
