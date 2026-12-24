@@ -359,3 +359,8 @@ Witch	speaks of	Heart of the Blight	2	2	Witch	Is this thing the blight's source?
 Ranger	speaks of	Heart of the Blight	2	2	Ranger	That must be the root of this blight.
 Druid	speaks of	Heart of the Blight	2	2	Druid	This blight... now comes to an end.
 Shadow	speaks of	Heart of the Blight	2	2	Shadow	Looks like the blight is dying. Good.
+The Maven	raiser	Baran, The Crusader	1	1	Kirac	The Maven 'collected' Baran and keeps resurrecting him for her sick games.
+Kirac	foe	The Maven	1	1	Kirac	Don't let her make you part of her collection.
+The Maven	foe	The Tangle	1	1	The Maven	The Atlas is mine now. The Tangle cannot be allowed to infest it!
+The Maven	foe	The Cleansing Fire	1	1	The Maven	The Atlas is mine. The Cleansing Fire cannot have it!
+The Maven	foe	The Black Star	1	1	The Maven	Destroy The Black Star!

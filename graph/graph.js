@@ -5,7 +5,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
   const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16, BASE = 17, NAMED = 18;
   const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [NEXT, "Nearby"], [IN, n => (n.kind === "League" ? "Who And Where" : "Leagues")], [CAME, n => (n.kind === "League" ? "Uniques" : "League")], [AFTER, "Before And After"], [NAMED, n => (n.person ? "Carries The Name" : "Named After")], [BASE, n => (n.kind === "Unique" ? "Base Type" : "Uniques")], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 12, 3];      // how far a step takes you: ties between people read best
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 5, 3];      // how far a step takes you: ties between people read best
 
   const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
   const N = D.nodes.map(([name, cat, game, pick]) => make(name, D.cats[cat], game, pick));
@@ -106,7 +106,7 @@
       let x = null; for (const n of open) if (!x || far.get(n) < far.get(x)) x = n;
       open.delete(x); if (x === b) break;
       for (const o of x.out) if (inGame(o)) {
-        const d = far.get(x) + COST[o.type] + (o.to.kind === "Class" && o.to !== b ? 2.5 : 0);      // a class knows everyone: a dull way round
+        const d = far.get(x) + COST[o.type] + (o.to !== b && { Class: 2.5, League: 30, Expansion: 30 }[o.to.kind] || 0);      // a class knows everyone: a dull way round. What came out together has nothing to do with the world: only when there is no other way
         if (d < (far.has(o.to) ? far.get(o.to) : Infinity)) { far.set(o.to, d); from.set(o.to, [x, o]); open.add(o.to); }
       }
     }
