@@ -1,8 +1,8 @@
-// The knowledge graph's data: every tie has its line and its wording, nothing is joined to itself, and the names people will look for are there
+// The name graph's data: every tie has its line and its wording, nothing is joined to itself, and the names people will look for are there
 const { readFileSync } = require("node:fs"), { join } = require("node:path");
 const root = join(__dirname, ".."), bad = [];
-global.window = {}; require(join(root, "lore/data.js"));
-const D = window.NOE_LORE_MAP, name = i => D.nodes[i][0], find = w => D.nodes.findIndex(n => n[0] === w || n[0].startsWith(w + ","));
+global.window = {}; require(join(root, "graph/data.js"));
+const D = window.NOE_GRAPH, name = i => D.nodes[i][0], find = w => D.nodes.findIndex(n => n[0] === w || n[0].startsWith(w + ","));
 const rows = readFileSync(join(root, "tools/lore-ties.tsv"), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => l.split("\t"));
 for (const r of rows) if (r.length !== 7 || r.some(x => !x)) bad.push("a tie without its line: " + r.join(" ").slice(0, 60));
 for (const [a, b, type, ab, ba, game, l] of D.links) {
@@ -19,5 +19,5 @@ const joined = (a, b, how) => D.links.some(l => ((name(l[0]) === name(find(a)) &
 for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", "Kaom"], ["Zana", "is the daughter of", "Valdo"], ["The Coven Queen", "leads", "The Covenites"], ["Mora", "is", "The Coven Queen"], ["Sin", "is the brother of", "Innocence"], ["Hinekora", "imprisoned", "Kitava"], ["Headhunter", "names", "Kaom"]]) if (!joined(a, b, how)) bad.push([a, how, b].join(" "));
 for (const g of ["Kitava", "Sin", "Innocence", "Solaris", "Lunaris", "Hinekora", "Tukohama"]) if (D.cats[D.nodes[find(g)][1]][0] !== "God") bad.push(g + " is a god");
 const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
-const css = readFileSync(join(root, "lore/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "lore/lore.js"), "utf8"))) bad.push("a wiki named outside the credits");
+const css = readFileSync(join(root, "graph/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "graph/graph.js"), "utf8"))) bad.push("a wiki named outside the credits");
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");

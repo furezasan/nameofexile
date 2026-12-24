@@ -372,7 +372,7 @@
     const missing = addPicks([...list("with").map(t => ["chips", t]), ...list("never").map(t => ["never", t])]);
     if (loading) pendingPicks = missing;
     renderFilters();
-    if (!m[1]) return false;       // only filters, as from the knowledge graph: a fresh name with them
+    if (!m[1]) return false;       // only filters, as from the name graph: a fresh name with them
     show({ ...withRefs(gen.fromName(m[1], p.get("vaal") === "1", filterIds()), linkRefs(p, m[1])), shared: true, link: p, setup: setupNow() });
     return true;
   }

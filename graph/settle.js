@@ -1,5 +1,5 @@
 // How the dots of a region come to rest: ties pull, dots keep their distance, the middle holds them together.
-// The page runs it live; tools/lore-map.mjs runs the same rules to lay the map out, so both agree on where everything ends up
+// The page runs it live; tools/graph-map.mjs runs the same rules to lay the map out, so both agree on where everything ends up
 window.NOE_SETTLE = {
   radius: weight => 1.6 + Math.sqrt(weight) * 0.55,
   // region = { x, y, dots: [{ x, y, vx, vy, r, ties }], ties: [[dot, dot, weight]] }, heat from 1 (lively) to 0 (still). A held dot has hold: [x, y]

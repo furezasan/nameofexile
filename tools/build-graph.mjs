@@ -1,10 +1,10 @@
-// Makes lore/data.js, what the knowledge graph shows: names, how they are joined, and the game's own line for it.
-// Run: node tools/build-lore.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
+// Makes graph/data.js, what the name graph shows: names, how they are joined, and the game's own line for it.
+// Run: node tools/build-graph.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
 // Ties between people come from tools/lore-ties.tsv, each read against its line. The rest comes from the game's data.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { layOut } from "./lore-map.mjs";
+import { layOut } from "./graph-map.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
 import { buildGenerator } from "./build-generator.mjs";
 
@@ -149,5 +149,5 @@ const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD 
   for (const l of data.lines) { const by = whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? shown.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
 }
 data.map = layOut(data.nodes, data.links, i => data.cats[data.nodes[i][1]][3] === "class");
-writeFileSync(new URL("lore/data.js", root), "// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_LORE_MAP = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
+writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });

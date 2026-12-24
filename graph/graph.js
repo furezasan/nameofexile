@@ -1,7 +1,7 @@
-// The knowledge graph: one name and all it is joined to, or the way from one name to another. The data is lore/data.js, made by tools/build-lore.mjs
+// The name graph: one name and all it is joined to, or the way from one name to another. The data is graph/data.js, made by tools/build-graph.mjs
 (() => {
   "use strict";
-  const D = window.NOE_LORE_MAP, $ = id => document.getElementById(id);
+  const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
   const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8;
   const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
@@ -68,7 +68,7 @@
       GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame));
     $("told").scrollTop = 0;
-    document.title = n.short + ": Knowledge Graph";
+    document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
   }
   // Too many for the picture: some of every sort, the closest first
@@ -102,7 +102,7 @@
       ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map(([, o], i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No connection found</h1><p>${game ? "Not in this game alone. Try Both." : "We haven't found a line in the game that connects them yet."}</p></div></div>`;
     $("told").innerHTML = `<div class="does"><button type="button" data-share>Copy Link</button></div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
-    document.title = `${a.short} to ${b.short}: Knowledge Graph`;
+    document.title = `${a.short} to ${b.short}: Name Graph`;
     return steps ? [a, ...steps.map(x => x[1].to)] : [a, b];
   }
   const TRY = [["kitava", "headhunter"], ["zana", "faustus"], ["lilly-roth", "daresso"], ["kaom", "izaro"], ["shakari", "innocence"], ["sirus", "piety"], ["merveil", "atziri"]];
@@ -285,7 +285,7 @@
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
     $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
-    $("told").scrollTop = 0; document.title = "Knowledge Graph: Name of Exile";
+    $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 
   /* ---------- where we are: the address says it, so Back works and links can be shared ---------- */
@@ -378,5 +378,5 @@
   size(); fitMap(); open(location.hash.slice(1));
   new ResizeObserver(() => { if (map.w !== $("stage").clientWidth || map.h !== $("stage").clientHeight) { if (end) { seePath(0); return; } size(); home = null; if (me) show(true); else { fitMap(); draw(); } } }).observe($("stage"));
   if (document.fonts) document.fonts.ready.then(draw);
-  window.NOE_LORE_PAGE = { names: N, way, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
+  window.NOE_GRAPH_PAGE = { names: N, way, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
 })();

@@ -1,5 +1,5 @@
-// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games
-window.NOE_LORE_MAP = {"cats":[["Unique","#c9763a",0,"unique"],
+// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games
+window.NOE_GRAPH = {"cats":[["Unique","#c9763a",0,"unique"],
 ["League","#82b96c",0,"league"],
 ["Key","#9aa3ad",0,"mechitem"],
 ["Character","#d65a5a",1,"boss"],

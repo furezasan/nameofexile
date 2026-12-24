@@ -1,11 +1,11 @@
-// Where each name goes on the knowledge graph's map. Names that are tied together form a region; tied regions lie near each other.
-// Used by tools/build-lore.mjs. The same data always gives the same map.
+// Where each name goes on the name graph's map. Names that are tied together form a region; tied regions lie near each other.
+// Used by tools/build-graph.mjs. The same data always gives the same map.
 const PULL = { 0: 3, 1: 1, 3: 1, 5: 1, 8: 6 };      // ties between people shape the map; classes speak of everyone, so they stay off it
 // What a region is called, by a name in it. Ours, like the regions themselves
 const REGIONS = { "The Shaper": "The Atlas", Kaom: "The Karui", Doryani: "The Vaal", Chitus: "The Eternal Empire", Dominus: "The Templars", Malachai: "Malachai's Circle", Sin: "Sin And The Maraketh", Kulemak: "Lords Of Undeath", Einhar: "The First Ones", Lycia: "The Sanctum", Merveil: "The Coast", Jamanra: "The Faridun", Dannig: "Rogues And Settlers", "It That Was Esh": "The Breach", Solaris: "Sun And Moon", Velka: "The Sovereign", "The Maven": "The Maven" };
 const SMALLEST = 4;
 
-globalThis.window ??= {}; await import("../lore/settle.js");
+globalThis.window ??= {}; await import("../graph/settle.js");
 const { step, radius } = window.NOE_SETTLE;
 
 export function layOut(nodes, links, isClass) {

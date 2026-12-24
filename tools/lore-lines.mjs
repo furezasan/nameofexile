@@ -1,4 +1,4 @@
-// The game's own lines, as written: flavour text, NPC dialogue and class voice lines. tools/build-lore.mjs looks for proof in them.
+// The game's own lines, as written: flavour text, NPC dialogue and class voice lines. tools/build-graph.mjs looks for proof in them.
 // Needs the files tools/fetch-*.mjs put in tools/raw/.
 import { readFileSync } from "node:fs";
 import { parseLuaTable } from "./lua-table.mjs";
