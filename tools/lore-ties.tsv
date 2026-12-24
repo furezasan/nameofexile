@@ -28,7 +28,7 @@ Avarius	vessel	Innocence	b	1	Utula	It's High Templar Avarius I'm talking about, 
 Trialmaster	servant	Chaos	b	1	The Trialmaster	Chaos aid me!
 Varashta	foe	Saresh	b	1	Saresh, The Weeping Black	Varashta? Do you believe her unbiased and truthful?
 Jun	foe	Catarina	b	1	Jun	No more games, Catarina. I'm going to kill you.
-Cassia	foe	Blight	b	1	Cassia	Before we strike at the heart of the Blight, please make sure you're ready for what awaits us. This would be a very inconvenient time for you to die.
+Cassia	foe	The Blight	1	1	Cassia	Before we strike at the heart of the Blight, please make sure you're ready for what awaits us. This would be a very inconvenient time for you to die.
 Einhar	hunter	Farrul	b	1	Einhar	It is also how I learned that Farrul's secrets lie in the blood of hounds, cats, and others of warm blood. Go, find many, and we will find Farrul.
 Einhar	hunter	Fenumus	b	1	Einhar	The path to Fenumus is in the blood of bugs. Spiders.
 Einhar	hunter	Saqawal	b	1	Einhar	She reminds Einhar of the great, feathered Saqawal. I like to sneak up behind her as if she was Saqawal and I were Einhar, and I try to pounce like Einhar would pounce.
@@ -340,3 +340,22 @@ Lundara	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a 
 Maraketh	foe	Abyssals	2	2	Sorceress	It was against the Abyssals that our culture was forged.
 Toryal	foe	Abyssals	1	1	*Khatal's Weeping	We fought the Abyssals, too. That's the part they leave out.
 Amanamu	tempter	Saresh, of the Weeping Black	1	1	Saresh, The Weeping Black	I should have taken Amanamu's offer...
+Heart of the Blight	heart	The Blight	2	2	Monk	There stands the beating heart of all this blight!
+Dominus, High Templar	jailer	Heart of the Blight	2	2	Elwynian	I read an account of Dominus' involvement with this stuff. Had an infected Templar locked away. Said he'd 'contained the problem'...
+Elwynian	reader	The Blight	2	2	Elwynian	Creatures afflicted by blight seek out others to infect. Like the blight was some kind of puppet master.
+Derian, Plagued Groundskeeper	infected	The Blight	2	2	Groundskeeper's Notes	New blooms. Pulled out to the root. Back the next day. Twice as many. Glowing spores. They turned my hands black.
+Elwynian	friend	Cedrus	2	2	Elwynian	But... Cedrus was kind.
+Cassia	old friend	Dominus, High Templar	1	1	Cassia	I knew Dominus well. We worked together. Ate together. There was a time when I would have called him my friend.
+Cassia	rival	Piety, the Abomination	1	1	Cassia	I've seen some of her work. Unimpressive, considering the resources she has available to her. Not that I'm envious. I'm not.
+Cassia	devotee	Innocence	1	1	Cassia	The Innocence you slew was not the God I know. My God is selfless. Humble.
+Baran, The Crusader	benefactor	Cassia	1	1	Baran's Journal I	To my brothers and sisters of the Templar faith in exile, Herules, Gomin, Cassia, and Landren, I bequeath to you my home in Oriath
+Zana	ally	Cassia	1	1	Zana	Sister Cassia is already there, and setting up her equipment. I need you to help her exterminate the Blight before it can spread
+Huntress	speaks of	Heart of the Blight	2	2	Huntress	This thing must be the heart o' the blight!
+Monk	speaks of	Heart of the Blight	2	2	Monk	There stands the beating heart of all this blight!
+Duelist	speaks of	Heart of the Blight	2	2	Duelist	This is it – the source of the blight!
+Sorceress	speaks of	Heart of the Blight	2	2	Sorceress	The source of the blight... it is enormous.
+Warrior	speaks of	Heart of the Blight	2	2	Warrior	This... the source of the blight!
+Witch	speaks of	Heart of the Blight	2	2	Witch	Is this thing the blight's source?
+Ranger	speaks of	Heart of the Blight	2	2	Ranger	That must be the root of this blight.
+Druid	speaks of	Heart of the Blight	2	2	Druid	This blight... now comes to an end.
+Shadow	speaks of	Heart of the Blight	2	2	Shadow	Looks like the blight is dying. Good.

@@ -69,7 +69,7 @@ const link = (a, b, type, ab, ba, game, proof) => {
 };
 
 // How a tie reads from each side: "Kaom slew Akoya", "Akoya was slain by Kaom"
-const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old bunkmate": "is an old bunkmate of" };
+const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old friend": "was once a friend of", "old bunkmate": "is an old bunkmate of" };
 const READS = {
   slayer: ["slew", "was slain by"], sister: ["is the sister of", "is the sibling of"], brother: ["is the brother of", "is the sibling of"], daughter: ["is the daughter of", "is the parent of"], son: ["is the son of", "is the parent of"], father: ["is the father of", "is the child of"],
   granddaughter: ["is the granddaughter of", "is the grandparent of"], grandmother: ["is the grandmother of", "is the grandchild of"], "great-grandson": ["is the great-grandson of", "is the great-grandfather of"], uncle: ["is the uncle of", "is the nephew of"],
@@ -79,13 +79,13 @@ const READS = {
   raiser: ["raised from the dead", "was raised from the dead by"], usurper: ["overthrew", "was overthrown by"], vessel: ["is the vessel of", "took the body of"], servant: ["serves", "is served by"], vassal: ["serves", "is served by"], hunter: ["hunts", "is hunted by"], kin: ["is of the bloodline that founded", "was founded by an ancestor of"], seeker: ["seeks the fate of", "is sought after by"],
   successor: ["succeeded", "was succeeded by"], heir: ["claims the title of", "left a title to"], exiler: ["exiled", "was exiled by"], disciple: ["is a disciple of", "is the mentor of"], apprentice: ["was an apprentice of", "taught"], assistant: ["assisted", "was assisted by"], mentor: ["is the mentor of", "is a student of"], master: ["was the master of", "served"],
   guardian: ["watched over", "was watched over by"], betrayer: ["betrayed", "was betrayed by"], defector: ["defected from", "was abandoned by"], devotee: ["worships", "is worshipped by"], follower: ["follows", "is followed by"], victim: ["was brought down by", "brought down"], founder: ["founded", "was founded by"], leader: ["leads", "is led by"], officer: ["was an officer of", "had as an officer"], member: ["is a member of", "counts among its own"],
-  recruiter: ["recruited", "was recruited by"], destroyer: ["laid waste to", "was laid waste by"], champion: ["is the champion of", "is championed by"], captain: ["is the captain of", "is captained by"], steed: ["was the steed of", "rode"], foundling: ["was raised by", "raised"], thief: ["stole from", "was robbed by"], hire: ["works jobs for", "hires"], contractor: ["is contracted by", "contracted"], savior: ["saved", "was saved by"], pet: ["is the pet of", "is the owner of"], became: ["became", "was once"], claimant: ["claims", "is claimed by"], tempter: ["made an offer to", "had an offer from"], ascends: ["can become", "is a new form of"], risen: ["can become", "is a title for"], "claimed as a son": ["is claimed as a son by", "claims as a son"],
+  recruiter: ["recruited", "was recruited by"], destroyer: ["laid waste to", "was laid waste by"], champion: ["is the champion of", "is championed by"], captain: ["is the captain of", "is captained by"], steed: ["was the steed of", "rode"], foundling: ["was raised by", "raised"], thief: ["stole from", "was robbed by"], hire: ["works jobs for", "hires"], contractor: ["is contracted by", "contracted"], savior: ["saved", "was saved by"], pet: ["is the pet of", "is the owner of"], became: ["became", "was once"], heart: ["is the heart of", "has for a heart"], reader: ["has read up on", "was read up on by"], infected: ["was infected by", "infected"], benefactor: ["left a home to", "was left a home by"], claimant: ["claims", "is claimed by"], tempter: ["made an offer to", "had an offer from"], ascends: ["can become", "is a new form of"], risen: ["can become", "is a title for"], "claimed as a son": ["is claimed as a son by", "claims as a son"],
 };
 for (const row of readFileSync(new URL("lore-ties.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
-  const [a, how, b, game, , by, text] = row.split("\t"), r = SAME[how] ? [SAME[how], SAME[how]] : READS[how];
+  const [a, how, b, game, , by, text] = row.split("\t"), r = how === "speaks of" ? ["speaks of", "is spoken of by"] : SAME[how] ? [SAME[how], SAME[how]] : READS[how];
   if (!r) throw new Error("No wording for: " + how);
-  link(person(a, game), person(b, game), 0, r[0], r[1], game, line(text, by.replace(/^\*/, "")));
+  link(person(a, game), person(b, game), how === "speaks of" ? 2 : 0, r[0], r[1], game, line(text, by.replace(/^\*/, "")));
 }
 
 // Flavour text: the person named in it, or who speaks it
@@ -233,6 +233,19 @@ const NAMED = 18;
     if (!nodes.includes(n)) { nodes.push(n); call(n.name, n); }
     link(n, p, NAMED, "is named after", "gave a name to", e.game); if (process.argv.includes("--named")) console.log("named", e.cat, e.game, "|", e.name, "->", p.name);
   }
+}
+
+// The Blight: what has it in its name, and the items whose text speaks of it. Blightwell, Duskblight and the spell are older and something else
+{
+  const blight = exact("The Blight", ["boss"]);
+  for (const e of [{ name: "Effulgent Blightworm", cat: "boss", game: "1", own: true }, ...nodes, ...entries].filter(e => ["boss", "monster", "place"].includes(e.cat) && /^Blighted |Blighted Knight|Blightmother|Blightstalker|Blightfiend|Blightworm|Core of the Blight$/.test(e.name))) { let n = exact(e.name, [e.cat]); if (!n) { nodes.push(n = { name: e.name, cat: e.cat, game: e.game, own: e.own }); call(n.name, n); } link(n, blight, IN, "belongs to", "has hold of", e.game); }
+  for (const f of flavour) if (/\bthe blight\b/i.test(f.text) || f.name === "Sporeguard") link(exact(f.name, ["unique"]), blight, 1, "tells of", "is told of on", f.game, line(f.text.replace(/\n*\^8[^]*$/, ""), f.name));
+}
+// What a league brought besides its uniques: Blight's oils and scarabs, Breach's splinters
+for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat)) for (const g of ["1", "2"]) if (e.game === g || e.game === "b") {
+  const l = nodes.find(n => n.cat === "league" && (n.game === g || n.game === "b") && !/^(Domination|Beyond|Torment|Anarchy|Onslaught|Invasion|Mirage|Tempest|Descent|Rampage)$/.test(n.name) && (e.name.startsWith(n.name + " ") || e.name.startsWith("Blighted ") && n.name === "Blight")) || (g === "1" && /^\w+ Oil$|^Oil Extractor$/.test(e.name) ? exact("Blight", ["league"]) : g === "1" && /\bEssence of /.test(e.name) ? exact("Essence", ["league"]) : null); if (!l) continue;
+  let n = exact(e.name, [e.cat]); if (!n) { if (exact(e.name)) continue; nodes.push(n = { name: e.name, cat: e.cat, game: e.game }); call(n.name, n); }
+  link(n, l, IN, "comes from", "is where you find", g); if (process.argv.includes("--from")) console.log("from", e.cat, g, "|", e.name, "->", l.name);
 }
 
 // Who and what a quest's line names, in its own game. Of two entries for one person, the one you meet in that act
