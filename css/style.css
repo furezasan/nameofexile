@@ -385,12 +385,11 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
 .foot a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 /* credits.html */
-.credits { display: grid; gap: 32px; padding: 30px var(--pad) var(--pad); border-top: 1px solid var(--line-soft); }
-.credits h2 { margin: 0 0 6px; }
-.credits ul { list-style: none; margin: 0; padding: 0; }
-.credits li { padding: 12px 0; border-top: 1px solid var(--line-soft); }
-.credits li:first-child { border-top: 0; }
-.credits li:last-child { padding-bottom: 0; }
+.name.small { --size: clamp(28px, 3.6vw, 42px); }
+.credits section { padding: 28px var(--pad); border-top: 1px solid var(--line-soft); }      /* edge to edge, like the rows of the filters */
+.credits section:last-child { padding-bottom: var(--pad); }
+.credits h2 { margin: 0 0 16px; }
+.credits ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .credits li span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
 .credits a { color: var(--gold-bright); text-underline-offset: 3px; }
 .credits li span a { color: inherit; }
@@ -423,7 +422,7 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
   .disclaimer { padding-block: 22px 28px; }
   .keys { display: none; }
   .title { padding-block: 13px 16px; }
-  .pane, .row { padding-block: 20px; }
+  .pane, .row, .credits section { padding-block: 20px; }
   .made-from li:last-child, .variant:last-child { padding-bottom: 0 !important; }
   .spotlight.corrupted #eyebrow { display: none; }  /* no room for both it and the tag */
   /* one name per row, with its length at the end */
