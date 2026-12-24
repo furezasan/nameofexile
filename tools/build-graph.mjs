@@ -1,6 +1,6 @@
 // Makes graph/data.js, what the name graph shows: names, how they are joined, and the game's own line for it.
 // Run: node tools/build-graph.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
-// Ties between people come from tools/lore-ties.tsv, each read against its line. The rest comes from the game's data.
+// Ties between people come from tools/lore-ties.tsv, each read against its line; who is in which town from tools/town-folk.tsv. The rest comes from the game's data.
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -105,6 +105,21 @@ for (const row of window.NOE_REACTS.split("\n")) {
 }
 
 for (const g of ["1", "2"]) for (const [boss, items] of Object.entries(window.NOE_DROPS_IN[g] || {})) { const b = exact(boss, ["boss", "god", "monster"]) || who(boss.split(/[ ,]/)[0]); for (const i of items) link(b, exact(i, ["unique"]), 3, "drops", "is dropped by", g); }
+// Places: who you meet in a town, who you fight in an area, what it leads to, and the game's line for it
+const MEET = 9, NEXT = 10, says = new Map(), unmet = new Set(), area = (name, game) => { const w = name.replace(/ Level \d+$/, ""); let n = exact(w, ["place", "faction"]) || exact(w.replace(/^The /, ""), ["place"]); if (!n) call(w, n = { name: w, cat: "place", game, own: true }), nodes.push(n), unmet.add(w); else if (n.game !== game) n.game = "b"; return n; };
+for (const g of ["1", "2"]) {
+  const areas = JSON.parse(readFileSync(new URL(`raw/poedb${g}-areas.json`, import.meta.url), "utf8"));
+  for (const a of areas) {
+    const at = area(a.name, g), act = g === "1" && a.act > 10 ? "Epilogue" : a.act > 9 && g === "2" ? "Endgame" : "Act " + a.act, had = says.get(at) || []; says.set(at, had);
+    if (!had.some(x => x[0] === act && (x[1] || !a.says))) had.push([act, a.says]);
+    for (const b of a.bosses) { const n = exact(b, ["boss", "god", "monster"]) || (b.includes(", ") ? who(b.split(", ")[0]) : null); if (n) link(n, at, MEET, "is fought in", "is where you fight", g); else unmet.add(b); }
+    for (const to of a.to) if (areas.some(x => x.name === to)) link(at, area(to, g), NEXT, "is next to", "is next to", g);
+  }
+}
+for (const row of readFileSync(new URL("town-folk.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+  if (!row || row[0] === "#") continue;
+  const [town, g, folk] = row.split("\t"); for (const w of folk.split(", ")) link(person(w, "b"), area(town, g), MEET, "is found in", "is where you meet", g);
+}
 for (const row of window.NOE_CARDS.split(";")) { const m = /^(.+)=([^*]+)/.exec(row); if (m) link(exact(m[1], ["card"]), exact(m[2], ["unique"]), 4, "turns into", "can be won with", "1"); }
 for (const [boss, keys] of Object.entries(window.NOE_KEYS)) for (const k of keys) { const it = exact(k, ["mechitem"]), b = who(boss); if (it && b) link(it, b, 5, "opens the way to", "is reached with", it.game); }
 for (const g of ["1", "2"]) for (const c of window.NOE_GAME_CLASSES[g]) {
@@ -133,13 +148,16 @@ const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = n
 // What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
 const pick = n => (n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
-const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => [at.get(n), l]);
+const data = { places, cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
 // Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it
 {
   const many = shown.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
   const best = (map, k, i) => { const j = map.get(k); if (j === undefined || many[i] > many[j]) map.set(k, i); };
   const TITLES = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
+  const PLACES = /^(Lioneye's Watch|The Twilight Strand|Highgate|Overseer's Tower|Kingsmarch|Oriath|Sarn|Theopolis|Ogham|Keth|Axiom Prison|The Halani Gates|Arastas|The Grelwood|Prisoner's Gate|The Rogue Harbour|Utzaal|Aggorat|The Sceptre of God)$/;
   shown.forEach((n, i) => {
+    if (n.cat === "place" && PLACES.test(n.name)) { best(whole, n.name, i); if (/^The /.test(n.name)) best(whole, "the" + n.name.slice(3), i); }
     if (!isPerson(n) && n.cat !== "faction") return;
     const short = n.name.split(", ")[0]; best(whole, short, i); if (/^The /.test(short)) { best(whole, "the" + short.slice(3), i); if (short.length > 9) best(whole, short.slice(4), i); }
     if (isPerson(n)) for (const w of short.split(" ")) if (w.length > 3 && /^[A-Z]/.test(w) && !TITLES.test(w)) { if (!byWord.has(w)) byWord.set(w, new Set()); byWord.get(w).add(short); }
@@ -150,4 +168,4 @@ const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD 
 }
 data.map = layOut(data.nodes, data.links, i => data.cats[data.nodes[i][1]][3] === "class");
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
-console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });
+console.log({ names: shown.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });

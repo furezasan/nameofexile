@@ -12,6 +12,8 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
   if (![0, 1, 2].includes(game)) bad.push("no game: " + name(a));
 }
 const helena = D.lines.find(l => l[1] === "Helena"); if (!helena || name(helena[2]) !== "Helena") bad.push("Helena's lines do not lead to her");
+const met = (who, where) => D.links.some(l => l[2] === 9 && name(l[0]).startsWith(who) && name(l[1]) === where);
+for (const [w, p] of [["Tarkleigh", "Lioneye's Watch"], ["Hillock", "The Twilight Strand"], ["Una", "Clearfell Encampment"], ["Beira", "Clearfell"], ["Leitis", "Clearfell Encampment"], ["Kurai", "The Rogue Harbour"]]) if (!met(w, p)) bad.push(w + " is not in " + p);
 const both = D.links.filter(l => l[2] === 0 && l[5] !== 1).length; if (both < 150) bad.push("only " + both + " ties between people in PoE2");
 for (const [text, , , named] of D.lines) for (const [i, len, n] of named) if (!D.nodes[n] || !name(n).split(/[ ,]+/).some(w => text.substr(i, len).split(" ").includes(w))) bad.push("a wrong link: " + text.substr(i, len));
 for (const [text, by] of D.lines) if (!text || !by || /[<>{}]|\bDNT\b|undefined/.test(text + by)) bad.push("untidy line: " + text.slice(0, 50));

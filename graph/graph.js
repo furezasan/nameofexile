@@ -3,9 +3,9 @@
   "use strict";
   const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8;
-  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5];      // how far a step takes you: ties between people read best
+  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10;
+  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [MEET, "Who And Where"], [NEXT, "Nearby"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3];      // how far a step takes you: ties between people read best
 
   const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
   const N = D.nodes.map(([name, cat, game, pick]) => {
@@ -32,6 +32,7 @@
     if (line) for (const n of new Set(line[3].map(x => x[2]))) if (n !== a && n !== b && n !== line[2] && !N[n].heard.some(o => o.line === line)) N[n].heard.push({ from: N[a], to: N[b], does: ab, game, line });
   }
 
+  for (const [i, l] of D.places) N[i].says = l;
   let game = 0, me = null, end = null, trail = [];
   const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.short);
   const inGame = o => !game || !o.game || o.game === game;
@@ -64,7 +65,7 @@
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
-    $("told").innerHTML = tools(n) + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
+    $("told").innerHTML = tools(n) + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
       GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame));
     $("told").scrollTop = 0;
@@ -116,8 +117,8 @@
   const threads = D.links.map(([a, b, t, , , game]) => ({ a: N[a].spot, b: N[b].spot, t, game })).filter(l => l.a && l.b);
   for (const l of threads) {
     if (l.a.rank > l.b.rank) [l.a, l.b] = [l.b, l.a];      // from the one with more ties, so all that hangs on it bends the same way
-    const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM].includes(t)) continue;
-    const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
+    const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM, MEET].includes(t)) continue;
+    const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : t === MEET ? 0.3 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
@@ -219,7 +220,7 @@
     // roads: bright where they leave, faint on the way
     for (const l of lit) if (l.a.in !== l.b.in) {
       const [a, b, c, d, e, f] = bend(l), fade = g.createLinearGradient(a, b, e, f), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.25, t + "50"); fade.addColorStop(0.75, t + "50"); fade.addColorStop(1, t);
-      g.globalAlpha = (l.t === PEOPLE ? 0.42 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); g.stroke();
+      g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); g.stroke();
     }
     if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) strokes([l], 0.95, 1.6, (l.a === chosen ? l.b : l.a).n.colour);
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);

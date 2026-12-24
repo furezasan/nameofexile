@@ -1,6 +1,6 @@
 // Downloads item affix names and monster names from poedb.tw (PoE1) and poe2db.tw (PoE2)
 // into tools/raw/. Polite: one request at a time with a pause.
-// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas] [1|2]     then: node tools/build-data.mjs
+// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas] [1|2]     then: node tools/build-data.mjs
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +25,25 @@ const games = process.argv[3] ? [Number(process.argv[3])] : [1, 2];
 await mkdir(OUT, { recursive: true });
 for (const game of games) {
   const base = SITES[game];
+  if (!only || only === "areas") {
+    // Story areas and towns: what each leads to and the line the game shows for it, with the bosses met there
+    const plain = t => t.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    const all = Object.values(JSON.parse(await get("https://repoe-fork.github.io/" + (game === 2 ? "poe2/" : "") + "world_areas.min.json")));
+    const story = all.filter(a => (game === 1 ? /^[12]_\d+_/ : /^G\d+_(?!WorldMap)|^G_Endgame_Town/).test(a.id) && !/unused|DNT/i.test(a.name)), ids = new Map(all.map(a => [a.id, a])), rows = [];
+    for (const name of new Set(story.map(a => a.name))) {
+      let html = ""; try { html = await get(base + name.replace(/ /g, "_").replace(/['’,]/g, "")); } catch { console.log("no page: " + name); }
+      const parts = html.split(/(?=<div class="property">Id: )/).slice(1);
+      for (const a of story.filter(a => a.name === name)) {
+        const part = parts.find(p => plain(p.slice(0, 160)).startsWith("Id: " + a.id + " ") || new RegExp("^<div class=\"property\">Id: <span[^>]*>" + a.id + "</span>").test(p)) || "";
+        rows.push({ id: a.id, name, act: a.act, town: !!a.is_town, to: [...new Set((a.connections || []).map(c => ids.get(c)?.name).filter(n => n && n !== name))],
+          bosses: [...((/Boss Fights: ([\s\S]*?)<\/span><\/div>/.exec(part) || [])[1] || "").matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])), says: plain((/<div class="FlavourText">([\s\S]*?)<\/div>/.exec(part) || [])[1] || "") });
+      }
+      await sleep(PAUSE);
+    }
+    await writeFile(join(OUT, `poedb${game}-areas.json`), JSON.stringify(rows, null, 1));
+    console.log(`poe${game} areas: ${rows.length}, with a boss ${rows.filter(r => r.bosses.length).length}, with a line ${rows.filter(r => r.says).length}`);
+    if (only) continue;
+  }
   if (game === 2 && (!only || only === "atlas")) {
     // The PoE2 atlas: every named passive with its mods and its sub-tree, the masters' own passives, and (from the tree file) what is next to what
     const strip = s => s.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(), rows = [];

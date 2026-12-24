@@ -1285,6 +1285,12 @@ b @Xoph
 1 @Yugul
 
 # place
+1 The Forest Encampment {nature} | Act 2 town
+1 The Sarn Encampment {eternal} | Act 3 town
+1 The Bridge Encampment {nature} | Act 7 town
+1 Oriath Docks {templar,sea} | Act 10 town
+1 Karui Shores {karui,sea} | Epilogue town
+2 Ziggurat Encampment {vaal} | Act 3 town
 1 Bleakworth Alley {wealth} | Heist job
 1 Axiom Prison {templar} | Act 1
 1 Siren's Cove {sea} | Merveil's cave
