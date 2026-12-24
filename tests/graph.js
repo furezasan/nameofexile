@@ -41,4 +41,19 @@ for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", 
 for (const g of ["Kitava", "Sin", "Innocence", "Solaris", "Lunaris", "Hinekora", "Tukohama"]) if (D.cats[D.nodes[find(g)][1]][0] !== "God") bad.push(g + " is a god");
 const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
 const css = readFileSync(join(root, "graph/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "graph/graph.js"), "utf8"))) bad.push("a wiki named outside the credits");
+// Tracing, with the page's own code: no change of game at a place or an item, no name twice, and leagues only when nothing else joins them
+const page = readFileSync(join(root, "graph/graph.js"), "utf8"), cut = (a, b) => { const i = page.indexOf(a), j = page.indexOf(b, i); if (i < 0 || j < 0) throw new Error("graph.js has changed: " + a); return page.slice(i, j); };
+const { N, ways } = new Function("D", '"use strict";' + cut("const PEOPLE", "const GROUPS") + cut("const COST", "for (const [i, l] of D.places)") + "let game = 0;" + cut("const inGame", "const ties") + cut("const passed", "const wayTo") + "return { N, ways };")(D);
+const people = N.filter(n => n.alive && n.out.length > 1), one = w => N.filter(n => n.short === w).sort((a, b) => b.out.length - a.out.length)[0]; let seed = 7; const dice = () => people[Math.floor((seed = seed * 16807 % 2147483647) / 2147483647 * people.length)];
+const pairs = [["Doryani", "Faustus"], ["Acolyte of Chayula", "The Maven"], ["Mageblood", "Headhunter"]].map(p => p.map(one)); while (pairs.length < 150) { const a = dice(), b = dice(); if (a !== b) pairs.push([a, b]); }
+for (const [a, b] of pairs) {
+  const all = ways(a, b), is = a.short + " to " + b.short; if (all.length > 3) bad.push("too many paths, " + is);
+  all.forEach((steps, i) => {
+    let g = 0; const had = new Set([a]);
+    for (const o of steps) { if (g && o.game && o.game !== g) bad.push("changes game on the way, " + is); if (had.has(o.to)) bad.push("the same name twice, " + is); had.add(o.to); g = o.to.alive ? 0 : o.game || g; }
+    if (steps[steps.length - 1].to !== b) bad.push("does not arrive, " + is);
+    if (i && steps.slice(0, -1).some(o => /^(League|Expansion|Act)$/.test(o.to.kind))) bad.push("another path by a league, " + is);
+  });
+}
+if (ways(one("Acolyte of Chayula"), one("The Maven")).length < 2) bad.push("only one path to The Maven");
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");

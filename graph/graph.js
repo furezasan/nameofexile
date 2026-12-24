@@ -36,10 +36,12 @@
 
   for (const [i, l] of D.places) N[i].says = l;
   for (const [i, w] of D.also) N[i].also = w;      // Alva Valai, for Alva
-  let game = 0, me = null, end = null, trail = [];
+  let game = 0, me = null, end = null, turn = 0, trail = [];
   const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" || o.type === CAME && o.to.kind === "League" && o.to.game ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
   const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b));
+  // A place or base of both games: which game each one is from
+  const mixed = (n, type) => [1, 2].every(g => n.out.some(o => o.type === type && o.game === g)), from = (o, n) => (!game && o.game && [MEET, NEXT, BASE].includes(o.type) && mixed(n, o.type) ? " (" + GAMES[o.game] + ")" : "");
   const caption = (o, n) => o.done.replace(/^(is|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
   // The game's line, with the names in it and the one who says it as links, but not to the page we are on
   const link = (n, text, here) => (n && n !== here ? `<button type="button" data-go="${n.slug}">${esc(text)}</button>` : esc(text));
@@ -65,11 +67,11 @@
     $("scene").innerHTML =
       `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` +
       (left.length ? `<span class="label side" style="left:26px">${n.kind === "Act" ? "Places and quests" : "Items and places"}${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
-      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
+      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) +
-      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="talk"></div>`;
     $("told").scrollTop = 0; talk(n);
     document.title = n.short + ": Name Graph";
@@ -100,29 +102,45 @@
   const tools = n => `<div class="does"><button type="button" data-share>Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
-  function way(a, b) {
-    const far = new Map([[a, 0]]), from = new Map(), open = new Set([a]);
+  const passed = (x, n) => { for (; x; x = x.back) if (x.n === n) return true; return false; };      // never the same name twice
+  // A person can lead from one game to the other. A place, an item or a base can't: who is in Kingsmarch in PoE2 never met the ones there in PoE1. So each stop is a name and the game we came to it in (0: either)
+  function way(a, b, used = new Set()) {
+    const stops = new Map(), stop = (n, g) => { const k = n.slug + "|" + g; if (!stops.has(k)) stops.set(k, { n, g, far: Infinity }); return stops.get(k); };
+    const first = stop(a, 0), open = new Set([first]); first.far = 0;
     while (open.size) {
-      let x = null; for (const n of open) if (!x || far.get(n) < far.get(x)) x = n;
-      open.delete(x); if (x === b) break;
-      for (const o of x.out) if (inGame(o)) {
-        const d = far.get(x) + COST[o.type] + (o.to !== b && { Class: 2.5, League: 30, Expansion: 30 }[o.to.kind] || 0);      // a class knows everyone: a dull way round. What came out together has nothing to do with the world: only when there is no other way
-        if (d < (far.has(o.to) ? far.get(o.to) : Infinity)) { far.set(o.to, d); from.set(o.to, [x, o]); open.add(o.to); }
+      let x = null; for (const s of open) if (!x || s.far < x.far) x = s;
+      open.delete(x);
+      if (x.n === b) { const steps = []; for (; x.by; x = x.back) steps.unshift(x.by); return steps; }
+      for (const o of x.n.out) if (inGame(o) && !(x.g && o.game && o.game !== x.g) && !passed(x, o.to)) {
+        const far = x.far + COST[o.type] + (o.to !== b ? (DULL[o.to.kind] || 0) + (used.has(o.to.short) ? 12 : 0) : x.n === a && used.size ? 12 : 0), y = stop(o.to, o.to.alive ? 0 : o.game || x.g);
+        if (far < y.far) { Object.assign(y, { far, by: o, back: x }); open.add(y); }
       }
     }
-    if (!from.has(b)) return null;
-    const steps = []; for (let y = b; y !== a;) { const [x, o] = from.get(y); steps.unshift([x, o]); y = x; }
-    return steps;
+    return null;
   }
+  // A class knows everyone: a dull way round. What came out together, or is in the same act, has nothing to do with the world: only when there is no other way
+  const DULL = { Class: 2.5, League: 30, Expansion: 30, Act: 30 }, outside = steps => steps.slice(0, -1).some(o => DULL[o.to.kind] === 30);
+  // The best path, and up to two more that go by other names and are not much longer
+  function ways(a, b) {
+    const best = way(a, b); if (!best) return [];
+    const all = [best], used = new Set(["", ...best.slice(0, -1).map(o => o.to.short)]);
+    while (all.length < 3 && !outside(best)) {
+      const next = way(a, b, used), via = next.slice(0, -1).map(o => o.to.short), fresh = via.filter(n => !used.has(n)).length;
+      if (outside(next) || fresh * 2 <= via.length || next.length > best.length + 4) break;
+      all.push(next); via.forEach(n => used.add(n));
+    }
+    return all;
+  }
+  const wayTo = (a, b, i) => a.slug + "/" + b.slug + (i ? "/" + (i + 1) : "");      // the second path: kaom/izaro/2
   function showWay(a, b) {
-    const steps = way(a, b), n = steps && steps.length;
+    const all = ways(a, b), at = turn < all.length ? turn : 0, steps = all[at], n = steps && steps.length, again = document.activeElement?.hasAttribute("data-next"); turn = at;
     cast = null;
     $("scene").innerHTML = steps
-      ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map(([, o], i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
+      ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map((o, i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No connection found</h1><p>${game ? "Not in this game alone. Try Both." : "We haven't found a line in the game that connects them yet."}</p></div></div>`;
-    $("told").innerHTML = `<div class="does"><button type="button" data-share>Copy Link</button></div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
-    document.title = `${a.short} to ${b.short}: Name Graph`;
-    return steps ? [a, ...steps.map(x => x[1].to)] : [a, b];
+    $("told").innerHTML = `<div class="does"><button type="button" data-share>Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">Another Path</button>` : ""}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
+    document.title = `${a.short} to ${b.short}: Name Graph`; $("scene").querySelector(".thread").scrollTop = 0; if (again) $("told").querySelector("[data-next]")?.focus();
+    return steps ? [a, ...steps.map(o => o.to)] : [a, b];
   }
   const TRY = [["kitava", "headhunter"], ["zana", "faustus"], ["lilly-roth", "daresso"], ["kaom", "izaro"], ["shakari", "innocence"], ["sirus", "piety"], ["merveil", "atziri"]];
 
@@ -334,7 +352,7 @@
   const sized = stage => { if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; } };
   let tried = false;
   function open(place) {
-    const [a, b] = place.split("/").map(s => slugs.get(s));
+    const [from, to, nth] = place.split("/"), a = slugs.get(from), b = slugs.get(to); turn = Math.max(0, (parseInt(nth, 10) || 1) - 1);
     if (place && (!a || place.includes("/") && !b) && !tried) { tried = true; others().then(() => open(location.hash.slice(1))); }      // one of the many others
     me = a || null; end = a && b && b !== a ? b : null;
     if (me && !end) { trail = trail.filter(t => t !== me); trail.push(me); trail = trail.slice(-6); }
@@ -378,7 +396,7 @@
     if (b.dataset.go !== undefined) go(b.dataset.go);
     else if (b.dataset.game) { game = +b.dataset.game; for (const x of $("games").children) x.setAttribute("aria-pressed", x === b); show(); }
     else {
-      const url = location.origin + location.pathname + "#" + me.slug + (end ? "/" + end.slug : "");
+      const url = location.origin + location.pathname + "#" + (end ? wayTo(me, end, turn) : me.slug);
       if (navigator.share && matchMedia("(hover: none)").matches) navigator.share({ title: document.title, url }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Link copied"), () => toast("Could not copy"));
       else toast("Could not copy");
@@ -399,5 +417,5 @@
   size(); fitMap(); open(location.hash.slice(1));
   new ResizeObserver(() => { if (map.w !== $("stage").clientWidth || map.h !== $("stage").clientHeight) { if (end) { seePath(0); return; } size(); home = null; if (me) show(true); else { fitMap(); draw(); } } }).observe($("stage"));
   if (document.fonts) document.fonts.ready.then(draw);
-  window.NOE_GRAPH_PAGE = { names: N, way, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
+  window.NOE_GRAPH_PAGE = { names: N, way, ways, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
 })();
