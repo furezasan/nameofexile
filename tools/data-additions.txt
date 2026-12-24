@@ -1,0 +1,5500 @@
+// What the downloaded game files don't have, or have wrong. tools/build-data.mjs puts this over them, so a rebuild loses nothing.
+// Lines are as in js/data.js. One with the same game and name as a downloaded line replaces it, any other is added, and "- <game> <name>" takes one out.
+// The order of the sections is the order in js/data.game.js.
+
+# mechanic
+1 -Wish -for Foes | Mirage, Kelari
+1 -Wish -for Troves | Mirage, Kelari
+1 -Wish -for Wealth | Mirage, Kelari
+1 -Wish -for Treasures | Mirage, Kelari
+1 -Wish -for Jewels | Mirage, Kelari
+1 -Wish -for Rust | Mirage, Kelari
+1 -Wish -for Knowledge | Mirage, Kelari
+1 -Wish -for Elements | Mirage, Kelari
+1 -Wish -for Betrayal | Mirage, Kelari
+1 -Wish -for Skittering | Mirage, Kelari
+1 -Wish -for Strange Horizons | Mirage, Kelari
+1 -Wish -for Foreknowledge | Mirage, Navira
+1 -Wish -for Horizons | Mirage, Navira
+1 -Wish -for Hordes | Mirage, Navira
+1 -Wish -for Titans | Mirage, Navira
+1 -Wish -for Meddling | Mirage, Navira
+1 -Wish -for Prosperity | Mirage, Navira
+1 -Wish -for Hindrance | Mirage, Navira
+1 -Wish -for Oases | Mirage, Navira
+1 -Wish -for Providence | Mirage, Navira
+1 -Wish -for Reflection | Mirage, Navira
+1 -Wish -for Godhood | Mirage, Navira
+1 -Wish -for Wisps | Mirage, Navira
+1 -Wish -for Phantoms | Mirage, Navira
+1 -Wish -for Augury | Mirage, Navira
+1 -Wish -for Craftsmanship | Mirage, Navira
+1 -Wish -for Glittering | Mirage, Ruzhan
+1 -Wish -for Scarabs | Mirage, Ruzhan
+1 -Wish -for Gold | Mirage, Ruzhan
+1 -Wish -for Risk | Mirage, Ruzhan
+1 -Wish -for Pursuit | Mirage, Ruzhan
+1 -Wish -for Power | Mirage, Ruzhan
+1 -Wish -for Momentum | Mirage, Ruzhan
+1 -Wish -for Souls | Mirage, Ruzhan
+1 -Wish -for Glyphs | Mirage, Ruzhan
+1 -Wish -for Trinkets | Mirage, Ruzhan
+1 -Wish -for Avarice | Mirage, Ruzhan
+1 -Wish -for Fortune | Mirage, Ruzhan
+1 -Wish -for Distant Horizons | Mirage, Ruzhan
+1 -Wish -for Fishes | Mirage
+1 -Wish -for Threads | Mirage
+1 -Wish -for Strands | Mirage
+1 -Wish -for Rebirth | Mirage
+1 -Wish -for Uncertainty | Mirage
+1 -Wish -for Croaks | Mirage
+1 -Wish -for Terror | Mirage
+1 -Wish -for Eminence | Mirage
+1 -Wish -for Binding | Mirage
+1 -Wish -for Regency | Mirage
+1 -Wish -for Connections | Mirage
+1 -Wish -for Ancient Protection | Mirage
+1 -Wish -for Ancient Armaments | Mirage
+1 -Wish -for Ancient Curios | Mirage
+1 -Wish -for Mosaics | Mirage
+1 -Wish -for Swiftness | Mirage
+1 -Wish -for Helms | Mirage
+1 -Wish -for Mitts | Mirage
+1 -Wish -for Protection | Mirage
+1 -Wish -for Blades | Mirage
+1 -Wish -for Missiles | Mirage
+1 -Wish -for Bastions | Mirage
+1 -Wish -for Flame | Mirage
+1 -Wish -for Tides | Mirage
+1 -Wish -for Sands | Mirage
+1 Astral Chain | Mirage, holds a djinn
+1 Astral Realm | Mirage, behind the gateway
+1 Astral Cache | Mirage, reward
+1 Astral Anomaly | Mirage, monsters
+1 Fountain of Wealth | Mirage, gold
+1 Golden Volatile | Mirage, gold that flees
+1 Oasis Ground | Mirage, life and mana
+1 Blessing of the Storm | Mirage, all ailments
+1 Djinn Coin | Mirage, currency
+1 Djinn's Cache | Mirage, reward
+1 Afarud Shrine | Mirage, gold
+1 Thaumaturgic Hourglass | Mirage, dust
+1 Opalescent Strongbox | Strongbox, jewels, Mirage
+1 Astral-Touched | Mirage, map boss modifier
+1 Thread -Modifiers | Keyword
+1 Enshrouded -Item | Keyword
+1 Variant Rarity | Keyword
+1 Map Scrying | Keyword
+1 Pact Afflictions | Keyword, Sanctum
+1 Pact Boons | Keyword, Sanctum
+1 Basic Currency | Keyword
+1 Abyssal Crystal | Keyword
+1 Abyssal Consort | Keyword
+1 Ulaman Faction | Keyword
+1 Amanamu Faction | Keyword
+1 Kurgal Faction | Keyword
+1 Spirit Infusion | Keyword
+1 Brine Charges | Keyword
+1 Bifurcated Critical Strikes | Keyword
+1 ^Empowered Spells | Keyword
+1 Hunger of Ghorr | Keyword
+1 Golden Lanterns | Keyword
+1 Monster Fracturing | Keyword
+1 Direct Flight | Keyword
+1 Ghostly Copies | Keyword
+1 Physical Thorns | Keyword
+1 Elemental Thorns | Keyword
+1 Crab Totem | Keyword
+1 Miraged Area | Keyword
+1 Salvageable Towers | Keyword, Blight
+1 Alluring Incursion | Keyword
+1 Calcified Monsters | Keyword, Essence
+1 Tormented Area | Keyword
+1 Atlas Drops Scaling | Keyword
+1 Empyrean Apparatus | Unique strongbox, unique maps
+1 Exceptional Rogue Exile | Keyword, Shrine
+1 Tormented Smuggler | Keyword
+1 Tormented Embezzler | Keyword
+1 Tormented Heretic | Keyword
+1 Tormented Procurator | Keyword
+1 Evolving Shrine | Keyword
+1 Apparition Shrine | Keyword
+1 Terror Shrines | Keyword
+1 Tormented Shrines | Keyword
+1 Mycotic Lanes | Keyword, Onslaught
+1 Transfiguration of Body | Keyword
+1 Transfiguration of Mind | Keyword
+1 Transfiguration of Soul | Keyword
+1 Warlord's Power | Keyword
+1 Redeemer's Power | Keyword
+1 Crusader's Power | Keyword
+1 Hunter's Power | Keyword
+1 Conqueror's Power | Keyword
+1 Shaped Region Atlas Anomalies | Keyword
+1 Delirium Reward -Type | Keyword
+1 Evocator of Beidat | Keyword, Beyond, Scourge
+1 Evocator of Ghorr | Keyword, Beyond, Scourge
+1 Evocator of K'Tash | Keyword, Beyond, Scourge
+1 -Faster Ailment Damage | Keyword
+1 -Slower Ailment Damage | Keyword
+1 Doryani's Safeguards | Keyword
+1 Divination-Touched | Keyword
+1 Player -Item Rarity | Keyword
+1 Blighted Strongbox | Strongbox, Blight
+1 Oversoul Rounds | Keyword, Vaal
+1 ^Empowered Shaped Region | Keyword
+1 Shared Suffering | Keyword
+b Elemental Ailments | Keyword
+1 Limited Currency | Keyword
+2 Damage -Types | Keyword
+2 ^Damaging Ailments | Keyword
+2 -Ignoring Resistances | Keyword
+2 Low Energy Shield | Keyword
+2 Low Mana | Keyword
+2 High Mana | Keyword
+2 Rage -Leech | Keyword
+2 Map Owner | Keyword
+2 Non-Damaging Ailments | Keyword
+2 Necrotic Poison | Keyword
+2 Smoke Clouds | Keyword
+2 Player Stun Threshold | Keyword
+2 Enemy Stun Threshold | Keyword
+2 Freeze Threshold | Keyword
+2 Electrocute Threshold | Keyword
+2 ^Uncapped Resistance | Keyword
+2 ^Overcapped Resistance | Keyword
+2 Player Heavy Stun | Keyword
+2 ^Overcapped Block Chance | Keyword
+2 ^Empowered -Skills | Keyword
+2 Monster Power | Keyword
+2 -Primed -for Immobilisation | Keyword
+2 -Primed -for Electrocution | Keyword
+2 -Primed -for Stun | Keyword
+2 -Primed -for Freeze | Keyword
+2 -Primed -for Pin | Keyword
+2 -Faster -Start of Energy Shield Recharge | Keyword
+2 Energy Shield Recharge Rate | Keyword
+2 -Hit Damage | Keyword
+2 Quest -Item | Keyword
+2 Armoured Shields | Keyword
+2 Parrying Shields | Keyword
+2 Tower Shields | Keyword
+2 Crest Shield | Keyword
+2 Utility Flasks | Keyword
+2 Dark Whispers | Keyword
+2 Energy Shield -Leech | Keyword
+2 Unarmed Attacks | Keyword
+2 Unarmed Damage | Keyword
+2 Orb -Skills | Keyword
+2 Ice Crystals | Keyword
+2 Ice Crystal Shattering | Keyword
+2 Elemental Damage -Types | Keyword
+2 Resistance Penetration | Keyword
+2 Missing Armour | Keyword
+2 ^Remote -Skills | Keyword
+2 ^Persistent -Skills | Keyword
+2 Effect Consumption | Keyword
+2 Reviving Minions | Keyword
+2 Area of Effect -Skills | Keyword
+2 Duration -Skills | Keyword
+2 Detonator -Skills | Keyword
+2 Nova -Skills | Keyword
+2 Triggered -Skills | Keyword
+2 Herald -Skills | Keyword
+2 Elemental Ground Surfaces | Keyword
+2 Crossbow Ammunition -Skills | Keyword
+2 Monster -Modifiers | Keyword, Delirium, Azmeri
+2 Martial Weapons | Keyword
+2 Death's Chords | Keyword
+2 Support Gem -Requirements | Keyword
+2 Debuff Magnitude | Keyword
+2 Debuff Effect | Keyword
+2 Aggravated Bleeding | Keyword
+2 Aggravated Ignite | Keyword
+2 Allies -Leech -the same -amount | Keyword
+2 Non-Stacking Effects | Keyword
+2 Life Recharge | Keyword
+2 Energy Shield Recharge | Keyword
+2 Energy Shield Protecting Mana | Keyword
+2 Druidic Prowess | Keyword
+2 Fear Incarnate | Keyword
+2 Fear Overwhelming | Keyword
+2 Checkpoints -in Maps | Keyword
+2 Elemental Ailment Threshold | Keyword
+2 -Maximum Resistances | Keyword
+2 ^Sustained -Skills | Keyword
+2 Minion Death -and Killing Minions | Keyword
+2 Low Infernal Flame | Keyword
+2 Damage Conversion | Keyword
+2 Damage -Gained as -extra X | Keyword
+2 Flame of Chayula | Keyword
+2 Ancient Blooms | Keyword
+2 Red Flames of Chayula | Keyword
+2 Blue Flames of Chayula | Keyword
+2 Small Passives | Keyword
+2 Abyssal Eye | Keyword
+2 Lightning Ailments | Keyword
+2 -Added -Skill -Use Time | Keyword
+2 Covered -in Oil | Keyword
+2 Stat Totals | Keyword
+2 -Adding -to Stat Totals | Keyword
+2 Redblade Ferocity | Keyword
+2 Unbound Fury | Keyword
+2 Stat Conversion | Keyword
+2 Life Loss | Keyword
+2 -Gaining Stats -from -other Stats | Keyword
+2 Overloaded Ammunition | Keyword
+2 Magic Barrier | Keyword
+2 Daresso's Dance | Keyword
+2 Minion Commands | Keyword
+2 Map Boss | Keyword
+2 ^Powerful Map Boss | Keyword
+2 Spreading Ailments | Keyword
+2 Damage -Contributing -to Ailments | Keyword
+2 Weapon Set -Passive -Skill -Points | Keyword
+2 Runic Bindings | Keyword
+2 Unbound Potential | Keyword
+2 Offering -Skills | Keyword
+2 Payoff -Skills | Keyword
+2 Grenade -Skills | Keyword
+2 Stun Recovery | Keyword
+2 Grasping Vines | Keyword
+2 Explosive Rhythm | Keyword
+2 Explosive Fervour | Keyword
+2 Sacred Water | Keyword, Maraketh
+2 Binding Chains | Keyword
+2 Trial of -the Sekhema Keys | Keyword
+2 Slow Magnitude -Modifier | Keyword
+2 High Infernal Flame | Keyword
+2 Purple Flame of Chayula | Keyword
+2 -Skill Speed | Keyword
+2 Wildwood Wisp | Keyword
+2 Link -Skills | Keyword
+2 Verisium Inscriptions | Keyword
+2 Fracturing Mirror Shards | Keyword, Delirium
+2 Basic Jewel | Keyword
+2 Unique Map | Keyword
+2 Wandering Trader | Keyword
+2 Map Node | Keyword
+2 Cooldown Recovery Rate | Keyword
+2 Affinity -Modifier | Keyword
+2 Eaten Souls | Keyword
+2 Tempering -in Soulflames | Keyword
+2 Historic Jewels | Keyword
+2 Liquid Emotions | Keyword, Delirium
+2 Ancient Liquid Emotions | Keyword
+2 Corrupted -Items | Keyword, Vaal
+2 Mirrored -Items | Keyword
+2 Runic Monsters | Keyword, Expedition
+2 Coalesced Corruption | Keyword
+2 Monster Soul Eater | Keyword
+2 Ascendancy -Points | Keyword, Trialmaster
+2 Honour Resistance | Keyword
+2 Stage-Gaining -Skills | Keyword
+2 Chaos Surge | Keyword
+2 Banner -Skills | Keyword
+2 Inflicting Weakness | Keyword
+2 Revealing Weaknesses | Keyword
+2 -Retaliate -with Thorns | Keyword
+2 Monster Category | Keyword
+2 Spectral Impale | Keyword
+2 Electrified Impale | Keyword
+2 Black Venom Impale | Keyword
+2 Blood Loss | Keyword
+2 Perfection Buff | Keyword
+2 Bifurcated Critical -Hits | Keyword
+2 Pre-mitigation Damage | Keyword
+2 Spirit-Influenced | Keyword, Azmeri
+2 Seeking Shrine | Keyword
+2 Enlightening Shrine | Keyword
+2 -Only -Minimum or -Maximum Damage | Keyword
+2 Damage Absorption | Keyword
+2 Everlasting Sacrifice | Keyword
+2 -Aggravating -any Bleeding | Keyword
+2 Waystone Tier Progression | Keyword
+2 Map Objective Waystone Drops | Keyword
+2 Corrupted Boss | Keyword
+2 Retaliate against all Hits | Keyword
+2 -Take Mana Costs as Damage | Keyword
+2 Delirious Players | Keyword
+2 -Resisted by -Other -Value | Keyword
+2 Mounting Greed | Keyword
+2 Obelisk of Corruption | Keyword
+2 Obelisk of Cleansing | Keyword
+2 Immured Fury | Keyword
+2 Fractured -Modifiers | Keyword
+2 Weapon Sets | Keyword
+2 -Additional Projectiles | Keyword
+2 -Breaks Armour | Keyword
+2 Chaos ^Resistant | Keyword
+2 Cold ^Resistant | Keyword
+2 -Extra Crits | Keyword
+2 -Extra Chaos Damage | Keyword
+2 -Extra Cold Damage | Keyword
+2 -Extra Fire Damage | Keyword
+2 -Extra Lightning Damage | Keyword
+2 Energy Shield Aura | Keyword
+2 -Extra Energy Shield | Keyword
+2 Fire ^Resistant | Keyword
+2 -Conjures Flamewalls | Keyword
+2 -Siphons Flask Charges | Keyword
+2 -Conjures Ice Prisons | Keyword
+2 -Heals Allies -and -Suppresses -Foe Recovery | Keyword
+2 Hinder Aura | Keyword
+2 ^Periodic Invulnerability Aura | Keyword
+2 ^Empowered ^Periodic Invulnerability Aura | Keyword
+2 -Increased Life | Keyword
+2 Slow ^Resistant | Keyword
+2 -Increased Stun Threshold | Keyword
+2 Haste Aura | Keyword
+2 -Regenerates Life | Keyword
+2 Lightning Mirage -When -Hit | Keyword
+2 Lightning Mirages -When -Hit | Keyword
+2 Lightning ^Resistant | Keyword
+2 Volatile Crystals | Keyword
+2 -Siphons Mana -and -Deals Lightning Damage | Keyword
+2 Damage -Taken -From Minions -First | Keyword
+2 Crit ^Resistant | Keyword
+2 -Extra Physical Damage Aura | Keyword
+2 Elemental Resistance Aura | Keyword
+2 ^Empowered Reviving Minions | Keyword
+2 Trail of Lightning | Keyword
+2 Shroud Walker | Keyword
+2 ^Powerful Minions | Keyword
+2 Stun ^Resistant | Keyword
+2 Temporal Bubble | Keyword
+2 Volatile Plants | Keyword
+2 Empowering Volatile Plants | Keyword
+2 Volatile Crag | Keyword
+2 Empowering Volatile Crag | Keyword
+2 Crescendo Arrows | Keyword
+2 Splinter Arrows | Keyword
+2 Reversing Arrows | Keyword
+2 Diamond Arrows | Keyword
+2 Covetous Arrows | Keyword
+2 Blunt Arrows | Keyword
+2 ^Repeating -Skills | Keyword
+2 Guided Meteoric Shrine | Keyword
+2 Guided Tempest Shrine | Keyword
+2 Guided Freezing Shrine | Keyword
+2 Dreaming Gloom Shrine | Keyword
+2 Abyssal Wasting | Keyword
+2 Ancient Augment | Keyword
+2 ^Equippable Armours | Keyword
+2 Caster Weapons | Keyword
+2 Spectral Fire | Keyword
+2 Sanctified -Items | Keyword
+2 Support Gem -Categories | Keyword
+2 -Maximum -Item Level | Keyword
+2 Elemental Infusions | Keyword
+2 Desecrated -Modifiers | Keyword
+2 Unstable Desecration | Keyword
+2 Abyssal -Modifiers | Keyword
+2 -Naturally Spawning Monsters | Keyword, Expedition
+2 Gruelling Madness | Keyword
+2 Runefather's Challenge | Keyword
+2 Runefather's Boast | Keyword
+2 Union of Souls | Keyword
+2 Thaumaturgical Dynamism | Keyword
+2 Armour Movement Penalties | Keyword
+2 Archon Buff | Keyword
+2 Nature's Archon | Keyword
+2 Temporary Minion | Keyword
+2 Mark of -the Abyssal Lord | Keyword
+2 Riven Armour | Keyword
+2 Molten Fissures | Keyword
+2 Sands of Time | Keyword
+2 Embankment Auras | Keyword
+2 Fragment of Divinity | Keyword
+2 Broken Stance | Keyword
+2 Umbral Souls | Keyword
+2 Overflowing Chalice | Keyword
+2 Default Attack | Keyword
+2 Default Attack Damage | Keyword
+2 Helbrym's Composure | Keyword
+2 ^Connected Support Gems | Keyword
+2 Plant -Skills -and Overgrowth | Keyword
+2 Inevitable Critical -Hits | Keyword
+2 Monster Effectiveness | Keyword
+2 Unique Culture | Keyword
+2 Wind -Skills | Keyword
+2 Bonded -Modifiers | Keyword, Shaman
+2 Wildwood Empowerment Bonus | Keyword
+2 Vaal Siphoner | Keyword
+2 Surpassing Chance | Keyword
+2 -Maximum Quality | Keyword
+2 Splash Damage | Keyword
+2 Divine Strikes | Keyword
+2 -Activating Marks | Keyword
+2 -Rerolling Critical -Hit Chance | Keyword
+2 Compounding Ignite | Keyword
+2 Storm -Skills | Keyword
+2 -Base -Skill Attack Time | Keyword
+2 Temple Destabilisation | Keyword, Atziri
+2 Restricted Room | Keyword
+2 Ailment -Application | Keyword
+2 Vaal Beacon | Keyword, Atziri
+2 Fragmented Mirror | Keyword
+2 Ready Stance | Keyword
+2 Blood-Soaked | Keyword
+2 Sand-Ingrained | Keyword
+2 Soaring Ground | Keyword, Onslaught
+2 Shrine Worship | Keyword
+2 Monster Rarity | Keyword
+2 -Item Armour | Keyword
+2 -Item Evasion | Keyword
+2 -Item Energy Shield | Keyword
+2 Free Rerolls | Keyword, Ritual
+2 Monster Minions | Keyword
+2 Rogue Exile Hunting Ground | Keyword
+2 Room Upgrades | Keyword, Legion, Atziri
+2 -Additional Rare Monsters | Keyword, Essence
+2 ^Empowered Monster Minions | Keyword
+2 Abandoned City | Keyword
+2 Exceptional -Item | Keyword
+2 Embrace of -the Wild | Keyword
+2 Invaded City | Keyword, Vaal
+2 Crafted -Modifiers | Keyword
+2 Grand Mirror | Keyword, Delirium
+2 Mountain's Teachings | Keyword
+2 Low Runic Ward | Keyword
+2 Savage -Hit | Keyword
+2 Foretold Proliferation | Keyword
+2 Foretold Bounty | Keyword, Ritual
+2 Basic Maps | Keyword, Expedition
+2 Base Type | Keyword
+2 Wildwood Empowerment | Keyword
+2 Mage's Legacy | Keyword
+2 Legacy of Amethyst | Keyword
+2 Legacy of Basalt | Keyword
+2 Legacy of Bismuth | Keyword
+2 Legacy of Diamond | Keyword
+2 Legacy of Gold | Keyword
+2 Legacy of Granite | Keyword
+2 Legacy of Jade | Keyword
+2 Legacy of Quicksilver | Keyword
+2 Legacy of Ruby | Keyword
+2 Legacy of Sapphire | Keyword
+2 Legacy of Silver | Keyword
+2 Legacy of Stibnite | Keyword
+2 Legacy of Sulphur | Keyword
+2 Legacy of Topaz | Keyword
+2 Bonus Reward | Keyword
+2 Broken Boss Faces | Keyword
+2 Sinister Jewel Sockets | Keyword
+2 Socket-bound Augments | Keyword
+2 ^Cascadable -Skills | Keyword
+2 Kalguuran Support Gem -Limit | Keyword
+2 Precursor Terraformer | Keyword
+2 Ancient -Modifiers | Keyword
+2 Congealed Mist | Keyword
+2 Seals -and Sealed -Skills | Keyword
+2 Raven-Touched | Keyword, Trickster, Tangmazu
+2 Great Beast | Keyword, Hilda
+2 Hilda's Favour | Keyword
+2 Temple Currency | Keyword
+2 Anomaly Map | Keyword
+2 Landmark Area | Keyword
+2 Vivid Spirit | Keyword, Azmeri
+2 Wild Spirit | Keyword, Azmeri
+2 Puppet Master | Keyword
+2 Aldur's Legacies | Keyword, Kalguuran
+2 Leviathan Scales | Keyword
+2 Changes to Allowed Modifier Count | Keyword
+2 Corrupted Monsters | Keyword
+2 Dreamer's Sight | Keyword, Breach
+2 Escalating Threats | Keyword
+2 Pure Emotions | Keyword
+2 Otherworldly Nemesis | Keyword
+2 Dreamer's Inspiration | Keyword, Breach
+2 Dreamer's Gift | Keyword, Breach
+2 Dreamer's Might | Keyword
+2 Molten Gold | Keyword
+2 Verisium Sentry | Keyword, Kalguuran
+2 Fire Rune | Keyword
+2 Cold Rune | Keyword
+2 Lightning Rune | Keyword
+2 Adaptive Rune | Keyword
+2 Electrocuting Rune | Keyword
+2 Protective Rune | Keyword, Verisium
+2 Gasp Rune | Keyword
+2 Fragile Regrowth | Keyword
+2 -Avoiding Upfront Mana Costs | Keyword
+2 Bladed Weapons | Keyword
+2 Ruptured Bleeding | Keyword
+2 -Boosted by Blood Ground | Keyword
+2 -Triggering Matching -Skills | Keyword
+2 Sacrificial Flame | Keyword
+2 Bone -Skills | Keyword
+2 -Added Attack Time | Keyword
+2 Purified Corpses | Keyword
+2 Blood Harvest | Keyword
+2 Vampirically -Boosted | Keyword
+2 Vampiric Sand Disks | Keyword
+2 Lunaris -Boosted | Keyword
+2 Holyflame -Boosted | Keyword
+2 Released Azmeri Spirits | Keyword
+2 Vaal Relics | Keyword, Expedition, Verisium
+2 Earthen Formation | Keyword
+2 Rain -Skills | Keyword
+2 Opening Blows | Keyword
+2 Engulfed -In Darkness | Keyword
+2 Pack Companion | Keyword
+2 Covered -In Ash | Keyword
+2 Tribute of Beidat | Keyword
+2 Flame Training | Keyword
+2 Rearming Hazards | Keyword
+2 -Upgrading Forgemarks | Keyword
+2 Trarthan Rebellion Technique | Keyword
+2 Player Hideout | Keyword
+2 Corrupted Precursor Beacon | Keyword
+2 Runic Influx | Keyword
+2 Sulphite Intoxication | Keyword
+2 Crossbow Reloading | Keyword
+2 Knight Standard | Keyword
+2 Echoing -Skills | Keyword
+2 Spectral Shade | Keyword
+2 Fragments of Precursor Power | Keyword
+2 Troop Recruitment | Keyword
+2 Aimed Shot | Keyword
+2 Danced -with Death | Keyword
+2 Endgame Missions | Keyword
+2 Bloodbound Feeder | Keyword, Azmeri
+2 Supply Chest | Keyword
+2 Eviscerate -Additional Strikes | Keyword
+1 Glint of Blood {blood} | Ultimatum
+1 Full Pockets {wealth} | Ultimatum
+1 Catalysed Combat | Ultimatum
+1 Fountainous Wealth {wealth} | Ultimatum
+1 Sluggish Foes | Ultimatum
+1 Weakened Foes | Ultimatum
+1 Splintershot | Ultimatum
+1 Expansive Reach | Ultimatum
+1 Rapid Reactions | Ultimatum
+1 Refracting Assault | Ultimatum
+1 Protective Barrier | Ultimatum
+1 Deadly Monsters | Ultimatum
+1 Drought {maraketh} | Ultimatum
+1 Hindering Flasks | Ultimatum
+1 Lessened Reach | Ultimatum
+1 Limited Arena | Ultimatum
+1 Occasional Impotence | Ultimatum
+1 Profane Monsters {chaos} | Ultimatum
+1 Prismatic Monsters | Ultimatum
+1 Ruin {chaos} | Ultimatum
+1 Shattered Shield | Ultimatum
+1 Siphoned Charges | Ultimatum
+1 Stormcaller Runes {lightning} | Ultimatum
+1 Totem of Costly Potency | Ultimatum
+1 Treacherous Auras | Ultimatum
+1 Unlucky Criticals | Ultimatum
+1 Unstoppable Monsters | Ultimatum
+1 Quicksand {maraketh} | Ultimatum
+1 Putrid Monsters {poison} | Ultimatum
+1 Waning Spirit | Ultimatum
+1 Impurity {chaos} | Ultimatum
+1 Unhallowed Ground | Ultimatum
+1 Trials of Chaos {chaos} | Ultimatum
+1 Chaotic Whims {chaos} | Atlas passive, Ultimatum
+1 Conquer The Stones | Atlas passive, Ultimatum
+1 Face The Ultimatum | Atlas passive, Ultimatum
+1 Protect The Altar | Atlas passive, Ultimatum
+1 Slaughter Them All | Atlas passive, Ultimatum
+1 Survive The Assault | Atlas passive, Ultimatum
+1 Worthy of the Future | Atlas passive, Ultimatum
+1 Worthy of the Past | Atlas passive, Ultimatum
+1 Worthy of the Present | Atlas passive, Ultimatum
+1 Wrack and Ruin {chaos} | Atlas passive, Ultimatum
+2 Forgemark {forge} | Conquerors of Wraeclast
+2 Bloodmark {blood} | Conquerors of Wraeclast
+2 Bloodmoon {blood,night} | Conquerors of Wraeclast
+2 Forgotten Bounty {pirate} | Quest
+2 Delirium Fog {madness} | Delirium
+2 Simulacrum {madness} | Delirium
+2 Tribute | Ritual
+2 Abyssal Fissure | Abyss
+2 Azmeri Spirit | Endgame
+2 Sacred Spirit | Endgame
+2 Shrine | Endgame
+2 Summoning Circle | Endgame
+2 Grand Expedition | Expedition
+2 Masters of the Atlas | Endgame
+2 Runeforging | Crafting
+2 Runic Ward | Defence
+2 Honour | Trial of the Sekhemas
+1 Abyssal Weaving | Atlas passive
+1 Crowkeeper {storm} | Covens Fate
+1 Sanguine {blood} | Covens Fate
+1 Incandescent {fire} | Covens Fate
+1 Rotted {chaos} <curse> | Covens Fate
+1 Dryad <plant,leech> | Covens Fate
+1 Deathbringer {blood} | Covens Fate
+1 Torchbearer {fire} | Covens Fate
+1 Bloodthirsty {blood} | Covens Fate
+1 Wildfire {fire} | Covens Fate
+1 Murderous {blood} | Covens Fate
+1 Gravewalker {chaos} | Covens Fate
+1 Houndmaster {cold} | Covens Fate
+1 Black Frost {cold} | Covens Fate
+1 Conjurer {chaos} | Covens Fate
+1 Golemancer {minion} <minion> | Covens Fate
+1 Doomsayer {fire} | Covens Fate
+1 Avalanche {cold} | Covens Fate
+1 Butcher {blood} | Covens Fate
+1 Alchemist <poison> | Covens Fate
+1 Stormcaller {lightning} <shock> | Covens Fate
+1 Tempest {lightning} <storm> | Covens Fate
+1 Blood Moon {blood} <bleed> | Covens Fate
+1 Savage | Covens Fate
+1 Pestilent | Covens Fate
+1 Sadist | Covens Fate
+1 The Arkhon | Covens Grim Fate
+1 The Malignance | Covens Grim Fate
+1 The Unraveller | Covens Grim Fate
+1 The Collector | Covens Grim Fate
+1 The Awakened | Covens Grim Fate
+1 The Emissary | Covens Grim Fate
+1 The Iridescent | Covens Grim Fate
+1 The Fearsome | Covens Grim Fate
+1 The Neglectful | Covens Grim Fate
+1 The Dreadful | Covens Grim Fate
+1 A Fate Foretold | Covens quest
+1 Immortal Syndicate | Betrayal
+1 Aspect of the Cat | Bestiary
+1 Aspect of the Avian | Bestiary
+1 Aspect of the Crab | Bestiary
+1 Aspect of the Spider | Bestiary
+1 Darkness Resistance | Delve
+1 Light Radius | Delve
+1 Grand Heist | Heist
+1 Lockdown | Heist
+1 Lockpicking | Heist
+1 Demolition | Heist
+1 Counter Thaumaturgy | Heist
+1 Trap Disarmament | Heist
+1 Deception | Heist
+1 Brute Force | Heist
+1 Heist Contract | Heist
+1 Heist Blueprint | Heist
+b Knights of the Sun | Expedition
+b Black Scythe Mercenaries | Expedition
+b Druids of the Broken Circle | Expedition
+b Order of the Chalice | Expedition
+1 Timeless Monolith | Legion
+1 Fungal Growth | Blight
+1 Scout Tower | Blight
+1 Chilling Tower | Blight
+1 Seismic Tower | Blight
+1 Fireball Tower | Blight
+1 Meteor Tower | Blight
+1 Empowering Tower | Blight
+1 Shock Nova Tower | Blight
+1 Summoning Tower | Blight
+b Ritual Altar | Ritual
+1 Relic Altar | Sanctum
+b Rogue Exile | Extra encounter
+1 Tormented Spirit | Extra encounter
+b Strongbox | Extra encounter
+b Armourer's Strongbox | Strongbox, armour
+b Blacksmith's Strongbox | Strongbox, weapons
+b Jeweller's Strongbox | Strongbox, jewellery
+b Cartographer's Strongbox | Strongbox, maps
+b Ornate Strongbox | Strongbox
+b Large Strongbox | Strongbox
+1 Arcanist's Strongbox | Strongbox, currency
+1 Artisan's Strongbox | Strongbox, quality currency
+1 Chemist's Strongbox | Strongbox, flasks
+1 Diviner's Strongbox | Strongbox, divination cards
+1 Gemcutter's Strongbox | Strongbox, gems
+1 Operative's Strongbox | Strongbox, scarabs
+1 Vaal Vessel {vaal} | Strongbox, corrupted
+2 Arcane Strongbox | Strongbox
+2 Researcher's Strongbox | Strongbox
+2 Basic Strongbox | Strongbox
+2 Secured Strongbox | Strongbox, rare guards
+2 Abyssal Strongbox | Strongbox, Abyss
+2 Abyssal Armoury | Strongbox, Abyss
+2 Abyssal Arsenal | Strongbox, Abyss
+2 Abyssal Cache | Strongbox, Abyss
+2 Abyssal Coffer | Strongbox, Abyss
+2 Abyssal Trove | Strongbox, Abyss
+1 @Mutewind Cache | Unique strongbox
+1 @Redblade Cache | Unique strongbox
+1 @Brinerot Cache {pirate} | Unique strongbox
+1 @Renegades Cache | Unique strongbox
+1 Strange Barrel | Unique strongbox
+1 Book Stand | Unique strongbox
+1 @Atziri's Vessel {vaal,royal} | Unique strongbox
+1 @Perandus Bank {wealth,eternal} | Unique strongbox
+1 @Kaom's Cache {karui,wealth} | Unique strongbox
+1 @Oba's Prized Cache {wealth} | Unique strongbox
+1 @Oba's Riches {wealth} | Unique strongbox
+1 @Oba's Glittering Stash {wealth} | Unique strongbox
+1 @Deshret's Storm {maraketh,lightning} | Unique strongbox
+1 Ashes of the Condemned {fire,undead} | Unique strongbox
+1 The Plaguemaw's Offering {poison,sacrifice} | Unique strongbox
+1 @Weylam's War Chest {pirate,wealth} | Unique strongbox
+2 @Ixchel's Torment {vaal,chaos,trial} | Unique strongbox
+2 @Ogham's Legacy {ezomyte,undead} | Unique strongbox
+2 @Ventor's Contraption {wealth} | Unique strongbox
+2 The Rain Festival Beetle {hunt} | Unique strongbox
+2 Legacy of the Order {oath} | Unique strongbox
+2 Gilded Contraption {wealth} | Unique strongbox
+2 Pale Sovereign's Demand
+2 Fulmination | Affinity
+2 Entropy | Affinity
+2 Osteomancy | Affinity
+2 Sanguimancy | Affinity
+2 Virulence | Affinity
+2 Ruination | Affinity
+2 Liturgy | Affinity
+2 Idolatry | Affinity
+2 Bewitchment | Affinity
+2 Adjuration | Affinity
+2 The Sanguar
+2 The Bloodbound
+2 The Twilight Order
+2 Runeseeker | Quest
+2 Dear Veronica | Quest
+2 The Rat Eater | Quest
+2 Pleasure and Pain | Quest
+2 Eternal Servants | Quest
+2 Blood Beneath the Tombs | Quest
+2 Restoring the Supply | Quest
+2 Saving the Sekhema | Quest
+2 Saving the Thaumaturge | Quest
+2 Saving the Chieftain | Quest
+1 Vivid Memories | Atlas passive
+1 Ancient Writings | Atlas passive
+1 Outside Entities | Atlas passive
+1 Exodus of Souls | Atlas passive
+1 Fortune's Favour | Atlas passive
+1 Arbitrary Tenets | Atlas passive
+1 Drawn to Power | Atlas passive
+1 Yield Upon Yield | Atlas passive
+1 Wellspring of Creation | Atlas passive
+1 Multiple Fronts | Atlas passive
+1 Mystical Woods | Atlas passive
+1 Suffused with Darkness | Atlas passive
+1 Rampant Infection | Atlas passive
+1 Exotic Repositories | Atlas passive
+1 Mycelial Swarm | Atlas passive
+1 Trialmaster's Boon | Atlas passive
+1 Seance | Atlas passive
+1 What Lies Beneath | Atlas passive
+1 Educated Upbringing | Atlas passive
+1 Hidden Flank | Atlas passive
+1 Architects of Demise | Atlas passive
+1 Hunting Grounds | Atlas passive
+1 Kalguuran Companionship | Atlas passive
+1 Haruspicy | Atlas passive
+1 Etched by Acid | Atlas passive
+1 Group Solidarity | Atlas passive
+1 Paranormal Meeting | Atlas passive
+1 Prolific Essence | Atlas passive
+1 Bound for Utzaal | Atlas passive
+1 Beckoning Horror | Atlas passive
+1 Awakened Depths | Atlas passive
+1 Coercive Interrogation | Atlas passive
+1 Bonded for Life | Atlas passive
+1 Soldiers of Yore | Atlas passive
+1 Recrystallisation | Atlas passive
+1 Endangered Species | Atlas passive
+1 Stand Your Ground | Atlas passive
+1 Torn Veil | Atlas passive
+1 Remnants of the Past | Atlas passive
+1 Arboriculture | Atlas passive
+1 Blended Realities | Atlas passive
+1 Altered Prophecy | Atlas passive
+1 Flexible Dogma | Atlas passive
+1 Extreme Archaeology | Atlas passive
+1 Anomie | Atlas passive
+1 Timeworn Sands | Atlas passive
+1 Massing Forces | Atlas passive
+1 Ailith's Provocation | Atlas passive
+1 Stacked Odds | Atlas passive
+1 Descent Into Madness | Atlas passive
+1 Twilit Hollow | Atlas passive
+1 Metamorphic Refinement | Atlas passive
+1 Security Measures | Atlas passive
+1 Imperfect Reflections | Atlas passive
+1 Trarthan Policy | Atlas passive
+1 Commensurate Corruption | Atlas passive
+1 True Terrors | Atlas passive
+1 Lost in Transit | Atlas passive
+1 Conquered Conquerors | Atlas passive
+1 The Most Toys | Atlas passive
+1 Darkness Rising | Atlas passive
+1 Divide and Conquer | Atlas passive
+1 Lightless Chasm | Atlas passive
+1 Fortune Seeker | Atlas passive
+1 Supplication | Atlas passive
+1 Fata Morgana | Atlas passive
+1 The Paths Not Taken | Atlas passive
+1 Dead and Buried | Atlas passive
+1 Clawed Open | Atlas passive
+1 Verisium Infusion | Atlas passive
+1 Verdant Lands | Atlas passive
+1 Cassia's Pride | Atlas passive
+1 Hidden Horrors | Atlas passive
+1 Beasts of Prey | Atlas passive
+1 Crimson Infusion | Atlas passive
+1 Tamper-Proof | Atlas passive
+1 Royal Guard | Atlas passive
+1 Arch Enemy | Atlas passive
+1 Trial by Fire | Atlas passive
+1 Time Dilation | Atlas passive
+1 Syncretism | Atlas passive
+1 Invasive Adversaries | Atlas passive
+1 Unconditional Release | Atlas passive
+1 Crystal Lattice | Atlas passive
+1 Exiled Will | Atlas passive
+1 Ancient Machinations | Atlas passive
+1 Violent Skirmish | Atlas passive
+1 Sprawling Veins | Atlas passive
+1 Celestial Presence | Atlas passive
+1 Protracted Siege | Atlas passive
+1 Enduring Legacy | Atlas passive
+1 Subtle Manipulations | Atlas passive
+1 Path of Worship | Atlas passive
+1 Rampant Growth | Atlas passive
+1 Affluent Parasites | Atlas passive
+1 Passage of Time | Atlas passive
+1 Seeing Double | Atlas passive
+1 Virulent Plague | Atlas passive
+1 Abyssal Army | Atlas passive
+1 Multiplying Modifiers | Atlas passive
+1 Unrelenting Torment | Atlas passive
+1 Phantom Anomalies | Atlas passive
+1 Apex Predators | Atlas passive
+1 Trarthan Vapours | Atlas passive
+1 Eldritch Gaze | Atlas passive
+1 Fate Bespoken | Atlas passive
+1 Ruckus | Atlas passive
+1 House Supremacy | Atlas passive
+1 Significant Troves | Atlas passive
+1 Twist of Fate | Atlas passive
+1 Mounting Modifiers | Atlas passive
+1 Biological Vector | Atlas passive
+1 Immunosuppression | Atlas passive
+1 Dance of Destruction | Atlas passive
+1 Controlled Detonation | Atlas passive
+1 Subterranean Treasures | Atlas passive
+1 Amber Infusion | Atlas passive
+1 Prove Yourself Worthy | Atlas passive
+1 Word of the Exarch | Atlas passive
+1 Power Struggle | Atlas passive
+1 Kindled Flame | Atlas passive
+1 Brave The Tower | Atlas passive
+1 Unlikely Partnership | Atlas passive
+1 Gross Abnormalities | Atlas passive
+1 Trial of Glory | Atlas passive
+1 Rich Soil | Atlas passive
+1 Disturb the Dead | Atlas passive
+1 Ghostflame Communion | Atlas passive
+1 Blood Feud | Atlas passive
+1 Ancient Technologies | Atlas passive
+1 Unearthed Construct | Atlas passive
+1 Traumatic Experience | Atlas passive
+1 Renowned Fighter | Atlas passive
+1 Explorer's Reliquary | Atlas passive
+1 Fortified Dominance | Atlas passive
+1 Servants of the Well | Atlas passive
+1 The Shadow of Hunger | Atlas passive
+1 Repressed Emotion | Atlas passive
+1 Distinguished Demolitionist | Atlas passive
+1 Ill Feeling | Atlas passive
+1 That Which You Seek | Atlas passive
+1 Contract Killers | Atlas passive
+1 Controlled Chaos | Atlas passive
+1 Grasp the Past | Atlas passive
+1 Scent of Blood | Atlas passive
+1 Rogue Trader | Atlas passive
+1 Unexpected Stranger | Atlas passive
+1 Augured Cache | Atlas passive
+1 Military Reserves | Atlas passive
+1 Height of Horror | Atlas passive
+1 Secrets Unveiled | Atlas passive
+1 Doubling Season | Atlas passive
+1 High Stakes | Atlas passive
+1 Timeless Conflict | Atlas passive
+1 Wrath of the Cosmos | Atlas passive
+1 Fertile Ground | Atlas passive
+1 Nose-to-Tail | Atlas passive
+1 Herd Mentality | Atlas passive
+1 Minor Fiefdoms | Atlas passive
+1 Artefacts of the Vaal | Atlas passive
+1 Buried Feeling | Atlas passive
+1 Extra Provisions | Atlas passive
+1 A Light in the Dark | Atlas passive
+1 Secrets of the Vaal | Atlas passive
+1 Overloaded Circuits | Atlas passive
+1 Bountiful Harvest | Atlas passive
+1 Runic Distortion | Atlas passive
+1 Chittering Champions | Atlas passive
+1 Fecund Colony | Atlas passive
+1 Baptised by Fire | Atlas passive
+1 Dextral Threads | Atlas passive
+1 Call of the Grove | Atlas passive
+1 The Light of Dawn | Atlas passive
+1 Hard Bargain | Atlas passive
+1 Fated Meeting | Atlas passive
+1 Amplified Energies | Atlas passive
+1 Head of the Snake | Atlas passive
+1 Unbecoming Emotion | Atlas passive
+1 Heart of the Grove | Atlas passive
+1 Crystal Resonance | Atlas passive
+1 Sustained Horde | Atlas passive
+1 Faith in Arms | Atlas passive
+1 False Prophets | Atlas passive
+1 Supernatural Genesis | Atlas passive
+1 Remembered Kindness | Atlas passive
+1 Fellow Hunter | Atlas passive
+1 Epidemiology | Atlas passive
+1 Nature's Favour | Atlas passive
+1 Deep Bloodlines | Atlas passive
+1 Untold Riches | Atlas passive
+1 Twice Tempted | Atlas passive
+1 Orichalcum Infusion | Atlas passive
+1 Loot and Pillage | Atlas passive
+1 Nothing Ventured, Nothing Gained | Atlas passive
+1 Sinistral Threads | Atlas passive
+1 Unthreaded | Atlas passive
+1 Merged Worlds | Atlas passive
+1 Mineral Influence | Atlas passive
+1 Speaker of the Dead | Atlas passive
+1 Reality Tether | Atlas passive
+1 Secret Compartments | Atlas passive
+1 Thorough Exploration | Atlas passive
+1 Gilded Armour | Atlas passive
+1 Emerging Realities | Atlas passive
+1 Templar Ingenuity | Atlas passive
+1 Amplified Artefacts | Atlas passive
+1 Threadbare | Atlas passive
+1 Prospector's Luck | Atlas passive
+1 Unwavering Vision | Atlas passive
+1 Bismuth Infusion | Atlas passive
+1 Destructive Play
+1 Up the Stakes
+1 Back to Basics
+1 Malignant Modifiers
+1 Shaping the Mountains
+1 Shaping the Skies
+1 Shaping the Valleys
+1 Shaping the World
+1 Dream within a Dream
+1 Hostile Territory
+1 Dream Corruption
+1 One Small Step
+1 Nightmare Map
+1 Voidstone
+1 Threads of Creation
+1 Allflame Ember
+
+# skill
+1 Goreblossom {blood} <plant> | From Corpse Rose
+1 Raise Spiders {minion} <minion> | Spell, Minion
+2 Archon of Chayula {chaos,physical} <storm> | Attack, Trigger, AoE
+1 Blight [witch] {chaos} <channel> | Spell, Chaos, AoE
+1 Blight of Atrophy [witch] {chaos} <channel> | Spell, Chaos, AoE
+1 Blight of Contagion [witch] {chaos} <channel> | Spell, Chaos, AoE
+2 Chayula's Grasp {chaos,physical} | AoE, Physical, Chaos
+2 Empower Medallion <channel> | Spell, Duration, Channelling
+2 Hand of Chayula [monk,shadow] {chaos} <blink,staff,curse> | Melee, Strike, AoE
+2 Herald of Chayula {chaos} | Attack, Persistent, AoE
+2 Into the Breach | Persistent, Remnant
+2 Izaro's Prototype <totem> | AoE, Duration, Nova
+1 Pact of Lycia {lightning} <channel> | Exceptional, Channelling, Spell
+2 Powered by Verisium | Spell, Repeatable
+2 Sulphite Grenade [duelist,mercenary] {lightning} <grenade,crossbow,shock,explode> | Projectile, AoE, Grenade
+2 Verisium Manifestations {minion} <minion> | Buff, Minion, Persistent
+
+# support
+2 Ailith's Chimes [huntress,ranger] <charge> | Lineage
+2 Einhar's Beastrite [warrior] <minion> | Lineage, Attack, Melee
+2 Esh's Prowess {lightning} | Lineage, Lightning
+2 Esh's Radiance [sorceress,witch] {chaos,lightning} <shock> | Lineage, Lightning, Chaos
+2 Essence Harvest [sorceress,witch] {minion} <minion,mana> | Minion, Persistent
+2 Hyrri's Draw [huntress,ranger] <bow,speed> | Lineage, Projectile
+2 Medved's Felling | Lineage, Attack, Melee
+2 Olroth's Conviction | Lineage
+2 Olroth's Hubris | Lineage
+2 Tangmazu's Thurible {minion} <minion> | Lineage, Minion, Persistent
+2 Tul's Avalanche | Lineage, Spell, AoE
+2 Tul's Stillness [huntress,ranger] {chaos,cold} <freeze> | Lineage, Cold, Chaos
+2 Uhtred's Augury [warrior] | Lineage
+2 Uhtred's Constellation | Lineage
+2 Uhtred's Exodus [warrior] | Lineage
+2 Uhtred's Omen [warrior] | Lineage
+2 Uhtred's Rite | Lineage, Duration
+2 Vorana's Siege | Lineage, AoE
+2 Xoph's Pyre [warrior] {chaos,fire} <ignite> | Lineage, Fire, Chaos
+
+# unique
+1 Allelopathy {void} <gloves>
+1 Architect's Hand <gloves,trap,speed>
+1 Augyre <mace,crit,speed>
+1 Aukuna's Will {maraketh,trial} <gloves,corpse,minion,speed>
+1 Aul's Uprising <amulet,flask,stun,shield>
+1 Betrayal's Sting <ring,poison,speed>
+1 Blasphemer's Grasp <gloves,flask>
+1 Bloodsoaked Medallion {vaal} <bleed,amulet,crit>
+1 Breathstealer <gloves,minion,mana,speed>
+1 Brutal Restraint <jewel>
+1 Call of the Void <ring,freeze>
+1 Cameria's Avarice <mace,explode,freeze,stun>
+1 Cameria's Maul <mace,freeze,stun,crit>
+1 Cowl of the Ceraunophile <helmet>
+1 Cowl of the Cryophile <helmet>
+1 Cowl of the Thermophile <helmet>
+1 Craiceann's Carapace <bleed>
+1 Craiceann's Chitin <helmet,shield>
+1 Craiceann's Pincers <gloves>
+1 Craiceann's Tracks <boots,stun,speed>
+1 Cyclopean Coil <belt,shock,freeze,ignite>
+1 Disintegrator <staff,leech,shield>
+2 Dreamer's Benediction <gloves,curse,mana,speed>
+1 Echoes of Creation <echo,helmet,warcry,time>
+1 Elegant Hubris <jewel>
+1 Entropic Devastation <gloves,spear,crit>
+1 Esh's Mirror <soul,shield,shock>
+1 Esh's Visage <soul,shield,shock>
+1 Expedition's End <freeze>
+b Eye of Chayula <amulet,stun>
+1 Farrul's Bite <helmet,crit>
+1 Farrul's Chase <boots,bleed,speed>
+1 Farrul's Fur <blink,charge>
+1 Farrul's Pounce <gloves,bleed>
+1 Fenumus' Shroud
+1 Fenumus' Spinnerets <boots,speed>
+1 Fenumus' Toxins <helmet,poison,charge>
+1 Fenumus' Weave <gloves,speed>
+1 Glorious Vanity <jewel,bleed>
+b Heroic Tragedy {kalguur} <jewel>
+1 Hopeshredder <bow,leech,charge,speed>
+1 Hyrri's Bite {karui} <bow,speed>
+1 Hyrri's Demise {karui} <bow,speed>
+b Hyrri's Ire <bow,freeze,bleed>
+1 Hyrri's Truth <amulet,bow,leech,crit>
+1 Impresence <amulet,aura,stun,shield>
+b Indigon <helmet,flask,mana>
+1 Innsbury Edge <sword,leech,speed>
+1 Izaro's Dilemma {eternal} <claw,freeze,speed>
+1 Izaro's Turmoil {eternal} <jewel,freeze,ignite>
+1 Legacy of the Rose {void} <staff,shield,minion,speed>
+1 Lethal Pride <jewel>
+1 Mark of the Elder {void} <curse,ring,stun>
+1 Mark of the Shaper <curse,ring,fissile,stun>
+1 Medved's Challenge <gloves,flask>
+1 Militant Faith <jewel,brand,channel,totem>
+b Nebuloch <mace,charge,stun,crit>
+1 Olmec's Sanctum
+1 Olroth's Charge <boots,speed>
+b Olroth's Resolve {kalguur} <flask>
+2 Pale Sovereign's Demand <jewel,plant,rage>
+1 Presence of Chayula <aura,amulet,stun>
+1 Replica Eternity Shroud <bleed>
+1 Replica Farrul's Fur <charge,speed>
+1 Replica Gifts from Above {templar} <ring,crit>
+1 Replica Harvest <axe,leech,crit>
+1 Replica Hyrri's Ire <wand,shock>
+1 Replica Hyrri's Truth <amulet,bow,leech,crit>
+1 Replica Innsbury Edge <sword,poison,leech>
+1 Replica Stampede <boots,stun,shield,mana>
+1 Replica Voidwalker <boots,blink,chain,speed>
+2 Rondel of Fragility {ezomyte} <amulet,crit>
+1 Sacrificial Harvest {vaal} <jewel,soul>
+1 Saqawal's Flock <helmet,speed>
+1 Saqawal's Nest <bleed,mana>
+1 Saqawal's Talons <claw,boots,mana,speed>
+1 Saqawal's Winds <wind,gloves>
+1 Shaper's Seed <amulet,mana>
+1 Shaper's Touch <gloves,mana>
+1 Shimmeron <spin,wand,charge,shield>
+1 Solstice Vigil <amulet,chain,time,aura>
+1 Soul Ascension <soul,gloves>
+1 Sporeguard <explode>
+1 Spreading Rot <jewel,poison>
+1 Starforge <sword,shock,speed>
+1 The Eternity Shroud <bleed>
+1 The Harvest <axe,leech,flask,crit>
+1 The Stampede <boots,time,stun,shield>
+1 The Tides of Time <water,belt,flask,mana>
+1 The Unblinking Eye {templar} <helmet>
+1 The Will of Esh <ring,aura>
+1 The Will of Tul <ring,aura>
+1 The Will of Xoph {void} <ring,aura>
+2 Uhtred's Chalice {kalguur,void} <flask,mana>
+2 Undying Hate <jewel,fissile,soul>
+1 Venarius' Astrolabe <amulet>
+1 Voidfletcher <bow,mana>
+1 Voidforge <sword,shock,speed>
+1 Voidwalker {void} <boots,blink,speed>
+1 Vorana's March
+1 Vorana's Preparation <flask>
+b Xoph's Blood <bleed,amulet,aura>
+1 Xoph's Heart <amulet>
+1 Xoph's Inception <bone,bow,ignite>
+1 Xoph's Nurture <bow,ignite>
+1 Zana's Ingenuity <ring,leech,shock,charge>
+
+# currency
+2 Crimson Copper {blood} | Conquerors of Wraeclast
+2 Crimson Leather {blood} | Conquerors of Wraeclast
+2 Crimson Silver {blood} | Conquerors of Wraeclast
+
+# notable
+2 Archon of Chayula [monk] {void} | Skill Archon Chayula
+2 Blighted Barbs [monk,shadow] {physical,poison} <spear,curse> | Magnitude Curses inflict targets Impale
+2 Blighted Blade [monk,shadow] {chaos,physical,poison} <dagger,poison> | Wither Hit seconds Ambushing Dagger
+2 Chayula's Gift [monk] {chaos,void} | Maximum Chaos Resistance, Physical Damage taken as Chaos Damage
+1 Elder Power [witch] {void} <wand,charge> | Wand Damage Power Charge, Power Charge Kill
+1 Empowered Envoy | Herald Skills deal Damage, Effect Herald Buffs
+1 Force Shaper [shadow] {chaos,void} <speed> | Physical Damage as Extra Chaos Damage, Attack Cast Speed
+2 Herald of the Dreamer [monk] {madness,void} | Skill Herald Chayula
+2 Knight of Izaro [warrior] {eternal,physical,war} <aura> | Armour also applies Elemental Damage, Deflection Rating equal Evasion Rating
+2 Mystic Harvest [huntress] <leech> | Life Leech recovers based Elemental
+1 Sanctum of Thought [templar] {holy,physical} <crit> | take Extra Damage Critical Strikes, Armour
+2 Saqawal's Guidance [monk,shadow] {azmeri} | Elemental Damage Attacks, Accuracy Rating
+2 Saqawal's Hide [monk,shadow] {azmeri,lightning,physical} | Lightning Resistance, Armour Evasion Rating
+2 Saqawal's Talon [monk,shadow] {azmeri,beast,cold,physical} <claw> | Cold Resistance, Armour Evasion Rating
+1 Shaper [scion] {void} <mana> | Mana Regeneration Rate, Regenerate Life second
+1 Shaper of Flames [witch] {fire,void} <ignite> | Hits always Ignite, All Damage can Ignite
+b Shaper of Storms [sorceress,witch] {lightning,void} <storm,shock> | Hits always Shock, Shocks Hits always increase Damage, All Damage Hits Contributes Shock
+b Shaper of Winter [sorceress,witch] {cold,void} <freeze> | All Damage Hits can Chill, Chills can reduce Action Speed up, All Damage Hits Contributes Chill
+2 The Grand Heist [shadow]
+1 Undertaker [shadow] {undead} <corpse> | Damage if Consumed corpse Recently, Desecrate Unearth Maximum number
+2 Unmoving Craiceann [duelist,mercenary] {azmeri,physical} | Armour stationary, Life Regeneration Rate stationary
+2 Waking Dream [monk] {madness,void} | Skill Into Breach
+1 Will Shaper {void} <mana> | Maximum Mana as Extra Maximum Energy
+
+# keystone
+
+# boss
+1 @Ridan, @Afarud Commander | Mirage
+1 @Rukh, of the @Afarud | Mirage
+1 @Batoor, of the @Afarud | Mirage
+1 @Toryal, of the @Afarud | Mirage
+1 @Sak, of the @Afarud | Mirage
+1 @Rashi, Grand Daiyata | Mirage
+1 @Kelari | Djinn, Mirage
+1 @Navira | Djinn, Mirage
+1 @Ruzhan | Djinn, Mirage
+1 @Einhar, Exilehunter {hunt} | Bestiary
+2 Goddess of Justice | Abandoned Prison
+2 Sisters of @Garukhan {maraketh} | Spires of Deshar
+2 @Athela | Conquerors of Wraeclast
+2 @Relamas {blood} | Conquerors of Wraeclast
+- 1 The King in the Mists
+2 The Blood Lord {blood} | Ancient lord of the Sanguar
+1 @Xipocado, Architect to the Queen | Incursion
+b @Opiloti, Architect of Strife | Incursion
+b @Zantipi, Architect of Concealment | Incursion
+1 @Mazcotl, Architect of Ceremonies | Incursion
+1 @Xibaqua | Timeless Jewel name
+1 @Balbala | Timeless Jewel name
+1 @Nasima | Timeless Jewel name
+1 @Asenath | Timeless Jewel name
+1 @Caspiro | Timeless Jewel name
+1 @Maxarius | Timeless Jewel name
+1 @Akoya | Timeless Jewel name
+1 @Kiloava | Timeless Jewel name
+1 @Rakiata | Timeless Jewel name
+1 @Alva Valai | Master
+1 @Jun Ortoi | Master
+1 @Einhar Frey | Master
+1 @Adiyah | Heist rogue
+1 @Saresh | Mirage boss
+b @Varashta | Mirage
+1 The Mastermind | Betrayal
+2 @Althea, Justiciar of Dawn | League commander
+2 @Vandros, Marshal of Dawn | League commander
+2 @Castrian, Vindicator of Dawn | League commander
+2 Mad Wolf
+2 @Gerung, the Brambleghast | Boss of The Grelwood
+2 @Ervig, the Rotten Druid | Boss of The Grim Tangle
+2 @Hunin, Storm Caller | Boss of Deshar
+2 @Mugin, Frost Bringer | Boss of Deshar
+2 @Ketzuli, High Priest of the Sun | Boss of Temple of Kopec
+2 Magma Twins | Boss of Isle of Kin
+2 @Odyg, the Watch Sergeant | Boss of Oriath Harbour
+2 @Ursea, Matron of the Slumborn | Boss of Slums of Theopolis
+2 The Vermin Lord | Boss of The Cisterns
+2 The Profane Colossus | Boss of Plaza of Patrons
+2 @Thrax, Cyclops of Trarthus | Boss of The Grand Arena
+2 @Phanos, Last Disciple of Auria | Boss of Eternal Pantheon
+2 @Caelus, Blighted Knight | Boss of The Hallowed Tombs
+2 Heart of the Blight | Boss of Blighted Crypt
+2 @Armando, the Showman | Boss of Den of Pleasure
+2 @Paulius, Protector of the Nine | Boss of Cradle of the Nine
+2 @Nero, Pontifex of Utopia | Boss of The Procession Hall
+2 @Magnus, Gavel of the Saviour | Boss of Noble Terraces
+2 @Lumerius, the Saviour | Boss of Square of the Saviour
+2 @Asala, the Divine Sekhema | Boss of Asala's Dream
+2 @Doryani, the Prodigium | Boss of Doryani's Dream
+2 @Tavakai, the Ngakuramakoi | Boss of Tavakai's Dream
+2 @Oswin, the Dread Warden {ezomyte} | Speaks to the Warrior
+2 @Oriana, the Fractured | Boss of Oriana's Dream
+2 @Tirox, Gemling Commander | Boss of Fallen Estates
+2 @Kyros, the Ruptured | Boss of Oriath
+2 @Kaladi, the Water Priestess | Boss of Asala's Dream
+2 Ivory Allegiance | Boss of Asala's Dream
+2 Discarded Prototype | Boss of Doryani's Dream
+2 Jade Legacy | Boss of Tavakai's Dream
+2 @Oriana
+2 @Cedrus
+2 @Elwynian
+2 @Varric
+2 @Rafe
+2 @Veronica
+2 @Essie
+2 @Tecrod
+2 @Azmadi
+2 @Halani
+2 @Lailuma
+2 @Matiki
+2 @Kaimana
+2 @Makoru
+1 @Mayor Ondar
+1 @Chitus
+1 @Deshret
+1 @Rigwald
+1 @Skothe
+1 @Zerphi
+1 @Victario
+1 @Aurelianus | Boss of The Battlefront
+1 @Utula | Boss of The Ruined Square
+1 @Hector Titucius | Boss of The Bath House
+2 @Beira of the Rotten Pack | Boss of Clearfell
+2 The Brambleghast | Boss of The Grelwood
+2 The Rust King | Boss of The Red Vale
+2 The Rotten Druid | Boss of The Grim Tangle
+2 @Lachlann of Endless Lament | Boss of Cemetery of the Eternals
+2 @Draven, the Eternal Praetor | Boss of Mausoleum of the Praetor
+2 @Asinia, the Praetor's Consort | Boss of Tomb of the Consort
+2 The Executioner | Boss of Ogham Village
+2 Candlemass, the Living Rite | Boss of Ogham Manor
+2 @Rudja, the Dread Engineer | Boss of Mawdun Mine
+2 @Balbala, the Traitor | Boss of Traitor's Passage
+2 @Jamanra, the Risen King | Boss of The Halani Gates
+2 @Iktab, the Deathlord | Boss of The Bone Pits
+2 @Ekbab, Ancient Steed | Boss of The Bone Pits
+2 @Kabala, Constrictor Queen | Boss of Keth
+2 @Azarian, the Forsaken Son | Boss of Buried Shrines
+2 @Zalmarath, the Colossus | Boss of The Titan Grotto
+2 @Tor Gul, the Defiler | Boss of The Spires of Deshar
+2 Rootdredge | Boss of Sandswept Marsh
+2 @Ignagduk, the Bog Witch | Boss of The Azak Bog
+2 Blackjaw, the Remnant | Boss of Jiquani's Machinarium
+2 @Zicoatl, Warden of the Core | Boss of Jiquani's Sanctum
+2 @Mektul, the Forgemaster | Boss of The Molten Vault
+2 The Queen of Filth | Boss of The Apex of Filth
+2 The Petrified Pirate {pirate} | Whakapanu Island
+2 @Diamora, Song of Death | Boss of Singing Caverns
+2 @Forael | Boss of Abandoned Prison
+2 The Prisoner | Boss of Abandoned Prison
+2 @Mimok, the Enslaved | Boss of Isle of Kin
+2 The Blind Beast | Boss of Isle of Kin
+2 @Krutog, Lord of Kin | Boss of Isle of Kin
+2 @Captain Hartlin | Boss of Journey's End
+2 @Torvian, Hand of the Saviour | Boss of Arastas
+2 @Benedictus, First Herald of Utopia | Boss of The Excavation
+2 @Tavakai, the Chieftain | Boss of Heart of the Tribe
+2 Blighted Revulsion | Boss of The Blighted Crypt
+2 @Lumerius | Boss of Square of the Saviour
+2 The Beast | Boss of Nexus of Nightmare
+2 @Gelida, the Frost-Tongue | Alpine Ridge map boss
+1 @Ungulath | Boss of Prisoner's Gate
+1 The Forgotten Daughter | Boss of The Fellshrine Ruins
+1 @Targa, Beast Poacher | Boss of The Riverways
+1 @Seleslatha | Boss of The Northern Forest
+1 @Tyrannursus Maximus | Boss of The Library
+1 @Pileah, Burning Corpse | City Square map boss
+1 @Innocence, God-Emperor of Eternity | Boss of The Chamber of Innocence
+1 Towering Aberration | Boss of The Toxic Conduits
+1 Plaguewing | Boss of The Cathedral Rooftop
+2 The Skittermind | Encounter boss
+2 The Eater of Flesh | Encounter boss
+2 The Immured Fury | Encounter boss
+2 @Laukoto, Warlord of Morukoa | Conquerors of Wraeclast
+2 @Ignatia, the Flame-Sworn | Alpine Ridge map boss
+2 @Anundr, the Sandworm | Arid Plains map boss
+2 @Morwyn, the Kinslayer | Azmerian Ranges map boss
+2 @Yaota, the Loathsome | Backwash map boss
+2 @Veynar, the Frostbane | Bastille map boss
+2 @Viper Napuatzi | Bazaar map boss
+2 @Grudgelash, Vile Thorn | Burial Bog map boss
+2 @Torrek of the Drowned Fleet | Castaway map boss
+2 @Hask, the Fallen Son | Channel map boss
+2 @Brakkus, the Juggernaut | Cliffside map boss
+2 @Manassa, the Serpent Queen | Confluence map boss
+2 @Tierney, the Hateful | Creek map boss
+2 @Volkhar, the Emberborn | Crimson Shores map boss
+2 Meltwax, Mockery of Faith | Crypt map boss
+2 The Fungus Behemoth | Decay map boss
+2 @Varloch, the Ashen Lord | Derelict Mansion map boss
+2 @Avelyne, the Withered Rose | Derelict Mansion map boss
+2 @Aurelian, the Grand Adjudicator | Digsite map boss
+2 @Saphira, The Dread Consort | Epitaph map boss
+2 @Malgor, the Nautilord | Flotsam map boss
+2 Vastweld, the Colossal Guardian | Forge map boss
+2 @Pirasha, the Forgotten Prisoner | Fortress map boss
+2 Rootgrasp, the Hateful Forest | Greenhouse map boss
+2 @Zar Wali, the Bone Tyrant | Hidden Grotto map boss
+2 It That Was Esh | Hive Colony map boss
+2 It That Was Tul | Hive Colony map boss
+2 @Oloton, the Remorseless | Lofty Summit map boss
+2 @Vorrik, The Infernal Engineer | Mineshaft map boss
+2 @Riona, Winter's Cackle | Mire map boss
+2 @Gulzal, the Living Furnace | Molten Vault map boss
+2 @Tycho, the Black Praetor | Necropolis map boss
+2 @Ishtaroth, the Perennial | Oasis map boss
+2 @Olroth, Origin of the Fall | Obscure Island map boss
+2 @Serath, the Scaled One | Ornate Chambers map boss
+2 @Tetzcatl, the Blazing Guardian | Overgrown map boss
+2 Incarnation of Death | Penitentiary map boss
+2 Precursor Extractor | Precursor Tower map boss
+2 Precursor Displacer | Precursor Tower map boss
+2 @Thariel, the Umbral Wraith | Riverhold map boss
+2 @Brughor, the Insatiable | Rockpools map boss
+2 @Syvora, Daughter of the Deep | Rugosa map boss
+2 @Gozen, Rebellious Rustlord | Rustbowl map boss
+2 @Zahmir, the Blade Sovereign | Sacred Reservoir map boss
+2 @Ytzara, Blood Oracle | Sealed Vault map boss
+2 @Maztli, Flesh-Shaper | Sealed Vault map boss
+2 Stormgore | Sinking Spire map boss
+2 @Yama The White | Sinkhole map boss
+2 The Shackled Horror | Stronghold map boss
+2 Lord of the Pit | Sulphuric Caverns map boss
+2 The Bone Colossus | Sulphuric Caverns map boss
+2 @Brakka, the Withered Crone | Sump map boss
+2 @Tonqui, Seer of the Sun | Sun Temple map boss
+2 @Jamanra, the Abomination | Copper Citadel map boss
+2 @Count Geonor | Iron Citadel map boss
+2 @Manoki, the Chosen | Jade Isles map boss
+2 @Doryani, Royal Thaumaturge | Stone Citadel map boss
+2 @Connal, the Tormented | Willow map boss
+2 @Murtagh, the Engorged | Woodland map boss
+2 @Colm, the Rancorous | Woodland map boss
+2 The Bodach | Caer Tarth map boss
+2 @Phyx, Sentinel of the Spark | The Atlas map boss
+2 @Phya, Sentinel of the Cradle | The Atlas map boss
+2 @Xesht, We That Are One | The Atlas map boss
+2 Vessel of Kulemak | The Atlas map boss
+2 @Atziri, the Red Queen | The Atlas map boss
+1 The Arbiter of Knowledge | Academy map boss
+1 @Rama, The Kinslayer | Acid Caverns map boss
+1 @Kalria, The Fallen | Acid Caverns map boss
+1 @Invari, The Bloodshaper | Acid Caverns map boss
+1 @Lokan, The Deceiver | Acid Caverns map boss
+1 @Marchak, The Betrayer | Acid Caverns map boss
+1 @Berrots, The Breaker | Acid Caverns map boss
+1 @Vessider, The Unrivaled | Acid Caverns map boss
+1 @Morgrants, The Deafening | Acid Caverns map boss
+1 @Calderus | Alleyways map boss
+1 @Legius Garhall | Ancient City map boss
+1 Hybrid Widow | Arachnid Tomb map boss
+1 Herald of Ashes | Arcade map boss
+1 Avatar of the Forge | Arena map boss
+1 Avatar of the Skies | Arena map boss
+1 Avatar of the Huntress | Arena map boss
+1 Drought Maddened Rhoa | Arid Lake map boss
+1 The Steel Soul | Arsenal map boss
+1 Lord of the Ashen Arrow | Ashen Wood map boss
+1 @Puruna, the Challenger | Atoll map boss
+1 Beast of the Pits | Barrows map boss
+1 @Konley, the Unrepentant | Basilica map boss
+1 Ancient Sculptor | Bazaar map boss
+1 @Glace | Beach map boss
+1 Lord of the Grey | Belfry map boss
+1 Skullbeak | Bog map boss
+1 @Xixic, High Necromancer | Bone Crypt map boss
+1 @Elida Blisterclaw | Bramble Valley map boss
+1 @Melur Thornmaul | Bramble Valley map boss
+1 @Orvi Acidbeak | Bramble Valley map boss
+1 Executioner Bloodwing | Cage map boss
+1 @Gnar, Eater of Carrion | Canyon map boss
+1 Stonebeak, Battle Fowl | Canyon map boss
+1 Amalgam of Nightmares | Carcass map boss
+1 @Leif, the Swift-Handed | Castle Ruins map boss
+1 @Shavronne the Sickening | Cells map boss
+1 The Winged Death | Channel map boss
+1 @Hephaeus, The Hammer | Chateau map boss
+1 @Carius, the Unnatural | City Square map boss
+1 @Pileah, Corpse Burner | City Square map boss
+1 @Ara, Sister of Light | Cold River map boss
+1 @Khor, Sister of Shadows | Cold River map boss
+1 @Ambrius, Legion Slayer | Colosseum map boss
+1 The Forgotten Soldier | Conservatory map boss
+1 @Captain Tanner Lightfoot | Coral Ruins map boss
+1 Eater of Souls | Core map boss
+1 Prodigy of Darkness | Core map boss
+1 Prodigy of Hexes | Core map boss
+1 Prodigy of Pain | Core map boss
+1 @Bolt Brownfur, Earth Churner | Courthouse map boss
+1 @Ion Darkshroud, the Hungering Blade | Courthouse map boss
+1 @Thena Moga, the Crimson Storm | Courthouse map boss
+1 Oriath's Vengeance | Courtyard map boss
+1 Oriath's Vigil | Courtyard map boss
+1 Oriath's Virtue | Courtyard map boss
+1 @Telvar, the Inebriated | Coves map boss
+1 @Megaera | Crater map boss
+1 @Kadaris, Crimson Mayor | Crimson Township map boss
+1 Champion of the Hollows | Crystal Ore map boss
+1 Lord of the Hollows | Crystal Ore map boss
+1 Messenger of the Hollows | Crystal Ore map boss
+1 Pagan Bishop of Agony | Cursed Crypt map boss
+1 The Cursed King | Dark Forest map boss
+1 @Woad, Mockery of Man | Defiled Cathedral map boss
+1 @Preethi, Eye-Pecker | Desert map boss
+1 @Gazuul, Droughtspawn | Dry Sea map boss
+1 The Blacksmith | Dunes map boss
+1 @Sumter the Twisted | Estuary map boss
+1 Breaker Toruul | Excavation map boss
+1 Shrieker Eihal | Excavation map boss
+1 @Pesquin, the Mad Baron | Factory map boss
+1 The Eroding One | Flooded Mine map boss
+1 @Skictis, Frostkeeper | Forbidden Woods map boss
+1 @Takatax Brittlethorn | Forbidden Woods map boss
+1 Corruptor Eedaiak | Forbidden Woods map boss
+1 @Ormud, Fiend of the Flood | Forking River map boss
+1 @Ciergan, Shadow Alchemist | Foundry map boss
+1 @Captain Clayborne, The Accursed | Frozen Cabins map boss
+1 @Aulen Greychain | Fungal Hollow map boss
+1 @Sallazzang | Gardens map boss
+1 Avatar of Undoing | Geode map boss
+1 Lady Stormflay | Ghetto map boss
+1 @Rek'tar, the Breaker | Glacier map boss
+1 @Gavuum Goldhoof | Glacier map boss
+1 @Mortimus the Other One | Glacier map boss
+1 @Venmur the Bloodgrin | Glacier map boss
+1 @Kul'gul Mortalbane | Glacier map boss
+1 The Restless Shade | Grave Trough map boss
+1 Steelpoint the Avenger | Graveyard map boss
+1 Thunderskull | Graveyard map boss
+1 Void Anomaly | Grotto map boss
+1 @Barthol, the Pure | Haunted Mansion map boss
+1 @Barthol, the Corruptor | Haunted Mansion map boss
+1 @Yorishi, Aurora-Sage | Iceberg map boss
+1 @Jeinei Yuushu | Iceberg map boss
+1 @Otesha, the Giantslayer | Iceberg map boss
+1 Sanctum Enforcer | Ivory Temple map boss
+1 Sanctum Guard | Ivory Temple map boss
+1 Queen of the Great Tangle | Jungle Valley map boss
+1 Riftwalker | Laboratory map boss
+1 @Lycius, Midnight's Howl | Lair map boss
+1 Fire and Fury | Lava Chamber map boss
+1 @Kitava, The Destroyer | Lava Lake map boss
+1 Mirage of Bones | Leyline map boss
+1 @Uruk Baleh | Lighthouse map boss
+1 @El'Abin, Bloodeater | Lighthouse map boss
+1 @Leli Goya, Daughter of Ash | Lighthouse map boss
+1 @Bin'aia, Crimson Rain | Lighthouse map boss
+1 The Grey Plague | Lookout map boss
+1 @Tore, Towering Ancient | Marshes map boss
+1 @Tolman, the Exhumer | Mausoleum map boss
+1 Tunneltrap | Mud Geyser map boss
+1 He of Many Pieces | Museum map boss
+1 Vision of Justice | Orchard and Plaza map boss
+1 @Visceris | Overgrown Ruin map boss
+1 @Maligaro the Mutilator | Overgrown Shrine map boss
+1 The Hallowed Husk | Palace map boss
+1 Suncaller Asha | Park map boss
+1 @Arwyn, the Houndmaster | Pen map boss
+1 Titan of the Grove | Peninsula map boss
+1 @Erythrophagia | Phantasmagoria map boss
+1 Ancient Architect | Pier map boss
+1 @Poporo, the Highest Spire | Plateau map boss
+1 Unravelling Horror | Port map boss
+1 @Torr Olgosso | Precinct map boss
+1 @Damoi Tui | Precinct map boss
+1 @Orra Greengate | Precinct map boss
+1 @Augustina Solaria | Precinct map boss
+1 @Wilorin Demontamer | Precinct map boss
+1 @Igna Phoenix | Precinct map boss
+1 High Lithomancer | Primordial Blocks map boss
+1 Nightmare's Omen | Primordial Pool map boss
+1 Blackguard Avenger | Promenade map boss
+1 Blackguard Tempest | Promenade map boss
+1 Bringer of Blood | Racecourse map boss
+1 Crusher of Gladiators | Racecourse map boss
+1 Shredder of Gladiators | Racecourse map boss
+1 The Reaver | Ramparts map boss
+1 @Litanius, the Black Prayer | Relic Chambers map boss
+1 @Excellis Aurafix | Residence map boss
+1 @Gisale, Thought Thief | Scriptorium map boss
+1 @Doedre the Defiler | Sepulchre map boss
+1 @Susara, Siren of Pondium | Shipyard map boss
+1 @Renkarr, The Kiln Keeper | Silo map boss
+1 @Murgeth Bogsong | Stagnation map boss
+1 The Gorgon | Sulphur Vents map boss
+1 The Primal One | Thicket map boss
+1 @Bazur | Tower map boss
+1 @Liantra | Tower map boss
+1 @Arachnoxia | Toxic Sewer map boss
+1 It That Fell | Underground River map boss
+1 The Fallen Queen | Vaal Pyramid map boss
+1 The Hollow Lady | Vaal Pyramid map boss
+1 The Broken Prince | Vaal Pyramid map boss
+1 Guardian of the Vault | Vault map boss
+1 @Portentia, the Foul | Waste Pool map boss
+1 The Brittle Emperor | Wasteland map boss
+1 Fragment of Winter | Waterways map boss
+1 Stone of the Currents | Wharf map boss
+1 Nightmare of Maligaro | Abomination map boss
+1 Nightmare of the Depraved Trinity | Abomination map boss
+1 Nightmare of Uhtred | Citadel map boss
+1 Nightmare of the Unbreakable | Fortress map boss
+1 Nightmare of Lycia | Sanctuary map boss
+1 @K'aj A'alai | Vaal Temple map boss
+1 @K'aj Y'ara'az | Vaal Temple map boss
+1 @K'aj Q'ura | Vaal Temple map boss
+1 Nightmare of Catarina | Ziggurat map boss
+1 Winterbite | Caer Blaidd map boss
+1 Guardian of the North | The Vinktar Square map boss
+1 Guardian of the East | The Vinktar Square map boss
+1 Guardian of the South | The Vinktar Square map boss
+1 Guardian of the West | The Vinktar Square map boss
+b The King in the Mists
+
+# mechitem
+2 Venom Draught {poison} | Venom Crypts
+2 Torn Map Piece {pirate} | Forgotten Bounty
+2 Ripped Map Piece {pirate} | Forgotten Bounty
+2 Frayed Map Piece {pirate} | Forgotten Bounty
+2 Ragged Map Piece {pirate} | Forgotten Bounty
+2 Dead Man's Chest {pirate} | Kedge Bay
+2 Breachstone | Breach
+2 Mirror of Delirium {madness} | Delirium
+2 Expedition Logbook | Expedition
+2 Inscribed Ultimatum | Trial of Chaos
+2 Soul Core {vaal} | Trial of Chaos
+2 Omen | Ritual
+2 Verisium Remnant | Expedition
+1 Blackfire {fire} | Covens
+1 Boiling Blood {blood} | Covens, Sanguine Fate
+1 Cursed Broomstick <curse> | Covens, Rotted Fate
+1 Bonfire {fire} | Covens
+1 Sigil of Kelari | Mirage
+1 Sigil of Navira | Mirage
+1 Sigil of Ruzhan | Mirage
+1 Crystallised Rancour | Mirage
+1 Sinistral Catalyst | Mirage
+1 Dextral Catalyst | Mirage
+1 Volatile Vaal Orb | Mirage
+1 Refracting Fog | Mirage
+1 The Black Barya | Mirage
+1 Honoured Incubator | Mirage
+1 Sacred Incubator | Mirage
+1 Miraged Incubator | Mirage
+1 Lifeforce | Harvest
+1 Voltaxic Sulphite | Delve
+1 Azurite | Delve
+1 Resonator | Delve
+1 Flare | Delve
+1 Dynamite | Delve
+1 Lapidary Lens | Incursion
+1 Expedition Logbook | Expedition
+1 Breachstone | Breach
+1 Breach Splinter | Breach
+1 Timeless Splinter | Legion
+1 Timeless Emblem | Legion
+1 Incubator | Legion
+1 Anointment | Blight
+1 Cluster Jewel | Delirium
+1 Forbidden Tome | Sanctum
+1 Aureus Coin | Sanctum
+1 Coin of Power | Mirage
+1 Coin of Skill | Mirage
+1 Coin of Knowledge | Mirage
+2 Sanguar Resin
+2 Sanguar Thread
+2 Sanguar Oil
+2 Raw Bloodstone
+2 Bloodvial of Komaki
+2 Bloodvial of Eldra
+2 Bloodvial of Rithva
+2 Bloodvial of Sevira
+2 Bloodstone of Sevira
+2 Una's Lute | Quest item
+2 Runed Spikes | Quest item
+2 Balbala's Barya | Quest item
+2 Sun Clan Relic | Quest item
+2 Kabala Clan Relic | Quest item
+2 Flame Ruby | Quest item
+2 Horn of the Vastiri | Quest item
+2 Final Letter | Quest item
+2 Orok Poison | Quest item
+2 Gemrot Skull | Quest item
+2 Ignagduk's Ghastly Spear | Quest item
+2 Hammer of Kamasa | Quest item
+2 Sacrificial Heart | Quest item
+2 Shark Fin | Quest item
+2 Mysterious Vial | Quest item
+2 Gemcrust Skull | Quest item
+2 Twilight Doctrine | Quest item
+2 Memorial Key | Quest item
+1 Abberathine Horns
+1 Abyss Scarab
+1 Abyss Scarab of Crystals
+1 Abyss Scarab of Descending
+1 Abyss Scarab of Multitudes
+1 Abyss Scarab of the Consort
+1 Abyss Thread
+1 Abyssal Delirium Orb
+1 Abyssal Incubator
+1 Admiral Proclar's Pipe
+1 Al-Hezmin's Crest
+1 Alchemical Chalice
+1 Allflame Ember of Abyss
+1 Allflame Ember of Anarchy
+1 Allflame Ember of Arohongui
+1 Allflame Ember of Artillery Gemlings
+1 Allflame Ember of Beidat
+1 Allflame Ember of Berserking Gemlings
+1 Allflame Ember of Brawling Gemlings
+1 Allflame Ember of Breachlords
+1 Allflame Ember of Chayula
+1 Allflame Ember of Corpsemage Gemlings
+1 Allflame Ember of Esh
+1 Allflame Ember of Frogs
+1 Allflame Ember of Frostmage Gemlings
+1 Allflame Ember of Ghorr
+1 Allflame Ember of Hinekora
+1 Allflame Ember of K'Tash
+1 Allflame Ember of Kalguurans
+1 Allflame Ember of Kitava
+1 Allflame Ember of Manifested Wealth
+1 Allflame Ember of Meatsacks
+1 Allflame Ember of Ngamahu
+1 Allflame Ember of Ramako
+1 Allflame Ember of Rats
+1 Allflame Ember of Rongokurai
+1 Allflame Ember of Scientists
+1 Allflame Ember of Sulphite
+1 Allflame Ember of Syndicate Assassins
+1 Allflame Ember of Syndicate Escorts
+1 Allflame Ember of Syndicate Guards
+1 Allflame Ember of Syndicate Researchers
+1 Allflame Ember of Synthetic Fury
+1 Allflame Ember of Tasalio
+1 Allflame Ember of Tawhoa
+1 Allflame Ember of The Black Scythe
+1 Allflame Ember of The Broken Circle
+1 Allflame Ember of The Crusader
+1 Allflame Ember of The Elder
+1 Allflame Ember of The Eternal Legion
+1 Allflame Ember of The First Ones
+1 Allflame Ember of The Hunter
+1 Allflame Ember of The Karui Legion
+1 Allflame Ember of The Knights of the Sun
+1 Allflame Ember of The Maraketh Legion
+1 Allflame Ember of The Order of the Chalice
+1 Allflame Ember of The Redeemer
+1 Allflame Ember of The Shaper
+1 Allflame Ember of The Templar Legion
+1 Allflame Ember of The Vaal Legion
+1 Allflame Ember of The Warlord
+1 Allflame Ember of Trial Cores
+1 Allflame Ember of Trial Guards
+1 Allflame Ember of Tukohama
+1 Allflame Ember of Tul
+1 Allflame Ember of Untainted Apes
+1 Allflame Ember of Untainted Beasts
+1 Allflame Ember of Untainted Chimerals
+1 Allflame Ember of Untainted Devourers
+1 Allflame Ember of Untainted Maws
+1 Allflame Ember of Untainted Rhoas
+1 Allflame Ember of Untainted Spitters
+1 Allflame Ember of Uul-Netol
+1 Allflame Ember of Valako
+1 Allflame Ember of Wildwood Beasts
+1 Allflame Ember of Wildwood Cultists
+1 Allflame Ember of Wildwood Treants
+1 Allflame Ember of Xoph
+1 Allflame Ember of the False God
+1 Allflame Ember of the Vaal
+1 Ambush Scarab
+1 Ambush Scarab of Containment
+1 Ambush Scarab of Discernment
+1 Ambush Scarab of Hidden Compartments
+1 Ambush Scarab of Potency
+1 Amplifying Power Core
+1 An Audience With The King
+1 Anarchy Scarab
+1 Anarchy Scarab of Gigantification
+1 Anarchy Scarab of Partnership
+1 Anarchy Scarab of the Exceptional
+1 Ancient Apex Sentinel
+1 Ancient Pandemonium Sentinel
+1 Ancient Reliquary Key
+1 Ancient Seal
+1 Ancient Stalker Sentinel
+1 Ancient Wombgift
+1 Archive Reliquary Key
+1 Armour Recombinator
+1 Augmentation Implant
+1 Augmenting Power Core
+1 Awakened Sextant
+1 Awakening Fragment
+1 Bane of the Loyal
+1 Baran's Crest
+1 Bestiary Orb
+1 Bestiary Scarab
+1 Bestiary Scarab of Duplicating
+1 Bestiary Scarab of the Herd
+1 Bestiary Scarab of the Shadowed Crow
+1 Bestiary Thread
+1 Betrayal Scarab
+1 Betrayal Scarab of Reinforcements
+1 Betrayal Scarab of Unbreaking
+1 Betrayal Scarab of the Allflame
+1 Betrayal Thread
+1 Beyond Scarab
+1 Beyond Scarab of Corruption
+1 Beyond Scarab of Haemophilia
+1 Beyond Scarab of Resurgence
+1 Beyond Scarab of the Invasion
+1 Black Rose of Anarchy
+1 Blazing Fragment
+1 Blessing of Chayula
+1 Blessing of Esh
+1 Blessing of Tul
+1 Blessing of Uul-Netol
+1 Blessing of Xoph
+1 Blight Scarab
+1 Blight Scarab of Blooming
+1 Blight Scarab of Bounty
+1 Blight Scarab of Invigoration
+1 Blight Scarab of the Blightheart
+1 Blight Thread
+1 Blighted Incubator
+1 Blood of Innocence
+1 Blood-filled Vessel
+1 Bound Rune
+1 Bounty Rune
+1 Box of Tripyxis
+1 Breach Scarab
+1 Breach Scarab of Instability
+1 Breach Scarab of Resonant Cascade
+1 Breach Scarab of the Dreamer
+1 Breach Scarab of the Hive
+1 Breach Scarab of the Incensed Swarm
+1 Breach Scarab of the Marshal
+1 Breach Thread
+1 Brimstone Apex Sentinel
+1 Brimstone Pandemonium Sentinel
+1 Brimstone Stalker Sentinel
+1 Broken Mirror of Kalandra
+1 Bronze Apex Sentinel
+1 Bronze Pandemonium Sentinel
+1 Bronze Stalker Sentinel
+1 Burial Idol
+1 Bust of Emperor Caspiro
+1 Cartographer's Chisel
+1 Cartographer's Incubator
+1 Cartography Scarab
+1 Cartography Scarab of Corruption
+1 Cartography Scarab of Escalation
+1 Cartography Scarab of Risk
+1 Cartography Scarab of Singularity
+1 Cartography Scarab of the Multitude
+1 Celestial Armoursmith's Incubator
+1 Celestial Blacksmith's Incubator
+1 Celestial Jeweller's Incubator
+1 Celestial Stone
+1 Ceremonial Goblet
+1 Challenging Delirium Orb
+1 Challenging Incubator
+1 Charged Compass
+1 Chayula's Breachstone
+1 Chronicle of Atzoatl
+1 Cobalt Apex Sentinel
+1 Cobalt Pandemonium Sentinel
+1 Cobalt Stalker Sentinel
+1 Cogs of Disruption
+1 Coin of Desecration
+1 Coin of Restoration
+1 Conqueror Idol
+1 Coral Forest Chart
+1 Coral Reef Chart
+1 Cosmic Apex Sentinel
+1 Cosmic Fragment
+1 Cosmic Reliquary Key
+1 Craicic Lure
+1 Crest of Ezomyr
+1 Crest of the Elderslayers
+1 Crested Golden Idol
+1 Cryptic Apex Sentinel
+1 Cryptic Pandemonium Sentinel
+1 Cryptic Stalker Sentinel
+1 Crystalline Geode
+1 Cube Of Absorption
+1 Cursed Poppet
+1 Decaying Fragment
+1 Decaying Reliquary Key
+1 Deceptive Astrolabe
+1 Dedication to the Goddess
+1 Dekhara's Resolve
+1 Delirium Orb
+1 Delirium Scarab
+1 Delirium Scarab of Delusions
+1 Delirium Scarab of Mania
+1 Delirium Scarab of Neuroses
+1 Delirium Scarab of Paranoia
+1 Deregulation Scroll
+1 Devouring Fragment
+1 Divination Scarab
+1 Divination Scarab of Pilfering
+1 Divination Scarab of Plenty
+1 Divination Scarab of The Cloister
+1 Diviner's Incubator
+1 Djinn-Touched Vaal Orb
+1 Domination Scarab
+1 Domination Scarab of Apparitions
+1 Domination Scarab of Evolution
+1 Domination Scarab of Terrors
+1 Drox's Crest
+1 Ducat of Tsoatha's Gift
+1 Ducat of the Eucarid Isle
+1 Ducat of the Fallen Stars
+1 Ducat of the Foul Kin
+1 Ducat of the Grasping Deep
+1 Ducat of the Undead Sea
+1 Eber's Key
+1 Echo of Loneliness
+1 Echo of Reverence
+1 Echo of Trauma
+1 Elder Scarab
+1 Eldritch Ember
+1 Eldritch Incubator
+1 Electroshock Scroll
+1 Elevated Sextant
+1 Emberstone Apex Sentinel
+1 Emberstone Pandemonium Sentinel
+1 Emberstone Stalker Sentinel
+1 Empty Coffin
+1 Enamel Brooch
+1 Enchanted Incubator
+1 Engineer's Orb
+1 Esh's Breachstone
+1 Essence Burner
+1 Essence Scarab
+1 Essence Scarab of Adaptation
+1 Essence Scarab of Ascent
+1 Essence Scarab of Calcification
+1 Essence Scarab of Stability
+1 Exalted Implant
+1 Expedition Scarab
+1 Expedition Scarab of Archaeology
+1 Expedition Scarab of Infusion
+1 Expedition Scarab of Runefinding
+1 Expedition Scarab of Verisium Powder
+1 Expedition Thread
+1 Ez Myrae Tome
+1 Fading Reflecting Mist
+1 Farric Lure
+1 Fenumal Lure
+1 Feral Incubator
+1 Filled Coffin
+1 Fine Incubator
+1 Flask of Welakath
+1 Foliate Brooch
+1 Forbidden Lamp
+1 Forbidden Tattoo of the Duelist
+1 Forbidden Tattoo of the Marauder
+1 Forbidden Tattoo of the Ranger
+1 Forbidden Tattoo of the Scion
+1 Forbidden Tattoo of the Shadow
+1 Forbidden Tattoo of the Templar
+1 Forbidden Tattoo of the Witch
+1 Foreboding Incubator
+1 Forgotten Reliquary Key
+1 Fossilised Delirium Orb
+1 Fossilised Incubator
+1 Fragment of Constriction
+1 Fragment of Emptiness
+1 Fragment of Enslavement
+1 Fragment of Eradication
+1 Fragment of Knowledge
+1 Fragment of Purification
+1 Fragment of Shape
+1 Fragment of Terror
+1 Fragment of the Chimera
+1 Fragment of the Hydra
+1 Fragment of the Minotaur
+1 Fragment of the Phoenix
+1 Fragmentation Scroll
+1 Fragmented Delirium Orb
+1 Fragmented Incubator
+1 Fruiting Astrolabe
+1 Gemcutter's Incubator
+1 Gemcutters Lens
+1 Geomancer's Incubator
+1 Gift to the Goddess
+1 Golden Brooch
+1 Golden Ceremonial Mask
+1 Golden Grotesque
+1 Golden Hetzapal Idol
+1 Golden Matatl Idol
+1 Golden Napuatzi Idol
+1 Golden Prayer Idol
+1 Golden Sacrificial Glyph
+1 Golden Slave Idol
+1 Golden Xoplotli Idol
+1 Haemocombustion Scroll
+1 Hand of Arimor
+1 Harbinger Scarab
+1 Harbinger Scarab of Obelisks
+1 Harbinger Scarab of Regency
+1 Harbinger Scarab of Warhoards
+1 Harvest Scarab
+1 Harvest Scarab of Cornucopia
+1 Harvest Scarab of Doubling
+1 Heart Coil
+1 Heart of the Gargoyle
+1 Hivebrain Gland
+1 Hooded Cloak
+1 Horned Scarab of Awakening
+1 Horned Scarab of Bloodlines
+1 Horned Scarab of Glittering
+1 Horned Scarab of Nemeses
+1 Horned Scarab of Pandemonium
+1 Horned Scarab of Preservation
+1 Horned Scarab of Tradition
+1 Igneous Geode
+1 Imperial Delirium Orb
+1 Impossible Crystal
+1 Incandescent Invitation
+1 Incense of Keth
+1 Incursion Scarab
+1 Incursion Scarab of Champions
+1 Incursion Scarab of Invasion
+1 Incursion Scarab of Timelines
+1 Incursion Thread
+1 Influencing Scarab of Hordes
+1 Influencing Scarab of Interference
+1 Influencing Scarab of the Elder
+1 Influencing Scarab of the Shaper
+1 Infused Engineer's Orb
+1 Infused Incubator
+1 Inscribed Ultimatum
+1 Inya's Key
+1 Jewellery Recombinator
+1 Journey Rune
+1 Journey Tattoo of Makanui
+1 Kalguuran Delirium Orb
+1 Kalguuran Incubator
+1 Kalguuran Scarab
+1 Kalguuran Scarab of Enriching
+1 Kalguuran Scarab of Guarded Riches
+1 Kalguuran Scarab of Refinement
+1 Kamasan Idol
+1 Key to Decay
+1 Key to the Crucible
+1 Legion Scarab
+1 Legion Scarab of Eternal Conflict
+1 Legion Scarab of Officers
+1 Legion Scarab of The Sekhema
+1 Legion Scarab of Treasures
+1 Legion Thread
+1 Life Rune
+1 Living Ice
+1 Lonely Fragment
+1 Lonely Reliquary Key
+1 Maddening Incubator
+1 Maddening Object
+1 Magmatic Ore
+1 Mercenary Warrant
+1 Message in a Bottle
+1 Minor Idol
+1 Mirror of Teklatipitzi
+1 Mirrored Tablet
+1 Mortal Grief
+1 Mortal Hope
+1 Mortal Ignorance
+1 Mortal Rage
+1 Mortal Set
+1 Mountain Rune
+1 Mysterious Incubator
+1 Mysterious Wombgift
+1 Necromancy Net
+1 Noble Idol
+1 Obscured Delirium Orb
+1 Obscured Incubator
+1 Obsidian Apex Sentinel
+1 Obsidian Pandemonium Sentinel
+1 Obsidian Stalker Sentinel
+1 Offering to the Goddess
+1 Ogham Candelabra
+1 Oil Extractor
+1 Omen of Acceleration
+1 Omen of Bequeathal
+1 Omen of Revenge
+1 Orb of Binding
+1 Orb of Elemental Dispersion
+1 Orbala's Fifth Adventure
+1 Ornate Incubator
+1 Otherworldly Incubator
+1 Oubliette Reliquary Key
+1 Pale Court Set
+1 Perandus Coin
+1 Polaric Invitation
+1 Portal Shredder
+1 Power Core
+1 Power Rune
+1 Primal Delirium Orb
+1 Primal Incubator
+1 Prime Regrading Lens
+1 Prime Sextant
+1 Primeval Apex Sentinel
+1 Primeval Pandemonium Sentinel
+1 Primeval Remnant
+1 Primeval Stalker Sentinel
+1 Primordial Remnant
+1 Prospecting Astrolabe
+1 Provisioning Wombgift
+1 Reality Fragment
+1 Red Packet
+1 Regal Implant
+1 Reinforced Iron Net
+1 Reinforced Rope Net
+1 Reinforced Steel Net
+1 Reliquary Scarab
+1 Remnant of Corruption
+1 Reverent Fragment
+1 Reverent Reliquary Key
+1 Ritual Scarab of Abundance
+1 Ritual Scarab of Corpses
+1 Ritual Scarab of Selectiveness
+1 Ritual Scarab of Wisps
+1 Ritual Thread
+1 River Rune
+1 Rod of Detonation
+1 Rusted Stalker Sentinel
+1 Sacred Blossom
+1 Sacrifice Set
+1 Sacrifice at Dawn
+1 Sacrifice at Dusk
+1 Sacrifice at Midnight
+1 Sacrifice at Noon
+1 Sand of Eternity
+1 Sandy Seabed Chart
+1 Saqawine Lure
+1 Scarab of Adversaries
+1 Scarab of Divinity
+1 Scarab of Evolution
+1 Scarab of Hunted Traitors
+1 Scarab of Monstrous Lineage
+1 Scarab of Radiant Storms
+1 Scarab of Stability
+1 Scarab of Wisps
+1 Scarab of the Commander
+1 Scarab of the Dextral
+1 Scarab of the Sinistral
+1 Screaming Invitation
+1 Seal of Lunaris
+1 Seal of Solaris
+1 Secondary Regrading Lens
+1 Shaper Scarab
+1 Shiny Reliquary Key
+1 Silver Brooch
+1 Silver Coin
+1 Simple Iron Net
+1 Simple Rope Net
+1 Simple Sextant
+1 Simple Steel Net
+1 Singular Incubator
+1 Skittering Incubator
+1 Specularity Scroll
+1 Staff of the First Sin Eater
+1 Strong Iron Net
+1 Strong Rope Net
+1 Strong Steel Net
+1 Sulphite Scarab
+1 Sulphite Scarab of Fumes
+1 Sulphite Scarab of Greed
+1 Sun Rune
+1 Surveyor's Compass
+1 Sword of the Inverse Relic
+1 Syndicate Medallion
+1 Synthesising Fragment
+1 Tainted Blessing
+1 Tattered Cloak
+1 Templar Astrolabe
+1 Thaumaturge's Incubator
+1 Thaumaturgical Net
+1 The Goddess of Water
+1 The Golden Ibis
+1 The Maven's Writ
+1 The Sea Pearl Heirloom
+1 Thermal Vents Chart
+1 Time Rune
+1 Time-Lost Incubator
+1 Time-light Scroll
+1 Timeless Delirium Orb
+1 Timeless Eternal Emblem
+1 Timeless Karui Emblem
+1 Timeless Maraketh Emblem
+1 Timeless Templar Emblem
+1 Timeless Vaal Emblem
+1 Timeworn Reliquary Key
+1 Titanic Scarab
+1 Titanic Scarab of Legend
+1 Titanic Scarab of Treasures
+1 Torment Scarab
+1 Torment Scarab of Peculiarity
+1 Torment Scarab of Possession
+1 Torment Scarab of Release
+1 Torn Cloak
+1 Totemic Idol
+1 Transforming Power Core
+1 Trarthan Scarab
+1 Trarthan Scarab of Infamy
+1 Trarthan Scarab of Renown
+1 Trarthan Scarab of Surprising Alliances
+1 Traumatic Fragment
+1 Traumatic Reliquary Key
+1 Tribute to the Goddess
+1 Tul's Breachstone
+1 Tusked Hominid Skull
+1 Ultimatum Scarab
+1 Ultimatum Scarab of Bribing
+1 Ultimatum Scarab of Catalysing
+1 Ultimatum Scarab of Dueling
+1 Ultimatum Scarab of Inscription
+1 Ultimatum Thread
+1 Uncarved Gemstone
+1 Unrelenting Timeless Eternal Emblem
+1 Unrelenting Timeless Karui Emblem
+1 Unrelenting Timeless Maraketh Emblem
+1 Unrelenting Timeless Templar Emblem
+1 Unrelenting Timeless Vaal Emblem
+1 Unshaping Orb
+1 Unstable Implant
+1 Urn of Farud
+1 Urn of the Original Ashes
+1 Uul-Netol's Breachstone
+1 Vaal Reliquary Key
+1 Veiled Scarab
+1 Veritania's Crest
+1 Vial Of Power
+1 Vial of Awakening
+1 Vial of Consequence
+1 Vial of Dominance
+1 Vial of Fate
+1 Vial of Sacrifice
+1 Vial of Summoning
+1 Vial of Transcendence
+1 Vial of the Ghost
+1 Vial of the Ritual
+1 Visceral Reliquary Key
+1 Voidborn Reliquary Key
+1 Volkuur's Key
+1 War Rune
+1 Weapon Recombinator
+1 Whisper-woven Cloak
+1 Whispering Incubator
+1 Writhing Invitation
+1 Xoph's Breachstone
+1 Yriel's Key
+1 Zorath's Eye of Authority
+1 Zorath's Eye of Malevolence
+1 Zorath's Eye of the Endless
+1 Zorath's Eye of the Inevitable
+2 Abyss Tablet
+2 Aldur's Saga
+2 Amphora Relic
+2 Ancient Crisis Fragment
+2 Banded Wombgift
+2 Breach Tablet
+2 Call of the Shadows
+2 Coffer Relic
+2 Delirium Tablet
+2 Djinn Barya
+2 Expedition Tablet
+2 Faded Crisis Fragment
+2 Incense Relic
+2 Irradiated Tablet
+2 Medved's Saga
+2 Olroth's Saga
+2 Omen of Abyssal Echoes
+2 Omen of Answered Prayers
+2 Omen of Bartering
+2 Omen of Catalysing Exaltation
+2 Omen of Chance
+2 Omen of Chaotic Effectiveness
+2 Omen of Chaotic Monsters
+2 Omen of Chaotic Quantity
+2 Omen of Chaotic Rarity
+2 Omen of Corruption
+2 Omen of Dextral Alchemy
+2 Omen of Dextral Annulment
+2 Omen of Dextral Coronation
+2 Omen of Dextral Crystallisation
+2 Omen of Dextral Erasure
+2 Omen of Dextral Exaltation
+2 Omen of Dextral Necromancy
+2 Omen of Gambling
+2 Omen of Greater Annulment
+2 Omen of Greater Exaltation
+2 Omen of Homogenising Coronation
+2 Omen of Homogenising Exaltation
+2 Omen of Putrefaction
+2 Omen of Recombination
+2 Omen of Reinforcements
+2 Omen of Sanctification
+2 Omen of Secret Compartments
+2 Omen of Sinistral Alchemy
+2 Omen of Sinistral Annulment
+2 Omen of Sinistral Coronation
+2 Omen of Sinistral Crystallisation
+2 Omen of Sinistral Erasure
+2 Omen of Sinistral Exaltation
+2 Omen of Sinistral Necromancy
+2 Omen of Whittling
+2 Omen of the Ancients
+2 Omen of the Blackblooded
+2 Omen of the Blessed
+2 Omen of the Hunt
+2 Omen of the Liege
+2 Omen of the Sovereign
+2 Origin Core
+2 Origin Cradle
+2 Origin Spark
+2 Ornate Wombgift
+2 Overseer Tablet
+2 Primary Calamity Fragment
+2 Revelatory Wombgift
+2 Ritual Tablet
+2 Seal Relic
+2 Secondary Calamity Fragment
+2 Sevira's First Signet
+2 Sevira's Second Signet
+2 Sevira's Third Signet
+2 Signet Wombgift
+2 Tapestry Relic
+2 Temple Tablet
+2 Tertiary Calamity Fragment
+2 Uhtred's Saga
+2 Urn Relic
+2 Vase Relic
+2 Vorana's Saga
+2 Weathered Crisis Fragment
+b Lavish Wombgift
+b Omen of Resurgence
+
+# card
+1 Hope
+1 Death
+1 Loyalty
+1 The Traitor
+1 The Stormcaller
+1 Rebirth
+1 Forbidden Power
+1 The Fathomless Depths
+1 Perfection
+1 The Awakened
+1 Winter's Embrace
+1 Duality
+1 Magnum Opus
+1 The Leviathan
+1 Last Stand
+1 Apocalypse
+1 Divine Shard
+1 A Chilling Wind
+1 A Dab of Ink
+1 A Dusty Memory
+1 A Familiar Call
+1 A Fate Worse Than Death
+1 A Modest Request
+1 A Mother's Parting Gift
+1 A Note in the Wind
+1 A Sea of Blue
+1 A Stone Perfected
+1 Abandoned Wealth
+1 Acclimatisation
+1 Akil's Prophecy
+1 Alivia's Grace
+1 Alluring Bounty
+1 Alone in the Darkness
+1 Altered Perception
+1 Ambitious Obsession
+1 Anarchy's Price
+1 Arrogance of the Vaal
+1 Assassin's Favour
+1 Assassin's Gift
+1 Astral Protection
+1 Atziri's Arsenal
+1 Audacity
+1 Auspicious Ambitions
+1 Avian Pursuit
+1 Azure Rage
+1 Azyran's Reward
+1 Baited Expectations
+1 Beauty Through Death
+1 Bijoux
+1 Birth of the Three
+1 Blessing of God
+1 Blind Venture
+1 Boon of Justice
+1 Boon of the First Ones
+1 Bound by Flame
+1 Boundless Realms
+1 Bowyer's Dream
+1 Broken Promises
+1 Broken Truce
+1 Brother's Gift
+1 Brother's Stash
+1 Brotherhood in Exile
+1 Brush, Paint and Palette
+1 Buried Treasure
+1 Burning Blood
+1 Call to the First Ones
+1 Cameria's Cut
+1 Cartographer's Delight
+1 Chaotic Disposition
+1 Chasing Risk
+1 Checkmate
+1 Choking Guilt
+1 Costly Curio
+1 Council of Cats
+1 Coveted Possession
+1 Cursed Words
+1 Damnation
+1 Dark Dreams
+1 Dark Temptation
+1 Darker Half
+1 Deadly Joy
+1 Deathly Designs
+1 Dementophobia
+1 Demigod's Wager
+1 Desecrated Virtue
+1 Desperate Crusade
+1 Destined to Crumble
+1 Dialla's Subjugation
+1 Disdain
+1 Divine Beauty
+1 Divine Justice
+1 Doedre's Madness
+1 Doryani's Epiphany
+1 Draped in Dreams
+1 Dying Anguish
+1 Dying Light
+1 Earth Drinker
+1 Echoes of Love
+1 Eldritch Perfection
+1 Emperor of Purity
+1 Emperor's Luck
+1 Endless Night
+1 Energy Sword
+1 Etched in Blood
+1 Eternal Bonds
+1 Ever-Changing
+1 Fateful Meeting
+1 Father's Love
+1 Fire Of Unknown Origin
+1 Friendship
+1 From Bone to Ashes
+1 Further Invention
+1 Gemcutter's Mercy
+1 Gemcutter's Promise
+1 Gift of Asenath
+1 Gift of the Gemling Queen
+1 Glimmer of Hope
+1 Grave Knowledge
+1 Guardian's Challenge
+1 Harmony of Souls
+1 Haunting Shadows
+1 Her Mask
+1 Heterochromia
+1 History
+1 Home
+1 House of Mirrors
+1 Hubris
+1 Humility
+1 Hunter's Resolve
+1 Hunter's Reward
+1 I See Brothers
+1 Immortal Resolve
+1 Imperfect Memories
+1 Imperial Legacy
+1 Jack in the Box
+1 Judging Voices
+1 Justified Ambition
+1 Keeper's Corruption
+1 Lachrymal Necrosis
+1 Lantador's Lost Love
+1 Last Hope
+1 Left to Fate
+1 Lethean Temptation
+1 Light and Truth
+1 Lingering Remnants
+1 Lonely Warrior
+1 Lost Worlds
+1 Love Through Ice
+1 Luck of the Vaal
+1 Lucky Bastion
+1 Lucky Connections
+1 Lucky Deck
+1 Luminous Trove
+1 Lysah's Respite
+1 Man With Bear
+1 Matryoshka
+1 Mawr Blaidd
+1 Merciless Armament
+1 Might is Right
+1 Misery in Darkness
+1 Mitts
+1 Monochrome
+1 More is Never Enough
+1 No Traces
+1 Nook's Crown
+1 One Last Score
+1 Outfoxed
+1 Parasitic Passengers
+1 Peaceful Moments
+1 Pearls Before Swine
+1 Poisoned Faith
+1 Prejudice
+1 Pride Before the Fall
+1 Pride of the First Ones
+1 Prometheus' Armoury
+1 Prosperity
+1 Rain Tempter
+1 Rain of Chaos
+1 Rats
+1 Rebirth and Renewal
+1 Reckless Ambition
+1 Reflection of the Heart
+1 Remembrance
+1 Runic Luck
+1 Sambodhi's Vow
+1 Sambodhi's Wisdom
+1 Scholar of the Seas
+1 Seven Years Bad Luck
+1 Shard of Fate
+1 Silence and Frost
+1 Society's Remorse
+1 Something Dark
+1 Soul Quenched
+1 Squandered Prosperity
+1 Struck by Lightning
+1 Succor of the Sinless
+1 Temperance
+1 Terrible Secret of Space
+1 The Academic
+1 The Admirer
+1 The Adventuring Spirit
+1 The Aesthete
+1 The Apothecary
+1 The Archmage's Right Hand
+1 The Arena Champion
+1 The Army of Blood
+1 The Artist
+1 The Aspirant
+1 The Astromancer
+1 The Avenger
+1 The Bargain
+1 The Battle Born
+1 The Bear Woman
+1 The Beast
+1 The Betrayal
+1 The Bitter Blossom
+1 The Blazing Fire
+1 The Blessing of Moosh
+1 The Body
+1 The Bones
+1 The Brawny Battle Mage
+1 The Breach
+1 The Brittle Emperor
+1 The Cache
+1 The Cacophony
+1 The Calling
+1 The Card Sharp
+1 The Carrion Crow
+1 The Cartographer
+1 The Cataclysm
+1 The Catalyst
+1 The Catch
+1 The Celestial Justicar
+1 The Celestial Stone
+1 The Chains that Bind
+1 The Cheater
+1 The Chosen
+1 The Coming Storm
+1 The Conduit
+1 The Craving
+1 The Cursed King
+1 The Damned
+1 The Dapper Prodigy
+1 The Dark Mage
+1 The Darkest Dream
+1 The Deal
+1 The Deceiver
+1 The Deep Ones
+1 The Demon
+1 The Demoness
+1 The Destination
+1 The Devastator
+1 The Doctor
+1 The Doppelganger
+1 The Dragon
+1 The Dragon's Heart
+1 The Dreamer
+1 The Dreamland
+1 The Drunken Aristocrat
+1 The Dungeon Master
+1 The Easy Stroll
+1 The Eldritch Decay
+1 The Emptiness
+1 The Encroaching Darkness
+1 The Endless Darkness
+1 The Endurance
+1 The Enforcer
+1 The Enlightened
+1 The Enthusiasts
+1 The Escape
+1 The Eternal War
+1 The Ethereal
+1 The Everlasting
+1 The Explorer
+1 The Eye of Terror
+1 The Eye of the Dragon
+1 The Feast
+1 The Fiend
+1 The Finishing Touch
+1 The Fishmonger
+1 The Fletcher
+1 The Flora's Gift
+1 The Fool
+1 The Forbidden Fruit
+1 The Forgotten Treasure
+1 The Formless Sea
+1 The Forsaken
+1 The Fortunate
+1 The Forward Gaze
+1 The Fox
+1 The Fox in the Brambles
+1 The Gambler
+1 The Garish Power
+1 The Gemcutter
+1 The Gentleman
+1 The Gladiator
+1 The Golden Era
+1 The Greatest Intentions
+1 The Gulf
+1 The Hale Heart
+1 The Harvester
+1 The Hermit
+1 The Heroic Shot
+1 The Hive of Knowledge
+1 The Hoarder
+1 The Hook
+1 The Hunger
+1 The Immortal
+1 The Incantation
+1 The Innocent
+1 The Inoculated
+1 The Insane Cat
+1 The Insatiable
+1 The Inventor
+1 The Jester
+1 The Jeweller's Boon
+1 The Journalist
+1 The Journey
+1 The King's Blade
+1 The King's Heart
+1 The Lake
+1 The Landing
+1 The Last Laugh
+1 The Last One Standing
+1 The Last Supper
+1 The Lich
+1 The Life Thief
+1 The Lion
+1 The Long Con
+1 The Long Watch
+1 The Lord in Black
+1 The Lord of Celebration
+1 The Lover
+1 The Lunaris Priestess
+1 The Mad King
+1 The Magma Crab
+1 The Master
+1 The Master Artisan
+1 The Mayor
+1 The Mercenary
+1 The Messenger
+1 The Metalsmith's Gift
+1 The Mind's Eyes
+1 The Miracle
+1 The Mountain
+1 The Nurse
+1 The Oath
+1 The Obscured
+1 The Offering
+1 The Offspring
+1 The Old Man
+1 The One That Got Away
+1 The One With All
+1 The Opulent
+1 The Pack Leader
+1 The Pact
+1 The Patient
+1 The Penitent
+1 The Poet
+1 The Polymath
+1 The Porcupine
+1 The Price of Devotion
+1 The Price of Loyalty
+1 The Price of Prescience
+1 The Price of Protection
+1 The Primordial
+1 The Prince of Darkness
+1 The Professor
+1 The Progeny of Lunaris
+1 The Puzzle
+1 The Queen
+1 The Rabbit's Foot
+1 The Rabid Rhoa
+1 The Realm
+1 The Return of the Rat
+1 The Risk
+1 The Rite of Elements
+1 The Road to Power
+1 The Rusted Bard
+1 The Ruthless Ceinture
+1 The Sacrifice
+1 The Saint's Treasure
+1 The Samurai's Eye
+1 The Scarred Meadow
+1 The Scavenger
+1 The Scholar
+1 The Scout
+1 The Seeker
+1 The Sephirot
+1 The Shepherd's Sandals
+1 The Shieldbearer
+1 The Shortcut
+1 The Side Quest
+1 The Sigil
+1 The Silly Boy
+1 The Siren
+1 The Skeleton
+1 The Slumbering Beast
+1 The Soul
+1 The Spark and the Flame
+1 The Spoiled Prince
+1 The Standoff
+1 The Strategist
+1 The Summoner
+1 The Sun
+1 The Surgeon
+1 The Surveyor
+1 The Survivalist
+1 The Sustenance
+1 The Sword King's Salute
+1 The Thaumaturgist
+1 The Throne
+1 The Tinkerer's Table
+1 The Tireless Extractor
+1 The Tower
+1 The Transformation
+1 The Trial
+1 The Tumbleweed
+1 The Twilight Moon
+1 The Twins
+1 The Tyrant
+1 The Undaunted
+1 The Undisputed
+1 The Unexpected Prize
+1 The Union
+1 The Valkyrie
+1 The Valley of Steel Boxes
+1 The Vast
+1 The Visionary
+1 The Void {fate,void}
+1 The Warden
+1 The Warlord
+1 The Watcher
+1 The Web
+1 The Wedding Gift
+1 The White Knight
+1 The Whiteout
+1 The Wilted Rose
+1 The Wind
+1 The Witch
+1 The Wolf
+1 The Wolf's Legacy
+1 The Wolf's Shadow
+1 The Wolven King's Bite
+1 The Wolverine
+1 The World Eater
+1 The Wrath
+1 The Wretched
+1 Thirst for Knowledge
+1 Three Faces in the Dark
+1 Three Voices
+1 Thunderous Skies
+1 Time-Lost Relic
+1 Toxic Tidings
+1 Tranquillity
+1 Treasure Hunter
+1 Treasures of the Vaal
+1 Triskaidekaphobia
+1 Turn the Other Cheek
+1 Unchained
+1 Underground Forest
+1 Unrequited Love
+1 Vanity
+1 Vile Power
+1 Vinia's Token
+1 Void of the Elements
+1 Volatile Power
+1 Wealth and Power
+1 When Currents Blaze
+1 Who Asked
+
+# base
+1 Amethyst Flask
+1 Aquamarine Flask
+1 Basalt Flask
+1 Bismuth Flask
+1 Corundum Flask
+1 Diamond Flask
+1 Gold Flask
+1 Granite Flask
+1 Iron Flask
+1 Jade Flask
+1 Quartz Flask
+1 Quicksilver Flask
+1 Ruby Flask
+1 Sapphire Flask
+1 Silver Flask
+1 Stibnite Flask
+1 Sulphur Flask
+1 Topaz Flask
+2 Aberrant Sledge
+2 Absent Amulet
+1 Abyssal Axe
+2 Abyssal Cuirass
+2 Abyssal Flail
+1 Abyssal Sceptre
+2 Abyssal Signet
+1 Accumulator Wand
+2 Acrid Wand
+2 Adherent Bow
+2 Adherent Cuffs
+2 Adherent Leggings
+2 Adherent's Raiment
+2 Adorned Coat
+2 Adorned Gloves
+2 Adorned Wraps
+2 Aegis Buckler
+2 Aegis Quarterstaff
+1 Aegis Tulgraft
+2 Aeonic Quarterstaff
+1 Aetherwind Gloves
+1 Agate Amulet
+2 Aged Cuffs
+2 Aged Tower Shield
+2 Akoyan Club
+2 Akoyan Spear
+1 Alder Spiked Shield
+2 Alloy Crossbow
+1 Alloyed Spiked Shield
+2 Alpha Talisman
+2 Altar Robe
+1 Alternating Sceptre
+b Amber Amulet
+1 Ambush Boots
+1 Ambush Mitts
+1 Ambusher
+2 Amethyst Charm
+b Amethyst Ring
+2 Amphora Trap
+1 Anarchic Spiritblade
+2 Ancestor Tower Shield
+1 Ancestral Club
+2 Ancestral Mail
+2 Ancestral Sword
+2 Ancestral Tiara
+2 Anchorite Garb
+2 Ancient Buckler
+2 Ancient Cuffs
+b Ancient Gauntlets
+1 Ancient Greaves
+2 Ancient Leggings
+2 Ancient Mail
+1 Ancient Mask
+2 Ancient Mitts
+1 Ancient Spirit Shield
+1 Ancient Sword
+2 Ancient Visor
+1 Angelic Kite Shield
+2 Anima Quarterstaff
+2 Antidote Charm
+1 Antique Gauntlets
+1 Antique Greaves
+1 Antique Rapier
+2 Antler Focus
+2 Anvil Maul
+1 Ape Talisman
+1 Apex Cleaver
+1 Apex Rapier
+2 Apostle Leggings
+1 Apothecary's Gloves
+1 Apprentice Gloves
+2 Arcane Raiment
+1 Arcane Vestment
+1 Arcanist Gloves
+1 Arcanist Slippers
+2 Arced Blade
+2 Arced Claw
+1 Archdemon Crown
+2 Arched Greataxe
+2 Archon Crown
+1 Archon Kite Shield
+2 Arcing Quarterstaff
+1 Arena Plate
+1 Arming Axe
+2 Arming Longsword
+2 Armoured Claw
+2 Aromatic Sceptre
+2 Array Buckler
+2 Arrayed Focus
+2 Arsonist's Trap
+2 Artillery Bow
+1 Artillery Quiver
+2 Ascetic Garb
+2 Ashbark Talisman
+1 Ashbark Tincture
+2 Ashen Staff
+1 Ashscale Talisman
+1 Assassin Bow
+2 Assassin Garb
+1 Assassin's Boots
+1 Assassin's Garb
+1 Assassin's Mitts
+1 Assembled Eye Jewel
+1 Assembler Wand
+1 Astral Leather
+1 Astral Plate
+1 Astrolabe Amulet
+1 Atonement Mask
+2 Attuned Focus
+2 Attuned Wand
+2 Aureate Targe
+1 Auric Mace
+2 Austere Garb
+1 Aventail Helmet
+2 Avian Mask
+2 Avian Robe
+2 Avian Targe
+2 Avian Tiara
+1 Avian Twins Talisman
+1 Awl
+2 Azure Amulet
+2 Balanced Longsword
+2 Bandage Wraps
+2 Bandit Hatchet
+2 Bandit Mace
+2 Bandit Mask
+2 Bangled Sandals
+1 Banishing Blade
+2 Barbarian Plate
+2 Barbarous Quarterstaff
+2 Barbed Bracers
+1 Barbed Club
+2 Barbed Spear
+1 Barbute Helmet
+2 Baroque Gloves
+1 Baroque Round Shield
+2 Baroque Targe
+2 Barricade Tower Shield
+2 Barrier Quarterstaff
+1 Baselard
+1 Basemetal Treads
+1 Basket Rapier
+2 Basket Trap
+b Bastard Sword
+2 Bastion Sabatons
+1 Battered Foil
+1 Battered Helm
+1 Battering Uulgraft
+1 Battery Staff
+2 Battle Axe
+1 Battle Buckler
+1 Battle Hammer
+1 Battle Lamellar
+2 Battle Pick
+1 Battle Plate
+1 Battle Sword
+2 Beaded Circlet
+2 Bearded Axe
+2 Bearskin Mantle
+1 Behemoth Mace
+2 Belted Coat
+2 Biostatic Ring
+1 Black Maw Talisman
+1 Black Widow Talisman
+2 Blackfire Crossbow
+2 Blacksmith Maul
+2 Blacksteel Crest Shield
+2 Blacksteel Gauntlets
+2 Blacksteel Sabatons
+2 Blacksteel Tower Shield
+1 Bladed Mace
+2 Bladed Quarterstaff
+2 Bladed Shoes
+2 Bladed Spear
+2 Bladed Trap
+2 Bladeguard Buckler
+1 Blasting Blade
+1 Blasting Wand
+1 Blazing Arrow Quiver
+2 Blazon Crest Shield
+2 Bleak Crossbow
+1 Blinder
+1 Blizzard Crown
+1 Blood Raiment
+1 Blood Sap Tincture
+1 Blood Sceptre
+1 Blood Viper Talisman
+2 Bloodletting Dagger
+2 Bloodstone Amulet
+1 Blue Pearl Amulet
+1 Blunt Arrow Quiver
+1 Blunt Force Condenser
+2 Blunt Quiver
+1 Boarding Axe
+2 Boarding Hatchet
+2 Bold Sabatons
+2 Bolstered Mitts
+2 Bolting Quarterstaff
+2 Bombard Crossbow
+1 Bone Armour
+1 Bone Bow
+1 Bone Circlet
+1 Bone Helmet
+2 Bone Raiment
+1 Bone Ring
+1 Bone Spirit Shield
+2 Bone Wand
+1 Bonespire Talisman
+1 Boom Mace
+1 Boot Blade
+1 Boot Knife
+1 Borealwood Tincture
+2 Bound Boots
+2 Bound Bracers
+2 Bound Cuffs
+2 Bound Leggings
+2 Bound Sandals
+2 Braced Sabatons
+2 Braced Tower Shield
+2 Braided Cuffs
+2 Branched Spear
+1 Branded Kite Shield
+1 Brass Maul
+1 Brass Spirit Shield
+2 Brazier Trap
+b Breach Ring
+1 Breakrib Talisman
+2 Brigand Mace
+2 Brigand Mask
+2 Brimmed Helm
+1 Brimstone Treads
+1 Broad Axe
+2 Broad Spear
+1 Broad Sword
+1 Broadhead Arrow Quiver
+2 Broadhead Quiver
+2 Broadsword
+1 Bronze Gauntlets
+2 Bronze Greaves
+1 Bronze Plate
+1 Bronze Sceptre
+1 Bronze Tower Shield
+1 Bronzescale Boots
+1 Bronzescale Gauntlets
+2 Buckled Wraps
+1 Buckskin Tower Shield
+1 Buckskin Tunic
+2 Bulwark Greaves
+2 Bulwark Tower Shield
+1 Burnished Foil
+2 Burnished Gauntlets
+1 Burnished Spiked Shield
+1 Butcher Axe
+1 Butcher Knife
+1 Butcher Sword
+2 Cabalist Helm
+1 Cabalist Regalia
+2 Calescent Hammer
+1 Calling Wand
+1 Callous Mask
+2 Calm Leg
+2 Cambric Wraps
+2 Cannonade Crossbow
+1 Capacity Rod
+1 Capricious Spiritblade
+2 Captain Gauntlets
+1 Cardinal Round Shield
+1 Carnal Armour
+1 Carnal Boots
+1 Carnal Mitts
+1 Carnal Sceptre
+1 Carrion Queen Talisman
+2 Carved Greaves
+2 Carved Targe
+1 Carved Wand
+2 Carving Hatchet
+1 Carving Knife
+2 Cassis Helm
+2 Caster Arm
+1 Cat's Paw
+2 Cavalry Boots
+2 Cavalry Bow
+1 Cedar Tower Shield
+1 Ceremonial Axe
+2 Ceremonial Halberd
+1 Ceremonial Kite Shield
+1 Ceremonial Mace
+2 Ceremonial Robe
+1 Cerulean Ring
+1 Chain Belt
+1 Chain Boots
+2 Chain Flail
+1 Chain Gloves
+1 Chain Hauberk
+2 Chain Mail
+2 Chain Tiara
+2 Chain Vestments
+1 Chainmail Doublet
+1 Chainmail Tunic
+1 Chainmail Vest
+2 Champion Cuirass
+2 Champion Helm
+1 Champion Kite Shield
+2 Changeling Talisman
+1 Charan's Sword
+2 Charged Dirk
+2 Charmed Shoes
+2 Charred Shortsword
+1 Chest Splitter
+1 Chestplate
+2 Chieftain Bow
+2 Chieftain Cuirass
+2 Chieftain Sword
+1 Chieftain Talisman
+1 Chimeral Talisman
+1 Chimerascale Boots
+1 Chimerascale Gauntlets
+1 Chiming Spirit Shield
+2 Chiming Staff
+2 Chiseled Targe
+2 Chronal Sceptre
+1 Chrysalis Talisman
+2 Cinched Boots
+2 Cinderbark Talisman
+2 Cinquedea
+1 Citadel Bow
+1 Citrine Amulet
+2 Clamping Trap
+2 Clandestine Jacket
+1 Clasped Boots
+1 Clasped Mitts
+2 Clasped Sceptre
+2 Clay Trap
+2 Claymore
+2 Cleansing Charm
+1 Cleaver
+2 Cleric Vestments
+2 Cloaked Mail
+2 Clockwork Trap
+1 Close Helmet
+2 Closed Helm
+1 Cloth Belt
+1 Cloudwhisper Boots
+1 Clutching Talisman
+1 Cobalt Jewel
+1 Cobra Talisman
+1 Cogwork Ring
+2 Coiled Buckler
+1 Coiled Staff
+1 Coiled Wand
+1 Cold-attuned Buckler
+1 Colossal Tower Shield
+b Colosseum Plate
+1 Colossus Mallet
+2 Combat Arm
+2 Commander Gauntlets
+2 Commander Greathelm
+2 Commander Sword
+1 Commander's Brigandine
+2 Commanding Arm
+b Composite Bow
+1 Composite Ring
+1 Compound Bow
+1 Compound Spiked Shield
+2 Condemned Talisman
+1 Conductive Quiver
+2 Conduit Trap
+1 Cone Helmet
+1 Congregator Wand
+1 Conjurer Boots
+1 Conjurer Gloves
+2 Conjurer Mantle
+1 Conjurer's Vestment
+2 Conqueror Plate
+1 Conqueror's Helmet
+1 Conquest Chainmail
+1 Conquest Helmet
+1 Conquest Lamellar
+2 Conscripted Instrument
+2 Construct Crossbow
+2 Construct Hammer
+1 Convening Wand
+1 Convoking Wand
+1 Copper Kris
+1 Copper Plate
+1 Copper Sword
+1 Copper Tower Shield
+1 Coral Amulet
+1 Coral Ring
+1 Cord Belt
+2 Corona Amulet
+1 Coronal Leather
+1 Coronal Maul
+1 Corroded Blade
+2 Corroded Greathelm
+2 Corroded Longsword
+1 Corroded Tower Shield
+1 Corrugated Buckler
+2 Corsair Cap
+2 Corsair Coat
+1 Corsair Sword
+2 Corsair Vest
+1 Corvine Charm
+2 Corvus Mantle
+2 Coursing Spear
+1 Courtesan Sword
+2 Covered Sabatons
+2 Covert Hood
+2 Covetous Blade
+2 Cowled Helm
+1 Crack Mace
+2 Crackling Quarterstaff
+1 Craicic Talisman
+2 Crescent Axe
+2 Crescent Dagger
+2 Crescent Quarterstaff
+1 Crescent Staff
+2 Crescent Targe
+1 Crested Tower Shield
+2 Crimson Amulet
+1 Crimson Jewel
+1 Crimson Raiment
+1 Crimson Round Shield
+2 Critical Wand
+1 Croaker Talisman
+2 Crone Knife
+2 Crossblade Spear
+2 Crown Mace
+2 Crucible Tower Shield
+b Crude Bow
+2 Crude Claw
+2 Cruel Talisman
+2 Crumbling Maul
+1 Crusader Boots
+1 Crusader Buckler
+1 Crusader Chainmail
+1 Crusader Gloves
+1 Crusader Helmet
+1 Crusader Plate
+1 Crushing Force Magnifier
+1 Cryonic Ring
+1 Crypt Armour
+2 Cryptic Crown
+2 Cryptic Helm
+2 Cryptic Leggings
+1 Crystal Belt
+2 Crystal Focus
+1 Crystal Sceptre
+1 Crystal Wand
+2 Cultist Bow
+2 Cultist Crown
+2 Cultist Focus
+2 Cultist Gauntlets
+2 Cultist Greathammer
+2 Cultist Tower Shield
+2 Cumbrous Crossbow
+1 Cured Quiver
+2 Cursed Blade
+2 Cursespeaker's Robe
+1 Curved Blade
+b Cutlass
+1 Cutthroat's Garb
+1 Dagger Axe
+2 Daggerfoot Shoes
+2 Dark Blade
+2 Dark Staff
+1 Darksteel Treads
+1 Darkwood Sceptre
+2 Dastard Armour
+1 Deadhand Talisman
+1 Death Bow
+2 Death Mail
+2 Death Mantle
+2 Death Mask
+1 Decimation Bow
+2 Decorated Helm
+1 Decorative Axe
+2 Decrepifying Arm
+1 Decurve Bow
+2 Dedalian Crossbow
+1 Deep One Talisman
+1 Deerskin Boots
+1 Deerskin Gloves
+2 Deerstalker Hood
+2 Defiant Tower Shield
+2 Deflective Arm
+1 Deicide Mask
+2 Deified Crest Shield
+2 Dekharan Crest Shield
+1 Demon Crown
+1 Demon Dagger
+1 Demon's Horn
+2 Descry Crest Shield
+1 Desert Brigandine
+2 Desert Buckler
+2 Desert Cap
+2 Desert Circlet
+2 Desolate Crossbow
+1 Despot Axe
+1 Destiny Leather
+2 Destroyer Mitts
+1 Destroyer Regalia
+2 Detailed Mitts
+2 Devotional Sceptre
+1 Devourer Talisman
+2 Devouring Sceptre
+1 Devout Chainmail
+2 Diamond
+1 Diamond Ring
+1 Dire Pelt
+1 Disapprobation Axe
+2 Disintegrating Maul
+2 Distorted Amulet
+b Divine Crown
+2 Domed Helm
+1 Double Axe
+2 Double Belt
+1 Double Claw
+2 Double Limb Bow
+2 Doubled Gauntlets
+2 Dousing Charm
+1 Dragon Mace
+1 Dragonbone Rapier
+b Dragonscale Boots
+1 Dragonscale Doublet
+1 Dragonscale Gauntlets
+1 Dragoon Sword
+1 Draining Eshgraft
+2 Drakeskin Boots
+2 Dread Hatchet
+2 Dread Longsword
+1 Dread Maul
+1 Dream Mace
+2 Dreaming Quarterstaff
+1 Dreamquest Slippers
+1 Driftwood Club
+1 Driftwood Maul
+1 Driftwood Sceptre
+1 Driftwood Spiked Shield
+1 Driftwood Wand
+2 Druidic Circlet
+2 Druidic Crown
+2 Druidic Focus
+2 Druidic Staff
+2 Dualstring Bow
+2 Dueling Wand
+2 Dull Hatchet
+2 Dunerunner Sandals
+2 Dusk Amulet
+1 Dusk Blade
+b Dusk Ring
+1 Duskwalk Slippers
+2 Dyad Crossbow
+1 Eagle Claw
+1 Ebony Tower Shield
+1 Eclipse Staff
+2 Edged Buckler
+2 Edged Claw
+1 Eelskin Boots
+1 Eelskin Gloves
+1 Eelskin Tunic
+2 Effigial Tower Shield
+2 Elaborate Sandals
+1 Elder Sword
+2 Elegant Crossbow
+1 Elegant Foil
+2 Elegant Glaive
+2 Elegant Greathelm
+2 Elegant Greaves
+2 Elegant Mitts
+2 Elegant Plate
+1 Elegant Ringmail
+1 Elegant Round Shield
+2 Elegant Slippers
+1 Elegant Sword
+2 Elegant Wraps
+2 Elementalist Robe
+2 Elite Greathelm
+2 Embellished Gloves
+2 Ember Greataxe
+2 Emblem Crest Shield
+2 Embossed Boots
+2 Embroidered Boots
+b Embroidered Gloves
+2 Emerald
+2 Emerald Ring
+2 Empyreal Crest Shield
+1 Enameled Buckler
+1 Endothermic Buckler
+b Energy Blade One Handed
+b Energy Blade Two Handed
+2 Engraved Bracers
+2 Engraved Crest Shield
+2 Engraved Crossbow
+2 Engraved Focus
+1 Engraved Greatsword
+1 Engraved Hatchet
+2 Engraved Helm
+2 Engraved Knife
+1 Engraved Wand
+2 Enlightened Robe
+1 Enthalpic Ring
+1 Erupting Xophgraft
+2 Esoteric Crossbow
+1 Estoc
+1 Etched Greatsword
+1 Etched Hatchet
+1 Etched Kite Shield
+1 Eternal Burgonet
+1 Eternal Sword
+b Ethereal Blade
+1 Ethereal Bow
+2 Evangelist Garb
+2 Evasive Leg
+1 Eventuality Rod
+2 Execratus Hammer
+2 Executioner Greataxe
+1 Exhausting Spirit Shield
+1 Exothermic Tower Shield
+2 Explorer Armour
+1 Exquisite Blade
+1 Exquisite Leather
+2 Exquisite Vest
+2 Extended Cleaver
+2 Extravagant Crossbow
+1 Eye Gouger
+1 Ezomyte Axe
+1 Ezomyte Blade
+1 Ezomyte Burgonet
+1 Ezomyte Dagger
+1 Ezomyte Spiked Shield
+1 Ezomyte Staff
+1 Ezomyte Tower Shield
+2 Face Mask
+1 Faithful Helmet
+2 Faithful Leggings
+2 Falchion
+2 Falconer's Jacket
+2 Familial Talisman
+2 Fanatic Bow
+2 Fanatic Greathammer
+1 Fancy Foil
+2 Fang Talisman
+1 Fangjaw Talisman
+2 Faridun Mask
+1 Farric Talisman
+1 Faun's Horn
+1 Feathered Arrow Quiver
+2 Feathered Mitts
+2 Feathered Raiment
+2 Feathered Robe
+2 Feathered Sandals
+2 Feathered Targe
+2 Feathered Tiara
+2 Featherweight Boots
+2 Felled Greatclub
+2 Felt Cap
+1 Fencer Helm
+1 Fenumal Talisman
+1 Festival Mask
+1 Fickle Spiritblade
+1 Field Lamellar
+1 Fiend Dagger
+2 Fierce Greathelm
+2 Fine Belt
+2 Fine Bracers
+1 Fingerless Silk Gloves
+1 Fir Round Shield
+1 Fire Arrow Quiver
+2 Fire Quiver
+2 Firm Bracers
+b Fishing Rod
+1 Fishscale Gauntlets
+2 Fists of Stone
+2 Flamberge
+1 Flame Hellion Talisman
+1 Flamecaller Xophgraft
+b Flanged Mace
+1 Flare Mace
+2 Flared Boots
+2 Flared Mace
+1 Flashfire Blade
+2 Flax Sandals
+1 Flaying Knife
+1 Fleshripper
+2 Flexed Crossbow
+2 Flexile Sabatons
+1 Flickerflame Blade
+2 Flourished Longsword
+2 Flowing Raiment
+1 Fluted Bascinet
+2 Flying Spear
+1 Focused Amulet
+1 Footman Sword
+2 Forest Crown
+2 Forge Maul
+2 Forked Claw
+2 Forked Spear
+2 Forking Belt
+1 Formless Ring
+2 Fortified Hammer
+2 Fortress Sabatons
+2 Fortress Tower Shield
+1 Fossilised Spirit Shield
+1 Foul Staff
+1 Foundry Bow
+2 Frayed Shoes
+2 Freebooter Cap
+1 Freezing Tulgraft
+2 Frenzied Talisman
+1 Fright Claw
+1 Fright Maul
+2 Frigid Wand
+1 Frontier Leather
+1 Frost Hellion Talisman
+1 Fugitive Boots
+1 Fugitive Ring
+1 Fulgurite Tincture
+1 Full Chainmail
+1 Full Dragonscale
+1 Full Leather
+b Full Plate
+1 Full Ringmail
+1 Full Scale Armour
+1 Full Wyrmscale
+1 Full Wyvernscale
+2 Fungal Talisman
+2 Fur Plate
+2 Fur-lined Targe
+2 Furtive Wraps
+2 Fury Cleaver
+2 Fury Talisman
+1 Gale Crown
+2 Gallant Helm
+2 Galvanic Wand
+1 Gargantuan Talisman
+2 Garment
+2 Gauze Wraps
+1 Gavel
+2 Gelid Staff
+2 Gemini Bow
+1 Gemini Claw
+2 Gemini Crossbow
+1 Gemstone Sword
+1 General's Brigandine
+1 General's Helmet
+1 Geodesic Ring
+1 Ghastly Eye Jewel
+1 Ghostflame Blade
+2 Giant Maul
+1 Giantslayer Helmet
+1 Gilded Axe
+1 Gilded Buckler
+1 Gilded Sallet
+2 Gilded Vestments
+2 Gilt Leggings
+1 Girded Tower Shield
+2 Glacial Fortress
+2 Gladiator Armour
+1 Gladiator Helmet
+1 Gladiator Plate
+2 Gladiatorial Helm
+1 Gladius
+b Glass Shank
+2 Gleaming Cuffs
+2 Gloam Amulet
+b Gloam Ring
+1 Glorious Leather
+b Glorious Plate
+2 Glowering Crest Shield
+1 Gnarled Branch
+1 Goat's Horn
+1 Goathide Boots
+1 Goathide Buckler
+1 Goathide Gloves
+1 Goatman Talisman
+b Gold Amulet
+2 Gold Circlet
+2 Gold Gloves
+b Gold Ring
+2 Goldcast Cuffs
+2 Golden Blade
+b Golden Bracers
+1 Golden Buckler
+b Golden Caligae
+2 Golden Charm
+b Golden Flame
+2 Golden Greaves
+b Golden Hoop
+1 Golden Kris
+2 Golden Mail
+b Golden Mantle
+1 Golden Mask
+b Golden Obi
+b Golden Plate
+2 Golden Shield
+2 Golden Targe
+2 Golden Visage
+b Golden Wreath
+2 Goldwork Sabatons
+2 Goldworked Tower Shield
+1 Goliath Gauntlets
+2 Goliath Greathelm
+1 Goliath Greaves
+1 Goliath Talisman
+2 Gothic Quarterstaff
+2 Gothic Sword
+1 Gouger
+2 Graceful Quarterstaff
+1 Graceful Sword
+2 Grand Bracers
+2 Grand Cuisses
+2 Grand Manchettes
+2 Grand Regalia
+1 Grand Ringmail
+2 Grand Spear
+2 Grand Targe
+2 Grand Visage
+1 Grappler
+b Grasping Mail
+2 Grasping Ring
+1 Great Crown
+2 Great Flail
+1 Great Helmet
+1 Great Mallet
+1 Great Maw Talisman
+1 Great White Claw
+2 Greatbow
+2 Greatmace
+2 Greatsword
+1 Greatwolf Talisman
+2 Grim Gloves
+1 Grinning Fetish
+2 Grinning Mask
+1 Gripped Gloves
+1 Grizzly Pelt
+2 Grounding Charm
+1 Grove Bow
+2 Guarded Flail
+2 Guarded Helm
+2 Guardian Bow
+2 Guardian Greathelm
+2 Guardian Quarterstaff
+2 Guardian Spear
+2 Guarding Arm
+1 Guarding Gauntlets
+1 Gut Ripper
+2 Gutspike Buckler
+1 Gutting Knife
+2 Hallowed Crown
+2 Hallowed Focus
+2 Hallowed Sceptre
+1 Hammered Buckler
+1 Harbinger Bow
+2 Hardened Bracers
+1 Hardening Uulgraft
+2 Hardleather Coat
+2 Hardwood Spear
+2 Hardwood Targe
+1 Harlequin Mask
+1 Harmonic Spirit Shield
+1 Harpy Rapier
+1 Harpyskin Boots
+1 Harpyskin Gloves
+2 Hatungo Garb
+1 Haunted Bascinet
+2 Havoc Raiment
+2 Hawker's Jacket
+1 Headman's Sword
+1 Headsman Axe
+2 Heartcarver Mantle
+2 Heartwood Shortbow
+1 Heat-attuned Tower Shield
+1 Heathen Wand
+1 Heavy Arrow Quiver
+b Heavy Belt
+2 Heavy Bow
+2 Heavy Crown
+2 Heavy Greathammer
+2 Heavy Plate
+1 Heavy Quiver
+2 Heavy Trap
+1 Hedron Bow
+2 Hefty Quarterstaff
+2 Heirloom Cuffs
+1 Helical Ring
+2 Helix Spear
+1 Hellion's Paw
+2 Heraldric Tower Shield
+2 Hermit Garb
+2 Heroic Armour
+2 Hewn Mask
+1 Hexclaw Talisman
+2 Hexed Blade
+2 Hexer's Robe
+1 Highborn Bow
+1 Highborn Staff
+1 Highland Blade
+1 Hollowpoint Dagger
+1 Holy Chainmail
+2 Holy Flail
+2 Holy Longsword
+2 Homeguard Greathelm
+1 Honed Cleaver
+2 Honed Dagger
+2 Hooded Mask
+2 Hook Axe
+1 Hook Sword
+2 Hook Trap
+2 Hooked Claw
+2 Horned Crown
+1 Horned Sceptre
+1 Horned Talisman
+2 Howling Talisman
+1 Hubris Circlet
+2 Hungering Longsword
+b Hunter Hood
+2 Hunting Bracers
+2 Hunting Coat
+2 Hunting Shoes
+2 Hunting Spear
+1 Hussar Brigandine
+1 Hybrid Arachnid Talisman
+1 Hydrascale Boots
+1 Hydrascale Gauntlets
+1 Hypnotic Eye Jewel
+2 Icicle Flail
+2 Icicle Staff
+1 Imbued Wand
+1 Imp Crown
+1 Imp Dagger
+1 Impact Force Propagator
+1 Impaling Uulgraft
+1 Imperial Bow
+1 Imperial Buckler
+1 Imperial Claw
+2 Imperial Greathelm
+1 Imperial Maul
+2 Imperial Robe
+1 Imperial Skean
+1 Imperial Staff
+2 Imperial Sword
+1 Infantry Brigandine
+1 Infernal Axe
+1 Infernal Blade
+2 Infernal Crossbow
+1 Infernal Sword
+1 Infiltrator Boots
+1 Infiltrator Mitts
+2 Inquisitor Crown
+2 Intricate Crest Shield
+2 Intricate Crossbow
+2 Intricate Gloves
+2 Invoking Belt
+1 Iolite Ring
+2 Iron Buckler
+1 Iron Circlet
+2 Iron Crown
+2 Iron Cuirass
+2 Iron Flail
+1 Iron Gauntlets
+b Iron Greaves
+1 Iron Hat
+1 Iron Mask
+b Iron Ring
+1 Iron Sceptre
+1 Iron Staff
+2 Ironclad Vestments
+2 Ironhead Spear
+2 Ironmail Gauntlets
+1 Ironscale Boots
+1 Ironscale Gauntlets
+1 Ironwood Buckler
+2 Ironwood Greathammer
+2 Ironwood Shortbow
+2 Ironwood Targe
+1 Ironwood Tincture
+2 Itinerant Jacket
+1 Ivory Bow
+1 Ivory Spirit Shield
+b Jade Amulet
+1 Jade Chopper
+2 Jade Club
+1 Jade Hatchet
+2 Jade Talisman
+2 Jade Tiara
+1 Jagged Foil
+2 Jagged Greataxe
+1 Jagged Maul
+2 Jagged Spear
+1 Jasper Axe
+1 Jasper Chopper
+2 Jaw Trap
+1 Jester Mask
+1 Jet Amulet
+1 Jet Ring
+1 Jewelled Foil
+2 Jewelled Gloves
+2 Jingling Buckler
+2 Jingling Crest Shield
+2 Jingling Focus
+1 Jingling Spirit Shield
+1 Jolting Eshgraft
+1 Judgement Staff
+2 Juggernaut Plate
+2 Jungle Tiara
+2 Kalguuran Cuffs
+2 Kalguuran Forgehammer
+2 Kalguuran Shortsword
+2 Kamasan Tiara
+1 Karui Axe
+1 Karui Chopper
+1 Karui Maul
+1 Karui Sceptre
+2 Keth Raiment
+b Keyblade
+2 Khanda
+2 Kinetic Ring
+1 Kinetic Wand
+2 Knight Armour
+1 Knight Helm
+2 Knightly Mitts
+2 Kopis
+1 Labrys
+2 Lace Hood
+2 Laced Boots
+2 Laced Sandals
+1 Lacewood Spirit Shield
+1 Lacquered Buckler
+1 Lacquered Garb
+1 Lacquered Helmet
+2 Lamellar Mail
+2 Lament Amulet
+2 Laminate Buckler
+1 Laminated Kite Shield
+b Lapis Amulet
+1 Large Cluster Jewel
+1 Lathi
+2 Lattice Sandals
+1 Latticed Ringmail
+2 Lavish Crown
+2 Layered Gauntlets
+1 Layered Kite Shield
+2 Layered Vest
+2 Lazuli Ring
+1 Lead Sceptre
+2 Lead Trap
+2 Leaden Greathammer
+1 Leather Belt
+2 Leather Buckler
+1 Leather Cap
+1 Leather Hood
+2 Leather Vest
+2 Leatherbound Hood
+2 Leatherplate Boots
+1 Leatherscale Boots
+1 Legion Boots
+1 Legion Gloves
+1 Legion Hammer
+1 Legion Plate
+1 Legion Sword
+2 Lethal Trap
+1 Leviathan Gauntlets
+1 Leviathan Greaves
+2 Leyline Focus
+1 Leyline Gloves
+1 Lich's Circlet
+1 Light Brigandine
+2 Light Halberd
+1 Light Quiver
+1 Linden Kite Shield
+2 Linen Belt
+2 Linen Wraps
+1 Lion Pelt
+1 Lion Sword
+2 Lionheart Greaves
+b Lithe Blade
+2 Lizardscale Boots
+2 Lizardscale Coat
+2 Loaded Belt
+1 Lone Antler Talisman
+2 Long Belt
+1 Long Bow
+2 Long Quarterstaff
+1 Long Staff
+1 Longsword
+1 Longtooth Talisman
+1 Lordly Plate
+1 Loricated Ringmail
+2 Lumbering Talisman
+2 Lumen Mace
+2 Lunar Amulet
+2 Lunar Quarterstaff
+1 Lunaris Circlet
+1 Lupine Charm
+2 Lupine Sceptre
+2 Luxurious Robe
+2 Luxurious Slippers
+1 Lynx Talisman
+2 Machete
+1 Maelstrom Staff
+1 Mage's Vestment
+1 Magistrate Crown
+1 Magma Hound Talisman
+1 Magmatic Tower Shield
+2 Magus Tiara
+1 Mahogany Tower Shield
+2 Mail Belt
+2 Mail Breaker
+2 Mail Sabatons
+2 Mail Vestments
+2 Mailed Crown
+1 Majestic Pelt
+1 Majestic Plate
+2 Maji Platemail
+2 Maji Talisman
+2 Makeshift Crossbow
+1 Malign Fangs
+1 Mallet
+1 Maltreatment Axe
+2 Mammoth Targe
+1 Mandible Talisman
+1 Manifold Ring
+2 Mantled Mail
+1 Maple Round Shield
+2 Marabout Garb
+1 Maraketh Bow
+2 Maraketh Cuirass
+2 Marauding Mace
+1 Marble Amulet
+2 Marching Mace
+1 Marshall's Brigandine
+1 Martyr Boots
+2 Martyr Crown
+1 Martyr Gloves
+2 Masked Greathelm
+2 Massive Greathammer
+2 Massive Mitts
+2 Massive Spear
+2 Masterwork Trap
+1 Meatgrinder
+1 Mechalarm Belt
+1 Mechanical Belt
+2 Mechanised Trap
+2 Medallion Trap
+1 Medium Cluster Jewel
+2 Mercenary Greathelm
+2 Mercenary Targe
+1 Mesh Boots
+1 Mesh Gloves
+2 Messer
+2 Metalworked Tower Shield
+1 Micro-Distillery Belt
+1 Midnight Blade
+2 Midnight Dirk
+2 Militant Bow
+1 Military Staff
+1 Mind Cage
+1 Mirrored Spiked Shield
+2 Mnemonic Ring
+2 Molten Hammer
+2 Molten Shortsword
+1 Molten Xophgraft
+2 Monastic Garb
+1 Monkey Paw Talisman
+1 Monkey Twins Talisman
+2 Montante
+2 Monument Greataxe
+2 Monument Greaves
+2 Moon Dagger
+1 Moon Staff
+1 Moonlit Circlet
+1 Moonstone Ring
+b Morning Star
+2 Mortuary Sword
+1 Mosaic Kite Shield
+2 Mosaic Targe
+2 Moulded Mitts
+1 Murder Boots
+1 Murder Mitts
+1 Murderous Eye Jewel
+1 Mycelium Core
+2 Mystic Raiment
+1 Nailed Fist
+1 Nameless Ring
+2 Narrow Hood
+1 Necromancer Circlet
+1 Necromancer Silks
+1 Necrotic Armour
+2 Nettle Talisman
+1 Nexus Gloves
+1 Nightmare Bascinet
+1 Nightmare Mace
+1 Nightweave Robe
+1 Nightwind Slippers
+1 Noble Axe
+2 Noble Circlet
+1 Noble Claw
+2 Noble Greathelm
+2 Noble Sabatons
+2 Noble Tower Shield
+1 Noble Tricorne
+1 Nubuck Boots
+1 Nubuck Gloves
+b Oak Buckler
+2 Oak Greathammer
+2 Oak Mask
+1 Oakbranch Tincture
+2 Obliterator Bow
+2 Obsidian Dagger
+2 Occultist Mantle
+1 Occultist's Vestment
+b Ochre Sceptre
+1 Octopus Talisman
+2 Offering Wand
+1 Oiled Coat
+2 Oiled Jacket
+1 Oiled Vest
+2 Omen Crest Shield
+2 Omen Sceptre
+1 Omen Wand
+2 Ominous Gloves
+2 Oneiric Ring
+1 Onyx Amulet
+1 Opal Ring
+1 Opal Sceptre
+1 Opal Wand
+2 Opulent Gloves
+2 Oracular Focus
+1 Organic Ring
+2 Orichalcum Spear
+2 Ornate Belt
+2 Ornate Buckler
+2 Ornate Cuffs
+2 Ornate Gauntlets
+2 Ornate Greaves
+2 Ornate Knife
+2 Ornate Longsword
+1 Ornate Mace
+2 Ornate Mitts
+2 Ornate Plate
+1 Ornate Quiver
+b Ornate Ringmail
+1 Ornate Spiked Shield
+1 Ornate Sword
+1 Oscillating Sceptre
+2 Overclad Armour
+1 Padded Jacket
+2 Padded Leggings
+1 Padded Vest
+1 Pagan Wand
+b Painted Buckler
+2 Painted Crest Shield
+2 Painted Crossbow
+b Painted Tower Shield
+1 Paladin Boots
+1 Paladin Crown
+1 Paladin Gloves
+1 Paladin's Hauberk
+2 Paragon Greathelm
+2 Paralysing Staff
+2 Pariah Mask
+2 Parrying Dagger
+2 Patchwork Vest
+2 Pathfinder Coat
+1 Paua Amulet
+1 Paua Ring
+2 Pauascale Gloves
+2 Pearl Buckler
+2 Pearl Ring
+b Pearlescent Amulet
+1 Pecoraro
+2 Pelage Targe
+2 Pelt Leggings
+2 Pelt Mantle
+1 Penetrating Arrow Quiver
+2 Penetrating Quiver
+1 Penitent Mask
+2 Penumbra Amulet
+b Penumbra Ring
+2 Perching Staff
+2 Permafrost Staff
+1 Pernach
+1 Petrified Club
+2 Phalanx Tower Shield
+1 Phantom Boots
+2 Phantom Kris
+1 Phantom Mace
+1 Phantom Mitts
+2 Pict Claw
+2 Piercing Claw
+2 Piercing Crossbow
+1 Pig-Faced Bascinet
+1 Piledriver
+2 Pilgrim Vestments
+1 Pine Buckler
+1 Pinnacle Tower Shield
+2 Pious Leggings
+2 Pious Quarterstaff
+1 Pitbull Talisman
+1 Plague Mask
+1 Plagued Arachnid Talisman
+1 Plank Kite Shield
+2 Plate Belt
+2 Plate Gauntlets
+2 Plate Piercer
+1 Plate Vest
+2 Plated Buckler
+2 Plated Claw
+1 Plated Gauntlets
+b Plated Greaves
+2 Plated Mace
+1 Plated Maul
+2 Plated Mitts
+2 Plated Vestments
+1 Platinum Kris
+1 Platinum Sceptre
+2 Plumed Cap
+2 Plumed Focus
+1 Pneumatic Dagger
+1 Poignard
+2 Pointed Maul
+1 Poisonberry Tincture
+1 Polar Buckler
+1 Poleaxe
+2 Polished Bracers
+1 Polished Spiked Shield
+2 Polished Targe
+2 Portent Amulet
+1 Potentiality Rod
+1 Praetor Crown
+2 Precise Greathammer
+1 Precursor Gauntlets
+1 Precursor Greaves
+1 Prehistoric Claw
+1 Preserving Gauntlets
+1 Pressurised Dagger
+1 Primal Arrow Quiver
+2 Primal Markings
+1 Primal Skull Talisman
+2 Primal Talisman
+1 Prime Cleaver
+2 Primed Quiver
+1 Primeval Rapier
+1 Primitive Staff
+2 Primordial Blade
+1 Primordial Staff
+2 Primordial Wand
+1 Prismatic Jewel
+b Prismatic Ring
+1 Prismatic Tincture
+2 Profane Cleaver
+1 Profane Wand
+1 Prong Dagger
+2 Pronged Spear
+1 Prophecy Wand
+1 Prophet Crown
+2 Prospero's Coin
+2 Protector Bow
+1 Psychotic Axe
+2 Pyrophyte Staff
+2 Quartered Crest Shield
+1 Quarterstaff
+1 Quartz Sceptre
+1 Quartz Wand
+2 Quickslip Shoes
+1 Quilted Jacket
+2 Quilted Vest
+2 Rabid Talisman
+2 Radiant Focus
+2 Raider Plate
+2 Rambler Jacket
+2 Rampart Tower Shield
+1 Random One Hand Sword
+1 Random Two Hand Sword
+1 Ranger Bow
+1 Ratcheting Ring
+2 Rattling Sceptre
+1 Raven Mask
+2 Ravenous Staff
+2 Rawhide Belt
+b Rawhide Boots
+1 Rawhide Gloves
+1 Rawhide Tower Shield
+2 Razor Quarterstaff
+2 Razorglass Claw
+2 Reaching Quarterstaff
+2 Reaping Staff
+1 Reaver Axe
+2 Reaver Glaive
+1 Reaver Helmet
+1 Reaver Sword
+1 Rebuking Blade
+1 Reciprocation Staff
+2 Reckoner Jacket
+b Recurve Bow
+1 Redwood Spiked Shield
+2 Reefsteel Greaves
+2 Refined Bracers
+2 Refined Breach Ring
+2 Refined Trap
+2 Reflecting Staff
+1 Reflex Bow
+2 Regalia Longsword
+1 Regicide Mask
+1 Reinforced Greaves
+1 Reinforced Kite Shield
+1 Reinforced Tower Shield
+2 Rending Halberd
+2 Rending Staff
+1 Replicating Eshgraft
+2 Restorative Leg
+1 Retch Talisman
+2 Revered Vestments
+1 Rhex Talisman
+1 Rhoa Talisman
+2 Rhoahide Coat
+2 Rider Bow
+2 Ridged Buckler
+2 Riding Coat
+2 Righteous Cuffs
+b Ring
+2 Ring Flail
+2 Ring Mail
+2 Ringed Buckler
+1 Ringmail Boots
+1 Ringmail Coat
+2 Ringmail Gauntlets
+1 Ringmail Gloves
+2 Rippled Longsword
+2 Ritual Dagger
+1 Ritual Sceptre
+2 Ritual Sword
+2 River Raiment
+1 Riveted Boots
+1 Riveted Gloves
+2 Riveted Mitts
+2 Roaring Staff
+2 Roaring Talisman
+2 Robust Crossbow
+1 Rock Breaker
+2 Rogue Armour
+2 Rope Cuffs
+1 Rosethorn Tincture
+1 Rot Head Talisman
+1 Rotfeather Talisman
+2 Rotted Hood
+1 Rotted Round Shield
+2 Rotwood Oar
+2 Rough Greaves
+1 Royal Axe
+1 Royal Bow
+1 Royal Burgonet
+1 Royal Plate
+1 Royal Sceptre
+1 Royal Skean
+1 Royal Staff
+2 Royal Tower Shield
+2 Ruby
+1 Ruby Amulet
+2 Ruby Charm
+b Ruby Ring
+2 Rugged Cuirass
+1 Rugged Quiver
+2 Ruination Maul
+2 Runed Focus
+2 Runefather's Grasping Mail
+1 Runic Crest
+1 Runic Crown
+2 Runic Fork
+1 Runic Gages
+1 Runic Gauntlets
+1 Runic Gloves
+1 Runic Greaves
+1 Runic Hatchet
+1 Runic Helm
+1 Runic Sabatons
+2 Runic Shortsword
+1 Runic Sollerets
+2 Runner Vest
+1 Rusted Coif
+2 Rusted Cuirass
+2 Rusted Greathelm
+1 Rusted Hatchet
+1 Rusted Spike
+1 Rusted Sword
+1 Rustic Sash
+b Sabre
+2 Sacral Quiver
+2 Sacramental Robe
+1 Sacred Chainmail
+2 Sacred Focus
+2 Sacred Maul
+2 Sacrificial Axe
+1 Sacrificial Garb
+2 Sacrificial Mantle
+2 Sacrificial Regalia
+1 Sadist Garb
+1 Sage Gloves
+1 Sage Slippers
+1 Sage Wand
+1 Sage's Robe
+1 Sai
+1 Saint's Hauberk
+1 Saintly Chainmail
+2 Saintly Crown
+1 Sallet
+1 Sambar Sceptre
+1 Samite Gloves
+1 Samite Slippers
+1 Samnite Helmet
+2 Sanctified Staff
+2 Sanctuary Sword
+1 Sand Spitter Talisman
+2 Sandsworn Cuirass
+2 Sandsworn Sandals
+2 Sandsworn Tiara
+1 Sanguine Raiment
+2 Sapphire
+2 Sapphire Charm
+b Sapphire Ring
+1 Saqawine Talisman
+1 Satin Gloves
+1 Satin Slippers
+1 Savage Crab Talisman
+2 Savage Greataxe
+1 Savant's Robe
+2 Saw Blade
+1 Scale Doublet
+2 Scale Mail
+1 Scale Vest
+2 Scalper's Jacket
+1 Scare Mask
+2 Scarlet Pendant
+1 Scarlet Raiment
+1 Scarlet Round Shield
+1 Scholar Boots
+2 Scholar's Raiment
+1 Scholar's Robe
+2 Scimitar
+1 Scorpion Talisman
+2 Scoundrel Armour
+2 Scoundrel Jacket
+2 Scout's Vest
+1 Scrabbler Talisman
+1 Seaglass Amulet
+2 Seaglass Spear
+1 Searching Eye Jewel
+2 Searing Wand
+2 Seastorm Mantle
+2 Sectarian Crest Shield
+2 Sectioned Bracers
+2 Secured Leggings
+2 Secured Wraps
+1 Secutor Helm
+2 Seer Crest Shield
+1 Sekhem
+2 Sekhema Sandals
+2 Sekheman Crest Shield
+2 Sentinel Greathelm
+1 Sentinel Jacket
+1 Serpentine Staff
+b Serpentscale Boots
+2 Serpentscale Coat
+1 Serpentscale Gauntlets
+1 Serrated Arrow Quiver
+1 Serrated Foil
+2 Serrated Quiver
+2 Shabby Hood
+1 Shabby Jerkin
+1 Shackled Boots
+2 Shaded Mask
+1 Shadow Axe
+1 Shadow Fangs
+1 Shadow Sceptre
+1 Shadowed Ring
+1 Shagreen Boots
+1 Shagreen Gloves
+1 Shagreen Tower Shield
+2 Shaman Mantle
+2 Shamanistic Leggings
+1 Sharkskin Boots
+1 Sharkskin Gloves
+1 Sharkskin Tunic
+1 Sharktooth Arrow Quiver
+b Sharktooth Claw
+1 Shield Crab Talisman
+2 Shielded Helm
+1 Short Bow
+2 Shortbow
+2 Shortsword
+2 Shrine Sceptre
+2 Shrouded Mail
+2 Shrouded Vest
+2 Sickle Sword
+1 Siege Axe
+2 Siege Crossbow
+1 Siege Helmet
+2 Sigil Crest Shield
+2 Signet Cuffs
+1 Silk Gloves
+b Silk Robe
+b Silk Slippers
+1 Silken Garb
+1 Silken Hood
+1 Silken Vest
+1 Silken Wrap
+2 Silver Charm
+2 Silverbuckled Shoes
+2 Simple Dagger
+1 Simple Robe
+1 Simplex Amulet
+2 Sinew Belt
+2 Sinister Quarterstaff
+1 Sinner Tricorne
+2 Siphoning Wand
+2 Sirenscale Gloves
+1 Skean
+b Skinning Knife
+2 Skulking Mask
+2 Skullcrusher Quarterstaff
+2 Skycrown Tiara
+2 Slaughter Blade
+1 Slaughter Knife
+1 Sledgehammer
+2 Sleek Boots
+1 Sleek Coat
+2 Sleek Jacket
+2 Slender Flail
+2 Slicing Quarterstaff
+2 Slim Mace
+1 Slink Boots
+1 Slink Gloves
+2 Slipstrike Vest
+1 Small Cluster Jewel
+1 Smallsword
+2 Smithing Hammer
+2 Smooth Quarterstaff
+2 Smuggler Coat
+2 Snakewood Greathammer
+2 Snakewood Shortbow
+2 Snare Trap
+1 Sniper Bow
+2 Soaring Mask
+2 Soaring Spear
+2 Soaring Targe
+2 Solar Amulet
+1 Solar Maul
+1 Solarine Bow
+1 Solaris Circlet
+1 Soldier Boots
+2 Soldier Cuirass
+1 Soldier Gloves
+2 Soldier Greathelm
+2 Soldier Helm
+1 Soldier Helmet
+1 Soldier's Brigandine
+2 Soldiering Sabatons
+2 Solemn Maul
+2 Solid Mask
+1 Somatic Wand
+2 Sombre Gloves
+1 Sorcerer Boots
+1 Sorcerer Gloves
+2 Sorcerous Tiara
+1 Sorrow Mask
+1 Sovereign Spiked Shield
+1 Sparkling Claw
+1 Spectral Axe
+2 Spectral Kris
+1 Spectral Sword
+1 Spider Crab Talisman
+1 Spidersilk Robe
+2 Spike Trap
+1 Spike-Point Arrow Quiver
+2 Spiked Bracers
+2 Spiked Buckler
+1 Spiked Bundle
+b Spiked Club
+1 Spiked Gloves
+1 Spiked Round Shield
+2 Spiked Spear
+2 Spikeward Buckler
+1 Spiking Uulgraft
+1 Spine Bow
+2 Spined Bracers
+1 Spinefuse Talisman
+1 Spiny Maul
+1 Spiny Round Shield
+2 Spiny Talisman
+2 Spiral Wraps
+1 Spiraled Foil
+1 Spiraled Wand
+2 Spired Greathelm
+2 Spiritbone Crown
+1 Splendid Round Shield
+2 Splintered Flail
+b Splintered Tower Shield
+1 Splitnewt Talisman
+2 Splitting Greataxe
+1 Sporebloom Tincture
+2 Sprinters Leg
+1 Squalling Tulgraft
+1 Squid Talisman
+1 Stabilising Sceptre
+2 Stacked Sabatons
+1 Stag Sceptre
+2 Staghorn Focus
+2 Stalking Belt
+2 Stalking Bracers
+2 Stalking Spear
+2 Staunching Charm
+1 Stealth Boots
+1 Stealth Gloves
+1 Steel Circlet
+1 Steel Gauntlets
+1 Steel Greaves
+1 Steel Kite Shield
+2 Steel Plate
+1 Steel Ring
+1 Steelhead
+2 Steelhead Spear
+2 Steelmail Gauntlets
+2 Steelpoint Quarterstaff
+2 Steelpoint Shoes
+1 Steelscale Boots
+1 Steelscale Gauntlets
+1 Steelwood Bow
+2 Stellar Amulet
+1 Stiletto
+2 Stitched Gloves
+2 Stocky Mitts
+2 Stoic Crest Shield
+2 Stoic Sceptre
+1 Stoking Xophgraft
+1 Stone Axe
+2 Stone Charm
+2 Stone Cuirass
+2 Stone Flail
+2 Stone Greaves
+1 Stone Hammer
+2 Stone Targe
+2 Stone Tower Shield
+2 Storm Dagger
+1 Storming Eshgraft
+1 Stormrider Boots
+2 Stout Crossbow
+1 Strapped Boots
+1 Strapped Leather
+1 Strapped Mitts
+2 Stratified Targe
+2 Straw Sandals
+2 Strider Vest
+2 Strife Pick
+2 Striking Quarterstaff
+2 Striking Spear
+2 Structured Hammer
+1 Studded Belt
+2 Studded Boots
+2 Studded Greatclub
+1 Studded Round Shield
+2 Studded Sandals
+2 Studded Targe
+2 Studded Vest
+2 Sturdy Crossbow
+2 Sturdy Leg
+1 Stygian Vise
+1 Subsuming Spirit Shield
+2 Suede Bracers
+1 Summoning Tulgraft
+1 Sun Leather
+1 Sun Plate
+1 Sundering Axe
+1 Sunfire Circlet
+1 Supreme Leather
+1 Supreme Spiked Shield
+2 Surefooted Leg
+2 Swathed Cap
+2 Swift Bracers
+2 Swift Spear
+2 Swiftstalker Coat
+1 Synaptic Ring
+1 Syndicate's Garb
+1 Talon Axe
+2 Talon Claw
+1 Tarnished Spirit Shield
+2 Tasalian Focus
+2 Tasalian Greaves
+2 Tattered Robe
+1 Taurus Talisman
+2 Taut Crossbow
+2 Tawhoan Greatclub
+2 Tawhoan Tower Shield
+1 Teak Round Shield
+2 Tearing Flail
+1 Tempered Foil
+2 Tempered Mitts
+2 Templar Vestments
+2 Temple Maul
+2 Temple Spear
+2 Temporal Blade
+1 Tenderizer
+2 Tenebrous Amulet
+2 Tenebrous Crown
+b Tenebrous Ring
+2 Tense Crossbow
+1 Terror Claw
+1 Terror Maul
+2 Tethering Bands
+2 Thane Mail
+2 Thawing Charm
+1 Thicket Bow
+1 Thief's Garb
+1 Thorium Spirit Shield
+1 Thorn Rapier
+2 Threaded Shoes
+1 Three Hands Talisman
+1 Three Rat Talisman
+1 Thresher Claw
+1 Throat Stabber
+2 Thunder Talisman
+1 Thwarting Gauntlets
+2 Tideseer Mantle
+1 Tiger Hook
+1 Tiger Sword
+1 Tiger Talisman
+1 Tiger's Paw
+1 Timber Axe
+2 Time-Lost Diamond
+2 Time-Lost Emerald
+2 Time-Lost Ruby
+2 Time-Lost Sapphire
+b Timeless Jewel
+1 Timeworn Claw
+1 Tinker Gloves
+1 Titan Gauntlets
+1 Titan Greaves
+2 Titan Mitts
+1 Titan Plate
+1 Titanium Spirit Shield
+1 Tomahawk
+2 Tonal Focus
+2 Topaz Charm
+b Topaz Ring
+2 Torment Club
+2 Torn Gloves
+1 Tornado Wand
+1 Torture Cage
+2 Torture Wand
+1 Torturer Garb
+1 Torturer's Mask
+2 Totemic Greatclub
+2 Totemic Greaves
+1 Totemic Maul
+2 Tournament Mail
+2 Toxic Quiver
+2 Trailblazer Armour
+1 Transfer-attuned Spirit Shield
+1 Transformer Staff
+1 Trapper Boots
+2 Trapper Hood
+1 Trapper Mitts
+1 Trapsetter Gloves
+2 Trarthan Cannon
+2 Treasured Blade
+2 Treerunner Shoes
+2 Tribal Bow
+1 Tribal Circlet
+1 Tribal Club
+2 Tribal Mask
+1 Tribal Maul
+1 Tricorne
+2 Trimmed Greaves
+1 Trisula
+1 Triumphant Lamellar
+1 Turquoise Amulet
+2 Twig Circlet
+2 Twig Focus
+1 Twig Spirit Shield
+1 Twilight Blade
+2 Twilight Longsword
+1 Twilight Regalia
+2 Twilight Tiara
+2 Twin Bow
+1 Twin Claw
+2 Twin Crossbow
+2 Twin Flail
+2 Twisted Amulet
+2 Twisted Wand
+1 Two-Handed Sword
+1 Two-Point Arrow Quiver
+2 Two-Point Quiver
+b Two-Stone Ring
+2 Tyrant Blade
+1 Tyrant's Sekhem
+2 Umbral Garb
+1 Undying Flesh Talisman
+1 Unset Amulet
+b Unset Ring
+2 Urn Trap
+1 Ursa Talisman
+1 Ursine Charm
+1 Ursine Pelt
+2 Utility Belt
+2 Utility Wraps
+2 Utzaal Cuirass
+1 Vaal Axe
+1 Vaal Blade
+1 Vaal Buckler
+1 Vaal Claw
+2 Vaal Crest Shield
+2 Vaal Cuirass
+1 Vaal Gauntlets
+2 Vaal Gloves
+1 Vaal Greatsword
+b Vaal Greaves
+1 Vaal Hatchet
+1 Vaal Mask
+2 Vaal Mitts
+1 Vaal Rapier
+1 Vaal Regalia
+1 Vaal Sceptre
+1 Vaal Spirit Shield
+2 Vaal Tower Shield
+2 Vaal Wraps
+2 Vagabond Armour
+2 Vampiric Longsword
+2 Vampiric Sword
+1 Vanguard Belt
+1 Variscite Blade
+1 Varnished Coat
+2 Varnished Crossbow
+2 Veiled Mask
+1 Velour Boots
+1 Velour Gloves
+2 Velour Shoes
+2 Velvet Cap
+1 Velvet Gloves
+1 Velvet Slippers
+2 Venerable Defender
+2 Venerated Mantle
+2 Veridical Chain
+2 Vermeil Circlet
+1 Vermillion Ring
+2 Veteran Sabatons
+2 Vicious Talisman
+1 Vile Arrow Quiver
+2 Vile Greataxe
+2 Vile Robe
+1 Vile Staff
+1 Vine Circlet
+2 Viper Cap
+1 Viridian Jewel
+2 Visceral Quiver
+2 Visored Helm
+1 Visored Sallet
+2 Vitalic Ring
+1 Void Axe
+1 Void Fangs
+1 Void Sceptre
+2 Volant Quiver
+2 Volatile Wand
+2 Voltaic Staff
+2 Voltaic Trap
+2 Voltfang Talisman
+2 Voodoo Focus
+2 Votive Raiment
+1 Vulture Talisman
+1 Walnut Spirit Shield
+2 Wanderer Armour
+2 Wanderer Shoes
+1 War Axe
+1 War Buckler
+1 War Hammer
+1 War Plate
+2 War Spear
+1 War Sword
+2 War Wraps
+2 Warbow
+2 Warded Helm
+2 Warden Bow
+2 Warding Quarterstaff
+1 Warlock Boots
+1 Warlock Gloves
+2 Warlock Leggings
+2 Warlord Cuirass
+2 Warmonger Bow
+2 Warmonger Greathelm
+2 Warpick
+2 Warrior Greathelm
+1 Watcher Talisman
+1 Waxed Garb
+2 Waxed Jacket
+2 Waxing Quarterstaff
+2 Wayfarer Jacket
+2 Wayfarer Shoes
+2 Wayward Crest Shield
+2 Weaver Leggings
+1 Wereclaw Talisman
+1 Whalebone Rapier
+2 Whorl Focus
+2 Wicker Tiara
+2 Wide Belt
+1 Widowsilk Robe
+1 Wild Leather
+2 Wildwood Talisman
+1 Windbreak Boots
+2 Wingbeat Talisman
+2 Winged Dagger
+2 Winged Spear
+1 Winter Crown
+2 Withered Wand
+1 Wolf Alpha Talisman
+1 Wolf Pelt
+2 Wolfbone Claw
+2 Wolfskin Mantle
+2 Wooden Buckler
+2 Wooden Club
+1 Woodful Staff
+1 Woodsplitter
+2 Wool Cap
+1 Wool Gloves
+1 Wool Shoes
+2 Woven Cap
+2 Woven Focus
+1 Wraith Axe
+1 Wraith Sword
+1 Wrapped Boots
+2 Wrapped Cap
+2 Wrapped Greathelm
+1 Wrapped Mitts
+2 Wrapped Quarterstaff
+2 Wrapped Sandals
+2 Wrath Sceptre
+2 Wreath Focus
+1 Wrist Chopper
+1 Writhing Talisman
+1 Wyrm Mace
+1 Wyrmbone Rapier
+1 Wyrmscale Boots
+2 Wyrmscale Coat
+1 Wyrmscale Doublet
+1 Wyrmscale Gauntlets
+1 Wyvernscale Boots
+1 Wyvernscale Gauntlets
+1 Yew Spirit Shield
+1 Zealot Boots
+2 Zealot Bow
+2 Zealot Crown
+2 Zealot Gauntlets
+1 Zealot Gloves
+2 Zealot Greathammer
+1 Zealot Helmet
+2 Zenith Vestments
+1 Zodiac Leather
+
+# socket
+1 Ancestral Tattoo of Bloodlines
+1 Honoured Tattoo of the Barbarian
+1 Honoured Tattoo of the Berserker
+1 Honoured Tattoo of the Dove
+1 Honoured Tattoo of the Flock
+1 Honoured Tattoo of the Flood
+1 Honoured Tattoo of the Hatungo
+1 Honoured Tattoo of the Hunter
+1 Honoured Tattoo of the Makanga
+1 Honoured Tattoo of the Mountain
+1 Honoured Tattoo of the Oak
+1 Honoured Tattoo of the Pa
+1 Honoured Tattoo of the Pillager
+1 Honoured Tattoo of the Sky
+1 Honoured Tattoo of the Storm
+1 Honoured Tattoo of the Tuatara
+1 Honoured Tattoo of the Turtle
+1 Honoured Tattoo of the Warlord
+1 Honoured Tattoo of the Wise
+1 Journey Tattoo of the Body
+1 Journey Tattoo of the Mind
+1 Journey Tattoo of the Soul
+1 Loyalty Tattoo of Ahuana
+1 Loyalty Tattoo of Akoya
+1 Loyalty Tattoo of Ikiaho
+1 Loyalty Tattoo of Kahuturoa
+1 Loyalty Tattoo of Kaom
+1 Loyalty Tattoo of Kiloava
+1 Loyalty Tattoo of Maata
+1 Loyalty Tattoo of Rakiata
+1 Loyalty Tattoo of Tawhanuku
+1 Loyalty Tattoo of Utula
+1 Runegraft of Bellows
+1 Runegraft of Blasphemy
+1 Runegraft of Connection
+1 Runegraft of Consecration
+1 Runegraft of Fury
+1 Runegraft of Gemcraft
+1 Runegraft of Loyalty
+1 Runegraft of Quaffing
+1 Runegraft of Rallying
+1 Runegraft of Refraction
+1 Runegraft of Restitching
+1 Runegraft of Resurgence
+1 Runegraft of Rotblood
+1 Runegraft of Stability
+1 Runegraft of Suffering
+1 Runegraft of Time
+1 Runegraft of Treachery
+1 Runegraft of the Agile
+1 Runegraft of the Angler
+1 Runegraft of the Bound
+1 Runegraft of the Combatant
+1 Runegraft of the Fortress
+1 Runegraft of the Gauche
+1 Runegraft of the Imbued
+1 Runegraft of the Jeweller
+1 Runegraft of the Novamark
+1 Runegraft of the River
+1 Runegraft of the Sinistral
+1 Runegraft of the Soulwick
+1 Runegraft of the Spellbound
+1 Runegraft of the Warp
+1 Runegraft of the Witchmark
+1 Tattoo of the Arohongui Makanga
+1 Tattoo of the Arohongui Moonwarden
+1 Tattoo of the Arohongui Scout
+1 Tattoo of the Arohongui Shaman
+1 Tattoo of the Arohongui Warmonger
+1 Tattoo of the Arohongui Warrior
+1 Tattoo of the Hinekora Deathwarden
+1 Tattoo of the Hinekora Makanga
+1 Tattoo of the Hinekora Shaman
+1 Tattoo of the Hinekora Storyteller
+1 Tattoo of the Hinekora Warmonger
+1 Tattoo of the Hinekora Warrior
+1 Tattoo of the Kitava Blood Drinker
+1 Tattoo of the Kitava Heart Eater
+1 Tattoo of the Kitava Makanga
+1 Tattoo of the Kitava Rebel
+1 Tattoo of the Kitava Shaman
+1 Tattoo of the Kitava Warrior
+1 Tattoo of the Ngamahu Firewalker
+1 Tattoo of the Ngamahu Makanga
+1 Tattoo of the Ngamahu Shaman
+1 Tattoo of the Ngamahu Warmonger
+1 Tattoo of the Ngamahu Warrior
+1 Tattoo of the Ngamahu Woodcarver
+1 Tattoo of the Ramako Archer
+1 Tattoo of the Ramako Fleetfoot
+1 Tattoo of the Ramako Makanga
+1 Tattoo of the Ramako Scout
+1 Tattoo of the Ramako Shaman
+1 Tattoo of the Ramako Sniper
+1 Tattoo of the Rongokurai Brute
+1 Tattoo of the Rongokurai Goliath
+1 Tattoo of the Rongokurai Guard
+1 Tattoo of the Rongokurai Makanga
+1 Tattoo of the Rongokurai Turtle
+1 Tattoo of the Rongokurai Warrior
+1 Tattoo of the Tasalio Bladedancer
+1 Tattoo of the Tasalio Makanga
+1 Tattoo of the Tasalio Scout
+1 Tattoo of the Tasalio Shaman
+1 Tattoo of the Tasalio Tideshifter
+1 Tattoo of the Tasalio Warrior
+1 Tattoo of the Tawhoa Herbalist
+1 Tattoo of the Tawhoa Makanga
+1 Tattoo of the Tawhoa Naturalist
+1 Tattoo of the Tawhoa Scout
+1 Tattoo of the Tawhoa Shaman
+1 Tattoo of the Tawhoa Warrior
+1 Tattoo of the Tukohama Brawler
+1 Tattoo of the Tukohama Makanga
+1 Tattoo of the Tukohama Shaman
+1 Tattoo of the Tukohama Warcaller
+1 Tattoo of the Tukohama Warmonger
+1 Tattoo of the Tukohama Warrior
+1 Tattoo of the Valako Makanga
+1 Tattoo of the Valako Scout
+1 Tattoo of the Valako Shaman
+1 Tattoo of the Valako Shieldbearer
+1 Tattoo of the Valako Stormrider
+1 Tattoo of the Valako Warrior
+2 Adept Rune
+2 Aldur's Legacy
+2 Amanamu's Gaze
+2 Ancient Rune of Animosity
+2 Ancient Rune of Blades
+2 Ancient Rune of Control
+2 Ancient Rune of Decay
+2 Ancient Rune of Detonation
+2 Ancient Rune of Discovery
+2 Ancient Rune of Dueling
+2 Ancient Rune of Extraction
+2 Ancient Rune of Mechanism
+2 Ancient Rune of Prowess
+2 Ancient Rune of Retaliation
+2 Ancient Rune of Shattering
+2 Ancient Rune of Splinters
+2 Ancient Rune of Witchcraft
+2 Ancient Rune of the Horde
+2 Ancient Rune of the Titan
+2 Astrid's Creativity
+2 Atmohua's Soul Core of Retreat
+2 Atziri's Soul Core of Alacrity
+2 Atziri's Soul Core of Devotion
+2 Atziri's Soul Core of Inoculation
+2 Atziri's Soul Core of Vitality
+2 Bear Idol
+2 Betrayal of Aldur
+2 Boar Idol
+2 Body Rune
+2 Breath of Aldur
+2 Cadigan's Epiphany
+2 Carved Cunning
+2 Carved Majesty
+2 Carved Mischief
+2 Carved Tenacity
+2 Cat Idol
+2 Charging Rune
+2 Cholotl's Soul Core of War
+2 Citaqualotl's Soul Core of Foulness
+2 Citaqualotl's Thesis
+2 Countess Seske's Rune of Archery
+2 Courtesan Mannan's Rune of Cruelty
+2 Craiceann's Rune of Recovery
+2 Craiceann's Rune of Warding
+2 Desert Rune
+2 Emergent Instinct
+2 Emergent Possibility
+2 Emergent Protection
+2 Emergent Vigour
+2 Estazunti's Soul Core of Convalescence
+2 Farrul's Rune of Grace
+2 Farrul's Rune of the Chase
+2 Farrul's Rune of the Hunt
+2 Fenumus' Rune of Agony
+2 Fenumus' Rune of Draining
+2 Fenumus' Rune of Spinning
+2 Fox Idol
+2 Glacial Rune
+2 Guatelitzi's Soul Core of Endurance
+2 Guatelitzi's Thesis
+2 Hawk Idol
+2 Hayoxi's Soul Core of Heatproofing
+2 Hedgewitch Assandra's Rune of Wisdom
+2 Idol of Alira
+2 Idol of Eeshta
+2 Idol of Egrin
+2 Idol of Eramir
+2 Idol of Greust
+2 Idol of Grold
+2 Idol of Kraityn
+2 Idol of Maxarius
+2 Idol of Oak
+2 Idol of Ralakesh
+2 Idol of Silk
+2 Idol of Sirrius
+2 Idol of Thruldana
+2 Idol of Yeena
+2 Idol of the Martyr
+2 Idol of the Pharisee
+2 Idol of the Sycophant
+2 Inspiration Rune
+2 Ire of Aldur
+2 Iron Rune
+2 Jiquani's Soul Core of Abundance
+2 Jiquani's Soul Core of Automation
+2 Jiquani's Soul Core of Malediction
+2 Jiquani's Soul Core of Munitions
+2 Jiquani's Soul Core of Quaking
+2 Jiquani's Soul Core of Radiance
+2 Jiquani's Soul Core of Rallying
+2 Jiquani's Soul Core of Rippling
+2 Jiquani's Soul Core of Severing
+2 Jiquani's Soul Core of Snares
+2 Jiquani's Soul Core of Squalls
+2 Jiquani's Soul Core of Targeting
+2 Jiquani's Soul Core of Thundering
+2 Jiquani's Thesis
+2 Katla's Gloom
+2 Kolr's Hunt
+2 Kurgal's Gaze
+2 Lady Hestra's Rune of Winter
+2 Legacy of Adonia's Ego
+2 Legacy of Aegis Aurora
+2 Legacy of Alkem Eira
+2 Legacy of Amor Mandragora
+2 Legacy of Ashrend
+2 Legacy of Blackbraid
+2 Legacy of Bluetongue
+2 Legacy of Brain Rattler
+2 Legacy of Bramblejack
+2 Legacy of Briarpatch
+2 Legacy of Briskwrap
+2 Legacy of Bristleboar
+2 Legacy of Brynhand's Mark
+2 Legacy of Bushwhack
+2 Legacy of Candlemaker
+2 Legacy of Chernobog's Pillar
+2 Legacy of Crown of Thorns
+2 Legacy of Cursecarver
+2 Legacy of Deathblow
+2 Legacy of Deidbell
+2 Legacy of Dionadair
+2 Legacy of Duality
+2 Legacy of Dunkelhalt
+2 Legacy of Dusk Vigil
+2 Legacy of Edyrn's Tusks
+2 Legacy of Elevore
+2 Legacy of Erian's Cobble
+2 Legacy of Ervig's Cane
+2 Legacy of Eyes of the Runefather
+2 Legacy of Ezomyte Peak
+2 Legacy of Facebreaker
+2 Legacy of Foxshade
+2 Legacy of Gatecrasher
+2 Legacy of Greentusk
+2 Legacy of Greymake
+2 Legacy of Hoghunt
+2 Legacy of Horns of Brynden
+2 Legacy of Hrimnor's Hymn
+2 Legacy of Ironbound
+2 Legacy of Keeper of the Arc
+2 Legacy of Kingsguard
+2 Legacy of Legionstride
+2 Legacy of Lifesprig
+2 Legacy of Mjolner
+2 Legacy of Northpaw
+2 Legacy of Oaksworn
+2 Legacy of Obern's Bastion
+2 Legacy of Olrovasara
+2 Legacy of Quill Rain
+2 Legacy of Redbeak
+2 Legacy of Rondel de Ezo
+2 Legacy of Runeseeker's Call
+2 Legacy of Serle's Grit
+2 Legacy of Seske's Spoon
+2 Legacy of Shiversting
+2 Legacy of Spiteful Floret
+2 Legacy of Starkonja's Head
+2 Legacy of Svalinn
+2 Legacy of The Blood Thorn
+2 Legacy of The Fallen Formation
+2 Legacy of The Knight-errant
+2 Legacy of The Sentry
+2 Legacy of The Smiling Knight
+2 Legacy of The Unleashed
+2 Legacy of The Vile Knight
+2 Legacy of Trampletoe
+2 Legacy of Trenchtimbre
+2 Legacy of Twisted Empyrean
+2 Legacy of Tyranny's Grip
+2 Legacy of Wanderlust
+2 Legacy of Wings of Caelyn
+2 Legacy of Winter's Bite
+2 Legacy of Wulfsbane
+2 Masterwork Rune
+2 Medved's Tending
+2 Mind Rune
+2 Opiloti's Soul Core of Assault
+2 Owl Idol
+2 Ox Idol
+2 Panther Idol
+2 Passion of Aldur
+2 Primate Idol
+2 Quipolatl's Soul Core of Flow
+2 Quipolatl's Thesis
+2 Rabbit Idol
+2 Raven-Touched Shard
+2 Rebirth Rune
+2 Resolve Rune
+2 Robust Rune
+2 Rune of Accumulation
+2 Rune of Confrontation
+2 Rune of Consistency
+2 Rune of Culmination
+2 Rune of Foundations
+2 Rune of Liberation
+2 Rune of Reach
+2 Rune of Renown
+2 Rune of Vital Flame
+2 Rune of Vitality
+2 Rune of the Blossom
+2 Rune of the Hunt
+2 Rune of the Prism
+2 Saqawal's Rune of Erosion
+2 Saqawal's Rune of Memory
+2 Saqawal's Rune of the Sky
+2 Serle's Triumph
+2 Snake Idol
+2 Soul Core of Atmohua
+2 Soul Core of Azcapa
+2 Soul Core of Cholotl
+2 Soul Core of Citaqualotl
+2 Soul Core of Jiquani
+2 Soul Core of Opiloti
+2 Soul Core of Puhuarte
+2 Soul Core of Quipolatl
+2 Soul Core of Tacati
+2 Soul Core of Ticaba
+2 Soul Core of Topotante
+2 Soul Core of Tzamoto
+2 Soul Core of Vizoma
+2 Soul Core of Xopec
+2 Soul Core of Zalatl
+2 Soul Core of Zantipi
+2 Stag Idol
+2 Stoat Idol
+2 Stone Rune
+2 Storm Rune
+2 Tacati's Soul Core of Affliction
+2 Tecrod's Gaze
+2 Tempered Rune
+2 Thane Girt's Rune of Wildness
+2 Thane Grannell's Rune of Mastery
+2 Thane Leld's Rune of Spring
+2 Thane Myrk's Rune of Summer
+2 The Greatwolf's Rune of Claws
+2 The Greatwolf's Rune of Willpower
+2 Thrud's Might
+2 Topotante's Soul Core of Dampening
+2 Tzamoto's Soul Core of Ferocity
+2 Uhtred's Sidereus
+2 Ulaman's Gaze
+2 Uromoti's Soul Core of Attenuation
+2 Vision Rune
+2 Vorana's Carnage
+2 Ward Rune
+2 Warding Rune of Annihilation
+2 Warding Rune of Armature
+2 Warding Rune of Bodyguards
+2 Warding Rune of Courage
+2 Warding Rune of Desperation
+2 Warding Rune of Disintegration
+2 Warding Rune of Equinox
+2 Warding Rune of Glancing
+2 Warding Rune of Heart
+2 Warding Rune of Hollowing
+2 Warding Rune of Nourishment
+2 Warding Rune of Obsession
+2 Warding Rune of Protection
+2 Warding Rune of Reinforcement
+2 Warding Rune of Salvaging
+2 Warding Rune of Stability
+2 Warding Rune of Symbiosis
+2 Wolf Idol
+2 Xipocado's Soul Core of Dominion
+2 Xopec's Soul Core of Power
+2 Zalatl's Soul Core of Insulation
+
+# monster
+1 Tormented Deserter {spirit} | Mirage
+1 Rotheld Warden {undead} | Mirage
+1 Craicic Croaker {sea} | Bestiary
+1 Sacred Flora <plant> | Harvest
+2 Court Guard | Conquerors of Wraeclast
+2 Pale Sovereign {blood} | Conquerors of Wraeclast
+1 Covenite | Covens
+1 The Covenites | Covens
+1 Forgotten Afarud Commander | Mirage
+2 Honoured Warmaster | League troops
+2 Ancestral Guide | League troops
+2 Primal Spirit | League troops
+2 Ngamahu Ravager | League troops
+2 Ngamahu Devastator | League troops
+2 Ezomyte Champion | League troops
+2 Ezomyte Sharpshooter | League troops
+2 Ezomyte Longbowman | League troops
+2 Hedge Knight | League troops
+2 Royal Knight | League troops
+2 Ezomyte Cleaver | League troops
+2 Iron Pyromancer | League troops
+2 Seraph of Blind Devotion | League troops
+2 Druidic Spriggans | League troops
+2 Cultist Soothsayer | League troops
+2 Faridun Corpse Strider | League troops
+2 Faridun Tormentor | League troops
+2 Bewitching Serpent | League troops
+2 Subdued Behemoth | League troops
+2 Blood Horde | League troops
+2 Blood Army | League troops
+2 Bloodbound Archer | League troops
+2 Bloodbound Axewielder | League troops
+2 Bloodbound Priest | League troops
+2 Bloodbound Officer | League troops
+2 Bloodbound Retinue | League troops
+2 Bloodbound Soldier | League troops
+2 Wyvern Bat | League troops
+
+# place
+b @Kalguur {kalguur,sea} | Home of the Kalguurans
+1 @Silenus Bluffs {sea} | Region of Acts 1 and 6
+1 Trial of Ordeals | Trialmaster's arena
+2 Iron Hall {war} | Conquerors of Wraeclast
+2 Mage Academy | Conquerors of Wraeclast
+2 Archery Range {war} | Conquerors of Wraeclast
+2 Ritual Site | Conquerors of Wraeclast
+2 Blood Basin {blood} | Conquerors of Wraeclast
+2 Navali's Rest {karui} | Eye of Hinekora
+2 Smuggler's Stash {pirate} | Kedge Bay
+2 Corpse Nest | Shrike Island
+- 1 The Lake of Kalandra
+2 Lira Vaal {vaal} | Vaal capital
+1 Primeval Ruins | Delve
+1 Abyssal City | Delve
+1 Cradle of Creation | Incursion
+1 Syndicate Safehouse | Betrayal
+1 The Blood Altar | Bestiary
+1 Curio Display | Heist
+2 Forest Outpost | League mission
+2 Corrupted Hamlet | League mission
+2 Threatened Village | League mission
+2 Crimson Cemetery | League mission
+2 Ogham Prison | League mission
+2 Bandit Caravan | League mission
+2 Sacred Temple | League mission
+2 Arid Reservoir | League mission
+2 Serpent Clan Stronghold | League mission
+2 Fortified Gate | League mission
+2 Azak Village | League mission
+2 Imperilled Encampment | League mission
+2 Menacing Ritual Site | League mission
+2 Foreboding Village | League mission
+2 Kinfolk Bestiary | League mission
+2 Lost Men Ritual Site | League mission
+2 Raider Village | League mission
+2 Embattled Tribe | League mission
+2 Garrisoned Estate | League mission
+2 Twilight Watchtower | League mission
+2 Enslavement Quarry | League mission
+2 Heretical Temple | League mission
+2 Jade Quarry | League mission
+2 The Hideaway
+2 Gardens of Cecilia
+2 Fallen Estates
+2 Estate of the High Templar
+2 Den of Pleasure
+2 The Undercroft
+2 Cradle of the Nine
+2 The Procession Hall
+2 Noble Terraces
+2 All That Remains
+2 Corrupted Expanse
+2 Asala's Dream
+2 Doryani's Dream
+2 Tavakai's Dream
+2 Church of the Fractured
+2 Shark Pit
+2 Silent Hall
+1 The Chamber of Sins
+1 The Lunaris Temple
+1 The Temple of Decay
+1 The Solaris Temple
+2 Square of the Saviour
+2 Domain of the Beast
+2 Oriana's Dream
+2 Nexus of Nightmare
+1 Overseer's Tower
+2 Clearfell Encampment
+2 The Ardura Caravan
+2 Vulnerable Colony
+2 Defiled Village
+2 Noble Necropolis
+2 Fortified Penitentiary
+2 Hostage Encampment
+2 Outlaw Convoy
+2 Desert Forum
+2 Dried Cistern
+2 Serpent Territory
+2 Impenetrable Fortress
+2 Merciless Tribe
+2 Barren Marsh
+2 Ominous Altar
+2 Commune of the Lost
+2 Raucous Menagerie
+2 Necromancer's Gathering
+2 Frenzied Village
+2 Coastal Warcamp
+2 Guarded Manse
+2 Neglected Lighthouse
+2 Treacherous Dig Site
+2 Gemling Sanctum
+2 Rathmire Castle
+2 Lazarin Castle
+2 Morukoa Castle
+2 Frozen Lake
+2 The Last Bastion
+2 Recruitment Outpost
+2 Sanguar Sanctuary
+2 Guidance on the Peaks
+2 Hushed Sanctuary
+2 Ashlands
+2 Septic
+2 Chateau
+2 Catacombs
+2 Cloister
+2 Asylum
+2 Cabaret
+2 Docks
+2 Domes
+2 Archives
+2 Circuit
+2 Ezomyte Castle
+2 Maraketh Castle
+2 Karui Castle
+2 Besieged Village
+2 Amphitheatre
+2 Ghetto
+2 Plaza
+2 Mausoleum
+2 Domicile
+2 Wharf
+2 Mezzanine
+2 Gothic City
+2 Vaal Factory
+2 Vaal Foundry
+2 Bloodbowl
+2 Corrupted Nexus
+2 Phaaryl Megaliths
+1 The Lake of @Kalandra
+
+# prefix
+1 ^Alva's
+1 ^Blighted
+1 ^Catarina's | Level Socketed Support Gems
+1 ^Chayula's {chaos,cold,fire,lightning} | Fire Damage as Extra Chaos Damage, Cold Damage as Extra Chaos Damage, Lightning Damage as Extra Chaos Damage
+1 ^Elder's
+1 ^Elevated ^Elder's {chaos,fire,lightning,madness,minion,physical,poison} <poison,shock,charge,minion> | Level Socketed Support Gems, Quality Socketed Support Gems, Physical Damage Hits taken as Fire
+1 ^Elevated ^Shaper's {cold,fire,lightning,minion,physical} <leech,charge,freeze,ignite> | Level Socketed Skill Gems, Quality Socketed Skill Gems, Physical Damage Hits taken as Cold
+1 ^Elreon's <mana> | Total Mana Cost Skills
+2 ^Envoy's {spirit} <soul,mana> | Spirit, maximum Mana
+1 ^Esh's {chaos,lightning} <shock> | Lightning Damage, Lightning Damage each Shocked Enemy 've, Chaos Damage taken does not bypass
+1 ^Flame ^Shaper's {fire} | Level all Fire Spell Skill Gems
+1 ^Haku's | Quality Socketed Support Gems
+1 ^Ice ^Shaper's {cold} | Level all Cold Spell Skill Gems
+1 ^Kirac's | Area inhabited additional Invasion Boss
+2 ^Medved's {physical,spirit} <soul,mana> | maximum Life, maximum Mana, Spirit
+1 ^Niko's
+1 ^Shaper's
+1 ^Syndicate's
+1 ^The ^Elder's {blood,chaos,cold,fire,lightning,madness,minion,physical,poison,time,undead} <bone,poison,leech,shock> | Socketed Gems Supported Level Fortify, Unaffected Shocked Ground, Unaffected Desecrated Ground
+1 ^The ^Shaper's {chaos,cold,fire,lightning,madness,minion,physical,spirit} <channel,totem,bow,leech> | Unaffected Chilled Ground, Unaffected Burning Ground, Socketed Gems Supported Level Life
+1 ^Tora's {blood,physical} <bleed> | cause Bleeding Hit
+1 ^Trialmaster's
+b ^Trickster's {madness,mist} <stun> | affected Delirium Fog, Evasion Energy Shield, Stun Threshold
+b ^Tul's {cold,physical} <charge> | Cold Damage, Cold Damage Spells Power Charge, Evasion Rating Overcapped Cold
+2 ^Uhtred's <speed> | Movement Speed, Slowing Potency Debuffs, Movement Speed Sprinting
+1 ^Vagan's | Hits can't be Evaded
+2 ^Verisium {chaos,cold,fire,lightning} <aura,flask,crit,mana> | maximum Runic Ward, Runic Ward Regeneration Rate, Damage as Extra Fire Damage missing
+2 ^Vorana's {holy,physical} <warcry,rage> | Maximum Rage, Damage Warcries, total Power counted Warcries
+1 ^Vorici's <leech> | total Recovery second Life Leech
+1 ^Xoph's {fire,physical} | Fire Damage, Armour Overcapped Fire Resistance, Cover Enemies in Ash when they Hit
+
+# suffix
+1 of Betrayal
+1 of Blight
+1 of Chayula {chaos,minion,poison} <poison,minion> | Minions Poison Enemies Hit
+b of Craiceann {beast} | Level Aspect Crab, Level Aspect Crab Skill
+b of Delirium {chaos,cold,fire,lightning,nature} | Effect Prefixes, Fire Resistance, Cold Resistance
+b of Esh {lightning,physical} <shock,crit,speed> | Attack Speed Dexterity, Shock Reflection, Critical Strike Overcapped Lightning
+1 of Expedition
+b of Farrul | Level Aspect Cat, Level Aspect Cat Skill
+b of Fenumus {beast} | Level Aspect Spider, Level Aspect Spider Skill
+1 of Harvest
+1 of Incursion
+b of Saqawal | Level Aspect Avian, Level Aspect Avian Skill
+b of the Elder {blood,chaos,cold,fire,lightning,madness,minion,physical,poison,spirit,time,undead,war} <echo,blink,warcry,totem> | Socketed Gems Supported Level Duration, Skill Effect Duration, Suppress Spell Damage
+1 of the Elevated Elder {blood,chaos,fire,minion,physical,poison,spirit,time,undead} <totem,poison,ignite,soul> | Recover Life Kill, Life Recovery Rate if haven't Killed, Level Socketed Strength Gems
+2 of the Harvest <flask> | Charm Charges gained
+1 of the Maven
+1 of the Shaper
+1 of Tul {cold,physical} <charge,freeze,mana> | Power Charge Killing Frozen Enemy, Blind Chilled Enemies Hit, Chill Enemy second when Hit reducing
+1 of Ultimatum
+b of Xoph {fire} <ignite,crit> | Life each Ignited Enemy hit Attacks, Fire Spell Critical Hit
+
+# mtx
+
+# quote
+b The flip of the coin | The Trialmaster line
+b The roll of the die | The Trialmaster line
+b Headwinds of the unknown | The Trialmaster line
+1 The mad wheel | The Trialmaster line
+b A place of crimson madness | The Trialmaster line
+1 Utmost freedom | The Trialmaster line
+1 Push the limits if you dare | The Trialmaster line
+1 Today is not special | The Trialmaster line
+1 You are not special | The Trialmaster line
+1 Painful memories | The Trialmaster line
+1 A senile old woman | The Trialmaster line
+1 Scraps of memory | The Trialmaster line
+1 Turned to dust | The Trialmaster line
+1 Do not dare to insult me | The Trialmaster line
+1 You mock me | The Trialmaster line
+1 The death of Truth itself | The Trialmaster line
+1 A world of perfect Order | The Trialmaster line
+1 No free will and no Chaos | The Trialmaster line
+b A cowardly Impulse | The Trialmaster line
+b The threads of Fate | The Trialmaster line
+1 Monuments to hubris | The Trialmaster line
+1 A silent reminder | The Trialmaster line
+1 One stay of execution | The Trialmaster line
+1 My only chance of escape | The Trialmaster line
+1 Such a horrible price | The Trialmaster line
+b Cosmic enigmas | The Trialmaster line
+b To her you are dead | The Trialmaster line
+1 The bitter end | The Trialmaster line
+1 Fight on to the bitter end | The Trialmaster line
+b I was once mortal | The Trialmaster line
+b Bring humour to Chaos | The Trialmaster line
+b He may even laugh | The Trialmaster line
+b All that Doryani ruined | The Trialmaster line
+b Bend their chances | The Trialmaster line
+1 Strands of possibility | The Trialmaster line
+1 Best you don't know | The Trialmaster line
+b An odd island of stability | The Trialmaster line
+b Mists of raw Creation | The Trialmaster line
+b A cold conflict | The Trialmaster line
+1 Ask the Titans | The Trialmaster line
+1 The End in any form | The Trialmaster line
+b A priest of Yaomac | The Trialmaster line
+1 Honed your skills | The Trialmaster line
+1 New and deadly challenges | The Trialmaster line
+1 A dead world | The Trialmaster line
+b The arrow of a master | The Trialmaster line

@@ -1,0 +1,7 @@
+// Speed and the most repeated name for eight set-ups
+const g=require("./load.js");const out=process.argv[2]==="1";const id=(n,gm)=>{const e=g.entries.find(e=>e.name===n&&(e.game==="b"||e.game===gm)&&e.cat!=="quote");return e&&e.id};
+const C=[["2","huntress","Ritualist","Ignite"],["1","witch","Necromancer","Raise Zombie"],["2","monk","Acolyte of Chayula",null],["1","marauder","Chieftain","Cyclone"],["2","warrior","Smith of Kitava",null],["1","any",null,"Kitava"],["1","any",null,null],["2","sorceress","Stormweaver","Spark"]];
+const ST=/Strength|Dexterity|Intelligence|Armour|Evasi|EnergyShield|Buckler|Accuracy|Quarterstaff|Sceptre/,FL=/^(pair-form|combo-(and|or|for|over|join|join-tail|fused)|x-and-y|compare|kin-thing|mod-cls)$/;
+for(const tone of ["epic","mixed"])for(const [gm,cls,asc,pk] of C){const o={game:gm,tone,cls,asc,chips:pk&&id(pk,gm)?[id(pk,gm)]:[],avoid:[]};let n=0,st=0,fl=0;const s=new Map(),ts=[];const T=Date.now();while(Date.now()-T<1500){const t=performance.now();const r=g.generate(o);ts.push(performance.now()-t);if(!r)continue;n++;if(ST.test(r.name))st++;if(FL.test(r.template))fl++;s.set(r.name,(s.get(r.name)||0)+1)}ts.sort((a,b)=>a-b);const k=[...s];const top=k.sort((a,b)=>b[1]-a[1])[0];
+console.log([tone,asc||cls,pk||"-"].join("/"),"n",n,"stat",(100*st/n).toFixed(0)+"%","flat",(100*fl/n).toFixed(0)+"%","top",top[0],(100*top[1]/n).toFixed(1)+"%","ms p50",ts[ts.length>>1].toFixed(1),"p95",ts[ts.length*.95|0].toFixed(0));
+if(out&&tone==="epic")console.log("   ",[...s.keys()].sort(()=>Math.random()-.5).slice(0,22).join(" "))}

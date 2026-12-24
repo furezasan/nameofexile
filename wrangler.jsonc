@@ -1,0 +1,6 @@
+{
+  // Cloudflare hosting: a static site with no server code, served from dist/ (made by tools/build-site.mjs)
+  "name": "nameofexile",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

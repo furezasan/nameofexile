@@ -1,0 +1,30 @@
+// What the site says of a thing is true of it: what kind of thing it is, and what ties it to a class. "ok" passes
+const g = require("./load.js"), bad = [], find = (n, c) => g.entries.find(e => e.name === n && e.cat === c);
+const tie = (n, c, cls, v) => { const x = find(n, c), r = x && g.trace(x.id, [find(cls, "class").id], v); if (!x) bad.push(n + " is missing"); return r ? r.say || r.by : null; };
+// A Deadeye is a marksman and a spectrum has colours: neither is undead. Dead and Spectre still are
+for (const e of g.entries) if (/Deadeye|Spectrum/.test(e.name) && e.themes.includes("undead") && !/\b(?:Dead|Bone|Soul|Death|Ghost)\b/.test(e.name)) bad.push(e.name + " is undead");
+for (const w of ["Dead", "Deadly", "Spectre", "Spectral"]) if (!window.NOE_THEMES.themesOfWord(w).includes("undead")) bad.push(w + " is not undead");
+// Buffs and charges are no debuffs, Breachlords, demons and liches no gods
+for (const [c, kind, names] of [["ailment", "Buff", "Unholy Might,Onslaught"], ["ailment", "Charge", "Frenzy,Endurance"], ["ailment", undefined, "Poison,Vulnerability,Shock"], ["god", "Breachlord", "Chayula,Esh,Tul,Uul-Netol,Xoph"], ["god", "Demon", "Beidat,Ghorr"], ["god", "Lich", "Kurgal"], ["god", undefined, "Kitava,Innocence,Lunaris"]])
+  for (const n of names.split(",")) { const e = find(n, c); if (!e || e.kind !== kind) bad.push(n + " is a " + (e ? e.kind : "missing one")); }
+// The game's own records and menus are not places, and a Conqueror is a person
+for (const n of ["NULL", "Character Select", "Druid Trailer", "Kitava BloodFace", "PvP Arena", "PvP Capture the Flag", "Baran, The Crusader", "Drox, The Warlord", "Veritania, The Redeemer", "Al-Hezmin, The Hunter", "The Purifier"]) if (find(n, "place")) bad.push(n + " is a place");
+for (const n of ["Baran, The Crusader", "Drox, The Warlord", "Veritania, The Redeemer", "Al-Hezmin, The Hunter", "The Purifier"]) if (!find(n, "boss")) bad.push(n + " is nobody");
+// Tied by what they do share
+for (const [n, c, cls, v, want] of [["Izaro", "boss", "Scion", "1", "Eternal Empire"], ["Izaro", "boss", "Ascendant", "1", "Eternal Empire"], ["Caer Tarth", "place", "Warrior", "2", "Ezomyte"], ["Theopolis", "place", "Scion", "1", "Oriath"]]) { const got = tie(n, c, cls, v); if (got !== want) bad.push(n + " to " + cls + " by " + got + ", not " + want); }
+for (const [n, c, cls, v, not] of [["Chaos Recipe", "mechanic", "Trickster", "1", "Chaos"], ["Chaos Recipe", "mechanic", "Occultist", "1", "Chaos"], ["Pain Attunement", "keystone", "Duelist", "1", "Dexterity"]]) if (new RegExp("^" + not + "$", "i").test(tie(n, c, cls, v))) bad.push(n + " to " + cls + " by " + not);
+// Newts and starfish are life regeneration, which neither of these has
+for (const n of ["Headhunter", "Svalinn"]) for (const m of g.around(find(n, "unique").id, "1")) for (const w of m.n) if (/^(?:Newt|Hydra|Starfish)$/.test(w)) bad.push(w + " on " + n);
+// A corruption says what it did, and only what it can do in that game
+const T0 = Date.now(); let n = 0, buffs = 0;
+while (Date.now() - T0 < 12000) {
+  const v = n++ % 2 ? "2" : "1", r = g.vaal("FlameOfTheShintalist", { game: v, cls: "any", tone: "mixed", chips: [], avoid: [], only: n % 4 < 2 ? "level" : "implicit" }), said = r ? r.notes.join() : "";
+  if (r && /LevelOne(?![a-z])/.test(r.name) !== /gem level 1$/.test(said)) bad.push(r.name + ": " + said);
+  if (r && /ExtraSocket/.test(r.name) && (v === "1" || /implicit/.test(said))) bad.push(r.name + " in PoE" + v + ": " + said);
+  if (n % 5) continue;
+  const p = g.generate({ game: v, cls: "any", tone: ["epic", "mixed", "silly"][n % 3], chips: [find("Onslaught", "ailment").id], avoid: [] });
+  if (p && p.pattern && /\{buff\}/.test(p.pattern)) buffs++;
+  if (p && /\{ailment\}/.test(p.pattern || "") && !p.parts.some(x => x.source && x.source.cat === "ailment" && x.source.name !== "Onslaught")) bad.push(p.name + ": " + p.pattern);
+}
+if (!buffs) bad.push("never a {buff}");
+console.log((bad.length ? "bad " + [...new Set(bad)].slice(0, 12).join("; ") : "ok") + " " + n + " tries, " + buffs + " buffs");

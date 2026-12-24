@@ -1,0 +1,6 @@
+// Every ascendancy gives names, and never a sister ascendancy's. Part 0-3
+const g=require("./load.js");const pl=g.entries.find(e=>e.name==="Private League"&&e.cat==="meta").id;const C=window.NOE_GAME_CLASSES;let bad=0,sis=0;const nl=[];const o=[];
+let K=0;for(const G of ["1","2"])for(const c of C[G])for(const a0 of c.asc){if(K++%4!=process.argv[2])continue;const a=a0.replace(/[@+]/g," ").trim().replace(/\s+/g," "),s=[],q=[];const sisters=c.asc.map(x=>x.replace(/[@+]/g," ").trim().replace(/\s+/g," ")).filter(x=>x!==a);
+for(let i=0;i<100;i++)for(const [arr,chips] of [[s,[]],[q,[pl]]]){const r=g.generate({game:G,cls:c.key,asc:a,tone:"mixed",chips,avoid:arr.slice(-6).map(r=>r.name)});if(!r||!/^[A-Za-z]{3,23}$/.test(r.name)){bad++;nl.push(a+(r?r.name:":null")+chips.length)}else{arr.push(r);if(r.parts.some(p=>p.source&&p.source.cat==="class"&&sisters.includes(p.source.name)))sis++}}
+const f=x=>x.filter(r=>r.parts.some(p=>p.source&&p.source.cat==="class"&&p.source.name===a));o.push(`${G} ${c.name}/${a}: ${f(s).length}% ${f(s).slice(0,3).map(r=>r.name).join(" ")} | PL ${f(q).length}% ${f(q).slice(0,3).map(r=>r.name).join(" ")}`)}
+console.log("ascendancies",o.length,"bad",bad,"sister names",sis);console.log(nl.join(" "));console.log(o.filter(x=>/Kitava:|Varashta:|Chayula:|Abyssal|\/Lich|Smith|Gemling/.test(x)||+/: (\d+)%/.exec(x)[1]<10).join("\n"));

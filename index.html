@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name of Exile - Path of Exile Character Name Generator</title>
+  <meta name="description" content="Generate Path of Exile and Path of Exile 2 character names from skills, uniques, leagues, currency, bosses and more.">
+  <meta name="theme-color" content="#0b0c10">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="canonical" href="https://nameofexile.com/">
+  <!-- Link previews. The image address has to be the full one. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nameofexile.com/">
+  <meta property="og:title" content="Name of Exile">
+  <meta property="og:description" content="Character names for Path of Exile 1 and 2. Reroll until one fits, or Vaal it and hope.">
+  <meta property="og:image" content="https://nameofexile.com/img/preview.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Name of Exile, a character name generator for Path of Exile 1 and 2">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/spectral-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("loading");</script>  <!-- hidden until the first name is ready: app.js shows it -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" title="Reload the page">Name <em>of</em> Exile</a>
+    <span class="keys"><kbd>Space</kbd> reroll <kbd>V</kbd> vaal <kbd>U</kbd> undo</span>
+  </header>
+
+  <main>
+    <section class="spotlight" id="spotlight">
+      <div class="title">
+        <p class="title-top">
+          <span class="label" id="eyebrow">Your exile shall be known as</span>
+          <span class="corrupt-tag" id="corruptTag" hidden>Corrupted</span>
+          <span class="count" id="count"></span>
+        </p>
+        <h1 id="name" class="name" aria-live="polite">&nbsp;</h1>
+        <p class="lock-hint"><span id="lockHint">&nbsp;</span> <button id="unlock" class="link" type="button" hidden>Unlock</button></p>
+      </div>
+
+      <div class="split">
+        <div class="pane main-pane">
+          <div class="actions">
+            <button id="reroll" class="btn primary" type="button" title="Reroll (Space)">Reroll</button>
+            <div class="group">
+              <button id="vaal" class="btn vaal" type="button" title="Vaal it (V): corrupt this name unpredictably">Vaal it</button>
+              <button id="undo" class="btn icon" type="button" title="Undo the last Vaal (U)" aria-label="Undo the last Vaal" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            </div>
+            <div class="group keep">
+              <button id="copy" class="btn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+              <button id="save" class="btn icon save" type="button" title="Save this name" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg><span>Save</span></button>
+              <button id="share" class="btn icon" type="button" title="Copy a link to this name and its filters"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Share</span></button>
+            </div>
+          </div>
+          <ol class="made-from" id="madeFrom"></ol>
+        </div>
+
+        <div class="pane variants" id="variantsWrap" hidden>
+          <span class="label">Taken? Try</span>
+          <div id="variants" class="variant-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filters">
+      <div class="row">
+        <span class="row-label">Game</span>
+        <div class="tabs game-tabs" role="tablist" id="gameTabs">
+          <button role="tab" data-game="1">Path of Exile</button>
+          <button role="tab" data-game="2">Path of Exile 2</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="row-label">Tone</span>
+        <div class="tabs tone-tabs" role="tablist" id="toneTabs">
+          <button role="tab" data-tone="epic">Epic</button>
+          <button role="tab" data-tone="mixed">Mixed</button>
+          <button role="tab" data-tone="silly">Silly</button>
+        </div>
+      </div>
+
+      <div class="row wide">
+        <span class="row-label">Class</span>
+        <div class="tabs class-tabs" role="tablist" id="classTabs"></div>
+      </div>
+
+      <div class="row wide" id="ascRow" hidden>
+        <span class="row-label">Ascendancy</span>
+        <div class="tabs" role="group" aria-label="Ascendancy" id="ascTabs"></div>
+      </div>
+
+      <div class="row pick">
+        <label class="row-label" for="search">Must include</label>
+        <div class="search">
+          <input id="search" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Search the game, or type your own word…"
+                 role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+          <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+        </div>
+        <div class="chips" id="chips"></div>
+        <p class="order-hint" id="orderHint" hidden>Drag the numbers to put what matters most first</p>
+        <button id="clearChips" class="link" type="button" hidden>Clear all</button>
+      </div>
+
+      <div class="row pick">
+        <label class="row-label" for="neverSearch">Never include</label>
+        <div class="search">
+          <input id="neverSearch" type="text" autocomplete="off" spellcheck="false"
+                 placeholder="Search, or type a word to avoid…"
+                 role="combobox" aria-expanded="false" aria-controls="neverSuggestions" aria-autocomplete="list">
+          <ul id="neverSuggestions" class="suggestions" role="listbox" hidden></ul>
+        </div>
+        <div class="chips" id="never"></div>
+        <button id="clearNever" class="link" type="button" hidden>Clear all</button>
+      </div>
+    </section>
+
+    <section class="history" id="savedWrap" hidden>
+      <div class="history-head">
+        <h2>Saved names</h2>
+        <button type="button" class="trash" data-clear="saved" title="Clear all saved names" aria-label="Clear all saved names"><span>Clear all?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg></button>
+      </div>
+      <ol id="saved" class="history-list"></ol>
+    </section>
+
+    <section class="history" id="historyWrap" hidden>
+      <div class="history-head">
+        <h2>Recent names</h2>
+        <button type="button" class="trash" data-clear="history" title="Clear all recent names" aria-label="Clear all recent names"><span>Clear all?</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.8 12.5h9.4L17.5 7"/></svg></button>
+      </div>
+      <ol id="history" class="history-list"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="support">
+      <span class="kicker">Found this useful?</span>
+      <a class="coffee" href="https://buymeacoffee.com/furezasan" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h11A1.5 1.5 0 0 1 17 6v9a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5zM17 7.5h1.5A2.5 2.5 0 0 1 21 10v2a2.5 2.5 0 0 1-2.5 2.5H17"/></svg>Buy me a coffee</a>
+    </div>
+    <p class="disclaimer">Fan-made and not affiliated with or endorsed by Grinding Gear Games.
+      Names follow the in-game limit of 3–23 letters; check availability in game.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/themes.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/classes.game.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>  <!-- fetches the big list, js/data.game.js, once a name is showing -->
+</body>
+</html>

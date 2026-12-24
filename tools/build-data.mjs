@@ -1,0 +1,447 @@
+// Builds js/data.game.js and js/classes.game.js from everything in tools/raw/:
+//   poe{1,2}-*.json        community wiki exports      (fetch-data.mjs)
+//   poedb{1,2}-*.json      poedb.tw / poe2db.tw         (fetch-poedb.mjs)
+//   pob{1,2}-*             Path of Building data       (fetch-pob.mjs)
+//   repoe*.json            class and NPC voice lines   (fetch-repoe.mjs)
+// Output lines use the js/data.js format:  <game> <name> [classes] {themes} | stat text
+// Usage: node tools/build-data.mjs
+import { readFile, writeFile, readdir } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { parseLuaTable } from "./lua-table.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const RAW = join(ROOT, "tools", "raw");
+const { themesOfText, conceptsOfText, talismanIs, FACTIONS, NAMES } = createRequire(import.meta.url)("../js/themes.js");
+
+const ORDER = ["skill", "support", "unique", "currency", "notable", "keystone", "mechanic", "boss", "monster", "place",
+  "prefix", "suffix", "mtx", "quote"];
+
+const decode = s => s
+  .replace(/&#0?39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const SAFE = /^[A-Za-z][A-Za-z' ,\-]{1,44}$/;
+const readJson = async f => JSON.parse(await readFile(join(RAW, f), "utf8"));
+const readLua = async f => parseLuaTable(await readFile(join(RAW, f), "utf8"));
+const has = f => existsSync(join(RAW, f));
+const values = t => (Array.isArray(t) ? t : Object.values(t || {}));
+
+// Words that carry no flavour; marked "-" so they never appear in a name.
+const FILLER = new Set(["lesser", "greater", "splinter", "shard", "fragment", "test", "showcase", "map", "support"]);
+const TITLES = new Set(["admiral", "general", "captain", "lord", "lady", "sister", "brother", "queen", "king", "count",
+  "sir", "saint", "mother", "father", "high", "doctor", "warden", "commander", "chieftain", "prince", "princess", "baron"]);
+
+// Attribute mix -> class keys, per game (the tree places classes by attribute).
+const ATTR_CLASSES = {
+  1: { str: ["marauder"], dex: ["ranger"], int: ["witch"], strdex: ["duelist"], dexint: ["shadow"], strint: ["templar"] },
+  2: { str: ["warrior"], dex: ["ranger", "huntress"], int: ["sorceress", "witch"], strdex: ["duelist", "mercenary"],
+       dexint: ["shadow", "monk"], strint: ["druid"] }
+};
+function classesByAttr(game, str, dex, int, primary) {
+  const min = game === 1 ? 0 : 30;
+  let attrs = [["str", str], ["dex", dex], ["int", int]].filter(([, v]) => Number(v) > min).map(([a]) => a).join("");
+  if (!attrs && primary) attrs = { strength: "str", dexterity: "dex", intelligence: "int" }[primary] || "";
+  return ATTR_CLASSES[game][attrs] || [];
+}
+
+// "(10-15)% increased Light Radius" -> "Light Radius"
+const STAT_NOISE = /\b(increased|reduced|more|less|to|of|by|adds|added|gain|gains|an|a|the|chance|per|you|your|with|while|are|is|has|have|for|on|and|from|grants?)\b/gi;
+function statSummary(lines, max = 2) {
+  const out = [];
+  for (const l of lines) {
+    if (typeof l !== "string") continue;
+    const s = l.replace(/\([^)]*\)/g, " ").replace(/[-+]?\d+(\.\d+)?%?/g, " ").replace(STAT_NOISE, " ")
+      .replace(/[^A-Za-z' ]/g, " ").replace(/\s+/g, " ").trim();
+    if (s.length > 2 && !out.includes(s)) out.push(s.length > 40 ? s.slice(0, 40).replace(/\s\S*$/, "") : s);
+    if (out.length >= max) break;
+  }
+  return out.join(" · ");
+}
+
+// Not places: the game's own records and menus, and arenas under the name of whoever is fought there, who has an entry already
+const NO_PLACE = /^(?:NULL|Character Select|Druid Trailer|Kitava BloodFace|PvP .*|Al-Hezmin, The Hunter|Baran, The Crusader|Drox, The Warlord|Veritania, The Redeemer|The (?:Constrictor|Enslaver|Eradicator|Purifier))$/;
+function keep(kind, name) {
+  // Quotes: whole lines, 3-23 letters once spaces and apostrophes go, so they fit as a name.
+  if (kind === "quote") {
+    const n = name.replace(/[^A-Za-z]/g, "").length;
+    return /^[A-Za-z][A-Za-z' ]+$/.test(name) && n >= 3 && n <= 23;
+  }
+  if (!SAFE.test(name)) return false;
+  if ((kind === "skill" || kind === "support") && /^(Vaal|Awakened) /.test(name)) return false;
+  if (kind === "keystone" && /Womb$/.test(name) || kind === "keystone" && /^[A-Z ]+$/.test(name)) return false;
+  if (kind === "place" && (/(Showcase|Test|Hideout|Debug)/i.test(name) || NO_PLACE.test(name))) return false;
+  return true;
+}
+
+function markWords(kind, name) {
+  if (kind === "quote") return name;
+  let words = name.split(/\s+/);
+  if (kind === "prefix") return words.map(w => "^" + w).join(" ");       // item prefixes are adjectives
+  if (kind === "boss" && words.length > 1 && words[0] !== "The" && (/,$/.test(words[0]) || words[1] === "the")) {
+    words[0] = "@" + words[0];                                          // "Dominus, High Templar"
+  } else if (kind === "boss" && words.length === 1) {
+    words[0] = "@" + words[0];                                          // "Brutus"
+  } else if (kind === "boss" && TITLES.has(words[0].toLowerCase()) && words[1]) {
+    words[1] = "@" + words[1];                                          // "Admiral Darnaw"
+  }
+  return words.map(w => (FILLER.has(w.toLowerCase().replace(/[^a-z]/g, "")) ? "-" + w : w)).join(" ");
+}
+
+const entries = new Map(); // cat|lowername -> entry
+function addEffects(e, effects) {
+  for (const [weight, text] of effects || []) conceptsOfText(text).forEach(c => e.links.set(c, Math.max(e.links.get(c) || 0, weight)));
+}
+function add(kind, game, rawName, extra = {}) {
+  if (typeof rawName !== "string") return;
+  const name = plain(decode(rawName)).trim();
+  if (!keep(kind, name)) return;
+  const key = kind + "|" + name.toLowerCase();
+  const e = entries.get(key) ||
+    { cat: kind, name, raw: markWords(kind, name), games: new Set(), classes: new Set(), themes: new Set(), links: new Map(), desc: [] };
+  e.games.add(game);
+  (extra.classes || []).forEach(c => e.classes.add(c));
+  (extra.themes || []).forEach(t => e.themes.add(t));
+  // Concepts: what it does, by its name (counts most), tags and effect text
+  conceptsOfText(name).forEach(c => e.links.set(c, 3));
+  addEffects(e, extra.effects);
+  // Stat text: keep up to three distinct parts across sources and tiers.
+  for (const part of String(extra.desc || "").split(/\s*[·,]\s*/)) {
+    const p = part.trim();
+    if (p && e.desc.length < 3 && !e.desc.some(d => d.toLowerCase() === p.toLowerCase())) e.desc.push(p);
+  }
+  entries.set(key, e);
+}
+
+const GEM_THEMES = { fire: "fire", cold: "cold", lightning: "lightning", chaos: "chaos", physical: "physical",
+  minion: "minion", poison: "poison", bleed: "blood", holy: "holy", nature: "nature" };
+const MOD_THEMES = { ...GEM_THEMES, bleed: "blood", ailment: null };
+
+/* ---------- community wiki exports ---------- */
+for (const file of (await readdir(RAW)).filter(f => /^poe[12]-\w+\.json$/.test(f)).sort()) {
+  const [, g, kind] = file.match(/^poe([12])-(\w+)\.json$/);
+  const game = Number(g);
+  for (const row of await readJson(file)) {
+    let name = typeof row.name === "string" ? row.name : "";
+    if (kind === "place") name = name.replace(/ Map$/, "");
+    const extra = {};
+    if (kind === "skill") {
+      extra.classes = classesByAttr(game, row.str, row.dex, row.int, row.attr);
+      const tags = String(row.tags || "").toLowerCase().split(",").map(s => s.trim());
+      extra.themes = tags.map(t => GEM_THEMES[t]).filter(Boolean);
+      extra.desc = String(row.tags || "").split(",").slice(0, 4).join(", ");
+    }
+    add(kind, game, name, extra);
+  }
+}
+
+/* ---------- poedb.tw / poe2db.tw ---------- */
+for (const file of (await readdir(RAW)).filter(f => /^poedb[12]-(mods|monsters|mtx)\.json$/.test(f)).sort()) {
+  const [, g, what] = file.match(/^poedb([12])-(\w+)\.json$/);
+  const game = Number(g);
+  for (const row of await readJson(file)) {
+    const name = typeof row.name === "string" ? plain(decode(row.name)).trim() : "";
+    if (what === "mtx") add("mtx", game, name);
+    else if (what === "mods") {
+      const kind = row.type === "suffix" ? "suffix" : "prefix";
+      if ((kind === "suffix" && /^of /.test(name)) || (kind === "prefix" && /^[A-Z]/.test(name))) add(kind, game, name);
+    } else {
+      add(/,/.test(name) || / the [A-Z]/.test(name) ? "boss" : "monster", game, name);
+    }
+  }
+}
+
+/* ---------- Path of Building: what skills say and what uniques do ---------- */
+const plainEffect = s => s.replace(/\{[^}]*\}/g, "").replace(/\s+/g, " ").trim();
+const effectsOf = [];                     // [kind, name, { effects }], added to what is known once everything is in
+const drops = {}, dropsIn = { 1: {}, 2: {} };      // "The Maven" -> the uniques it drops, in either game and in each
+if (has("effects")) for (const file of (await readdir(join(RAW, "effects"))).sort()) {
+  const [, g, what, part] = file.match(/^pob([12])-(uniques|skills)-(\w+)\.lua$/) || [];
+  if (!g) continue;
+  const game = Number(g), text = (await readFile(join(RAW, "effects", file), "utf8")).replace(/\r/g, "");
+  if (what === "uniques") {
+    for (const [, block] of text.matchAll(/\[\[\n([\s\S]*?)\]\]/g)) {
+      const [name, base, ...rest] = block.split("\n").map(l => l.trim()).filter(Boolean);
+      const src = rest.filter(l => /^Source:/.test(l)).join(" ");
+      const stats = rest.filter(l => !/^(Variant|League|Source|Requires|Implicits|LevelReq|Selected|Has Alt|Allow Duplicate|Version|Upgrade|Sockets|Item Level|Quality|Crafted|Limited|Radius)\b/i.test(l)).map(plainEffect);
+      effectsOf.push(["unique", name, { game, effects: [[2, part + " " + plainEffect(base || "")], [1, stats.join(". ")]] }]);
+      if (/Drops? (?:only )?from unique/i.test(src)) for (const [, who] of src.matchAll(/unique\{([^}]+)\}/g)) {
+        for (const all of [drops, dropsIn[g]]) {
+          const list = all[who.replace(/ \(.*\)$/, "")] ||= [];
+          if (!list.includes(name) && list.length < 12) list.push(name);
+        }
+      }
+    }
+  } else {
+    for (const block of text.split(/\nskills\["/).slice(1)) {
+      const name = (/\n\tname = "([^"]+)"/.exec(block) || [])[1], says = (/\n\tdescription = "((?:[^"\\]|\\.)*)"/.exec(block) || [])[1];
+      if (!name || !says || /\n\thidden = true/.test(block)) continue;
+      // The opening sentences say what it does; later ones are small print
+      effectsOf.push([part.startsWith("sup") ? "support" : "skill", name.replace(/ Support$/, ""), { effects: [[2, says.split(/(?<=\.)\s/).slice(0, 2).join(" ")]] }]);
+    }
+  }
+}
+
+/* ---------- Path of Building: gems ---------- */
+for (const game of [1, 2]) {
+  const f = `pob${game}-gems.lua`;
+  if (!has(f)) continue;
+  for (const gem of values(await readLua(f))) {
+    if (!gem || typeof gem.name !== "string") continue;
+    const tags = gem.tags || {};
+    const support = !!tags.support || / Support$/.test(gem.name);
+    const name = gem.name.replace(/ Support$/, "");
+    add(support ? "support" : "skill", game, name, {
+      classes: classesByAttr(game, gem.reqStr, gem.reqDex, gem.reqInt),
+      themes: Object.keys(tags).map(t => GEM_THEMES[t]).filter(Boolean),
+      effects: [[2, [...Object.keys(tags), gem.weaponRequirements || ""].join(" ").replace(/\borb\b|Any [A-Za-z -]+/g, "")]],
+      desc: typeof gem.tagString === "string" ? gem.tagString.split(",").slice(0, 4).join(",").trim() : ""
+    });
+  }
+}
+
+/* ---------- Path of Building: item, flask, jewel, charm mods ---------- */
+for (const file of (await readdir(RAW)).filter(f => /^pob[12]-mod\w+\.lua$/.test(f)).sort()) {
+  const game = Number(file[3]);
+  const mods = await readLua(file);
+  for (const mod of values(mods)) {
+    if (!mod || typeof mod.affix !== "string" || !mod.affix) continue;
+    const kind = mod.type === "Suffix" ? "suffix" : mod.type === "Prefix" ? "prefix" : null;
+    if (!kind) continue;
+    if ((kind === "suffix" && !/^of /.test(mod.affix)) || (kind === "prefix" && !/^[A-Z]/.test(mod.affix))) continue;
+    const stats = [];
+    for (let i = 1; mod[i] !== undefined; i++) stats.push(mod[i]);
+    const tagThemes = values(mod.modTags).map(t => MOD_THEMES[String(t)]).filter(Boolean);
+    add(kind, game, mod.affix, { themes: [...tagThemes, ...themesOfText(stats.join(" "))], effects: [[1, stats.join(" ")]], desc: statSummary(stats) });
+  }
+}
+
+/* ---------- Path of Building: passive tree ---------- */
+const gameClasses = {};
+const ascNodes = {};                      // "1|chieftain" -> the names of its own passives, for its lore
+const ascHidden = {};
+for (const game of [1, 2]) {
+  const f = has(`pob${game}-tree.json`) ? `pob${game}-tree.json` : has(`pob${game}-tree.lua`) ? `pob${game}-tree.lua` : null;
+  if (!f) continue;
+  const tree = f.endsWith(".json") ? await readJson(f) : await readLua(f);
+  const classList = values(tree.classes);
+
+  // Classes and ascendancies straight from the tree.
+  const ascToClass = {}, ascTitle = {};
+  gameClasses[game] = classList.map(c => {
+    const key = c.name.toLowerCase().replace(/[^a-z]/g, "");
+    const asc = values(c.ascendancies).map(a => a.name || a.id).filter(Boolean);
+    asc.forEach(a => { ascToClass[a] = key; ascToClass[a.replace(/\s/g, "")] = key; });
+    values(c.ascendancies).forEach(a => { if (a.id) ascToClass[a.id] = key; });
+    values(c.ascendancies).forEach(a => { for (const k of [a.id, a.name, (a.name || "").replace(/\s/g, "")]) if (k) ascTitle[k] = (a.name || a.id).toLowerCase(); });
+    return { key, name: c.name, asc: asc.map(a => a.replace(/ of ([A-Z]\w+)$/, " of @$1")) };
+  });
+  const knownKeys = new Set(gameClasses[game].map(c => c.key));
+
+  // Class start positions, to place every notable near its class.
+  const pos = n => { const gr = tree.groups[n.group]; return gr ? [gr.x, gr.y] : null; };
+  const starts = [];
+  for (const n of values(tree.nodes)) {
+    let names = [];
+    if (n.classesStart) names = values(n.classesStart);
+    else if (n.classStartIndex !== undefined) names = [classList[n.classStartIndex]?.name].filter(Boolean);
+    const keys = names.map(s => s.toLowerCase()).filter(k => knownKeys.has(k));
+    const p = pos(n);
+    if (keys.length && p) starts.push({ p, keys });
+  }
+
+  for (const n of values(tree.nodes)) {
+    if (typeof n.name !== "string" || !(n.isNotable || n.isKeystone)) continue;
+    const stats = values(n.stats).filter(s => typeof s === "string");
+    let classes = [];
+    if (n.ascendancyName) {
+      const k = ascToClass[n.ascendancyName];
+      if (!k) continue;                       // league-only bloodlines etc.
+      const own = ascNodes[`${game}|${ascTitle[n.ascendancyName]}`] ||= [];
+      if (!own.includes(n.name)) own.push(n.name);
+      classes = [k];
+    } else if (n.unlockConstraint && ascToClass[n.unlockConstraint.ascendancy]) {      // Oracle's hidden tree
+      const own = ascHidden[`${game}|${ascTitle[n.unlockConstraint.ascendancy]}`] ||= [];
+      if (!own.includes(n.name)) own.push(n.name);
+      classes = [ascToClass[n.unlockConstraint.ascendancy]];
+    } else if (n.isNotable) {
+      const p = pos(n);
+      if (p && starts.length) {
+        let best = null, bd = Infinity;
+        for (const s of starts) { const d = Math.hypot(s.p[0] - p[0], s.p[1] - p[1]); if (d < bd) { bd = d; best = s; } }
+        classes = best.keys;
+      }
+    }
+    add(n.isKeystone ? "keystone" : "notable", game, n.name, {
+      classes,
+      themes: themesOfText(n.name + " " + stats.join(" ")),
+      effects: [[2, stats.join(" ")]],
+      desc: statSummary(stats)
+    });
+  }
+}
+
+/* ---------- quotes: class voice lines and unique flavour text ---------- */
+// "Lumberin' oaf!" -> "Lumberin' oaf"; "Moon-mad beast!" -> "Moon mad beast"
+// NOAUDIO is a marker in the voice files, not part of the line
+// <i>{word} is italics; DNT ("do not translate") marks a line the game never uses
+const quoteText = s => /\bDNT\b/.test(s) ? "" : plain(decode(String(s).replace(/<[a-z]+>\{([^}]*)\}/gi, "$1").replace(/<\/?i>/gi, "").replace(/\bNOAUDIO\b/g, " "))).replace(/[\u2018\u2019]/g, "'").replace(/[-\u2013\u2014]/g, " ")
+  .replace(/[^A-Za-z' ]/g, " ").replace(/(^|\s)'+|'+(?=\s|$)(?<![a-z]in')/g, "$1").replace(/\s+/g, " ").trim();
+/* The long speeches, a sentence at a time: "You tarried too long, dear sister." Only whole sentences of three words or more that are about something:
+   somebody by name, or a word with a theme. "What it did" and "or burn it to the ground" stay out. */
+const TALK = /\b(?:DNT|UNUSED)\b/;
+const sentencesOf = text => TALK.test(text) ? [] : String(text).replace(/<continue>/g, " ").replace(/<[a-z]+>\{([^}]*)\}/gi, "$1").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").split(/(?<=[.!?…])["”]?\s+/).map(s => s.trim())
+  .filter(s => /^[A-Z][^"“”*:;\[\]()0-9]*[a-z'’][.!?]$/.test(s) && !/\.\.|…/.test(s) && s.split(" ").length > 2);
+const isLong = text => text.replace(/<[^>]*>/g, "").replace(/[^A-Za-z]/g, "").length > 23;
+const aboutIt = s => themesOfText(s).length > 0 || (s.match(/[A-Z][a-z]{2,}/g) || []).some(w => NAMES.has(w));
+if (has("repoe2-voice.json")) {
+  // Every class line is kept, even plain ones ("It's empty."): players know their class's lines.
+  for (const v of await readJson("repoe2-voice.json")) {
+    if (!(v.events || []).length) continue;      // somebody else talking to that class: Renly to the Warrior
+    const text = quoteText(v.text);
+    const classes = v.characters.map(c => c.toLowerCase());
+    const said = { classes, desc: v.characters.map(c => c + " line").join(", ") };
+    add("quote", 2, text, said);
+    if (isLong(v.text)) for (const s of sentencesOf(v.text)) if (aboutIt(s)) add("quote", 2, quoteText(s), said);
+  }
+}
+// PoE1's classes (node tools/fetch-poedb.mjs voice 1). Most of what they say is long, so every sentence that fits is kept as well
+if (has("poedb1-voice.json")) for (const v of await readJson("poedb1-voice.json")) {
+  const said = { classes: v.characters.map(c => c.toLowerCase()), desc: v.characters.map(c => c + " line").join(", ") };
+  add("quote", 1, quoteText(v.text), said);
+  if (isLong(v.text)) for (const s of sentencesOf(v.text)) add("quote", 1, quoteText(s), said);
+}
+/* Tangmazu speaks as The Raven in PoE2 and as a Strange Voice in PoE1. What he says to you while you play is short and stands alone, so every whole
+   sentence is kept, whatever it is about, and some that end a longer one ("Maybe next time, try not dying") */
+const TAUNTER = /^(?:The Raven|Strange Voice)$/, TAUNT_THIN = /^(?:Yet it is|Perhaps you|He's always|What a strange|If |Do you finally|Prepare to be|Neither can|Without it|Your mind$|You rise$|So easily|I meant her|For what|That will soon|That's all it took|You left$|With enough|And |But |Then |In my realm$|Such dizzying)/i, TAUNT_ENDS = /^(?:try not dying|ugly little rat|only a true coward|you will die alone|double the danger|double the fun|you will lose|thick as cloth|waiting for you|we'll see how your story ends|your mind fractures|agent of (?:chaos|anarchy))$/i;
+const tauntsOf = text => {
+  const t = String(text).replace(/<continue>/g, " ").replace(/<[a-z]+>\{([^}]*)\}/gi, "$1").replace(/<[^>]*>/g, "").replace(/[\u2018\u2019]/g, "'"), cut = (re, ok) => t.split(re).map(s => s.replace(/^[\s".!?-]+|[\s".!?,-]+$/g, "")).filter(s => /\s/.test(s) && !/["\u201c\u201d]/.test(s) && ok(s));
+  return [...cut(/(?<=[.!?])\s+|\.\.\.|\u2026|\r?\n/, s => /^[A-Z]/.test(s) && !TAUNT_THIN.test(s) && !/[,;:]/.test(s)), ...cut(/[.!?\u2026]+|,\s+(?:my\s+)?|\s+[-\u2013\u2014]\s+/, s => TAUNT_ENDS.test(s))].filter(s => s.replace(/[^A-Za-z]/g, "").length <= 23);
+};
+// NPC lines from both games ("Kill me!" - Piety). Every line that fits as a name is kept.
+for (const game of [1, 2]) {
+  const f = `repoe${game}-npc.json`;
+  if (!has(f)) continue;
+  for (const v of await readJson(f)) {
+    const text = quoteText(v.text);
+    const who = v.npcs.map(n => plain(decode(n)).replace(/[|,]/g, "").trim()).filter(Boolean);
+    if (!who.length) continue;
+    const taunts = who.some(n => TAUNTER.test(n)), said = { themes: taunts ? [...new Set(["@delirium", "madness", ...(isLong(v.text) ? [] : themesOfText(text))])] : themesOfText(who.join(" ")), desc: who.slice(0, 2).map(n => n + " line").join(", ") };
+    add("quote", game, text, said);
+    if (taunts) for (const s of tauntsOf(v.text)) add("quote", game, quoteText(s), { ...said, themes: [...new Set(["@delirium", "madness", ...themesOfText(s)])] });
+    else if (isLong(v.text)) for (const s of sentencesOf(v.text)) if (aboutIt(s)) add("quote", game, quoteText(s), said);
+  }
+}
+/* A line or a clause of a flavour text that says something by itself: "Cloaked in blood", "In a blaze of glory". Not one that hangs on what came before
+   ("and full of dread") or stops halfway ("She walked upon the") */
+const HANGS = /(?:^|\s)(?:the|a|an|and|or|but|of|to|in|on|at|for|from|by|with|is|are|was|were|be|been|his|her|their|my|your|our|its|that|which|who|as|if|than|when|while|not|no|so|then|into|upon|has|have|had|will|would|could|can|may|must|shall|i|he|she|we|they|you|it|this|these|those|did|do|does|where|what|how|very|such|every|each|through|before|after|until|like|only|never|still|even|more|most|one another)$/i;
+const HANGING = /^(?:of|than|that|which|who|whom|whose|as|is|are|was|were|and|or|nor|has|have|had|been|be|did|though|because|it'?s|either|rather|so|yet|then|if|when|while|but|where|until|would|could|should|will|can|to|it|he|she|they|since|although|even|for|with|this|one|no|not|from|by|at|like|seeing|in (?:that|this|it|my|truth))\b/i;
+const clausesOf = lines => {
+  const all = lines.join(" "), out = new Set();
+  for (const p of [...lines, ...all.split(/(?<=[.!?,;:])\s+|\s*(?:\.\.\.|…|—|–| - )\s*/)]) {
+    const s = p.replace(/[\u2018\u2019]/g, "'").replace(/["\u201c\u201d]/g, "").replace(/^[\s,.;:!?'-]+|[\s,.;:'!?-]+$/g, "").trim(), w = s.split(/\s+/);
+    if (w.length < 2 || w.length === 2 && /^(?:an?|the|in|on|my|your|his|her|our|their|two|without|before|among)$/i.test(w[0]) && !/^into/i.test(s) || /[^A-Za-z' ,-]/.test(s) || HANGS.test(s) || HANGING.test(s) || !aboutIt(s)) continue;
+    out.add(s);
+  }
+  return out;
+};
+const ORIGIN_THEMES = { ezomyte: "ezomyte", kalguuran: "kalguur", vaal: "vaal", karui: "karui", maraketh: "maraketh" };
+for (const game of [1, 2]) {
+  const f = `pob${game}-FlavourText.lua`;
+  if (!has(f)) continue;
+  for (const item of values(await readLua(f))) {
+    const lines = values(item.text).map(String);
+    if (!item.name || !lines.length) continue;
+    // Who the text is about: "origin" in PoE2, and peoples or factions named in the text itself.
+    const body = lines.filter(l => !/^\s*[-\u2013\u2014]/.test(l)).join(" ");
+    const themes = themesOfText(lines.join(" ")).filter(t => FACTIONS.includes(t));
+    const o = ORIGIN_THEMES[String(item.origin || "").toLowerCase()];
+    if (o) themes.push(o);
+    add("unique", game, item.name, { themes });
+    for (const sentence of body.split(/(?<=[.!?])\s+/)) {
+      const text = quoteText(sentence);
+      add("quote", game, text, { themes, desc: "From " + plain(decode(item.name)) });
+    }
+    for (const s of clausesOf(lines.filter(l => !/^\s*[-\u2013\u2014]/.test(l)))) add("quote", game, quoteText(s), { themes, desc: "From " + plain(decode(item.name)) });
+  }
+}
+
+/* The PoE2 atlas passives (node tools/fetch-poedb.mjs atlas 2). Those of Delirium are things the voice says to you, so they are lines */
+const ATLAS_HOME = { Delirium: "delirium", Breach: "dream", Abyss: "abyss", Incursion: "vaal" };
+for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "utf8"))) {
+  if (/ (?:Chance|Quantity)$|^(?:Increased Tribute|Reduced Destabilization)$/.test(r.name)) continue;
+  const themes = [...new Set([...themesOfText(r.name), ...(ATLAS_HOME[r.tree] ? ["@" + ATLAS_HOME[r.tree]] : [])])];
+  if (r.tree === "Delirium" && /[.!?]/.test(r.name)) { if (quoteText(r.name).replace(/[^A-Za-z]/g, "").length <= 23) add("quote", "2", quoteText(r.name), { themes, desc: "From the Delirium atlas passives" }); }
+  else add("mechanic", "2", r.name.replace(/[.!?]+$/, ""), { themes, desc: "Atlas passive" });
+}
+
+/* ---------- write ---------- */
+for (const [kind, name, { effects, game }] of effectsOf) {
+  const e = entries.get(kind + "|" + plain(decode(name)).trim().toLowerCase());
+  if (e) addEffects(e, effects);
+  if (e && game) for (const [, text] of effects) for (const c of conceptsOfText(text)) ((e.by ||= {})[game] ||= new Set()).add(c);
+}
+// A unique in both games keeps what only one of them does to that game: Mageblood is about flasks in PoE1 only
+const MINOR = { "Mageblood flask": 1 };      // PoE2's has a line on flask recovery, but its legacies are what it is about
+const onlyIn = (e, c) => (MINOR[e.name + " " + c] ? ":" + MINOR[e.name + " " + c] : e.games.size === 2 && e.by && e.by[1] && e.by[2] && e.by[1].has(c) !== e.by[2].has(c) && !conceptsOfText(e.name).includes(c) ? ":" + (e.by[1].has(c) ? 1 : 2) : "");
+for (const e of entries.values()) if (e.links.has("talisman")) { const k = talismanIs([...e.games].map(String).includes("1") ? "1" : "2"); e.links.set(k, Math.max(e.links.get(k) || 0, e.links.get("talisman") - 0.5)); }
+// The rarer a concept, the more it says about a thing: keep its four most telling
+const seenIn = {};
+for (const e of entries.values()) for (const c of e.links.keys()) seenIn[c] = (seenIn[c] || 0) + 1;
+const telling = e => [...e.links].sort((a, b) => b[1] - a[1] || seenIn[a[0]] - seenIn[b[0]]).slice(0, 4).map(([c]) => c);
+const clean = s => s.replace(/[|[\]{}<>`$\\]/g, "").trim();
+const sections = new Map();
+for (const cat of ORDER) {
+  const list = [...entries.values()].filter(e => e.cat === cat).sort((a, b) => a.name.localeCompare(b.name));
+  if (!list.length) continue;
+  const lines = [];
+  sections.set(cat, lines);
+  for (const e of list) {
+    const game = e.games.size === 2 ? "b" : [...e.games][0];
+    const cls = e.classes.size ? ` [${[...e.classes].sort().join(",")}]` : "";
+    const th = e.themes.size ? ` {${[...e.themes].sort().join(",")}}` : "";
+    const desc = e.desc.length ? ` | ${clean(e.desc.join(", "))}` : "";
+    const links = ["skill", "support", "unique", "notable", "keystone", "prefix", "suffix"].includes(cat) ? telling(e) : [];
+    lines.push(`${game} ${e.raw}${cls}${th}${links.length ? ` <${links.map(c => c + onlyIn(e, c)).join(",")}>` : ""}${desc}`);
+  }
+}
+
+// tools/data-additions.txt goes over the downloaded data: new lines, better ones and ones to leave out
+const keyOf = l => l.split(/ (?=[\[{<|])/)[0];      // game and name
+const ordered = new Map();
+let section = null;
+for (const l of (await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8")).split(/\r?\n/)) {
+  if (!l || l.startsWith("//")) continue;
+  if (l.startsWith("# ")) { const cat = l.slice(2); section = { lines: sections.get(cat) || [], extra: [] }; section.at = new Map(section.lines.map((x, i) => [keyOf(x), i])); ordered.set(cat, section); continue; }
+  if (l.startsWith("- ")) { const i = section.at.get(l.slice(2)); if (i !== undefined) section.lines[i] = null; continue; }
+  const i = section.at.get(keyOf(l));
+  if (i === undefined) section.extra.push(l); else section.lines[i] = l;
+}
+for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { lines, extra: [] });
+const lines = [], counts = {};
+for (const [cat, s] of ordered) {
+  const all = s.lines.filter(Boolean).concat(s.extra);
+  counts[cat] = all.length;
+  lines.push("", `# ${cat}`, ...all);
+}
+
+// A download that went wrong should not empty the site
+const before = existsSync(join(ROOT, "js", "data.game.js")) ? ((await readFile(join(ROOT, "js", "data.game.js"), "utf8")).split("\nwindow.")[0].split("\n").length) : 0;
+if (lines.length < before * 0.98 && !process.argv.includes("--force")) throw new Error(`This would shrink js/data.game.js from ${before} to ${lines.length} lines. Use --force if that is intended.`);
+await writeFile(join(ROOT, "js", "data.game.js"), `/* GENERATED by tools/build-data.mjs from community game data.
+ * Do not edit by hand: add or fix entries in js/data.js, which wins over this file, or in tools/data-additions.txt. */
+window.NOE_GAME_DATA = \`${lines.join("\n")}
+\`;
+window.NOE_DROPS = ${JSON.stringify(drops)};
+window.NOE_DROPS_IN = ${JSON.stringify(dropsIn)};
+`);
+await writeFile(join(ROOT, "js", "classes.game.js"), `/* GENERATED by tools/build-data.mjs from the Path of Building passive trees. */
+window.NOE_GAME_CLASSES = ${JSON.stringify(gameClasses, null, 1)};
+window.NOE_ASC_NODES = ${JSON.stringify(ascNodes)};
+window.NOE_ASC_HIDDEN = ${JSON.stringify(ascHidden)};      // on the tree, but only one ascendancy can see them
+`);
+console.log(counts, "total", Object.values(counts).reduce((a, b) => a + b, 0));
+console.log("classes", Object.fromEntries(Object.entries(gameClasses).map(([g, l]) => [g, l.map(c => c.name).join(" ")])));
+
+await import("./build-links.mjs");      // the links between things go at the end of the same file

@@ -1,0 +1,13 @@
+# Downloaded game files: tools/fetch-*.mjs gets them again
+tools/raw/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+# Built by tools/build-site.mjs
+dist/
+.wrangler/
+# Built by tools/build-generator.mjs from src/generator/
+js/generator.js
+js/*.tmp
