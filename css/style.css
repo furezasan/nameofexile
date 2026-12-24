@@ -385,7 +385,8 @@ footer { --edge: 21px; }      /* from the window to the inside of the panels abo
 .foot a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 /* credits.html */
-.name.small { --size: clamp(28px, 3.6vw, 42px); }
+.headline { margin: 12px 0 0; font: 500 clamp(28px, 3.6vw, 42px)/1.1 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+.headline em { font-weight: 400; color: var(--gold); }
 .credits section { padding: 28px var(--pad); border-top: 1px solid var(--line-soft); }      /* edge to edge, like the rows of the filters */
 .credits section:last-child { padding-bottom: var(--pad); }
 .credits h2 { margin: 0 0 16px; }
