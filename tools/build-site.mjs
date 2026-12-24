@@ -7,7 +7,7 @@ import { strip } from "./strip.mjs";
 
 const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root);
-const SITE = ["index.html", "404.html", "css", "js", "img", "fonts"];
+const SITE = ["index.html", "404.html", "credits.html", "css", "js", "img", "fonts"];
 
 buildGenerator();
 await rm(dist, { recursive: true, force: true });

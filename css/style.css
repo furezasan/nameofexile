@@ -372,6 +372,19 @@ footer { text-align: center; }
   margin: 0; padding: 28px 20px; border-top: 1px solid var(--line-soft);
   color: var(--muted); font-size: 13px; text-wrap: balance;
 }
+.disclaimer a { color: inherit; display: block; width: fit-content; margin: 12px auto 0; }
+.disclaimer a:hover { color: var(--text); }
+
+/* credits.html */
+.credits { display: grid; gap: 32px; padding: 30px var(--pad) var(--pad); border-top: 1px solid var(--line-soft); }
+.credits h2 { margin: 0 0 6px; }
+.credits ul { list-style: none; margin: 0; padding: 0; }
+.credits li { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.credits li:first-child { border-top: 0; }
+.credits li span { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.credits a:not(.btn) { color: var(--gold-bright); text-underline-offset: 3px; }
+.credits a:not(.btn):hover { color: var(--text); }
+.credits a:focus-visible, .disclaimer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 .coffee:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .toast {

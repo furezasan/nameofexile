@@ -38,6 +38,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/shared/` | Patterns and word lists |
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
+| `credits.html` | Credits and data sources |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
 
@@ -51,7 +52,7 @@ Bad names, wrong game info and missing words are the most useful things to repor
 
 ## Credits
 
-Game data comes from Path of Building, RePoE, poedb.tw, poe2db.tw and the community wikis. The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
+Game data comes from [PoEDB](https://poedb.tw), [PoE2DB](https://poe2db.tw), Path of Building for [PoE1](https://github.com/PathOfBuildingCommunity/PathOfBuilding) and [PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), [RePoE](https://github.com/repoe-fork/repoe), Grinding Gear Games' [atlas tree export](https://github.com/grindinggear/atlastree-export) and the community wikis. The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
 
 This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names and its text belong to Grinding Gear Games.
 
