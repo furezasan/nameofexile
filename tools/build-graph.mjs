@@ -206,12 +206,12 @@ for (const row of readFileSync(new URL("league-folk.tsv", import.meta.url), "utf
   const [name, g, folk] = row.split("\t"); for (const w of folk.split("; ")) { const n = exact(w, ["god", "boss", "faction"]); if (!n) throw new Error("no " + w); link(n, exact(name, ["league"]), IN, "appears in", "is where you meet", g); }
 }
 
-// What each unique is made on: Headhunter is a Leather Belt
+// The base type of each unique: Headhunter is a Leather Belt
 const BASE = 17, baseless = [];
 const plainer = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), made = (u, on, g) => {
   const name = plainer(on).replace(/ \(Tier \d+\)$/, ""); let b = exact(name, ["base"]);
   if (!b) { const e = entries.find(e => e.cat === "base" && e.name === name); nodes.push(b = { name, cat: "base", game: g, own: !e }); call(name, b); if (!e) baseless.push(name); } else if (b.game !== g) b.game = "b";
-  link(u, b, BASE, "is made on", "is the base of", g);
+  link(u, b, BASE, "has the base type", "is the base type of", g);
 };
 for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for (const u of row.slice(i + 1).split(",")) made(exact(u.replace(/\u00b8/g, ","), ["unique"]), row.slice(2, i), row[0]); }
 // Flasks, jewels, maps and prizes: from the list of uniques. A unique the generator writes without its dots (Mjolner) is the same one
