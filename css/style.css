@@ -130,10 +130,11 @@ main { flex: 1; padding-bottom: 33px; }
 .hint button:is(:hover, :focus) { background: var(--accent); color: var(--ink); }
 .hint button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .hint [role="tooltip"] {
-  position: absolute; z-index: 5; top: calc(100% + 10px); right: 0; width: 250px; padding: 12px 14px;
+  position: absolute; z-index: 5; top: calc(100% + 10px); right: 0; width: max-content; max-width: calc(100vw - 2 * var(--pad) - 20px); padding: 12px 16px; text-wrap: balance;
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 14px/1.45 var(--sans);
   visibility: hidden; opacity: 0; transition: opacity 0.15s;
 }
+.hint .whole { white-space: nowrap; }
 .hint button:is(:hover, :focus) + [role="tooltip"] { visibility: visible; opacity: 1; }
 
 .corrupt-tag { color: var(--red); border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
