@@ -308,7 +308,7 @@ b Tornado Shot [ranger]
 1 Bloodseeker [ranger]
 2 Bones of @Ullr [ranger]
 1 Bottled Faith [templar]
-1 Brass Dome [marauder]
+1 The Brass Dome [marauder]
 1 Carcass Jack
 1 Cherrubim's Maleficence
 2 Choir of the Storm [sorceress]

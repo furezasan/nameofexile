@@ -312,3 +312,31 @@ Zarka	member	Ardura	2	2	Shambrin	Zarka holds all the wisdom and knowledge of the
 Risu	foe	Jamanra	2	2	Risu	I can show you where it is, if you will use it to stop Jamanra before it is too late.
 Hyrri	ally	Kaom	b	2	*Ancestral Arbalest	"Hyrri's arrows broke tavukai, but also sealed Kaom's victory.
 Azak	foe	Orok	2	2	Servi	The Azak and the Orok tribes been fightin' almost as long as the Vaal been gone.
+Dreamer	is	Chayula, Who Dreamt	2	2	The Dreamer	The Keepers know me as the Benevolent Dreamer. The enemy knows me as the One Who Dreamt.
+Acolyte of Chayula	servant	Dreamer	2	2	The Dreamer	Before you leave, Acolyte – a simple question... Do you accept the path before you? Do you embrace all that I have given you?
+Acolyte of Chayula	risen	Archon of Chayula	2	2	The Dreamer	Rise, Archon... wage war against the enemy.
+Monk	claimed as a son	Dreamer	2	2	The Dreamer	Rise, my son.
+Dreamer	foe	Xesht	2	2	The Dreamer	Depose their hivemind. Kill... Xesht.
+Ailith	doubter	Dreamer	2	2	Ailith	The Dreamer is not truthful. At least... not wholly.
+Dreamer	brother	Xoph	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Xoph	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Dreamer	brother	Esh	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Esh	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Dreamer	brother	Tul	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Tul	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Dreamer	brother	Uul-Netol	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Uul-Netol	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
+Archon of Chayula	servant	Dreamer	2	2	The Dreamer	My archon... has succeeded.
+Kulemak	claimant	Lich	2	2	Kulemak	Claim her... this lich is already mine...
+Lich	ascends	Abyssal Lich	2	2	Kulemak	You enter... my Well of Souls... Lich-born woman... prove to me... you are worthy of Darkness...
+Abyssal Lich	servant	Kulemak	2	2	Abyssal Lich passive	Steward of Kulemak
+Vessel of Kulemak	vessel	Kulemak	2	2	Kulemak	My vessel... bring me their soul...
+Vandroth, Blackblooded Enslaver	servant	Kulemak	2	2	Kulemak	Defile them... Blackblooded swine...
+Tecrod	member	Abyssals	2	2	Doryani	An Abyssal!
+Kulemak	leader	Abyssals	b	1	Varashta	Kulemak himself once gazed directly at me, but led his army past.
+Varashta	foe	Kulemak	1	1	Varashta	I would have given my life to leap out and slit his rotting throat... but he'd have just risen from another body.
+Solerai	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.
+Lundara	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.
+Maraketh	foe	Abyssals	2	2	Sorceress	It was against the Abyssals that our culture was forged.
+Toryal	foe	Abyssals	1	1	*Khatal's Weeping	We fought the Abyssals, too. That's the part they leave out.
+Amanamu	tempter	Saresh, of the Weeping Black	1	1	Saresh, The Weeping Black	I should have taken Amanamu's offer...
