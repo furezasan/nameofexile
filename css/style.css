@@ -354,26 +354,30 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 }
 .history-list .saved-item .red { color: var(--red); }
 
-/* ---------- the closing band: who made it, the coffee button, then the disclaimer ---------- */
-footer { text-align: center; }
-.support {
-  display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 60px 20px;
-  border-top: 1px solid var(--line-soft);
+/* ---------- the foot of the page: headed columns that share the width, then the disclaimer ---------- */
+footer { border-top: 1px solid var(--line-soft); }
+.foot {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px;
+  max-width: 1160px; margin: 0 auto; padding: 48px calc(21px + var(--pad)) 40px;
 }
-.kicker { font: 400 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+/* Two columns only: split where the panels above are split */
+@media (min-width: 861px) {
+  .foot:has(> :nth-child(2):last-child) { grid-template-columns: 11fr 10fr; gap: 0; padding-inline: 21px; }
+  .foot:has(> :nth-child(2):last-child) > * { padding-inline: var(--pad); }
+}
+.foot h2 { margin: 0 0 16px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.foot li a { color: var(--text); text-decoration: none; }
+.foot li a:hover, .foot li a[aria-current] { color: var(--gold-bright); }
 .coffee {
-  display: flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 10px;
   border: 1px solid rgba(226, 189, 116, 0.6); border-radius: 12px; padding: 14px 27px; color: var(--gold-bright);
   font-size: 16px; font-weight: 600; text-decoration: none;
   transition: background 0.15s;
 }
 .coffee:hover { background: rgba(226, 189, 116, 0.13); }
-.disclaimer {
-  margin: 0; padding: 28px 20px; border-top: 1px solid var(--line-soft);
-  color: var(--muted); font-size: 13px; text-wrap: balance;
-}
-.disclaimer a { color: inherit; display: block; width: fit-content; margin: 12px auto 0; }
-.disclaimer a:hover { color: var(--text); }
+.disclaimer { margin: 0; padding: 0 20px 32px; text-align: center; color: var(--muted); font-size: 13px; text-wrap: balance; }
+.foot a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 /* credits.html */
 .credits { display: grid; gap: 32px; padding: 30px var(--pad) var(--pad); border-top: 1px solid var(--line-soft); }
@@ -385,8 +389,7 @@ footer { text-align: center; }
 .credits a:not(.btn) { color: var(--gold-bright); text-underline-offset: 3px; }
 .credits li span a:not(.btn) { color: inherit; }
 .credits a:not(.btn):hover, .credits li span a:hover { color: var(--text); }
-.credits a:focus-visible, .disclaimer a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
-.coffee:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.credits a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
@@ -409,6 +412,7 @@ footer { text-align: center; }
   :root { --pad: 18px; }
   .top, main { padding-inline: 10px; }
   .top { padding-inline: 18px; }
+  .foot { padding: 36px calc(11px + var(--pad)) 32px; }
   .keys { display: none; }
   .title { padding-block: 13px 16px; }
   .pane, .row { padding-block: 20px; }
