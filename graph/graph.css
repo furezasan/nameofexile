@@ -34,6 +34,8 @@
 .stage:not(.whole) .key { display: none; }
 .zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
 .zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+#motion { display: inline-flex; align-items: center; gap: 8px; }
+:is(#motion, .told .does) .ic { width: 16px; height: 16px; }
 .zoom button:hover { border-color: var(--gold); }
 .zoom button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .big { margin: 0; font: 500 24px/1.2 var(--serif); }
@@ -52,11 +54,11 @@
 .told { overflow-y: auto; padding: 26px 28px; background: var(--panel); border-left: 1px solid var(--line-soft); overscroll-behavior: contain; scrollbar-color: var(--line) transparent; }
 
 /* one name and what is around it */
-.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.stage path { fill: none; stroke: var(--c); stroke-width: 1.4; opacity: 0.5; transition: opacity 0.15s, stroke-width 0.15s; }
-.stage path.ours { stroke-dasharray: 3 6; opacity: 0.35; }
-.stage:has(.near:is(:hover, :focus-visible)) path { opacity: 0.16; }
-.stage path.on { opacity: 1 !important; stroke-width: 2.4; }
+.scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene path { fill: none; stroke: var(--c); stroke-width: 1.4; opacity: 0.5; transition: opacity 0.15s, stroke-width 0.15s; }
+.scene path.ours { stroke-dasharray: 3 6; opacity: 0.35; }
+.scene:has(.near:is(:hover, :focus-visible)) path { opacity: 0.16; }
+.scene path.on { opacity: 1 !important; stroke-width: 2.4; }
 .near { all: unset; box-sizing: border-box; position: absolute; transform: translateY(-50%); cursor: pointer; padding: 5px 0; }
 .near.left { text-align: right; }
 .near::before { content: ""; position: absolute; top: 50%; left: -23px; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--c); transform: scale(var(--d, 1)); }
@@ -83,7 +85,7 @@
 .told h2 { margin: 30px 0 4px; }
 .told .does { display: flex; flex-wrap: wrap; gap: 8px; }
 .told .does + p { margin: 16px 0 0; }
-.told .does :is(a, button) { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.told .does :is(a, button) { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
 .told .does :is(a, button):hover { border-color: var(--gold); }
 .told :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .about { color: var(--muted); font-size: 14px; }
@@ -137,7 +139,7 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
 @media (max-width: 1000px) {
   .board { display: block; height: auto; overflow: visible; }
   .stage { border-radius: 19px 19px 0 0; }
-  .stage :is(svg, .near, .side) { display: none; }
+  .scene :is(svg, .near, .side) { display: none; }
   .back { top: 14px; right: 14px; bottom: auto; height: 36px; padding: 0 11px; font-size: 13px; }
   .stage:not(.whole) .map { touch-action: pan-y; }
   .stage.close { height: 52vh; min-height: 330px; }

@@ -99,7 +99,11 @@
     for (let i = 0; out.length < fit; i++) for (const g of by) if (g[i] && out.length < fit) out.push(g[i]);
     return list.filter(o => out.includes(o));
   }
-  const tools = n => `<div class="does"><button type="button" data-share>Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
+  // The link is the generator's own icon; another path is a road that forks
+  const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, LINK = icon('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>');
+  const OTHER = icon('<circle cx="4.5" cy="12" r="2"/><path d="M6.5 12c5.5 0 4-6.5 9.5-6.5h4.5M17.5 2.5l3 3-3 3M6.5 12c5.5 0 4 6.5 9.5 6.5h4.5M17.5 15.5l3 3-3 3"/>');
+  const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
+  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
   const passed = (x, n) => { for (; x; x = x.back) if (x.n === n) return true; return false; };      // never the same name twice
@@ -138,7 +142,7 @@
     $("scene").innerHTML = steps
       ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map((o, i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No connection found</h1><p>${game ? "Not in this game alone. Try Both." : "We haven't found a line in the game that connects them yet."}</p></div></div>`;
-    $("told").innerHTML = `<div class="does"><button type="button" data-share>Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">Another Path</button>` : ""}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
+    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">${OTHER}Another Path</button>` : ""}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
     document.title = `${a.short} to ${b.short}: Name Graph`; $("scene").querySelector(".thread").scrollTop = 0; if (again) $("told").querySelector("[data-next]")?.focus();
     return steps ? [a, ...steps.map(o => o.to)] : [a, b];
   }
@@ -174,7 +178,7 @@
 
   // The system's wish for less motion holds until you choose for yourself here
   let moves = !matchMedia("(prefers-reduced-motion: reduce)").matches; try { const m = localStorage.getItem("noe-graph-motion"); if (m) moves = m === "on"; } catch {}
-  const sayMotion = () => { $("motion").textContent = moves ? "Motion On" : "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
+  const sayMotion = () => { $("motion").innerHTML = moves ? MOVING + "Motion On" : STILL + "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
   const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; draw(); };      // the regions open like flowers
   $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion();
 

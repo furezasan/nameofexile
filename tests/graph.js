@@ -13,6 +13,8 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
 }
 const has = (a, how, b) => D.links.some(l => D.nodes[l[0]][0] === a && l[3] === how && D.nodes[l[1]][0] === b);
 for (const [a, how, b] of [["The Shaper", "is fought in", "The Shaper's Realm"], ["Diamora, Song of Death", "is fought in", "Singing Caverns"], ["Lioneye's Watch", "is in", "Act 1, Path of Exile"], ["The Ardura Caravan", "is in", "Act 2, Path of Exile 2"], ["The Caged Brute", "is a quest in", "Act 1, Path of Exile"], ["The Caged Brute", "names", "Brutus, Lord Incarcerator"], ["Treacherous Ground", "is a quest in", "Act 1, Path of Exile 2"]]) if (!has(a, how, b)) bad.push(a + " " + how + " " + b);
+// The foot of every page has the same four links, each with its icon
+for (const f of ["index.html", "credits.html", "graph/index.html"]) { const n = (readFileSync(join(root, f), "utf8").match(/<li><a [^>]*><svg class="ic[^]*?<\/svg>(Explore The Name Graph|Credits And Data Sources|Report A Problem|Source Code)<\/a>/g) || []).length; if (n !== 4) bad.push(f + " has " + n + " links with icons"); }
 // Every other name in our data can be looked up: none missing, none there twice
 require(join(root, "graph/rest.js")); const R = window.NOE_REST, more = R.groups.flatMap(([c, g, l]) => l.split("|").map(n => [n, c, g])), total = D.nodes.length + more.length, low = s => s.replace(/^The /, "").toLowerCase();
 require(join(root, "graph/talk.js")); for (const [i, l] of Object.entries(window.NOE_TALK)) for (const [w, by, text, g] of l) if (+i >= total || w >= total || !by || !text || ![1, 2].includes(g) || /[<>{}]|\bDNT\b/.test(text)) bad.push("untidy talk of " + (D.nodes[i] || i)[0]);
