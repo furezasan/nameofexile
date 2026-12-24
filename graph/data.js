@@ -1293,7 +1293,7 @@ window.NOE_GRAPH = {"places":[[482,[["Act 1","Cold, dank and reeking of infectio
 [2758,[["Came out in early access, version 0.1.0",""]]],
 [2762,[["Came out in early access, version 0.1.0",""]]],
 [263,[["Also called Tekaru, the Strange Voice and The Raven",""]]]],"cats":[["Unique","#c9763a",0,"unique"],
-["League","#1414e6",0,"league"],
+["League","#7878ff",0,"league"],
 ["Expansion","#b788d8",0,"expansion"],
 ["Key","#9aa3ad",0,"mechitem"],
 ["Character","#d65a5a",1,"boss"],

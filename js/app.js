@@ -100,7 +100,7 @@
   function esc(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-  const catColor = cat => `var(--c-${cat}, var(--gold))`, textColor = cat => `var(--t-${cat}, ${catColor(cat)})`;
+  const catColor = cat => `var(--c-${cat}, var(--gold))`;
 
   let toastTimer;
   function toast(msg) {
@@ -485,7 +485,7 @@
     const ONE = { notable: "Notable", boss: "Character", god: "God", ailment: "Debuff", base: "Base" };      // the search list's "Boss & NPC" is about many
     const KIND = (c, n) => (/^(?:Strength|Dexterity|Intelligence)$/.test(n) ? "Attribute" : ONE[c]) || (c === "socket" ? (/^Tattoo|Rune|Idol|Core|Talisman|Tattoo/.test(n) ? "" : "Rune") : CATS[c] || c), named = p => {
       const e = gen.byId.get(p.source.id), kind = p.source.cat === "class" ? (e && !e.isBaseClass ? "Ascendancy" : "Class") : e && catOf(e) === CATS.meta ? CATS.meta : e && e.kind || KIND(p.source.cat, p.source.name);
-      return graphLink(e, p.source.name) + (kind && !p.source.name.toLowerCase().endsWith(kind.toLowerCase()) ? ` <span class="kind" style="color:${textColor(p.source.cat)}">${esc(kind)}</span>` : "");
+      return graphLink(e, p.source.name) + (kind && !p.source.name.toLowerCase().endsWith(kind.toLowerCase()) ? ` <span class="kind" style="color:${catColor(p.source.cat)}">${esc(kind)}</span>` : "");
     };
     // Oracle is in the game, Dusk for an Oracle is our idea: "from" is for words the thing itself has, "inspired by" for the rest
     const flat = w => w.toLowerCase().replace(/[^a-z]/g, ""), inGame = (p, e) => {

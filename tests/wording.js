@@ -2,7 +2,7 @@
 const { readFileSync } = require("node:fs"), { join } = require("node:path"), g = require("./load.js"), bad = new Map(), T0 = Date.now(), SHOW = process.argv[2] === "show";
 const app = readFileSync(join(__dirname, "../js/app.js"), "utf8"), cut = (a, b) => { const i = app.indexOf(a), j = app.indexOf(b, i); if (i < 0 || j < 0) throw new Error("js/app.js no longer has " + (i < 0 ? a : b)); return app.slice(i, j); };
 // The part of the page that words them, by itself, with the page's own helpers around it
-const rowsOf = new Function("gen", "state", "window", "r", `const CATS = window.NOE_CATEGORIES, CLASSES = window.NOE_GAME_CLASSES, gameNow = () => state.game, esc = s => String(s), textColor = () => "", catColor = () => "", setupNow = () => ({ ...state, chips: [] });
+const rowsOf = new Function("gen", "state", "window", "r", `const CATS = window.NOE_CATEGORIES, CLASSES = window.NOE_GAME_CLASSES, gameNow = () => state.game, esc = s => String(s), catColor = () => "", setupNow = () => ({ ...state, chips: [] });
   const catOf = e => e.desc === "Player term" ? CATS.meta : e.kind || CATS[e.cat] || e.cat, entryFor = id => gen.byId.get(id); let out = null; const renderRows = l => { out = l; };
   ${cut("  function lineCredit(e) {", "\n  function renderName() {")}
   ${cut("    const kw = s =>", "\n  }\n")}
