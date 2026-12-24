@@ -19,6 +19,6 @@ function names(edit) {
 }
 const a = names(x => x), b = names(strip), off = (x, y) => x.filter((l, i) => l !== y[i]).length;
 if (off(a, b)) bad.push(off(a, b) + " differ, such as " + a.find((l, i) => l !== b[i]).slice(0, 80));
-for (const f of ["app"]) { const s = strip(read(f)); new Function(s); if (strip(s) !== s) bad.push(f + " changes when done twice"); }
+for (const f of ["app", "../lore/lore"]) { const s = strip(read(f)); new Function(s); if (strip(s) !== s) bad.push(f + " changes when done twice"); }
 if (new Set(a).size < 800) bad.push("only " + new Set(a).size + " kinds");
 console.log((bad.length ? "bad " + bad.join("; ") : "ok") + " " + a.length + " names and corruptions, the same with and without comments");

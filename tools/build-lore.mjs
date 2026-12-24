@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { layOut } from "./lore-map.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
 import { buildGenerator } from "./build-generator.mjs";
 
@@ -128,5 +129,6 @@ const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = n
 // What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
 const pick = n => (n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+data.map = layOut(data.nodes, data.links, i => data.cats[data.nodes[i][1]][3] === "class");
 writeFileSync(new URL("lore/data.js", root), "// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_LORE_MAP = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
-console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, noText, noLine, notInOurNames: missing.join(", ") });
+console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, notInOurNames: missing.join(", ") });

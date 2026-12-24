@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lore Threads: Name of Exile</title>
-  <meta name="description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how any two of them are joined.">
+  <meta name="description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how they are joined.">
   <meta name="theme-color" content="#0b0c10">
-  <meta name="robots" content="noindex">  <!-- until the page is linked from the site -->
+  <link rel="canonical" href="https://nameofexile.com/lore/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nameofexile.com/lore/">
+  <meta property="og:title" content="Lore Threads: Name of Exile">
+  <meta property="og:description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how they are joined.">
   <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +31,7 @@
     <form class="ask" id="ask" autocomplete="off">
       <div class="find"><label class="label" for="from">Explore</label><input id="from" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" placeholder="A person, god, place or item" spellcheck="false"><div class="hits" id="fromList" role="listbox" aria-label="Names"></div></div>
       <div class="find"><label class="label" for="to">Trace to</label><input id="to" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" placeholder="Another name" spellcheck="false"><div class="hits" id="toList" role="listbox" aria-label="Names"></div></div>
-      <button type="button" class="btn" id="luck">Surprise Me</button>
+      <div class="more"><button type="button" class="btn" data-go="">Map</button><button type="button" class="btn" id="luck">Surprise Me</button></div>
     </form>
 
     <section class="board">
@@ -37,7 +41,22 @@
   </main>
 
   <footer>
-    <p class="disclaimer">Fan-made and not affiliated with or endorsed by Grinding Gear Games. The lines and flavour text are theirs. <a href="../credits">Credits And Data Sources</a></p>
+    <!-- One column per heading. A new link is one more <li>; a new column is one more <nav> or <div>: they share the width by themselves -->
+    <div class="foot">
+      <div>
+        <h2 class="label">Found this useful?</h2>
+        <a class="coffee" href="https://buymeacoffee.com/furezasan" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h11A1.5 1.5 0 0 1 17 6v9a4.5 4.5 0 0 1-4.5 4.5h-5A4.5 4.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5zM17 7.5h1.5A2.5 2.5 0 0 1 21 10v2a2.5 2.5 0 0 1-2.5 2.5H17"/></svg>Buy Me A Coffee</a>
+      </div>
+      <nav aria-label="About">
+        <h2 class="label">About</h2>
+        <ul>
+          <li><a href="./" aria-current="page">Explore The Game Lore</a></li>
+          <li><a href="../credits">Credits And Data Sources</a></li>
+          <li hidden><a href="https://github.com/furezasan/nameofexile/issues/new/choose" target="_blank" rel="noopener">Report A Problem</a></li>      <!-- shown once the repository is public -->
+        </ul>
+      </nav>
+    </div>
+    <p class="disclaimer">Fan-made and not affiliated with or endorsed by Grinding Gear Games.</p>
   </footer>
 
   <div id="toast" class="toast" role="status"></div>

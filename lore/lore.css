@@ -10,6 +10,21 @@
 .find input::placeholder { color: var(--muted); }
 .find input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .ask .btn { height: 48px; }
+.more { display: flex; gap: 8px; }
+
+/* the map: every name a dot, the big ones readable, more of them the closer you look */
+.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.map.over { cursor: pointer; }
+.map.drag { cursor: grabbing; }
+.map:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 19px 0 0 19px; }
+.zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
+.zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.zoom button:hover { border-color: var(--gold); }
+.zoom button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.told .big { margin: 0; font: 500 24px/1.2 var(--serif); }
+.told .names { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.told .names button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; }
+.told .names button:hover { border-color: var(--gold); }
 .hits { position: absolute; z-index: 6; top: calc(100% + 6px); left: 0; right: 0; overflow: hidden; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
 .hits:empty { display: none; }
 .hits div { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 16px; cursor: pointer; }
@@ -37,7 +52,9 @@
 .near :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near:hover b { color: var(--gold-bright); }
 .near:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-.me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 260px; padding: 30px 12px; text-align: center; background: radial-gradient(closest-side, var(--panel-deep) 60%, transparent); }
+.me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 260px; padding: 30px 12px; text-align: center; }
+/* a round shade for the lines to fade into, whatever the length of the name */
+.me::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 400px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--panel-deep) 25%, color-mix(in srgb, var(--panel-deep) 85%, transparent) 45%, color-mix(in srgb, var(--panel-deep) 45%, transparent) 68%, color-mix(in srgb, var(--panel-deep) 13%, transparent) 86%, transparent); }
 .me h1 { margin: 10px 0 0; font: 500 38px/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .me p { margin: 8px 0 0; color: var(--muted); font: italic 400 16px/1.3 var(--serif); }
 .me .label { color: var(--c); }
@@ -82,9 +99,10 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 .none h1 { margin: 0; font: 500 28px/1.15 var(--serif); }
 .none p { color: var(--muted); }
 
-.lore footer { width: 100%; max-width: 1440px; margin: 0 auto; }
-.lore .disclaimer { border-top: 0; max-width: none; padding-top: 22px; }
-.disclaimer a { color: inherit; text-underline-offset: 3px; }
+/* the footer of every page, as wide as this one */
+.lore .foot { max-width: 1440px; }
+.lore .disclaimer { max-width: calc(1440px - 2 * (var(--edge) + var(--pad))); }
+.lore footer { margin-top: 44px; }
 
 /* Phones and narrow windows: the name on top, the list below it does the work of the picture */
 @media (max-width: 1000px) {
@@ -92,12 +110,15 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
   .stage { border-radius: 19px 19px 0 0; }
   .stage :is(svg, .near, .side) { display: none; }
   .me { position: static; transform: none; width: auto; padding: 34px 20px 30px; }
+  .me::before { display: none; }
   .trail { position: static; justify-content: center; padding: 0 20px 22px; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
   .thread { position: static; }
+  .stage.whole { height: 62vh; min-height: 360px; }
 }
 @media (max-width: 640px) {
   .ask { grid-template-columns: minmax(0, 1fr); }
+  .more .btn { flex: 1; }
   .lore .tabs button { padding-inline: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .near, .thread > *, .step { animation: none; } }

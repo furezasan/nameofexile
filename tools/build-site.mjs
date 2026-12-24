@@ -7,7 +7,7 @@ import { strip } from "./strip.mjs";
 
 const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root);
-const SITE = ["index.html", "404.html", "credits.html", "css", "js", "img", "fonts"];
+const SITE = ["index.html", "404.html", "credits.html", "lore", "css", "js", "img", "fonts"];
 
 buildGenerator();
 await rm(dist, { recursive: true, force: true });
@@ -18,4 +18,5 @@ for (const f of await readdir(js)) {
   if (!f.endsWith(".js")) { await rm(new URL(f, js)); continue; }      // nothing half written
   if (f !== "data.game.js") await writeFile(new URL(f, js), strip(await readFile(new URL(f, js), "utf8")));      // the long list is data only
 }
+await writeFile(new URL("lore/lore.js", dist), strip(await readFile(new URL("lore/lore.js", dist), "utf8")));
 console.log("Site files copied to " + fileURLToPath(dist));
