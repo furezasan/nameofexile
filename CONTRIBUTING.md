@@ -64,3 +64,5 @@ node tests/run.mjs --twice
 - Avoid lookbehind in regular expressions (`(?<=` and `(?<!`), because older Safari versions can't load them.
 
 GitHub runs the same tests on every pull request.
+
+By contributing, you agree that your work is shared under the project's [MIT licence](LICENSE).

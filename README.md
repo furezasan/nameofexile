@@ -54,3 +54,7 @@ Bad names, wrong game info and missing words are the most useful things to repor
 Game data comes from Path of Building, RePoE, poedb.tw, poe2db.tw and the community wikis. The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
 
 This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names and its text belong to Grinding Gear Games.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). That doesn't cover the game's names, text and data, which belong to Grinding Gear Games, or the fonts, which have their own licence in `fonts/`.
