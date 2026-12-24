@@ -30,6 +30,7 @@ const TESTS = {
   brute: [3, null],
   priority: [4, null],
   passives: [1, t => /^ok /.test(t)],
+  quests: [1, t => /^ok /.test(t)],
   uniques: [1, t => /^ok /.test(t)],
   phrases: [1, t => /^ok /.test(t)],
   triples: [1, t => /^ok /.test(t)],

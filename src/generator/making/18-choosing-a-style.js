@@ -30,6 +30,7 @@
       farm:       [   6,     6,     7,      0,       2,       2,     3],     // DelveFarmer, FarmerKitava
       loot:       [   5,     5,     6,      0,       2,       2,     3],     // DelvingForFossils, GrindingForDivs, BreachedWhale
       goal:       [   5,     5,     5,      0,     2.5,     2.5,     4],     // MirrorGoals, AboutToHit, GodTierDrops
+      quest:      [   4,     0,     5,      0,     2.5,     2.5,     4],     // NoLoveForOldDivs, DearKitava, AnEndToMercy: the shape of a quest's name, about something else
       vow:        [  16,    16,    14,      0,       0,       0,     0],     // TheKingsBurntBride, KindledByTheMists: somebody, and what is between you
       flavour:    [   4,     4,     5,      0,       0,       0,     0],     // its own flavour text
       story:      [ 1.5,   1.5,   1.5,      0,     0.5,     0.6,   0.8],     // what happened to it
@@ -84,6 +85,7 @@
       farm: { tries: 3, tune: c => (c.e && ["unique", "card", "currency"].includes(c.e.cat) ? 0.4 : fewer(c)), make: farmTale },
       loot: { tries: 3, tune: c => (c.e && ["unique", "card", "currency"].includes(c.e.cat) ? 0.5 : fewer(c)), make: lootTale },
       goal: { tries: 3, tune: c => fewer(c), make: goalTale },
+      quest: { tries: 5, tune: c => (c.e && c.e.cat === "quest" ? 3 : 1), make: questTale },
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
       flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 4 : 7) : tauntsFor(c.e, c.game).length < 9 ? 4 : 1.6) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
       story: { tune: loud, make: c => storyName(c.game, c.recent, c.e) },

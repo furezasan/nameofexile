@@ -754,16 +754,6 @@ b Large Strongbox | Strongbox
 2 The Sanguar
 2 The Bloodbound
 2 The Twilight Order
-2 Runeseeker | Quest
-2 Dear Veronica | Quest
-2 The Rat Eater | Quest
-2 Pleasure and Pain | Quest
-2 Eternal Servants | Quest
-2 Blood Beneath the Tombs | Quest
-2 Restoring the Supply | Quest
-2 Saving the Sekhema | Quest
-2 Saving the Thaumaturge | Quest
-2 Saving the Chieftain | Quest
 1 Vivid Memories | Atlas passive
 1 Ancient Writings | Atlas passive
 1 Outside Entities | Atlas passive

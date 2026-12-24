@@ -260,7 +260,7 @@
     }
     /* The list under a name leaves no word out: a person or place that came with the pattern (TheMavenSentAtlas) gets its own row,
        and the words of the pattern itself show as one: RetiredGoodHonourhome is "Retired Good {place}" */
-    const PATTERN_SAID = { class: "class", boss: "who", god: "who", monster: "creature", beast: "creature", place: "place", league: "league", expansion: "expansion", skill: "skill", support: "gem", unique: "item", base: "item", currency: "currency", mechitem: "item", card: "card", notable: "passive", keystone: "keystone", ailment: "ailment", own: "your word", quote: "line" };
+    const PATTERN_SAID = { class: "class", boss: "who", god: "who", monster: "creature", beast: "creature", place: "place", league: "league", expansion: "expansion", skill: "skill", support: "gem", unique: "item", base: "item", currency: "currency", mechitem: "item", card: "card", quest: "quest", notable: "passive", keystone: "keystone", ailment: "ailment", own: "your word", quote: "line" };
     const patternSaid = s => { const e = s && s.cat === "ailment" && byId.get(s.id); return e && e.kind ? e.kind.toLowerCase() : PATTERN_SAID[(s || {}).cat] || "word"; };      // Onslaught is a buff
     const PATTERN_SMALL = /^(?:The|An?|Of|In|On|To|And|Or|But|My|Your|Me|I|Is|It|Its|For|With|No|Not|At|By|Be|Was|Are|Am|So|As|If|We|You|He|She|This|That|From|His|Her|Our|Us)$/, PATTERN_NONE = /^(?:remix|quote|mix-overlap|told-(?:line|lines|voice|state|rest|remade|reshaped|together))$/;
     let whoIs = null;

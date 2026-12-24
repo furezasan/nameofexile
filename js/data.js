@@ -59,6 +59,7 @@ window.NOE_CATEGORIES = {
   keystone: "Keystone",
   god: "God & Pantheon",
   place: "Place",
+  quest: "Quest",
   class: "Class",
   mechanic: "Mechanic",
   beast: "Beast",
@@ -1442,6 +1443,150 @@ b @Sarn
 b ^Vaal
 2 Waystone
 b @Wraeclast
+# quest
+1 Enemy at the Gate | Act 1 quest
+1 Mercy Mission | Act 1 quest
+1 Breaking -Some Eggs | Act 1 quest
+1 A Dirty Job | Act 1 quest
+1 The Caged Brute | Act 1 quest
+1 The Marooned Mariner | Act 1 quest
+1 The Siren's Cadence | Act 1 quest
+1 The Way Forward | Act 1 and Act 2 quest
+1 The Lord's Labyrinth | Act 1 to Act 10 quest
+1 The Spirit Flame | Act 1 quest
+1 Through Sacred Ground | Act 2 quest
+1 Intruders in Black | Act 2 quest
+1 Sharp and Cruel | Act 2 quest
+1 The Root of the Problem | Act 2 quest
+1 -Deal with the Bandits | Act 2 quest
+1 The Bandit Lord @Kraityn | Act 2 quest
+1 The Bandit Lord @Alira | Act 2 quest
+1 The Bandit Lord @Oak | Act 2 quest
+1 Lost in Love | Act 3 quest
+1 Victario's Secrets | Act 3 quest
+1 The Gemling Queen | Act 3 quest
+1 Fiery Dust | Act 3 quest
+1 Sever the Right Hand | Act 3 quest
+1 A Fixture of Fate | Act 3 quest
+1 A Swig of Hope | Act 3 quest
+1 Piety's Pets | Act 3 quest
+1 The Eternal Nightmare | Act 4 quest
+1 Breaking the Seal | Act 4 quest
+1 The King of Fury | Act 4 quest
+1 The King of Desire | Act 4 quest
+1 @Corpus @Malachus | Act 4 quest
+1 An Indomitable Spirit | Act 4 quest
+1 -Return to @Oriath | Act 4 and Act 5 quest
+1 The Key to Freedom | Act 5 quest
+1 In Service to Science | Act 5 quest
+1 Death to Purity | Act 5 quest
+1 The King's Feast | Act 5 quest
+1 The Ravenous God | Act 5 quest
+1 Kitava's Torments | Act 5 quest
+1 Essence of @Umbra | Act 6 quest
+1 Fallen from Grace | Act 6 quest
+1 Bestel's Epic | Act 6 quest
+1 The Puppet Mistress | Act 6 quest
+1 The Cloven One | Act 6 quest
+1 The Master of a Million Faces | Act 7 quest
+1 Essence of the Artist | Act 7 quest
+1 Web of Secrets | Act 7 quest
+1 The Mother of Spiders | Act 7 quest
+1 The Silver Locket | Act 7 quest
+1 Kishara's Star | Act 7 quest
+1 Lighting the Way | Act 7 quest
+1 In Memory of @Greust | Act 7 quest
+1 Queen of Despair | Act 7 quest
+1 Essence of the Hag | Act 8 quest
+1 Lunar Eclipse | Act 8 quest
+1 Solar Eclipse | Act 8 quest
+1 Reflection of Terror | Act 8 quest
+1 Love is Dead | Act 8 quest
+1 The Gemling Legion | Act 8 quest
+1 Recurring Nightmare | Act 9 quest
+1 The Ruler of @Highgate | Act 9 quest
+1 @Fastis @Fortuna | Act 9 quest
+1 Queen of the Sands | Act 9 quest
+1 Safe Passage | Act 10 quest
+1 Death and Rebirth | Act 10 quest
+1 An End to Hunger | Act 10 and Epilogue quest
+1 No Love for Old Ghosts | Act 10 quest
+1 Map to @Tsoatha | Act 10 quest
+1 Vilenta's Vengeance | Act 10 quest
+1 -Toward the Future | Act 10 quest
+2 -Reaching @Clearfell | Act 1 quest
+2 Treacherous Ground | Act 1 quest
+2 Secrets in the Dark | Act 1 quest
+2 The Mysterious Shade | Act 1 quest
+2 Finding the Forge | Act 1 quest
+2 The Lost Lute | Act 1 quest
+2 Sorrow -Among Stones | Act 1 quest
+2 Ominous Altars | Act 1 quest
+2 The Trail of Corruption | Act 1 and Act 2 quest
+2 The Mad Wolf of @Ogham | Act 1 quest
+2 The Hunt Begins | Act 1 quest
+2 Blank Runes | Act 1 quest
+2 Cracks in the Earth | Act 1 quest
+2 Ancient Beacons | Act 1 to Act 3 quest
+2 A Call to Arms | Act 1 to Act 5 quest
+2 Forged in Blood | Act 1 quest
+2 Prospero's Offer | Act 1 quest
+2 Earning Passage | Act 2 quest
+2 The City of Seven Waters | Act 2 quest
+2 A Theft of Ivory | Act 2 quest
+2 A Crown of Stone | Act 2 quest
+2 The Forgotten Prisoner | Act 2 quest
+2 -Back in the Bottle | Act 2 quest
+2 Tradition's Toll | Act 2 quest
+2 Ancient Vows | Act 2 quest
+2 Ascent to Power | Act 2 quest
+2 Desert Omens | Act 2 quest
+2 Ash and Bone | Act 2 quest
+2 Taming the Serpents | Act 2 quest
+2 -What -Lies Sealed | Act 2 quest
+2 Legacy of the Vaal | Act 3 quest
+2 The Slithering Dead | Act 3 quest
+2 Treasures of @Utzaal | Act 3 quest
+2 Tribal Vengeance | Act 3 quest
+2 Savage Wilds | Act 3 quest
+2 Blood Offerings | Act 3 quest
+2 Leading the Lost | Act 3 quest
+2 Blood -Among the Filth | Act 3 quest
+2 The Search | Act 4 quest
+2 Land of the Kin | Act 4 quest
+2 Utopia | Act 4 quest
+2 Tribal Medicine | Act 4 quest
+2 Dark Mists | Act 4 quest
+2 -Greater Blank Runes | Act 4 quest
+2 Tawhoa's Test | Act 4 quest
+2 Tasalio's Test | Act 4 quest
+2 Ngamahu's Test | Act 4 quest
+2 Siren Pearl | Act 4 quest
+2 Hostile Takeover | Act 4 quest
+2 Tidal Omens | Act 4 quest
+2 March of the Kinfolk | Act 4 quest
+2 The Way of War | Act 4 quest
+2 Blood -Behind Bars | Act 4 quest
+2 The Siege of @Oriath | Act 5 quest
+2 Infiltrating @Oriath | Act 5 quest
+2 Pinned -Down | Act 5 quest
+2 The Blighted | Act 5 quest
+2 Gemling Orders | Act 5 quest
+2 The Edge of Oblivion | Act 6 quest
+2 The Runeseeker | Act 1 to Act 4 quest
+2 -Dear @Veronica | Act 5 quest
+2 The Rat Eater | Act 5 quest
+2 Pleasure and Pain | Act 5 quest
+2 Eternal Servants | Act 5 quest
+2 Blood -Beneath the Tombs | Act 5 quest
+2 Restoring the Supply | Act 5 quest
+2 Saving the Sekhema | Act 6 quest
+2 Saving the Thaumaturge | Act 6 quest
+2 Saving the Chieftain | Act 6 quest
+2 Grim Portents | Act 1 quest
+2 Grave Tidings | Act 1 quest
+2 Blood in the Water | Act 4 quest
+
 # mechanic
 b Loot Filter | Player term
 b Respec | Player term
@@ -1536,9 +1681,6 @@ b Father of War {karui,war} | Tukohama's title
 2 Transcendent Progress
 2 Royal Prerogative
 2 Bloodrite Vestments
-2 Grim Portents
-2 Grave Tidings
-2 Blood in the Water
 2 Shadow Over Ogham
 2 Sands of Ruin
 2 Death in the Ranges

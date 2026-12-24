@@ -353,7 +353,7 @@
 
     // Remix a real multi-word name: swap one word for a lore word that fits ("King in the Mists" -> KingInTheAshes).
     const SMALL = new Set(["of", "the", "a", "an", "in", "and", "to", "at", "for", "on", "by", "me", "my", "you", "i"]);
-    const REMIX_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "place", "league", "expansion", "keystone", "notable", "skill", "quote", "god"]);
+    const REMIX_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "quest", "place", "league", "expansion", "keystone", "notable", "skill", "quote", "god"]);
     function remixName(pool, chips, buildSeed, game, recent) {
       const fromChips = chips.filter(t => t.src && REMIX_CATS.has(t.src.cat) && /\s/.test(t.src.name) && t.src.name !== "Curse of the Allflame");   // its one telling word has to stay
       const cands = fromChips.length ? fromChips.map(t => t.src) : null;

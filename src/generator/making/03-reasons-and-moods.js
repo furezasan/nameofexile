@@ -43,7 +43,7 @@
       const forms = of ? ["{x}Of{y}", "{x}Of{y}", "The{x}Of{y}"] : adj ? ["{x}{y}", "The{x}{y}"] : ["{x}{y}", "{x}{y}", "{y}Of{x}", "The{x}{y}"];
       return joinTwo(pick(forms), "x", a, e, "y", b, twinOf(e), recent, "told-echo");
     }
-    const HIDE_MORE = 0.12, MOOD_MUCH = { boss: 1.5, god: 1.4, league: 2.2, build: 2.4, meta: 1.4, place: 1.5, card: 1.6, mechanic: 1.5, base: 1.5, mechitem: 1.3, keystone: 1.3, notable: 1.3 };      // those that must keep their name need it more
+    const HIDE_MORE = 0.12, MOOD_MUCH = { boss: 1.5, god: 1.4, league: 2.2, build: 2.4, meta: 1.4, place: 1.5, card: 1.6, quest: 1.6, mechanic: 1.5, base: 1.5, mechitem: 1.3, keystone: 1.3, notable: 1.3 };      // those that must keep their name need it more
     const HUE_ONE = ["{x}{a}", "The{x}{a}", "{x}{a}"], HUE_TWO = ["{x}{n}", "{x}{n}", "The{x}{n}"], HUE_OF = ["{n}Of{o}", "{n}And{o}", "{n}Before{o}", "The{n}Knew{o}", "Beneath{n}And{o}"];
     const HUE_JOKES = ["Too{x}For{a}", "Slightly{x}{a}", "{x}{n}Andy", "My{n}Is{x}", "Mildly{x}{n}", "{x}{a}Moment", "{x}{n}Enjoyer"];
     // By its mods alone, or with its name: CrimsonNewt, BurningBond, SalamanderAndPulse

@@ -172,6 +172,49 @@
       const name = (front ? front.said : "") + f.replace("{x}", x);
       return RUDE.test(name) ? null : madeOf(name, "goal", null, [...(front ? [{ word: front.w, source: front.from }] : []), ...(x ? [{ word: x, source: of ? { id: of.id, name: of.name, cat: of.cat } : null }] : [{ word: f, source: null }])], c);
     }
+    /* The shape of a quest's name, about something else: Dear Veronica -> DearKitava, No Love for Old Ghosts -> NoLoveForOldDivs.
+       form | the quest | what fits: who, place, thing, many (several of them) | s: not in Epic */
+    const QUEST_FORMS = ("Dear{x}|Dear Veronica|who|s;{x}sTest|Tawhoa's Test|who;{x}sOffer|Prospero's Offer|who;{x}sEpic|Bestel's Epic|who|s;{x}sVengeance|Vilenta's Vengeance|who;{x}sTorments|Kitava's Torments|who;{x}sPets|Piety's Pets|who|s;{x}sSecrets|Victario's Secrets|who;InMemoryOf{x}|In Memory of Greust|who thing;" +
+      "ReturnTo{x}|Return to Oriath|place;Reaching{x}|Reaching Clearfell|place;Infiltrating{x}|Infiltrating Oriath|place;SiegeOf{x}|The Siege of Oriath|place;MapTo{x}|Map to Tsoatha|place;RulerOf{x}|The Ruler of Highgate|place;TreasuresOf{x}|Treasures of Utzaal|place;MadWolfOf{x}|The Mad Wolf of Ogham|place;" +
+      "AnEndTo{x}|An End to Hunger|thing place;DeathTo{x}|Death to Purity|thing who place;LostIn{x}|Lost in Love|thing place;FallenFrom{x}|Fallen from Grace|thing;ReflectionOf{x}|Reflection of Terror|thing;WayOf{x}|The Way of War|thing;ATheftOf{x}|A Theft of Ivory|thing many;ACrownOf{x}|A Crown of Stone|thing;" +
+      "ASwigOf{x}|A Swig of Hope|thing|s;TrailOf{x}|The Trail of Corruption|thing;ForgedIn{x}|Forged in Blood|thing;AscentTo{x}|Ascent to Power|thing;InServiceTo{x}|In Service to Science|thing who;EdgeOf{x}|The Edge of Oblivion|thing;QueenOf{x}|Queen of Despair|thing;Recurring{x}|Recurring Nightmare|thing;{x}IsDead|Love is Dead|thing who|s;" +
+      "NoLoveForOld{x}|No Love for Old Ghosts|many;BreakingSome{x}|Breaking Some Eggs|many|s;WebOf{x}|Web of Secrets|many;MotherOf{x}|The Mother of Spiders|many;AMillion{x}|The Master of a Million Faces|many;TamingThe{x}|Taming the Serpents|many;DealWithThe{x}|Deal with the Bandits|many|s;MarchOfThe{x}|March of the Kinfolk|many;BloodAmong{x}|Blood Among the Filth|many").split(";").map(r => { const [form, quest, fits, silly] = r.split("|"); return { form, quest, fits: fits.split(" "), silly: !!silly }; });
+    const questAt = new Map(); for (const e of entries) if (e.cat === "quest") questAt.set(e.name, e);
+    // Unasked: the words of the game in Epic and Mixed, what players go on about in Silly
+    const QUEST_LORE = { thing: ("Ash Blood Bone Flame Ice Frost Thunder Lightning Venom Poison Shadow Darkness Death War Ruin Decay Rot Dust Sand Salt Iron Steel Gold Silver Glass Ivory Amber Smoke Fog Mist Rain Snow Rime Night Dawn Dusk Winter Silence Sorrow Grief Mercy Wrath Hunger Love Hope Faith Fear Terror Madness Lunacy Power " +
+      "Wisdom Virtue Sin Purity Corruption Chaos Time Fate Memory Glory Honour Justice Vengeance Betrayal Envy Greed Pride Lust Sleep Moss Rust Flesh Sacrifice Oblivion Eternity Tar Bile Light Fire Stone Misery Ambition").split(" "),
+      many: "Skulls Ghosts Gods Kings Crowns Thorns Wolves Crows Ravens Spiders Serpents Bones Embers Ashes Blades Chains Graves Candles Lies Secrets Oaths Sins Souls Shadows Storms Stars Tombs Relics Idols Thieves Widows Saints Heretics Beasts Rhoas Monkeys Witches Queens Tyrants Traitors Pilgrims Moths Vultures Mirrors".split(" ") };
+    const QUEST_WORDS = { thing: "Sleep Loot Desync Lag Homework Gold Trade Crafting Rng Gambling Sanity Mirrors Juice Grinding".split(" "), many: "Divs Maps Flasks Chests Barrels Crabs Rhoas Goats Nerfs Portals Totems Minions Currencies Waystones Tinks".split(" ") };
+    function questTale(c) {
+      const e = c.e; if (c.picks && !e || e && (curClass && e.cat !== "quest" || ["meta", "build", "quote", "class", "league", "expansion", "mtx", "prefix", "suffix"].includes(e.cat))) return null;
+      const own = e && e.cat === "quest", me = curClass ? classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game) : null;
+      if (own && Math.random() < 0.05) return madeOf(camel(e.name), "quest", null, [{ word: camel(e.name), source: { id: e.id, name: e.name, cat: e.cat } }], c);      // word for word, once in a long while
+      const forms = QUEST_FORMS.filter(f => (c.tone !== "epic" || !f.silly) && (!own || f.quest === e.name) && questAt.has(f.quest)); if (!forms.length) return null;
+      let x, src = null, kind;
+      if (e && !own) {
+        const w = wantedNoun(e); if (!w || isAdjective(w.w)) return null;
+        x = w.w; src = { id: e.id, name: e.name, cat: e.cat };
+        kind = e.cat === "place" ? "place" : ["boss", "god"].includes(e.cat) || e.cat !== "unique" && (w.name || THEMES.NAMES.has(x)) ? "who" : isPlural(x) || ["monster", "beast", "currency", "mechitem", "socket"].includes(e.cat) ? "many" : "thing";
+        if (e.cat === "own") kind = "who";      // as typed
+        if (kind === "place" && !THEMES.NAMES.has(x) && /[ ]/.test(e.name)) x = "The" + x;      // ReturnToTheDocks
+      } else {
+        const fits = pick(pick(forms).fits); kind = fits;
+        if (me && (fits === "who" || !own)) { const p = knitClass(c), l = fits === "who" ? null : p.n.filter(o => QUEST_LORE.thing.includes(o.w)), o = l && l.length ? pick(l) : null; kind = o ? "thing" : "who"; x = o ? o.w : me.full; src = o ? sourceOf(p.src(o.w)) : { id: me.id, name: me.name, cat: me.cat }; if (!src) return null; }
+        else if (me) return null;      // the class has to show
+        else if (fits === "who" || fits === "place") {
+          const l = entries.filter(o => (fits === "who" ? ["boss", "god"].includes(o.cat) : o.cat === "place") && !o.hidden && !o.extra && (o.game === "b" || o.game === c.game)), o = pick(l), w = o && mixNoun(o); if (!w || !THEMES.NAMES.has(w.w) && !(fits === "who" ? w.name : !/ /.test(o.name))) return null;
+          x = w.w; src = { id: o.id, name: o.name, cat: o.cat };
+        } else if (c.tone === "silly" && Math.random() < 0.6) x = pick(QUEST_WORDS[fits]);
+        else x = pick(QUEST_LORE[fits]);
+      }
+      if (kind === "many" && src && !isPlural(x)) x = plural(x);
+      if (kind === "thing" && isPlural(x)) kind = "many";
+      const l = forms.filter(f => f.fits.includes(kind) && f.form.length - 3 + x.length <= MAX_LEN && !(/^\{x\}s/.test(f.form) && /s$/i.test(x) && e && e.cat === "own")); if (!l.length) return null;
+      const f = pick(l), q = questAt.get(f.quest), frame = f.form.replace("{x}", "").replace(/^s(?=[A-Z])/, "");
+      if (f.quest.split(/[ ']/).some(w => w.length > 3 && sameSaid(w, x)) && Math.random() < 0.97) return null;      // that is the quest itself
+      const name = f.form.startsWith("{x}s") ? ownerForm(x) + frame : f.form.replace("{x}", x), parts = [{ word: frame, source: { id: q.id, name: q.name, cat: q.cat } }, { word: x.replace(/^The(?=[A-Z])/, ""), source: src }];
+      return RUDE.test(name) ? null : madeOf(name, "quest", null, f.form.startsWith("{x}") ? parts.reverse() : parts, c);
+    }
     // Rite of Restoration by the short form players use for one of its words: RiteResto, RiteOfResto, or run together, Restorite
     function clipTale(c) {
       const e = c.e, names = e ? e.name.split(/[\s-]+/) : [];
