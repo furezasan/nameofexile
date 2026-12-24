@@ -38,6 +38,12 @@ if (!g.heaps(g.entries.find(x => x.name === "Covens of Umbra").id, "1").some(h =
 // Every pick goes by the connections of the graph, and the rows under a name can say how: Perfidy, dropped by Kosis, appears in Delirium
 for (const [who, cat, v, to] of [["Kitava", "god", "1", "Hinekora"], ["Count Geonor", "boss", "2", "Oriana, the Fractured"], ["The Shaper", "boss", "1", "Starforge"]]) { const e = g.entries.find(x => x.name.startsWith(who) && x.cat === cat && (x.game === "b" || x.game === v)), h = g.heaps(e.id, v).find(h => h.d <= 2 && h.names.includes(to)); if (!h) bad.push(who + " is not tied to " + to); }
 { const d = g.entries.find(x => x.name === "Delirium" && x.cat === "league"), p = g.entries.find(x => x.name === "Perfidy"), way = g.wayTo(p.id, [d.id], "2"); if (!way || way.length !== 3 || way.slice(1).some((to, i) => !g.trace(way[i], [to], "2"))) bad.push("no way from Perfidy to Delirium"); }
+// Nearly every pick has something to stand beside, and a boss has places. A change to the ranking once left essences and runegrafts with nothing
+{
+  const alone = { all: [0, 0] };
+  for (const cat of ["boss", "god", "unique", "skill", "currency", "notable", "place"]) { const l = g.entries.filter(x => x.cat === cat && !x.hidden), some = l.filter((x, i) => i % Math.ceil(l.length / 60) === 0); let none = 0; for (const x of some) if (!g.company(x.id, x.game === "b" ? "1" : x.game).length) none++; alone[cat] = Math.round(none / some.length * 100); }
+  delete alone.all; for (const c in alone) if (alone[c] > (c === "currency" || c === "place" ? 40 : 15)) bad.push(alone[c] + "% of " + c + " picks have nothing beside them"); out.push("alone " + JSON.stringify(alone));
+}
 // Nobody twice in one league: K'Tash, Hateful in Death and K'Tash, the Hate Shepherd. Different fights with one person are fine
 for (const row of require("node:fs").readFileSync(require("node:path").join(__dirname, "../tools/league-things.tsv"), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;

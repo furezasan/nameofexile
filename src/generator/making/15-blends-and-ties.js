@@ -407,7 +407,7 @@
       for (const row of ((typeof window !== "undefined" && window.NOE_HOMES) || "").split(";").filter(Boolean)) { const i = row.indexOf(":"), p = spots.get(row.slice(0, i)); if (p) for (const n of row.slice(i + 1).split(",")) { const m = foes.get(n); if (m) { keepIn(homeSeen, p.id, m); keepIn(homeSeen, m.id, p); } } }
       return homeSeen;
     }
-    function atlasTied(e, v) {
+    function atlasTied(e, v, all) {
       if (!contentSeen) contentSeen = new Map();
       if (!contentSeen.has(v)) {
         const ties = new Map(), CATS = ["league", "boss", "god", "place", "mechanic", "currency", "mechitem"], names = new Map(), add = (a, b, w) => { if (a && b && a !== b) keepIn(ties, a.id, [b, w]); };
@@ -422,13 +422,16 @@
         contentSeen.set(v, ties);
       }
       const l = contentSeen.get(v).get(e.id) || [], many = e.cat === "league" ? l.filter(([x]) => atlasIds.has(x.id)).length : 0;      // a league with three passives shows them as often as one with twelve
-      return shuffled(l).slice(0, 24).map(([x, w]) => [x, many && atlasIds.has(x.id) ? Math.max(w, 24 / many) : w]);
+      return (all ? l : shuffled(l).slice(0, 24)).map(([x, w]) => [x, many && atlasIds.has(x.id) ? Math.max(w, 24 / many) : w]);
     }
     function bondsOf(e, game) {
       const key = game + "|" + e.id;
       if (bondsSeen.has(key)) return bondsSeen.get(key);
       const out = [];
       for (const [x, , rel, weight] of nearRow(e, game, 60)) if (!["quote", "class", "mtx"].includes(x.cat)) { const ws = goodWords(x).filter(v => !e.full.toLowerCase().includes(v.w.toLowerCase())), o = ws[0] || companyWord(x); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) out.push({ rel, x, w: o.w, name: o.name, weight, ws }); }
+      // Little is tied to an essence or a runegraft: those most like it
+      const like = out.length >= 5 ? [] : siblings(e, game).slice(0, 12), rel = out.length >= 5 || !TABLES[e.cat] ? [] : groupsOf(e, game).filter(g => /^(?:related|mechanics|rewards|maker)$/.test(g.cell) && g.why && !g.people).map(g => (byName.get(g.why) || []).find(x => x !== e && !x.hidden && (x.game === "b" || x.game === game))).filter(Boolean);
+      for (const x of new Set([...rel, ...like])) if (!out.some(b => b.x === x)) { const o = goodWords(x).find(v => !e.full.toLowerCase().includes(v.w.toLowerCase())) || companyWord(x); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) out.push({ rel: "kin", x, w: o.w, name: o.name, weight: 0.05, ws: [o] }); }
       if (bondsSeen.size > 300) bondsSeen.clear();
       bondsSeen.set(key, out);
       return out;

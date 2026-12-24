@@ -46,12 +46,14 @@
       const names = [o.name, o.name.split(",")[0]], items = ["unique", "viscera", "base", "mechitem", "currency"], find = (n, cats) => (byName.get(n) || []).find(x => here(x) && cats.includes(x.cat)), WHO = ["boss", "god", "monster"];
       add("drops", [...new Set(names.flatMap(n => dropsOf.get(n) || []))].filter(n => !dropsElsewhere(o.name, n, game)).map(n => find(n, items)).filter(Boolean), "loot");
       if (!close) return out;
+      if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);      // makes the lists used here
+      add("story", bondedTo(o, game).filter(here));      // told in the stories, with no line in the graph yet
       add("drops", (dropFrom.get(o.name) || []).filter(w => !dropsElsewhere(w, o.name, game)).map(w => find(w, WHO) || find(w.split(",")[0], WHO)).filter(Boolean), "drops");
-      add("inIt", atlasTied(o, game).map(([x]) => x).filter(here), "content");
+      const atlas = atlasTied(o, game, true).filter(([x]) => here(x));
+      add("inIt", atlas.filter(([, w]) => w >= 2).map(([x]) => x), "content"); add("near", atlas.filter(([, w]) => w < 2).map(([x]) => x), "content");      // a passive about every strongbox is not as close as one that names it
       add("lives", (bossAt.get(o.id) || []).filter(here), o.cat === "place" ? "boss" : "area");
       if (game === "1") add("lives", (homeOf().get(o.id) || []).filter(here), o.cat === "place" ? "lives" : "home");
       if (o.cat === "unique") { add("base", (wornOn.get(game + "|" + o.name) || []).map(n => find(n, ["base"])).filter(Boolean), "worn"); add("mention", loreOf(o).map(t => t.P && whoIsHere(t.P, game)).filter(Boolean), "folk"); }
-      if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);      // makes the lists used here
       if (o.cat === "base") add("base", (madeOn.get(game + "|" + o.name) || []).map(n => find(n, ["unique"])).filter(Boolean), "made");
       if (o.cat === "notable" || o.cat === "keystone") add("near", (nextTo.get(game + "|" + o.name) || []).map(n => find(n, ["notable", "keystone"])).filter(Boolean), "near");
       if (o.cat === "skill" || o.cat === "support") {
@@ -69,7 +71,10 @@
         }
         for (const x of entries) if (x.cat === "quote" && here(x) && (folk.has(speakerOf(x)) || x.themes.some(t => t[0] === "@" && marks.includes(t)))) inIt.push(x);
         add("inIt", inIt, "content"); add("cameWith", cameWith); add("theme", theme);
-      } else add("theme", alike(o, game));
+      } else {      // much the same, or of the same people or league
+        const same = new Set(o.themes.filter(t => t[0] === "@" || t[0] === "#").flatMap(t => ((tagged.get(t) || []).length < 260 ? tagged.get(t) || [] : [])).filter(x => here(x) && x !== o && x.cat !== "league")), places = PERSON.has(o.cat) ? [...same].filter(x => x.cat === "place") : [];
+        add("theme", places, "area"); add("theme", [...new Set([...alike(o, game), ...same])]);
+      }
       return out;
     }
     const whoIsHere = (w, game) => entries.find(x => PERSON.has(x.cat) && !x.hidden && (x.game === "b" || x.game === game) && (x.name === w || x.name.replace(/^The /, "").split(/[ ,]/)[0] === w && !NAMESAKES.test(x.name)));
@@ -167,6 +172,11 @@
       "grandmother:grandmother of,grandchild of|uncle:uncle of,nephew or niece of|husband:husband of,married to|wife:wife of,married to|bride:bride of,married to|widow:widow of,married to|champion:champion of,championed by|founder:founded,founded by|destroyer:destroyed,destroyed by|usurper:overthrew,overthrown by|savior:saved,saved by|herald:herald of,heralded by|pet:pet of,owner of|" +
       "admirer:admires,admired by|suitor:suitor of,courted by|captain:captain of,captained by|ghost:haunts,haunted by|guardian:guards,guarded by|steed:steed of,rode|claimant:claims kinship with,claimed as kin by|foundling:claims as father,claimed as father by").split("|").map(r => [r.split(":")[0], r.split(":")[1].split(",")]));
     let bondPairs = null;
+    let bondedAt = null;
+    function bondedTo(e, game) {
+      if (!bondedAt) { bondSaid(e, e); bondedAt = new Map(); for (const [k, [, only]] of bondPairs) { const [a, b] = k.split("|"); keepIn(bondedAt, a, [byId.get(+b), only]); } }
+      return (bondedAt.get(String(e.id)) || []).filter(([x, only]) => x && (!only || String(only) === game)).map(([x]) => x);
+    }
     function bondSaid(e, p) {
       if (!bondPairs) {
         bondPairs = new Map(); const at = new Map(), put = (k, x) => { if (!at.has(k)) at.set(k, []); at.get(k).push(x.id); };

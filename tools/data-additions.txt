@@ -3,6 +3,26 @@
 // The order of the sections is the order in js/data.game.js.
 
 # mechanic
+1 Ore Deposit {forge,kalguur} | Settlers of Kalguur
+1 Lost Shipment {sea,wealth} | Settlers of Kalguur
+1 Crimson Iron Ore {forge,blood} | Settlers of Kalguur
+1 Bismuth Ore {forge,kalguur} | Settlers of Kalguur
+1 Orichalcum Ore {forge,kalguur} | Settlers of Kalguur
+1 Petrified Amber Ore {forge,nature} | Settlers of Kalguur
+1 Verisium Ore {forge,kalguur} | Settlers of Kalguur
+1 Smelted Bars {forge,wealth} | Settlers of Kalguur
+1 Smelting {forge,fire} | Settlers of Kalguur
+1 Runesmithing {forge,kalguur} | Settlers of Kalguur
+1 Disenchanting {forge,kalguur} | Settlers of Kalguur
+1 Thaumaturgic Dust {chaos} | Settlers of Kalguur
+1 Shipping {sea,wealth} | Settlers of Kalguur
+1 Farming {nature} | Settlers of Kalguur
+1 Recruitment {kalguur,oath} | Settlers of Kalguur
+1 Orgourd {nature,sea} | Settlers of Kalguur
+1 Blue Zanthimum {nature} | Settlers of Kalguur
+1 Pumpkin {nature} | Settlers of Kalguur
+1 Recombinator {forge,chaos} | Settlers of Kalguur
+1 Currency Exchange {wealth} | Settlers of Kalguur
 1 -Wish -for Foes | Mirage, Kelari
 1 -Wish -for Troves | Mirage, Kelari
 1 -Wish -for Wealth | Mirage, Kelari
@@ -1753,6 +1773,7 @@ b The King in the Mists
 1 Zacharie Desmarais | Anarchy
 
 # mechitem
+1 Gold {wealth} | Settlers of Kalguur
 2 Venom Draught {poison} | Venom Crypts
 2 Torn Map Piece {pirate} | Forgotten Bounty
 2 Ripped Map Piece {pirate} | Forgotten Bounty
@@ -5462,6 +5483,7 @@ b Vaal Greaves
 2 Idol of Estazunti
 
 # monster
+1 Corrupted Growth | Settlers of Kalguur
 1 Tormented Deserter {spirit} | Mirage
 1 Rotheld Warden {undead} | Mirage
 1 Craicic Croaker {sea} | Bestiary
@@ -5511,6 +5533,10 @@ b Vaal Greaves
 1 Redblade Warmonger | Warbands
 
 # place
+1 Riben Fell {sea}
+1 Te Onui {karui,sea}
+1 Moti Aro {karui,sea}
+b Ngakanu {karui,sea}
 b @Kalguur {kalguur,sea} | Home of the Kalguurans
 1 @Silenus Bluffs {sea} | Region of Acts 1 and 6
 1 Trial of Ordeals | Trialmaster's arena
