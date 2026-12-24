@@ -69,4 +69,14 @@ for (const [a, b] of pairs) {
 if (ways(one("Acolyte of Chayula"), one("The Maven")).length < 2) bad.push("only one path to The Maven");
 for (const l of D.links) if (l[2] === 19 && (/ Oil$/.test(name(l[0])) ? l[5] !== 1 : /^Ancient/.test(name(l[0])) || /Liquid/.test(name(l[0])) && l[5] !== 2)) bad.push("anointing in the wrong game: " + name(l[0]));
 if (has("Tujen", "appears in", "Delirium") || !D.also.some(a => /Tekaru/.test(a[1]))) bad.push("Tangmazu's other names, or Tujen in the wrong league");
+// Every name the generator links to has its page: by kind and name, or as js/graph-names.js says
+{
+  const g = require("./load.js"); require(join(root, "js/graph-names.js"));
+  const slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), here = new Set(D.nodes.map(n => D.cats[n[1]][3] + ":" + slug(n[0]))), to = window.NOE_GRAPH_NAMES;
+  for (const [cat, , l] of R.groups) for (const n of l.split("|")) here.add(cat + ":" + slug(n));
+  let none = 0, all = 0;
+  for (const e of g.entries) if (!e.hidden && !/^(?:own|quote|concept|meta|build)$/.test(e.cat)) { const key = e.cat + ":" + slug(e.name), at = to[key + ":" + e.game] ?? to[key] ?? key; all++; if (!at) none++; else if (!here.has(at)) bad.push("no page for " + e.name + " (" + e.cat + ")"); }
+  if (all < 15000 || none > 60) bad.push(none + " of " + all + " names without a page");
+  for (const k of ["god:kitava", "boss:kitava:1"]) if (to[k] !== "god:kitava-the-insatiable") bad.push(k + " leads to " + to[k]);
+}
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");

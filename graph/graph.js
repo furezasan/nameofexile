@@ -19,7 +19,8 @@
     const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [], tells: [], heard: [] };
     // "The Witch slew ...", but Kaom is just Kaom
     n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Ardura|Azak|Orok|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
-    n.pick = pick === undefined ? key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : pick;      // as the generator's links write it
+    n.key = key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    n.pick = pick === undefined ? n.key : pick;      // as the generator's links write it
     return n;
   }
   // The address: the short name, for the one with the most ties if several share it
@@ -367,7 +368,13 @@
   const seePath = ms => { sized($("stage")); const l = path.filter(n => n.spot).map(n => n.spot.home); fly(l.length ? around(l, 160, view.least * 4) : whole(), 1, ms); };
   const sized = stage => { if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; } };
   let tried = false;
+  // The generator links by kind, name and game: unique:mageblood:1
+  const keyed = place => { const [cat, name, g] = place.split(":"), l = N.filter(n => n.key === cat + ":" + name); return l.find(n => n.game === +g) || l.find(n => !n.game) || l[0]; };
   function open(place) {
+    if (/^[a-z]+:/.test(place)) {
+      const n = keyed(place); if (!n && !tried) { tried = true; others().then(() => open(place)); return; }
+      place = n ? n.slug : ""; history.replaceState(null, "", place ? "#" + place : location.pathname);
+    }
     const [from, to, nth] = place.split("/"), a = slugs.get(from), b = slugs.get(to); turn = Math.max(0, (parseInt(nth, 10) || 1) - 1);
     if (place && (!a || place.includes("/") && !b) && !tried) { tried = true; others().then(() => open(location.hash.slice(1))); }      // one of the many others
     me = a || null; end = a && b && b !== a ? b : null;

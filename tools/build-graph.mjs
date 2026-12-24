@@ -473,4 +473,17 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
 }
+// The generator links its names to their pages as kind:name. This is for those that go by another name or kind here (Kitava is Kitava, the Insatiable), or have no page: ""
+{
+  const WHO = ["boss", "god", "monster", "beast"], WHAT = ["mechanic", "faction", "league", "place", "expansion", "mechitem", "base"], low = w => w.replace(/^The /, "").toLowerCase(), count = new Map();
+  for (const l of links) for (const n of [l.a, l.b]) count.set(n, (count.get(n) || 0) + 1);
+  const byName = new Map(), here = new Set(shown.map(n => n.cat + ":" + slug(n.name))), out = {};
+  for (const n of shown) for (const w of new Set([n.name, n.name.split(", ")[0], ...(n.also || "").split(" / ")].filter(Boolean).map(low))) byName.set(w, [...(byName.get(w) || []), n]);
+  for (const e of entries) {
+    const key = e.cat + ":" + slug(e.name); if (OURS_NOT_GAME.has(e.cat) || here.has(key)) continue;
+    const kinds = [WHO, WHAT].find(l => l.includes(e.cat)) || [], l = (byName.get(low(e.name)) || []).filter(n => kinds.includes(n.cat) && (isPerson(n) || /^The /.test(n.name) === /^The /.test(e.name)) && (e.game === "b" || n.game === "b" || n.game === e.game)).sort((a, b) => (count.get(b) || 0) - (count.get(a) || 0));      // the page with the most to read
+    out[key + (e.game === "b" ? "" : ":" + e.game)] = l.length ? l[0].cat + ":" + slug(l[0].name) : "";
+  }
+  writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
+}
 console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });

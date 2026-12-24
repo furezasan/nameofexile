@@ -244,6 +244,9 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .made-from .src, .made-from .kw { color: var(--text); }
 .made-from .slot { color: var(--muted); }      /* the {part} of a pattern that gets filled in */
 .made-from .src { font-weight: 600; }
+.made-from a { padding-block: 10px; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.made-from a:hover { color: var(--gold); text-decoration-color: currentColor; }
+.made-from a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
 .made-from .said { font-weight: 400; font-style: italic; }
 .made-from li > span { display: block; }
 .made-from li > span:has(.dot) { padding-left: 14px; text-indent: -14px; }      /* a second line starts after the dot, like the first */

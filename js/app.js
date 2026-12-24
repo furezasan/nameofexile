@@ -474,13 +474,18 @@
 
     // Every name and reason stands out, the words between them stay dim
     const kw = s => `<span class="kw">${esc(s)}</span>`;
+    // A name with a page on the graph links to it
+    const graphLink = (e, text) => {
+      const key = e && e.cat + ":" + e.name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), g = e && e.game === "b" ? gameNow() : e && e.game, to = window.NOE_GRAPH_NAMES || {}, at = !e || /^(?:own|quote|concept|meta|build)$/.test(e.cat) ? "" : to[key + ":" + g] ?? to[key] ?? key;
+      return at ? `<a class="kw" href="graph/#${at}:${g}" target="_blank" rel="noopener" title="Open on the Name Graph">${esc(text)}</a>` : kw(text);
+    };
     const credit = s => s.split(", ").map(x => { const m = /^(From )?(.*?)( line)?$/.exec(x); return (m[1] ? "from " : "") + kw(m[2]) + (m[3] || ""); }).join(", ");      // Drox line, from Moonsorrow
     const dot = cat => `<span class="dot" style="background:${catColor(cat)}"></span>`;
     // Mageblood Unique, Oracle Ascendancy: the kind tells things of the same name apart
     const ONE = { notable: "Notable", boss: "Character", god: "God", ailment: "Debuff", base: "Base" };      // the search list's "Boss & NPC" is about many
     const KIND = (c, n) => (/^(?:Strength|Dexterity|Intelligence)$/.test(n) ? "Attribute" : ONE[c]) || (c === "socket" ? (/^Tattoo|Rune|Idol|Core|Talisman|Tattoo/.test(n) ? "" : "Rune") : CATS[c] || c), named = p => {
       const e = gen.byId.get(p.source.id), kind = p.source.cat === "class" ? (e && !e.isBaseClass ? "Ascendancy" : "Class") : e && catOf(e) === CATS.meta ? CATS.meta : e && e.kind || KIND(p.source.cat, p.source.name);
-      return kw(p.source.name) + (kind && !p.source.name.toLowerCase().endsWith(kind.toLowerCase()) ? ` <span class="kind" style="color:${catColor(p.source.cat)}">${esc(kind)}</span>` : "");
+      return graphLink(e, p.source.name) + (kind && !p.source.name.toLowerCase().endsWith(kind.toLowerCase()) ? ` <span class="kind" style="color:${catColor(p.source.cat)}">${esc(kind)}</span>` : "");
     };
     // Oracle is in the game, Dusk for an Oracle is our idea: "from" is for words the thing itself has, "inspired by" for the rest
     const flat = w => w.toLowerCase().replace(/[^a-z]/g, ""), inGame = (p, e) => {
@@ -501,7 +506,7 @@
     const setup = r.setup || setupNow(), classId = (gen.entries.find(x => x.cat === "class" && x.name.toLowerCase() === String(setup.asc || setup.cls).toLowerCase()) || {}).id, picks = setup.chips.map(entryFor).filter(Boolean).map(e => e.id), picked = new Set(picks), title = s => s.replace(/(^|\s)(?!and\b|of\b|the\b)([a-z])/g, (m, a, b) => a + b.toUpperCase());
     const same = (a, b) => flat(a).replace(/^the/, "") === flat(b).replace(/^the/, "");
     const tieSaid = (t, x, brief) => {      // x: the one it is said of
-      const name = gen.byId.get(t.to).name, to = kw(brief ? name.split(",")[0] : name), item = /^(?:unique|currency|base|mechitem|card|skill|socket|viscera)$/.test(x.cat);
+      const name = gen.byId.get(t.to).name, to = graphLink(gen.byId.get(t.to), brief ? name.split(",")[0] : name), item = /^(?:unique|currency|base|mechitem|card|skill|socket|viscera)$/.test(x.cat);
       return t.say ? `, ${t.say} ${gen.byId.get(t.to).cat === "class" ? "the " : ""}${to}` : t.theme ? `, shares the ${kw(t.by.replace(/^The /, ""))} theme with ${to}` : t.text ? `, linked to ${to} by “${kw(t.by)}” in the flavour text` : t.by === "its base" ? (x.cat === "base" ? `, used by ${to}` : `, made on ${to}`) : t.by === "drops" ? (item ? `, dropped by ${to}` : `, drops ${to}`) : same(t.by, gen.byId.get(t.to).name) || same(t.by, x.name) ? `, linked to ${to}` : `, linked to ${to} by ${kw(title(t.by))}`;
     };
     // Tied by way of somebody else: "dropped by Kosis, appears in Delirium"

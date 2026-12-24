@@ -40,6 +40,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
 | `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv`, `tools/league-things.tsv` and the game's text |
+| `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
