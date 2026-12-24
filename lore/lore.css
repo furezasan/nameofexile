@@ -110,7 +110,7 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 .none p { color: var(--muted); }
 
 /* what the page is, for whoever lands here first */
-.base { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; margin-top: 44px; padding: 0 var(--pad); }
+.base { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 56px; margin-top: 44px; padding: 0 var(--pad); }
 .base > h2 { grid-column: 1 / -1; margin: 0; }
 .base h3 { margin: 0 0 8px; font: 500 22px/1.2 var(--serif); }
 .base p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
@@ -134,10 +134,11 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
   .trail { display: none; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
   .thread { position: static; }
+  .base { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .stage.whole { height: 62vh; min-height: 360px; }
 }
 @media (max-width: 640px) {
-  .ask, .base { grid-template-columns: minmax(0, 1fr); }
+  .ask { grid-template-columns: minmax(0, 1fr); }
   .more .btn { flex: 1; }
   .lore .tabs button { padding-inline: 11px; }
 }
