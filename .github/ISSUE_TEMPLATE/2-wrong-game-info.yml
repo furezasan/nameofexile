@@ -29,5 +29,5 @@ body:
   - type: input
     id: source
     attributes:
-      label: Where can we check it?
+      label: Where can this be checked?
       description: A link to patch notes or poedb helps, or just say you've seen it in game.

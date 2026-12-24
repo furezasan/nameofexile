@@ -13,8 +13,8 @@ for (const [a, b, type, ab, ba, game, l] of D.links) {
 }
 const has = (a, how, b) => D.links.some(l => D.nodes[l[0]][0] === a && l[3] === how && D.nodes[l[1]][0] === b);
 for (const [a, how, b] of [["The Shaper", "is fought in", "The Shaper's Realm"], ["Diamora, Song of Death", "is fought in", "Singing Caverns"], ["Lioneye's Watch", "is in", "Act 1, Path of Exile"], ["The Ardura Caravan", "is in", "Act 2, Path of Exile 2"], ["The Caged Brute", "is a quest in", "Act 1, Path of Exile"], ["The Caged Brute", "names", "Brutus, Lord Incarcerator"], ["Treacherous Ground", "is a quest in", "Act 1, Path of Exile 2"]]) if (!has(a, how, b)) bad.push(a + " " + how + " " + b);
-// The foot of every page has the same four links, each with its icon
-for (const f of ["index.html", "credits.html", "graph/index.html"]) { const n = (readFileSync(join(root, f), "utf8").match(/<li><a [^>]*><svg class="ic[^]*?<\/svg>(Explore The Name Graph|Credits And Data Sources|Report A Problem|Source Code)<\/a>/g) || []).length; if (n !== 4) bad.push(f + " has " + n + " links with icons"); }
+// The foot of every page has the same five links, each with its icon
+for (const f of ["index.html", "credits.html", "graph/index.html"]) { const n = (readFileSync(join(root, f), "utf8").match(/<li><a [^>]*><svg class="ic[^]*?<\/svg>(Name Generator|Name Graph|Credits And Data Sources|Report A Problem|Source Code)<\/a>/g) || []).length; if (n !== 5) bad.push(f + " has " + n + " links with icons"); }
 // An id inside :is() outranks every class rule, such as the one that hides Back To Map on the whole map
 if (/:is\([^)]*#[^{]*\{[^}]*display:/.test(readFileSync(join(root, "graph/graph.css"), "utf8"))) bad.push("a rule with an id inside :is() sets display");
 // Each button is there once, with one icon of its own
