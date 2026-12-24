@@ -365,13 +365,14 @@
     return missing;
   }
   function openLink() {
-    const m = /^#([A-Za-z]{3,23})(?:\?(.*))?$/.exec(location.hash);
-    if (!m || gen.blocked(m[1])) return false;
+    const m = /^#([A-Za-z]{3,23})?(?:\?(.*))?$/.exec(location.hash);
+    if (!m || (!m[1] && !m[2]) || (m[1] && gen.blocked(m[1]))) return false;
     const p = new URLSearchParams(m[2] || ""), list = k => (p.get(k) || "").split(",").filter(Boolean).slice(0, 20);
     useSetup({ game: p.get("game"), tone: p.get("tone"), cls: p.get("class"), asc: p.get("asc"), chips: [], never: [] });
     const missing = addPicks([...list("with").map(t => ["chips", t]), ...list("never").map(t => ["never", t])]);
     if (loading) pendingPicks = missing;
     renderFilters();
+    if (!m[1]) return false;       // only filters, as from the lore page: a fresh name with them
     show({ ...withRefs(gen.fromName(m[1], p.get("vaal") === "1", filterIds()), linkRefs(p, m[1])), shared: true, link: p, setup: setupNow() });
     return true;
   }

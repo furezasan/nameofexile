@@ -1,0 +1,132 @@
+// Makes lore/data.js, what the lore page shows: names, how they are joined, and the game's own line for it.
+// Run: node tools/build-lore.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
+// Ties between people come from tools/lore-ties.tsv, each read against its line. The rest comes from the game's data.
+import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
+import { buildGenerator } from "./build-generator.mjs";
+
+buildGenerator();
+const root = new URL("../", import.meta.url), require = createRequire(import.meta.url);
+globalThis.window = {};
+for (const f of ["themes", "data", "data.game", "classes.game", "generator"]) require(fileURLToPath(new URL("js/" + f + ".js", root)));
+const T = window.NOE_THEMES, CATS = window.NOE_CATEGORIES;
+const { entries } = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, window.NOE_GAME_DATA);
+
+/* ---------- names ---------- */
+const KEEP = ["god", "boss", "class", "place", "league", "unique", "card", "mechitem", "monster", "expansion", "mechanic", "faction"], byKey = new Map();
+for (const e of entries) {
+  if (!KEEP.includes(e.cat)) continue;
+  const k = e.cat + "|" + e.name, had = byKey.get(k);
+  if (had) { if (had.game !== e.game) had.game = "b"; } else byKey.set(k, { name: e.name, cat: e.cat, game: e.game });
+}
+// Mora, who asks for help, and the Coven Queen are one, but the game has a name for each: both are listed
+byKey.delete("boss|Mora, The Coven Queen"); byKey.set("boss|Mora", { name: "Mora", cat: "boss", game: "1" });
+// "Kitava" and "Kitava, the Insatiable" are one and the same
+const isPerson = n => n.cat === "god" || n.cat === "boss";
+for (const [k, n] of [...byKey]) if (isPerson(n) && !/[ ,]/.test(n.name)) {
+  const full = [...byKey.values()].filter(m => isPerson(m) && m.name.startsWith(n.name + ",") && !/^(Ahuana, Arch|Nashta, The Us)/.test(m.name));
+  if (full.length) { const m = full.find(m => m.name === "Kitava, the Insatiable") || full.sort((a, b) => a.name.length - b.name.length)[0]; if (m.game !== n.game) m.game = "b"; m.short = n.name; byKey.delete(k); }
+}
+const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|The Ardura Caravan|Brotherhood of Silence|The Covenites|The Azak Bog)$/;
+for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
+const nodes = [...byKey.values()], named = new Map();
+const call = (w, n) => { const k = w.toLowerCase(); if (!named.has(k)) named.set(k, []); named.get(k).push(n); };
+for (const n of nodes) { call(n.name, n); if (n.short) call(n.short, n); }
+const best = l => l.slice().sort((a, b) => KEEP.indexOf(a.cat) - KEEP.indexOf(b.cat))[0] || null;
+const exact = (name, cats) => best((named.get(name.toLowerCase()) || []).filter(n => !cats || cats.includes(n.cat)));
+const people = nodes.filter(n => isPerson(n) || n.cat === "place");
+const FULL = { AlHezmin: "Al-Hezmin", CleansingFire: "The Cleansing Fire", Exarch: "The Searing Exarch", Eater: "The Eater of Worlds", BrineKing: "Tsoagoth, The Brine King", Chaos: "Chaos", HoodedOne: "The Hooded One", Knights: "Knights of the Sun", Circle: "Druids of the Broken Circle", Scythe: "Black Scythe Mercenaries", Chalice: "Order of the Chalice", Syndicate: "Immortal Syndicate", Vanguard: "Citizen Vanguard", Labyrinth: "The Lord's Labyrinth", Thane: "Jorgin", Sovereign: "The Sovereign", Dreamer: "The Benevolent Dreamer", Tangle: "The Tangle", Decay: "The Decay", Titucius: "Hector Titucius", Sentari: "Gaius Sentari", Veruso: "Tarcus Veruso", Covenites: "The Covenites", Brotherhood: "Brotherhood of Silence" };
+const who = w0 => { const w = FULL[w0] || w0;
+  return exact(w, ["faction", "god", "boss", "place", "league"]) || exact("The " + w, ["boss", "god", "place"]) || exact(w) || (w === w0 ? best(people.filter(n => n.name.replace(/^The /, "").split(/[ ,]/)[0] === w)) || best(people.filter(n => new RegExp("\\b" + w + "\\b").test(n.name))) : null); };
+const missing = [];
+const person = (w, game) => { const had = w === "Chaos" ? exact(w, ["god"]) : who(w); if (had) return had; const n = { name: FULL[w] || w, cat: w === "Chaos" ? "god" : w === "Labyrinth" ? "place" : "boss", game, own: true }; nodes.push(n); people.push(n); call(n.name, n); missing.push(n.name); return n; };
+
+/* ---------- lines ---------- */
+const links = [], pairs = new Map(), lines = [], lineAt = new Map();
+const line = (text, by) => { const m = /^([A-Z][a-z]+): (?!.*\b[A-Z][a-z]+: )(.+)$/s.exec(text); if (m) [, by, text] = m;      // from a talk between two: the one who says it
+  const k = text + "|" + by; if (!lineAt.has(k)) { lineAt.set(k, lines.length); lines.push([text, by]); } return lineAt.get(k); };
+// type: 0 people, 1 flavour text, 2 voice line, 3 drop, 4 card, 5 key, 6 ascendancy, 7 our own grouping, 8 the same person by another name. ab: what a does to b; ba: the other way round
+const link = (a, b, type, ab, ba, game, proof) => {
+  if (!a || !b || a === b) return;
+  const k = [nodes.indexOf(a), nodes.indexOf(b)].sort((x, y) => x - y).join(), had = pairs.get(k) || [];
+  const same = had.find(l => l.type === type && (type !== 0 || l.ab === ab || l.ab === ba));
+  if (same) { if (same.game !== game) same.game = "b"; return; }
+  const l = { a, b, type, ab, ba, game, proof }; had.push(l); pairs.set(k, had); links.push(l);
+};
+
+// How a tie reads from each side: "Kaom slew Akoya", "Akoya was slain by Kaom"
+const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old bunkmate": "is an old bunkmate of" };
+const READS = {
+  slayer: ["slew", "was slain by"], sister: ["is the sister of", "is the sibling of"], brother: ["is the brother of", "is the sibling of"], daughter: ["is the daughter of", "is the parent of"], son: ["is the son of", "is the parent of"], father: ["is the father of", "is the child of"],
+  granddaughter: ["is the granddaughter of", "is the grandparent of"], grandmother: ["is the grandmother of", "is the grandchild of"], "great-grandson": ["is the great-grandson of", "is the great-grandfather of"], uncle: ["is the uncle of", "is the nephew of"],
+  husband: ["is the husband of", "is the wife of"], consort: ["is the consort of", "is the consort of"], beloved: ["is the beloved of", "is in love with"], suitor: ["has eyes for", "caught the eye of"], admirer: ["admires", "is admired by"], spurner: ["turned down", "was turned down by"],
+  "claimed brother": ["claims as a sister", "is claimed as a sister by"], "claimed son": ["claims as a father", "is claimed as a father by"], jailer: ["imprisoned", "was imprisoned by"], prisoner: ["is trapped aboard", "is the prison of"], punisher: ["punished", "was punished by"], creation: ["was made by", "made"], creditor: ["is owed money by", "owes money to"],
+  raiser: ["raised from the dead", "was raised from the dead by"], usurper: ["overthrew", "was overthrown by"], vessel: ["is the vessel of", "took the body of"], servant: ["serves", "is served by"], vassal: ["serves", "is served by"], hunter: ["hunts", "is hunted by"], kin: ["is of the bloodline that founded", "was founded by an ancestor of"], seeker: ["seeks the fate of", "is sought after by"],
+  successor: ["succeeded", "was succeeded by"], heir: ["claims the title of", "left a title to"], exiler: ["exiled", "was exiled by"], disciple: ["is a disciple of", "is the mentor of"], apprentice: ["was an apprentice of", "taught"], assistant: ["assisted", "was assisted by"], mentor: ["is the mentor of", "is a student of"], master: ["was the master of", "served"],
+  guardian: ["watched over", "was watched over by"], betrayer: ["betrayed", "was betrayed by"], defector: ["defected from", "was abandoned by"], devotee: ["worships", "is worshipped by"], follower: ["follows", "is followed by"], victim: ["was brought down by", "brought down"], founder: ["founded", "was founded by"], leader: ["leads", "is led by"], officer: ["was an officer of", "had as an officer"], member: ["is a member of", "counts among its own"],
+  recruiter: ["recruited", "was recruited by"], destroyer: ["laid waste to", "was laid waste by"], champion: ["is the champion of", "is championed by"], captain: ["is the captain of", "is captained by"], steed: ["was the steed of", "rode"], foundling: ["was raised by", "raised"], thief: ["stole from", "was robbed by"], hire: ["works jobs for", "hires"], contractor: ["is contracted by", "contracted"], savior: ["saved", "was saved by"], pet: ["is the pet of", "is the owner of"], became: ["became", "was once"],
+};
+for (const row of readFileSync(new URL("lore-ties.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+  if (!row || row[0] === "#") continue;
+  const [a, how, b, game, , by, text] = row.split("\t"), r = SAME[how] ? [SAME[how], SAME[how]] : READS[how];
+  if (!r) throw new Error("No wording for: " + how);
+  link(person(a, game), person(b, game), 0, r[0], r[1], game, line(text, by.replace(/^\*/, "")));
+}
+
+// Flavour text: the person named in it, or who speaks it
+const textOf = new Map(); for (const f of flavour) { const k = plain(f.name); if (!textOf.has(k)) textOf.set(k, []); textOf.get(k).push(f); }
+let noText = 0;
+for (const row of window.NOE_LORE.split(";")) {
+  const [item, names] = row.split("="), u = exact(item, ["unique"]);
+  for (const p of (names || "").split(",")) {
+    const word = new RegExp("\\b" + (FULL[p] || p).replace(/^The /, "") + "\\b", "i"), f = (textOf.get(plain(item)) || []).find(f => word.test(f.text)), to = who(p);
+    if (!u || !to || !f) { noText++; continue; }      // no line, no tie
+    const sign = f.text.split("\n").pop(), first = /^\s*-/.test(sign) ? new RegExp("^\\s*-\\s*(?:\\S+ )?" + (FULL[p] || p).replace(/^The /, "") + "\\b", "i").test(sign) : false;
+    link(u, to, 1, first ? "bears the words of" : "names", first ? "is quoted on" : "is named on", f.game, line(f.text, item));
+  }
+}
+
+// What each class says of a boss: the sentence the shortened line was made from
+const said = spoken.filter(s => s.hero).flatMap(s => sentences(s.text).map(t => ({ t, k: plain(t), who: s.who, game: s.game })));
+let noLine = 0;
+for (const row of window.NOE_REACTS.split("\n")) {
+  const i = row.indexOf(": "); if (i < 0) continue;
+  const boss = who(row.slice(0, i)) || exact(row.slice(0, i));
+  for (const part of row.slice(i + 2).split("; ")) {
+    const [c, l] = part.split("=");
+    let hit = null; for (const w of l.split(" ")) { const k = plain(w); hit = said.find(s => s.who.includes(c) && s.k === k) || said.find(s => s.who.includes(c) && s.k.includes(k)); if (hit) break; }
+    if (!hit || !boss) { noLine++; continue; }
+    link(exact(c, ["class"]), boss, 2, "speaks of", "is spoken of by", hit.game, line(hit.t, c));
+  }
+}
+
+for (const g of ["1", "2"]) for (const [boss, items] of Object.entries(window.NOE_DROPS_IN[g] || {})) { const b = exact(boss, ["boss", "god", "monster"]) || who(boss.split(/[ ,]/)[0]); for (const i of items) link(b, exact(i, ["unique"]), 3, "drops", "is dropped by", g); }
+for (const row of window.NOE_CARDS.split(";")) { const m = /^(.+)=([^*]+)/.exec(row); if (m) link(exact(m[1], ["card"]), exact(m[2], ["unique"]), 4, "turns into", "can be won with", "1"); }
+for (const [boss, keys] of Object.entries(window.NOE_KEYS)) for (const k of keys) { const it = exact(k, ["mechitem"]), b = who(boss); if (it && b) link(it, b, 5, "opens the way to", "is reached with", it.game); }
+for (const g of ["1", "2"]) for (const c of window.NOE_GAME_CLASSES[g]) {
+  const base = exact(c.name, ["class"]);
+  for (const a0 of c.asc) link(base, exact(a0.replace(/[@+]/g, " ").trim().replace(/\s+/g, " "), ["class"]), 6, "can become", "is an ascendancy of", g);
+}
+// Ours, not the game's: people a class or ascendancy goes with. Only where nothing better joins the two
+const ours = (a, b, g) => { if (a && b && a !== b && !pairs.has([nodes.indexOf(a), nodes.indexOf(b)].sort((x, y) => x - y).join())) link(a, b, 7, "shares a story with", "shares a story with", g); };
+for (const g of ["1", "2"]) for (const c of window.NOE_GAME_CLASSES[g]) {
+  const base = exact(c.name, ["class"]);
+  for (const [w] of T.tiesOf(g, c.key)) ours(base, who(w), g);
+  for (const a0 of c.asc) { const a = a0.replace(/[@+]/g, " ").trim().replace(/\s+/g, " "), lore = T.ascLore(g, a); if (lore) for (const w of lore.names) ours(exact(a, ["class"]), exact(w, ["god", "boss", "place"]) || people.find(p => p.name.replace(/^The /, "").split(/[ ,]/)[0] === w), g); }
+}
+
+// Atziri has three names in the game, each its own entry
+const forms = new Map(); for (const n of nodes) if (isPerson(n) && n.name.includes(", ") && !/^(Ahuana|Nashta)/.test(n.name)) { const k = n.name.split(", ")[0]; forms.set(k, [...(forms.get(k) || []), n]); }
+for (const l of forms.values()) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if ([l[i], l[j]].some(n => links.some(x => x.a === n || x.b === n))) link(l[i], l[j], 8, "is another name of", "is another name of", "b");
+
+/* ---------- write ---------- */
+const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
+const LABEL = { faction: "People", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place" };
+const shown = nodes.filter(n => links.some(l => l.a === n || l.b === n)), at = new Map(shown.map((n, i) => [n, i])), cats = [...new Set(shown.map(n => n.cat))], G = g => (g === "b" ? 0 : +g);
+// What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
+const pick = n => (n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const data = { cats: cats.map(c => [LABEL[c] || CATS[c] || c, colour(c === "faction" ? "league" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: shown.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines };
+writeFileSync(new URL("lore/data.js", root), "// Made by tools/build-lore.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_LORE_MAP = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
+console.log({ names: shown.length, links: links.length, types: [0, 1, 2, 3, 4, 5, 6, 7, 8].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, noText, noLine, notInOurNames: missing.join(", ") });

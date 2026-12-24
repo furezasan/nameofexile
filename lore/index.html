@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lore Threads: Name of Exile</title>
+  <meta name="description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how any two of them are joined.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="robots" content="noindex">  <!-- until the page is linked from the site -->
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="lore.css">
+</head>
+<body class="lore">
+  <header class="top">
+    <a class="brand" href="../">Name <em>of</em> Exile</a>
+    <div class="tabs" id="games" role="group" aria-label="Game">
+      <button type="button" data-game="0" aria-pressed="true">Both</button>
+      <button type="button" data-game="1" aria-pressed="false">PoE1</button>
+      <button type="button" data-game="2" aria-pressed="false">PoE2</button>
+    </div>
+  </header>
+
+  <main>
+    <form class="ask" id="ask" autocomplete="off">
+      <div class="find"><label class="label" for="from">Explore</label><input id="from" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" placeholder="A person, god, place or item" spellcheck="false"><div class="hits" id="fromList" role="listbox" aria-label="Names"></div></div>
+      <div class="find"><label class="label" for="to">Trace to</label><input id="to" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" placeholder="Another name" spellcheck="false"><div class="hits" id="toList" role="listbox" aria-label="Names"></div></div>
+      <button type="button" class="btn" id="luck">Surprise Me</button>
+    </form>
+
+    <section class="board">
+      <div class="stage" id="stage"></div>
+      <div class="told" id="told"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">Fan-made and not affiliated with or endorsed by Grinding Gear Games. The lines and flavour text are theirs. <a href="../credits">Credits And Data Sources</a></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="data.js"></script>
+  <script src="lore.js"></script>
+</body>
+</html>

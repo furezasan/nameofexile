@@ -1,0 +1,19 @@
+// The lore page's data: every tie has its line and its wording, nothing is joined to itself, and the names people will look for are there
+const { readFileSync } = require("node:fs"), { join } = require("node:path");
+const root = join(__dirname, ".."), bad = [];
+global.window = {}; require(join(root, "lore/data.js"));
+const D = window.NOE_LORE_MAP, name = i => D.nodes[i][0], find = w => D.nodes.findIndex(n => n[0] === w || n[0].startsWith(w + ","));
+const rows = readFileSync(join(root, "tools/lore-ties.tsv"), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => l.split("\t"));
+for (const r of rows) if (r.length !== 7 || r.some(x => !x)) bad.push("a tie without its line: " + r.join(" ").slice(0, 60));
+for (const [a, b, type, ab, ba, game, l] of D.links) {
+  if (a === b || !D.nodes[a] || !D.nodes[b]) bad.push("joined to nothing");
+  if (!ab || !ba) bad.push("no wording: " + name(a) + ", " + name(b));
+  if (type < 3 && !D.lines[l]) bad.push("no line: " + name(a) + ", " + name(b));
+  if (![0, 1, 2].includes(game)) bad.push("no game: " + name(a));
+}
+for (const [text, by] of D.lines) if (!text || !by || /[<>{}]|\bDNT\b|undefined/.test(text + by)) bad.push("untidy line: " + text.slice(0, 50));
+const joined = (a, b, how) => D.links.some(l => ((name(l[0]) === name(find(a)) && name(l[1]) === name(find(b)) && l[3] === how) || (name(l[1]) === name(find(a)) && name(l[0]) === name(find(b)) && l[4] === how)));
+for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", "Kaom"], ["Zana", "is the daughter of", "Valdo"], ["The Coven Queen", "leads", "The Covenites"], ["Mora", "is", "The Coven Queen"], ["Sin", "is the brother of", "Innocence"], ["Hinekora", "imprisoned", "Kitava"], ["Headhunter", "names", "Kaom"]]) if (!joined(a, b, how)) bad.push([a, how, b].join(" "));
+const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
+const css = readFileSync(join(root, "lore/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "lore/lore.js"), "utf8"))) bad.push("a wiki named outside the credits");
+console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");
