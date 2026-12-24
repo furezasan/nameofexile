@@ -360,11 +360,8 @@ footer { border-top: 1px solid var(--line-soft); }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px 32px;
   max-width: 1160px; margin: 0 auto; padding: 48px calc(var(--edge) + var(--pad)) 40px;
 }
-/* Two columns only: split where the panels above are split */
-@media (min-width: 861px) {
-  .foot:has(> :nth-child(2):last-child) { grid-template-columns: 11fr 10fr; gap: 0; padding-inline: var(--edge); }
-  .foot:has(> :nth-child(2):last-child) > * { padding-inline: var(--pad); }
-}
+/* Two columns only: one against each side */
+@media (min-width: 561px) { .foot:has(> :nth-child(2):last-child) { display: flex; justify-content: space-between; } }
 .foot h2 { margin: 0 0 16px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .foot li a { color: var(--text); text-decoration: none; }
