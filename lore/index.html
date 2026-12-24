@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lore Threads: Name of Exile</title>
+  <title>Knowledge Graph: Name of Exile</title>
   <meta name="description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how they are joined.">
   <meta name="theme-color" content="#0b0c10">
   <link rel="canonical" href="https://nameofexile.com/lore/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nameofexile.com/lore/">
-  <meta property="og:title" content="Lore Threads: Name of Exile">
+  <meta property="og:title" content="Knowledge Graph: Name of Exile">
   <meta property="og:description" content="Explore the people, gods, places and items of Path of Exile 1 and 2, and trace how they are joined.">
   <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/spectral-500.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,8 +35,25 @@
     </form>
 
     <section class="board">
-      <div class="stage" id="stage"></div>
+      <div class="stage whole" id="stage">
+        <canvas class="map" id="map" tabindex="0" role="img" aria-label="Map of the names. Drag to move, scroll to zoom, choose a dot to open it. The search box and the list beside it reach the same names."></canvas>
+        <div class="scene" id="scene"></div>
+        <div class="zoom"><button type="button" id="motion"></button><button type="button" data-zoom="1.6" aria-label="Zoom in">+</button><button type="button" data-zoom="0.625" aria-label="Zoom out">−</button><button type="button" data-zoom="0">Fit</button></div>
+        <button type="button" class="back" data-go="">Back To Map</button>
+      </div>
       <div class="told" id="told"></div>
+    </section>
+
+    <section class="base" aria-labelledby="base">
+      <h2 class="label" id="base">Knowledge Graph</h2>
+      <div>
+        <h3>What this is</h3>
+        <p>The people, gods, places and items of Path of Exile 1 and 2, and what ties them together: who slew whom, who drops what, who speaks of whom. Family, friends and foes each come with the line from the game that says so.</p>
+      </div>
+      <div>
+        <h3>How names use it</h3>
+        <p>The <a href="../">name generator</a> knows these names and many of these ties. Ask it for Kaom and it can bring in Akoya, whom he slew, or the Karui he led. It splits and remixes the game's words, so a name rarely repeats a line as it stands.</p>
+      </div>
     </section>
   </main>
 
@@ -50,7 +67,7 @@
       <nav aria-label="About">
         <h2 class="label">About</h2>
         <ul>
-          <li><a href="./" aria-current="page">Explore The Game Lore</a></li>
+          <li><a href="./" aria-current="page">Explore The Knowledge Graph</a></li>
           <li><a href="../credits">Credits And Data Sources</a></li>
           <li hidden><a href="https://github.com/furezasan/nameofexile/issues/new/choose" target="_blank" rel="noopener">Report A Problem</a></li>      <!-- shown once the repository is public -->
         </ul>
@@ -61,6 +78,7 @@
 
   <div id="toast" class="toast" role="status"></div>
 
+  <script src="settle.js"></script>
   <script src="data.js"></script>
   <script src="lore.js"></script>
 </body>

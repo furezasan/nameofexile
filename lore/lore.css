@@ -1,4 +1,4 @@
-/* The lore page. Colours, fonts and the parts it shares with the generator come from css/style.css */
+/* The knowledge graph. Colours, fonts and the parts it shares with the generator come from css/style.css */
 .lore .top, .lore main { max-width: 1440px; }
 .lore .tabs button { padding-inline: 14px; }
 .lore .tabs button[aria-pressed="true"] { background: rgba(226, 189, 116, 0.13); border-color: rgba(226, 189, 116, 0.6); color: var(--gold-bright); }
@@ -17,6 +17,14 @@
 .map.over { cursor: pointer; }
 .map.drag { cursor: grabbing; }
 .map:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 19px 0 0 19px; }
+.stage:not(.whole) .map { cursor: zoom-out; }
+.stage:not(.whole) .map.over { cursor: pointer; }
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.scene :is(button, .thread) { pointer-events: auto; }
+.back { position: absolute; right: 18px; bottom: 18px; height: 40px; padding: 0 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.back:hover { border-color: var(--gold); }
+.back:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.stage.whole .back, .stage:has(.thread) .back, .stage:not(.whole) .zoom { display: none; }
 .zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
 .zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 .zoom button:hover { border-color: var(--gold); }
@@ -42,14 +50,14 @@
 .stage path.ours { stroke-dasharray: 3 6; opacity: 0.35; }
 .stage:has(.near:is(:hover, :focus-visible)) path { opacity: 0.16; }
 .stage path.on { opacity: 1 !important; stroke-width: 2.4; }
-.near { all: unset; box-sizing: border-box; position: absolute; transform: translateY(-50%); cursor: pointer; padding: 5px 0; animation: show 0.35s backwards; }
+.near { all: unset; box-sizing: border-box; position: absolute; transform: translateY(-50%); cursor: pointer; padding: 5px 0; }
 .near.left { text-align: right; }
-.near::before { content: ""; position: absolute; top: 50%; left: -23px; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--c); }
+.near::before { content: ""; position: absolute; top: 50%; left: -23px; width: 11px; height: 11px; margin-top: -6px; border-radius: 50%; background: var(--c); transform: scale(var(--d, 1)); }
 .near.left::before { left: auto; right: -23px; }
 .near.ours::before { background: var(--panel-deep); box-shadow: inset 0 0 0 1.5px var(--c); }
 .near b { display: block; font: 500 18px/1.2 var(--serif); }
 .near small { display: block; color: var(--muted); font-size: 13px; line-height: 1.3; }
-.near :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.near :is(b, small) { opacity: var(--e, 1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near:hover b { color: var(--gold-bright); }
 .near:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 .me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 260px; padding: 30px 12px; text-align: center; }
@@ -85,6 +93,8 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 
 /* from one name to another */
 .thread { position: absolute; inset: 0; overflow-y: auto; padding: 34px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; scrollbar-color: var(--line) transparent; }
+/* the map stays at the sides, the words keep a quiet ground */
+.thread { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--panel-deep) 88%, transparent) 26% 74%, transparent); }
 .thread > :first-child { margin-top: auto; }
 .thread > :last-child { margin-bottom: auto; }
 .thread > button { all: unset; cursor: pointer; padding: 2px 10px; font: 500 30px/1.15 var(--serif); animation: show 0.4s backwards; }
@@ -99,6 +109,13 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 .none h1 { margin: 0; font: 500 28px/1.15 var(--serif); }
 .none p { color: var(--muted); }
 
+/* what the page is, for whoever lands here first */
+.base { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; margin-top: 44px; padding: 0 var(--pad); }
+.base > h2 { grid-column: 1 / -1; margin: 0; }
+.base h3 { margin: 0 0 8px; font: 500 22px/1.2 var(--serif); }
+.base p { margin: 0; max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.base a { color: var(--gold-bright); text-underline-offset: 3px; }
+
 /* the footer of every page, as wide as this one */
 .lore .foot { max-width: 1440px; }
 .lore .disclaimer { max-width: calc(1440px - 2 * (var(--edge) + var(--pad))); }
@@ -108,17 +125,20 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 @media (max-width: 1000px) {
   .board { display: block; height: auto; overflow: visible; }
   .stage { border-radius: 19px 19px 0 0; }
-  .stage :is(svg, .near, .side) { display: none; }
-  .me { position: static; transform: none; width: auto; padding: 34px 20px 30px; }
+  .stage :is(svg, .near, .side, .back) { display: none; }
+  .stage:not(.whole) .map { touch-action: pan-y; }
+  .stage.close { height: 52vh; min-height: 330px; }
+  .scene { position: static; }
+  .me { position: relative; left: auto; top: auto; transform: none !important; width: auto; padding: 24px 20px 34px; background: linear-gradient(var(--panel-deep) 60%, transparent); }
   .me::before { display: none; }
-  .trail { position: static; justify-content: center; padding: 0 20px 22px; }
+  .trail { display: none; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
   .thread { position: static; }
   .stage.whole { height: 62vh; min-height: 360px; }
 }
 @media (max-width: 640px) {
-  .ask { grid-template-columns: minmax(0, 1fr); }
+  .ask, .base { grid-template-columns: minmax(0, 1fr); }
   .more .btn { flex: 1; }
   .lore .tabs button { padding-inline: 11px; }
 }
-@media (prefers-reduced-motion: reduce) { .near, .thread > *, .step { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .thread > *, .step { animation: none; } }

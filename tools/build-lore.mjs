@@ -1,4 +1,4 @@
-// Makes lore/data.js, what the lore page shows: names, how they are joined, and the game's own line for it.
+// Makes lore/data.js, what the knowledge graph shows: names, how they are joined, and the game's own line for it.
 // Run: node tools/build-lore.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
 // Ties between people come from tools/lore-ties.tsv, each read against its line. The rest comes from the game's data.
 import { readFileSync, writeFileSync } from "node:fs";

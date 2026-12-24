@@ -1,4 +1,4 @@
-// The lore page: one name and all it is joined to, or the way from one name to another. The data is lore/data.js, made by tools/build-lore.mjs
+// The knowledge graph: one name and all it is joined to, or the way from one name to another. The data is lore/data.js, made by tools/build-lore.mjs
 (() => {
   "use strict";
   const D = window.NOE_LORE_MAP, $ = id => document.getElementById(id);
@@ -41,22 +41,24 @@
   /* ---------- one name ---------- */
   function showName(n) {
     const all = ties(n), once = [...new Map(all.slice().reverse().map(o => [o.to, o])).values()].reverse();      // the picture has each name once, by its best tie
-    const stage = $("stage"), W = stage.clientWidth, H = stage.clientHeight, fit = Math.max(3, Math.min(10, Math.floor((H - 130) / 56)));
+    const W = map.w, H = map.h, fit = Math.max(3, Math.min(10, Math.floor((H - 130) / 56)));
     const side = (list, s) => {
       const l = pickFew(list, fit), gap = Math.min(76, (H - 150) / Math.max(1, l.length));
       return l.map((o, i) => { const y = H / 2 + (i - (l.length - 1) / 2) * gap, v = (y - H / 2) / (H * 0.62); return { o, s, y, x: W / 2 + s * (Math.sqrt(1 - v * v) * W * 0.25 + 24) }; });
     };
     const left = once.filter(o => !o.to.alive), right = once.filter(o => o.to.alive), P = [...side(left, -1), ...side(right, 1)], more = (l, s) => (l.length > fit ? `, ${fit} of ${l.length}` : "");
-    stage.innerHTML =
-      `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" d="M${W / 2 + p.s * 80} ${H / 2} C${W / 2 + p.s * 175} ${H / 2} ${p.x - p.s * 105} ${p.y} ${p.x} ${p.y}"/>`).join("")}</svg>` +
+    const was = cast && cast.now();
+    $("scene").innerHTML =
+      `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` +
       (left.length ? `<span class="label side" style="left:26px">Items and places${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
-      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`};animation-delay:${i * 18}ms"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
+      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
       GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o)}</li>`).join("")}</ul>` : ""; }).join("");
     $("told").scrollTop = 0;
-    document.title = n.short + ": Lore Threads";
+    document.title = n.short + ": Knowledge Graph";
+    cast = newCast(n, P, was);
   }
   // Too many for the picture: some of every sort, the closest first
   function pickFew(list, fit) {
@@ -84,91 +86,220 @@
   }
   function showWay(a, b) {
     const steps = way(a, b), n = steps && steps.length;
-    $("stage").innerHTML = steps
+    cast = null;
+    $("scene").innerHTML = steps
       ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map(([, o], i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No thread joins these two</h1><p>${game ? "Not in this game alone. Try Both." : "Nothing in the game's lines ties them together yet."}</p></div></div>`;
     $("told").innerHTML = `<div class="does"><button type="button" data-share>Copy Link</button></div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
-    document.title = `${a.short} to ${b.short}: Lore Threads`;
+    document.title = `${a.short} to ${b.short}: Knowledge Graph`;
+    return steps ? [a, ...steps.map(x => x[1].to)] : [a, b];
   }
   const TRY = [["kitava", "headhunter"], ["zana", "faustus"], ["lilly-roth", "daresso"], ["kaom", "izaro"], ["shakari", "innocence"], ["sirus", "piety"], ["merveil", "atziri"]];
 
-  /* ---------- the whole map ---------- */
-  const spots = D.map.at.map(([i, x, y, weight], rank) => { const n = N[i], s = { n, x, y, rank, r: 1.6 + Math.sqrt(weight) * 0.55 }; n.spot = s; return s; });
-  // who stands out: people first, an item only when there is room for everything
-  const loud = spots.slice().sort((a, b) => (b.n.alive - a.n.alive) || a.rank - b.rank);
-  const threads = D.links.map(([a, b, t]) => [N[a].spot, N[b].spot, t]).filter(l => l[0] && l[1]);
-  const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
-  const view = { x: 0, y: 0, k: 0 };
-  let map = null, over = null, due = false;
-  const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
-  function fitMap() {
-    const X = spots.map(s => s.x), Y = spots.map(s => s.y), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
-    view.x = (a + b) / 2; view.y = (c + d) / 2; view.k = view.least = Math.min(map.w / (b - a + 90), map.h / (d - c + 70));
+  /* ---------- the map: always there, behind everything ---------- */
+  const { step, radius } = window.NOE_SETTLE, narrow = matchMedia("(max-width: 1000px)");
+  const regions = D.map.regions.map(([x, y, text]) => ({ x, y, text, dots: [], ties: [] }));
+  const spots = D.map.at.map(([i, x, y, weight, g], rank) => { const n = N[i], s = { n, x, y, home: [x, y], vx: 0, vy: 0, rank, r: radius(weight), ties: 0, in: regions[g] }; n.spot = s; s.in.dots.push(s); return s; });
+  const loud = spots.slice().sort((a, b) => (b.n.alive - a.n.alive) || a.rank - b.rank);      // who stands out: people first
+  // What is drawn, and what pulls: the ties that made the regions
+  const threads = D.links.map(([a, b, t, , , game]) => ({ a: N[a].spot, b: N[b].spot, t, game })).filter(l => l.a && l.b);
+  for (const l of threads) {
+    if (l.a.rank > l.b.rank) [l.a, l.b] = [l.b, l.a];      // from the one with more ties, so all that hangs on it bends the same way
+    const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM].includes(t)) continue;
+    const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
   }
-  const draw = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; if (map && map.isConnected) paint(); }); } };
+  const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
+  const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
+  let over = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
+  const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
+  const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
+
+  function size() {
+    const dpr = Math.min(2, devicePixelRatio || 1); map.dpr = dpr; map.w = $("stage").clientWidth; map.h = $("stage").clientHeight; map.width = map.w * dpr; map.height = map.h * dpr; view.least = whole().k;
+  }
+  function around(points, margin, most) {
+    const X = points.map(p => p[0]), Y = points.map(p => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
+    return { x: (a + b) / 2, y: (c + d) / 2, k: Math.min(most || Infinity, map.w / (b - a + margin), map.h / (d - c + margin)) };
+  }
+  const whole = () => around(spots.map(s => s.home), 84);
+  function fitMap() { const v = whole(); Object.assign(view, v); view.least = v.k; }
+
+  // The system's wish for less motion holds until you choose for yourself here
+  let moves = !matchMedia("(prefers-reduced-motion: reduce)").matches; try { const m = localStorage.getItem("noe-graph-motion"); if (m) moves = m === "on"; } catch {}
+  const sayMotion = () => { $("motion").textContent = moves ? "Motion On" : "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
+  const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; draw(); };      // the regions open like flowers
+  $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion();
+
+  /* One clock for all that moves: the dots settling, the camera, the names swinging out */
+  const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  function tick(now) {
+    frame = 0; const dt = Math.min(50, now - last || 16); last = now;
+    if (heat > 0.006 || warm) { for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
+    if (flight) { flight.start ??= now; flight.to(Math.min(1, (now - flight.start) / flight.ms)); if (now - flight.start >= flight.ms) { const f = flight; flight = null; if (f.done) f.done(); } }
+    paint(); if (heat > 0.006 || warm || flight) draw();
+  }
+  // The camera zooms about one still point, so what you chose glides to the middle
+  const clear = () => { cast = null; $("scene").innerHTML = ""; };
+  const mine = () => { if (!me && cast) { clear(); shade = 0; } flight = null; };
+  function fly(to, dark, ms, done) {
+    const from = { x: view.x, y: view.y, k: view.k }, was = shade, same = Math.abs(Math.log(to.k / from.k)) < 0.05, moving = cast;
+    const go = t => {
+      const e = soft(t); view.k = from.k * Math.pow(to.k / from.k, e); const w = same ? e : (1 / from.k - 1 / view.k) / (1 / from.k - 1 / to.k);
+      view.x = mix(from.x, to.x, w); view.y = mix(from.y, to.y, w); shade = mix(was, dark, e); if (moving) moving.place(t);
+    };
+    if (!moves || !ms) { flight = null; go(1); if (done) done(); paint(); return; }
+    flight = { to: go, ms, done }; go(0); draw();
+  }
+
+  /* The names round the chosen one: each starts from where it is on the map, or where it stood a moment ago */
+  function newCast(n, P, was) {
+    const scene = $("scene"), near = [...scene.querySelectorAll(".near")], lines = [...scene.querySelectorAll("path")], title = scene.querySelector(".me"), sides = scene.querySelectorAll(".side"), mid = [map.w / 2, map.h / 2];
+    const start = m => (was && was.get(m)) || null, at = new Map(), from = [n, ...P.map(p => p.o.to)].map(start);
+    let out = false;
+    return {
+      hides: new Set([n, ...P.map(p => p.o.to)].map(m => m.spot).filter(Boolean)),
+      now: () => at,
+      leave() { out = true; },
+      place(t) {
+        const where = (m, from, x, y, e, or) => { const [a, b] = !out && from ? from : m.spot ? [px(m.spot), py(m.spot)] : or;      // not on the map: out of the chosen name
+          return [mix(a, x, e), mix(b, y, e)]; };
+        const q = out ? 1 - t : t, e0 = soft(q), [mx, my] = where(n, from[0], ...mid, e0, mid); at.set(n, [mx, my]);
+        title.style.transform = `translate(-50%, -50%) translate(${mx - mid[0]}px, ${my - mid[1]}px) scale(${mix(0.45, 1, e0)})`; title.style.opacity = soft(q * 1.6 - 0.5);
+        sides.forEach(s => { s.style.opacity = soft(q * 3 - 2); });
+        P.forEach((p, i) => {
+          const m = p.o.to, e = soft(q * 1.25 - 0.25 * (i % 10) / 10), [x, y] = where(m, from[i + 1], p.x, p.y, e, [mx, my]), s = p.s; at.set(m, [x, y]);
+          near[i].style.transform = `translate(${x - p.x}px, ${y - p.y}px) translateY(-50%)`; near[i].style.setProperty("--e", soft(q * 2.6 - 1.6)); near[i].style.setProperty("--d", mix(m.spot ? Math.min(1.2, m.spot.r * dotSize() / 5.5) : 0.4, 1, e));
+          lines[i].setAttribute("d", `M${mx + s * 80 * e} ${my} C${mix(mix(mx, x, 0.4), mid[0] + s * 175, e)} ${mix(mix(my, y, 0.1), mid[1], e)} ${mix(mix(mx, x, 0.7), x - s * 105, e)} ${mix(mix(my, y, 0.6), y, e)} ${x} ${y}`);
+        });
+      }
+    };
+  }
+
+  /* ---------- drawing ---------- */
+  const dotSize = () => Math.min(2.4, Math.sqrt(view.k));
+  // Ties bend: inside a region like petals, between two regions along one shared road
+  function bend(l) {
+    const { a, b } = l, ax = px(a), ay = py(a), bx = px(b), by = py(b);
+    if (a.in === b.in) return [ax, ay, (ax + bx) / 2 - (by - ay) * 0.2, (ay + by) / 2 + (bx - ax) * 0.2, bx, by];
+    const turn = regions.indexOf(a.in) < regions.indexOf(b.in) ? 1 : -1, x = px(a.in), y = py(a.in), u = px(b.in), v = py(b.in);
+    return [ax, ay, (x + u) / 2 - (v - y) * 0.22 * turn, (y + v) / 2 + (u - x) * 0.22 * turn, bx, by];
+  }
+  function strokes(list, alpha, width, colour) {
+    if (!list.length) return;
+    g.globalAlpha = alpha; g.lineWidth = width; g.strokeStyle = colour; g.beginPath();
+    for (const l of list) { const [a, b, c, d, e, f] = bend(l); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); }
+    g.stroke();
+  }
   function paint() {
-    const g = map.g, W = map.w, H = map.h, k = view.k, near = over ? new Set(over.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, size = Math.min(2.2, Math.sqrt(k)) ;
+    const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize();
+    const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
-    const line = (l, alpha, width, colour) => { g.globalAlpha = alpha; g.lineWidth = width; g.strokeStyle = colour; g.beginPath(); for (const [a, b] of l) { g.moveTo(px(a), py(a)); g.lineTo(px(b), py(b)); } g.stroke(); };
-    const lit = threads.filter(([a, b]) => on(a) && on(b));
-    line(lit.filter(l => l[2] !== 0), near ? 0.04 : 0.1, 0.7, ink.text);
-    line(lit.filter(l => l[2] === 0), near ? 0.08 : 0.3, 0.9, ink.gold);
-    if (near) for (const s of near) line([[over, s]], 0.9, 1.5, s.n.colour);
-    for (const s of spots) {
-      const x = px(s), y = py(s); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
-      g.globalAlpha = !on(s) ? 0.1 : near && s !== over && !near.has(s) ? 0.25 : 1; g.fillStyle = s.n.colour; g.beginPath(); g.arc(x, y, s.r * size + (s === over ? 2 : 0), 0, 6.3); g.fill();
+    // a faint light under each region
+    for (const r of regions) {
+      let reach = 0, x = 0; for (const d of r.dots) { x += d.x; reach = Math.max(reach, Math.hypot(d.x - r.x, d.y - r.y)); }
+      r.top = r.dots.map(d => d.y).sort((a, b) => a - b)[Math.floor(r.dots.length / 9)]; r.cx = x / r.dots.length; r.reach = reach;
+      const X = px(r), Y = py(r), R = (reach + 26) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
+      const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
+      g.globalAlpha = light * (near ? 0.5 : 1); g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
     }
+    const lit = threads.filter(l => on(l.a) && on(l.b) && (!game || !l.game || l.game === game)), inside = lit.filter(l => l.a.in === l.b.in), by = new Map();
+    for (const l of inside) { const c = l.t === PEOPLE ? ink.gold : l.b.n.colour; if (!by.has(c)) by.set(c, []); by.get(c).push(l); }
+    for (const [c, l] of by) strokes(l, (c === ink.gold ? 0.42 : 0.26) * light * hush, 1, c);
+    // roads: bright where they leave, faint on the way
+    for (const l of lit) if (l.a.in !== l.b.in) {
+      const [a, b, c, d, e, f] = bend(l), fade = g.createLinearGradient(a, b, e, f), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.25, t + "50"); fade.addColorStop(0.75, t + "50"); fade.addColorStop(1, t);
+      g.globalAlpha = (l.t === PEOPLE ? 0.42 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); g.stroke();
+    }
+    if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) strokes([l], 0.95, 1.6, (l.a === chosen ? l.b : l.a).n.colour);
+    if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
+    for (const s of spots) {
+      if (hidden && hidden.has(s)) continue;
+      const x = px(s), y = py(s); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? 0.25 : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen ? 2 : 0); g.fillStyle = s.n.colour;
+      if (s.rank < 90 || s === chosen) { g.globalAlpha = a * 0.14; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.3); g.fill(); }
+      g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+    }
+    const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { g.globalAlpha = 1; return; }
     // Names, the loudest first, never on top of one another
     const taken = [], put = (text, x, y, font, colour, alpha, px, back) => {
       g.font = font; const w = g.measureText(text).width; if (x + w > W - 8) x = back === undefined ? W - 8 - w : back - w;      // no room: on the other side of its dot
       const box = [x - 5, y - px * 0.7, x + w + 5, y + px * 0.7]; if (box[2] < 0 || box[1] < 0 || box[3] > H || taken.some(t => t[0] < box[2] && t[2] > box[0] && t[1] < box[3] && t[3] > box[1])) return false;
-      taken.push(box); g.globalAlpha = alpha; g.lineJoin = "round"; g.lineWidth = 5; g.strokeStyle = ink.bg; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); return true;
+      taken.push(box); g.globalAlpha = alpha * say; g.lineJoin = "round"; g.lineWidth = 5; g.strokeStyle = ink.bg; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); return true;
     };
     g.textBaseline = "middle";
-    const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * size + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * size - 6);
-    if (over) { name(over, 20, 1); [...near].sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
-    const wide = view.k / view.least;
-    if (wide < 3.2) for (const [text, x, y, r] of D.map.regions) { const px0 = Math.round(Math.max(15, Math.min(23, r * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; put(text, (x - view.x) * k + W / 2 - g.measureText(text).width / 2, (y - r - view.y) * k + H / 2 - 4, g.font, ink.gold, near ? 0.35 : 1, px0); }
-    if (!over) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s) ) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
+    const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
+    if (small && me) taken.push([0, 0, W, 110]);      // the title is there
+    if (chosen) { name(chosen, 20, 1); [...near].sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
+    const wide = k / view.least;
+    if (wide < 3.2) for (const r of regions) if (r.text) { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2; put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99), g.font, ink.gold, near ? 0.35 : 1, px0); }
+    if (!chosen) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
   }
-  const zoomAt = (x, y, f) => { const k = Math.max(view.least * 0.8, Math.min(view.least * 14, view.k * f)); view.x += (x - map.w / 2) * (1 / view.k - 1 / k); view.y += (y - map.h / 2) * (1 / view.k - 1 / k); view.k = k; draw(); };
+
+  /* ---------- hands on the map ---------- */
+  const zoomed = (x, y, f) => { const k = Math.max(view.least * 0.8, Math.min(view.least * 14, view.k * f)); return { k, x: view.x + (x - map.w / 2) * (1 / view.k - 1 / k), y: view.y + (y - map.h / 2) * (1 / view.k - 1 / k) }; };
+  const zoomAt = (x, y, f) => { mine(); Object.assign(view, zoomed(x, y, f)); draw(); };
   const hit = (x, y, reach) => { let best = null, d = reach; for (const s of spots) if (on(s)) { const e = Math.hypot(px(s) - x, py(s) - y) - s.r; if (e < d) { d = e; best = s; } } return best; };
-  function showMap() {
-    const stage = $("stage"), people = loud.filter(on), fresh = !view.k;
-    stage.innerHTML = `<canvas class="map" tabindex="0" role="img" aria-label="Map of ${spots.length} names. Drag to move, scroll to zoom, choose a dot to open it. The search box and the list beside it reach the same names."></canvas><div class="zoom"><button type="button" data-zoom="1.6" aria-label="Zoom in">+</button><button type="button" data-zoom="0.625" aria-label="Zoom out">−</button><button type="button" data-zoom="0">Fit</button></div>`;
-    map = stage.firstElementChild; map.g = map.getContext("2d"); map.dpr = Math.min(2, devicePixelRatio || 1); map.w = stage.clientWidth; map.h = stage.clientHeight; map.width = map.w * map.dpr; map.height = map.h * map.dpr;
-    over = null; if (fresh || map.w !== view.w || map.h !== view.h) { fitMap(); view.w = map.w; view.h = map.h; }
-    hands(map); paint(); if (document.fonts) document.fonts.ready.then(draw);
-    const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">The names of Wraeclast, and what ties them together</h1><p class="about">Pick a name to see its ties, or type two and trace the way between them.</p><h2 class="label">Start Here</h2>${pills(once(people.map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}<h2 class="label">Regions</h2><div class="names">${D.map.regions.map(([t], i) => `<button type="button" data-region="${i}">${esc(t)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
-    $("told").scrollTop = 0; document.title = "Lore Threads: Name of Exile";
-  }
-  function hands(m) {
-    const down = new Map(); let moved = 0, gap = 0;
-    m.addEventListener("pointerdown", e => { m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; });
+  const world = (x, y) => [(x - map.w / 2) / view.k + view.x, (y - map.h / 2) / view.k + view.y];
+  {
+    const m = map, down = new Map(); let moved = 0, gap = 0, held = null;
+    const drop = () => { if (held) { held.hold = null; held = null; warm = 0; } };
+    m.addEventListener("pointerdown", e => { m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(e.offsetX, e.offsetY, 9) : null; });
     m.addEventListener("pointermove", e => {
       const was = down.get(e.pointerId);
-      if (!was) { if (e.pointerType === "mouse") { const s = hit(e.offsetX, e.offsetY, 9); if (s !== over) { over = s; m.classList.toggle("over", !!s); draw(); } } return; }
-      const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [e.offsetX, e.offsetY]);
+      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9); if (s !== over) { over = s; m.classList.toggle("over", !!s); draw(); } } return; }
+      const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [e.offsetX, e.offsetY]); if (me) return;
       if (down.size === 2) { const [p, q] = [...down.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap) zoomAt((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d / gap); gap = d; }
-      if (moved > 5) { over = null; m.classList.add("drag"); view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; draw(); }
+      if (moved <= 5) return;
+      m.classList.add("drag"); mine();
+      if (held) { held.hold = world(e.offsetX, e.offsetY); warm = 0.3; heat = Math.max(heat, 0.2); }      // pull a dot and what is tied to it follows
+      else { over = null; view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; }
+      draw();
     });
-    const up = e => { if (down.delete(e.pointerId) && e.type === "pointerup" && moved <= 5) { const s = hit(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 9 : 22); if (s) go(s.n.slug); } if (!down.size) m.classList.remove("drag"); gap = 0; };
+    const up = e => {
+      const mine = down.delete(e.pointerId); drop();
+      if (mine && e.type === "pointerup" && moved <= 5) { const s = hit(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 9 : 22); if (s && (!me || narrow.matches)) go(s.n.slug); else if (me && !narrow.matches) go(""); }
+      if (!down.size) m.classList.remove("drag"); gap = 0;
+    };
     m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up);
     m.addEventListener("pointerleave", () => { if (over && !down.size) { over = null; draw(); } });
-    m.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
-    m.addEventListener("keydown", e => { const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
+    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+    m.addEventListener("keydown", e => { if (me) return; const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
   }
-  $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; if (+b.dataset.zoom) zoomAt(map.w / 2, map.h / 2, +b.dataset.zoom); else { fitMap(); draw(); } });
-  $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (!b) return; const [, x, y, r] = D.map.regions[b.dataset.region]; view.x = x; view.y = y; view.k = Math.min(map.w, map.h) / (r * 2 + 40); draw(); });
+  $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; mine(); fly(+b.dataset.zoom ? zoomed(map.w / 2, map.h / 2, +b.dataset.zoom) : whole(), 0, 320); });
+  $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (b) { mine(); const r = regions[b.dataset.region]; fly(around(r.dots.map(d => d.home), 70), 0, 800); } });
+
+  function showMap() {
+    const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
+    $("told").innerHTML = `<h1 class="big">The names of Wraeclast, and what ties them together</h1><p class="about">Pick a name to see its ties, or type two and trace the way between them.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
+    $("told").scrollTop = 0; document.title = "Knowledge Graph: Name of Exile";
+  }
 
   /* ---------- where we are: the address says it, so Back works and links can be shared ---------- */
-  function show() {
-    $("stage").classList.toggle("whole", !me);
-    if (!me) showMap(); else if (end) showWay(me, end); else showName(me);
+  let shown = false;
+  function show(still) {
+    const stage = $("stage"), before = stage.classList.contains("whole") && shown; if (before && me) home = { x: view.x, y: view.y, k: view.k };
+    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = null; path = null;
+    map.tabIndex = me ? -1 : 0; if (me) map.setAttribute("aria-hidden", "true"); else map.removeAttribute("aria-hidden");
     $("from").value = me ? me.short : ""; $("to").value = end ? end.short : "";
+    const ms = still || !shown ? 0 : 950, first = !shown; shown = true;
+    if (!me) {
+      showMap(); if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; }
+      const v = whole(); view.least = v.k; if (cast) cast.leave();
+      if (!cast) clear();
+      if (first) { Object.assign(view, v); if (moves) bloom(); draw(); }
+      else fly(home || v, 0, ms, clear);
+      return;
+    }
+    if (end) { path = showWay(me, end); seePath(ms); return; }
+    sized(stage); showName(me); sized(stage);
+    const s = me.spot, mates = s ? [s, ...me.out.map(o => o.to.spot).filter(t => t && t.in === s.in)] : [], far = s ? Math.max(20, ...mates.map(t => Math.hypot(t.x - s.x, t.y - s.y))) : 0;
+    if (!s) { const l = me.out.map(o => o.to.spot).filter(Boolean).map(t => t.home); fly(l.length ? around(l, 160, view.least * 2.5) : whole(), narrow.matches ? 0.7 : 1, ms); }
+    else if (narrow.matches) { const k = Math.min(view.least * 9, Math.min(map.w - 60, map.h - 130) / (far * 2 + 24)); fly({ x: s.x, y: s.y - 44 / k, k }, 0, ms); }
+    else fly({ x: s.x, y: s.y, k: Math.max(view.least * 2.4, Math.min(view.least * 6, Math.min(map.w, map.h) * 0.46 / far)) }, 1, ms);
   }
+  const seePath = ms => { sized($("stage")); const l = path.filter(n => n.spot).map(n => n.spot.home); fly(l.length ? around(l, 160, view.least * 4) : whole(), 1, ms); };
+  const sized = stage => { if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; } };
   function open(place) {
     const [a, b] = place.split("/").map(s => slugs.get(s));
     me = a || null; end = a && b && b !== a ? b : null;
@@ -225,13 +356,14 @@
     const b = e.target.closest ? e.target.closest(".near") : null, stage = $("stage");
     stage.querySelectorAll("path.on").forEach(p => p.classList.remove("on")); $("told").querySelectorAll("li.on").forEach(l => l.classList.remove("on"));
     if (!b) return;
-    stage.querySelector(`path[data-p="${b.dataset.p}"]`).classList.add("on");
+    stage.querySelector(`path[data-p="${b.dataset.p}"]`)?.classList.add("on");
     const rows = [...$("told").querySelectorAll("li")].filter(l => l.dataset.to === b.dataset.go), t = $("told"); rows.forEach(l => l.classList.add("on"));
     if (rows[0]) { const r = rows[0].getBoundingClientRect(), v = t.getBoundingClientRect(); if (r.top < v.top || r.bottom > v.bottom) t.scrollTop += r.top - v.top - 60; }
   };
   $("stage").addEventListener("pointerover", light); $("stage").addEventListener("focusin", light);
-  let wide = innerWidth; addEventListener("resize", () => { if (innerWidth !== wide || !end) { wide = innerWidth; if (!end) show(); } });
 
-  open(location.hash.slice(1));
-  window.NOE_LORE_PAGE = { names: N, way, open };      // for trying it out
+  size(); fitMap(); open(location.hash.slice(1));
+  new ResizeObserver(() => { if (map.w !== $("stage").clientWidth || map.h !== $("stage").clientHeight) { if (end) { seePath(0); return; } size(); home = null; if (me) show(true); else { fitMap(); draw(); } } }).observe($("stage"));
+  if (document.fonts) document.fonts.ready.then(draw);
+  window.NOE_LORE_PAGE = { names: N, way, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
 })();

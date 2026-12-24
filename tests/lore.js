@@ -1,4 +1,4 @@
-// The lore page's data: every tie has its line and its wording, nothing is joined to itself, and the names people will look for are there
+// The knowledge graph's data: every tie has its line and its wording, nothing is joined to itself, and the names people will look for are there
 const { readFileSync } = require("node:fs"), { join } = require("node:path");
 const root = join(__dirname, ".."), bad = [];
 global.window = {}; require(join(root, "lore/data.js"));
