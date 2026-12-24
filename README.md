@@ -39,7 +39,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
-| `graph/` | The name graph. `graph/data.js` is made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv` and the game's text |
+| `graph/` | The name graph. `graph/data.js` and `graph/talk.js` (what the townsfolk say, loaded when a name is opened) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv` and the game's text |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
 

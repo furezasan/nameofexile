@@ -140,7 +140,7 @@
     /* Something to want, and the slam that is surely the one: MirrorGoals, RNGGoals, AboutToHit, KitavaAboutToHit */
     const GOALS = "GrindingGear|GrindingGear|Mirror:Mirror of Kalandra|Mirror:Mirror of Kalandra|RNG:RNG|RNG:RNG|Div:Divine Orb|Mageblood:Mageblood|Headhunter:Headhunter|LevelHundred|SixLink|TierOne|Uber|Hideout:Hideout|Stash:Stash|Loot:Loot|DPS:DPS|Exile|Endgame|Crafting:Crafting|Lootsplosion|MaxBlock".split("|").map(s => s.split(":"));
     const GOAL_FORMS = { mixed: ["{x}Goals:6", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "My{x}Goals:0.8"],
-      silly: ["{x}Goals:5", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "{x}GoalsAgain:0.7", "Failed{x}Goals:1", "Unreal{x}Goals:0.5", "Daily{x}Goals:0.8", "Lower{x}Goals:0.6", "NextOneIs{x}:1.2", "StillAboutToHit{x}:0.8"] };
+      silly: ["{x}Goals:5", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "{x}GoalsAgain:0.7", "Failed{x}Goals:1", "Unreal{x}Goals:0.5", "Daily{x}Goals:0.8", "Lower{x}Goals:0.6", "NextOneIs{x}:1.2", "StillAboutToHit{x}:0.8", "Since{x}:2.5"] };      // TenDaysSinceMageblood
     const ABOUT_TO = "AboutToHit AboutToHit AboutToHit JustAboutToHit StillAboutToHit ThisOneWillHit NextSlamWillHit AboutToHitBig ItsAboutToHit OneMoreAndItHits SwearItsAboutToHit AboutToBrick AlwaysAboutToHit NeverAboutToHit AboutToHitReset".split(" ");
     const GOAL_CATS = new Set(["unique", "currency", "card", "mechitem", "league", "mechanic", "boss", "god", "place", "own", "meta", "socket", "base"]);
     // GodTierDrops, GodTierRNG, GodTierMageblood, GodTierKitavaDrops
@@ -166,7 +166,7 @@
         const name = (front ? front.said : "") + f.replace("{x}", x);
         return RUDE.test(name) || isPlural(x) && /{x}Is/.test(f) ? null : madeOf(name, "goal", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: x, source: of ? { id: of.id, name: of.name, cat: of.cat } : null }], c);
       }
-      const does = e && ["boss", "god", "monster"].includes(e.cat) && Math.random() < 0.3, f = !x ? pick(ABOUT_TO) : does || me && Math.random() < 0.5 ? pick(["{x}AboutToHit", "{x}IsAboutToHit"]) : me ? "{x}Goals" : pickWeighted(forms.map(s => s.split(":")), s => (/Hit|NextOne/.test(s[0]) && /^(?:GrindingGear|RNG|DPS|Exile|Uber|Hideout|Stash|Crafting)$/.test(x) ? 0 : +s[1]))[0];
+      const does = e && ["boss", "god", "monster"].includes(e.cat) && Math.random() < 0.3, f = !x ? pick(ABOUT_TO) : does || me && Math.random() < 0.5 ? pick(["{x}AboutToHit", "{x}IsAboutToHit"]) : me ? "{x}Goals" : pickWeighted(forms.map(s => s.split(":")), s => /^Since/.test(s[0]) && (curClass || !of || !["unique", "currency"].includes(of.cat) || !of.name.includes(x)) || /Hit|NextOne/.test(s[0]) && /^(?:GrindingGear|RNG|DPS|Exile|Uber|Hideout|Stash|Crafting)$/.test(x) ? 0 : +s[1])[0].replace(/^Since/, () => sinceWhen());
       const front = curClass && !me ? classFirst(c, x || f, !/^\{x\}|^(?:Daily|Failed|Unreal|Lower)/.test(f) || does) : null;
       if (curClass && !me && !front) return null;
       const name = (front ? front.said : "") + f.replace("{x}", x);

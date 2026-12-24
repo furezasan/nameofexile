@@ -3,16 +3,16 @@
   "use strict";
   const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10;
-  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [MEET, "Who And Where"], [NEXT, "Nearby"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3];      // how far a step takes you: ties between people read best
+  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13;
+  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [NEXT, "Nearby"], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5];      // how far a step takes you: ties between people read best
 
   const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
   const N = D.nodes.map(([name, cat, game, pick]) => {
     const [short, ...rest] = name.split(", "), [kind, colour, alive, key] = D.cats[cat];
     const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [], tells: [], heard: [] };
     // "The Witch slew ...", but Kaom is just Kaom
-    n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
+    n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Ardura|Azak|Orok|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
     n.pick = pick === undefined ? key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : pick;      // as the generator's links write it
     return n;
   });
@@ -34,7 +34,7 @@
 
   for (const [i, l] of D.places) N[i].says = l;
   let game = 0, me = null, end = null, trail = [];
-  const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.short);
+  const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
   const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b));
   const caption = (o, n) => o.done.replace(/^(is|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
@@ -61,16 +61,25 @@
     const was = cast && cast.now();
     $("scene").innerHTML =
       `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` +
-      (left.length ? `<span class="label side" style="left:26px">Items and places${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
+      (left.length ? `<span class="label side" style="left:26px">${n.kind === "Act" ? "Places and quests" : "Items and places"}${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length ? "" : `<p class="about">Nothing in this game. Try Both.</p>`) +
-      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> <span>${esc(caption(o, n))}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
-      aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame));
-    $("told").scrollTop = 0;
+      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Our own grouping, not a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o))}</b> ${n.kind === "Act" || n.kind === "Quest" ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+      aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="talk"></div>`;
+    $("told").scrollTop = 0; talk(n);
     document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
+  }
+  // What the people in the towns say of a name. There is a lot of it, so it comes when the first name is opened
+  let asked = null;
+  function talk(n) {
+    asked ||= new Promise((done, fail) => { const s = document.createElement("script"); s.src = "talk.js"; s.onload = done; s.onerror = () => { asked = null; fail(); }; document.head.append(s); });
+    asked.then(() => {
+      const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game); if (me !== n || !l.length || !$("talk")) return;
+      $("talk").innerHTML = `<h2 class="label">What They Say</h2>` + l.map(([who, by, text]) => `<blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote>`).join("");
+    }, () => {});
   }
   // Too many for the picture: some of every sort, the closest first
   function pickFew(list, fit) {
@@ -285,7 +294,7 @@
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 

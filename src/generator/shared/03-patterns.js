@@ -14,6 +14,7 @@
     !/^[aeiou]/i.test(b) && !/(ed|ing|[^s]s)$/i.test(b) && a.slice(-1).toLowerCase() !== b[0].toLowerCase();
   const fuse = (a, b) => a + (canFuse(a, b) ? b.toLowerCase() : b);
 
+  const sinceWhen = () => pick(["Two", "Three", "Five", "Six", "Seven", "Nine", "Ten", "Ten", "Ten", "Twelve", "Twenty", "Thirty", "Forty", "Fifty", "Ninety", "Hundred"]) + pick(["Days", "Hours"]) + "Since";
   const TEMPLATES = [
     // Commands: WakeNotKitava, OutrunTheCyclone. Then BetweenAshAndSun, ColderThanIzaro
     { id: "command", w: 2.2, pickW: 2.5, slots: ["eight"], make: p => commandName(p[0]) },
@@ -230,6 +231,9 @@
     { id: "ph-path", w: 2, tone: "silly", slots: ["ph:path"], join: ([a]) => "PathOf" + a },
     { id: "ph-just", w: 1, tone: "silly", slots: ["ph:just"], join: ([a]) => /^(Logout|Sprint)$/.test(a) ? "Just" + a + pick(["", "Exile", "Already", "Bro"]) : "Just" + a + "It" },
     { id: "ph-onemore", w: 1, tone: "silly", slots: ["ph:onemore"], join: ([a]) => "OneMore" + a },
+    // InBeforeNerf, InBeforeBan; TenDaysSinceDrop, TwelveHoursSinceDiv
+    { id: "ph-inbefore", w: 1, tone: "silly", slots: ["ph:inbefore"], join: ([a]) => "InBefore" + a },
+    { id: "ph-since", w: 1.4, tone: "silly", slots: ["ph:since"], join: ([a]) => sinceWhen() + a },
     { id: "ph-whereis", w: 1, tone: "silly", slots: ["ph:whereis"], join: ([a]) => (isMany(a) || a === "Pants" ? "WhereAreMy" : "WhereIsMy") + a },
     { id: "ph-ninja", w: 1, tone: "silly", slots: ["ph:ninja"], join: ([a]) => "NinjaNerfed" + a },
     { id: "ph-stand", w: 1, tone: "silly", slots: ["ph:stand"], join: ([a]) => "DontStandIn" + a },
@@ -349,7 +353,7 @@
     { id: "minmax-pick", w: 6, tone: "silly", needsMeta: true, slots: ["minmaxer"], join: ([a]) => a },
     { id: "minmax-word", w: 0.9, pickW: 3, tone: "silly", broad: true, slots: ["chatx"], join: ([a]) => minMaxWith(a) },
     { id: "chat-line", w: 0.7, tone: "silly", broad: true, slots: ["chatline"], join: ([a]) => a },
-    { id: "they-nerfed", w: 0.9, pickW: 3, tone: "silly", broad: true, slots: ["nerfed"], join: ([a]) => pick(["TheyNerfed" + a, "TheyKilled" + a, "TheyDeleted" + a, "GGGKilled" + a, "WhoKilled" + a, "TheyGutted" + a, agree(a, "IsDead"), agree(a, "IsDeadAgain"), agree(a, "IsActuallyDead"), "RipTo" + a, a + "GotDeleted", "TheyBuriedMy" + a]) },
+    { id: "they-nerfed", w: 0.9, pickW: 3, tone: "silly", broad: true, slots: ["nerfed"], join: ([a]) => pick(["InBefore" + a + "Nerf", "TheyNerfed" + a, "TheyKilled" + a, "TheyDeleted" + a, "GGGKilled" + a, "WhoKilled" + a, "TheyGutted" + a, agree(a, "IsDead"), agree(a, "IsDeadAgain"), agree(a, "IsActuallyDead"), "RipTo" + a, a + "GotDeleted", "TheyBuriedMy" + a]) },
     { id: "nerf-stack", w: 0.8, tone: "silly", broad: true, game: "1", slots: ["stackattr"], join: ([a]) => pick(["TheyNerfed" + a + "Stacker", "TheyKilled" + a + "Stacker", "TheyDeleted" + a + "Stack", a + "StackerIsDead", a + "StackerIsDead", a + "StackingIsDead", "RipTo" + a + "Stacker", "WhoKilled" + a + "Stacker", a + "StackerSurvivor", "GGGHates" + a + "Stack"]) },
     { id: "still-op", w: 0.8, pickW: 2.5, tone: "silly", broad: true, slots: ["opthing"], join: ([a]) => agree(a, pick(["IsStillOP", "IsStillOP", "IsGoodNow", "IsFinallyGood", "IsStillBroken", "WasAlwaysOP"])) },
     { id: "client", w: 0.8, tone: "silly", broad: true, slots: ["memewho"], join: ([a]) => pick([a + "OnWrongClient", a + "OnGoodClient", a + "NeedsAGoodClient", a + "OnNormalClient", a + "OnStreamerClient", a + "GotTheClient", a + "ClientDiff"]) },

@@ -1,7 +1,7 @@
 // Downloads item affix names and monster names from poedb.tw (PoE1) and poe2db.tw (PoE2)
 // into tools/raw/. Polite: one request at a time with a pause.
-// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas] [1|2]     then: node tools/build-data.mjs
-import { mkdir, writeFile } from "node:fs/promises";
+// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas|maps|quests|talk] [1|2]     then: node tools/build-data.mjs
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,6 +20,13 @@ async function get(url) {
   throw new Error("failed " + url);
 }
 
+// An area's page: for each area of that name, the bosses fought there and the line the game shows for it
+const plain = t => t.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const linked = html => [...html.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])).filter(n => !/DNT/.test(n)), saying = html => plain((/<div class="FlavourText">([\s\S]*?)<\/div>/.exec(html) || [])[1] || "");
+const areaPage = html => new Map(html.split(/(?=<div class="property">Id: )/).slice(1).map(p => [(/^<div class="property">Id: <span[^>]*>([^<]+)</.exec(p) || [])[1], { bosses: linked((/Boss Fights: ([\s\S]*?)<\/span><\/div>/.exec(p) || [])[1] || ""), says: saying(p) }]));
+const pageOf = name => name.replace(/ /g, "_").replace(/['’,]/g, "").replace("ö", "%C3%B6");
+const areasOf = async game => Object.values(JSON.parse(await get("https://repoe-fork.github.io/" + (game === 2 ? "poe2/" : "") + "world_areas.min.json")));
+
 const only = process.argv[2];
 const games = process.argv[3] ? [Number(process.argv[3])] : [1, 2];
 await mkdir(OUT, { recursive: true });
@@ -27,21 +34,67 @@ for (const game of games) {
   const base = SITES[game];
   if (!only || only === "areas") {
     // Story areas and towns: what each leads to and the line the game shows for it, with the bosses met there
-    const plain = t => t.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-    const all = Object.values(JSON.parse(await get("https://repoe-fork.github.io/" + (game === 2 ? "poe2/" : "") + "world_areas.min.json")));
+    const all = await areasOf(game);
     const story = all.filter(a => (game === 1 ? /^[12]_\d+_/ : /^G\d+_(?!WorldMap)|^G_Endgame_Town/).test(a.id) && !/unused|DNT/i.test(a.name)), ids = new Map(all.map(a => [a.id, a])), rows = [];
     for (const name of new Set(story.map(a => a.name))) {
-      let html = ""; try { html = await get(base + name.replace(/ /g, "_").replace(/['’,]/g, "")); } catch { console.log("no page: " + name); }
-      const parts = html.split(/(?=<div class="property">Id: )/).slice(1);
+      let html = ""; try { html = await get(base + pageOf(name)); } catch { console.log("no page: " + name); }
+      const parts = areaPage(html);
       for (const a of story.filter(a => a.name === name)) {
-        const part = parts.find(p => plain(p.slice(0, 160)).startsWith("Id: " + a.id + " ") || new RegExp("^<div class=\"property\">Id: <span[^>]*>" + a.id + "</span>").test(p)) || "";
-        rows.push({ id: a.id, name, act: a.act, town: !!a.is_town, to: [...new Set((a.connections || []).map(c => ids.get(c)?.name).filter(n => n && n !== name))],
-          bosses: [...((/Boss Fights: ([\s\S]*?)<\/span><\/div>/.exec(part) || [])[1] || "").matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])), says: plain((/<div class="FlavourText">([\s\S]*?)<\/div>/.exec(part) || [])[1] || "") });
+        const { bosses = [], says = "" } = parts.get(a.id) || {};
+        rows.push({ id: a.id, name, act: a.act, town: !!a.is_town, to: [...new Set((a.connections || []).map(c => ids.get(c)?.name).filter(n => n && n !== name))], bosses, says });
       }
       await sleep(PAUSE);
     }
     await writeFile(join(OUT, `poedb${game}-areas.json`), JSON.stringify(rows, null, 1));
     console.log(`poe${game} areas: ${rows.length}, with a boss ${rows.filter(r => r.bosses.length).length}, with a line ${rows.filter(r => r.says).length}`);
+    if (only) continue;
+  }
+  if (!only || only === "quests") {
+    // Each act's quests, with what the game's journal says of them
+    const rows = [];
+    for (let act = 1; act <= (game === 1 ? 11 : 9); act++) {
+      let html = ""; try { html = await get(base + "Act_" + act); } catch { console.log("no page: Act " + act); continue; }
+      const part = html.split(/<h5 class="card-header">/).find(p => /^\s*Act \d+ Quest \//.test(p)) || "";
+      for (const c of part.split('<div class="col">').slice(1)) {
+        const name = plain((/<a class="Quest"[^>]*>([^<]+)<\/a>/.exec(c) || [])[1] || ""), of = [...c.matchAll(/<div class="property">([^<]+)<\/div>/g)].map(m => plain(m[1])), says = plain((/<div class="implicitMod">([\s\S]*?)<\/div>/.exec(c) || [])[1] || "");
+        if (name && !/DNT|unused/i.test(name + says)) rows.push({ name, act: +(/^Act (\d+)$/.exec(of.find(t => /^Act \d+$/.test(t)) || "") || [, act])[1], kind: of[0] || "", says });
+      }
+      await sleep(PAUSE);
+    }
+    await writeFile(join(OUT, `poedb${game}-quests.json`), JSON.stringify(rows, null, 1));
+    console.log(`poe${game} quests: ${rows.length}, with a line ${rows.filter(r => r.says).length}`);
+    if (only) continue;
+  }
+  if (!only || only === "talk") {
+    // What the people in the towns say, each line under its topic. A topic is often a quest
+    const folk = (await readFile(new URL("town-folk.tsv", import.meta.url), "utf8")).split(/\r?\n/).map(l => l.split("\t")).filter(r => r[1] === String(game)).flatMap(r => r[2].split(", ")).map(w => w === "HoodedOne" ? "The Hooded One" : w), rows = [];
+    // Dialla's page is Lady Dialla's: the name as the game's dialogue has it
+    const full = [...new Set(JSON.parse(await readFile(join(OUT, `repoe${game}-npc.json`), "utf8")).flatMap(x => x.npcs || []))];
+    for (const who of new Set(folk)) {
+      let html = "";
+      for (const w of new Set([...full.filter(f => f === who), ...full.filter(f => f.split(/[ ,]+/).includes(who)).slice(0, 3), who])) { const res = await fetch(base + pageOf(w), { headers: { "User-Agent": UA } }); if (res.ok) html = await res.text(); if (/ — <strong>/.test(html)) break; await sleep(300); }
+      if (!/ — <strong>/.test(html)) { console.log("nothing said by " + who); continue; }
+      for (const m of html.matchAll(/<tr><td>((?:(?!<\/td>)[\s\S])*?)<br\s*\/?>([^<>]+?) — <strong>([^<]+)<\/strong>/g)) rows.push({ topic: plain(m[2]), who: plain(m[3]), text: plain(m[1].replace(/<br\s*\/?>|<continue>/g, " ")) });
+      await sleep(PAUSE);
+    }
+    await writeFile(join(OUT, `poedb${game}-talk.json`), JSON.stringify(rows, null, 1));
+    console.log(`poe${game} talk: ${rows.length} lines, ${new Set(rows.map(r => r.who)).size} people`);
+    if (only) continue;
+  }
+  if (!only || only === "maps") {
+    // Endgame maps and boss arenas. PoE2 has one page with all of them; PoE1 has a page for each
+    const MAPS = game === 1 ? /^(MapWorlds|MapAtziri|BreachBoss|BestiaryLeague_|AbyssLeague|AtlasExilesBoss|DelveBoss|Synthesis_(Boss|MapBoss)|HeistBoss|MavenBoss|Incursion_Temple1$|Expedition|AzmeriLeagueBoss|SettlersBoss|EndGame_Labyrinth_boss)/ : /^(Map|Expedition|Abyss)/;
+    const rows = [], done = new Map(), add = (id, name, { bosses, says }) => { const had = done.get(name); if (!had) { const r = { id, name, bosses: [...new Set(bosses)], says }; done.set(name, r); rows.push(r); } else { had.bosses = [...new Set([...had.bosses, ...bosses])]; had.says ||= says; } };
+    if (game === 2) for (const c of (await get(base + "Waystones")).split('<div class="col">').slice(1)) { const name = plain((/<a class="WorldAreas"[^>]*>([^<]+)<\/a>/.exec(c) || [])[1] || ""); if (name && !/DNT|Hideout/.test(name)) add("", name, { bosses: linked((/Boss Fights: ([\s\S]*?)<\/div>/.exec(c) || [])[1] || ""), says: saying(c) }); }
+    const all = (await areasOf(game)).filter(a => MAPS.test(a.id) && a.bosses.length && !/DNT/.test(a.name) && !(done.get(a.name)?.bosses.length)), few = +process.argv[4] || Infinity; let n = 0;
+    for (const name of new Set(all.map(a => a.name))) {
+      if (n++ >= few) break;
+      const res = await fetch(base + pageOf(name), { headers: { "User-Agent": UA } }), page = res.ok ? areaPage(await res.text()) : new Map(), here = all.filter(a => a.name === name && page.has(a.id));
+      if (!here.length) console.log("no page: " + name + " " + res.status); for (const a of here) add(a.id, name, page.get(a.id));
+      await sleep(PAUSE);
+    }
+    if (few === Infinity) await writeFile(join(OUT, `poedb${game}-maps.json`), JSON.stringify(rows, null, 1)); else console.log(JSON.stringify(rows.slice(-few)));
+    console.log(`poe${game} maps: ${rows.length}, with a boss ${rows.filter(r => r.bosses.length).length}, with a line ${rows.filter(r => r.says).length}`);
     if (only) continue;
   }
   if (game === 2 && (!only || only === "atlas")) {

@@ -58,6 +58,8 @@
     just: { words: "Vaal Corrupt Slam Sell Craft Annul Chance Brick Respec Sprint Dodge Logout Delete Mirror Scour Reroll Juice " +
       "Alch Exalt Regal Fracture Imprint Recomb Divine Spam Roll Skip Quit Unequip Trade Flip Ship Vendor Salvage Gamble Link Stack Farm", data: null },
     onemore: { words: "Map Run Slam Trial Breach Ritual Vaal Try Waystone Div Respec League Boss Reroll Craft Delve Heist Sanctum Lab Expedition Blight Legion Harvest Tablet Strongbox Abyss Essence Wisp Atlas Slot Socket Link Chance Fossil Altar Wave Floor Round Ascendancy", data: "mechwhole", chance: 0.45 },
+    inbefore: { words: "Nerf Nerf Nerf Nerf Ban Ban Ban Ban TheNerf TheBan Nerfs Hotfix Rollback PatchNotes", data: null },
+    since: { words: "Drop Drop Drop Drop Div Div Div Div Divine Mirror Exalt Tink Loot Upgrade", data: "item", chance: 0.25 },
     whereis: { words: "Divine Mirror Tink Loot Exalt Div Mageblood Headhunter Sanity Drop Stash Build Exalts Chaos Gold Spirit Life Mana Dps Resists Links Sockets Wisps Map Waystone Portal Corpse Minions Totems Flask Charm Ascendancy Uniques Currency Pants Keys Sextant Scarab Tablet", data: "item", chance: 0.35 },
     ninja: { words: "MyBuild MyTotems Minions Totems Ignite Bleed Crits Loot DropRates Everything", data: "cthing", plural: true, chance: 0.5 },
     stand: { words: "TheBurning Degen Caustic TheFire Chilled Desecrated Shocked Fire Ice TheRed TheGlow TheGoo TheCircle Bubbles Smoke Lightning Puddles TheSlime TheBeam Ground Poison Chaos TheVoid", data: null },

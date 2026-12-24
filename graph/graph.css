@@ -24,7 +24,7 @@
 .back { position: absolute; right: 18px; bottom: 18px; height: 40px; padding: 0 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 .back:hover { border-color: var(--gold); }
 .back:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.stage.whole .back, .stage:has(.thread) .back, .stage:not(.whole) .zoom { display: none; }
+.stage.whole .back, .stage:not(.whole) .zoom { display: none; }
 .key { position: absolute; left: 26px; bottom: 20px; display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 13px; line-height: 1.3; pointer-events: none; }
 .key li { display: flex; align-items: center; gap: 9px; }
 .key .dot { margin: 0; }
@@ -134,7 +134,8 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
 @media (max-width: 1000px) {
   .board { display: block; height: auto; overflow: visible; }
   .stage { border-radius: 19px 19px 0 0; }
-  .stage :is(svg, .near, .side, .back) { display: none; }
+  .stage :is(svg, .near, .side) { display: none; }
+  .back { top: 14px; right: 14px; bottom: auto; height: 36px; padding: 0 11px; font-size: 13px; }
   .stage:not(.whole) .map { touch-action: pan-y; }
   .stage.close { height: 52vh; min-height: 330px; }
   .scene { position: static; }
@@ -143,7 +144,7 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
   .trail { display: none; }
   .key { left: 18px; right: 18px; top: 16px; bottom: auto; display: flex; flex-wrap: wrap; gap: 5px 16px; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
-  .thread { position: static; }
+  .thread { position: static; margin-top: 30px; }
   .base { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .stage.whole { height: 62vh; min-height: 360px; }
 }
