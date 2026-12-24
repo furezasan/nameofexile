@@ -416,7 +416,13 @@
       else toast("Could not copy");
     }
   });
-  $("luck").addEventListener("click", () => { const l = N.filter(n => n.alive && n !== me && ties(n).length > 3); go(l[Math.floor(Math.random() * l.length)].slug); });
+  // Somebody at random, or how two of them are connected: a path with a stop or more on the way, but not a long one, told by the game all along
+  const anyone = few => { const l = N.filter(n => n.alive && n.kind !== "Monster" && n !== me && ties(n).length > few); return l[Math.floor(Math.random() * l.length)]; };
+  function anyWay() {
+    for (let i = 0; i < 8; i++) { const a = anyone(4), b = anyone(4), steps = a !== b && way(a, b); if (steps && steps.length > 1 && steps.length < 7 && !outside(steps) && !steps.some(o => o.type === OURS)) return wayTo(a, b); }
+    return null;
+  }
+  $("luck").addEventListener("click", () => go(Math.random() < 0.5 && anyWay() || anyone(3).slug));
   // Pointing at a name lights its line and its row
   const light = e => {
     const b = e.target.closest ? e.target.closest(".near") : null, stage = $("stage");

@@ -25,10 +25,11 @@
       if (sidesSeen.has(key)) return sidesSeen.get(key);
       const list = k => ((typeof window !== "undefined" && window[k]) || {}), title = (asc || "").toLowerCase().replace(/^abyssal lich$/, "lich"), ascs = asc ? [title] : ascsOf(game, cls).map(a => a.toLowerCase());
       const own = new Set(ascs.flatMap(a => list("NOE_ASC_NODES")[game + "|" + a] || [])), hidden = new Set(ascs.flatMap(a => list("NOE_ASC_HIDDEN")[game + "|" + a] || [])), others = new Set([...Object.values(list("NOE_ASC_NODES")), ...Object.values(list("NOE_ASC_HIDDEN"))].flat().filter(n => !own.has(n) && !hidden.has(n)));
-      const sides = ((THEMES.gearOf(game, cls) || [])[1] || []).map(a => a[0].toLowerCase()), groups = [{ w: 5, l: [] }, { w: 3, l: [] }, { w: 3, l: [] }, { w: 4.5, l: [] }];
+      const sides = ((THEMES.gearOf(game, cls) || [])[1] || []).map(a => a[0].toLowerCase()), corner = [...sides].sort().join(""), near = side => (corner ? [...side].sort().join("") === corner : false),      // a Druid's keystones are the ones between strength and intelligence
+        groups = [{ w: 5, l: [] }, { w: 3, l: [] }, { w: 3, l: [] }, { w: 4.5, l: [] }];
       for (const e of entries) {
         if ((e.cat !== "notable" && e.cat !== "keystone") || (e.game !== "b" && e.game !== game) || /^(Target|Path of|Weapon Mastery|Warband)|Ascendancy$/.test(e.name)) continue;
-        const at = own.has(e.name) ? 0 : hidden.has(e.name) ? 1 : others.has(e.name) ? -1 : e.cat === "keystone" ? ([...(treeSide.get(game + "|" + e.name) || "")].some(s => sides.includes(s)) ? 3 : -1) : e.classes.includes(cls) ? 2 : -1;
+        const at = own.has(e.name) ? 0 : hidden.has(e.name) ? 1 : others.has(e.name) ? -1 : e.cat === "keystone" ? (near(treeSide.get(game + "|" + e.name) || "") ? 3 : -1) : e.classes.includes(cls) ? 2 : -1;
         if (at < 0) continue;
         const looksLike = new Set(e.tokens.filter(t => t.pos === "a").map(t => t.w)), isLook = w => looksLike.has(w) || isAdjective(w);
         const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOURS.test(t.w)).map(t => t.w), whole = lettersOnly(e.name.split(/[\s-]+/).map(cap).join(""));
@@ -75,7 +76,9 @@
       { const b = THEMES.bodyOf(asc, "class"); if (b) put("body", { e: src, n: b.parts.filter(okWord) }); }      // a Monk's knuckles, a Ritualist's fingers
       const patron = THEMES.patronOf(asc, game), people = [...new Set([...THEMES.ascLore(game, asc).names, ...(patron ? patron.speakers.flatMap(x => x.split(" ")) : []), ...THEMES.tiesOf(game, cls).map(t => t[0])])].filter(w => okWord(w) && THEMES.NAMES.has(w));
       for (const w of people) put("lore", { e: known(w, ["god", "boss"]) || entries.find(e => here(e) && ["god", "boss"].includes(e.cat) && e.name.split(/[\s,]+/).includes(w)) || src, who: [w] });
-      passivesOf(game, cls, asc).forEach((g, n) => g.l.forEach(x => put(n < 2 ? "ascendancy" : "tree", x)));
+      // Its corner of the tree has some 200 notables and a handful of keystones, which everybody knows: those are a quarter of what is drawn
+      const passives = passivesOf(game, cls, asc), often = Math.max(1, Math.round(passives[2].l.length / 3 / (passives[3].l.length || 1)));
+      passives.forEach((g, n) => g.l.forEach(x => { for (let k = 0; k < (n === 3 ? often : 1); k++) put(n < 2 ? "ascendancy" : "tree", x); }));
       // What it fights with, the rarer words of those bases, and the uniques made on them
       const arms = [...new Set((THEMES.gearOf(game, cls) || [[]])[0])], tags = arms.map(w => "#" + (w === "Talisman" && game === "2" ? "talisman" : w.toLowerCase())), armed = n => arms.some(w => new RegExp("(?:^| )" + w + "$", "i").test(n)), bases = entries.filter(e => e.cat === "base" && here(e) && baseKind.get(game + "|" + e.name) !== "a" && (armed(e.name) || e.themes.some(t => tags.includes(t)))), named = new Set(bases.map(e => e.name)), use = new Map();
       for (const e of bases) for (const t of e.tokens) use.set(t.w, (use.get(t.w) || 0) + 1);
