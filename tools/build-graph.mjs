@@ -42,19 +42,19 @@ for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Ein
 const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites)$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
 // Peoples the generator knows only by where they live: the Ardura have their caravan, the Azak their bog
-for (const name of ["Ardura", "Azak", "Orok", "Abyssals"]) byKey.set("faction|" + name, { name, cat: "faction", game: name === "Abyssals" ? "b" : "2", own: true });
+for (const name of ["Ardura", "Azak", "Orok", "Abyssals", "Meridian Free Traders"]) byKey.set("faction|" + name, { name, cat: "faction", game: /^(Abyssals|Meridian Free Traders)$/.test(name) ? "b" : "2", own: true });
 const nodes = [...byKey.values()], named = new Map();
 const call = (w, n) => { const k = w.toLowerCase(); if (!named.has(k)) named.set(k, []); named.get(k).push(n); };
 for (const n of nodes) { call(n.name, n); if (n.short) call(n.short, n); }
 const best = l => l.slice().sort((a, b) => KEEP.indexOf(a.cat) - KEEP.indexOf(b.cat))[0] || null;
 const exact = (name, cats) => best((named.get(name.toLowerCase()) || []).filter(n => !cats || cats.includes(n.cat)));
 const people = nodes.filter(n => isPerson(n) || n.cat === "place");
-const FULL = { Silas: "Lord Silas", "Benevolent Dreamer": "The Benevolent Dreamer", AlHezmin: "Al-Hezmin", CleansingFire: "The Cleansing Fire", Exarch: "The Searing Exarch", Eater: "The Eater of Worlds", BrineKing: "Tsoagoth, The Brine King", Chaos: "Chaos", HoodedOne: "The Hooded One", Knights: "Knights of the Sun", Circle: "Druids of the Broken Circle", Scythe: "Black Scythe Mercenaries", Chalice: "Order of the Chalice", Syndicate: "Immortal Syndicate", Vanguard: "Citizen Vanguard", Labyrinth: "The Lord's Labyrinth", Thane: "Jorgin", Sovereign: "The Sovereign", Dreamer: "The Benevolent Dreamer", Tangle: "The Tangle", Decay: "The Decay", Titucius: "Hector Titucius", Sentari: "Gaius Sentari", Veruso: "Tarcus Veruso", Covenites: "The Covenites", Brotherhood: "Brotherhood of Silence" };
+const FULL = { Aldur: "King Aldur", Silas: "Lord Silas", "Benevolent Dreamer": "The Benevolent Dreamer", AlHezmin: "Al-Hezmin", CleansingFire: "The Cleansing Fire", Exarch: "The Searing Exarch", Eater: "The Eater of Worlds", BrineKing: "Tsoagoth, The Brine King", Chaos: "Chaos", HoodedOne: "The Hooded One", Knights: "Knights of the Sun", Circle: "Druids of the Broken Circle", Scythe: "Black Scythe Mercenaries", Chalice: "Order of the Chalice", Syndicate: "Immortal Syndicate", Vanguard: "Citizen Vanguard", Labyrinth: "The Lord's Labyrinth", Thane: "Jorgin", Sovereign: "The Sovereign", Dreamer: "The Benevolent Dreamer", Tangle: "The Tangle", Decay: "The Decay", Titucius: "Hector Titucius", Sentari: "Gaius Sentari", Veruso: "Tarcus Veruso", Covenites: "The Covenites", Brotherhood: "Brotherhood of Silence" };
 const who = w0 => { const w = FULL[w0] || w0;
   return exact(w, ["faction", "god", "boss", "place", "league"]) || exact("The " + w, ["boss", "god", "place"]) || exact(w) || (w === w0 ? best(people.filter(n => n.name.replace(/^The /, "").split(/[ ,]/)[0] === w)) || best(people.filter(n => new RegExp("\\b" + w + "\\b").test(n.name))) : null); };
 const missing = [];
 const person = (w, game) => { const had = w === "Chaos" ? exact(w, ["god"]) : who(w); if (had) { if (game !== "b" && had.game !== game) had.game = "b"; return had; }
-  const e = !FULL[w] && entries.find(e => e.name === w && ["skill", "notable"].includes(e.cat)); if (e) { const n = { name: w, cat: e.cat, game }; nodes.push(n); call(w, n); return n; }      // Archon of Chayula: a title the game has as a skill
+  const e = !FULL[w] && entries.find(e => e.name === w && ["skill", "notable", "currency"].includes(e.cat)); if (e) { const n = { name: w, cat: e.cat, game }; nodes.push(n); call(w, n); return n; }      // Archon of Chayula: a title the game has as a skill
   const n = { name: FULL[w] || w, cat: w === "Chaos" ? "god" : w === "Labyrinth" ? "place" : "boss", game, own: true }; nodes.push(n); people.push(n); call(n.name, n); missing.push(n.name); return n; };
 
 /* ---------- lines ---------- */
@@ -73,6 +73,8 @@ const link = (a, b, type, ab, ba, game, proof) => {
 // How a tie reads from each side: "Kaom slew Akoya", "Akoya was slain by Kaom"
 const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old friend": "was once a friend of", "old bunkmate": "is an old bunkmate of" };
 const READS = {
+  descendant: ["is a descendant of", "is an ancestor of"], ruler: ["ruled", "was ruled by"], "first king": ["was the first king of", "had as its first king"], conqueror: ["conquered", "was conquered by"], sender: ["sent out", "was sent out by"], charterer: ["gave a charter to", "was given a charter by"], charter: ["holds the charter of", "is chartered by"], native: ["is from", "is the homeland of"], on: ["is on", "is the continent of"],
+  praiser: ["praises", "is praised by"], explainer: ["explains runes to", "learns of runes from"], scarrer: ["gave a scar to", "got a scar from"], headhunter: ["wants to hire", "is wanted for a job by"], drinker: ["drank", "was drunk by"],
   mother: ["is the mother of", "is the child of"], disguise: ["is a disguise of", "took the shape of"], acquaintance: ["knows", "is known by"], fooler: ["fooled", "was fooled by"], warner: ["warns you about", "is warned about by"],
   slayer: ["slew", "was slain by"], sister: ["is the sister of", "is the sibling of"], brother: ["is the brother of", "is the sibling of"], daughter: ["is the daughter of", "is the parent of"], son: ["is the son of", "is the parent of"], father: ["is the father of", "is the child of"],
   granddaughter: ["is the granddaughter of", "is the grandparent of"], grandmother: ["is the grandmother of", "is the grandchild of"], "great-grandson": ["is the great-grandson of", "is the great-grandfather of"], uncle: ["is the uncle of", "is the nephew of"],
@@ -225,6 +227,29 @@ for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for 
   for (const g of ["1", "2"]) for (const [name, on] of placesOf(g, "uniquebases")) { const u = byFlat.get(flat(name)); if (u && (u.game === g || u.game === "b") && !has.has(g + u.name)) made(u, on, g); }
 }
 
+// The Kalguur: what their old warriors, kings and orders left on items, who trades for which artefacts, and what leads to the four heroes
+const USED = 19;
+{
+  const get = (w, cats) => { const n = exact(w, cats); if (!n) throw new Error("no " + w); return n; }, own = ["faction", "boss", "place", "league", "mechitem", "currency"];
+  const sea = get("Expedition", ["league"]), add = (name, cat) => { let n = exact(name, [cat]); if (!n) { const e = entries.find(e => e.name === name && e.cat === cat); if (!e) throw new Error("no " + name); nodes.push(n = { name, cat, game: e.game }); call(name, n); } return n; };
+  get("King Aldur").short = "Aldur"; call("Aldur", get("King Aldur"));
+  get("Captain Hartlin").also = "Grisham Hartlin";
+  for (const w of ["Kalguur", "Middengard", "Verisium", "Triskelion Flame", ...(flavour.some(f => f.game === "1" && f.name === "Aegis Aurora" && /King Aldur/.test(f.text)) ? ["King Aldur"] : [])]) get(w).game = "b";
+  link(get("Settlers of Kalguur", ["league"]), get("Kalguur", ["place"]), IN, "is about the people of", "is the homeland in", "1");
+  // The item, who or what its text is about, and whether it is their own words
+  for (const [item, w, words] of [["Aegis Aurora", "King Aldur", 1], ["The Celestial Brace", "King Aldur"], ["The Honoured Dead", "King Cadigan the Fourth", 1], ["Cadigan's Crown", "King Cadigan the Third"], ["Cadigan's Authority", "Cadigan the First"], ["Vorana's March", "Knights of the Sun"], ["Vorana's March", "Black Scythe Mercenaries"],
+    ["Vorana's Preparation", "Black Scythe Mercenaries"], ["Starlight Chalice", "Order of the Chalice"], ["Olrovasara", "Knights of the Sun", 1], ["Faithguard", "Kalguur"], ["Keeper of the Arc", "Kalguur"], ["Svalinn", "Middengard"], ["Eventide Petals", "Middengard"], ["Eventide Petals", "Verisium"], ["Uhtred's Chalice", "Verisium"]]) {
+    const all = flavour.filter(f => plain(f.name) === plain(item)); if (!all.length) throw new Error("no text on " + item);
+    for (const f of all) link(get(item, ["unique"]), get(w, own), 1, words ? "bears the words of" : "names", words ? "is quoted on" : "is named on", f.game, line(f.text, item));
+  }
+  for (const [kind, who] of [["Black Scythe", "Tujen"], ["Broken Circle", "Gwennen"], ["Order", "Rog"], ["Sun", "Dannig"]]) for (const size of ["Lesser", "Greater", "Grand", "Exceptional"]) { const n = add(size + " " + kind + " Artifact", "currency"); link(n, get(who), USED, "is traded to", "trades for", "1"); link(n, sea, IN, "comes from", "is where you find", "1"); }
+  // A saga makes the next logbook lead to its hero
+  for (const who of ["Medved, the Fallen Seer", "Vorana, Last to Fall", "Uhtred, the Stardrinker", "Olroth, Origin of the Fall"]) { const n = add(who.split(",")[0] + "'s Saga", "mechitem"); link(n, get(who), 5, "opens the way to", "is reached with", "2"); link(n, get("Expedition Logbook", ["mechitem"]), USED, "is used with", "can be steered by", "2"); }
+  for (const who of ["Medved, Feller of Heroes", "Vorana, Last to Fall", "Uhtred, Covetous Traitor", "Olroth, Origin of the Fall"]) link(get("Expedition Logbook", ["mechitem"]), get(who), 5, "opens the way to", "is reached with", "1");
+  link(add("Shattered Triskelion", "currency"), get("Triskelion Flame"), IN, "is what is left of", "ended up as", "2");
+  for (const e of [...nodes]) if (isPerson(e) || e.cat === "monster") { const to = /of the Broken Circle$/.test(e.name) ? "Druids of the Broken Circle" : /^Priest of the Chalice$/.test(e.name) ? "Order of the Chalice" : e.name === "Knight of the Sun" ? "Knights of the Sun" : /^Black Scythe (Arbalest|Arbalist|Mercenary)$/.test(e.name) ? "Black Scythe Mercenaries" : null; if (to) link(e, get(to, ["faction"]), IN, "is one of", "counts among its own", e.game); }
+}
+
 // Things with someone's name in theirs: Kulemak's Invitation, Grip of Kulemak
 const NAMED = 18;
 {
@@ -255,7 +280,6 @@ for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat
 }
 
 // Anointing: with oils by Cassia in the first game, with liquid emotions at The Withered Willow in the second. The ancient ones are for Time-Lost jewels only
-const USED = 19;
 {
   const cassia = exact("Cassia", ["boss"]), willow = exact("The Withered Willow", ["place"]), sim = exact("Simulacrum", ["mechanic"]), all = exact("Liquid Emotions", ["mechanic"]), alva = exact("Alva", ["boss"]);
   const said = line("Bring me a few phials of those oils and I'll anoint your amulet and rings, as is tradition among the clergy.", "Cassia");
@@ -315,7 +339,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 {
   const many = first.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
   const best = (map, k, i) => { const j = map.get(k); if (j === undefined || many[i] > many[j]) map.set(k, i); };
-  const TITLES = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
+  const TITLES = /^(Third|Fourth|Fiend|Flame|Royal|The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
   const PLACES = /^(Lioneye's Watch|The Twilight Strand|Highgate|Overseer's Tower|Kingsmarch|Oriath|Sarn|Theopolis|Ogham|Keth|Axiom Prison|The Halani Gates|Arastas|The Grelwood|Prisoner's Gate|The Rogue Harbour|Utzaal|Aggorat|The Sceptre of God)$/;
   first.forEach((n, i) => {
     if (n.cat === "place" && PLACES.test(n.name)) { best(whole, n.name, i); if (/^The /.test(n.name)) best(whole, "the" + n.name.slice(3), i); }
@@ -324,6 +348,8 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
     if (isPerson(n)) for (const w of short.split(" ")) if (w.length > 3 && /^[A-Z]/.test(w) && !TITLES.test(w)) { if (!byWord.has(w)) byWord.set(w, new Set()); byWord.get(w).add(short); }
   });
   for (const [w, l] of byWord) if (l.size === 1 && !whole.has(w)) whole.set(w, whole.get([...l][0]));
+  for (const w of ["Third", "Fourth"]) whole.set("Cadigan the " + w, whole.get("King Cadigan the " + w));
+  for (const w of ["Triskelion Flame", "Verisium", "Kalguur", "Middengard"]) whole.set(w, first.findIndex(n => n.name === w));
   const NOT = /^(Fidelity|Chaos|Decay|Tangle)$/, keys = [...whole.keys()].filter(k => !NOT.test(k)).sort((a, b) => b.length - a.length), rx = new RegExp("\\b(" + keys.map(k => k.replace(/[^\w ']/g, "\\$&")).join("|") + ")\\b", "g");
   const trickster = first.findIndex(n => n.name.startsWith("Tangmazu,")); whole.set("Tekaru", trickster);
   for (const l of data.lines) { const by = /^(The Raven|Strange Voice)$/.test(l[1]) ? trickster : whole.get(l[1]) ?? whole.get(l[1].split(", ")[0]) ?? first.findIndex(n => n.name === l[1]), named = [...l[0].matchAll(rx)].map(m => [m.index, m[0].length, whole.get(m[0])]); l.push(by, named); }
@@ -331,7 +357,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;

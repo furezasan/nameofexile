@@ -2,7 +2,7 @@
 // Used by tools/build-graph.mjs. The same data always gives the same map.
 const PULL = { 0: 3, 1: 1, 3: 1, 5: 1, 8: 6, 9: 0.3 };      // ties between people shape the map; classes speak of everyone, so they stay off it
 // What a region is called, by a name in it. Ours, like the regions themselves
-const REGIONS = { "The Shaper": "The Atlas", Kaom: "The Karui", Doryani: "The Vaal", Chitus: "The Eternal Empire", Dominus: "The Templars", Malachai: "Malachai's Circle", Sin: "Sin And The Maraketh", Kulemak: "Lords Of Undeath", Einhar: "The First Ones", Lycia: "The Sanctum", Merveil: "The Coast", Jamanra: "The Faridun", Dannig: "Rogues And Settlers", Xesht: "The Breach", Solaris: "Sun And Moon", Velka: "The Sovereign", "The Maven": "The Maven" };
+const REGIONS = { "The Shaper": "The Atlas", Kaom: "The Karui", Doryani: "The Vaal", Chitus: "The Eternal Empire", Dominus: "The Templars", Malachai: "Malachai's Circle", Sin: "Sin And The Maraketh", Kulemak: "Lords Of Undeath", Einhar: "The First Ones", Lycia: "The Sanctum", Merveil: "The Coast", Jamanra: "The Faridun", Dannig: "The Kalguur", Xesht: "The Breach", Solaris: "Sun And Moon", Velka: "The Sovereign" };
 const SMALLEST = 4;
 
 globalThis.window ??= {}; await import("../graph/settle.js");

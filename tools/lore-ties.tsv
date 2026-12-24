@@ -379,3 +379,54 @@ Freya Hartlin	mother	Captain Hartlin	2	2	Freya Hartlin	It was my son's idea, as 
 Tujen	acquaintance	Freya Hartlin	2	2	Tujen	We thought you made it to Kalguur with your shipment.
 Tangmazu	fooler	Tujen	2	2	Tujen	Ugh, we've been played, 'aven't we? I'm out of here!
 Captain Hartlin	warner	Tangmazu	2	2	Captain Hartlin	Do not... believe his lies...
+Olroth	leader	Knights	b	1	Dannig	Olroth took the Knights of the Sun through the cold forests and hills to seek them.
+Medved	leader	Circle	b	1	Dannig	Thereafter, his order became known as the Druids of the Broken Circle.
+Medved	beloved	Vorana	b	1	Dannig	When Vorana faced this abomination, she understood it was her beloved Medved, but could not believe it.
+Owen	son	Uhtred	b	1	Dannig	Uhtred made many devious plans, during which he sent his son Owen to the homeland to avoid retribution.
+Tujen	descendant	Annest	b	1	Tujen	I'm a descendant of Annest, the daughter she sent to the homeland before the end.
+Gwennen	descendant	Annest	b	1	Gwennen	I am descended from Annest, the daughter that Medved sent away before the end, so his actions mark the honour of my lineage.
+Rog	descendant	Owen	b	1	Rog	I am descended from Owen, the son Uhtred sent back for safety, so it lifts my heart to know one of my ancestors is not out in the darkness continuing to suffer.
+Rog	husband	Gwennen	2	2	Tujen	She's a distant cousin of mine, so I do what I can to protect her and Rog's little ones while she's out scratchin' up the ground in search of artefacts.
+Olroth	slayer	The Empty-Eyed Fiend	b	1	Dannig	This time, I returned with the head of the Fiend, still grinning in final death, but now conquered.
+Olroth	guardian	Triskelion Flame	2	2	Olroth	You dare threaten the flame!
+Dannig	seeker	Triskelion Flame	b	2	Dannig	It has become my life's work: the search for the Triskelion Flame!
+King Cadigan the Third	sender	Triskelion Flame	b	1	Dannig	Something wondrous and terrible had happened, so King Cadigan the Third commissioned an expedition toward that horizon, led by our greatest warriors and carrying the Triskelion Flame for protection.
+King Cadigan the Third	charterer	Vorana	b	1	Tujen	Eventually, he realised that she couldn't be controlled, and he gave her a Mercenary Charter instead.
+King Cadigan the Third	ruler	Kalguur	b	1	*Cadigan's Crown	Cadigan the Third ruled dispassionately through the iron might of artifice.
+King Cadigan the Fourth	ruler	Kalguur	b	1	Dannig	By the time King Cadigan the Fourth came to power in the homeland, we numbered too many villages to fully count.
+King Cadigan the Fourth	son	King Cadigan the Third	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.
+Knights	vassal	King Cadigan the Fourth	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.
+Cadigan the First	conqueror	Middengard	b	1	*Cadigan's Authority	Over the course of a lifetime, Cadigan the First conquered every city-state on Middengard one by one, continually leveraging the power of each against the next.
+Aldur	first king	Kalguur	2	2	Farrow	'After a prosperous reign, Aldur, the first King of Kalguur, joined the eternal hearth.'
+Styrn	praiser	Aldur	2	2	Styrn, Knight of Aldur	Hrósa Aldur!
+Farrow	speaks of	Triskelion Flame	2	2	Farrow	'To repair their broken unity, the Runefathers forged the Triskelion Flame.
+Farrow	speaks of	Aldur	2	2	Farrow	'Within the warm embrace of Aldur's teachings, he, the first Runefather, carved a future for Middengard, to liberate it from the biting frost.'
+Dannig	explainer	Farrow	2	2	Dannig	Runes were exposed to your people in their infancy. It is no surprise they became part of your culture.
+Johan	native	Kalguur	1	1	Johan	I am from Kalguur, on the continent of Middengard.
+Dannig	native	Kalguur	b	1	Dannig	We are of the Kalguur.
+Rhodri	native	Kalguur	2	2	Rhodri	We Kalguurans can be a bit hard-headed when it comes to foreigners.
+Rog	native	Kalguur	b	2	Rog	It's what we Kalguurans call this little port town of ours, and also the region around it.
+Kalguur	on	Middengard	b	1	Johan	I am from Kalguur, on the continent of Middengard.
+Rog	member	Meridian Free Traders	b	1	Rog	I'm in the Meridian Free Traders, the trade guild that executes the King's charter for Kingsmarch.
+Raulf	member	Meridian Free Traders	1	1	Raulf	The Meridian Free Traders, my guild, sent me here to assist in executing the charter.
+Rhodri	member	Meridian Free Traders	2	2	Rhodri	We all operate under the Meridian Free Traders.
+Meridian Free Traders	charter	Kingsmarch	b	2	Rog	I'm in the Meridian Free Traders, that's the trade guild that owns the charter for Kingsmarch.
+Gwennen	scarrer	Johan	1	1	Gwennen	I gave him that scar.
+Dannig	suitor	Isla	1	1	Dannig	My dearest engineer, by the lamplight on your dirty face, by the stars—D'oh, where are my words when it comes to this woman?!
+Raulf	headhunter	The Black Knight	1	1	Raulf	Pulling off that kind of hire would certainly be a Bounty Rune on my family mantle!
+Raulf	headhunter	Sasan	1	1	Raulf	He could be getting far richer by working here, for us!
+Faustus	doubter	Admiral Valerius	1	1	Raulf	Faustus insists I not hire Admiral Valerius.
+Sasan	foe	Kalguur	1	1	Sasan	The Kalguurans... Must be stopped...
+Uhtred	drinker	Verisium	2	2	Uhtred	Verisium flows through me!
+Dannig	speaks of	Verisium	b	1	Dannig	It's the most effective of all runesmithing metals.
+Freya Hartlin	speaks of	Verisium	2	2	Freya Hartlin	We call it Verisium, or 'truth metal,' because what is runed becomes reality...
+The Hooded One	speaks of	Middengard	2	2	The Hooded One	I know nothing of the Kalguurans, but I remember their continent, Middengard.
+Sonja	speaks of	Middengard	1	1	Sonja	Middengard is mostly comprised of volcanoes, but none like this.
+Sonja	speaks of	Oshabi	1	1	Sonja	This Oshabi you met... this Lifeforce she spoke of... it confirms something I have come to suspect.
+Dannig	speaks of	Utzaal	2	2	Dannig	All I can say is, we purposely came back to this city, Utzaal, before our own ancestors arrived on Wraeclast.
+Oswald	speaks of	Kingsmarch	2	2	Oswald	Ah, Kingsmarch, so called by the Kalguurans.
+Tangmazu	speaks of	Olroth	2	2	The Raven	Olroth's hubris was more dangerous than anything on Wraeclast.
+Tangmazu	speaks of	Uhtred	2	2	The Raven	Poor Uhtred. Labelled a traitor. Hated. Then forgotten.
+Rog	speaks of	Makoru	2	2	Rog	The only captain available is new to the job, but I know her. Her name's Makoru.
+Tujen	speaks of	Makoru	2	2	Tujen	She's Karui, but helming a Kalguuran galleon.
+Isla	speaks of	Kalguur	1	1	Isla	We should definitely correspond about the strange effect Kalguuran runes have on portals.
