@@ -1,7 +1,9 @@
     /* ---------- Variety: recent patterns and words cool down ---------- */
     // Remembers the last few names this generator made, so the next ones avoid the same pattern,
     // the same opening ("DiedAt", "WillDie", "Martyr") and the same key words for a while.
-    const recentMade = [];
+    const recentMade = [], madeAt = new Map(), MADE_MAX = 200, MADE_PICKED = 25;      // and the last 200 names stay away as they are, 25 with picks: two of them have only so many good ones
+    let made = 0;
+    const madeLately = (r, opts) => made - (madeAt.get(r.name.toLowerCase()) ?? -MADE_MAX) < ((opts.chips || []).length ? MADE_PICKED : MADE_MAX);
     const COOL_TEMPLATES = 8, COOL_LEADS = 10, COOL_WORDS = 6;
     const FUNCTION_WORDS = new Set("the of my is are a an in to and for by your im at on it its was who no one not all".split(" "));
     function lead(name) {
@@ -24,6 +26,8 @@
       if (r) {
         recentMade.push({ tpl: r.template, lead: lead(r.name), words: keyWords(r.name) });
         if (recentMade.length > 20) recentMade.shift();
+        const n = r.name.toLowerCase(); madeAt.delete(n); madeAt.set(n, made++);
+        if (madeAt.size > MADE_MAX) madeAt.delete(madeAt.keys().next().value);
       }
       return r;
     }
@@ -104,7 +108,7 @@
       if (locked && owns.length) opts = ownLocks(opts, owns);
       if (owns.length > 1 && !opts.together) return takeTurns({ ...opts, together: true }, owns, locked);
       if (locked) {
-        const r = mostOf(() => lockedName(opts), opts, 14);
+        const r = mostOf(() => { let r = null; for (let k = 0; k < 6; k++) { r = lockedName(opts) || r; if (!r || sizeFits(r, opts)) break; } return r; }, opts, 14);
         for (const e of owns) if (r && r.name.includes(e.name) && !r.parts.some(p => p.source && p.source.id === e.id)) r.parts = [...r.parts, { word: e.name, source: { id: e.id, name: e.name, cat: e.cat } }];
         return remember(r);      // little room left: another try often finds a fit
       }

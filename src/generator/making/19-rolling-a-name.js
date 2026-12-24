@@ -59,10 +59,10 @@
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, tells: e.id, via: way.map(y => y.id) } : null;
     }
     function generateOnce(opts) {
-      let r = byItsKin(opts); if (r) return r;
+      let r = byItsKin(opts); if (r && sizeFits(r, opts) && !madeLately(r, opts)) return r;
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
-        if (!r || reads(r, opts)) return r;
+        if (!r || reads(r, opts) && (k > 5 || sizeFits(r, opts) && !madeLately(r, opts))) return r;
       }
       return r;
     }
@@ -83,6 +83,13 @@
       if (!classOfPool.has(pool)) classOfPool.set(pool, pool.filter(t => t.cls === true));
       return classOfPool.get(pool);
     }
+    // Which patterns never come out at the chosen length
+    const sizesTried = new Map();
+    function sizeTried(size, id) {
+      const key = size + " " + id;
+      if (!sizesTried.has(key)) sizesTried.set(key, { yes: 0, no: 0 });
+      return sizesTried.get(key);
+    }
     function rollOnce(opts) {
       turnSeen.clear(); nextTurnWord();
       const game = opts.game || "1";
@@ -91,6 +98,7 @@
       curClass = opts.cls && opts.cls !== "any" ? opts.cls : null;
       curAsc = curClass && opts.asc ? opts.asc : null;
       curTone = opts.tone || "mixed";
+      curSize = opts.size || "mixed";
       curToneNow = () => curTone;
       chipSpeakers = new Set((opts.chips || []).map(id => byId.get(id)).filter(Boolean)
         .map(e => (e.cat === "quote" ? speakerOf(e) : lettersOnly(e.name.replace(/^The\s+/i, "").split(/[\s,]+/).map(cap).join("")))));
@@ -160,7 +168,7 @@
         remix: () => (!metaPicked || chips.some(t => !t.meta)) && (picked || !chips.length) ? remixName(pool, picked ? chips : [], buildSeed, game, recent) : null,
         // Two or more picks in one name: "Giant's Blood" + "Weary Traveller" -> GiantsTraveller, WearyBlood, BloodOfTheTraveller
         combo: () => comboName(chips, recent, opts.tone)
-      }, t => !namesClass(t.name, otherClass) && fresh(t.name, t.template, !picked), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
+      }, t => sizeFits(t, opts) && !madeLately(t, opts) && !namesClass(t.name, otherClass) && fresh(t.name, t.template, !picked), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
       if (styled) return styled;
 
       let tplW = null, tplSum = 0;
@@ -182,6 +190,8 @@
         if (!tplSum) return null;
         const at = Math.random() * tplSum; let lo = 0, hi = TEMPLATES.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (tplW[m] < at) lo = m + 1; else hi = m; }
         let tpl = TEMPLATES[lo];
+        const sized = curSize !== "mixed" && attempt < 300 ? sizeTried(curSize, tpl.id) : null;
+        if (sized && sized.no > 15 && !sized.yes) continue;      // never that short, or that long
         let forcedSlot = -1;
         let forcedTok = null;
         if (chips.length) {
@@ -238,6 +248,7 @@
         if (held.some(p => p.src && p.src.cat === "own" && !name.includes(p.w))) continue;     // your own word stays as you wrote it
         if (!held.every(p => holds(name, p.meta ? metaStem(p.w) : p.w) || (/^(wear|slash-own|secret-|mule-)/.test(tpl.id) && !(opts.lockTokens || []).includes(p)))) continue;   // some patterns can drop a word: a pick never gets dropped
         if (namesClass(name, otherClass)) continue;
+        if (sized) { const ok = sizeFits({ name, template: tpl.id }, opts); if (!picked) sized[ok ? "yes" : "no"]++; if (!ok) continue; }
         if (!valid(name, parts, tpl) || recent.has(name.toLowerCase())) continue;
         if (opts.frame && (pieceAt(name, opts.frame) < 0 || parts.some(p => p.w.includes(opts.frame)))) continue;
         if (!fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame)) continue;   // relaxed late, and when picks narrow things

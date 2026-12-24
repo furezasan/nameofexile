@@ -127,7 +127,7 @@
       const one = cap(lettersOnly(of ? words[0] : words[words.length - 1]));
       return one === w || one.length > 11 ? [tok(w, weight)] : [tok(one, weight * (of ? 0.8 : 0.35)), tok(w, weight * (of ? 0.12 : 0.65))];
     }
-    let curTone = "mixed";
+    let curTone = "mixed", curSize = "mixed";
     const poolCache = new Map();
     function buildPool(opts) {
       const game = opts.game;

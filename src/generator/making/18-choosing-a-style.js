@@ -53,6 +53,20 @@
       patterns:   [  20,    14,    32,     20,      32,      39,    72],     // one of the TEMPLATES, filled in
       combo:      [   5,     5,     0,     25,       0,       0,     0],     // GiantsTraveller: two picks in one name
     };
+    /* Length. Mixed takes the shares as they are, which makes about half the names one or two words. Short is mostly blends, front pieces and the short forms
+       players use, Long has none of those. What still comes out at the wrong length is rolled again */
+    const SIZE_SHARES = { short: { fore: 2, melt: 3.5, clip: 3, patterns: 0.4 }, long: { fore: 0, melt: 0, clip: 0 } };
+    const SHORT_CLIP = 12;      // RiteResto with nothing picked, from any name that has a short form. Less with a class that has few of them
+    const RUN_TOGETHER = /^(?:blend|fore|clip|fused|combo-fused)$/;
+    function sizeFits(r, opts) {
+      const size = opts && opts.size, n = splitCamel(r.name).length, long = r.name.length;
+      if (size === "long") return n > 2 && long > 13 && !RUN_TOGETHER.test(r.template);
+      if (size !== "short") return true;
+      const held = (opts.locks || []).map(l => l.w), kept = [...held, ...ownsOf(opts.chips).map(e => e.name).filter(w => !held.some(h => h.includes(w)))], picks = (opts.chips || []).length;
+      if (kept.length) return n <= kept.reduce((k, w) => k + splitCamel(w).length, 0) + 1 && long <= kept.join("").length + 8;      // your words, and one more
+      const words = picks > 2 ? 3 : 2;
+      return n <= words && long <= (picks > 2 ? 19 : picks > 1 ? 16 : 13) || n === words + 1 && long < 11;      // OathOfFire is short too
+    }
     const LINELESS = new Set(["own", "meta", "build", "quote", "class", "league", "expansion", "god", "boss"]);
     // How each style is made. c: { game, recent, picks (or null), e (the only pick), asc (main ascendancy), eyes, tone }. tune: more or less often for some picks and tones
     const loud = c => (c.tone === "silly" ? 0 : 1);       // too serious for Silly
@@ -110,8 +124,9 @@
     // Draws one style by its share. One that has nothing to say drops out, and the draw is repeated without it. null: use a pattern
     function styledName(c, accept, only) {
       const col = !c.picks ? (curAsc ? 4 : curClass ? 5 : 6) : c.picks.length > 1 ? 3 : curAsc ? 0 : curClass ? 1 : 2;
-      const open = Object.keys(SHARES).filter(id => STYLES[id] && SHARES[id][col] && (!only || only.includes(id))).map(id => ({ s: STYLES[id], full: SHARES[id][col], w: SHARES[id][col] * (STYLES[id].tune ? STYLES[id].tune(c) : 1) }));
-      const rest = SHARES.patterns[col] + open.reduce((n, x) => n + Math.max(0, x.full - x.w) / 2, 0) + (only ? 60 : 0);      // what a tone turns down goes to the patterns
+      const sized = SIZE_SHARES[curSize] || {}, share = id => (id === "clip" && curSize === "short" && !c.picks ? Math.min(SHORT_CLIP, clippable(c.game).length / 4) : SHARES[id][col]) * (id in sized ? sized[id] : 1);
+      const open = Object.keys(SHARES).filter(id => STYLES[id] && share(id) && (!only || only.includes(id))).map(id => ({ s: STYLES[id], full: share(id), w: share(id) * (STYLES[id].tune ? STYLES[id].tune(c) : 1) }));
+      const rest = share("patterns") + open.reduce((n, x) => n + Math.max(0, x.full - x.w) / 2, 0) + (only ? 60 : 0);      // what a tone turns down goes to the patterns
       for (;;) {
         let r = Math.random() * (rest + open.reduce((n, x) => n + x.w, 0)) - rest;
         if (r < 0) return null;

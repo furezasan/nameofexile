@@ -1,6 +1,7 @@
 /* The name graph. Colours, fonts and the parts it shares with the generator come from css/style.css */
 .graph .top { flex-wrap: wrap; gap: 14px 20px; }
 .graph .top .tabs { flex-wrap: nowrap; }
+@media (max-width: 560px) { .graph .top .tabs { width: 100%; } }      /* a row of their own, so the title stays where it is on the other pages */
 .graph .tabs button { padding-inline: 14px; }
 .graph .tabs button[aria-pressed="true"] { background: rgba(226, 189, 116, 0.13); border-color: rgba(226, 189, 116, 0.6); color: var(--gold-bright); }
 

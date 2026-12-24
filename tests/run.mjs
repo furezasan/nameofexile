@@ -44,6 +44,7 @@ const TESTS = {
   trace: [1, t => /^ok /.test(t)],
   again: [1, t => /^ok /.test(t)],
   short: [1, t => /^ok /.test(t)],
+  length: [1, t => /^ok /.test(t)],
   blends: [1, t => /^ok /.test(t)],
   boxes: [1, t => /^ok /.test(t)],
   midline: [1, t => /^ok /.test(t)],

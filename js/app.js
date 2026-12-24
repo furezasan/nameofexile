@@ -19,7 +19,7 @@
     name: $("name"), madeFrom: $("madeFrom"), reroll: $("reroll"), vaal: $("vaal"), copy: $("copy"),
     undo: $("undo"), save: $("save"), share: $("share"), savedWrap: $("savedWrap"), saved: $("saved"),
     variantsWrap: $("variantsWrap"), variants: $("variants"),
-    gameTabs: $("gameTabs"), classTabs: $("classTabs"), ascTabs: $("ascTabs"), ascRow: $("ascRow"), toneTabs: $("toneTabs"),
+    gameTabs: $("gameTabs"), classTabs: $("classTabs"), ascTabs: $("ascTabs"), ascRow: $("ascRow"), toneTabs: $("toneTabs"), sizeTabs: $("sizeTabs"),
     search: $("search"), suggestions: $("suggestions"), chips: $("chips"), clearChips: $("clearChips"),
     neverSearch: $("neverSearch"), neverSuggestions: $("neverSuggestions"), never: $("never"), clearNever: $("clearNever"),
     historyWrap: $("historyWrap"), history: $("history"), toast: $("toast")
@@ -66,15 +66,16 @@
     const it = x;
     if (!it || typeof it.n !== "string" || !VALID.test(it.n)) return null;
     const s = it.s, texts = l => (Array.isArray(l) ? l.filter(k => typeof k === "string") : []);
-    return { n: it.n, c: it.c ? 1 : 0, r: cleanRefs(it.r, it.n), s: s && typeof s === "object" ? { game: s.game, made: s.made, tone: s.tone, cls: s.cls, asc: s.asc, chips: texts(s.chips), never: texts(s.never) } : null };
+    return { n: it.n, c: it.c ? 1 : 0, r: cleanRefs(it.r, it.n), s: s && typeof s === "object" ? { game: s.game, made: s.made, tone: s.tone, size: s.size, cls: s.cls, asc: s.asc, chips: texts(s.chips), never: texts(s.never) } : null };
   }
-  const state = { game: "1", cls: "any", asc: null, tone: "mixed", chips: [], never: [], history: [], current: null, locks: [] };      // locks: words of the current name to keep, [{ w, id }]
+  const state = { game: "1", cls: "any", asc: null, tone: "mixed", size: "mixed", chips: [], never: [], history: [], current: null, locks: [] };      // locks: words of the current name to keep, [{ w, id }]
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
     if (["1", "2", "any"].includes(saved.game)) state.game = saved.game;
     if (typeof saved.cls === "string") state.cls = saved.cls;
     if (typeof saved.asc === "string") state.asc = saved.asc;
     if (["epic", "mixed", "silly"].includes(saved.tone)) state.tone = saved.tone;
+    if (["long", "mixed", "short"].includes(saved.size)) state.size = saved.size;
     if (Array.isArray(saved.chips)) state.chips = saved.chips.filter(k => typeof k === "string");
     if (Array.isArray(saved.never)) state.never = saved.never.filter(k => typeof k === "string" && !state.chips.some(c => sameName(c, k)));
     if (Array.isArray(saved.history)) state.history = saved.history.map(cleanName).filter(Boolean).slice(0, HISTORY_MAX);
@@ -83,7 +84,7 @@
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        game: state.game, cls: state.cls, asc: state.asc, tone: state.tone, chips: state.chips, never: state.never, history: state.history
+        game: state.game, cls: state.cls, asc: state.asc, tone: state.tone, size: state.size, chips: state.chips, never: state.never, history: state.history
       }));
     } catch (_) { /* storage may be unavailable */ }
   }
@@ -156,6 +157,7 @@
     cls: state.cls,
     asc: state.asc,
     tone: state.tone,
+    size: state.size,
     chips: state.chips.map(entryFor).filter(Boolean).map(e => e.id),
     never: neverList(),
     avoid: state.history.slice(0, 6).map(h => h.n),
@@ -273,7 +275,7 @@
   const SLIDERS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>';
   function setupText(s) {
     const c = (CLASSES[s.game] || []).find(c => c.key === s.cls), name = k => k.slice(k.indexOf("|") + 1);
-    return [GAME_LABEL[s.game], cap(s.tone || ""), s.asc || (c && c.name), ...s.chips.map(name), ...s.never.map(k => "no " + name(k))].filter(Boolean).join(", ");
+    return [GAME_LABEL[s.game], cap(s.tone || ""), s.size && s.size !== "mixed" && cap(s.size), s.asc || (c && c.name), ...s.chips.map(name), ...s.never.map(k => "no " + name(k))].filter(Boolean).join(", ");
   }
   const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
   function nameRow(it, i, list) {
@@ -304,18 +306,19 @@
 
   /* ---------- filters as one bundle: what a name was made with, kept beside it and sent in its link ---------- */
   const madeIn = g => state.game !== "any" ? state.game : g === "2" ? "2" : "1";
-  const setupNow = (made = gameNow()) => ({ game: state.game, made, tone: state.tone, cls: state.cls, asc: state.asc, chips: state.chips.slice(), never: state.never.slice() });
+  const setupNow = (made = gameNow()) => ({ game: state.game, made, tone: state.tone, size: state.size, cls: state.cls, asc: state.asc, chips: state.chips.slice(), never: state.never.slice() });
   function useSetup(s) {
     state.game = ["2", "any"].includes(s.game) ? s.game : "1";
     state.tone = ["epic", "mixed", "silly"].includes(s.tone) ? s.tone : "mixed";
+    state.size = ["long", "mixed", "short"].includes(s.size) ? s.size : "mixed";
     const c = classesForGame().find(c => c.key === s.cls);
     state.cls = c ? c.key : "any";
     state.asc = c && c.asc.map(ascName).find(a => a === s.asc || slug(a) === s.asc) || null;
     state.chips = s.chips.slice(); state.never = s.never.slice();
     state.locks = []; undoStack = []; pendingPicks = [];
   }
-  const filterIds = () => ({ tone: state.tone, cls: state.cls, asc: state.asc, never: neverList(), chips: state.chips.map(entryFor).filter(Boolean).map(e => e.id) });      // what the generator wants to know
-  function renderFilters() { renderGameTabs(); renderClassTabs(); renderToneTabs(); renderPicks(); }
+  const filterIds = () => ({ tone: state.tone, size: state.size, cls: state.cls, asc: state.asc, never: neverList(), chips: state.chips.map(entryFor).filter(Boolean).map(e => e.id) });      // what the generator wants to know
+  function renderFilters() { renderGameTabs(); renderClassTabs(); renderToneTabs(); renderSizeTabs(); renderPicks(); }
 
   /* ---------- links: #GhostShattered?tone=silly&class=witch&with=private-league,own:McFly&never=kitava opens the name with its filters,
      &vaal=1 for a corrupted one. All after the #, so nobody's own words are sent to a server ---------- */
@@ -336,6 +339,7 @@
     if (!state.current) return;
     const { name, corrupted } = state.current, s = state.current.setup || setupNow();
     const p = [["tone", s.tone]];
+    if (s.size && s.size !== "mixed") p.push(["length", s.size]);
     if (s.game !== "1") p.push(["game", s.game]);
     if (s.game === "any") p.push(["made", s.made]);
     if (s.cls !== "any") p.push(["class", s.cls]);
@@ -386,7 +390,7 @@
     const m = /^#([A-Za-z]{3,23})?(?:\?(.*))?$/.exec(location.hash);
     if (!m || (!m[1] && !m[2]) || (m[1] && gen.blocked(m[1]))) return false;
     const p = new URLSearchParams(m[2] || ""), list = k => (p.get(k) || "").split(",").filter(Boolean).slice(0, 20);
-    useSetup({ game: p.get("game"), tone: p.get("tone"), cls: p.get("class"), asc: p.get("asc"), chips: [], never: [] });
+    useSetup({ game: p.get("game"), tone: p.get("tone"), size: p.get("length"), cls: p.get("class"), asc: p.get("asc"), chips: [], never: [] });
     const missing = addPicks([...list("with").map(t => ["chips", t]), ...list("never").map(t => ["never", t])]);
     if (loading) pendingPicks = missing;
     renderFilters();
@@ -635,6 +639,16 @@
     if (!b || b.dataset.tone === state.tone) return;
     state.tone = b.dataset.tone;
     renderToneTabs(); save(); roll();
+  });
+
+  function renderSizeTabs() {
+    for (const b of el.sizeTabs.querySelectorAll("button")) b.setAttribute("aria-selected", String(b.dataset.size === state.size));
+  }
+  el.sizeTabs.addEventListener("click", e => {
+    const b = e.target.closest("button[data-size]");
+    if (!b || b.dataset.size === state.size) return;
+    state.size = b.dataset.size;
+    renderSizeTabs(); save(); roll();
   });
 
   /* ---------- the two pick boxes: Must include and Never include ---------- */

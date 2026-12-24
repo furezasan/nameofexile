@@ -23,7 +23,8 @@
     const SLANG_USED = { mixed: 0.25, silly: 0.35 };
     // DruidRestoration, now and then, as players would say it: DruidResto. Your own words, locked words, real lines and blends stay as they are
     function slangy(r, opts) {
-      if (!r || !r.parts || !(Math.random() < (SLANG_USED[(opts && opts.tone) || "mixed"] || 0)) || /^(?:fore|fused|combo)/.test(r.template)) return r;
+      const size = opts && opts.size, usual = SLANG_USED[(opts && opts.tone) || "mixed"] || 0;
+      if (!r || !r.parts || !(Math.random() < (size === "long" ? 0 : size === "short" ? usual * 3 : usual)) || /^(?:fore|fused|combo)/.test(r.template)) return r;
       const keep = ownsOf(opts.chips).map(e => e.name).concat((opts.locks || []).map(l => l.w));
       for (const p of r.parts) {
         if (!p.source || !p.word || p.whole || p.source.cat === "quote" || p.source.cat === "own" || !wholeOk(p.word)) continue;
@@ -183,7 +184,12 @@
       if (out.length + extra.length < 4) for (const [v] of short) if (!out.includes(v)) out.push(v);
       if (out.length + extra.length < 4) extra.push(...tighter(r.name).filter(v => !out.includes(v) && !extra.includes(v) && mine.every(w => v.includes(w))));
       const seen = new Set();      // capitals aside, the game takes a name once
-      return { ...r, variants: out.concat(extra).filter(v => !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())).slice(0, 4) };
+      let all = out.concat(extra);
+      if (opts && opts.size === "short") {      // short ones to try instead as well
+        const fits = v => sizeFits({ name: v.replace(/_/g, "") }, opts);
+        all = [...new Set([...all, ...left.map(([v]) => v), ...loose.map(([v]) => v), ...ways])]; all = [...all.filter(fits), ...all.filter(v => !fits(v)).sort((a, b) => a.length - b.length)];
+      }
+      return { ...r, variants: all.filter(v => !seen.has(v.toLowerCase()) && seen.add(v.toLowerCase())).slice(0, 4) };
     }
 
     /* ---------- Never include: names that hold any of these are rolled again ---------- */
@@ -241,12 +247,12 @@
       "Smooch Sunscreen Supervisor Tomcat Viaduct Waistcoat Freezer Bouncer Backflip Baggage Balcony Beret Blackout Bonnet Cushioned Greased Hug Kaleidoscopic Loan Loader Missile Nosiness Outrage Phobia Phony Pioneer Reverb Shins Smock Stunner Vacancy Veranda Whiskers Jumper Beamer Dicer Headgear Hoot Kettle Seaside Naivety Metronome Tempo Dealer Bullet Bullets Insomnia Automatic Bill").split(" "));
     const ofToday = (r, opts) => !!opts && opts.tone === "epic" && (r.parts || []).some(p => p.word && !(p.source && (p.source.cat === "own" || p.source.name.includes(p.word))) && (p.word.match(/[A-Z][a-z]+/g) || []).some(w => TODAY.has(w)));
     // Somebody who just turned up stays away for a dozen names, any other word beside the pick for two. Not what was picked, typed or locked
-    const met = [], MET_NAMES = 12, MET_WORDS = 2;
+    const met = [], MET_NAMES = 12, MET_WORDS = 2, MET_SHORT = 5;      // a short name is hardly more than that word, so there it waits longer
     const guests = (r, opts) => {
       const mine = new Set((opts && opts.chips) || []), asked = [...mine].map(id => (byId.get(id) || { full: "" }).full.toLowerCase()), held = new Set(((opts && opts.locks) || []).map(l => l.w));
       return (r.parts || []).filter(p => p.word && p.source && p.source.cat !== "quote" && !mine.has(p.source.id) && !held.has(p.word)).flatMap(p => splitCamel(p.word)).map(w => w.replace(/s$/, "")).filter(w => w.length > 2 && !asked.some(a => a.includes(w.toLowerCase())));
     };
-    const metLately = l => l.some(w => { const i = met.findIndex(x => x.includes(w)); return i >= 0 && i < (THEMES.NAMES.has(w) || THEMES.NAMES.has(w + "s") ? MET_NAMES : MET_WORDS); });
+    const metLately = (l, short) => l.some(w => { const i = met.findIndex(x => x.includes(w)); return i >= 0 && i < (THEMES.NAMES.has(w) || THEMES.NAMES.has(w + "s") ? MET_NAMES : short ? MET_SHORT : MET_WORDS); });
     const STUMBLE = /(?:[a-z]|^)(?!Tink|Bye|Knock|Tick)([A-Z][a-z]{2,})\1(?![a-z])|[a-z](?:The|An)$|(?:The|My|Your)(?:The|My|Your)(?=[A-Z])/;
     const stumbles = r => !/^(?:told-(?:line|voice|picked)|quote|lock)$/.test(r.template) && STUMBLE.test(r.name) && !(r.parts || []).some(p => p.source && p.source.cat === "own" && STUMBLE.test(p.word));
     function decent(make, opts, vaaled) {
@@ -254,7 +260,7 @@
       for (let k = 0; k < 30; k++) {
         r = make();
         if (!r) return r;
-        if (!blocked(r.name) && (vaaled || k === 29 || !((!/^mix-(?:echo|mirror)$/.test(r.template) && saidTwice(r)) || stumbles(r) || otherClass(r, opts) || ofToday(r, opts) || (k < 5 && metLately(guests(r, opts)))))) return met.unshift(guests(r, opts)), met.length > MET_NAMES && met.pop(), useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), opts && opts.chips), { ...r, variants: (r.variants || []).filter(v => !blocked(v)) };
+        if (!blocked(r.name) && (vaaled || k === 29 || !((!/^mix-(?:echo|mirror)$/.test(r.template) && saidTwice(r)) || stumbles(r) || otherClass(r, opts) || ofToday(r, opts) || (k < (opts && opts.size === "short" ? 8 : 5) && metLately(guests(r, opts), opts && opts.size === "short"))))) return met.unshift(guests(r, opts)), met.length > MET_NAMES && met.pop(), useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), opts && opts.chips), { ...r, variants: (r.variants || []).filter(v => !blocked(v)) };
       }
       return null;
     }

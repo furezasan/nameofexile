@@ -2,7 +2,7 @@
 
 A character name generator for Path of Exile 1 and 2: **[nameofexile.com](https://nameofexile.com)**
 
-Pick a game, a class and anything the name must include, such as a skill, unique, boss or league. It rolls names like `BreachedWhale`, `RiteResto` and `BaitedByHexBlast`, and says where each word comes from. If you don't like a name, reroll it, or Vaal it and hope.
+Pick a game, a class, a tone, a length and anything the name must include, such as a skill, unique, boss or league. It rolls names like `BreachedWhale`, `RiteResto` and `BaitedByHexBlast`, and says where each word comes from. If you don't like a name, reroll it, or Vaal it and hope.
 
 It's a static site in plain HTML, CSS and JavaScript. There is no framework, no server code and nothing to install.
 

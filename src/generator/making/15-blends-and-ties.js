@@ -219,9 +219,19 @@
       const name = f.form.startsWith("{x}s") ? ownerForm(x) + frame : f.form.replace("{x}", x), parts = [{ word: frame, source: { id: q.id, name: q.name, cat: q.cat } }, { word: x.replace(/^The(?=[A-Z])/, ""), source: src }];
       return RUDE.test(name) ? null : madeOf(name, "quest", null, f.form.startsWith("{x}") ? parts.reverse() : parts, c);
     }
+    const clipLists = new Map();
+    function clippable(game) {
+      const key = game + (curAsc || curClass || "");
+      if (!clipLists.has(key)) {
+        const slang = new Set(THEMES.SLANG.map(x => x[0])), mine = curClass ? classIds(game, curClass, curAsc) : null;
+        clipLists.set(key, entries.filter(e => !e.hidden && (e.game === "b" || e.game === game) && /^(?:unique|skill|support|notable|keystone|currency|mechanic|boss|place)$/.test(e.cat) && (!mine || mine.has(e.id)) && / /.test(e.name) && e.name.split(/[\s-]+/).some(w => slang.has(w))));
+      }
+      return clipLists.get(key);
+    }
     // Rite of Restoration by the short form players use for one of its words: RiteResto, RiteOfResto, or run together, Restorite
     function clipTale(c) {
-      const e = c.e, names = e ? e.name.split(/[\s-]+/) : [];
+      // Nothing picked, for Short: something of the class, or of the game
+      const e = c.e || !c.picks && pick(clippable(c.game)), names = e ? e.name.split(/[\s-]+/) : [];
       if (names.length < 2 || c.tone === "epic" || /^(?:own|quote|meta|build|class|league)$/.test(e.cat)) return null;
       const single = names.filter(w => /^[A-Z][a-z]{2,}$/.test(w)), row = pick(THEMES.SLANG.filter(x => single.includes(x[0])));
       const o = row && pick(single.filter(w => w !== row[0] && !sameSaid(w, row[1])));
@@ -233,7 +243,7 @@
       const run = s + o.toLowerCase(), i = s.length;      // Restorite, not Restoaegis
       if (thing && run.length <= 11 && VOWEL.test(s[i - 1]) && !VOWEL.test(o[0].toLowerCase()) && !BAD_JOIN.test(run.toLowerCase().slice(Math.max(0, i - 3), i + 3)) && beats(run.toLowerCase()) <= 4) ways.push([run, "blend", [S, { word: o.toLowerCase(), whole: o, source: src }]]);
       // The class in front, so it shows as well: DruidRestorite, TheMoonsRiteResto
-      if (curClass) {
+      if (curClass && c.e) {
         const p = knitClass(c), l = [...p.a, ...p.o, ...p.w].filter(x => !sameSaid(x.w, row[0]) && !sameSaid(x.w, s) && !sameSaid(x.w, o)), x = l.length ? pick(l) : null, from = x && sourceOf(p.src(x.w));
         if (!from) return null;
         const owner = p.o.includes(x), first = owner ? (x.the || "") + ownerForm(x.w) : x.w;
