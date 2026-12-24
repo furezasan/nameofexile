@@ -15,7 +15,7 @@
   const $ = id => document.getElementById(id);
   const el = {
     lockHint: $("lockHint"), unlock: $("unlock"),
-    spotlight: $("spotlight"), corruptTag: $("corruptTag"), count: $("count"),
+    spotlight: $("spotlight"), corruptTag: $("corruptTag"), count: $("count"), art: $("art"),
     name: $("name"), madeFrom: $("madeFrom"), reroll: $("reroll"), vaal: $("vaal"), copy: $("copy"),
     undo: $("undo"), save: $("save"), share: $("share"), savedWrap: $("savedWrap"), saved: $("saved"),
     variantsWrap: $("variantsWrap"), variants: $("variants"),
@@ -562,9 +562,24 @@
 
   // The chosen class's ascendancies. "Any" is the whole class.
   const ascName = a => a.replace(/[@+]/g, " ").trim().replace(/\s+/g, " ");
+  // Its picture behind the name. PoE1 has none of a class by itself, so one of its ascendancies stands for it; the Scion has none at all
+  let artNow = null, standIn = {};
+  function showArt(c) {
+    const one = state.asc || (state.game === "2" ? c && c.name : c && (standIn[c.key] = standIn[c.key] || ascName(c.asc[Math.floor(Math.random() * c.asc.length)])));
+    const src = c && c.key !== "scion" ? "img/art/" + state.game + "-" + slug(one) + ".webp" : null;
+    if (src === artNow) return;
+    artNow = src;
+    const clear = () => { for (const old of el.art.children) { old.className = "out"; setTimeout(() => old.remove(), 380); } };
+    if (!src) return clear();
+    const i = new Image(); i.alt = "";
+    i.onload = () => { if (artNow === src) { clear(); el.art.append(i); } };
+    i.onerror = () => { if (artNow === src) clear(); };
+    i.src = src;
+  }
   function renderAscTabs() {
     const c = classesForGame().find(c => c.key === state.cls), list = c ? c.asc.map(ascName) : [];
     if (!list.includes(state.asc)) state.asc = null;
+    showArt(c);
     el.ascRow.hidden = !list.length;
     el.ascTabs.innerHTML = `<button type="button" data-asc="" aria-pressed="${!state.asc}">${ANY}</button>` +
       list.map(a => `<button type="button" data-asc="${esc(a)}" aria-pressed="${a === state.asc}">${esc(a)}</button>`).join("");

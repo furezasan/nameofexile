@@ -22,6 +22,9 @@ for (const n of ["Headhunter", "Svalinn"]) for (const m of g.around(find(n, "uni
   for (const [a, b] of [["Wing of the Wyvern", "Uber Elder"], ["Vivinsect", "Prosthetic Research"], ["Drillneck", "Atziri's Pride"]]) if (tied(a, b, 3)) bad.push(b + " drops " + a);
   for (const l of G.links) if (l[2] === 3 && (kind(l[0]) === "Class" || kind(l[1]) === "Class")) bad.push("a class drops something: " + name(l[0]) + ", " + name(l[1]));
 }
+// Every class and ascendancy has its picture behind the name, but for the Scion's and PoE1's classes by themselves: tools/build-art.mjs makes them
+{ const has = n => require("fs").existsSync(require("path").join(__dirname, "../img/art", n + ".webp")), slug = s => s.replace(/[@+]/g, " ").trim().toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-");
+  for (const v of ["1", "2"]) for (const c of (window.NOE_GAME_CLASSES || window.NOE_CLASSES)[v]) if (c.name !== "Scion") for (const n of [...(v === "2" ? [c.name] : []), ...c.asc]) if (!has(v + "-" + slug(n))) bad.push("no picture of " + n + " in PoE" + v); }
 // A corruption says what it did, and only what it can do in that game
 const T0 = Date.now(); let n = 0, buffs = 0;
 while (Date.now() - T0 < 12000) {

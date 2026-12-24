@@ -67,8 +67,8 @@ Bad names, wrong game info and missing words are the most useful things to repor
 
 Game data comes from [PoEDB](https://poedb.tw), [PoE2DB](https://poe2db.tw), Path of Building for [PoE1](https://github.com/PathOfBuildingCommunity/PathOfBuilding) and [PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), [RePoE](https://github.com/repoe-fork/repoe), Grinding Gear Games' own exports of the [PoE1 passive tree](https://github.com/grindinggear/skilltree-export), the [PoE1 atlas tree](https://github.com/grindinggear/atlastree-export) and the [PoE2 passive tree](https://github.com/grindinggear/poe2-skilltree-export) and the community wikis for [PoE1](https://www.poewiki.net) and [PoE2](https://www.poe2wiki.net). The fonts are Spectral, Archivo and JetBrains Mono, under the SIL Open Font License (see `fonts/`).
 
-This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names and its text belong to Grinding Gear Games.
+This is a fan-made project, not affiliated with or endorsed by Grinding Gear Games. Path of Exile, its names, its text and its art (the class pictures in `img/art/`) belong to Grinding Gear Games.
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). That doesn't cover the game's names, text and data, which belong to Grinding Gear Games, what comes from the community wikis, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), or the fonts, which have their own licence in `fonts/`.
+The code is under the [MIT licence](LICENSE). That doesn't cover the game's names, text, art and data, which belong to Grinding Gear Games, what comes from the community wikis, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), or the fonts, which have their own licence in `fonts/`.
