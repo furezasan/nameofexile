@@ -402,6 +402,31 @@ for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "u
   else add("mechanic", "2", r.name.replace(/[.!?]+$/, ""), { themes, desc: "Atlas passive" });
 }
 
+/* ---------- names only the community wikis have (node tools/read-wiki.mjs) ---------- */
+{
+  const db = openDb(), low = s => plain(s).toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), all = (s, ...x) => db.prepare(s).all(...x), had = { 1: new Set(), 2: new Set() }, kinds = {};
+  if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'wiki_page'").get()) throw new Error("no wiki pages in the database: run node tools/read-wiki.mjs first");
+  const hold = (games, name) => { for (const g of games) { had[g].add(low(name)); if (name.includes(", ")) had[g].add(low(name.split(", ")[0])); } };
+  for (const e of entries.values()) if (e.cat !== "quote" && e.cat !== "prefix" && e.cat !== "suffix") hold(e.games, e.name);
+  globalThis.window = {}; createRequire(import.meta.url)("../js/data.js");
+  for (const l of (window.NOE_DATA + "\n" + await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8")).split(/\r?\n/)) if (/^(?:- )?[12b] /.test(l)) { const r = rowOf(l.replace(/^- /, "").trim(), /^[12b] \w+: .+ = /.test(l) ? "meta" : "", true); hold(r.game === "b" ? ["1", "2"] : [r.game], r.name); }      // one we left out on purpose stays out
+  for (const l of (await readFile(join(ROOT, "tools", "other-names.txt"), "utf8")).split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
+  const fact = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field = ?"), said = (p, ...f) => f.map(k => fact.get(p.id, k)?.value).filter(Boolean).join(" ");
+  const KIND = { SoulCore: "socket", StackableCurrency: "currency", Omen: "currency", Microtransaction: "mtx", "Active Skill Gem": "skill", "Meta Skill Gem": "skill", "Support Skill Gem": "support", QuestItem: "mechitem", MapFragment: "mechitem", VaultKey: "mechitem", PinnacleKeyStackable: "mechitem", TowerAugmentation: "mechitem", BrequelFruit: "mechitem" };
+  // Another picture for an item we have, the pieces of an armour set, and passives that only say a number goes up
+  const NOT_A_NAME = { mtx: /^Alternate Art |(?: |^)(?:Body Armour|Boots|Gloves|Helmet|Hood)$/, notable: /(?:Selector|Chance|Quantity|Quality|Effect|Size|Requirements|Packs|Threshold|Attributes|Minion Life)$/, mechanic: /(?:Selector|Chance|Quantity|Quality|Effect|Size|Packs)$/ };
+  const atlas = db.prepare("SELECT 1 FROM wiki_link WHERE page = ? AND part = '' AND target LIKE 'Atlas passive%'");
+  const NOT_WORN = /^(?:InstanceLocalItem|HideoutDoodad|ItemisedSanctum|Map|MiscMapItem|Relic|UltimatumKey|ExpeditionLogbook|Breachstone|AtlasCurrency|Uncut\w+|\w+Stackable)$/;
+  for (const p of all("SELECT * FROM wiki_page WHERE gone = 0 AND kind IN ('item', 'monster', 'npc', 'passive', 'quest', 'area') ORDER BY game, name")) {
+    const name = plain(p.name).trim(), first = name.split(", ")[0]; if (had[p.game].has(low(name)) || name.includes(", ") && had[p.game].has(low(first)) || !SAFE.test(name) || /^(?:Lesser|Greater|Perfect) /.test(name) && had[p.game].has(low(name.replace(/^\w+ /, ""))) || /\b(?:DNT|UNUSED|Hideout|Test)\b/i.test(name)) continue;
+    const rarity = said(p, "rarity_id"), kind = p.kind === "item" ? KIND[p.sort] || (rarity === "unique" ? "unique" : NOT_WORN.test(p.sort || "") ? null : "base") : p.kind === "monster" ? (/unique/i.test(p.sort || "") || /,/.test(name) ? "boss" : "monster") : { npc: "boss", passive: atlas.get(p.id) ? "mechanic" : "notable", quest: "quest", area: "place" }[p.kind];
+    if (!kind || NOT_A_NAME[kind]?.test(name) || kind === "boss" && had[3 - p.game].has(low(name))) continue;      // somebody of the other game is one of ours already
+    const text = said(p, "stat_text", "gem_description", "description", "augment_stat_text"); add(kind, p.game, name, { themes: themesOfText(name), effects: text ? [[1, text]] : undefined, desc: kind === "mechanic" ? "Atlas passive" : kind === "base" ? p.sort.replace(/([a-z])([A-Z])/g, "$1 $2") : "" });
+    hold([p.game], name); (kinds[kind] ||= []).push(name);
+  }
+  db.close(); console.log("only in the wikis", Object.fromEntries(Object.entries(kinds).map(([k, l]) => [k, l.length]))); if (process.argv.includes("--wiki")) for (const [k, l] of Object.entries(kinds)) console.log(k + ": " + l.join("; "));
+}
+
 /* ---------- write ---------- */
 for (const [kind, name, { effects, game }] of effectsOf) {
   const e = entries.get(kind + "|" + plain(decode(name)).trim().toLowerCase());
@@ -465,9 +490,19 @@ for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { l
 const db = openDb("data");
 {
   const rows = [...ordered].flatMap(([cat, s]) => s.lines.filter(Boolean).concat(s.extra).map(l => rowOf(l, cat, false))); let cat = "";
-  globalThis.window = {}; createRequire(import.meta.url)("../js/data.js");
   for (const l of window.NOE_DATA.split(/\r?\n/)) if (l.startsWith("# ")) cat = l.slice(2).trim(); else if (/^[12b] /.test(l)) rows.push(rowOf(l.trim(), cat, true));
   put(db, "name", rows);
+}
+// Old names and other names the wikis lead on from, for the search box: Advanced War Spear is Swift Spear now. Not a word that is only a form of another (Burning, for Ignite)
+const otherNames = new Map();
+{
+  const low = s => plain(s).toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), bare = s => s.replace(/ \([^()]*\)$/, ""), at = { 1: new Map(), 2: new Map() }, ours = new Set(db.prepare("SELECT name FROM name").all().map(r => low(r.name)));
+  for (const r of db.prepare("SELECT name, game, kind FROM name WHERE kind NOT IN ('quote', 'prefix', 'suffix', 'mtx', 'meta', 'build', 'concept', 'mechanic', 'ailment')").all()) for (const g of r.game === "b" ? [1, 2] : [+r.game]) if (!at[g].has(low(r.name))) at[g].set(low(r.name), r);
+  for (const r of db.prepare("SELECT game, other, title FROM wiki_other_name WHERE part IS NULL ORDER BY game, other").all()) {
+    const other = plain(bare(r.other)), to = at[r.game].get(low(bare(r.title))); if (!to || ours.has(low(other)) || !/^[A-Z].* /.test(other) || /[|=;]|^List of | \(/.test(other) || low(other).replace(/s$/, "") === low(to.name).replace(/s$/, "")) continue;
+    if (!otherNames.has(to.name)) otherNames.set(to.name, new Set()); otherNames.get(to.name).add(other.toLowerCase());
+  }
+  console.log("other names from the wikis", [...otherNames.values()].reduce((n, l) => n + l.size, 0));
 }
 const lines = [], counts = {};
 for (const r of db.prepare("SELECT * FROM name WHERE by_hand = 0 ORDER BY id").all()) {
@@ -484,6 +519,7 @@ window.NOE_GAME_DATA = \`${lines.join("\n")}
 \`;
 window.NOE_DROPS = ${JSON.stringify(drops)};
 window.NOE_DROPS_IN = ${JSON.stringify(dropsIn)};
+window.NOE_OLD_NAMES = ${JSON.stringify([...otherNames].map(([n, l]) => n + "=" + [...l].join("|")).join(";"))};
 `);
 await writeFile(join(ROOT, "js", "classes.game.js"), `/* GENERATED by tools/build-data.mjs from the passive trees. */
 window.NOE_GAME_CLASSES = ${JSON.stringify(gameClasses, null, 1)};

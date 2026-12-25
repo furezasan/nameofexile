@@ -33,7 +33,10 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | Path | What it is |
 |---|---|
 | `js/data.js` | Words written by hand: items, bosses, leagues, player terms. The format is explained at the top |
-| `js/themes.js` | Themes, related words, short forms and slang |
+| `js/themes.js` | Themes, related words and creatures |
+| `tools/stand-ins.txt`, `tools/short-forms.txt`, `tools/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
+| `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
+| `tools/read-wiki.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, and join names by the facts in them |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists |
 | `src/generator/making/` | How a name is made, step by step |
@@ -58,7 +61,7 @@ The names and the graph use the same connections, so a new league is added once:
 1. Add its name to `js/data.js`, and anything new in it to `tools/data-additions.txt`.
 2. Run `node tools/league-gaps.mjs 2 "League Name"` (1 for PoE1). It lists what the league's page on PoEDB or PoE2DB has that is still missing here.
 3. Add what belongs to it to `tools/league-things.tsv`, and how its people know each other to `tools/lore-ties.tsv`, with the line from the game that says so.
-4. Run `node tools/build-data.mjs`, `node tools/build-graph.mjs` and then the tests.
+4. Run `node tools/read-wiki.mjs` once if you have saved wiki pages to add, then `node tools/build-data.mjs`, `node tools/build-graph.mjs` and then the tests.
 
 How often something turns up in a name depends on how closely it is connected, so there is nothing to rank by hand.
 

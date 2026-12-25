@@ -38,7 +38,8 @@
       theSpots.add("lab");
     }
     // The Raven is Tangmazu
-    const aliased = new Map(((typeof window !== "undefined" && window.NOE_ALIASES) || "").split(";").filter(Boolean).map(r => { const [name, l] = r.split("="); return [name, l.split("|")]; }));
+    const aliased = new Map();
+    for (const k of ["NOE_ALIASES", "NOE_OLD_NAMES"]) for (const r of ((typeof window !== "undefined" && window[k]) || "").split(";").filter(Boolean)) { const [name, l] = r.split("="); aliased.set(name, [...(aliased.get(name) || []), ...l.split("|")]); }
     if (aliased.size) for (const e of entries) { const l = aliased.get(e.name); if (l) e.alias = [...(e.alias || []), ...l]; }
     // Joke spellings (Mageflood, Worrier) join their entry too, for Silly names only
     const JOKE_CATS = new Set([...SHORT_CATS, "boss", "god", "currency", "league", "place", "monster", "beast", "ailment", "concept", "meta", "build"]);

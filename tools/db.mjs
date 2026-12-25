@@ -3,9 +3,10 @@
 //   node tools/build-data.mjs    names, lines, and the words of tools/build-words.mjs
 //   node tools/build-words.mjs   stand-ins, short forms, other names (a second's work, after a change to one of those lists)
 //   node tools/build-graph.mjs   pages, ties, concepts
+//   node tools/read-wiki.mjs    pages of the community wikis, once you have them on disk
 //   node tools/check-db.mjs      what clashes, and what has nothing attached to it
 import { DatabaseSync } from "node:sqlite";
-import { existsSync, rmSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const FILE = fileURLToPath(new URL("names.db", import.meta.url));
@@ -31,10 +32,25 @@ const TABLES = {
     CREATE TABLE tie (id INTEGER PRIMARY KEY, a INTEGER NOT NULL REFERENCES page, b INTEGER NOT NULL REFERENCES page, type INTEGER NOT NULL, does TEXT NOT NULL, done TEXT NOT NULL, game TEXT NOT NULL, line TEXT, said_by TEXT, in_names INTEGER NOT NULL);
     CREATE INDEX tie_a ON tie (a); CREATE INDEX tie_b ON tie (b);
     CREATE TABLE concept (name TEXT PRIMARY KEY, part_of TEXT, words TEXT, creature TEXT, far REAL NOT NULL);
-    CREATE TABLE in_concept (concept TEXT NOT NULL REFERENCES concept, page INTEGER NOT NULL REFERENCES page, PRIMARY KEY (concept, page));`
+    CREATE TABLE in_concept (concept TEXT NOT NULL REFERENCES concept, page INTEGER NOT NULL REFERENCES page, PRIMARY KEY (concept, page));`,
+  wiki: `
+    -- A page of a community wiki, a source of its own: nothing here is the game's own word until the game files say so too.
+    -- kind is its info box (item, monster, npc, area, passive, keyword, quest, event, class) or 'other'; sort says more: the item class, the rarity.
+    -- gone 1: no longer in the game, by the page's own history
+    CREATE TABLE wiki_page (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, title TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL, sort TEXT, since TEXT, gone INTEGER NOT NULL);
+    CREATE INDEX wiki_page_name ON wiki_page (game, name COLLATE NOCASE);
+    -- What its info box says, without the markup
+    CREATE TABLE wiki_fact (page INTEGER NOT NULL REFERENCES wiki_page, field TEXT NOT NULL, value TEXT NOT NULL);
+    CREATE INDEX wiki_fact_page ON wiki_fact (page, field);
+    -- What it is filed under: a category, or the box of links at its foot
+    CREATE TABLE wiki_group (page INTEGER NOT NULL REFERENCES wiki_page, name TEXT NOT NULL, box INTEGER NOT NULL, PRIMARY KEY (page, name, box));
+    -- The pages it names, and where: a field of the box, the opening lines ('') or a heading
+    CREATE TABLE wiki_link (page INTEGER NOT NULL REFERENCES wiki_page, target TEXT NOT NULL, part TEXT NOT NULL, PRIMARY KEY (page, target, part));
+    CREATE INDEX wiki_link_target ON wiki_link (target);
+    -- A second way to a page: short forms, old names, other spellings. part: only that heading of the page is about it
+    CREATE TABLE wiki_other_name (game INTEGER NOT NULL, other TEXT NOT NULL, title TEXT NOT NULL, part TEXT, PRIMARY KEY (game, other));`
 };
 export function openDb(fill) {
-  if (fill === "data" && existsSync(FILE)) rmSync(FILE);      // the first of the builds starts from nothing
   if (!fill && !existsSync(FILE)) throw new Error("tools/names.db isn't there yet: run node tools/build-data.mjs and node tools/build-graph.mjs");
   const db = new DatabaseSync(FILE);
   db.exec("PRAGMA foreign_keys = OFF");

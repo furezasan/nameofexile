@@ -12,6 +12,7 @@ import { writings } from "./writings.mjs";
 import { AREAS, FOLK, FULL as LONG } from "./league-names.mjs";
 import { buildGenerator } from "./build-generator.mjs";
 import { openDb, put } from "./db.mjs";
+import { wikiTies } from "./wiki-ties.mjs";
 
 buildGenerator();
 const root = new URL("../", import.meta.url), require = createRequire(import.meta.url);
@@ -470,6 +471,21 @@ for (const e of entries) {
   link(a, b, KNOWN, "is the " + how + " form of", "has the " + how + " form", e.game);
 }
 
+// What the wikis say in the box at the top of a page
+const WORKS = 27;
+{
+  const low = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), at = new Map(), keep = (k, x) => { if (!at.has(k)) at.set(k, []); at.get(k).push(x); }, here = (x, g) => x.game === g || x.game === "b", pairs = new Set(links.flatMap(l => [l.a.name + "|" + l.b.name, l.b.name + "|" + l.a.name]));
+  for (const n of nodes) { keep(low(n.name), n); if (n.short) keep(low(n.short), n); for (const w of (n.also || "").split(" / ").filter(Boolean)) keep(low(w), n); }
+  const lists = new Map(); for (const e of entries) if (!e.hidden && e.cat !== "quote") { const k = low(e.name); lists.set(k, [...(lists.get(k) || []), e]); }
+  const find = (name, cats, g) => {
+    const k = low(name), fits = (at.get(k) || []).filter(n => (cats.includes(n.cat) || cats.includes(n.was)) && here(n, g)); if (fits.length) return fits.sort((a, b) => (b.name === name) - (a.name === name) || cats.indexOf(a.cat) - cats.indexOf(b.cat))[0];
+    const e = (lists.get(k) || []).filter(e => cats.includes(e.cat) && here(e, g)).sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat))[0]; if (!e) return null;
+    const n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); call(n.name, n); keep(k, n); return n;
+  };
+  const tied = (a, b) => pairs.has(a.name + "|" + b.name), join = (a, b, ...x) => { pairs.add(a.name + "|" + b.name); pairs.add(b.name + "|" + a.name); link(a, b, ...x); };
+  console.log("from the wikis", wikiTies({ find, link: join, tied, KNOWN, IN, DROP: 3, USED, WORKS }));
+}
+
 /* Concepts (tools/concepts.txt): fishing, which is part of nothing, fish, which are part of it and of water. A name joins by its own words, an item by its text, somebody by what they keep talking about */
 const GENERAL = 26, general = [];
 {
@@ -567,7 +583,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -594,6 +610,16 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== 
   writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });
 }
+// What players shorten, and what else the search box knows a name by: [where, short forms, old names]
+const calledToo = [];
+{
+  const KINDS = ["keystone", "skill", "support", "unique", "mechanic", "class", "stat"], shorts = new Map(), old = new Map((window.NOE_OLD_NAMES || "").split(";").filter(Boolean).map(r => r.split("="))), low = s => s.replace(/^The /, "").toLowerCase(), had = new Set(data.also.map(x => x[0]));
+  for (const r of window.NOE_SHORTHAND.split(";")) { const [s, full] = r.replace("~", "").split("="); shorts.set(low(full), [...(shorts.get(low(full)) || []), s]); }
+  const oldLow = new Map([...old].map(([n, l]) => [low(n), l])), first = new Map(); for (const n of shown) if (KINDS.includes(n.cat)) { const k = low(n.name), x = first.get(k); if (!x || KINDS.indexOf(n.cat) < KINDS.indexOf(x.cat)) first.set(k, n); }
+  shown.forEach((n, i) => { const k = low(n.name), s = first.get(k) === n && shorts.get(k), o = !["quest", "act", "league", "stat", "term", "writing"].includes(n.cat) && oldLow.get(k); if (s || o) calledToo.push([i, s ? [...new Set(s)].join(", ") : "", o ? o.replace(/\|/g, " / ") : ""]); });
+  data.called = calledToo.filter(x => x[0] < data.nodes.length);
+  console.log({ shortForms: calledToo.filter(x => x[1]).length, oldNames: calledToo.filter(x => x[2]).length, both: calledToo.filter(x => had.has(x[0])).length });
+}
 // Recipes go in short: [game, the oils, "passive:abc;..."]. The page spells them out
 data.links = data.links.filter(l => l[2] !== RECIPE);
 data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), parts = [...new Set(l.flatMap(r => r[1]))]; return [+g, parts.map(o => at.get(o)), l.map(([p, o]) => at.get(p) + ":" + o.map(x => String.fromCharCode(97 + parts.indexOf(x))).join("")).join(";")]; });
@@ -602,7 +628,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
 {
   const MORE = { boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
   for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
-  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
   if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
@@ -620,4 +646,4 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   }
   writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
 }
-console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
+console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
