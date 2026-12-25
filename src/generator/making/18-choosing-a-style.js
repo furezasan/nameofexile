@@ -13,8 +13,9 @@
       mix:      [   1,   1,   1,  18,   0,   0,   0,    28],     // SapphireHeartOfTukohama: two picks or more in one name
       patterns: [   5,   5,   4,   4,  18,  22,  34,     3],     // AllegedlyTanky, WakeNotKitava: the TEMPLATES of 03-patterns.js, the jokes among them
     };
-    // How a tone, or a meme, leans on a whole group: Epic has little to say in the way players talk, and a meme has patterns of its own
-    const GROUP_LEAN = { epic: { talk: 0.15, run: 0.8 }, meta: { patterns: 3.5, talk: 0.3 } };
+    // How a tone, or a meme, leans on a whole group: Epic has little to say in the way players talk, Silly is there for the jokes, and a meme has patterns of its own.
+    // sillyPick is Silly with one pick. With two or more it doesn't lean: those need the names that hold them all
+    const GROUP_LEAN = { epic: { talk: 0.15, run: 0.8 }, mixed: { talk: 1.3 }, silly: { talk: 3.5, patterns: 3.5, tied: 0.65 }, sillyPick: { talk: 5, patterns: 7, tied: 0.55 }, meta: { patterns: 3.5, talk: 0.3 } };
     /* The styles of each group, weighed against each other only. The columns are those of GROUPS */
     const SHARES = {
       ties: {
@@ -153,12 +154,13 @@
       combo: { tune: c => (c.picks.length > 1 || c.tone === "silly" ? 1 : 0.2), make: c => c.combo() }
     };
     let groupTurn = null;      // settled for one name while it is made: { tied, name: the group, out: those with nothing to say }
+    const toneLean = (tone, g, picks) => (tone === "silly" && picks > 1 ? 1 : (GROUP_LEAN[tone === "silly" && picks ? "sillyPick" : tone] || {})[g] || 1);
     const columnOf = picks => (!picks ? (curAsc ? 4 : curClass ? 5 : 6) : picks > 1 ? (curClass ? 7 : 3) : curAsc ? 0 : curClass ? 1 : 2);
     // Draws a group by its share, then a style of that group. A style with nothing to say leaves its share to the others of the group, a group with nothing to say to the other groups. null: use a pattern
     function styledName(c, accept, only) {
       const col = columnOf(c.picks ? c.picks.length : 0), sized = SIZE_SHARES[curSize] || {}, size = id => (id in sized ? sized[id] : 1), turn = groupTurn || { out: new Set() };
       const share = (g, id) => (id === "clip" && curSize === "short" && !c.picks ? Math.min(SHORT_CLIP, clippable(c.game).length / 4) : SHARES[g][id][col]) * size(id);
-      const lean = g => ((GROUP_LEAN[c.tone] || {})[g] || 1) * (c.e && c.e.cat === "meta" && GROUP_LEAN.meta[g] || 1);
+      const lean = g => toneLean(c.tone, g, c.picks ? c.picks.length : 0) * (c.e && c.e.cat === "meta" && GROUP_LEAN.meta[g] || 1);
       let rest = only ? 90 : GROUPS.patterns[col] * size("patterns") * lean("patterns");
       const groups = new Map();
       for (const g of Object.keys(SHARES)) {

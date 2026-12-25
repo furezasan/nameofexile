@@ -30,7 +30,7 @@
       const n = opts.locks && opts.locks.length ? 1 : tone === "epic" ? 4 : mineToo || tone === "mixed" && (opts.chips || []).length ? 2 : 1;      // how many good ones to choose from
       const most = wants.length ? 70 : n, t0 = performance.now(), owns = (opts.chips || []).filter(id => (byId.get(id) || {}).cat === "own");
       const tied = tiedOf(opts);
-      groupTurn = { tied: tied && Math.random() < tied.chance ? tied : null, name: null, out: new Set() };
+      groupTurn = { tied: tied && Math.random() < tied.chance * toneLean(opts.tone, "tied", (opts.chips || []).length) ? tied : null, name: null, out: new Set() };
       let best = null, top = -99, reach = -1, good = 0;
       for (let k = 0; k < most; k++) {
         // More picks than a name can hold: most goes are with the first few only
@@ -46,7 +46,7 @@
         const time = performance.now() - t0;
         if ((reach === full && (good >= n || top > 2.4 || time > 30)) || (time > 60 && k > 14) || time > 150) break;      // good enough, or a slow phone
       }
-      return best && { group: "patterns", ...best };
+      return best && { ...best, group: best.group || "patterns" };
     }
     // A league is mostly told by what is in it and what that is tied to (TangmazuRush, SimulacrumFarmer): see 09-relatives.js
     // So is a mechanic, a place, a quest or an idea with much on its page, a little less: Skill Tree by its passives, Scarab by the scarabs, Fire by what burns. Beside another pick it is there by its own word

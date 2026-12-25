@@ -62,7 +62,7 @@
     // Honorifics, pairs, rebirths, "Last of the", participles
     // MrFrost, SirHeadhunter, ProfTotem; and like Smithson: Frostson, Skullson
     { id: "mister", w: 7, epicW: 3, epicPick: 3, slots: ["mister", "head"], join: p => p.join("") },
-    { id: "mister", w: 8, tone: "silly", slots: ["mister", "head"], join: p => p.join("") },
+    { id: "mister", w: 2, tone: "silly", slots: ["mister", "head"], join: p => p.join("") },
     { id: "mister-who", w: 3, epicW: 2, epicPick: 2, slots: ["mister", "person"], join: p => p.join("") },
     { id: "surname", w: 5, epicW: 3, epicPick: 3, slots: ["head"], join: ([a]) => (/^[A-Z][a-z]{2,7}$/.test(a) && !/(?:s|n|y|ing|ed|ile|ance|ence)$/.test(a) ? a + "son" : "") },
     { id: "honorific", w: 2, slots: ["honorific", "person"], join: p => p.join("") },
