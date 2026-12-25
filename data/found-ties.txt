@@ -1071,6 +1071,25 @@ mechanic b | Atlas Tree | place:Atlas | changes the | is changed by the | wiki
 mechanic b | Atlas Tree | mechanic:Keystone | has the | stands on the | wiki
 mechanic b | Atlas Tree | mechanic:Skill Tree | works like the | works like the | ours
 mechanic b | Atlas Tree | mechanic:Map Juicing | is needed for | starts with the | ours
+# Juicing in Legacy of Phrecia: idols on the map device in place of the atlas tree. Scarabs stayed: they dropped, and idols could save them (developers' FAQ, pathofexile.com forum 3721171, and the idols' own mods). They went with 3.30, when they became threads
+league 1 | Legacy of Phrecia | mechanic:Idol | puts content in your maps with an | took the place of the Atlas Tree in | game
+league 1 | Legacy of Phrecia | mechanic:Atlas Tree | went without the | made way for idols in | game
+league 1 | Legacy of Phrecia | mechanic:Scarab | kept the | could still be used in | game
+league 1 | Legacy of Phrecia | currency:Orb of Unmaking | had no use for the | had no use in | wiki
+mechanic 1 | Idol | mechanic:Atlas Tree | stood in for the | was replaced for an event by the | game
+mechanic 1 | Idol | mechitem:Map Device | goes on the | holds the | wiki
+mechanic 1 | Idol | mechanic:Map Juicing | was made for | was done with an | game
+mechanic 1 | Idol | place:Kingsmarch | can be gambled for in | lets you gamble for an | wiki
+mechanic 1 | Idol | mechanic:Recombinator | can be used in the | works on an | wiki
+mechanic 1 | Scarab | mechanic:Map Juicing | was used for | was done with a | ours
+mechanic 1 | Scarab | mechitem:Map Device | went into the | once took a | wiki
+mechanic 1 | Scarab | mechanic:Thread | turned into a | took the place of the | wiki
+mechanic 1 | Scarab | league:Betrayal | came out with | brought the | wiki
+mechanic 1 | Scarab | league:Covens of Umbra | was removed in | removed the | wiki
+mechanic 1 | Thread | currency:Frayed Thread; mechitem:Sanguar Thread; mechitem:Expedition Thread; mechitem:Abyss Thread; mechitem:Breach Thread; mechitem:Ritual Thread; mechitem:Ultimatum Thread; mechitem:Legion Thread; mechitem:Blight Thread; mechitem:Bestiary Thread; mechitem:Betrayal Thread; mechitem:Incursion Thread | includes the | is a kind of | game
+mechanic 1 | Thread | mechitem:Map Device | goes into the | takes a | wiki
+mechanic 1 | Thread | league:Covens of Umbra | came out with | brought the | wiki
+mechanic 1 | Thread | mechanic:Map Juicing | is used for | is done with a | ours
 mechanic 1 | Atlas Tree | expansion:Echoes of the Atlas | came out with | brought the first | wiki
 mechanic 1 | Atlas Tree | expansion:Siege of the Atlas | became one big tree in | made one big tree of the | wiki
 mechanic 1 | Back to Basics | mechanic:Atlas Tree | was a keystone on the | had the keystone | wiki

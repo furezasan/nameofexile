@@ -18,6 +18,6 @@ window.NOE_REST = {"cats":{"base":["Item Base","#9aa3ad",0],"boss":["Character",
 ["notable",2,"Austerity Measures"],
 ["place",1,"The Black Current|Abandoned Citadel|BrambleFall|Path of Exile Royale|Primeval City"],
 ["place",2,"Boulevard|Dry Passage|Gothic City"],
-["unique",1,"Tears of Entropy"]],"words":[[24679,"Proximity Radius Distance Reach Ring Closeness","Neighbour Bystander Lurker","Horizon Faraway Distance"]],"places":[],"called":[[24672,"","forsaken master / master level"],
-[24674,"Stalling Content, Teaser Season",""],
-[24740,"","battle royale"]],"picks":[]};
+["unique",1,"Tears of Entropy"]],"words":[[24681,"Proximity Radius Distance Reach Ring Closeness","Neighbour Bystander Lurker","Horizon Faraway Distance"]],"places":[],"called":[[24674,"","forsaken master / master level"],
+[24676,"Stalling Content, Teaser Season",""],
+[24742,"","battle royale"]],"picks":[]};

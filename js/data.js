@@ -1418,7 +1418,9 @@ b Character | Player term, char
 b Ascendancy+Class | Ascendancy, subclass
 b Glass+Cannon | Player term
 b Stun+Lock | Player term
-b Map+Juicing | Player term
+b Map+Juicing | Player term, juice, juiced maps
+1 Scarab | Scarabs, map fragment
+1 Thread | Threads, put in the map device
 b Speed+Clear | Player term
 1 Logout | Player term
 b League+Start | Player term
@@ -1619,7 +1621,7 @@ b Dual Wielding {war} | A weapon in each hand
 b ^Nearby | Distance, proximity, how close, tooltip wording
 b ^Recently {time} | Within the last 4 seconds, four seconds, tooltip wording
 b Rune {kalguur} | Runes, socketed
-2 Idol {azmeri} | Idols, socketed
+b Idol {azmeri} | Idols, socketed, placed on the map device in Legacy of Phrecia
 2 Augment {forge} | Augments, socketed
 b Catalyst {void} | Catalysts
 2 Relic {holy} | Relics

@@ -10,7 +10,8 @@ sort | Abyss Jewel | Jewel
 sort | Fishing Rod | Fishing
 sort | Sanctum Relic | Relic
 sort | Map | Atlas
-sort | Watchstone, Map Fragment, Atlas Item, Atlas Currency, Atlas Relic | Atlas
+sort | Watchstone, Map Fragment, Atlas Item, Atlas Currency | Atlas
+sort | Atlas Relic | Idol
 sort | Heist, Heist Gear, Heist Tool, Heist Target, Heist Brooch, Heist Cloak, Contract, Trinket | Heist
 sort | Synthesis, Memory | Synthesis
 sort | Azurite Mine, Fossil, Resonator | Delve

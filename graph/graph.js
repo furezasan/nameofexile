@@ -162,10 +162,15 @@
     $("back").innerHTML = Object.entries(BACK).map(([f, title]) => {
       const kinds = new Map(); for (const [, x] of l.filter(r => r[0] === f)) { if (f === "since" && l.some(r => r[0] === "league" && r[1] === x)) continue; if (!kinds.has(x.kind)) kinds.set(x.kind, new Set()); kinds.get(x.kind).add(x); } if (!kinds.size) return "";
       const names = l => l.map(x => link(x, x.name, n)).join("&#8288;, ");      // no line starts with a comma
-      return `<h2 class="label">${title}</h2><dl class="facts">${[...kinds].sort((a, b) => a[1].size - b[1].size).map(([kind, s]) => { const all = [...s].sort((a, b) => b.out.length - a.out.length); if (all.length > FEW + 3) lists.push(() => names(all)); return `<div><dt>${f === "about" ? "On This" : esc(kind)}</dt><dd>${all.length > FEW + 3 ? names(all.slice(0, FEW)) + `, <button type="button" class="all" data-all="${lists.length - 1}">All ${all.length.toLocaleString("en-GB")}</button>` : names(all)}</dd></div>`; }).join("")}</dl>`;
+      return `<h2 class="label">${title}</h2><dl class="facts">${[...kinds].sort((a, b) => a[1].size - b[1].size).map(([kind, s]) => { const all = [...s].sort((a, b) => b.out.length - a.out.length); const many = all.length > FEW + 3, few = many && names(all.slice(0, FEW)) + `, <button type="button" class="all" data-all="${lists.length}">All ${all.length.toLocaleString("en-GB")}</button>`; if (many) lists.push([few, () => names(all)]); return `<div><dt>${f === "about" ? "On This" : esc(kind)}</dt><dd>${many ? few : names(all)}</dd></div>`; }).join("")}</dl>`;
     }).join("");
     if (l.length && $("alone")) $("alone").remove();
-    for (const b of $("back").querySelectorAll("[data-all]")) b.addEventListener("click", e => { e.stopPropagation(); const dd = b.parentNode; dd.innerHTML = lists[b.dataset.all](); dd.tabIndex = -1; dd.focus({ preventScroll: true }); });
+    // Opened, a list can be folded again from its top and, as some are long, from its end
+    $("back").onclick = e => {
+      const b = e.target.closest("[data-all], [data-few]"); if (!b) return; e.stopPropagation();
+      const dd = b.closest("dd"), i = b.dataset.all || b.dataset.few, [few, every] = lists[i], less = `<button type="button" class="all" data-few="${i}">Show Fewer</button>`;
+      dd.innerHTML = b.dataset.all ? less + "<br>" + every() + "<br>" + less : few; dd.tabIndex = -1; dd.focus({ preventScroll: true }); if (b.dataset.few) dd.scrollIntoView({ block: "nearest" });
+    };
   }
   function talk(n) {
     file("talk.js").then(() => {
