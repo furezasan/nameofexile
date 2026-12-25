@@ -1,0 +1,101 @@
+# The stat each kind of mod is about, for the graph: "+50 to maximum Mana" joins an item, a prefix or a passive to Maximum Mana, and so to everything else that has it.
+# A line can be about more than one. tools/build-data.mjs reads the mods line by line, keeps each with the game's own group and tags for it, and the graph shows the pages.
+#   page on the graph | what a line has to say, as a pattern | and what it can't say
+Maximum Life | (?:maximum|increased|reduced|more|less) life\b(?! (?:regen|recover|leech|flask)) | minion|totem|flask|leech|regenerat|recover|enem|recoup|per |spectre|zombie|skeleton|companion|allies|block|kill|hit
+Maximum Mana | maximum mana\b | minion|leech|regenerat|recover|per |as extra|gain |of maximum
+Energy Shield | energy shield\b(?! (?:recharge|regen|recover|leech)) | recharge|regenerat|recover|leech|minion|totem|flask|while|recoup|per |bypass
+Life Regeneration | regenerate [^.]*\blife\b|life regeneration | minion|totem
+Mana Regeneration | regenerate [^.]*\bmana\b|mana regeneration | minion|totem
+Energy Shield Recharge | energy shield recharge |
+Life on Hit | life (?:gained )?(?:per|for each) enemy hit|life per enemy hit |
+Life on Kill | life per enemy killed|life on kill|life gained on kill|life per enemy kill |
+Mana on Kill | mana per enemy killed|mana on kill|mana gained on kill |
+Life on Block | life (?:when you|on|per|for each)[^.]* block |
+Life Leech | leech[^.]*\blife\b|\blife\b[^.]*leech |
+Mana Leech | leech[^.]*\bmana\b|\bmana\b[^.]*leech |
+Life Recoup | recouped as[^.]*life |
+Mana Cost | mana cost|cost (?:of|efficiency) |
+Reservation | reserv(?:ation|ed) |
+Spirit | to (?:maximum )?spirit\b|increased spirit\b |
+Strength | \bstrength\b(?! requirement) | per |requirement|if |while|at least
+Dexterity | \bdexterity\b(?! requirement) | per |requirement|if |while|at least
+Intelligence | \bintelligence\b(?! requirement) | per |requirement|if |while|at least
+All Attributes | all attributes | per\b
+Attribute Requirements | attribute requirements|(?:strength|dexterity|intelligence) requirement |
+Fire Resistance | fire(?: and \w+)? resistances? | penetrat|enem|minion|maximum|totem
+Cold Resistance | cold(?: and \w+)? resistances?|fire and cold resistances? | penetrat|enem|minion|maximum|totem
+Lightning Resistance | lightning(?: and \w+)? resistances?|(?:fire|cold) and lightning resistances? | penetrat|enem|minion|maximum|totem
+Chaos Resistance | chaos(?: and \w+)? resistances?|\w+ and chaos resistances? | penetrat|enem|minion|maximum|totem
+Elemental Resistance | all elemental resistances|elemental resistances? | penetrat|enem|minion|maximum|totem
+Maximum Resistance | maximum (?:fire|cold|lightning|chaos|all|elemental)[^.]* resistances? | minion
+Penetration | penetrat |
+Armour | \barmour\b | enem|break|minion|broken|per |totem|body armour|equipped armour
+Evasion | \bevasion\b(?: rating)? | enem|minion|per\b
+Global Defences | global defences|increased defences |
+Block Chance | chance to block|block chance|block (?:attack|spell) damage | enem|minion|totem
+Block Recovery | block recovery |
+Stun Recovery | stun (?:and block )?recovery |
+Stun Threshold | stun threshold | enem
+Stun Duration | stun duration |
+Stun Buildup | stun buildup |
+Ailment Threshold | ailment threshold |
+Spell Suppression | suppress spell|spell suppression|suppressed spell |
+Deflection Rating | deflection rating |
+Physical Damage | physical damage | taken|convert|reflect|minion|leech|totem|as extra|reduction|enem|no physical
+Fire Damage | fire damage | taken|convert|reflect|minion|leech|totem|enem|no\b
+Cold Damage | cold damage | taken|convert|reflect|minion|leech|totem|enem|no\b
+Lightning Damage | lightning damage | taken|convert|reflect|minion|leech|totem|enem|no\b
+Chaos Damage | chaos damage | taken|convert|reflect|minion|leech|totem|enem|no\b
+Elemental Damage | elemental damage | taken|convert|reflect|minion|totem|enem
+Spell Damage | spell damage | taken|block|suppress|minion|totem
+Projectile Damage | projectile (?:attack )?damage | taken|minion
+Area Damage | area damage | taken|minion
+Melee Damage | melee (?:physical )?damage | taken|minion|attackers
+Attack Damage | attack damage | block|taken|minion
+Minion Damage | minions (?:deal|have)[^.]*damage|minion damage | taken
+Damage over Time | damage over time | multiplier
+Damage over Time Multiplier | damage over time multiplier |
+Damage Taken | damage[^.]* taken|take[^.]* damage | recoup|enem
+Attack Speed | attack (?:and cast )?speed | minion|totem|enem
+Cast Speed | cast speed | minion|totem|enem
+Movement Speed | movement speed | minion|enem
+Projectile Speed | projectile speed | minion
+Skill Speed | skill speed | minion
+Warcry Speed | warcry speed|warcry cooldown |
+Totem Placement Speed | totem placement speed |
+Trap Throwing Speed | trap[^.]* throwing speed |
+Accuracy | accuracy | minion
+Critical Strike Chance | critical strike chance | minion|enem
+Critical Strike Multiplier | critical strike multiplier | minion|enem
+Critical Hit Chance | critical hit chance | minion|enem
+Critical Damage Bonus | critical damage bonus | minion|enem
+Area of Effect | area of effect | minion
+Skill Duration | skill effect duration |
+Cooldown Recovery Rate | cooldown recovery |
+Gem Level | to level of |
+Item Rarity | rarity of items|item rarity |
+Item Quantity | quantity of items|item quantity |
+Light Radius | light radius |
+Experience Gain | experience gain |
+Presence Radius | presence area of effect|presence radius |
+Aura Effect | auras? from your skills|effect of[^.]* auras|aura effect | curse
+Curse Effect | effect of (?:your )?curses|curse effect|curse magnitude |
+Flask Charges | flask charges|charges per use|charges gained|maximum charges | charm|power|frenzy|endurance
+Flask Effect | effect of[^.]*flasks|flask effect | during
+Thorns | thorns|reflects [^.]* damage to melee |
+Runic Ward | runic ward |
+Ward | \bward\b | runic
+Ignite Duration | ignite duration|duration of ignite|ignites? [^.]*duration |
+Freeze Duration | freeze duration|duration of freeze |
+Freeze Buildup | freeze buildup |
+Bleeding Duration | bleed(?:ing)? duration|duration of bleed |
+Poison Duration | poison duration|duration of poison |
+Shock Effect | effect of shock|shock effect|magnitude of shock |
+Chill Effect | effect of chill|chill effect|magnitude of chill |
+Exposure Effect | effect of[^.]*exposure|exposure effect |
+Blind Effect | blind effect|effect of blind |
+Wither Effect | effect of wither|wither effect|withered [^.]*effect|magnitude of wither |
+Maximum Charges | to maximum (?:power|frenzy|endurance) charges |
+Double Damage | double damage |
+Weapon Range | weapon range|melee strike range |
+Weapon Swap Speed | weapon swap speed |

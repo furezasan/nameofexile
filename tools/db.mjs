@@ -17,6 +17,10 @@ const TABLES = {
     CREATE TABLE name (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, game TEXT NOT NULL, name TEXT NOT NULL, raw TEXT NOT NULL, classes TEXT, themes TEXT, does TEXT, note TEXT, by_hand INTEGER NOT NULL);
     -- What a name's own effect text says it is about (tools/ideas.txt). source: game, or wiki where only the wiki has the text
     CREATE TABLE about (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, page TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, page));
+    -- Every mod of a unique, prefix, suffix, base or passive, a line each. family and tags are the game's own for it; stats: the pages it is about (tools/stats.txt), parted by |
+    CREATE TABLE mod (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, line TEXT NOT NULL, family TEXT, tags TEXT, stats TEXT);
+    CREATE INDEX mod_name ON mod (name);
+    CREATE INDEX mod_family ON mod (family);
     CREATE INDEX name_name ON name (name COLLATE NOCASE);
     -- Everything said or written in the game, whole. who is parted by |; long is 1 when it can't be a name by itself
     CREATE TABLE line (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, long INTEGER NOT NULL);

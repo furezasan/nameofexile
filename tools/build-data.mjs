@@ -101,6 +101,9 @@ function aboutOf(kind, text) {
   const t = kind === "unique" || kind === "socket" ? text.split(kind === "socket" ? /\. |: |<br ?\/?>|\n|(?<=[a-z]) (?=(?:[A-Z][a-z]+(?:,? | or )?)+: )/ : ". ").filter(l => !PLAIN_STAT.test(l.trim())).join(". ") : kind === "support" || kind === "skill" ? text.split(/(?<=\.)\s/).filter(t => !/\b(?:cannot|can't|won't|does not|do not)\b/i.test(t)).join(" ").replace(/\btrigger\b(?=[a-z_ ]*$)/g, "") : text, l = ABOUT.filter(([, re]) => re.test(t)).map(([p]) => p), arms = l.filter(p => WEAPONS.has(p));
   return arms.length > 2 || kind === "socket" ? l.filter(p => !WEAPONS.has(p)) : l;
 }
+// Every mod line by line, for the mod table: [kind, name, game, line, family, tags]. A unique's and a base's mods take the family and tags of the prefix or suffix that says the same
+const modLines = [], STATS = readFileSync(new URL("stats.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [page, says, not] = l.split(" | ").map(s => s.trim()); return [page.replace(/ \|$/, ""), new RegExp("(?:" + says.replace(/ \|$/, "") + ")", "i"), not ? new RegExp("\\b(?:" + not + ")", "i") : null]; });
+const statsIn = line => STATS.filter(([, yes, no]) => yes.test(line) && !(no && no.test(line))).map(([p]) => p), sameMod = l => l.replace(/\(?[+-]?\d[\d.]*(?:-\d[\d.]*)?\)?/g, "#").replace(/[+-](?=#)/g, "").toLowerCase().trim();
 // today: a unique's mods without those only its older versions had
 function addEffects(e, effects, game, source = "game", today = effects) {
   if (game && today && source === "game") (e.texted ||= new Set()).add(game);
@@ -179,6 +182,7 @@ if (has("effects")) for (const file of (await readdir(join(RAW, "effects"))).sor
       const [name, base, ...rest] = block.split("\n").map(l => l.trim()).filter(Boolean);
       const src = rest.filter(l => /^Source:/.test(l)).join(" ");
       const HEAD = /^(Variant|League|Source|Requires|Implicits|LevelReq|Selected|Has Alt|Allow Duplicate|Version|Upgrade|Sockets|Item Level|Quality|Crafted|Limited|Radius)\b/i, statsOf = l => l.filter(l => !HEAD.test(l)).map(plainEffect), stats = statsOf(rest);
+      for (const l of statsOf(nowOnly(rest))) modLines.push(["unique", name, game, l]);
       effectsOf.push(["unique", name, { game, today: [[1, statsOf(nowOnly(rest)).join(". ")]], effects: [[2, part + " " + plainEffect(base || "")], [1, stats.join(". ")]] }]);
       if (/Drops? (?:only )?from unique/i.test(src)) for (const [, who] of src.matchAll(/unique\{([^}]+)\}/g)) {
         for (const all of [drops, dropsIn[g]]) {
@@ -226,6 +230,7 @@ for (const file of (await readdir(RAW)).filter(f => /^pob[12]-mod\w+\.lua$/.test
     if ((kind === "suffix" && !/^of /.test(mod.affix)) || (kind === "prefix" && !/^[A-Z]/.test(mod.affix))) continue;
     const stats = [];
     for (let i = 1; mod[i] !== undefined; i++) stats.push(mod[i]);
+    for (const l of stats) for (const line of String(l).split("\n")) modLines.push([kind, mod.affix, game, plainEffect(line), mod.group, values(mod.modTags).filter(t => !/herring|influence_mod/.test(t)).join(" ")]);
     const tagThemes = values(mod.modTags).map(t => MOD_THEMES[String(t)]).filter(Boolean);
     add(kind, game, mod.affix, { themes: [...tagThemes, ...themesOfText(stats.join(" "))], effects: [[1, stats.join(" ")]], desc: statSummary(stats) });
   }
@@ -288,6 +293,7 @@ for (const game of [1, 2]) {
         classes = best.keys;
       }
     }
+    if (n.isNotable) for (const l of stats) for (const line of l.split("\n")) modLines.push(["notable", n.name, game, plainEffect(line.replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1"))]);
     add(n.isKeystone ? "keystone" : "notable", game, n.name, {
       classes,
       themes: themesOfText(n.name + " " + stats.join(" ")),
@@ -513,6 +519,10 @@ const db = openDb("data");
     const k = p.game + "|" + kind + "|" + low(p.name), r = listed.get(k); if (!r || texted.has(k)) continue;
     for (const { value } of fields.all(p.id)) for (const page of aboutOf(kind, value)) tell(kind, r.name, p.game, page, "wiki");
   }
+  for (const f of (await readdir(join(RAW, "bases"))).sort()) for (const [, name, body] of (await readFile(join(RAW, "bases", f), "utf8")).replace(/\r/g, "").matchAll(/itemBases\["([^"]+)"\] = \{\n([\s\S]*?)\n\}/g)) { const m = /\timplicit = "((?:[^"\\]|\\.)*)"/.exec(body); if (m) for (const l of m[1].split("\\n")) modLines.push(["base", name, +f[3], plainEffect(l)]); }
+  const family = new Map(), had = new Set(), mods = []; for (const [, , game, line, group, tags] of modLines) if (group) { const k = game + sameMod(line); if (!family.has(k)) family.set(k, [group, tags]); }
+  for (const [kind, raw, game, line, group, tags] of modLines) { const name = plain(decode(raw)).trim(), k = [kind, name, game, sameMod(line)].join("|"); if (!line || had.has(k)) continue; had.add(k); const like = group ? [group, tags] : family.get(game + sameMod(line)) || []; mods.push({ kind, name, game, line, family: like[0], tags: like[1], stats: statsIn(line).join("|") || null }); }
+  put(db, "mod", mods); console.log("mods", mods.length, "with a family", mods.filter(m => m.family).length, "about a stat", mods.filter(m => m.stats).length);
   put(db, "about", [...about.values()]); console.log("about", Object.fromEntries(["game", "wiki"].map(s => [s, [...about.values()].filter(r => r.source === s).length])));
 }
 // Old names and other names the wikis lead on from, for the search box: Advanced War Spear is Swift Spear now. Not a word that is only a form of another (Burning, for Ignite)

@@ -474,7 +474,7 @@
     "2|druid": { kin: "Aoife Madox Asala Farrow", foe: "Viper Draven Jamanra Olroth" }, "2|monk": { kin: "Ailith Lachlann Alva", foe: "Geonor Ignagduk Kanu Thrax" },
     "2|ranger": { kin: "Dannig Madox Farrul Lachlann", foe: "Draven Craiceann Fenumus Geonor" }, "2|mercenary": { kin: "Azadi Oswald Asala Farrow", foe: "Atziri Zarokh" },
     "2|duelist": { kin: "Ursea Tavakai Renly", foe: "Atziri Napuatzi Thrax Doryani" }, "2|shadow": { kin: "Prospero Cadiro Perandus Asala", foe: "Draven Jamanra Zarokh" },
-    "2|marauder": { kin: "Kaom Hinekora Tavakai", foe: "Kitava Geonor" }, "2|templar": { kin: "Innocence", foe: "Kitava" },
+    "2|marauder": { kin: "Kaom Hinekora", foe: "Kitava Geonor" }, "2|templar": { kin: "Innocence" },
     "1|witch": { sister: "Doedre Catarina Merveil", foe: "Piety Shavronne Dominus Malachai" }, "1|marauder": { kin: "Kaom Tukohama Hyrri Rakiata Navali", foe: "Kitava Kuduku Dominus Piety" },
     "1|duelist": { kin: "Daresso", foe: "Gravicius Kraityn Piety Dominus" }, "1|templar": { kin: "Voll Innocence", foe: "Dominus Avarius Piety Lycia" }, "1|ranger": { kin: "Hyrri Maramoa", foe: "Greust Gruthkul Piety" },
     "1|shadow": { foe: "Brutus Piety Dominus Malachai" }, "1|scion": { kin: "Izaro", foe: "Dominus Gravicius Piety Malachai" }

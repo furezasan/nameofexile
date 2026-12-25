@@ -12,7 +12,7 @@ const SITE = ["index.html", "404.html", "credits.html", "graph", "css", "js", "i
 buildGenerator();
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
-for (const name of SITE) await cp(new URL(name, root), new URL(name, dist), { recursive: true });
+for (const name of SITE) await cp(new URL(name, root), new URL(name, dist), { recursive: true, filter: f => !/[\\/]img[\\/]source$/.test(f) });      // the pictures img/art/ is cut from stay behind
 const js = new URL("js/", dist);
 for (const f of await readdir(js)) {
   if (!f.endsWith(".js")) { await rm(new URL(f, js)); continue; }      // nothing half written

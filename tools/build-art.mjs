@@ -1,6 +1,7 @@
 // The picture behind the name for each class and ascendancy: cut from Grinding Gear Games' passive tree exports into img/art/<game>-<name>.webp.
 // Warbringer's comes from Path of Building PoE2 (their export repeats the Warrior there), decoded to tools/raw/art/warbringer.png by hand.
-// A PoE1 class by itself is the painting at its start of the tree, from Path of Building; the Scion has none, only the emblem with her face.
+// A PoE1 class by itself is the painting at its start of the tree, from Path of Building; the Scion has none, only the emblem with her face,
+// which img/source/scion-edited.png has with its rings repeated around it.
 // Run: node tools/build-art.mjs   (needs ffmpeg; downloads what tools/raw/art/ does not have yet)
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -34,10 +35,12 @@ const make = async ([game, name, file, x, y, w]) => {
   await run("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", `crop=${w}:${w}:${x}:${y},scale=${S}:${S},${name === "scion-ascended" ? "eq=gamma=2.1:contrast=1.35:saturation=1.2," : ""}format=rgba,${fade},pad=${S * 1.4}:${S}:${S * 0.2}:0:color=black@0,crop=${S}:${Math.round(S * 0.45)}:${Math.round(S * (0.2 + shift))}:${Math.round(S * up)}`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "62", fileURLToPath(new URL(`${game}-${name}.webp`, OUT))]);
 };
 // Each class by itself: its painting, how large, and where in it the middle and the top of the cut are. Their edges fade out already
-const ALONE = { marauder: ["BackgroundStr", 1, 566, 130], ranger: ["BackgroundDex", 1, 366, 110], witch: ["BackgroundInt", 1, 420, 90], duelist: ["BackgroundStrDex", 0.95, 760, 90], templar: ["BackgroundStrInt", 0.75, 500, 110], shadow: ["BackgroundDexInt", 0.85, 400, 320], scion: ["centerscion", 1.7, 120, 6] };
+const ALONE = { marauder: ["BackgroundStr", 1, 566, 130], ranger: ["BackgroundDex", 1, 366, 110], witch: ["BackgroundInt", 1, 420, 185], duelist: ["BackgroundStrDex", 0.95, 760, 90], templar: ["BackgroundStrInt", 0.75, 500, 223], shadow: ["BackgroundDexInt", 0.85, 400, 360] };
 for (const [name, [pic, size, middle, top]] of Object.entries(ALONE)) {
   const file = await raw(pic + ".png", "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding/HEAD/src/TreeData/" + pic + ".png");
   await run("ffmpeg", ["-v", "error", "-y", "-i", file, "-vf", `format=rgba,scale=iw*${size}:-1:flags=lanczos,pad=iw+1584:ih+356:792:0:color=black@0,crop=792:356:${Math.round(792 + middle * size - 396)}:${Math.round(top * size)}`, "-frames:v", "1", "-c:v", "libwebp", "-quality", "62", fileURLToPath(new URL(`1-${name}.webp`, OUT))]);
 }
+// The Scion's, cut where the bare emblem was: the same size, her face in the same place. It is narrower than the cut, so its sides fade out
+await run("ffmpeg", ["-v", "error", "-y", "-i", fileURLToPath(new URL("img/source/scion-edited.png", root)), "-vf", "scale=650:-1:flags=lanczos,crop=650:356:0:120,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*pow(sin(PI/2*clip(min(X,W-1-X)/130,0,1)),2)',pad=792:356:73:0:color=black@0", "-map_metadata", "-1", "-frames:v", "1", "-c:v", "libwebp", "-quality", "62", fileURLToPath(new URL("1-scion.webp", OUT))]);
 await Promise.all([0, 1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await make(j); }));
 console.log("img/art/ made");

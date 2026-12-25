@@ -8,10 +8,13 @@ import { fileURLToPath } from "node:url";
 const root = new URL("../", import.meta.url), PARTS = new URL("src/generator/", root), OUT = new URL("js/generator.js", root);
 const lf = text => text.replace(/\r\n/g, "\n");
 
-// The ties between people for the stories, from the same list the Name Graph is made from. Only names of one word: those a character name can use
+// The ties between people for the stories, from the same list the Name Graph is made from, so each has a line of the game's behind it. Only names of one word: those a
+// character name can use (AlHezmin). A word the stories have no tales for goes by the nearest that they do
 function ties() {
-  const rows = f => lf(readFileSync(new URL("tools/" + f, root), "utf8")).split("\n").filter(r => r && r[0] !== "#").map(r => r.split("\t")), one = /^[A-Z][a-z]+$/;
-  const told = rows("lore-ties.tsv").filter(([a, how, b]) => one.test(a) && one.test(b) && a !== b && how !== "is").map(([a, how, b, game]) => a + " " + (how === "speaks of" ? "speaks" : how.split(" ").pop()) + " " + b + (game === "b" ? "" : " " + game));
+  const rows = f => lf(readFileSync(new URL("tools/" + f, root), "utf8")).split("\n").filter(r => r && r[0] !== "#").map(r => r.split("\t")), one = /^[A-Z][a-z]+(?:[A-Z][a-z]+)?$/;
+  const AS = { hire: "vassal", assistant: "vassal", apprentice: "vassal", disciple: "vassal", contractor: "vassal", ally: "friend", mate: "friend", bunkmate: "friend", seeker: "member", kin: "member", native: "member", punisher: "jailer", successor: "heir", "great-grandson": "heir", defector: "betrayer", master: "mentor", officer: "member", thief: "foe", doubter: "foe", victim: "foe", beloved: "lover", consort: "lover", prisoner: "ghost" };
+  const GODS = /^(Tukohama|Ngamahu|Valako|Hinekora|Tawhoa|Arohongui|Ramako|Tasalio|Rongokurai)$/, as = (how, b) => (how === "follower" ? (GODS.test(b) ? "devotee" : "vassal") : how === "claimed brother" ? "claimant" : how === "claimed son" ? "foundling" : how === "speaks of" ? "speaks" : AS[how.split(" ").pop()] || how.split(" ").pop());
+  const told = rows("lore-ties.tsv").filter(([a, how, b]) => one.test(a) && one.test(b) && a !== b && how !== "is").map(([a, how, b, game]) => a + " " + as(how, b) + " " + b + (game === "b" ? "" : " " + game));
   return "  // Made by tools/build-generator.mjs from tools/lore-ties.tsv\n  const TOLD_TIES = " + JSON.stringify(told.join(";")) + ";\n";
 }
 export function joined() {
