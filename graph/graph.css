@@ -90,6 +90,11 @@
 .told :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .about { color: var(--muted); font-size: 14px; }
 .told .words { margin: 8px 0 0; line-height: 1.6; }
+.facts { display: grid; gap: 3px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; }
+.facts[hidden] { display: none; }
+.facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
 .told .words button { color: var(--text); }
 .told ul { list-style: none; margin: 0; padding: 0; }
 .told li { padding: 13px 0; border-top: 1px solid var(--line-soft); }
@@ -102,9 +107,9 @@
 blockquote { margin: 7px 0 0; padding-left: 12px; border-left: 2px solid var(--line); font: italic 400 15.5px/1.45 var(--serif); white-space: pre-line; overflow-wrap: anywhere; }
 blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 400 13px/1.4 var(--sans); }
 
-:is(blockquote, .words) button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-:is(blockquote, .words) button:hover { color: var(--gold-bright); text-decoration-color: currentColor; }
-:is(blockquote, .words) button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+:is(blockquote, .words, .facts) button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:is(blockquote, .words, .facts) button:hover { color: var(--gold-bright); text-decoration-color: currentColor; }
+:is(blockquote, .words, .facts) button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
 
 /* from one name to another */
 .thread { position: absolute; inset: 0; overflow-y: auto; padding: 34px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; scrollbar-color: var(--line) transparent; }

@@ -389,7 +389,7 @@
       }
       const tie = (who, item) => { keepIn(dropFrom, item, who); keepIn(dropsOf, who, item); };
       for (const [who, l] of Object.entries((typeof window !== "undefined" && window.NOE_DROPS) || {})) for (const n of l) tie(who, n);
-      for (const row of ((typeof window !== "undefined" && window.NOE_VISCERA) || "").split(";")) { const [who, l] = row.split("="); if (l) for (const n of l.split("|")) tie(who, n); }
+      for (const row of PEOPLE.viscera.split(";")) { const [who, l] = row.split("="); if (l) for (const n of l.split("|")) tie(who, n); }
     }
     // The word a thing goes by beside another: Sirus, Ogham, Cyclone
     const COMPANY_DULL = /^(?:Map|Maps|Area|Boss|Nightmare|High|Lord|King|Queen|General|Captain|Saint|Brother|Sister|Mother|Father|Lady|Baron|First|Last|Old|Greater|Lesser|Unknown|Remnant|Remnants|Lineage|Exceptional|Tier|Level|City|Village|Camp|Encampment|Arena)$/;

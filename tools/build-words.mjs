@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { openDb, put } from "./db.mjs";
+import "./build-people.mjs";      // js/themes.js starts from what this makes
 
 const read = f => readFileSync(new URL(f, import.meta.url), "utf8").split(/\r?\n/).map(l => l.trim()).filter(l => l && l[0] !== "#");
 // [part, what is left of the =, what is right of it]

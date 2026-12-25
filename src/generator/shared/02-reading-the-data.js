@@ -192,33 +192,13 @@
   }
 
   // Which body parts make sense for which creatures, by the creature's word.
-  const BODY = [
-    [/^(boar|mastodon|mammoth|elephant|walrus|warthog)$/, "Tusk Hide Carcass Skull Hoof"],
-    [/^(stag|elk|deer|moose|hart)$/, "Antler Hide Pelt Hoof Carcass"],
-    [/^(goat|ram|bull|ox|yak|bison|minotaur)$/, "Horn Hide Hoof Skull Carcass"],
-    [/^(bat|bats)$/, "Wing Fang Carcass"],
-    [/^(wolf|bear|ursa|hyena|panther|lynx|rat|monkey|baboon|ape|gorilla|silverback|quadrilla|hellion|hound|dog|cat|tiger|lion|leopard|jackal|fox|farrul|sabertooth|beast|wolfhound|bloodhound)$/,
-      "Pelt Hide Fang Claw Skull Carcass Paw Tail Heart"],
-    [/^(rhoa|vulture|raven|owl|crow|bird|eagle|hawk|harpy|saqawal|parrot|magpie|condor|roc)$/, "Feather Talon Beak Wing Plume Carcass Skull"],
-    [/^(scorpion|wasp|hornet)$/, "Stinger Carapace Leg Husk"],
-    [/^(spider|arachnid|fenumus|tarantula)$/, "Silk Fang Carapace Leg Husk Eye"],
-    [/^(beetle|fly|mantis|locust|centipede|tick|insect|scarab|cicada|moth)$/, "Carapace Leg Mandible Husk Wing"],
-    [/^(snake|serpent|viper|cobra|naga|adder|asp|python)$/, "Scale Fang Skin Coil Tail"],
-    [/^(wyvern|drake|dragon|wyrm)$/, "Scale Wing Fang Claw Heart Skull"],
-    [/^(crocodile|lizard|basilisk|iguana|salamander|reptile)$/, "Scale Tail Skin Jaw Tooth"],
-    [/^(crab|lobster|craiceann|crustacean)$/, "Claw Shell Carapace Leg"],
-    [/^(kraken|squid|octopus|jellyfish|cephalopod)$/, "Tentacle Ink Beak Sucker"],
-    [/^(fish|shark|eel|piranha|carp|angler)$/, "Fin Scale Jaw Tooth Gill"],
-    [/^(skeleton|zombie|ghoul|lich|revenant|corpse|cadaver|mummy|ghast|drowned)$/, "Bone Skull Rib Marrow Carcass Jaw"],
-    [/^(giant|troll|ogre|goliath|brute|cyclops|titan)$/, "Skull Tooth Carcass Knuckle Heart Toe"],
-    [/^(demon|fiend|imp|devil|daemon)$/, "Horn Heart Tail Hide Claw"]
-  ].map(([re, parts]) => [re, parts.split(" ")]);
-  const NAMED_BEASTS = new Set(["farrul", "saqawal", "fenumus", "craiceann"]);
+  const PEOPLE = window.NOE_PEOPLE, BODY = new Map(PEOPLE.beside.flatMap(([parts, words]) => words.map(w => [w.replace("*", ""), parts.split(" ")])));
+  const NAMED_BEASTS = new Set(PEOPLE.beside.flatMap(([, words]) => words.filter(w => w[0] === "*").map(w => w.slice(1))));
   const cap1 = w => w.charAt(0).toUpperCase() + w.slice(1);
   function bodyParts(word) {
     const w = String(word).toLowerCase();
-    for (const [re, parts] of BODY) if (re.test(w)) { const b = THEMES.bodyOf && THEMES.bodyOf(cap1(w), "beast"); return b ? [...new Set(parts.concat(b.parts))] : parts; }
-    return null;
+    const parts = BODY.get(w); if (!parts) return null;
+    const b = THEMES.bodyOf && THEMES.bodyOf(cap1(w), "beast"); return b ? [...new Set(parts.concat(b.parts))] : parts;
   }
 
   const MEME_BEFORE = ["Not", "Certified", "Peak", "Ultra", "Mega", "Lil", "Big", "Average", "Daily", "Eternal", "Ancient"];

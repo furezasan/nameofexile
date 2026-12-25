@@ -1,0 +1,120 @@
+# Who belongs together, and whom you only talk to. tools/build-people.mjs puts these in the database and in js/people.js
+
+# A people, an order, a house or a crowd = the words that tell a name is one of theirs. Names that share one are close kin, closer than a shared theme such as fire
+[peoples]
+karui = Karui Kaom Jade Tukohama Ngamahu Tasalio Valako Ramako Tawhoa Arohongui Rongokurai Hinekora Kitava Utula Akoya Lavianga Ahuana Ikiaho Maata Rakiata Kahuturoa Hyrri Ngakanu Tavakai Makoru Matiki Navali Kanu
+ezomyte = Ezomyte Ezomytes Ezomyr Ogham Erian Geonor Una Renly Clearfell Freythorn Rigwald Greatwolf Viridian Caer Thane Megalith
+azmeri = Azmeri Azmerian Farrul Fenumus Saqawal Craiceann Wildwood Viridi Oshabi Azak Wisp Ignagduk Delwyn Yeena Greust Lythara
+maraketh = Maraketh Sekhema Sekhemas Keth Garukhan Vastiri Asala Djinn Varashta Orbala Ardura Akhara Zarokh Halani Zarka Shambrin Risu Deshar Barya Nasima Deshret Irasha Ruzhan Kelari Navira Balbala Solerai Lundara Khatal Ekbab Oyun Asenath
+saviour = Oriana Lumerius Torvian Benedictus Paulius Phanos
+trarthus = Trarthus Trarthan Azadi
+templars = Templar Oriath Theopolis Dominus Avarius Piety Innocence Venarius Voll Blackguard Maxarius Bannon Vilenta Gravicius Divinia Lycia
+oriath = Oriath Theopolis Blackguard
+perandus = Perandus Cadiro Prospero Janus
+nobles = Eternal Chitus Izaro Highgate Perandus Cadiro
+dream = Dreamer Chayula Breach Breachlord Breachlords Xesht Hiveborn Tul Esh Xoph Uulnetol
+vaal = Vaal Atziri Doryani Zerphi Xibaqua Quipolatl Xopec Topotante Incursion Atzoatl Utzaal Aggorat Jiquani
+empire = Eternal Chitus Izaro Lioneye Marceus Titucius Voll Victario Gemling Dialla Malachai Veruso Ondar Lazhwar
+kalguur = Kalguur Kalguuran Kingsmarch Verisium Dannig Rog Gwennen Tujen Olroth Vorana Uhtred Medved Settlers Runesmith
+faridun = Faridun Jamanra Afarud Saresh Ridan Rukh Batoor Toryal
+abyss = Abyss Abyssal Kurgal Amanamu Ulaman Tecrod
+atlas = Elder Shaper Maven Sirus Baran Veritania Drox Exarch Zana Kirac Valdo Uber
+syndicate = Syndicate Jun Catarina Aisling Vorici Haku Tora Elreon Cameria Janus Leo Gravicius Rin Guff Korell Riker
+delve = Niko Aul Ahuatotli Azurite Sulphite Delve Fossil
+heist = Heist Karst Tibbs Tullina Nenet Vinderi Gianna Isla Huck Niles Kurai Faustus Rogue
+pirates = Fairgraves Brine Weylam Allflame Lilly Lussi Valerie Vesper Velka Brinerot Sovereign
+pantheon = Solaris Lunaris Arakaali Abberath Ryslatha Gruthkul Yugul Shakari Garukhan Ralakesh Tsoagoth Puruna
+nightmare = Malachai Shavronne Maligaro Doedre Piety Nightmare Dialla
+delirium = Delirium Tangmazu Simulacrum Nightmare Kosis Omniphobia
+incursion = Alva Atzoatl Omnitect Incursion Xibaqua Atziri Atmohua Azcapa Cholotl Citaqualotl Estazunti Guatelitzi Hayoxi Jiquani Juatalotli Matatl Paquate Puhuarte Quipolatl Tacati Ticaba Topotante Uromoti Xopec Zalatl Zilquapa Xipocado
+bestiary = Einhar Bestiary Menagerie Farrul Fenumus Saqawal Craiceann Farric Fenumal Saqawine Craicic
+blight = Cassia Blight Blighted
+harvest = Oshabi Harvest Ersi Namharim Janaar
+legion = Legion Timeless Hyrri Napuatzi Marceus Aukuna Viper
+sanctum = Divinia Lycia Sanctum Varakath Braom Uzar Xenathar
+ultimatum = Trialmaster Ultimatum Cenote
+covens = Mora Umbra Wickerman Viscera Vendigo
+necropolis = Arimor Necropolis Allflame Undertaker
+coast = Nessa Tarkleigh Bestel Hillock Brutus Merveil Fairgraves Silenus
+forest = Greust Yeena Eramir Helena Alira Kraityn Fidelitas
+sarn = Clarissa Hargan Grigor Maramoa Piety Dominus Gravicius Sarn
+highgate = Petarus Vanja Tasuni Oyun Dialla Kira Daresso Malachai Voll Highgate
+watch = Lilly Weylam Roth Vilenta Irasha Tolman Janus
+caravan = Asala Zarka Shambrin Risu Jamanra Halani Sekhema
+clearfell = Renly Una Finn Geonor Leitis Clearfell
+mists = Ritual Wildwood Nameless Audience Mists
+
+# Of those words, the ordinary ones: a breach, a djinn. All the others are the names of people and places, never "the Theopolis"
+[ordinary words]
+words = Karui Ezomyte Ezomytes Azmeri Azmerian Maraketh Vaal Trarthan Templar Kalguuran Faridun Viridian Greatwolf Caer Thane Megalith Wildwood Azak Wisp Sekhema Sekhemas Djinn Akhara Barya Blackguard Dreamer Breach Breachlord Breachlords Hiveborn Incursion Eternal Gemling Verisium Settlers Runesmith Abyss Abyssal Elder Shaper Maven Exarch Uber Syndicate Azurite Sulphite Delve Fossil Heist Rogue Brine Allflame Nightmare Delirium Simulacrum Ritual Nameless Audience Mists Leo
+
+# People you talk to and never fight: no throne, no skull, no slayer for them
+[never fought]
+Krillson, Master Fisherman
+Cadiro Perandus
+Zana
+Einhar
+Einhar Frey
+Alva
+Alva Valai
+Niko
+Jun
+Jun Ortoi
+Navali
+Kirac
+Cassia
+Varashta
+Tujen
+Gwennen
+Rog
+Dannig
+Tarkleigh
+Nessa
+Bestel
+Lilly Roth
+Yeena
+Greust
+Eramir
+Silk
+Helena
+Clarissa
+Maramoa
+Hargan
+Grigor
+Kira
+Tasuni
+Oyun
+Petarus
+Vanja
+Irasha
+Lani
+Bannon
+Kurai
+Adiyah
+Whakano
+Faustus
+Karst
+Tullina
+Tibbs
+Isla
+Gianna
+Vinderi
+Nenet
+Niles
+Huck
+Raulf
+Sonja
+Una
+Finn
+Renly
+Leitis
+Zarka
+Shambrin
+Risu
+Oswald
+Servi
+Makoru
+Rhodri
+Ange
+Cedrus
+Elwynian

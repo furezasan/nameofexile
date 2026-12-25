@@ -17,7 +17,7 @@ import { wikiTies } from "./wiki-ties.mjs";
 buildGenerator();
 const root = new URL("../", import.meta.url), require = createRequire(import.meta.url);
 globalThis.window = {};
-for (const f of ["themes", "data", "words", "data.game", "classes.game", "generator"]) require(fileURLToPath(new URL("js/" + f + ".js", root)));
+for (const f of ["people", "themes", "data", "words", "data.game", "classes.game", "generator"]) require(fileURLToPath(new URL("js/" + f + ".js", root)));
 const T = window.NOE_THEMES, CATS = window.NOE_CATEGORIES;
 const { entries } = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, window.NOE_GAME_DATA);
 
@@ -685,6 +685,25 @@ data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !==
   console.log({ flavourTexts: Object.keys(wrote).length });
   writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });
+}
+// What is known of each name, from the fact table: a file of its own as well. values once, then for each page [game, or 0 for both, which fact, its values]
+{
+  const db = openDb(), SHOWN = ["sort", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
+  const num = v => { if (!valueAt.has(v)) valueAt.set(v, values.push(v) - 1); return valueAt.get(v); };
+  for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); }
+  db.close();
+  shown.forEach((n, i) => {
+    const l = byName.get(n.cat + "|" + n.name), rows = []; if (!l) return;
+    for (const f of SHOWN) {
+      const its = g => l.filter(r => r.field === f && r.game === g).map(r => r.value), a = its(1), b = its(2), same = a.length && a.slice().sort().join() === b.slice().sort().join();
+      if (f === "sort" && [a, b].flat().every(v => v === LABEL[n.cat] || v === CATS[n.cat])) continue;      // the page says so already
+      if (same) rows.push([0, SHOWN.indexOf(f), a.map(num)]); else { if (a.length) rows.push([1, SHOWN.indexOf(f), a.map(num)]); if (b.length) rows.push([2, SHOWN.indexOf(f), b.map(num)]); }
+    }
+    if (rows.length) of[i] = rows.map(([g, f, v]) => [g, f, v.join(" ")].join(",")).join(";");
+  });
+  const versions = Object.fromEntries(["1", "2"].map(g => [g, Object.fromEntries(placesOf(g, "leagues").map(x => [x.version, x.name]))]));
+  writeFileSync(new URL("graph/facts.js", root), "// Made by tools/build-graph.mjs. Game data (c) Grinding Gear Games\nwindow.NOE_KNOWN = " + JSON.stringify({ fields: SHOWN, versions, values, of }).replace(/</g, "\\u003c").replace(/","/g, "\",\n\"") + ";\n");
+  console.log({ pagesWithFacts: Object.keys(of).length, of: shown.length });
 }
 // What players shorten, and what else the search box knows a name by: [where, short forms, old names]
 const calledToo = [];

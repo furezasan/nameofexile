@@ -5,6 +5,7 @@
 //   NOE_SIGNS   what a unique is famous for: "game sign+sign:names"
 //   NOE_SAYS    a unique's flavour text and mods: "game name:telling words of its text|skills its mods name"
 //   NOE_TREE    passives, their side of the tree and the passives next to them: "game:name/attributes/neighbours by number|…"
+//   NOE_FACTS   whose make a name is, what land, what kind of item (tools/build-facts.mjs), and NOE_FACT_WORDS what those bring up; NOE_BODIES what sort of creature
 //   NOE_SPOKEN  whom a class speaks of in its own lines: "game class:names"
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -12,6 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTree2 } from "./ggg-tree.mjs";
 import { nowOnly, parseLuaTable } from "./lua-table.mjs";
+import { factsForNames } from "./build-facts.mjs";
 import { createRequire } from "node:module";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), RAW = join(ROOT, "tools", "raw"), OUT = join(ROOT, "js", "data.game.js");
@@ -173,16 +175,6 @@ for (const g of ["1", "2"]) {
 }
 for (const [k, tr] of seen) if (!tr && k.startsWith("unique|") && both(k.split("|")[2])) into(traits, `unique ${k.split("|")[1]} 0`, k.split("|")[2]);
 for (const [k, tr] of seen) if (tr) { const [c, g, n] = k.split("|"); into(traits, `${c} ${g} ${tr}`, n); }
-// What sort of body a monster has, by the tags the game gives it: "crab:Coconut Crab,Spider Crab|ghost:…". Only sorts that a pair of eyes would tell apart
-const BODY_TAGS = [["crab", "crustacean_beast"], ["spider", "spider"], ["squid", /Squid/], ["scorpion", /Scorpion/], ["bat", /MineBat/], ["rhoa", /Rhoas?$/], ["snake", /^Snake/], ["worm", /Worm$/], ["ape", "primate_beast"], ["bear", "ursine_beast"], ["cat", "feline_beast"], ["wolf", "canine_beast"], ["rat", "rodent_beast"], ["bird", "avian_beast"], ["frog", "amphibian_beast"], ["goat", "goatman"], ["reptile", "reptile_beast"],
-  ["insect", "insect"], ["insect", "insect_blood"], ["ghost", "ghost"], ["ghost", "ghost_armour"], ["skeleton", "skeleton"], ["skeleton", "bones"], ["corpse", "zombie"], ["demon", "beyond_demon"], ["demon", "demon"], ["stone", "stone_construct"], ["stone", "golem"], ["stone", "stone_armour"], ["machine", "construct"], ["eldritch", "eldritch"], ["corpse", "undead"], ["human", "human"]];
-const bodies = new Map(), bodied = new Set();
-if (existsSync(join(RAW, "pob1-spectres.lua"))) for (const row of (await read("pob1-spectres.lua")).split(/\nminions\[/).slice(1)) {
-  const family = (/^"Metadata\/Monsters\/([^"\/]+)/.exec(row) || [, ""])[1], name = (/\n\s*name = "([^"]+)"/.exec(row) || [])[1], tags = (/monsterTags = \{([^}]*)\}/.exec(row) || [, ""])[1];
-  if (!name || bodied.has(name) || /[,:|]/.test(name) || !["monster", "beast", "boss"].some(k => known.has(k + "|1") && known.get(k + "|1").has(name))) continue;
-  const hit = BODY_TAGS.find(([, t]) => (typeof t === "string" ? tags.includes('"' + t + '"') : t.test(family)));
-  if (hit) { bodied.add(name); if (!bodies.has(hit[0])) bodies.set(hit[0], []); bodies.get(hit[0]).push(name); }
-}
 /* Atlas passives, tagged by their mods the way uniques are: what they are about, most telling first. What each ties to is in tools/atlas-topics.txt, its words
    are in tools/traits.txt. One that says nothing takes what the small passives of its own wheel are about. */
 const ATLAS_SIGNS = {
@@ -271,7 +263,7 @@ for (const [g, f] of [["1", "repoe1-npc.json"], ["2", "repoe2-npc.json"]]) if (e
   const k = g + " " + m[1].toLowerCase(); if (!addressed.has(k)) addressed.set(k, new Set());
   for (const n of x.npcs || []) for (const w of n.split(/[^A-Za-z]+/)) if (NAMES.has(w)) addressed.get(k).add(w);
 }
-const out = { NOE_TOLD: [...told].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_BEATEN: [...beaten].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_ADDRESSED: [...addressed].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_SPOKEN: [...spoken].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_NAMED: [...named].map(([k, l]) => k + ":" + [...l].join(",")).join(";"), NOE_SIGNED: [...signed].map(([k, l]) => k + ":" + [...l].join(",")).join(";"), NOE_ATLAS2: atlas2Rows.join("|"), NOE_ATLAS: atlasRows.join("|"), NOE_HOMES: homes.join(";"), NOE_BODIES: [...bodies].map(([k, l]) => k + ":" + l.join(",")).join("|"), NOE_BASES: pack(bases), NOE_TRAITS: pack(traits), NOE_WORN: pack(worn), NOE_LEAGUES: pack(leagues), NOE_SIGNS: pack(signs), NOE_SAYS: [...says].filter(([k, x]) => !/[;|]/.test(k) && (x.words.size || x.skills.size)).map(([k, x]) => k + "|" + [...x.words].join(",") + "|" + [...x.skills].filter(n => !/[;|,]/.test(n)).slice(0, 6).join(",")).join(";"), NOE_TREE: treeRows.join(";") };
+const out = { NOE_TOLD: [...told].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_BEATEN: [...beaten].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_ADDRESSED: [...addressed].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_SPOKEN: [...spoken].map(([k, l]) => k + ":" + [...l].sort().join(",")).join(";"), NOE_NAMED: [...named].map(([k, l]) => k + ":" + [...l].join(",")).join(";"), NOE_SIGNED: [...signed].map(([k, l]) => k + ":" + [...l].join(",")).join(";"), NOE_ATLAS2: atlas2Rows.join("|"), NOE_ATLAS: atlasRows.join("|"), NOE_HOMES: homes.join(";"), ...factsForNames(), NOE_BASES: pack(bases), NOE_TRAITS: pack(traits), NOE_WORN: pack(worn), NOE_LEAGUES: pack(leagues), NOE_SIGNS: pack(signs), NOE_SAYS: [...says].filter(([k, x]) => !/[;|]/.test(k) && (x.words.size || x.skills.size)).map(([k, x]) => k + "|" + [...x.words].join(",") + "|" + [...x.skills].filter(n => !/[;|,]/.test(n)).slice(0, 6).join(",")).join(";"), NOE_TREE: treeRows.join(";") };
 await writeFile(OUT, text.split(START)[0].replace(/\n\/\* Item bases by attribute[\s\S]*$/, "").replace(/\n*$/, "\n") + START + ": what they give, what they are made on, what is next to them. Written by tools/build-links.mjs */\n" + Object.entries(out).map(([k, v]) => `window.${k} = ${JSON.stringify(v)};\n`).join(""));
 for (const [k, v] of Object.entries(out)) console.log(k, v.length);
 const c = {}; for (const k of seen.keys()) c[k.split("|")[0]] = (c[k.split("|")[0]] || 0) + (seen.get(k) ? 1 : 0); console.log(c);

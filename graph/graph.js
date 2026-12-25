@@ -96,10 +96,10 @@
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
-    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
+    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
       words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + (isLetter(n) ? "" : `<div id="talk"></div>`);
-    $("told").scrollTop = 0; talk(n);
+    $("told").scrollTop = 0; facts(n); talk(n);
     document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
   }
@@ -112,6 +112,19 @@
     called(R.called); bringsUp(R.words); for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
     for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
   }, () => { all = null; });
+  // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
+  const SAID = { sort: "Kind", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
+  const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  let leads = null;      // a league, a class or a people that has a page of its own
+  function facts(n) {
+    file("facts.js").then(() => {
+      const K = window.NOE_KNOWN, l = (K.of[N.indexOf(n)] || "").split(";").filter(Boolean).map(r => { const [g, f, v] = r.split(","); return [+g, K.fields[f], v.split(" ").map(i => K.values[i])]; }).filter(([g]) => !g || g === (game || n.game || g)); if (me !== n || !l.length || !$("facts")) return;
+      if (!leads) { leads = new Map(); for (const x of N) if (/^(Group|Class|Ascendancy|League)$/.test(x.kind) && !leads.has(x.name)) leads.set(x.name, x); }
+      const to = (w, text = w) => link(leads.get(w), text, n), one = (f, v, g) => (f === "since" ? esc(v) + (K.versions[g || 1][v] && K.versions[g || 1][v] !== n.name ? " " + to(K.versions[g || 1][v]) : "") : f === "began" ? day(v) : /^(people|tree|league)$/.test(f) ? to(v) : esc(v)), rows = new Map();
+      for (const [g, f, v] of l) rows.set(f, [...(rows.get(f) || []), v.map(x => one(f, x, g)).join(", ") + (g && !game && !n.game ? " (" + GAMES[g] + ")" : "")]);
+      $("facts").innerHTML = [...rows].map(([f, v]) => `<div><dt>${SAID[f]}</dt><dd>${v.join("<br>")}</dd></div>`).join(""); $("facts").hidden = false;
+    }, () => {});
+  }
   function talk(n) {
     file("talk.js").then(() => {
       const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game), f = ((window.NOE_FLAVOUR || {})[N.indexOf(n)] || []).filter(x => !game || !x[1] || x[1] === game); if (me !== n || !(l.length || f.length) || !$("talk")) return;

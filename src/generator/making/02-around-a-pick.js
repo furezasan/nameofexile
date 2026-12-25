@@ -67,7 +67,7 @@
     }
     const GROUPLESS = new Set(["own", "quote", "class", "expansion", "mtx"]), NAMED_ONLY = new Set(["league", "build", "meta"]), NAMELESS = new Set(["concept", "ailment"]);
     // For names that say nothing by themselves, what sort of thing it is: Saresh is a boss, Qimah somewhere to go
-    const MET = new Set(((typeof window !== "undefined" && window.NOE_MET) || "").split(";"));
+    const MET = new Set(PEOPLE.neverFought.split(";"));
     const KIND_WORDS = {
       met: "Story Rumour Gossip Favour Errand Bargain Greeting Stranger Traveller / Friendly Familiar Talkative / SkippedTheDialogue", boss: "Tyrant Nemesis Throne Slayer Conqueror Arena Reckoning Downfall / Dreaded Feared Unbeaten / WipeSimulator OneShotAgain SixPortalsLater", god: "Shrine Altar Pantheon Worship Prayer Devotee Temple Pilgrim / Worshipped Praised Exalted / PantheonSwap",
       place: "Cartographer Waystone Wayfarer Explorer Outpost Trail Frontier Portal / Uncharted Explored Distant / LostAgain WrongPortal BadLayout", card: "Dealer Gambler Ace Joker Shuffle Tarot Deck Oracle / Dealt Shuffled Stacked / FullSetWhen OneCardShort", quest: "Errand Journal Courier Wanderer Objective Bounty Favour Pilgrim / Unfinished Abandoned Fulfilled / SkippedTheDialogue OptionalAnyway ForgotTheReward",
@@ -129,6 +129,15 @@
       if (!generalAt) { const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.general) return []; generalAt = new Map(); conceptAt.clear(); const keys = T.names.map(n => n.split("|").slice(0, 2).join("|")); for (const [name, words, l, far, kind, of] of T.general.slice().sort((a, b) => a[3] - b[3])) { const row = { name, words: words.split(" ").filter(okWord), all: l.split(",").filter(Boolean).map(i => keys[i]), far, kind, of }; conceptAt.set(name, row); for (const k of row.all) keepIn(generalAt, k, row); if (!generalAt.has("mechanic|" + name)) generalAt.set("mechanic|" + name, [row]); } }
       return (generalAt.get(e.cat + "|" + e.name) || []).slice(0, 4);
     }
+    // Whose make it is, what the land is like, what kind of item it is where its name doesn't say (tools/fact-words.txt): { field, value, n, who }
+    let factAt = null;
+    function factsOf(e, game) {
+      if (!factAt) {
+        factAt = new Map(); const W = window, words = new Map((W.NOE_FACT_WORDS || "").split("|").filter(Boolean).map(r => { const i = r.indexOf("="), [things, who] = r.slice(i + 1).split("/"), idea = things[0] === "#" && THEMES.conceptWords(things.slice(1)); return [r.slice(0, i), { n: (idea ? idea[0] : things[0] === "@" ? THEMES.WORDS[things.slice(1)].slice(0, 14) : things.split(" ")).filter(okWord), who: (idea ? idea[1] : who ? who.split(" ") : []).filter(okWord) }]; }));
+        for (const r of (W.NOE_FACTS || "").split("|").filter(Boolean)) { const i = r.indexOf(":"), [field, cat, g, ...v] = r.slice(0, i).split(" "), value = v.join(" "), m = { field, value, ...words.get(field + " " + value) }; for (const n of r.slice(i + 1).split(",")) keepIn(factAt, g + "|" + cat + "|" + n, m); }
+      }
+      return factAt.get(game + "|" + e.cat + "|" + e.name.replace(VERSION, "")) || [];
+    }
     function allGroupsOf(e, game) {
       if (GROUPLESS.has(e.cat)) return [];
       const key = game + "|" + e.id;
@@ -160,6 +169,7 @@
         put("made", 4, { n: [...new Set(entries.filter(x => x.cat === "unique" && here(x) && worn.has(x.name)).flatMap(x => x.tokens.filter(t => t.pos === "n" && !t.loose && !t.derived && okWord(t.w)).map(t => t.w)))] });
       }
       const about = generalOf(e).filter(c => c.words.length && !(c.kind && CREATURE.has(e.cat))); for (const c of about) put("general", 5 / about.length, { why: c.name.toLowerCase(), n: c.words });      // a creature has its lair already
+      const facts = factsOf(e, game); for (const f of facts) put(f.field, 4 / facts.length, { why: f.value, n: f.n, who: f.who });
       const idea = linksIn(e, game).slice(0, 3).map(k => THEMES.conceptWords(k)).filter(Boolean), th = e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 3);
       if (NAMED_ONLY.has(e.cat)) { if (e.cat !== "meta") put("kind", 4, kindGroup.get(e.cat)); const all = TABLES[e.cat] ? tableGroups(e, game, out) : out; groupSeen.set(key, all); return all; }
       if (!b && idea.length) put("idea", 4, { n: [...new Set(idea.flatMap(x => x[0]))].filter(okWord), who: [...new Set(idea.flatMap(x => x[1]))].filter(okWord), jokes: idea.flatMap(x => x[2] || []) });
@@ -217,12 +227,12 @@
     const TABLES = {
       skill: { name: 22, does: 18, damage: 17, users: 13, weapon: 10, support: 9, attribute: 4, colour: 3 }, support: { name: 21, does: 19, fits: 30, attribute: 9, colour: 7, other: 7 },
       boss: FOE_CELLS, god: FOE_CELLS, notable: PASSIVE_CELLS, keystone: PASSIVE_CELLS,
-      base: { name: 22, material: 13, kind: 14, uniques: 24, attribute: 7, defence: 10, colour: 5 }, currency: GEAR_CELLS, socket: GEAR_CELLS, mechitem: GEAR_CELLS,
+      base: { name: 22, material: 13, maker: 9, kind: 14, uniques: 24, attribute: 7, defence: 10, colour: 5 }, currency: GEAR_CELLS, socket: GEAR_CELLS, mechitem: GEAR_CELLS,
       league: { name: 22, about: 18, people: 30, mechanics: 10, rewards: 9, area: 8 }
     };
     // where the word groups every thing already has belong
-    const CELL_FOR = { skill: { piece: "name", theme: "does", general: "does" }, support: { piece: "name", theme: "does", general: "does", kind: "other" }, boss: { piece: "name", theme: "about", general: "about", kind: "other", body: "body" }, notable: { piece: "name", theme: "about", general: "about", mood: "does" },
-      base: { piece: "name", theme: "material", general: "material" }, currency: { piece: "name", theme: "does", general: "does", mood: "does", kind: "other" }, league: { piece: "name", kind: "about", general: "about" } };
+    const CELL_FOR = { skill: { piece: "name", theme: "does", general: "does" }, support: { piece: "name", theme: "does", general: "does", kind: "other" }, boss: { piece: "name", theme: "about", general: "about", people: "about", kind: "other", body: "body" }, notable: { piece: "name", theme: "about", general: "about", mood: "does" },
+      base: { piece: "name", theme: "material", general: "material", people: "maker", sort: "kind" }, currency: { piece: "name", theme: "does", general: "does", mood: "does", kind: "other" }, league: { piece: "name", kind: "about", general: "about" } };
     Object.assign(CELL_FOR, { god: CELL_FOR.boss, keystone: CELL_FOR.notable, socket: CELL_FOR.currency, mechitem: CELL_FOR.currency });
     const DAMAGE = new Set(["fire", "cold", "lightning", "chaos", "physical", "poison", "blood"]), MATERIALS = [[/leather|hide|pelt|skin|fur|buckskin|suede/i, "Hide Sinew Pelt Tannery Rawhide Stitch Fur Hoof"], [/silk|cloth|linen|satin|wool|cotton|velvet|robe|garb|woven|sash/i, "Silk Thread Velvet Loom Weave Needle Tapestry Hem"], [/bone|skull|ivory|horn|tusk|fang|antler/i, "Bone Ivory Horn Marrow Skull Tusk Rib Antler"],
       [/gold|brass|bronze|copper|silver|gilt/i, "Bronze Copper Silver Ore Ingot Smelter Vein Nugget"], [/wood|oak|driftwood|bark|branch|ash|yew|bow$|staff$|wand$|quarterstaff$/i, "Timber Bark Splinter Grain Root Sapling Oak Heartwood"], [/amber|amethyst|sapphire|ruby|topaz|opal|diamond|moonstone|jade|coral|crystal|prismatic|jewel/i, "Crystal Gemstone Facet Prism Lustre Geode Quartz Shard"], [/iron|steel|chain|mail|plate|ring|sword|axe|mace|blade|maul|claw|dagger/i, "Steel Iron Rivet Alloy Ingot Temper Rust Slag"]];

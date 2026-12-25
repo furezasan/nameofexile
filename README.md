@@ -36,6 +36,8 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/themes.js` | Themes, related words and creatures |
 | `tools/stand-ins.txt`, `tools/short-forms.txt`, `tools/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
 | `tools/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `js/data.js` |
+| `tools/people.txt`, `tools/class-lore.txt`, `tools/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
+| `tools/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
 | `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `tools/lore-ties.tsv`, `tools/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |

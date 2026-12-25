@@ -7,7 +7,6 @@ window.NOE_GRAPH_NAMES = {"expansion:the-forbidden-sanctum:1":"place:the-forbidd
 "boss:jun-ortoi:1":"boss:jun",
 "boss:einhar-frey:1":"boss:einhar-exilehunter",
 "boss:ekbab:2":"boss:ekbab-ancient-steed",
-"boss:the-crawler:1":"",
 "boss:althea:2":"boss:althea-justiciar-of-dawn",
 "boss:vandros:2":"boss:vandros-marshal-of-dawn",
 "boss:castrian:2":"boss:castrian-vindicator-of-dawn",

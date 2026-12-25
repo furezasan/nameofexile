@@ -2,6 +2,8 @@
 // the downloads in tools/raw/ and the text files in tools/ and js/data.js are what counts, and a rebuild fills it from those.
 //   node tools/build-data.mjs    names, lines, and the words of tools/build-words.mjs
 //   node tools/build-words.mjs   stand-ins, short forms, other names (a second's work, after a change to one of those lists)
+//   node tools/build-facts.mjs   what is known of each name
+//   node tools/build-people.mjs  peoples, what classes have to do with, bodies
 //   node tools/build-graph.mjs   pages, ties, concepts
 //   node tools/read-wiki.mjs    pages of the community wikis, once you have them on disk
 //   node tools/check-db.mjs      what clashes, and what has nothing attached to it
@@ -36,6 +38,29 @@ const TABLES = {
     CREATE TABLE idea (key TEXT NOT NULL, sort TEXT NOT NULL, page TEXT, things TEXT, describing TEXT, who TEXT, jokes TEXT, against TEXT, PRIMARY KEY (key, sort));
     CREATE TABLE atlas_topic (game INTEGER NOT NULL, key TEXT NOT NULL, leagues TEXT, names TEXT, PRIMARY KEY (game, key));
     CREATE TABLE atlas_box (game INTEGER NOT NULL, passive TEXT NOT NULL, boxes TEXT NOT NULL, PRIMARY KEY (game, passive));`,
+  facts: `
+    -- What is known of a name (tools/build-facts.mjs), as many rows as it has facts, a name of both games with its own for each.
+    -- field: sort (Body Armour, Rune, Map), attribute, level, people (whose make, whose man), creature (Beast, Undead ...), body (its sort in tools/bodies.txt), rarity, tag (a gem's), goes on (a mod's),
+    -- act, land (a place's), tree (whose passive), set (how many cards), piece (a cosmetic's), part (a viscera's), since (the version it came with), began (a league's day), by (a letter's writer).
+    -- source: game, or wiki where the game's files don't say
+    CREATE TABLE fact (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, field TEXT NOT NULL, value TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, field, value));
+    CREATE INDEX fact_value ON fact (field, value);
+    -- What a fact brings up in names (tools/fact-words.txt)
+    CREATE TABLE fact_word (field TEXT NOT NULL, value TEXT NOT NULL, things TEXT NOT NULL, who TEXT, PRIMARY KEY (field, value));`,
+  people: `
+    -- The words that tell a name belongs to a people, an order, a house. is_name 0: an ordinary word too (a breach, a djinn)
+    CREATE TABLE people (people TEXT NOT NULL, word TEXT NOT NULL, is_name INTEGER NOT NULL, PRIMARY KEY (people, word));
+    -- You talk to them and never fight them
+    CREATE TABLE never_fought (name TEXT PRIMARY KEY);
+    -- What a class or ascendancy has to do with. part is the list of tools/class-lore.txt, what the column: people, theme, weapon, sister, kin, foe, patron, title, image, voice ...
+    CREATE TABLE class_lore (class TEXT NOT NULL, game TEXT, part TEXT NOT NULL, what TEXT NOT NULL, word TEXT NOT NULL, place INTEGER NOT NULL);
+    -- The words of a name that make something a sort of creature, the first sort that fits. person 1: a sort of people
+    CREATE TABLE creature (creature TEXT NOT NULL, word TEXT NOT NULL, person INTEGER NOT NULL);
+    -- What it is made of. sort says what who is: creature (a sort of them), name (its shape is its own), class, or word (what goes beside that very word)
+    CREATE TABLE body (sort TEXT NOT NULL, who TEXT NOT NULL, part TEXT NOT NULL, place INTEGER NOT NULL, beastly INTEGER NOT NULL);
+    CREATE TABLE beastly (part TEXT PRIMARY KEY);
+    CREATE TABLE lair (creature TEXT NOT NULL, word TEXT NOT NULL, PRIMARY KEY (creature, word));
+    CREATE TABLE viscera (boss TEXT NOT NULL, viscera TEXT NOT NULL, PRIMARY KEY (boss, viscera));`,
   graph: `
     -- A name on the graph. listed 0: no connections, so only the search box has it. called: how the generator knows it
     CREATE TABLE page (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, game TEXT NOT NULL, also TEXT, listed INTEGER NOT NULL, called TEXT NOT NULL);

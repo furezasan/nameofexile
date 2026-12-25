@@ -1,0 +1,58 @@
+# What a fact of a name brings up beside it. tools/build-facts.mjs puts these in the database and hands them to the generator with the names they are true of
+# The fact = other words for it | who has to do with it. @karui stands for the words of that theme, #helmet for those of that idea (both in js/themes.js)
+
+# Whose make a base is, whose man a monster
+[people]
+Karui = @karui
+Vaal = @vaal
+Ezomyte = @ezomyte
+Maraketh = @maraketh
+Oriath = @templar
+Templar = @templar
+Bandits = Ambush Loot Toll Ransom Campfire Hideout Plunder | Outlaw Brigand Cutthroat Highwayman
+Cultists = Rite Altar Idol Chant Robe Incense Candle | Zealot Fanatic Acolyte
+Gladiators = Arena Trident Crowd Net Laurel Applause | Champion Contender Swordsman
+
+# What the land of a map is like
+[land]
+Urban = Street Alley Gutter Rooftop Market Lantern Plaza Tenement | Beggar Watchman Merchant
+Dungeon = Cell Shackle Gaoler Torch Corridor Chain Gate | Prisoner Warden Jailer
+Temple = Altar Shrine Pillar Incense Offering Idol Sanctum | Priest Pilgrim Acolyte
+Cave = Cavern Stalactite Echo Grotto Tunnel Burrow Darkness | Miner Lurker Caver
+Swamp = Marsh Mire Bog Reed Mud Leech Moss Fen | Ferryman Wader Croaker
+Forest = Grove Thicket Bramble Glade Root Moss Canopy Trail | Woodsman Hunter Forager
+Mountain = Summit Crag Ridge Cliff Avalanche Peak Gorge | Climber Goatherd Hermit
+Beach = Tide Shore Driftwood Shell Surf Dune Shipwreck | Castaway Beachcomber Sailor
+
+# What kind of item a base is, where its name doesn't say: a Zodiac Leather is a body armour
+[sort]
+Body Armour = Breastplate Cuirass Hauberk Mantle Robe Vest Raiment | Wearer Armourer Tailor
+Helmet = #helmet
+Gloves = #gloves
+Boots = #boots
+Belt = #belt
+Shield = #shield
+Crest Shield = #shield
+Targe = #shield
+Buckler = #shield
+Bow = #bow
+Quiver = #bow
+Crossbow = #crossbow
+Wand = #wand
+Staff = #staff
+Warstaff = #staff
+Quarterstaff = #staff
+Dagger = #dagger
+Rune Dagger = #dagger
+Claw = #claw
+Spear = #spear
+One Hand Sword = #sword
+Two Hand Sword = #sword
+Thrusting Sword = #sword
+One Hand Axe = #axe
+Two Hand Axe = #axe
+One Hand Mace = #mace
+Two Hand Mace = #mace
+Sceptre = #mace
+Ring = #ring
+Amulet = #amulet

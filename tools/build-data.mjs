@@ -15,6 +15,7 @@ import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { writings } from "./writings.mjs";
 import { lineOf, openDb, put, rowOf } from "./db.mjs";
 import { buildWords } from "./build-words.mjs";
+import { buildFacts } from "./build-facts.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RAW = join(ROOT, "tools", "raw");
@@ -599,4 +600,5 @@ for (const game of [1, 2]) {
 
 db.close();
 buildWords();
+buildFacts();
 await import("./build-links.mjs");      // the links between things go at the end of the same file
