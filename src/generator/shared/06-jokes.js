@@ -148,7 +148,8 @@
     viper: "IsTheRealBoss HarderThanDoryani FilteredMe <StillStuckOn WasPersonal ActThreeTrauma <NoSleepBecauseOf",
     jamanra: "InBlueGear SawMyBlueBoots <MagicGearFor FilteredMe <WoreBluesTo <OneResistFor",
     gorilla: "SlamTrauma DelayedSlam RolledTooEarly <FlattenedBy SlamSurvivor <StillDodging",
-    monkey: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam <PointOne",
+    monkey: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam <PointOne RiteOfPassage",
+    silverfist: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam RiteOfPassage <Survived",
     atziri: "ForgotHerPhase InTheDMVLine TakeANumber PhaseBugged <WaitingFor PleaseHold <InLineFor MissedHerCue",
     temple: "IsCircus LockedMeIn <PathOf HotfixedAgain <EmptyChest HotfixTwenty DoubleBaited <LockedIn",
     holten: "Files FilesWhen FilesRedacted Resetter WaypointCamper CrystalRefill SixtyOfSixty Truther <NeverHeardOf <IWasNeverAt Whistleblower <NotOnThe Witness",
@@ -169,7 +170,7 @@
   }).map(([k, v]) => [k, v.split(" ")]));
   // [the class it is about, if any, whole names]
   const SAGAS = [
-    ["", "PoetryReadingWerewolf FilteredByAPoem ViperBrokeMyKeyboard ActThreeGorilla GorillaRolledMe TornadoBirdTrauma UnavoidableBird DeathByTornadoBird RolledTooEarly DelayedSlamVictim ElderOfExile RollSimulator RolledIntoTheWall PinnedByWhiteMobs SoftlockedInTheWall BrickWallActOne"],
+    ["", "PoetryReadingWerewolf FilteredByAPoem ViperBrokeMyKeyboard ActThreeGorilla GorillaRolledMe SurvivedTheMonkey KilledByTheMonkey TheMonkeyGotMe MonkeyRiteOfPassage TornadoBirdTrauma UnavoidableBird DeathByTornadoBird RolledTooEarly DelayedSlamVictim ElderOfExile RollSimulator RolledIntoTheWall PinnedByWhiteMobs SoftlockedInTheWall BrickWallActOne"],
     ["", "MagicGearInActTwo BlueItemHeirloom HeirloomBlueBoots LifeAndOneRes MyPreciousBlueBoots FamilyHeirloomBlues FirstExaltedOrb NoLootJustVibes RarityIsTheVillain RarityWasTheVillain TrustMeBroGuide MSPaintBuildGuide BrickedMyPassives CantAffordRespec WhisperedFortyBots FortyAFKSellers WentBrokeRespeccing"],
     ["", "BossesInOneFreeze ThreeMinuteFightTrust BossDesignerInTears PrankedTheBossTeam SkippedEveryPhase FrozenInOneCycle UsedMyPaidTimeOff TookPTOForQueue PaidTimeOffForQueue WhenYouWorkWeRemain UnemployedAndReady WeWillRemain QueueWasMyVacation"],
     ["", "ActThreeJungleSim LostInTheJungle StillInTheJungle JungleHasNoExit HurtOnPurpose OneLifeOneMap NoTownPortalForMe PunishmentLayers MeaningfulCombat FullyMeaningfulCombat MeaningfullyBodyblocked VeryMeaningfulDeath TwoWisdomsAndAFlask ThreeCrabMenInAnAlley CrabMenAlleyway WhiteMobMarathon OutrunByWhiteMobs"],

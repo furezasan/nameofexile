@@ -1,28 +1,29 @@
 # Memes, and the other words players have for things. They were made up in chat, on forums and on social media, so no game file and no wiki tells where they come from.
 # These facts have the source "players". With "| knowyourmeme: page" the origin was looked up there on 25 Dec 2026: don't look it up again.
 # "| about:" names what in the game the joke is on: pages of the graph, with ; between them. "| means:" tells the joke to somebody who missed it. Memes have pages there, with no dot on the map.
-# "| beside:" is another of these that goes with it. Every story ("| means:") was confirmed by a player on 25 Dec 2026: don't look them up again.
+# "| beside:" is another of these that goes with it. Every story ("| means:") was confirmed by a player on 25 Dec 2026: don't look them up again. Those of Pog, Sadge, KEKW, Malding, Let Him Cook, Big W and Big L are from their Know Your Meme pages.
 # Where they were found: Holten Files, sportskeeda.com on the Holten farm; Boat League, gamerant.com on the 3.15 teaser; Fishing Secrets, poewiki.net Fishing; Boots, pathofexile.com forum 3637570; Tornado Bird, forum 3643729; Streamer Client, gamespot.com and gamesradar.com on the Ultimatum queue, April 2021.
 # Path of Temple: the fresh start is from the host's words in pathofexile.com forum 3902986; the extra slots from the developers and "biggest so far" from the host's post on X, 6 Jan 2026; about 40,000 from that thread and mmojugg.com (some say 48,000 or 50,000 later, not confirmed). No post by the developers about it was found.
 # Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
 
 [Meme | Path of Exile Players]
-MSPaint Build | means: Builds drawn in MS Paint and posted before a league. Nothing can be tested until it starts, so the plans are paper thin. Some turn out right, most promise far too much.
+MSPaint Build | means: Before a league starts, players post builds drawn in MS Paint. Nobody can test them until launch, so the plans are paper thin. A few turn out right, most promise far more than they deliver.
 Boat League | about: Heist; Settlers of Kalguur; Kingsmarch; Curse of the Allflame; Valerie, the Corsair | beside: Scuba League | means: For years players hoped for a pirate league, most of all when Heist was announced. It grew into a joke about a league that is always the next one. Kingsmarch brought ships, and Curse of the Allflame a pirate captain.
 Scuba League | about: Curse of the Allflame | means: Curse of the Allflame sends you to the sea floor in a bathysphere, with lanterns that hold the water back.
 Boots | about: Movement Speed | means: Boots without movement speed are worthless, however good the rest is.
 Minesweeper | means: Buying in bulk from a merchant tab where one item hides among the cheap ones at a very different price.
-Private League | beside: Path of Temple | means: What the letters PL can be made to sound like.
-The Vision | means: The developers' idea of how the game should be played. Under every build video, forum post or tweet about something too strong, somebody asks whether it fits the vision. It has followed Path of Exile 2 to this day.
-Holten Files | about: Holten; Fate of the Vaal; Atziri's Temple; Energised Crystal; Waypoint | means: The temple crystals in Holten always came back, right by a waypoint you could reload to. Players filled up to 60 of 60 there and ran temples far faster than the developers intended.
-Path of Temple | about: Fate of the Vaal; Atziri's Temple | beside: Holten Files | means: Temples paid out so much in 0.4, not least through Holten, that nothing else seemed worth running. The economy broke, and in January 2026 some 40,000 players joined a private league called Second Wind to start fresh, the biggest Path of Exile 2 had seen. The developers gave it extra slots.
-Meaningful Combat | about: Dawn of the Hunt | beside: The Vision | means: The developers wanted slower fights with combos. Since the nerfs of 0.2, players ask of anything that kills too fast, or kills them, whether the combat is meaningful yet.
-Magic Gear | means: So little dropped when early access began that it was almost a survival game. People went through the campaign in blue items.
-Tornado Bird | about: The Trial of Chaos; Bahlak, the Sky Seer | means: The bird at the end of a Trial of Chaos, whose tornadoes kill melee characters in seconds.
+Private League | beside: Path of Temple | means: Players shorten it to PL, then bend it into whatever the letters can be made to sound like.
+The Vision | means: The developers' idea of how Path of Exile 2 should be played. Whenever a build or a mechanic turns out too strong, somebody in the comments asks whether it fits the vision.
+Holten Files | about: Holten; Fate of the Vaal; Atziri's Temple; Energised Crystal; Waypoint | means: Temple crystals in Holten came back every time the zone was reset, right next to the waypoint. Players filled up to 60 out of 60 and ran temples far faster than the developers intended.
+Path of Temple | about: Fate of the Vaal; Atziri's Temple | beside: Holten Files | means: In 0.4, temples paid so well that nothing else was worth running, and the Holten trick made it worse. The economy collapsed. In January 2026 some 40,000 players started over in Second Wind, the biggest private league Path of Exile 2 had seen, and the developers added slots to make room.
+Meaningful Combat | about: Dawn of the Hunt | beside: The Vision | means: The developers wanted slower fights built on combos. Players have thrown the words back at them ever since the nerfs of 0.2: whenever something is out of balance, somebody asks if the combat is working as intended.
+Magic Gear | means: Early access began with so little loot that it was almost a survival game. People went through the campaign in blue items.
+Tornado Bird | about: The Trial of Chaos; Bahlak, the Sky Seer | means: The bird boss waiting at the end of a Trial of Chaos. Its tornadoes kill melee characters in seconds.
+The Monkey | about: Mighty Silverfist; Jungle Ruins | means: Mighty Silverfist, the great ape of Act 3, has killed so many new players that beating him is a rite of passage. He stars in plenty of hardcore death edits, and in Path of Exile 2 everybody knows who you mean by the monkey.
 Rune Math | about: Runes of Aldur | means: Working out which runes to combine in Runes of Aldur.
 Waiting Room | beside: Stalling | means: Where everybody sits until the next league, or until 1.0.
-Team Bear | about: Druid | beside: Team Wolf | means: Which of the Druid's forms you swear by. This is the bear's side.
-Team Wolf | about: Druid | means: Which of the Druid's forms you swear by. This is the wolf's side.
+Team Bear | about: Druid | beside: Team Wolf | means: Bear or wolf? Druid players pick a side. This is the bear's.
+Team Wolf | about: Druid | means: Bear or wolf? Druid players pick a side. This is the wolf's.
 Heist Main | about: Heist | means: Somebody who spends the whole league in Heist, watching rogues open doors.
 Mole People | about: Delve; Azurite Mine | means: Players who go down the Azurite Mine and don't come back up.
 Conspiracy Board | about: Betrayal; Immortal Syndicate | means: The Immortal Syndicate's board of faces and links, which looks like a detective's wall.
@@ -32,24 +33,24 @@ Tower Defence | about: Blight | means: Blight is a tower defence game inside Pat
 Hideout Warrior | means: Somebody who trades and crafts all league and never leaves the hideout.
 Path of Excel | means: The real endgame: spreadsheets of profit per hour.
 Slot Machine | about: Ritual | means: Rerolling the favours in Ritual once more, in case something big turns up.
-Streamer Client | about: Ultimatum | means: At the launch of Ultimatum in 2021 the login queue took hours, and streamers were let in first. The developers called it a mistake, but the joke never went away: streamers must have a client of their own, with better drops.
+Streamer Client | about: Ultimatum | means: When Ultimatum launched in 2021, players waited hours to log in while streamers were let in first. The developers called it a mistake, but the joke stuck: streamers must play on a client of their own, with better drops.
 Fishing Secrets | about: Fishing Rod; Krillson, Master Fisherman | means: The developers keep hinting that you can fish. Nobody has ever shown it, and players say that anyone who tells the secret gets banned. | knowyourmeme: subcultures/path-of-exile
 
 [Meme | Stream Chat]
 Le Toucan | means: A toucan drawn in text, with the words that it has arrived. It gets posted in global chat, and everyone answers with praise. It came from Twitch chat. | knowyourmeme: le-toucan
-Pog | knowyourmeme: pogchamp
-Sadge | knowyourmeme: sadge
-KEKW | knowyourmeme: kekw
-Malding | knowyourmeme: malding
+Pog | means: Said when something great happens, like a rare drop. It comes from PogChamp, a Twitch emote of an amazed face from 2012. | knowyourmeme: pogchamp
+Sadge | means: A sad frog, for when the item bricks. It has been a Twitch chat emote since 2020. | knowyourmeme: sadge
+KEKW | means: A man laughing until he can't breathe, from Spanish television. It became a Twitch chat emote in 2019, mostly for laughing at somebody's bad luck. | knowyourmeme: kekw
+Malding | means: Mad and balding at once: so angry that your hair falls out. It comes from Twitch chat. | knowyourmeme: malding
 
 [Meme | The Internet]
-Let Him Cook | knowyourmeme: let-him-cook-let-that-boy-cook
-Big W | knowyourmeme: l-and-w-slang
-Big L | knowyourmeme: l-and-w-slang
+Let Him Cook | means: Give somebody room, they know what they're doing. Often said when they clearly don't. It spread on TikTok in 2023. | knowyourmeme: let-him-cook-let-that-boy-cook
+Big W | beside: Big L | means: W is for win. It comes from the way sports results are written. | knowyourmeme: l-and-w-slang
+Big L | means: L is for loss. It comes from the way sports results are written. | knowyourmeme: l-and-w-slang
 
 # No meme, but it has a page all the same
 [Player Habit | Path of Exile Players]
-Stalling | said: Stalling Content, Teaser Season | means: Filling the weeks before a league. There is nothing left to play and no patch notes to read yet, so streamers react to whatever they can find, while the developers tease on social media and space out the videos to build up the hype.
+Stalling | said: Stalling Content, Teaser Season | means: What everybody does in the weeks before a league. There is nothing left to play and no patch notes to read, so streamers react to whatever they can find, while the developers space out their teasers and videos to build the hype.
 
 [Player Term | Speedrunning]
 Any%

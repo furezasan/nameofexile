@@ -2345,6 +2345,7 @@ b doing: Rerolling = Rerolling | Reroll, new character
 2 thing: Desecration = Desecration, OneMoreBone | desecrate, one more bone, abyss crafting, 0.3
 2 doing: Dodge Rolling = DodgeRolling, RollSimulator | roll simulator, elder of exile, souls
 2 thing: Tornado Bird = TornadoBird | trial of chaos, 0.1
+2 who: The Monkey = Monkey | Mighty Silverfist, act 3 miniboss, quadrilla, gorilla, ape, jungle ruins, slam, hardcore deaths, rite of passage
 2 thing: Rune Math = RuneMath | runes of aldur, 0.5, spreadsheet
 2 mode: Waiting Room = WaitingRoom, CopiumCalendar | waiting for 1.0, 0.5, maintenance
 2 who: Team Bear = TeamBear, Werebear | werebear, druid

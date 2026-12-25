@@ -254,6 +254,7 @@ window.NOE_GRAPH_NAMES = {"expansion:the-forbidden-sanctum:1":"place:the-forbidd
 "meta:meaningful-combat":"meta:meaningful-combat",
 "meta:magic-gear":"meta:magic-gear",
 "meta:tornado-bird":"meta:tornado-bird",
+"meta:the-monkey":"meta:the-monkey",
 "meta:rune-math":"meta:rune-math",
 "meta:waiting-room":"meta:waiting-room",
 "meta:team-bear":"meta:team-bear",

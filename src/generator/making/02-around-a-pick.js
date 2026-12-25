@@ -63,7 +63,8 @@
       if (adj) return { n: [], a: adj };
       if (l) return { n: l.filter(okWord), a: [] };
       const th = THEMES.themesOfWord(p).filter(t => THEMES.WORDS[t]), c = THEMES.conceptsOfText(p).flatMap(k => (THEMES.conceptWords(k) || [[]])[0]);
-      return { n: [...new Set(th.flatMap(t => THEMES.WORDS[t].slice(0, 8)).concat(c))].filter(w => okWord(w) && w !== p), a: [] };
+      const made = THEMES.bodyOf(p, "beast"), has = made && new Set(made.parts);      // an ape has fists and no antlers
+      return { n: [...new Set(th.flatMap(t => THEMES.WORDS[t].slice(0, 8)).filter(w => !has || has.has(w) || !THEMES.BEASTLY.has(w)).concat(c, has ? made.parts : []))].filter(w => okWord(w) && w !== p), a: [] };
     }
     const GROUPLESS = new Set(["own", "quote", "class", "expansion", "mtx"]), NAMED_ONLY = new Set(["league", "build", "meta"]), NAMELESS = new Set(["concept", "ailment"]);
     // For names that say nothing by themselves, what sort of thing it is: Saresh is a boss, Qimah somewhere to go
