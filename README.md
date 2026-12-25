@@ -37,6 +37,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/item-people.txt`, `data/class-reactions.txt` | Who an item's text is about, and what each class says of a boss |
 | `data/jokes.txt`, `data/sayings.txt`, `data/taunts.txt` | Jokes made for one name, how broad ideas talk, and what the Raven taunts you about |
 | `data/name-kinds.txt`, `data/boss-keys.txt`, `data/classes.json` | What a name is where its list says too little, what opens the way to a boss, and the classes |
+| `data/fact-pages.txt` | Which page a fact leads to when none is called just that: a One Hand Sword is a Sword |
 | `data/cards.txt`, `data/data-additions.txt` | The few divination cards and names the downloads don't have or have wrong. All the rest comes by itself |
 | `js/data.js` | Made from those by `tools/build-hand.mjs`, so don't edit it by hand |
 | `js/themes.js` | Themes, related words and creatures |
@@ -53,6 +54,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
 | `tools/read-wiki.mjs`, `tools/wiki-speech.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, add the in-game dialogue that only they have a copy of, and join names by the facts in them |
+| `tools/fact-ties.mjs` | Join names by what their facts say (a base asks for Dexterity, a class starts with Strength), and those that would stand alone by whom or what their own words name |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists |
 | `src/generator/making/` | How a name is made, step by step |
