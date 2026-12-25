@@ -15,7 +15,7 @@
   // What a name is about, by the idea: the names one after another, each as how far it is from the last
   for (const [to, game, how, l] of D.about) { let at = 0; for (const d of l.split(" ")) D.links.push([at += parseInt(d, 36), to, ...D.says[how], game, -1]); }
 
-  const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) if (l[2] !== FACT && l[2] !== BESIDE && l[2] !== MEME) { many[l[0]]++; many[l[1]]++; }
+  const slugs = new Map();
   const N = D.nodes.map(([name, cat, game, pick]) => make(name, D.cats[cat], game, pick));
   function make(name, [kind, colour, alive, key], game, pick) {
     const [short, ...rest] = name.split(", ");
@@ -26,15 +26,12 @@
     n.pick = pick === undefined ? n.key : pick;      // as the generator's links write it
     return n;
   }
-  // The address: the short name, for the one with the most ties if several share it
-  // A class comes first, and an idea last: #chaos is the god's page
-  const joke = n => /^(Meme|Player Habit)$/.test(n.kind), idea = new Set(D.words.map(x => x[0]).filter(i => D.nodes[i][1] === D.cats.findIndex(c => c[0] === "Concept") && !D.links.some(l => l[2] === GENERAL && (l[0] === i || l[1] === i))));
-  for (const [n] of N.map((n, i) => [n, many[i], idea.has(i) - (n.kind === "Class") + joke(n) * 2]).sort((a, b) => a[2] - b[2] || b[1] - a[1])) address(n);
-  function address(n) {
-    const { short, name, kind } = n;
-    let s = short.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    if (slugs.has(s)) { const full = name.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-"); s = slugs.has(full) ? full + "-" + kind.toLowerCase().replace(/\W+/g, "-") : full; for (let i = 2, one = s; slugs.has(s); i++) s = one + "-" + i; }
-    slugs.set(s, n); n.slug = s;
+  const joke = n => /^(Meme|Player Habit)$/.test(n.kind);
+  // The address: the id a name was given for good (data/ids.tsv), which is its short name unless the list says otherwise
+  N.forEach(address);
+  function address(n, i) {
+    n.slug = D.ids[i] || n.short.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    slugs.set(n.slug, n);
   }
   // Each end keeps the tie in its own words: does = what this one does to the other, done = what the other does to this one
   for (const [a, b, type, ab, ba, game, l] of D.links) {
@@ -131,7 +128,7 @@
   const others = () => all ||= file("rest.js").then(() => {
     const R = window.NOE_REST; for (const [cat, game, names] of R.groups) for (const name of names.split("|")) N.push(make(name, [...R.cats[cat], cat], game));
     called(R.called); bringsUp(R.words); for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
-    for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
+    Object.assign(D.ids, R.ids); for (let i = D.nodes.length; i < N.length; i++) address(N[i], i);
   }, () => { all = null; });
   // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
   const SAID = { sort: "Kind", origin: "Comes From", means: "The Story", dev: "Developers Say", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };

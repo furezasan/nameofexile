@@ -13,4 +13,4 @@ window.NOE_REST = {"cats":{"base":["Item Base","#9aa3ad",0],"boss":["Character",
 ["mtx",2,"Blue Watchers Wrath"],
 ["notable",2,"Austerity Measures"],
 ["place",1,"The Black Current|BrambleFall|Primeval City"],
-["place",2,"Boulevard|Dry Passage"]],"words":[[24785,"Proximity Radius Distance Reach Ring Closeness","Neighbour Bystander Lurker","Horizon Faraway Distance"]],"places":[],"called":[[24782,"","forsaken master / master level"]],"picks":[]};
+["place",2,"Boulevard|Dry Passage"]],"words":[[24785,"Proximity Radius Distance Reach Ring Closeness","Neighbour Bystander Lurker","Horizon Faraway Distance"]],"places":[],"called":[[24782,"","forsaken master / master level"]],"picks":[],"ids":{"24792":"ravager-monster","24793":"sanctified-monster"}};

@@ -3,6 +3,7 @@
 // Ties between people come from data/lore-ties.tsv, each read against its line; who is in which town from data/town-folk.tsv. The rest comes from the game's data.
 import { readTree2 } from "./ggg-tree.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { giveIds, plainId, readIds, writeIds } from "./ids.mjs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -871,6 +872,17 @@ const SHORT = [ABOUT, STAT, FACT, BESIDE, MEME];
   data.says = [...says.keys()].map(w => JSON.parse(w));
   data.about = [...m].map(([k, l]) => { let was = 0; return [...k.split(",").map(Number), l.map(i => { const d = i - was; was = i; return d.toString(36); }).join(" ")]; });
 }
+// Every name keeps its id for good. The page works out the plain ones itself, so it only gets the others
+const exceptIds = {};
+{
+  const ties = shown.map(() => 0); for (const l of data.links) { ties[l[0]]++; ties[l[1]]++; }
+  const rows = readIds(), { ids, changed, fresh, gone } = giveIds(shown.map((n, i) => ({ kind: n.cat, game: G(n.game), name: n.name, ties: ties[i] })), rows), few = l => l.length + (l.length ? ": " + l.slice(0, 12).join(", ") + (l.length > 12 ? " ..." : "") : "");
+  shown.forEach((n, i) => { if (ids[i] !== plainId(n.name)) exceptIds[i] = ids[i]; });
+  writeIds(rows);
+  data.ids = idsFrom(0, first.length);
+  console.log({ ids: rows.length, newNames: few(fresh), changedKindOrGame: few(changed), gone: few(gone) });
+}
+function idsFrom(a, b) { return Object.fromEntries(Object.entries(exceptIds).filter(([i]) => i >= a && i < b)); }
 data.links = data.links.filter(l => l[2] !== RECIPE && !SHORT.includes(l[2]));
 data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), parts = [...new Set(l.flatMap(r => r[1]))]; return [+g, parts.map(o => at.get(o)), l.map(([p, o]) => at.get(p) + ":" + o.map(x => String.fromCharCode(97 + parts.indexOf(x))).join("")).join(";")]; });
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
@@ -878,7 +890,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
 {
   const MORE = { meta: "Meme", habit: "Player Habit", boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
   for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
-  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c] || LABEL[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c === "habit" ? "meta" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), words: words.filter(([i]) => i >= first.length), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c] || LABEL[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c === "habit" ? "meta" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), words: words.filter(([i]) => i >= first.length), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]), ids: idsFrom(first.length, shown.length) };
   if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
