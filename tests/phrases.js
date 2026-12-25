@@ -3,15 +3,16 @@ const g = require("./load.js"), bad = [], T0 = Date.now(), P = l => l[Math.floor
 const small = /^(?:the|of|and|for|with|from|his|her|your|iii)$/i, STOCK = /Oriath|Labyrinth|Highgate|Sarn|Lioneye|Syndicate|Grelwood|Ziggurat|Clearfell|Ogham|Utzaal|Aggorat|Asala|Atlas|Exarch|Trialmaster|Faridun/;
 const kinds = ["unique", "card", "boss", "place", "skill", "support", "notable", "keystone", "currency", "mechanic", "monster", "base"], by = Object.fromEntries(kinds.map(k => [k, g.entries.filter(e => e.cat === k)]));
 const words = e => [...new Set(e.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]s?(?![a-z])/g, "").split(/[^A-Za-z]+/).filter(w => w.length > 2 && !small.test(w)).map(w => w.toLowerCase()))];
-let phrases = 0, top = 0, never = 0, all = 0, names = 0, stock = 0, voice = 0, company = 0;
+let phrases = 0, top = 0, never = 0, all = 0, names = 0, stock = 0, voice = 0, spoken = 0, company = 0;
 for (let i = 0; Date.now() - T0 < 26000 || names < 10000 && Date.now() - T0 < 110000; i++) {      // on a busy computer it takes longer to have enough to judge by
   const e = P(by[kinds[i % kinds.length]]), ws = words(e), n = ws.map(() => 0); let h = 0;
   if (ws.length < 2) continue;
   for (let k = 0; k < 50; k++) {
-    const r = g.generate({ game: e.game === "b" ? P(["1", "2"]) : e.game, cls: "any", tone: P(["epic", "mixed", "silly"]), chips: [e.id], avoid: [] });
+    const tone = P(["epic", "mixed", "silly"]), r = g.generate({ game: e.game === "b" ? P(["1", "2"]) : e.game, cls: "any", tone, chips: [e.id], avoid: [] });
     if (!r) continue;
+    if (tone !== "silly") spoken++;      // Silly has jokes where the others have lines
     names++; const m = r.name.toLowerCase(); if (STOCK.test(r.name) && !STOCK.test(e.full)) stock++;
-    if (r.template === "told-voice") { voice++; if (!r.parts.some(p => p.source.cat === "quote") || !r.tells && !r.parts.some(p => p.source.id === e.id)) bad.push("uncredited " + r.name); }
+    if (r.template === "told-voice") { if (tone !== "silly") voice++; if (!r.parts.some(p => p.source.cat === "quote") || !r.tells && !r.parts.some(p => p.source.id === e.id)) bad.push("uncredited " + r.name); }
     if (r.template === "told-tie") company++;
     if (r.template === "mix-company") { company++; if (r.tells !== e.id && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push("no pick in " + r.name); }      // or told by what it is tied to
     ws.forEach((w, j) => { if (m.includes(w.replace(/(?:ies|ing|ed|es|s|y|e)$/, x => (w.length - x.length > 3 ? "" : x)))) { n[j]++; h++; } });
@@ -35,6 +36,6 @@ for (let i = 0; Date.now() - T1 < 9000 || rolled < 3000 && Date.now() - T1 < 450
 }
 if (!alone) bad.push("no flavour line"); if (!griever) bad.push("no griever"); if (vows / rolled < 0.055) bad.push("few vows " + vows + " of " + rolled);      // about 7 in 100
  if (set / rolled > 0.07) bad.push("feared and kept " + set);
-const pc = (a, b) => Math.round(a / b * 100), line = `busiest word ${pc(top, phrases)}% never used ${pc(never, all)}% stock ${pc(stock, names)}% lines ${pc(voice, names)}% ties ${pc(company, names)}% of ${names}`;
-if (top / phrases > 0.69) bad.push("one word hogs"); if (never / all > 0.06) bad.push("words left out"); if (stock / names > 0.24) bad.push("stock lore"); if (voice / names < 0.05) bad.push("few lines"); if (company / names < 0.06) bad.push("few ties");
+const pc = (a, b) => Math.round(a / b * 100), line = `busiest word ${pc(top, phrases)}% never used ${pc(never, all)}% stock ${pc(stock, names)}% lines ${pc(voice, spoken)}% ties ${pc(company, names)}% of ${names}`;
+if (top / phrases > 0.69) bad.push("one word hogs"); if (never / all > 0.06) bad.push("words left out"); if (stock / names > 0.24) bad.push("stock lore"); if (voice / spoken < 0.05) bad.push("few lines"); if (company / names < 0.06) bad.push("few ties");
 console.log((bad.length ? "bad " : "ok ") + line + " " + [...new Set(bad)].slice(0, 8).join("; "));
