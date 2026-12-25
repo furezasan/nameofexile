@@ -59,6 +59,7 @@ words = Fang Claw Pelt Howl Antler Talon Hide Maw Tusk Paw Horn Wing Feather Bea
 
 # Those whose shape is their own: what the game says of them (Kitava's hunger, Doedre's tongue), or how they fight
 [their own]
+Bahlak = Talon Beak Feather Wing Plume Crest
 Kitava = Maw Tongue Gullet Belly Jaw Fist Heart
 Chayula = Eye Finger Heart Hand
 Xoph = Blood Heart Hand Finger

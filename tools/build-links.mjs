@@ -5,7 +5,7 @@
 //   NOE_SIGNS   what a unique is famous for: "game sign+sign:names"
 //   NOE_SAYS    a unique's flavour text and mods: "game name:telling words of its text|skills its mods name"
 //   NOE_TREE    passives, their side of the tree and the passives next to them: "game:name/attributes/neighbours by number|…"
-//   NOE_FACTS   whose make a name is, what land, what kind of item (tools/build-facts.mjs), and NOE_FACT_WORDS what those bring up; NOE_BODIES what sort of creature
+//   NOE_FACTS   whose make a name is, what land, what kind of item (tools/build-facts.mjs), and NOE_FACT_WORDS what those bring up; NOE_BODIES what sort of creature; NOE_ASKS what a pattern can ask of a name
 //   NOE_SPOKEN  whom a class speaks of in its own lines: "game class:names"
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";

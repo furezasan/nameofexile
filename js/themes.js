@@ -553,7 +553,7 @@
     if (cat === "class") return { kind: "class", parts: BODY_CLASS[name.toLowerCase()] || BODIES.human };
     const first = name.split(/,| of the | the /)[0].trim(), own = BODY_OF[first] || BODY_OF[name.replace(/^The /, "")];
     if (own) return { kind: "own", parts: own, like: (BODY_NAMES.find(([, re]) => re.test(name)) || [])[0] };
-    if (!bodyKinds) { bodyKinds = new Map(); for (const row of ((typeof window !== "undefined" && window.NOE_BODIES) || "").split("|").filter(Boolean)) { const at = row.indexOf(":"); for (const n of row.slice(at + 1).split(",")) bodyKinds.set(n, row.slice(0, at)); } }
+    if (!bodyKinds) { bodyKinds = new Map(); for (const row of ((typeof window !== "undefined" && window.NOE_BODIES) || "").split("|").filter(Boolean)) { const at = row.indexOf(":"); for (const n of row.slice(at + 1).split(";")) bodyKinds.set(n, row.slice(0, at)); } }
     const said = bodyKinds.get(name), hit = BODY_NAMES.find(([, re]) => re.test(name)), sure = hit && /^(?:skeleton|ghost|stone|machine|tree)$/.test(hit[0]), k = said && !sure && !BODY_WHO.has(said) && !(hit && said === "corpse") ? said : hit ? hit[0] : said;      // a skeletal bear is bones first
     if (k) return { kind: k, parts: BODIES[k] };
     return cat === "god" || cat === "boss" && (NAMES.has(first.split(" ")[0]) || name.includes(",") && /^[A-Z][^ ]+$/.test(first)) ? { kind: "human", parts: BODIES.human } : null;

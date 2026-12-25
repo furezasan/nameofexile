@@ -63,7 +63,7 @@
       if (adj) return { n: [], a: adj };
       if (l) return { n: l.filter(okWord), a: [] };
       const th = THEMES.themesOfWord(p).filter(t => THEMES.WORDS[t]), c = THEMES.conceptsOfText(p).flatMap(k => (THEMES.conceptWords(k) || [[]])[0]);
-      const made = THEMES.bodyOf(p, "beast"), has = made && new Set(made.parts);      // an ape has fists and no antlers
+      const made = (b => (b && !/^(?:human|noble)$/.test(b.kind) ? b : null))(THEMES.bodyOf(p, "beast")), has = made && new Set(made.parts);      // an ape has fists and no antlers. A fisherman has knees, but they say nothing about him
       return { n: [...new Set(th.flatMap(t => THEMES.WORDS[t].slice(0, 8)).filter(w => !has || has.has(w) || !THEMES.BEASTLY.has(w)).concat(c, has ? made.parts : []))].filter(w => okWord(w) && w !== p), a: [] };
     }
     const GROUPLESS = new Set(["own", "quote", "class", "expansion", "mtx"]), NAMED_ONLY = new Set(["league", "build", "meta"]), NAMELESS = new Set(["concept", "ailment"]);
@@ -135,7 +135,7 @@
     function factsOf(e, game) {
       if (!factAt) {
         factAt = new Map(); const W = window, words = new Map((W.NOE_FACT_WORDS || "").split("|").filter(Boolean).map(r => { const i = r.indexOf("="), [things, who] = r.slice(i + 1).split("/"), idea = things[0] === "#" && THEMES.conceptWords(things.slice(1)); return [r.slice(0, i), { n: (idea ? idea[0] : things[0] === "@" ? THEMES.WORDS[things.slice(1)].slice(0, 14) : things.split(" ")).filter(okWord), who: (idea ? idea[1] : who ? who.split(" ") : []).filter(okWord) }]; }));
-        for (const r of (W.NOE_FACTS || "").split("|").filter(Boolean)) { const i = r.indexOf(":"), [field, cat, g, ...v] = r.slice(0, i).split(" "), value = v.join(" "), m = { field, value, ...words.get(field + " " + value) }; for (const n of r.slice(i + 1).split(",")) keepIn(factAt, g + "|" + cat + "|" + n, m); }
+        for (const r of (W.NOE_FACTS || "").split("|").filter(Boolean)) { const i = r.indexOf(":"), [field, cat, g, ...v] = r.slice(0, i).split(" "), value = v.join(" "), m = { field, value, ...words.get(field + " " + value) }; for (const n of r.slice(i + 1).split(";")) keepIn(factAt, g + "|" + cat + "|" + n, m); }
       }
       return factAt.get(game + "|" + e.cat + "|" + e.name.replace(VERSION, "")) || [];
     }
@@ -169,7 +169,7 @@
         put("made", 4, { n: bases.map(n => n.slice(5)).filter(okWord) });
         put("made", 4, { n: [...new Set(entries.filter(x => x.cat === "unique" && here(x) && worn.has(x.name)).flatMap(x => x.tokens.filter(t => t.pos === "n" && !t.loose && !t.derived && okWord(t.w)).map(t => t.w)))] });
       }
-      const about = generalOf(e).filter(c => c.words.length && !(c.kind && CREATURE.has(e.cat))); for (const c of about) put("general", 5 / about.length, { why: c.name.toLowerCase(), n: c.words });      // a creature has its lair already
+      const about = generalOf(e).filter(c => c.words.length && !(c.kind && CREATURE.has(e.cat))); const near = about.map((c, i) => 1 / (i + 1)), all1 = near.reduce((s, x) => s + x, 0); about.forEach((c, i) => put("general", 5 * near[i] / all1, { why: c.name.toLowerCase(), n: c.words }));      // the nearest idea first: a fisherman is about fishing before the open road. A creature has its lair already
       const facts = factsOf(e, game); for (const f of facts) put(f.field, 4 / facts.length, { why: f.value, n: f.n, who: f.who });
       const idea = linksIn(e, game).slice(0, 3).map(k => THEMES.conceptWords(k)).filter(Boolean), th = e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 3);
       if (NAMED_ONLY.has(e.cat)) { if (e.cat !== "meta") put("kind", 4, kindGroup.get(e.cat)); const all = TABLES[e.cat] ? tableGroups(e, game, out) : out; groupSeen.set(key, all); return all; }

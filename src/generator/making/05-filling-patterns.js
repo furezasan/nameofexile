@@ -192,7 +192,7 @@
       if (slot === "mainmech") return word(pick(MAINS.filter(m => m.game === "b" || m.game === game)).mech);
       if (slot === "sagaline") {            // the picked class's own story first
         const mine = SAGAS.filter(x => x.who && x.who === curClass);
-        return word(pick(pick(mine.length && Math.random() < 0.5 ? mine : SAGAS).lines));
+        return word(pick(pickWeighted(mine.length && Math.random() < 0.5 ? mine : SAGAS, x => x.lines.length).lines));
       }
       // A whole skill, not half of one: TheyKilledIceNova. A class's own gear counts for more
       if (slot === "opthing" || slot === "nerfed" || slot === "chatx") {

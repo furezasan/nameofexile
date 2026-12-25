@@ -183,16 +183,19 @@ export function buildFacts() {
   console.log({ facts: rows.length, fromWiki: rows.filter(r => r.source === "wiki").length, namesWithFacts: with1.size }); if (process.argv.includes("--gaps")) console.log(Object.entries(per).map(([k, [a, b]]) => `${k} ${a}/${b}`).join(", "));
   db.close();
 }
-/* For the generator: { NOE_FACT_WORDS: "people Karui=@karui|…", NOE_FACTS: "people base 2 Karui:Warlord Cuirass,…|…", NOE_BODIES: "crab:Coconut Crab,…|…" }. Only what it has words for, and no versions: those are the plain one's */
+/* NOE_ASKS: what a pattern or a joke can ask of a name: "league boss 1 Heist:Julius Farrow;…|about * 2 The Monkey:Mighty Silverfist;…" (src/generator/shared/14-asking-for-facts.js).
+   For the generator: { NOE_FACT_WORDS: "people Karui=@karui|…", NOE_FACTS: "people base 2 Karui:Warlord Cuirass;…|…", NOE_BODIES: "crab:Coconut Crab;…|…" }. Only what it has words for, and no versions: those are the plain one's */
 export function factsForNames() {
-  const db = openDb(), all = (sql, ...x) => db.prepare(sql).all(...x), lists = new Map(), add = (m, k, v) => { if (!/[,:|;]/.test(v)) (m.get(k) || m.set(k, []).get(k)).push(v); };
+  const db = openDb(), all = (sql, ...x) => db.prepare(sql).all(...x), lists = new Map(), add = (m, k, v) => { if (!/[:|;]/.test(v)) (m.get(k) || m.set(k, []).get(k)).push(v); };
   const words = all("SELECT * FROM fact_word ORDER BY rowid"), plain = new Set(all("SELECT DISTINCT kind || '|' || name || '|' || game AS k FROM fact WHERE field = 'version'").map(r => r.k)), told = all("SELECT DISTINCT value FROM fact_word WHERE field = 'sort' AND things LIKE '#%'").map(r => r.value);
   // A Coral Ring says what it is; a Zodiac Leather doesn't
   const says = (name, sort) => told.includes(sort) && name.toLowerCase().split(" ").pop().replace(/s$/, "") === sort.toLowerCase().split(" ").pop().replace(/s$/, "");
   for (const r of all("SELECT f.* FROM fact f JOIN fact_word w ON w.field = f.field AND w.value = f.value WHERE f.kind IN ('base', 'monster', 'boss', 'place') ORDER BY f.rowid")) if (!plain.has(r.kind + "|" + r.name + "|" + r.game) && !(r.field === "sort" && (r.kind !== "base" || says(r.name, r.value)))) add(lists, [r.field, r.kind, r.game, r.value].join(" "), r.name);
+  const asks = new Map(), ASKED = "(f.field IN ('league', 'people') AND f.kind NOT IN ('writing', 'currency')) OR (f.field = 'sort' AND f.kind IN ('base', 'boss'))"; for (const r of all(`SELECT DISTINCT kind, name, game, field, value FROM fact f WHERE ${ASKED} ORDER BY f.rowid`)) if (!plain.has(r.kind + "|" + r.name + "|" + r.game) && !/[:|;]/.test(r.name)) { const k = [r.field, r.kind, r.game, r.value].join(" "); (asks.get(k) || asks.set(k, []).get(k)).push(r.name); }
+  for (const r of all("SELECT DISTINCT name, value FROM fact WHERE kind = 'meta' AND field = 'about' ORDER BY rowid")) { const k = "about * 0 " + r.name; (asks.get(k) || asks.set(k, []).get(k)).push(r.value); }
   const bodies = new Map(), had = new Set(); for (const r of all("SELECT name, value FROM fact WHERE field = 'body' AND source != 'ours' ORDER BY game, rowid")) if (!had.has(r.name)) { had.add(r.name); add(bodies, r.value, r.name); }
   db.close();
-  const row = m => [...m].map(([k, l]) => k + ":" + l.join(",")).join("|");
-  return { NOE_FACT_WORDS: words.map(w => `${w.field} ${w.value}=${w.things}${w.who ? "/" + w.who : ""}`).join("|"), NOE_FACTS: row(lists), NOE_BODIES: row(bodies) };
+  const row = m => [...m].map(([k, l]) => k + ":" + l.join(";")).join("|");
+  return { NOE_FACT_WORDS: words.map(w => `${w.field} ${w.value}=${w.things}${w.who ? "/" + w.who : ""}`).join("|"), NOE_FACTS: row(lists), NOE_BODIES: row(bodies), NOE_ASKS: [...asks].map(([k, l]) => k + ":" + l.join(";")).join("|") };
 }
 if (/build-facts\.mjs$/.test(process.argv[1] || "")) buildFacts();

@@ -142,46 +142,64 @@
       "PathOfExcel ExcelOfExile VlookupOfTheVaal PivotTableOfPain HaventMappedSinceMay NeverKilledAMonster RetiredAfterKitava WhatIsAMonster LiveSearchEnjoyer LiveSearchAddict HundredDivinesAnHour ZeroMonstersKilled FlippingNotMapping MapsAreForThePoor SpreadsheetWarrior HideoutDayTrader MarginsOfWraeclast BuyLowSellVaal"]
   ].map(([mech, game, own, lines]) => ({ mech, game, own: own.split(" "), lines: lines.split(" ").filter(Boolean) }));
   const MAIN_OF = new Map(MAINS.map(m => [m.mech.toLowerCase(), m]));
-  // word: what follows it ("<" goes before it)
-  const SAGA_OF = new Map(Object.entries({
-    geonor: "RecitesPoetry PoetryNight FilteredMe WerewolfPoet <DiedMidPoemTo <FilteredBy TheBrickWall HowlsInRhyme OpenMicNight <StillStuckOn",
-    viper: "IsTheRealBoss HarderThanDoryani FilteredMe <StillStuckOn WasPersonal ActThreeTrauma <NoSleepBecauseOf",
-    jamanra: "InBlueGear SawMyBlueBoots <MagicGearFor FilteredMe <WoreBluesTo <OneResistFor",
-    gorilla: "SlamTrauma DelayedSlam RolledTooEarly <FlattenedBy SlamSurvivor <StillDodging",
-    monkey: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam <PointOne RiteOfPassage",
-    silverfist: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam RiteOfPassage <Survived",
-    atziri: "ForgotHerPhase InTheDMVLine TakeANumber PhaseBugged <WaitingFor PleaseHold <InLineFor MissedHerCue",
-    temple: "IsCircus LockedMeIn <PathOf HotfixedAgain <EmptyChest HotfixTwenty DoubleBaited <LockedIn",
-    holten: "Files FilesWhen FilesRedacted Resetter WaypointCamper CrystalRefill SixtyOfSixty Truther <NeverHeardOf <IWasNeverAt Whistleblower <NotOnThe Witness",
-    huntress: "OnlineAgain NinetyPercent <OopsAll ThrowsOneSpear <AnotherSpear <NinetyPercent ForgotToParry",
-    parry: "AnimationUnused <NobodyUses <SkippedThe WasMeaningful IsJustDecor",
-    druid: "TribalWar <BearOrWolf BearIsAWall WolfEatsCorpses <FloorSlamming PicksASide",
-    werewolf: "EatsCorpsesNow OnZoomies MidfightSnack <JankyCorpse <TeamZoomy MathProblem",
-    bear: "IsABrickWall SlamsTheFloor <TeamSlow CannotBeKilled TribeForever <Unkillable",
-    wolf: "OnZoomies EatsMidFight TribeForever <TeamZoomy GlassCannon",
-    sprint: "Concussion ThenFacePlant IntoArrow StubbedMyToe ToHeavyStun IsAMistake <NeverAgain",
-    abyss: "FourteenFps Soup FogOfWar RadioactiveSoup Slideshow <GreenGoop CookedMyGPU",
-    kulemak: "CookedMyGPU Slideshow <CantSee <LaggedBefore VisualClutter",
-    amanamu: "VisualClutter <CantSee CookedMyGPU <GreenSoupOf",
-    dodgeroll: "IntoWall IntoSoftlock IntoOblivion <Frantic IsMyBuild <OneMore",
-    interlude: "WalkingSim WithEmptyChest <LostInThe DoubleBaited",
-    runes: "NeedAlgebra <ShowYourWorkOn AreJustMath <SpreadsheetFor <DidTheMathOn",
-    artist: "InTPose AtMachFive SlidesAway <Parkour"
-  }).map(([k, v]) => [k, v.split(" ")]));
-  // [the class it is about, if any, whole names]
+  // what the pick has to be (see 14-asking-for-facts.js), and what follows its word ("<" goes before it)
+  const SAGA_OF = [
+    ["word geonor", "RecitesPoetry PoetryNight FilteredMe WerewolfPoet <DiedMidPoemTo <FilteredBy TheBrickWall HowlsInRhyme OpenMicNight <StillStuckOn"],
+    ["word viper", "IsTheRealBoss HarderThanDoryani FilteredMe <StillStuckOn WasPersonal ActThreeTrauma <NoSleepBecauseOf"],
+    ["word jamanra", "InBlueGear SawMyBlueBoots <MagicGearFor FilteredMe <WoreBluesTo <OneResistFor"],
+    ["word atziri", "ForgotHerPhase InTheDMVLine TakeANumber PhaseBugged <WaitingFor PleaseHold <InLineFor MissedHerCue"],
+    ["word temple", "IsCircus LockedMeIn <PathOf HotfixedAgain <EmptyChest HotfixTwenty DoubleBaited <LockedIn"],
+    ["word holten", "Files FilesWhen FilesRedacted Resetter WaypointCamper CrystalRefill SixtyOfSixty Truther <NeverHeardOf <IWasNeverAt Whistleblower <NotOnThe Witness"],
+    ["word huntress", "OnlineAgain NinetyPercent <OopsAll ThrowsOneSpear <AnotherSpear <NinetyPercent ForgotToParry"],
+    ["word parry", "AnimationUnused <NobodyUses <SkippedThe WasMeaningful IsJustDecor"],
+    ["word druid", "TribalWar <BearOrWolf BearIsAWall WolfEatsCorpses <FloorSlamming PicksASide"],
+    ["word werewolf", "EatsCorpsesNow OnZoomies MidfightSnack <JankyCorpse <TeamZoomy MathProblem"],
+    ["word bear", "IsABrickWall SlamsTheFloor <TeamSlow CannotBeKilled TribeForever <Unkillable"],
+    ["word wolf", "OnZoomies EatsMidFight TribeForever <TeamZoomy GlassCannon"],
+    ["word sprint", "Concussion ThenFacePlant IntoArrow StubbedMyToe ToHeavyStun IsAMistake <NeverAgain"],
+    ["word abyss", "FourteenFps Soup FogOfWar RadioactiveSoup Slideshow <GreenGoop CookedMyGPU"],
+    ["word dodgeroll", "IntoWall IntoSoftlock IntoOblivion <Frantic IsMyBuild <OneMore"],
+    ["word interlude", "WalkingSim WithEmptyChest <LostInThe DoubleBaited"],
+    ["word runes", "NeedAlgebra <ShowYourWorkOn AreJustMath <SpreadsheetFor <DidTheMathOn"],
+    ["word artist", "InTPose AtMachFive SlidesAway <Parkour"],
+    ["body ape", "SlamTrauma DelayedSlam RolledTooEarly <FlattenedBy SlamSurvivor <StillDodging"],
+    ["about The Monkey, creature", "RiteOfPassage <Survived <KilledBy TaughtMeToRoll"],
+    ["about Tornado Bird, creature", "TornadoTrauma WasUnavoidable <DeathByBird TookMyMelee"],
+    ["body bear", "IsABrickWall SlamsTheFloor <Unkillable"],
+    ["body wolf", "OnZoomies EatsMidFight GlassCannon"],
+    ["league Abyss, creature", "VisualClutter CookedMyGPU Slideshow <CantSee <LaggedBefore <GreenSoupOf"]
+  ].map(([ask, l]) => ({ ask, l: l.split(" ") }));
+  const SAGA_WORDS = new Map(SAGA_OF.filter(r => r.ask.startsWith("word ")).map(r => [r.ask.slice(5), r.l])), SAGA_ASKS = SAGA_OF.filter(r => !r.ask.startsWith("word "));
+  // A word's own endings, and with its name in it those of what it is: Quadrilla is an ape. Of a longer name only the word that names it: Primate, not Feral
+  function sagaOf(tok) {
+    const lw = tok.w.toLowerCase(), own = SAGA_WORDS.get(lw) || [], e = tok.src;
+    if (!e || !ALIVE.has(e.cat) || tok.silly || tok.w.length > 13) return own;
+    const said = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && t.pos !== "a"), head = said.find(t => t.pos === "p") || said[said.length - 1];
+    return head && head.w === tok.w ? own.concat(SAGA_ASKS.filter(r => fits(r.ask, e, lw)).flatMap(r => r.l)) : own;
+  }
+  // [the class it is about, if any | what else it is about, if anything | whole names]
   const SAGAS = [
-    ["", "PoetryReadingWerewolf FilteredByAPoem ViperBrokeMyKeyboard ActThreeGorilla GorillaRolledMe SurvivedTheMonkey KilledByTheMonkey TheMonkeyGotMe MonkeyRiteOfPassage TornadoBirdTrauma UnavoidableBird DeathByTornadoBird RolledTooEarly DelayedSlamVictim ElderOfExile RollSimulator RolledIntoTheWall PinnedByWhiteMobs SoftlockedInTheWall BrickWallActOne"],
-    ["", "MagicGearInActTwo BlueItemHeirloom HeirloomBlueBoots LifeAndOneRes MyPreciousBlueBoots FamilyHeirloomBlues FirstExaltedOrb NoLootJustVibes RarityIsTheVillain RarityWasTheVillain TrustMeBroGuide MSPaintBuildGuide BrickedMyPassives CantAffordRespec WhisperedFortyBots FortyAFKSellers WentBrokeRespeccing"],
-    ["", "BossesInOneFreeze ThreeMinuteFightTrust BossDesignerInTears PrankedTheBossTeam SkippedEveryPhase FrozenInOneCycle UsedMyPaidTimeOff TookPTOForQueue PaidTimeOffForQueue WhenYouWorkWeRemain UnemployedAndReady WeWillRemain QueueWasMyVacation"],
-    ["", "ActThreeJungleSim LostInTheJungle StillInTheJungle JungleHasNoExit HurtOnPurpose OneLifeOneMap NoTownPortalForMe PunishmentLayers MeaningfulCombat FullyMeaningfulCombat MeaningfullyBodyblocked VeryMeaningfulDeath TwoWisdomsAndAFlask ThreeCrabMenInAnAlley CrabMenAlleyway WhiteMobMarathon OutrunByWhiteMobs"],
-    ["huntress", "LightningSpearOnline OopsAllHuntress ThrowingBlueJavelins BlueJavelinSimulator NinetyPercentHuntress OneButtonSpear ParryIsDecorative IForgotICouldParry EdgeOfScreenSpear"],
-    ["", "SprintConcussion InstantConcussion StubbedMyToe TrippedOnAnArrow FaceFirstSprint FlatOnMyFace TappedWhileSprinting BrushedByAnArrow TwelveMobsOnMyBack PatchNotesLied NerfDisguisedAsAFix UnlistedBug"],
-    ["", "JustOneMoreBone ICanFixThisItem ICouldNotFixIt DesecrationCasino DesecrationAddict RuinedAtTheReveal BoneGambler RadioactiveSoup FourteenFpsAbyss MyGPUIsAbyssal RaresImmuneToMe ImmunityRares SlideshowOfTheAbyss"],
-    ["", "PathOfTemple PathOfDivine ReleaseTheHoltenFiles TheHoltenFiles HoltenFilesRedacted NotInTheHoltenFiles HoltenWhistleblower NeverBeenToHolten WhatIsHolten HoltenWasQuiet HoltenRuinedXmas TenThousandDivCircus DivineCircus DivineGiveaway MoneyHasNoMeaning HyperinflationExile LockedInTheTemple DoubleBaited WalkingToEmptyChests TwentyTempleHotfixes AtzirisWaitingRoom AtziriTakeANumber"],
-    ["druid", "BearOrWolf TeamBear TeamWolf BearVersusWolf BearIsABrickWall UnkillableBearWall WolfAteTheCorpse WolfZoomies MidFightCorpseSnack CivilWarWerebear SlamTheFloorAgain FurryCivilWar"],
-    ["", "HalfAYearWaitingRoom LongestPatchCycle SixMonthWaitingRoom WatchingMaintenance MaintenanceIsAClue CopiumCalendar TrailerFrameTheorist HalfAYearOfPurgatory BuffedFromZero BuffedIntoExisting NowItActuallyWorks PatchNoteGaslighting ThanksForTheBugfix BrokenForMonths RuneMathBrainrot ParagraphsOfRuneMath"],
-    ["monk", "HollowFormParkour MachFiveMonk SlidingInTPose TPosingAtMachFive HollowFormSkates AtlasParkour MonkOnIce"]
-  ].map(([who, lines]) => ({ who, lines: lines.split(" ") }));
+    ["", "word geonor", "PoetryReadingWerewolf FilteredByAPoem PoemBeforeTheBite"],
+    ["", "word viper", "ViperBrokeMyKeyboard"],
+    ["", "body ape", "ActThreeGorilla GorillaRolledMe RolledTooEarly DelayedSlamVictim"],
+    ["", "about The Monkey", "SurvivedTheMonkey KilledByTheMonkey TheMonkeyGotMe MonkeyRiteOfPassage"],
+    ["", "about Tornado Bird", "TornadoBirdTrauma UnavoidableBird DeathByTornadoBird"],
+    ["", "about Holten Files", "ReleaseTheHoltenFiles TheHoltenFiles HoltenFilesRedacted NotInTheHoltenFiles HoltenWhistleblower NeverBeenToHolten WhatIsHolten HoltenWasQuiet HoltenRuinedXmas"],
+    ["", "", "ElderOfExile RollSimulator RolledIntoTheWall PinnedByWhiteMobs SoftlockedInTheWall BrickWallActOne"],
+    ["", "name Magic Gear", "MagicGearInActTwo BlueItemHeirloom HeirloomBlueBoots LifeAndOneRes MyPreciousBlueBoots FamilyHeirloomBlues FirstExaltedOrb NoLootJustVibes RarityIsTheVillain RarityWasTheVillain TrustMeBroGuide MSPaintBuildGuide BrickedMyPassives CantAffordRespec WhisperedFortyBots FortyAFKSellers WentBrokeRespeccing"],
+    ["", "", "BossesInOneFreeze ThreeMinuteFightTrust BossDesignerInTears PrankedTheBossTeam SkippedEveryPhase FrozenInOneCycle UsedMyPaidTimeOff TookPTOForQueue PaidTimeOffForQueue WhenYouWorkWeRemain UnemployedAndReady WeWillRemain QueueWasMyVacation"],
+    ["", "word jungle", "ActThreeJungleSim LostInTheJungle StillInTheJungle JungleHasNoExit HurtOnPurpose OneLifeOneMap NoTownPortalForMe PunishmentLayers MeaningfulCombat FullyMeaningfulCombat MeaningfullyBodyblocked VeryMeaningfulDeath TwoWisdomsAndAFlask ThreeCrabMenInAnAlley CrabMenAlleyway WhiteMobMarathon OutrunByWhiteMobs"],
+    ["huntress", "", "LightningSpearOnline OopsAllHuntress ThrowingBlueJavelins BlueJavelinSimulator NinetyPercentHuntress OneButtonSpear ParryIsDecorative IForgotICouldParry EdgeOfScreenSpear"],
+    ["", "word sprint", "SprintConcussion InstantConcussion StubbedMyToe TrippedOnAnArrow FaceFirstSprint FlatOnMyFace TappedWhileSprinting BrushedByAnArrow TwelveMobsOnMyBack PatchNotesLied NerfDisguisedAsAFix UnlistedBug"],
+    ["", "league Abyss", "JustOneMoreBone ICanFixThisItem ICouldNotFixIt DesecrationCasino DesecrationAddict RuinedAtTheReveal BoneGambler RadioactiveSoup FourteenFpsAbyss MyGPUIsAbyssal RaresImmuneToMe ImmunityRares SlideshowOfTheAbyss"],
+    ["", "about Path of Temple", "PathOfTemple PathOfDivine TenThousandDivCircus DivineCircus DivineGiveaway MoneyHasNoMeaning HyperinflationExile LockedInTheTemple DoubleBaited WalkingToEmptyChests TwentyTempleHotfixes AtzirisWaitingRoom AtziriTakeANumber"],
+    ["druid", "", "BearOrWolf TeamBear TeamWolf BearVersusWolf BearIsABrickWall UnkillableBearWall WolfAteTheCorpse WolfZoomies MidFightCorpseSnack CivilWarWerebear SlamTheFloorAgain FurryCivilWar"],
+    ["", "", "HalfAYearWaitingRoom LongestPatchCycle SixMonthWaitingRoom WatchingMaintenance MaintenanceIsAClue CopiumCalendar TrailerFrameTheorist HalfAYearOfPurgatory BuffedFromZero BuffedIntoExisting NowItActuallyWorks PatchNoteGaslighting ThanksForTheBugfix BrokenForMonths RuneMathBrainrot ParagraphsOfRuneMath"],
+    ["monk", "", "HollowFormParkour MachFiveMonk SlidingInTPose TPosingAtMachFive HollowFormSkates AtlasParkour MonkOnIce"]
+  ].map(([who, ask, lines]) => ({ who, ask, lines: lines.split(" ") }));
+  // Whole names that are about the pick, by what it is
+  const LINES_OF = MAINS.filter(m => m.lines.length).map(m => ({ ask: "league " + (m.mech === "Syndicate" ? "Betrayal" : m.mech), game: m.game, lines: m.lines })).concat(SAGAS.filter(s => s.ask).map(s => ({ ask: s.ask, game: "2", lines: s.lines })));
+  const linesFor = e => (e ? LINES_OF.filter(r => (r.game === "b" || r.game === gameNow) && e.tokens && (r.ask.startsWith("word ") ? e.name.toLowerCase().split(/[^a-z]+/).includes(r.ask.slice(5)) : fits(r.ask, e))).flatMap(r => r.lines) : []);
   // Storm -> Stormy, Bone -> Boney, Fog -> Foggy; nothing for words that don't take a y
   function withY(w) {
     if (/(y|[aiou]|ee|ed|er|ing|us|is|s|ness|ion|ment|ity)$/i.test(w)) return null;

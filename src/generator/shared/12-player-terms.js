@@ -80,13 +80,10 @@
     if (slot === "jobwho") return tok.cls === true && !tok.loose && !tok.derived;
     if (slot === "faction") return /^(ezomyte|maraketh|karui)$/.test(lw) && !tok.loose;
     if (tok.loose && !LOOSE_SLOTS.has(slot)) return false;
+    if (slot[0] === "?") return !tok.derived && fits(slot.slice(1), tok.src, lw);
     // General terms ("Microtransactions") only go where the phrase is made for them
     if (tok.meta) {
       const kind = metaKinds.get(tok.w);
-      if (slot === "secretword") return /^(Boat League|Fishing Secrets)$/.test(tok.src.name);
-      if (slot === "scubaword") return tok.src.name === "Scuba League";
-      if (slot === "bootsword") return /^(Boots|Movement Speed)$/.test(tok.src.name);
-      if (slot === "slashword") return tok.src.name === "Slash Command";
       if (slot === "twinkword") return /^(Twink|Heirloom)$/.test(tok.w);
       if (slot === "minmaxer") return tok.src.name === "Min-Maxing" && !tok.silly;
       return slot === "metaterm" || (slot === "metathing" && ["thing", "bad", "who"].includes(kind)) ||
@@ -122,10 +119,7 @@
       case "goodone": return tok.w.length <= 13 && !tok.loose && !tok.derived && !tok.quote && !isPlural(tok.w) && !MASS.has(lw) && !HEAD_BAD.has(lw) && !!tok.src && (tok.cls === true || (tok.pos === "n" && !/^My[A-Z]/.test(tok.w) && (["class", "unique", "base"].includes(tok.src.cat) || /^(Sword|Bow|Axe|Mace|Staff|Quarterstaff|Wand|Sceptre|Dagger|Claw|Spear|Flail|Crossbow|Shield|Buckler|Quiver|Focus|Helmet|Belt|Ring|Amulet|Jewel|Flask|Charm|Talisman|Trap|Mine|Totem|Minion|Spectre)$/.test(tok.w))));
       case "twinkgear": return !tok.loose && !tok.derived && !tok.silly && !!tok.src && tok.src.cat === "unique" && TWINK_WORDS.has(tok.w);
       case "twinkwho": return tok.cls === true && !tok.silly && tok.w.length <= 11;
-      case "scuba": return !!tok.src && SCUBA_FROM.test(tok.src.name) && !tok.loose;
-      case "bootsbase": return !!tok.src && isBoots(tok.src) && !tok.loose;
-      case "krillson": return !!tok.src && /^(Krillson|Winding Pier)/.test(tok.src.name) && !tok.loose;
-      case "muleword": return !!tok.src && tok.src.name === "Mule" && !tok.derived && !tok.loose;
+      case "fitting": return !tok.derived && linesFor(tok.src).length > 0;
       case "oldthing": return !tok.loose && !tok.derived && !tok.silly && !!tok.src && (tok.pos === "n" || tok.pos === "p") && ["league", "expansion", "mechanic", "keystone", "skill", "unique"].includes(tok.src.cat) && tok.w.length <= 12;
       case "talehead": return slotAccepts("thehead", tok) || (tok.pos === "n" && !tok.loose && !tok.derived && tok.w.length <= 11 && !HEAD_BAD.has(lw) && !WEAR_FROM.has(tok.src.name) && ["skill", "unique", "keystone", "mechitem", "mechanic", "build"].includes(tok.src.cat));
       case "thehead": return tok.cls === true ||
@@ -179,7 +173,7 @@
       case "realm": return tok.pos === "p" && !Object.prototype.hasOwnProperty.call(PEOPLES, tok.w) && tok.src.cat === "place" && !tok.loose && tok.w.length <= 11 && !/\s/.test(tok.src.name) && !NOT_PLACES.has(lw);
       case "dbl": return !/^(within|inner|outer|beyond|under)$/.test(lw) && !tok.loose && !tok.derived && !tok.silly && tok.w.length >= 3 && tok.w.length <= 8 && !/^The|[a-z][A-Z]/.test(tok.w) && (tok.cls === true || tok.pos === "p" || tok.src.cat === "league" || (tok.pos === "n" && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw))) &&
         (tok.cls === true || ["own", "skill", "mechanic", "boss", "god", "beast", "monster", "league", "place", "unique", "viscera", "currency", "ailment", "concept", "meta"].includes(tok.src.cat)) && !(tok.cls === true && tok.w.length < 4);
-      case "saga": return SAGA_OF.has(lw) && !tok.loose && !tok.derived && (tok.cls === true || ["boss", "beast", "league", "mechanic", "place", "monster"].includes(tok.src.cat)) && !(lw === "viper" && tok.src.cat !== "monster");
+      case "saga": return !tok.loose && !tok.derived && tok.pos !== "a" && (tok.cls === true || ["boss", "beast", "league", "mechanic", "place", "monster"].includes(tok.src.cat)) && !(lw === "viper" && tok.src.cat !== "monster") && sagaOf(tok).length > 0;
       case "mainmech": return MAIN_OF.has(lw) && ["league", "mechanic", "place"].includes(tok.src.cat) && !tok.loose && !/\s/.test(tok.src.name.trim());
       case "bossname": return tok.w.length <= 12 && tok.cls !== true && (slotAccepts("person", tok) || slotAccepts("killtarget", tok));
       case "memewho": return tok.cls === true || (tok.w.length <= 10 && slotAccepts("person", tok));
