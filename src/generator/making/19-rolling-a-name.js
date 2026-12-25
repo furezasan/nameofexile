@@ -29,6 +29,7 @@
       const mineToo = itemTurn && wants.find(w => w.cls);      // the item by its mods or its text: the class has to be seen in the name, not only be the one who says it
       const n = opts.locks && opts.locks.length ? 1 : tone === "epic" ? 4 : mineToo || tone === "mixed" && (opts.chips || []).length ? 2 : 1;      // how many good ones to choose from
       const most = wants.length ? 70 : n, t0 = performance.now(), owns = (opts.chips || []).filter(id => (byId.get(id) || {}).cat === "own");
+      kinTurn = Math.random();
       let best = null, top = -99, reach = -1, good = 0;
       for (let k = 0; k < most; k++) {
         // More picks than a name can hold: most goes are with the first few only
@@ -48,18 +49,27 @@
     // Half the time and more a league is told by what is in it and what that is tied to (TangmazuRush, SimulacrumFarmer): see 09-relatives.js
     // So is a mechanic, a place, a quest or an idea with much on its page, a little less, the more it has the more often: Skill Tree by its passives, Scarab by the scarabs, Fire by what burns. Beside another pick it is there by its own word
     const LEAGUE_KIN = 0.65, HELD_KIN = 0.5;
+    // Somebody or something with a name of its own: about a third of the time with whom or what it is tied to, and then mostly by its own name as well (Kitava and Utula). A skill less, or its supports would crowd out what is said of it. Not with what it merely is, such as a Belt
+    let kinTurn = 1;      // settled once for a name, not for each go at it: the better of two goes would be one with a neighbour too often
+    const NAMED_KIN = 0.36, SKILL_KIN = 0.25, NAMED_STAYS = 0.8, NAMED = new Set(["god", "boss", "monster", "beast", "faction", "unique", "skill", "support", "base", "currency", "mechitem", "card", "socket", "viscera", "keystone", "notable", "writing"]), BLAND = new Set(["theme", "general", "ours", "tagged", "listed", "mod", "changes", "looks", "carry", "same"]);
     const WAY_ONLY = new Set(["class", "mtx", "meta", "build", "expansion"]);
     function byItsKin(opts) {
-      const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && (e.cat === "league" || (e.cat === "mechanic" || e.cat === "concept" || e.cat === "place" || e.cat === "quest" || e.cat === "meta") && opts.chips.length < 2)), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
-      const game = opts.game === "2" ? "2" : "1", near = e.cat === "league" ? 3 : e.cat === "concept" ? 3.5 : 2.5, heaps = heapsOf(e, game).filter(h => e.cat === "league" || (h.l[0].d < near || e.cat === "concept" && h.l[0].kind !== "theme" && h.l[0].kind !== "general") && h.l[0].x.cat !== "quote" && !WAY_ONLY.has(h.l[0].x.cat)); if (Math.random() > Math.min(e.cat === "league" ? LEAGUE_KIN : HELD_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 || e.cat === "concept" ? h.l.length * (e.cat === "league" ? 0.15 : e.cat === "concept" ? 0.06 : h.l[0].kind === "about" ? (e.cat === "meta" ? 0.2 : 0.08) : 0.025) : h.l[0].kind === "cameWith" ? Math.min(0.2, h.l.length * 0.02) : 0), 0))) return null;
+      const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && (e.cat === "league" || (e.cat === "mechanic" || e.cat === "concept" || e.cat === "place" || e.cat === "quest" || e.cat === "meta" || NAMED.has(e.cat)) && opts.chips.length < 2)), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
+      const game = opts.game === "2" ? "2" : "1";
+      if (NAMED.has(e.cat)) {
+        const heaps = heapsOf(e, game).filter(({ l: [b] }) => b.d <= 3 && !BLAND.has(b.kind) && !(b.kind === "isOf" && b.x.cat !== "concept") && b.x.cat !== "quote" && !WAY_ONLY.has(b.x.cat)); if (kinTurn > Math.min(e.cat === "skill" || e.cat === "support" ? SKILL_KIN : NAMED_KIN, heaps.reduce((n, h) => n + h.l.length * 0.12, 0))) return null;
+        for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps, Math.random() < NAMED_STAYS); if (r) return r; }
+        return null;
+      }
+      const near = e.cat === "league" ? 3 : e.cat === "concept" ? 3.5 : 2.5, heaps = heapsOf(e, game).filter(h => e.cat === "league" || (h.l[0].d < near || e.cat === "concept" && h.l[0].kind !== "theme" && h.l[0].kind !== "general") && h.l[0].x.cat !== "quote" && !WAY_ONLY.has(h.l[0].x.cat)); if (Math.random() > Math.min(e.cat === "league" ? LEAGUE_KIN : HELD_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 || e.cat === "concept" ? h.l.length * (e.cat === "league" ? 0.15 : e.cat === "concept" ? 0.06 : h.l[0].kind === "about" ? (e.cat === "meta" ? 0.2 : 0.08) : 0.025) : h.l[0].kind === "cameWith" ? Math.min(0.2, h.l.length * 0.02) : 0), 0))) return null;
       for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps); if (r) return r; }
       return null;
     }
-    function kinRoll(opts, e, heaps) {
+    function kinRoll(opts, e, heaps, stays) {
       let at = Math.random() * heaps.reduce((n, h) => n + h.w, 0), i = 0; while (i < heaps.length - 1 && (at -= heaps[i].w) > 0) i++;
       const { x, kind, way } = pick(heaps[i].l), from = way.length > 1 && (kind === "story" || kind === "mention" || Math.random() < 0.4) ? way[way.length - 2] : null;      // somebody further off comes with the one they are tied to
       // A meme stays in the name, beside what the joke is on: nobody would guess Golden Door from Izaro alone
-      const via = e.cat === "meta" ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
+      const via = e.cat === "meta" || stays ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, tells: e.id, via: way.map(y => y.id) } : null;
     }
     function generateOnce(opts) {

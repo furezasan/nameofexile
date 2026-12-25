@@ -10,7 +10,7 @@ while (Date.now() - t0 < 24000 || (seen.size < 20 || !picked || Object.values(ki
   const said = r.parts.filter(p => p.source && p.source.cat === "quote");
   if (!said.length) bad.push(r.name + " credits no line");
   for (const p of said) if (!said.some(x => flat(x.source.name).includes(flat(x.word.replace(/The$/, ""))))) bad.push(r.name + " credits " + p.source.name);
-  if (pick && !r.parts.some(p => p.source && p.source.id === pick)) bad.push("no pick in " + r.name);
+  if (pick && r.tells !== pick && !r.parts.some(p => p.source && p.source.id === pick)) bad.push("no pick in " + r.name);
   if (r.name.length > 23 || /(?:AtATime|ForAMoment|IsAll|The)$/.test(r.name)) bad.push(r.name);
   const w = said.length ? said[said.length - 1].word : "";
   kinds[/^(?:Will|Shall|Must|Can|Cant|Cannot|Wont|Never)[A-Z]/.test(w) ? "can" : /^(?:Is|Was|Has)[A-Z]/.test(w) ? "is" : r.name.startsWith(said.length ? said[0].word : " ") ? "call" : "tail"]++;
