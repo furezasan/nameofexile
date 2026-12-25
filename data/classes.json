@@ -1,0 +1,56 @@
+{
+ "classes": {
+  "1": [
+   { "key": "marauder", "name": "Marauder", "asc": ["Juggernaut", "Berserker", "Chieftain"] },
+   { "key": "duelist", "name": "Duelist", "asc": ["Slayer", "Gladiator", "Champion"] },
+   { "key": "ranger", "name": "Ranger", "asc": ["Deadeye", "Warden", "Pathfinder"] },
+   { "key": "shadow", "name": "Shadow", "asc": ["Assassin", "Saboteur", "Trickster"] },
+   { "key": "witch", "name": "Witch", "asc": ["Necromancer", "Elementalist", "Occultist"] },
+   { "key": "templar", "name": "Templar", "asc": ["Inquisitor", "Hierophant", "Guardian"] },
+   { "key": "scion", "name": "Scion", "asc": ["Ascendant"] }
+  ],
+  "2": [
+   { "key": "warrior", "name": "Warrior", "asc": ["Titan", "Warbringer", "Smith of @Kitava"] },
+   { "key": "ranger", "name": "Ranger", "asc": ["Deadeye", "Pathfinder"] },
+   { "key": "huntress", "name": "Huntress", "asc": ["Amazon", "Ritualist"] },
+   { "key": "mercenary", "name": "Mercenary", "asc": ["Witchhunter", "Gemling Legionnaire", "Tactician"] },
+   { "key": "sorceress", "name": "Sorceress", "asc": ["Stormweaver", "Chronomancer", "Disciple of @Varashta"] },
+   { "key": "witch", "name": "Witch", "asc": ["Infernalist", "Blood Mage", "Lich"] },
+   { "key": "monk", "name": "Monk", "asc": ["Invoker", "Acolyte of @Chayula"] },
+   { "key": "druid", "name": "Druid", "asc": ["Oracle", "Shaman"] }
+  ]
+ },
+ "categories": {
+  "skill": "Skill",
+  "unique": "Unique",
+  "viscera": "Viscera",
+  "base": "Item Base",
+  "mechitem": "League Item",
+  "card": "Divination Card",
+  "socket": "Rune & Tattoo",
+  "currency": "Currency",
+  "league": "League",
+  "expansion": "Expansion",
+  "boss": "Boss & NPC",
+  "monster": "Monster",
+  "ailment": "Ailment & Curse",
+  "concept": "Concept",
+  "keystone": "Keystone",
+  "god": "God & Pantheon",
+  "place": "Place",
+  "quest": "Quest",
+  "class": "Class",
+  "mechanic": "Mechanic",
+  "beast": "Beast",
+  "meta": "Game Term",
+  "build": "Build",
+  "own": "Your word",
+  "prefix": "Item Prefix",
+  "suffix": "Item Suffix",
+  "mtx": "MTX Set",
+  "quote": "Quote",
+  "support": "Support Gem",
+  "notable": "Passive",
+  "writing": "Letter & Journal"
+ }
+}

@@ -15,7 +15,7 @@ const TAGGED = [["essence", "Essence"], ["scarab", "Scarab"], ["catalyst", "Cata
 const MAKERS = { ezomyte_basetype: "Ezomyte", maraketh_basetype: "Maraketh", karui_basetype: "Karui", vaal_basetype: "Vaal", oriath_basetype: "Oriath", maraketh: "Maraketh" }, TERRAIN = ["urban", "dungeon", "temple", "cave", "swamp", "forest", "mountain", "beach"];
 const STATS = [["strength", "Strength", "str"], ["dexterity", "Dexterity", "dex"], ["intelligence", "Intelligence", "int"]], camel = s => s.replace(/([a-z])([A-Z])/g, "$1 $2");
 const CATEGORY = ["Beast", "Undead", "Demon", "Construct", "Humanoid", "Eldritch"];
-// Which body a monster has (tools/bodies.txt), by the tags the game gives it, or by its family among the game's files. Only sorts that a pair of eyes would tell apart
+// Which body a monster has (data/bodies.txt), by the tags the game gives it, or by its family among the game's files. Only sorts that a pair of eyes would tell apart
 const BODY_TAGS = [["crab", "crustacean_beast"], ["spider", "spider"], ["squid", /Squid/], ["scorpion", /Scorpion/], ["bat", /MineBat/], ["rhoa", /Rhoas?$/], ["snake", /^Snake/], ["worm", /Worm$/], ["ape", "primate_beast"], ["bear", "ursine_beast"], ["cat", "feline_beast"], ["wolf", "canine_beast"], ["rat", "rodent_beast"], ["bird", "avian_beast"], ["frog", "amphibian_beast"], ["goat", "goatman"], ["reptile", "reptile_beast"],
   ["insect", "insect"], ["insect", "insect_blood"], ["ghost", "ghost"], ["ghost", "ghost_armour"], ["skeleton", "skeleton"], ["skeleton", "bones"], ["corpse", "zombie"], ["demon", "beyond_demon"], ["demon", "demon"], ["stone", "stone_construct"], ["stone", "golem"], ["stone", "stone_armour"], ["machine", "construct"], ["eldritch", "eldritch"], ["corpse", "undead"], ["human", "human"]];
 // The second game's families say it more plainly than its tags
@@ -162,10 +162,10 @@ export function buildFacts() {
     const b = T.bodyOf(n.name, n.kind), k = b && (b.kind === "own" ? b.like : b.kind); if (k && T.bodyOf(n.name, "monster")) only(n, "body", k, "ours");
     const body = bodyIs.get([n.kind, n.name, n.game].join("|")); if (body && !(n.kind === "god")) only(n, "creature", byBody.get(body), "ours");
   }
-  // Memes and players' own words (tools/memes.txt): nobody but the players tells where they come from
+  // Memes and players' own words (data/memes.txt): nobody but the players tells where they come from
   {
     const terms = new Map(); for (const n of names) if (n.kind === "meta") terms.set(n.name, [...(terms.get(n.name) || []), n]);
-    let sort = "", from = ""; for (const l of readFileSync(new URL("memes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+    let sort = "", from = ""; for (const l of readFileSync(new URL("../data/memes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
       if (!l || l[0] === "#") continue; if (l[0] === "[") { [sort, from] = l.slice(1, -1).split(" | "); continue; }
       const [name, ...more] = l.split(" | "), said = k => (more.find(x => x.startsWith(k + ": ")) || "").slice(k.length + 2), seen = said("knowyourmeme"), source = from === "The Game" ? "game" : seen ? "knowyourmeme" : "players"; if (!terms.has(name)) throw new Error(`memes.txt: no player term is called ${name}`);
       for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); for (const w of said("about").split("; ")) fact(n, "about", w, "players"); only(n, "means", said("means"), "players"); if (said("beside")) { const w = said("beside"); if (!terms.has(w)) throw new Error(`memes.txt: no player term is called ${w}`); fact(n, "beside", w, "players"); } if (said("said")) only(n, "said", said("said"), "players"); }
@@ -177,7 +177,7 @@ export function buildFacts() {
   for (const n of names) { const m = VERSION.exec(n.name), l = m && factsAt.get([n.kind, m[2], n.game].join("|")); if (!l) continue; const own = new Set((factsAt.get([n.kind, n.name, n.game].join("|")) || []).map(r => r.field)); fact(n, "version", m[1]); for (const r of l) if (r.field !== "since" && !own.has(r.field)) fact(n, r.field, r.value, r.source); }
   put(db, "fact", rows);
   // What a fact brings up in names
-  const saying = []; { let field = ""; for (const l of readFileSync(new URL("fact-words.txt", import.meta.url), "utf8").split(/\r?\n/)) { if (!l || l[0] === "#") continue; if (l[0] === "[") { field = l.slice(1, -1); continue; } const [value, r] = l.split(" = "), [things, who] = r.split(" | "); if (!rows.some(x => x.field === field && x.value === value)) throw new Error(`fact-words.txt: nothing is [${field}] ${value}`); if (/^[@#]/.test(things) && !(things[0] === "@" ? T.WORDS[things.slice(1)] : T.conceptWords(things.slice(1)))) throw new Error("fact-words.txt: no such theme or idea: " + things); saying.push({ field, value, things, who: who || null }); } }
+  const saying = []; { let field = ""; for (const l of readFileSync(new URL("../data/fact-words.txt", import.meta.url), "utf8").split(/\r?\n/)) { if (!l || l[0] === "#") continue; if (l[0] === "[") { field = l.slice(1, -1); continue; } const [value, r] = l.split(" = "), [things, who] = r.split(" | "); if (!rows.some(x => x.field === field && x.value === value)) throw new Error(`fact-words.txt: nothing is [${field}] ${value}`); if (/^[@#]/.test(things) && !(things[0] === "@" ? T.WORDS[things.slice(1)] : T.conceptWords(things.slice(1)))) throw new Error("fact-words.txt: no such theme or idea: " + things); saying.push({ field, value, things, who: who || null }); } }
   put(db, "fact_word", saying);
   const with1 = new Set(rows.map(r => r.kind + "|" + r.name + "|" + r.game)), per = {}; for (const n of names) { const p = per[n.kind] ||= [0, 0]; p[1]++; if (with1.has(n.kind + "|" + n.name + "|" + n.game)) p[0]++; }
   console.log({ facts: rows.length, fromWiki: rows.filter(r => r.source === "wiki").length, namesWithFacts: with1.size }); if (process.argv.includes("--gaps")) console.log(Object.entries(per).map(([k, [a, b]]) => `${k} ${a}/${b}`).join(", "));

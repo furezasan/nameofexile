@@ -1,6 +1,6 @@
 // Makes graph/data.js, what the name graph shows: names, how they are joined, and the game's own line for it.
 // Run: node tools/build-graph.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
-// Ties between people come from tools/lore-ties.tsv, each read against its line; who is in which town from tools/town-folk.tsv. The rest comes from the game's data.
+// Ties between people come from data/lore-ties.tsv, each read against its line; who is in which town from data/town-folk.tsv. The rest comes from the game's data.
 import { readTree2 } from "./ggg-tree.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -100,7 +100,7 @@ const READS = {
   guardian: ["watched over", "was watched over by"], betrayer: ["betrayed", "was betrayed by"], defector: ["defected from", "was abandoned by"], devotee: ["worships", "is worshipped by"], follower: ["follows", "is followed by"], victim: ["was brought down by", "brought down"], founder: ["founded", "was founded by"], leader: ["leads", "is led by"], officer: ["was an officer of", "had as an officer"], member: ["is a member of", "counts among its own"],
   recruiter: ["recruited", "was recruited by"], destroyer: ["laid waste to", "was laid waste by"], champion: ["is the champion of", "is championed by"], captain: ["is the captain of", "is captained by"], steed: ["was the steed of", "rode"], foundling: ["was raised by", "raised"], thief: ["stole from", "was robbed by"], hire: ["works jobs for", "hires"], contractor: ["is contracted by", "contracted"], savior: ["saved", "was saved by"], pet: ["is the pet of", "is the owner of"], became: ["became", "was once"], heart: ["is the heart of", "has for a heart"], reader: ["has read up on", "was read up on by"], infected: ["was infected by", "infected"], benefactor: ["left a home to", "was left a home by"], claimant: ["claims", "is claimed by"], tempter: ["made an offer to", "had an offer from"], ascends: ["can become", "is a new form of"], risen: ["can become", "is a title for"], "claimed as a son": ["is claimed as a son by", "claims as a son"],
 };
-for (const row of readFileSync(new URL("lore-ties.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+for (const row of readFileSync(new URL("../data/lore-ties.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
   const [a, how, b, game, , by, text, mark] = row.split("\t"), r = how === "speaks of" ? ["speaks of", "is spoken of by"] : SAME[how] ? [SAME[how], SAME[how]] : READS[how];
   if (!r) throw new Error("No wording for: " + how);
@@ -175,7 +175,7 @@ for (const g of ["1", "2"]) {
     const had = says.get(n) || []; says.set(n, had); if (q.says && !n.lines.includes(q.says)) { n.lines.push(q.says); had.push([at, q.says, g]); } else if (!had.length) had.push([at, "", g]);
   }
 }
-for (const row of readFileSync(new URL("town-folk.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+for (const row of readFileSync(new URL("../data/town-folk.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
   const [town, g, folk] = row.split("\t"); for (const w of folk.split(", ")) link(person(w, "b"), area(town, g), MEET, "is found in", "is where you meet", g);
 }
@@ -229,7 +229,7 @@ for (const g of ["1", "2"]) {
   const homes = new Map(); for (const [id, name] of ids) { const l = (AREAS[g].find(([re]) => new RegExp("^(" + re + ")").test(id)) || [])[1] || (/Hideout/.test(id) ? null : ""); if (l === null) continue; if (!homes.has(name)) homes.set(name, new Set()); homes.get(name).add(l); }
   for (const [name, l] of homes) if (l.size === 1 && ![...l].includes("")) { const n = exact(name, ["place"]); if (n) link(n, league([...l][0]), IN, "is part of", "is where you find", g); }
 }
-for (const row of readFileSync(new URL("league-things.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
+for (const row of readFileSync(new URL("../data/league-things.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
   const [name, g, listed, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster", "beast", "class"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place", "base", "viscera", "skill", "quest"], to = exact(name, ["league"]);
   if (!to) throw new Error("no league " + name);
@@ -499,14 +499,14 @@ const WORKS = 27;
   source = "wiki"; console.log("from the wikis", wikiTies({ find, link: join, tied, KNOWN, IN, DROP: 3, USED, WORKS })); source = "game";
 }
 
-/* Concepts (tools/concepts.txt): fishing, which is part of nothing, fish, which are part of it and of water. A name joins by its own words, an item by its text, somebody by what they keep talking about */
+/* Concepts (data/concepts.txt): fishing, which is part of nothing, fish, which are part of it and of water. A name joins by its own words, an item by its text, somebody by what they keep talking about */
 const GENERAL = 26, general = [];
 {
   const NOT = new Set(["quote", "concept", "meta", "build", "own", "prefix", "suffix", "mtx", "stat", "class", "league", "expansion"]), rxOf = s => new RegExp("(?<![A-Za-z'])(?:" + s.trim().split(/\s+/).map(w => w.replace(/-/g, "[ -]").replace(/m\?n/g, "m[ae]n").replace(/\*/g, "[a-z]*")).join("|") + ")(?![a-z])", "i");
   const talkOf = new Map(); for (const v of ["1", "2"]) for (const x of [...JSON.parse(readFileSync(new URL("raw/repoe" + v + "-npc.json", import.meta.url), "utf8")), ...copied(v)]) for (const w of x.npcs) { if (!talkOf.has(w)) talkOf.set(w, new Set()); talkOf.get(w).add(x.text); }
   const speakers = [...talkOf].map(([w, l]) => [who(w), [...l]]).filter(([n, l]) => n && isPerson(n) && l.length > 3), all = entries.filter(e => !NOT.has(e.cat) && !/^(Runeforged|Runemastered|Synthesised|Foulborn) /.test(e.name) && !e.hidden), pairs = new Set(links.flatMap(l => [l.a.name + "|" + l.b.name, l.b.name + "|" + l.a.name])), nodeAt = new Map(nodes.map(n => [(n.was || n.cat) + "|" + n.name, n]));
   const nodeOf = e => { const k = e.cat + "|" + e.name; let n = exact(e.name, ["faction"]) || nodeAt.get(k); if (!n) { n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); nodeAt.set(k, n); call(n.name, n); } return n; };
-  const rows = readFileSync(new URL("concepts.txt", import.meta.url), "utf8").split(/\r?\n/).filter(r => r && r[0] !== "#").map(row => { const [head, inName, inText, related] = row.split("|").map(s => s.trim()), [, name, kind, parts] = /^([^=<]+?)(?: = (\w+))?(?: < (.+))?$/.exec(head); return { name, kind, of: parts ? parts.split(", ") : [], inName, inText: inText === undefined && kind ? "" : inText || inName, related: related || kind && (window.NOE_THEMES.LAIRS[kind] || []).join(" ") || "", joined: new Map() }; });
+  const rows = readFileSync(new URL("../data/concepts.txt", import.meta.url), "utf8").split(/\r?\n/).filter(r => r && r[0] !== "#").map(row => { const [head, inName, inText, related] = row.split("|").map(s => s.trim()), [, name, kind, parts] = /^([^=<]+?)(?: = (\w+))?(?: < (.+))?$/.exec(head); return { name, kind, of: parts ? parts.split(", ") : [], inName, inText: inText === undefined && kind ? "" : inText || inName, related: related || kind && (window.NOE_THEMES.LAIRS[kind] || []).join(" ") || "", joined: new Map() }; });
   const CREATURE = new Set(["monster", "beast", "boss", "god"]), sortOf = new Map(all.filter(e => CREATURE.has(e.cat)).map(e => { const b = window.NOE_THEMES.bodyOf(e.name, e.cat); return [e, b && (b.kind === "own" ? b.like : b.kind)]; }));
   const start = links.length; source = "ours";
   for (const c of rows) {
@@ -538,7 +538,7 @@ const GENERAL = 26, general = [];
    which have their own, looser ideas. A wiki's text only counts for a name the game files have none for */
 const ABOUT = 28, STAT = 29;
 {
-  const db = openDb(), own = new Set(["ideas.txt", "traits.txt"].flatMap(f => [...readFileSync(new URL(f, import.meta.url), "utf8").matchAll(/(?:^| = )\+([^=|\n]+?) [=|]/gm)].map(m => m[1])));
+  const db = openDb(), own = new Set(["ideas.txt", "traits.txt"].flatMap(f => [...readFileSync(new URL("../data/" + f, import.meta.url), "utf8").matchAll(/(?:^| = )\+([^=|\n]+?) [=|]/gm)].map(m => m[1])));
   const at = new Map(), keep = n => { const k = n.name.toLowerCase(); if (!at.has(k)) at.set(k, []); at.get(k).push(n); }, here = (x, g) => x.game === g || x.game === "b"; nodes.forEach(keep);
   const lists = new Map(); for (const e of entries) if (!e.hidden && e.cat !== "quote") lists.set(e.name.toLowerCase(), [...(lists.get(e.name.toLowerCase()) || []), e]);
   const get = (name, cats, g) => {
@@ -564,7 +564,7 @@ const ABOUT = 28, STAT = 29;
   db.close(); console.log("about", made, missed.size ? "no page for " + [...missed].join(", ") : "");
 }
 
-/* The broad ideas (tools/broad-ideas.txt): fire, luck, war. Those the lists have as a concept get a page as one, the others are on their ailment's, stat's or mechanic's page.
+/* The broad ideas (data/broad-ideas.txt): fire, luck, war. Those the lists have as a concept get a page as one, the others are on their ailment's, stat's or mechanic's page.
    An idea named in another's words is close to it, or stands against it; the words with no page of their own are shown as they are */
 const CLOSE = 30, AGAINST = 31, ideaWords = new Map();
 {
@@ -599,7 +599,7 @@ for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "bos
 // First the names that are joined to something: those are on the page from the start. Then every other name in our data, so that nothing from the game is missing from the search
 const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].map(n => n.name.toLowerCase()));
 const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOOSE = new Set(["mechanic", "ailment", "mechitem", "socket", "expansion", "viscera"]), others = new Map();
-// The memes among the players' own words have a page (tools/memes.txt), as they are: no dot, and no ties but what the joke is on
+// The memes among the players' own words have a page (data/memes.txt), as they are: no dot, and no ties but what the joke is on
 const memes = (() => { const db = openDb(), l = db.prepare("SELECT DISTINCT name, value FROM fact WHERE kind = 'meta' AND field = 'sort' AND value IN ('Meme', 'Player Habit')").all(), said = db.prepare("SELECT name, value FROM fact WHERE kind = 'meta' AND field = 'said'").all(); db.close(); return new Map(l.map(r => [r.name, { sort: r.value, said: (said.find(x => x.name === r.name) || {}).value }])); })(), noPage = n => OURS_NOT_GAME.has(n.cat) && !(n.cat === "meta" && memes.has(n.name)), pageAs = n => (n.cat === "meta" && memes.get(n.name).sort === "Player Habit" ? { ...n, cat: "habit", was: "meta" } : n);      // Stalling is no joke, but what players do
 const tiedAs = new Map([...tied].map(n => [n.cat + "|" + n.name, n]));      // Momentum is a gem of both games, though only one of them ties it to something
 for (const e of entries) { const n = tiedAs.get(e.cat + "|" + e.name); if (n && n.game !== e.game) n.game = "b"; }

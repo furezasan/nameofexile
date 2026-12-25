@@ -1,5 +1,5 @@
 # What a broad idea brings up, so that asking for water also gives tides, rivers and a ferryman. The first five of a row come up more often.
-# These are looser than tools/concepts.txt, where the graph reads what has to do with what. The sayings and jokes for each are NOE_SAYINGS in js/data.js.
+# These are looser than data/concepts.txt, where the graph reads what has to do with what. The sayings and jokes for each are NOE_SAYINGS in js/data.js.
 # tools/build-words.mjs puts these in the database and in js/words.js
 #   idea (its page on the graph, if that has another name) = other words for it | who does it or deals in it | what stands against it
 

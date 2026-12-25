@@ -32,19 +32,24 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 
 | Path | What it is |
 |---|---|
-| `js/data.js` | Words written by hand: items, bosses, leagues, player terms. The format is explained at the top |
+| `data/` | **Everything written by hand, for the names and the graph alike.** Change it here and run the build scripts; the rows below say what each file is |
+| `data/names.txt` | Names written by hand: people, places, leagues, player terms. The format is explained at the top |
+| `data/item-people.txt`, `data/class-reactions.txt` | Who an item's text is about, and what each class says of a boss |
+| `data/jokes.txt`, `data/sayings.txt`, `data/taunts.txt` | Jokes made for one name, how broad ideas talk, and what the Raven taunts you about |
+| `data/name-kinds.txt`, `data/boss-keys.txt`, `data/classes.json` | What a name is where its list says too little, what opens the way to a boss, and the classes |
+| `js/data.js` | Made from those by `tools/build-hand.mjs`, so don't edit it by hand |
 | `js/themes.js` | Themes, related words and creatures |
-| `tools/stand-ins.txt`, `tools/short-forms.txt`, `tools/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
-| `tools/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `js/data.js` |
-| `tools/people.txt`, `tools/class-lore.txt`, `tools/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
-| `tools/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
+| `data/stand-ins.txt`, `data/short-forms.txt`, `data/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
+| `data/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `data/sayings.txt` |
+| `data/people.txt`, `data/class-lore.txt`, `data/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
+| `data/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
 | `tools/fetch-creatures.mjs` | Looks up creatures the game files leave without a type, each once, for `tools/build-facts.mjs` |
-| `tools/memes.txt` | Which of the players' own words are memes, and where they come from |
-| `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
-| `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
-| `tools/lore-ties.tsv`, `tools/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
-| `tools/town-folk.tsv`, `tools/league-things.tsv` | Who is in which town and what belongs to which league, with a mark for what was checked. `tools/check-lists.mjs` marks new ones and lists the rest |
-| `tools/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
+| `data/memes.txt` | Which of the players' own words are memes, and where they come from |
+| `data/traits.txt`, `data/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
+| `data/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
+| `data/lore-ties.tsv`, `data/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
+| `data/town-folk.tsv`, `data/league-things.tsv` | Who is in which town and what belongs to which league, with a mark for what was checked. `tools/check-lists.mjs` marks new ones and lists the rest |
+| `data/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
 | `tools/read-wiki.mjs`, `tools/wiki-speech.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, add the in-game dialogue that only they have a copy of, and join names by the facts in them |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
@@ -52,10 +57,10 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
-| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv`, `tools/league-things.tsv` and the game's text |
+| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `data/lore-ties.tsv`, `data/town-folk.tsv`, `data/league-things.tsv` and the game's text |
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole, with where its phrases begin and end (`tools/cut-phrases.mjs`). Loaded after the first names. Made by `tools/build-data.mjs` |
-| `tools/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
+| `data/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
 | `lists/` | Ready-made names for other tools, 1,000 for each game and tone: `https://nameofexile.com/lists/poe1-epic.txt`. `lists/index.json` says what there is. Made by `tools/build-lists.mjs` |
 | `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
@@ -69,9 +74,9 @@ The numbered files in `src/generator/` are joined in order into one program, so 
 
 The names and the graph use the same connections, so a new league is added once:
 
-1. Add its name to `js/data.js`, and anything new in it to `tools/data-additions.txt`.
+1. Add its name to `data/names.txt`, and anything new in it to `data/data-additions.txt`.
 2. Run `node tools/league-gaps.mjs 2 "League Name"` (1 for PoE1). It lists what the league's page on PoEDB or PoE2DB has that is still missing here.
-3. Add what belongs to it to `tools/league-things.tsv`, and how its people know each other to `tools/lore-ties.tsv`, with the line from the game that says so.
+3. Add what belongs to it to `data/league-things.tsv`, and how its people know each other to `data/lore-ties.tsv`, with the line from the game that says so.
 4. Run `node tools/read-wiki.mjs` once if you have saved wiki pages to add, then `node tools/build-data.mjs`, `node tools/build-graph.mjs` and then the tests.
 
 How often something turns up in a name depends on how closely it is connected, so there is nothing to rank by hand.

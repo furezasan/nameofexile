@@ -81,7 +81,7 @@ const onlyKind = process.argv[2];
 for (const game of [1, 2]) {
   for (const [kind, q] of Object.entries(QUERIES)) {
     if (onlyKind && kind !== onlyKind) continue;
-    // The PoE2 wiki has no monster data yet; PoE2 bosses stay hand-curated in js/data.js.
+    // The PoE2 wiki has no monster data yet; PoE2 bosses stay hand-curated in data/names.txt.
     if (game === 2 && kind === "boss") continue;
     try {
       const rows = await cargo(game, q);

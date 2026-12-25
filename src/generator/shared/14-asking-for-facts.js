@@ -1,5 +1,5 @@
   /* ---------- what a pattern or a joke can ask of a name ----------
-     "body ape" any ape | "league Heist" Heist itself and what came with it | "about The Monkey" what that meme is about (tools/memes.txt)
+     "body ape" any ape | "league Heist" Heist itself and what came with it | "about The Monkey" what that meme is about (data/memes.txt)
      "sort Boots" | "people Karui" | "name Mule", "name Krillson*" the name itself | "word monkey" the word | "creature" anything alive
      "a, b" both | "a; b" either. A pattern asks with a slot that starts with "?": slots: ["?sort Boots"] */
   const ALIVE = new Set(["monster", "beast", "boss", "god"]), asked = new Map();

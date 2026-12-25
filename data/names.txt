@@ -1,0 +1,2402 @@
+// Names written by hand: what players call things, the people, places and leagues, and names the game's files leave out. tools/build-hand.mjs makes js/data.js from the files in this folder.
+// Format, one entry per line under a "# category" header:
+//   <game> <Display Name> [classkey,classkey] {theme,theme} | stat text
+//   ([classes], {themes} and | stat text are optional; themes are listed in js/themes.js)
+//   game: 1 = Path of Exile, 2 = Path of Exile 2, b = both
+// 
+// Word markers (stripped from the display name):
+//   @Word  proper name (person, god, place)  -> used in "Kaoms...", "...OfSarn"
+//   ^Word  force adjective
+//   -Word  never use this word in names
+//   A+B    shown as "A B" but used as one word "Ab" (Dodge+Roll -> Dodgeroll)
+// Possessives ("Kaom's") are detected as proper names automatically.
+// A form ending in ~ is a joke spelling: searchable, but only used in Silly names.
+// "# meta" and "# build" lines are general player terms: <game> <kind>: <Name> = <Form>, <Form> | also found by
+//   The forms go into names exactly as written; the kind (thing, bad, mode, doing, who, trait, build) picks the
+//   phrases they fit, see META_PHRASES in src/generator/shared/. The text after | is searched too.
+// Short forms, stand-ins for a word and other names to search by are in short-forms.txt, stand-ins.txt and other-names.txt.
+// Everything else is guessed as adjective/noun by the generator.
+
+# skill
+1 Absolution [templar]
+1 Ancestral Warchief [marauder]
+1 Anger [marauder]
+1 Animate Guardian [witch]
+1 Animate Weapon [shadow]
+b Arc [witch,templar,sorceress]
+1 Arctic Armour [ranger,witch]
+1 Armageddon Brand [templar]
+2 Armour Breaker [warrior]
+2 Armour Piercing Rounds [mercenary]
+b Ball Lightning [witch,sorceress]
+1 Bane [witch]
+b Barrage [ranger]
+1 Blade Flurry [duelist]
+1 Blade Vortex [shadow]
+1 Bladefall [shadow]
+1 Bladestorm [duelist]
+2 Blasphemy [witch]
+1 Blight [witch,shadow]
+1 Blink Arrow [ranger]
+1 Blood Rage [marauder,duelist]
+2 Bone Cage [witch]
+b Bone Offering [witch]
+b Boneshatter [marauder,warrior]
+2 Bonestorm [witch]
+1 Caustic Arrow [ranger]
+2 Charged Staff [monk]
+1 Cleave [duelist]
+2 Cluster Grenade [mercenary]
+1 Cobra Lash [shadow]
+1 Cold Snap [witch]
+2 Comet [sorceress]
+b Contagion [witch,shadow]
+1 Corrupting Fever [duelist]
+1 Cremation [witch]
+1 Cyclone [duelist,marauder]
+1 Dark Pact [witch]
+1 Determination [marauder]
+b Detonate Dead [witch]
+1 Discipline [templar]
+1 Divine Ire [templar]
+1 Dominating Blow [duelist]
+1 Double Strike [duelist]
+b Earthquake [marauder,warrior]
+2 Earthshatter [warrior]
+2 Electrocuting Arrow [ranger]
+1 Enduring Cry [marauder]
+2 Escape Shot [ranger]
+b Essence Drain [witch,shadow]
+1 Ethereal Knives [shadow]
+1 Explosive Arrow [ranger]
+2 Explosive Grenade [mercenary]
+2 Explosive Spear [huntress]
+b Exsanguinate [witch]
+1 Eye of Winter [witch]
+2 Falling Thunder [monk]
+2 Fangs of Frost [huntress]
+b Fireball [witch,templar,sorceress]
+b Firestorm [witch,templar,sorceress]
+1 Flame Dash [witch,templar]
+2 Flame Wall [sorceress,witch]
+1 Flameblast [witch]
+2 Flash Grenade [mercenary]
+1 Flesh Offering [witch]
+b Flicker Strike [duelist,monk]
+1 Forbidden Rite [witch]
+2 Fragmentation Rounds [mercenary]
+1 Freezing Pulse [witch]
+2 Freezing Salvo [ranger]
+1 Frost Blades [shadow,ranger]
+b Frost Bomb [witch,sorceress]
+1 Frostblink [witch]
+b Frostbolt [witch,sorceress]
+1 Galvanic Arrow [ranger]
+1 Galvanic Field [witch]
+2 Galvanic Shards [mercenary]
+2 Gas Arrow [ranger]
+2 Gas Grenade [mercenary]
+2 Gathering Storm [monk]
+b Glacial Cascade [witch,sorceress]
+1 Glacial Hammer [marauder]
+1 Grace [ranger,shadow]
+1 Ground Slam [marauder]
+2 Hailstorm Rounds [mercenary]
+2 Hammer of the Gods [warrior]
+1 Hatred [ranger]
+1 Heavy Strike [marauder]
+1 Herald of Agony [ranger]
+b Herald of Ash [marauder,warrior]
+2 Herald of Blood [witch]
+b Herald of Ice [ranger,huntress]
+2 Herald of Plague [ranger]
+1 Herald of Purity [templar]
+b Herald of Thunder [ranger,sorceress,monk]
+b Hexblast [witch,shadow]
+1 Holy Flame Totem [templar]
+1 Hydrosphere [witch]
+1 Ice Crash [marauder]
+b Ice Nova [witch,sorceress]
+b Ice Shot [ranger]
+2 Ice Strike [monk]
+2 Incendiary Shot [mercenary]
+b Incinerate [witch,templar,sorceress]
+1 Infernal Blow [marauder]
+2 Infernal Cry [warrior]
+2 Killing Palm [monk]
+1 Kinetic Blast [ranger,witch]
+1 Lacerate [duelist]
+1 Lancing Steel [duelist]
+b Leap Slam [marauder,duelist,warrior]
+b Lightning Arrow [ranger,huntress]
+b Lightning Conduit [witch,sorceress]
+2 Lightning Rod [ranger]
+2 Lightning Spear [huntress]
+1 Lightning Strike [duelist,templar]
+2 Living Bomb [sorceress]
+1 Malevolence [witch]
+2 Mana Tempest [sorceress]
+1 Mirror Arrow [ranger]
+2 Molten Blast [warrior]
+1 Molten Strike [marauder]
+2 Oil Grenade [mercenary]
+b Orb of Storms [witch,templar,sorceress]
+2 Pain Offering [witch]
+1 Penance Brand [templar]
+2 Perfect Strike [warrior]
+2 Permafrost Bolts [mercenary]
+1 Pestilent Strike [shadow]
+1 Plague Bearer [shadow]
+2 Poisonburst Arrow [ranger]
+1 Poisonous Concoction [shadow]
+1 Power Siphon [shadow]
+1 Pride [duelist]
+2 Primal Strikes [huntress]
+2 Profane Ritual [witch]
+1 Purifying Flame [templar]
+1 Rage Vortex [duelist]
+b Rain of Arrows [ranger]
+1 Raise Spectre [witch]
+b Raise Zombie [witch]
+2 Rake [huntress]
+1 Rallying Cry [marauder]
+2 Rapid Shot [mercenary]
+1 Reap [witch]
+1 Reave [duelist]
+1 Righteous Fire [templar]
+2 Rolling Slam [warrior]
+1 Scorching Ray [witch,templar]
+b Seismic Cry [marauder,warrior]
+1 Shattering Steel [duelist]
+b Shield Charge [marauder,duelist,warrior]
+1 Shield Crush [duelist]
+1 Shrapnel Ballista [ranger]
+1 Siege Ballista [ranger]
+2 Siege Cascade [mercenary]
+2 Skeletal Arsonist [witch]
+2 Skeletal Brute [witch]
+2 Skeletal Sniper [witch]
+1 Smite [templar]
+1 Smoke Mine [shadow]
+2 Snipe [ranger]
+2 Solar Orb [sorceress]
+2 Soul Offering [witch]
+1 Soulrend [witch]
+b Spark [witch,templar,sorceress]
+2 Spearfield [huntress]
+1 Spectral Helix [duelist]
+1 Spectral Throw [duelist]
+1 Spirit Offering [witch]
+1 Split Arrow [ranger]
+1 Splitting Steel [duelist]
+2 Stampede [warrior]
+1 Static Strike [duelist]
+1 Storm Brand [templar]
+2 Storm Lance [huntress]
+2 Storm Wave [monk]
+2 Stormcaller Arrow [ranger]
+1 Summon Carrion Golem [witch]
+1 Summon Holy Relic [templar]
+1 Summon Raging Spirit [witch]
+1 Summon Skeletons [witch]
+b Sunder [marauder,warrior]
+2 Supercharged Slam [warrior]
+1 Tectonic Slam [marauder]
+2 Tempest Bell [monk]
+2 Tempest Flurry [monk]
+1 Temporal Rift [shadow]
+b Tornado Shot [ranger]
+2 Toxic Growth [ranger]
+1 Toxic Rain [ranger]
+2 Twister [huntress]
+2 Unearth [witch]
+1 Vaal Haste [duelist,ranger]
+1 Venom Gyre [shadow]
+1 Viper Strike [shadow]
+1 Vitality [templar]
+1 Volatile Dead [witch]
+2 Volcanic Fissure [warrior]
+1 Vortex [witch]
+2 Whirling Assault [monk]
+1 Whirling Blades [duelist]
+2 Whirlwind Lance [huntress]
+1 Wild Strike [duelist]
+2 Wind Blast [monk]
+1 Winter Orb [witch]
+1 Wintertide Brand [templar]
+1 Withering Step [shadow]
+1 Wrath [templar]
+1 Zealotry [templar]
+
+# unique
+1 @Abyssus [marauder]
+1 Aegis Aurora [templar]
+1 Alpha's Howl
+1 @Andvarius
+1 Asenath's Gentle Touch
+1 Ashes of the Stars
+2 @Astramentis
+1 Atziri's Acuity
+1 Atziri's Disfavour [duelist]
+2 Atziri's Step
+1 Badge of the Brotherhood [shadow]
+1 Belly of the Beast [marauder]
+1 Bino's Kitchen Knife [shadow]
+1 Bisco's Collar
+1 Bloodseeker [ranger]
+2 Bones of @Ullr [ranger]
+1 Bottled Faith [templar]
+1 The Brass Dome [marauder]
+1 Carcass Jack
+1 Cherrubim's Maleficence
+2 Choir of the Storm [sorceress]
+1 Cloak of Defiance
+1 Cospri's Malice [shadow]
+1 Crown of Eyes [witch]
+1 Cyclopean Coil
+2 Darkness Enthroned
+b Death's Harp [ranger]
+1 Devoto's Devotion
+1 Doomfletch [ranger]
+1 Doryani's Catalyst
+1 Dying Sun [ranger]
+1 Emperor's Vigilance [templar]
+1 Forbidden Flame
+1 Forbidden Flesh
+2 Ghostwrithe [witch]
+b Goldrim
+2 Hand of Wisdom and Action [monk]
+b Headhunter [ranger,duelist,huntress]
+1 Hrimnor's Resolve
+1 @Hrimsorrow
+1 Hyrri's Ire [ranger]
+1 @Indigon [witch]
+1 Inpulsa's Broken Heart [witch]
+2 Kalandra's Touch
+b Kaom's Heart [marauder,warrior]
+1 @Kintsugi
+1 Kitava's Thirst
+1 Kongor's Undying Rage [marauder]
+1 Le @Heup of All
+1 Lifesprig [witch]
+1 Lightning Coil
+b Lioneye's Glare [ranger]
+1 Mageblood
+1 @Marohi @Erqi [marauder]
+1 Mind of the Council
+2 Ming's Heart
+b Mirror of Kalandra
+1 @Mjolner [templar]
+2 Morior Invictus [warrior]
+1 Ngamahu's Flame [marauder]
+1 @Nimis
+1 Original Sin
+1 Pillar of the Caged God
+1 Pyre
+1 Queen of the Forest [ranger]
+b Quill Rain [ranger]
+2 Rakiata's Flow [huntress]
+1 Rat's Nest [ranger]
+1 Reach of the Council [ranger]
+2 Sacred Flame [sorceress]
+1 Shaper's Touch
+1 Shavronne's Wrappings [witch,templar]
+1 Shroud of the Lightless [witch]
+1 Sire of Shards
+1 @Skyforth
+1 Soul Taker [duelist]
+1 Starforge [duelist]
+b Tabula Rasa
+1 Taste of Hate
+1 The Covenant [witch]
+1 The Squire [templar]
+1 Thread of Hope
+1 Void Battery [witch]
+1 Voidforge [duelist]
+1 Voltaxic Rift [ranger]
+b Wanderlust
+1 Watcher's Eye
+2 Widowhail [ranger]
+1 Windripper [ranger]
+
+# viscera
+1 Adherent's Crown
+1 @Al-Hezmin's Head
+1 Ancestor's Club
+1 Arachnid Egg Sac
+1 Arachnid Fangs
+1 Arachnid Leg
+1 Aristocrat's Torso
+1 Armoured Leg
+1 Artificial Appendage
+1 Bandit Rogue's Head
+1 Bandit Warrior's Head
+1 Bandit Witch's Head
+1 @Baran's Head
+1 Bat's Wings
+1 Bear Head
+1 Blackened Lungs
+1 Blackguard's Leg
+1 Blazing Skull
+1 Bloodied Arm
+1 Boar Head
+1 Bonestalker's Ribcage
+1 Broken Bust
+1 Brute's Arm
+1 Calcified Leg
+1 Captain's Leg
+1 Carved Haunches
+1 Champion's Banner
+1 Chaos Golem's Core
+1 Charred Leg
+1 Chimera's Head
+1 Chimeral Eye
+1 Chitinous Leg
+1 Coagulated Essence
+1 Cobra Tail
+1 Conjoined Hound Head
+1 Constrictor's Head
+1 Construct's Head
+1 Corrupted Carapace
+1 Coven Queen's Crown
+1 Crescent Blade
+1 Crustacean's Claw
+1 Cutthroat's Head
+1 Defaced Bust
+1 Desert Queen's Crown
+1 Desert Sword
+1 Despot's Fist
+1 Dessicated Head
+1 Devourer's Antenna
+1 Diseased Wing
+1 Distended Stomach
+1 @Drox's Head
+1 Eater of Worlds' Head
+1 Elder's Head
+1 Elemental Essence
+1 Engorged Eye
+1 Enslaver's Head
+1 Eradicator's Head
+1 Flaming Furnace
+1 Flaming Goat Hoof
+1 Flaming Ribbon
+1 Flayed Arm
+1 Flayed Visage
+1 Flesh-fused Lantern
+1 Galvanic Tentacle
+1 Gargantuan Claws
+1 Gelid Fangs
+1 Gemling Torso
+1 General's Head
+1 Ghostly Claw
+1 Gladiator's Heart
+1 Goatman's Horn
+1 Golden Ankh
+1 Golemic Stone
+1 Hag's Head
+1 Hag's Stomach
+1 Hallowed Descry
+1 Heretical Tome
+1 Hollowed Skull
+1 Hydra's Head
+1 Incarnation of Dread's Head
+1 Incarnation of Fear's Head
+1 Incarnation of Neglect's Cube
+1 Infected Leg
+1 Infested Torso
+1 Inquisitor's Claw
+1 Inquisitor's Head
+1 Justicar's Helm
+1 King Crab's Claw
+1 Lion's Claws
+1 Lithic Haunches
+1 Lunar Bow
+1 Mariner's Tricorne
+1 Maven's Orrery
+1 Minotaur's Head
+1 Molten Core
+1 Necromancer's Mask
+1 Nightmarish Book of Depravity
+1 Nightmarish Core of the Unbreakable
+1 Nightmarish Head of @Uhtred
+1 Nightmarish Wings of @Catarina
+1 Nightmarish Wings of @Lycia
+1 Noble's Head
+1 Ornate Torso
+1 Osseous Scythe
+1 Osseous Talon
+1 Overseer's Whip
+1 Phoenix's Head
+1 Pit Fighter's Helm
+1 Poacher's Leg
+1 Pocked Arm
+1 Pocked Leg
+1 Primate Foot
+1 Prosthetic Leg
+1 Purifier's Head
+1 Ravenous Skull
+1 Resplendent Sceptre
+1 Scarecrow's Pitchfork
+1 Scholar's Arm
+1 Scholar's Leg
+1 Scorched Arm
+1 Scorpion Stinger
+1 Scout's Bow
+1 Sea Witch's Tentacle
+1 Searing Exarch's Descry
+1 Severed Rhoa Head
+1 Severed Scythe-hand
+1 Severed Stinger
+1 Shaper's Head
+1 Siren's Tentacle
+1 @Sirus' Head
+1 Skeletal Archer's Arm
+1 Skeletal Beast Leg
+1 Skeletal Tail
+1 Skeletal Warrior's Leg
+1 Skeleton Wheel
+1 Smouldering Leg
+1 Smuggler's Hand
+1 Solar Shield
+1 Soldier's Head
+1 Spectral Hood
+1 Spider Queen's Head
+1 Spiked Carapace
+1 Spined Claws
+1 Stag Head
+1 Statue Leg
+1 Sun-bleached Breastplate
+1 Swordmaster's Blade
+1 Templar Banner
+1 Templar Skull
+1 Terrifying Maw
+1 Thaumaturge's Head
+1 Totemic Visage
+1 Ursine Flesh
+1 Vaal Appendage
+1 @Venarius' Scripture
+1 Vendigo Claws
+1 @Veritania's Head
+1 Voidbearer's Leg
+1 Voltaic Apparatus
+1 Voltaic Skull
+1 Vulture's Gut
+1 Warden's Arm
+1 Witch's Head
+1 Wraith Claws
+# currency
+1 Ancient Orb
+2 Arcanist's Etcher
+b Armourer's Scrap
+2 Artificer's Orb
+1 Awakener's Orb
+b Blacksmith's Whetstone
+1 Blessed Orb
+b Chaos Orb
+1 Chromatic Orb
+b Divine Orb
+1 Eternal Orb
+b Exalted Orb
+b Fracturing Orb
+b Gemcutter's Prism
+b Glassblower's Bauble
+2 Greater Jeweller's Orb
+1 Harbinger's Orb
+b Hinekora's Lock
+1 Jeweller's Orb
+2 Omen of Light
+b Orb of Alchemy
+1 Orb of Alteration
+b Orb of Annulment
+b Orb of Augmentation
+b Orb of Chance
+1 Orb of Dominance
+1 Orb of Fusing
+1 Orb of Horizons
+1 Orb of Regret
+1 Orb of Scouring
+b Orb of Transmutation
+2 Perfect Exalted Orb
+1 Portal Scroll
+b Regal Orb
+1 Sacred Orb
+b Scroll of Wisdom
+2 Simulacrum Splinter
+1 Stacked Deck
+1 Tainted Chaos Orb
+b Vaal Orb
+1 Veiled Chaos Orb
+
+# league
+b Abyss
+1 Affliction
+1 Ambush
+1 Anarchy
+1 Ancestor
+1 Archnemesis
+1 Bestiary
+1 Betrayal
+1 Beyond
+1 Blight
+1 Bloodlines
+b Breach
+1 Crucible
+2 Dawn of the Hunt
+b Delirium
+1 Delve
+1 Domination
+1 Essence
+b Expedition
+2 Fate of the Vaal
+1 Harbinger
+b Hardcore
+1 Harvest
+1 Heist
+1 Incursion
+1 Invasion
+1 Lake of @Kalandra
+1 Legacy
+1 Legion
+1 Mercenaries of @Trarthus
+1 Metamorph
+1 Necropolis
+1 Nemesis
+1 Onslaught
+1 @Perandus
+1 Prophecy
+1 Rampage
+2 Rise of the Abyssal
+b Ritual
+b Ruthless
+1 Sanctum
+1 Scourge
+1 Sentinel
+1 Settlers of @Kalguur
+b Standard
+1 Synthesis
+1 Talisman
+1 Tempest
+1 Torment
+1 Ultimatum
+1 Warbands
+1 Mirage
+1 Keepers of the Flame
+1 -Curse of the Allflame
+1 Covens of @Umbra
+2 Conquerors of @Wraeclast
+2 Runes of @Aldur
+2 Forbidden Rites
+
+# expansion
+1 Ascendancy
+1 Atlas of Worlds
+1 Conquerors of the Atlas
+1 Echoes of the Atlas
+1 Forsaken Masters
+1 Sacrifice of the ^Vaal
+1 Secrets of the Atlas
+1 Siege of the Atlas
+1 The Awakening
+1 The Fall of @Oriath
+2 The -Last of the Druids
+2 The -Third Edict
+1 Trial of the Ancestors
+1 War for the Atlas
+
+# mechitem
+1 Map Device {void} | Atlas
+1 Sign of Purity {holy} | Act 9, Innocence
+1 The Dark Ember {undead} | Act 9, the Beast's core
+1 Trarthan Powder {fire} | Act 9 quest
+1 Basilisk Acid {poison} | Act 9 quest
+1 Storm Blade {lightning,maraketh} | Act 9 quest, Garukhan
+1 Bottled Storm {lightning,maraketh} | Act 9 quest
+1 Sekhema Feather {maraketh} | Act 9 quest
+1 Maraketh Calendar {maraketh,time} | Act 9 quest
+1 Wings of Vastiri {maraketh} | Act 8 quest
+1 Ribbon Spool {lightning} | Act 3 quest
+1 Baleful Gem {poison} | Act 2 quest
+1 Thaumetic Sulphite {fire} | Act 3 quest
+1 Infernal Talc {fire} | Act 3 quest
+1 The Black Crest {pirate,sea} | Weylam Roth's ship
+1 The Merry Gull {sea} | Bestel's wrecked ship
+1 The Fair Marylene {pirate,sea} | Faustus's ship
+1 Astrolabe {void} | Atlas item
+1 Book of Memories {void} | Atlas lore
+1 Bathysphere {sea} | Diving bell, Allflame league
+1 Allflame Lantern {sea,fire} | Breathing underwater, Allflame league
+1 Allflame Capsule {sea,fire} | Sends loot to the surface
+1 Voyage Chart {sea,pirate} | Allflame league
+1 Lantern of Arimor
+1 Dreamer's Flame
+2 Head of the King
+2 An Audience with the King
+2 Sacrificial Dagger
+2 Hiveblood
+2 Energised Crystal
+2 Forgemarks
+2 Bloodmarks
+2 Raven's Reflection
+2 Triskelion Flame
+2 @Juatalotli's Medallion
+2 @Quipolatl's Medallion
+2 @Uromoti's Medallion
+2 @Puhuarte's Medallion
+2 @Hayoxi's Medallion
+2 @Estazunti's Medallion
+2 @Zantipi's Medallion
+2 @Xopec's Medallion
+2 @Azcapa's Medallion
+2 @Atziri's Medallion
+2 @Kulemak's Invitation
+2 Victorious Fate
+2 Cowardly Fate
+2 Divine Vessel
+2 Blood-filled Vessel
+2 Breachlord Sac
+# boss
+b @Kaom {karui,war} | Karui king, Ancestors
+b @Rakiata {karui,sea} | Trial of the Ancestors, Tasalio tribe
+1 @Kiloava {karui,lightning} | Trial of the Ancestors, Valako tribe
+1 @Ikiaho {karui,night} | Trial of the Ancestors, Arohongui tribe
+1 @Ahuana {karui,sun} | Trial of the Ancestors, Ramako tribe
+1 @Kahuturoa {karui,night} | Trial of the Ancestors, Rongokurai tribe
+1 @Maata {karui,nature} | Trial of the Ancestors, Tawhoa tribe
+1 @Akoya {karui,war} | Trial of the Ancestors, Tukohama tribe
+1 @Tawhanuku {karui,spirit} | Trial of the Ancestors, Hinekora tribe
+1 @Thane @Jorgin {ezomyte,beast} | Immortal Syndicate
+1 @Nashta {hunt} | Heist crew, scout
+1 The Faun {beast} | Abberath's child
+1 @Cressie {pirate,beast} | Velka's beast, Allflame league
+b @Kulemak {undead} | Abyss, Lichborn
+b @Ixchel {vaal,trial} | The Trialmaster's old name
+2 @Zolin {vaal,blood} | Blood priest
+2 @Zelina {vaal,blood} | Blood priestess
+2 @Oswald {vaal} | Relic hunter in Utzaal
+2 @Benedictus {templar} | Act 4
+2 @Cedrus {ezomyte} | Ogham
+2 @Odyg {ezomyte} | Ogham watch
+1 @Valerie, the Corsair {pirate,sea} | Captain of The Sovereign, Allflame league
+1 @Vesper {spirit,sea,fire} | Spirit bound to The Sovereign, Allflame league
+1 @Tagg {pirate,sea} | Valerie's companion, Allflame league
+1 @Velka, the Tide Witch {pirate,sea} | Brinerot boss, Allflame league
+1 Captainsbane {pirate,sea} | Allflame league boss
+1 Filthscrabble {sea,poison} | Allflame league boss
+b @Prospero {wealth,eternal} | Household god of the Perandus, lord of the Underworld
+b @Veruso {eternal,war} | Founder of the Eternal Empire
+b Gaius @Sentari {eternal,war} | Commander the Ezomytes rose against
+1 @Enoch {exile} | Huck's friend
+b @Lazhwar {eternal} | Thaumaturgist undone by Malachai
+1 @Lorenzi {eternal} | Friend of Victario
+1 @Chiara {eternal} | Wife of Veruso
+b @Tetzlapokal {vaal,royal} | Vaal queen, devotee of Arakaali
+b @Kamasa {vaal,wealth} | Vaal god of wealth
+1 @Silk {azmeri,hunt} | Azmeri hunter who meant to wed Arakaali
+1 @Lussi {pirate,sea} | Weylam's sister, leader of the Brinerot
+1 @Meredith {pirate,sea} | Weylam's wife
+1 @Kishara {pirate,vaal} | Captain hunted by Atziri
+1 @Alva @Valai
+1 @Jun @Ortoi
+1 @Einhar @Frey
+1 @Eagon @Caeserius {void} | Atlas, Secrets of the Atlas, says he is Zana's brother
+1 @Cavas {void} | Atlas, Synthesis, memories
+1 Order of the Djinn {void} | Atlas lore
+1 @Lucan @Octavius {corpse} | Metamorph lore, Tane's master
+1 @Raulf | Kingsmarch, recruiter
+1 @Sonja | Kingsmarch, farmer
+1 General @Marceus @Lioneye {eternal} | Legion general
+1 @Hyrri @Ngamaku {karui} | Legion general
+1 Cardinal @Sanctus @Vox {templar} | Legion general
+1 Guardian of the Hydra {void,sea} | Shaper Guardian
+1 Guardian of the Chimera {void,beast} | Shaper Guardian
+1 Guardian of the Minotaur {void,beast} | Shaper Guardian
+1 Guardian of the Phoenix {void,fire} | Shaper Guardian
+1 The Envoy {void} | Servant of the Maven
+1 The Tangle {void} | The Eater of Worlds serves it
+1 The Cleansing Fire {void,fire} | The Searing Exarch serves it
+1 The Decay {void,undead} | The Elder serves it
+2 @Orbala {maraketh,war} | Queen of the Wind
+2 @Ekbab {maraketh,beast,war} | Orbala's mastodon war-steed
+2 @Solerai {maraketh,sun} | Twin of Lundara
+2 @Lundara {maraketh,night} | Twin of Solerai
+2 @Khatal {maraketh,sacrifice} | Djinn who gave himself for his akhara
+2 @Kanu {karui,sea} | Betrayed Makoru
+2 @Rhodri {kalguur,sea} | Makoru's mentor and first mate
+2 @Apus {azmeri} | Servi's grandchild
+2 @Lythara {azmeri,cold} | Betrayed her own tribe
+2 @Delwyn {azmeri,hunt} | Azmeri hunter
+1 @Whakano
+1 @Xesht-Ula, the Open Hand
+1 The Crawler
+1 @Burtok, Conjurer of Bones
+1 Colossal Bonestalker
+1 The Undertaker's Apprentice
+1 Warden of the Maji
+1 Warlock of the Mists
+1 Wildwood Primalist
+1 Primal Huntress
+1 Breaker of Oaths
+1 Warden of Eaves
+1 Demonic Evocator
+2 Queen in the Mists
+2 @Medved, the Fallen Seer
+2 @Uhtred, the Stardrinker
+2 @Styrn, Fallen Knight of Aldur
+2 @Tasgul, Swallower of Light
+2 @Vandroth, Blackblooded Enslaver
+2 @Igrulog, the Incubator Queen
+2 Royal Colossus
+2 @Rattlecage, the Earthbreaker
+2 @Hadi of the Flaming River
+2 @Rafiq of the Frozen Spring
+2 @Althea
+2 @Vandros
+2 @Castrian
+2 @Komaki
+2 @Eldra, Warlord of Rathmire
+2 @Rithva, Warlord of Lazarin
+2 @Sevira, Sovereign of Silas
+2 Atziri, the Fell Serpent
+2 @Ailith, First of the Keepers
+2 @Tangmazu, the Raven Trickster
+2 @Elder Madox
+2 @Jado
+1 @Ahuana, Architect of Ceremonies
+b @Atmohua, Architect of Iron
+b @Azcapa, Architect of the Guild
+b @Cholotl, Architect of the War
+b @Citaqualotl, Architect of the Swarm
+b @Estazunti, Architect of the Vault
+b @Guatelitzi, Architect of Flesh
+b @Hayoxi, Architect of Destruction
+b @Jiquani, Architect of Industry
+1 @Juatalotli, Architect of the Hoard
+1 @Matatl, Architect of Fortifications
+b @Paquate, Architect of Corruption
+b @Puhuarte, Architect of the Forge
+b @Quipolatl, Architect of the Nexus
+b @Tacati, Architect of Toxins
+b @Ticaba, Architect of the Arena
+b @Topotante, Architect of Storms
+b @Uromoti, Architect of Expansion
+b @Xopec, Architect of Power
+b @Zalatl, Architect of Thaumaturgy
+1 @Zilquapa, Architect of the Breach
+2 @Xipocado, Royal Architect
+1 The Vaal Omnitect
+b @Dannig
+1 @Faustus
+1 @Valdo
+2 @Ailith
+2 @Varric
+2 The Hooded One
+2 @Farrow
+2 @Finn
+2 @Aoife {azmeri} | The Druid's lost love
+2 @Leitis
+2 @Servi
+1 @Helena
+1 @Lani
+1 @Nessa
+1 @Tarkleigh
+1 @Bestel
+1 @Greust
+1 @Yeena
+1 @Eramir
+1 @Clarissa
+1 @Hargan
+1 @Grigor
+1 @Maramoa
+1 @Petarus
+1 @Vanja
+1 @Tasuni
+1 @Oyun
+b Lady @Dialla
+1 @Kira
+1 @Irasha
+1 @Lilly Roth
+1 @Weylam Roth
+1 @Bannon
+1 @Divinia
+2 @Hilda
+2 @Risu
+2 @Zarka
+2 @Asala
+2 @Shambrin
+1 @Karst
+1 @Tibbs
+1 @Tullina
+1 @Nenet
+1 @Vinderi
+1 @Gianna
+1 @Isla
+1 @Niles
+1 @Huck
+1 @Kurai
+1 @Vorici, Silent Brother
+1 @Tora, the Culler
+1 @Haku, Warmaster
+1 @Elreon, Light's Judge
+1 @Vagan, Victory's Herald
+1 @Leo, Wolf of the Pits
+1 @Aisling
+1 @Cameria the Coldblooded
+1 @Janus @Perandus
+1 @Korell @Goya
+1 @Riker @Maloney
+1 @Guff "Tiny" Grenn
+1 @Rin @Yuushu
+b @Cadiro @Perandus
+1 Undertaker @Arimor
+1 @Johan, the King's Hand
+1 @Zana, the Originator
+1 Commander @Kirac
+1 @Belcer, the Pirate Lord
+1 @Nassar, Lion of the Seas
+1 @Thraxia
+1 Enticer of Rot
+1 @Armala, the Widow
+1 Forest of Flames
+1 The Infernal King
+1 @Jorus, Sky's Edge
+1 Mutewind Leader
+1 Shock and Horror
+1 @Sebbert, Crescent's Point
+1 @Mephod, the Earth Scorcher
+1 @Erebix, Light's Bane
+1 @Varhesh, Shimmering Aberration
+1 Terror of the Infinite Drifts
+1 @Drek, Apex Hunter
+1 Stalker of the Endless Dunes
+1 @Gorulis, Will-Thief
+1 Consort of the Depths
+b @Vruun, Marshal of @Xesht
+b @Vorana, Last to Fall
+b @Rog
+b @Tujen
+b @Gwennen
+b @Medved, Feller of Heroes
+b @Omniphobia, Fear Manifest
+b @Kosis, The Revelation
+1 @Napuatzi
+1 @Aukuna, the Black Sekhema
+1 @Ersi, Mother of Thorns
+1 @Namharim, Born of Night
+1 @Janaar, the Omen
+1 @Varakath, the Waxen
+1 @Braom, the First Experiment
+1 @Uzar, the Second Experiment
+1 @Xenathar, Templar Reaper
+1 @Lycia, Herald of the Scourge
+1 @Mora, The Coven Queen
+1 The Wickerman
+b The Trialmaster
+2 Arbiter of Divinity
+2 The @Bodach
+2 The Aberration
+2 Vessel of @Kulemak
+2 @Kurgal, the Blackblooded
+2 @Ulaman, Sovereign of the Well
+2 @Amanamu, Liege of the Lightless
+1 @Al-Hezmin
+b @Alva
+2 Arbiter of Ash
+b @Atziri
+1 @Baran
+1 @Brutus
+1 @Cassia
+1 @Catarina
+2 Count @Geonor
+1 @Doedre
+1 @Dominus
+b @Doryani
+1 @Drox
+1 @Einhar
+1 @Hillock
+1 @Innocence
+1 @Izaro
+2 @Jamanra
+1 @Jun
+b @Kalandra
+1 @Kirac
+1 @Kitava
+1 @Malachai
+1 @Maligaro
+1 @Merveil
+1 @Navali
+1 @Niko
+2 @Olroth
+1 @Oshabi
+1 @Piety
+2 @Renly
+1 @Shavronne
+2 @Sin
+1 @Sirus
+1 @Tane @Octavius
+2 The Bloated Miller
+1 The Elder
+1 The Feared
+1 The Maven
+1 The Shaper
+2 The Trialmaster
+1 Uber Elder
+1 @Ulaman
+2 @Una
+1 Vaal Oversoul
+1 @Venarius
+1 @Veritania
+2 @Xesht
+2 @Xyclucian
+b @Zana
+2 @Zarokh, the Temporal
+
+1 @Krillson, -Master Fisherman {sea} | Fishing secrets, fisherman, winding pier
+# monster
+1 Ghastly Fisherman | Fishing
+1 Illegal Fisherman | Tormented spirit, fishing
+1 @Moeanu, The Undying | Fish, fishing
+1 @Tikiheme, Lord of Minnows | Fish, fishing
+1 @Tawatawa, Who Devours the Land | Fish, fishing
+1 @Tuatini, Rhoa Hunter | Fish, fishing
+1 @Ngoiro, Who Slithers Beneath | Fish, fishing
+1 @Tikati, The Gemfish King | Fish, fishing
+1 @Makohuarau, The Fallen Angler | Fish, fishing
+1 @Koura, The Iron Claw | Fish, fishing
+2 The Lightless
+2 The Blackblooded
+2 Legion of the Pit
+2 Knights of the Sun
+2 Druids of the Broken Circle
+2 Order of the Chalice
+2 Black Scythe Mercenaries
+2 Hiveborn
+2 Keepers of the Flame
+1 Abomination
+1 Bandit
+2 Bramble
+1 Carrion Queen
+2 Cultist
+b Devourer
+2 Drowned
+2 Faridun
+b Ghoul
+b Goatman
+1 Harbinger
+b Harpy
+1 Monkey
+1 Necromancer
+1 Ravager
+b Revenant
+b Rhoa
+2 Rotting Hulk
+1 Sanctified
+1 Sea Witch
+b Skeleton
+b Spider
+1 Undying
+1 Voidspawn
+b Wraith
+b Wretch
+b Zombie
+
+# concept
+b Fire {fire}
+b Cold {cold}
+b ^Red {blood} | Colour
+b ^Green {nature} | Colour
+b ^Blue {sea} | Colour
+b ^Orange {fire} | Colour
+b ^Yellow {sun} | Colour
+b ^Pink {nature} | Colour
+b ^Purple {royal} | Colour
+b ^Black {night} | Colour
+b ^White {cold} | Colour
+b ^Grey {mist} | Colour
+b ^Brown {nature} | Colour
+b ^Teal {sea} | Colour
+b ^Silver {night} | Colour
+b ^Golden {wealth} | Colour
+b Lightning {lightning}
+b Chaos {chaos}
+b Physical {physical}
+b Elemental {fire,cold,lightning}
+b Curse {chaos}
+b Spell
+b Projectile
+b Storm {lightning}
+b Death {undead}
+b Blood {blood}
+b Bone {undead}
+b Holy {holy}
+b Heresy {blood,madness}
+b Light {holy,sun}
+b Darkness {night,chaos}
+b Water {sea}
+b Earth {nature}
+b Wind {nature}
+b War {war}
+b Madness {madness}
+b Dream {madness,night}
+b Night {night}
+b Sun {sun}
+b Moon {night}
+b Star {void}
+b Void {void}
+b Fate {fate}
+b Luck {fate,wealth}
+b Revenge {blood,war}
+b Treachery {night}
+b Martyrdom {sacrifice}
+b Wealth {wealth}
+b Greed {wealth}
+b Hunger {blood}
+b Pain {blood}
+b Silence {night}
+b Downfall {chaos}
+b Hope {holy,sun}
+b Love {spirit}
+b Glory {war,karui}
+b Fury {war,beast}
+b Nature {nature}
+b Beast {beast}
+b Undead {undead}
+b Ghost {undead,spirit}
+b Ice {cold}
+b Winter {cold}
+b Thunder {lightning}
+b Sea {sea}
+b Stone {physical}
+b Metal {forge}
+b Ash {fire}
+b Smoke {fire,mist}
+b Mist {mist}
+b Rain {sea}
+b Forest {nature}
+b Desert {maraketh,sun}
+b Mountain {physical}
+b Sky {sun}
+b Dawn {sun}
+b Dusk {night}
+b Life {nature,blood}
+b Soul {spirit}
+b Shadows {night}
+b Time {time}
+b Eternity {time,eternal}
+b King {royal}
+b Crown {royal}
+1 Fear {madness}
+b Nightmare {madness,night}
+b Rot {undead,poison}
+b Plague {poison}
+b Venom {poison}
+b Serpent {beast,poison}
+b Demon {chaos,fire}
+b Dragon {beast,fire}
+b Magic {fate}
+b Crystal {cold}
+b Mirror {madness}
+b Faith {holy}
+b Justice {holy,war}
+b Honour {war,oath}
+b Secret {night}
+b Knowledge {fate}
+b Machine {forge}
+b Speed
+b Damage
+b Defence
+
+# ailment
+b Bleed
+b Blind
+1 Brittle
+b Chill
+b Conductivity
+b Corrupted Blood
+2 Daze
+b Despair
+2 Electrocute
+b Elemental Weakness
+b Endurance
+b Enfeeble
+b Exposure
+2 Fear
+b Flammability
+b Freeze
+b Frenzy
+1 Frostbite
+b Hinder
+2 Hypothermia
+b Ignite
+b Maim
+b Onslaught
+2 Pin
+b Poison
+1 Punishment
+1 Sap
+1 Scorch
+b Shock
+b Stun
+b Temporal Chains
+b Unholy Might
+b Vulnerability
+b Withered
+
+# keystone
+b Acrobatics
+b Ancestral Bond
+b Avatar of Fire
+b Blood Magic
+2 Bulwark
+1 Call to Arms
+b Chaos Inoculation
+2 Conduit
+1 Corrupted Soul
+1 Crimson Dance
+1 Divine Shield
+b Eldritch Battery
+2 Elemental Equilibrium
+1 Elemental Overload
+1 Eternal Youth
+1 Ghost Dance
+1 Ghost Reaver
+2 Giant's Blood
+1 Glancing Blows
+2 Heartstopper
+1 Hex Master
+1 Imbalanced Guard
+1 Iron Grip
+b Iron Reflexes
+1 Iron Will
+1 Lethe Shade
+1 Magebane
+b Mind Over Matter
+1 Necromantic Aegis
+2 Oasis
+b Pain Attunement
+1 Perfect Agony
+1 Point Blank
+1 Precise Technique
+b Resolute Technique
+1 Runebinder
+1 Solipsism
+1 Supreme Ego
+1 The Agnostic
+b Unwavering Stance
+b Vaal Pact
+2 Whispers of Doom
+1 Wicked Ward
+b Zealot's Oath
+
+# god
+1 @Abberath
+1 @Arakaali
+b @Arohongui
+1 @Beidat
+1 Brine King
+b @Chayula
+b @Esh
+1 @Garukhan
+1 @Ghorr
+1 @Gruthkul
+b @Hinekora
+1 @Innocence
+b @Kitava
+1 @Kurgal
+1 @Lunaris
+b @Ngamahu
+1 @Ralakesh
+b @Ramako
+b @Rongokurai
+1 @Ryslatha
+1 @Shakari
+1 @Solaris
+b @Tasalio
+b @Tawhoa
+b @Tukohama
+b @Tul
+b @Uul-Netol
+b @Valako
+b @Xoph
+1 @Yugul
+
+# place
+1 The Forest Encampment {nature} | Act 2 town
+1 The Sarn Encampment {eternal} | Act 3 town
+1 The Bridge Encampment {nature} | Act 7 town
+1 Oriath Docks {templar,sea} | Act 10 town
+1 Karui Shores {karui,sea} | Epilogue town
+2 Ziggurat Encampment {vaal} | Act 3 town
+1 Bleakworth Alley {wealth} | Heist job
+1 Axiom Prison {templar} | Act 1
+1 Siren's Cove {sea} | Merveil's cave
+1 @Tenebria {night} | Umbra, Coven Queen, Covens of Umbra league
+2 @Ngakanu {karui} | Karui island
+2 @Arastas {karui} | Karui island, Twilight Order
+2 Mount @Kriar {cold} | Act 5
+2 @Middengard {kalguur} | Kalguuran homeland
+b @Skothe {ezomyte} | Ezomyte isles
+1 The Black Current {sea,pirate} | Allflame league Charts
+1 Pondium {pirate,sea} | Brinerot stronghold
+1 Winding Pier | Krillson, fishing secrets
+1 Banquet Hall
+2 The Edge of Nothingness
+2 Breach Stronghold
+2 The Genesis Tree
+2 Ziggurat Refuge
+2 River Keep
+2 Desert Rampart
+2 Island Stronghold
+2 Enigma Chamber
+2 Precursor Fortress
+2 Chamber of Souls
+2 Bronzeworks
+2 Spymaster's Study
+2 Crimson Hall
+2 Steelflesh Quarters
+2 Commander's Chamber
+2 Surgeon's Ward
+2 The Cradle
+2 Keth Forge
+2 Abyssal Trove
+b Corruption Chamber
+2 Thaumaturge's Laboratory
+b Hall of Offerings
+b Sacrificial Chamber
+2 Smithy
+2 Temple of Atziri
+2 Apex of Oblation
+2 Altar of Sacrifice
+2 Alchemy Lab
+2 Flesh Surgeon
+2 Synthflesh Lab
+2 Golem Works
+2 Spymaster
+2 Treasure Vault
+2 Prosthetic Research
+2 Tablet Research Vault
+2 Ancient Reliquary Vault
+2 Royal Access Chamber
+2 Extraction Chamber
+2 Vault of Reverence
+2 Transcendent Barracks
+2 Legion Barracks
+2 Garrison
+1 Apex of Atzoatl
+1 Throne of Atziri
+1 Hall of Lords
+1 Royal Meeting Room
+1 Apex of Ascension
+1 Wealth of the Vaal
+1 Treasury
+1 Storm of Corruption
+1 Hurricane Engine
+1 Tempest Generator
+1 Sadist's Den
+1 Torture Cages
+1 Torment Cells
+1 Toxic Grove
+1 Cultivar Chamber
+1 Poison Garden
+1 House of the Others
+1 Breach Containment Chamber
+1 Splinter Research Lab
+1 Court of Sealed Death
+1 Hall of Locks
+1 Strongbox Chamber
+1 Hybridisation Chamber
+1 Automaton Lab
+1 Hatchery
+1 Conduit of Lightning
+1 Omnitect Reactor Plant
+1 Lightning Workshop
+1 Crucible of Flame
+1 Omnitect Forge
+1 Flame Workshop
+1 Sanctum of Immortality
+1 Sanctum of Vitality
+1 Pools of Restoration
+1 Shrine of Unmaking
+1 Demolition Lab
+1 Chamber of Iron
+1 Armourer's Workshop
+1 Hall of Champions
+1 Arena of Valour
+1 Sparring Room
+1 Temple Nexus
+1 Sanctum of Unity
+1 Shrine of Empowerment
+1 Hall of War
+1 Guardhouse
+1 Office of Cartography
+1 Surveyor's Study
+1 Glittering Halls
+1 Jewellery Forge
+1 Museum of Artefacts
+1 Defense Research Lab
+1 Temple Defense Workshop
+1 Trap Workshop
+1 Doryani's Institute
+1 Department of Thaumaturgy
+1 Gemcutter's Workshop
+1 Locus of Corruption
+1 Catalyst of Corruption
+b Atlas
+1 Burial Chambers
+2 Citadel
+2 @Clearfell
+1 Crimson Temple
+b @Ezomyr
+b @Ezomyte
+2 @Freythorn
+1 @Highgate
+b @Karui
+b @Kingsmarch
+1 Labyrinth
+1 Lioneye's Watch
+b @Maraketh
+1 Mirror of Delirium
+2 @Ogham
+1 @Oriath
+2 Precursor Tablet
+1 Sanctum
+b @Sarn
+1 @Theopolis
+2 @Utzaal
+b ^Vaal
+2 Waystone
+b @Wraeclast
+# quest
+1 Claim Fish Reward {sea} | The fishing quest, Krillson
+1 Enemy at the Gate | Act 1 quest
+1 Mercy Mission | Act 1 quest
+1 Breaking -Some Eggs | Act 1 quest
+1 A Dirty Job | Act 1 quest
+1 The Caged Brute | Act 1 quest
+1 The Marooned Mariner | Act 1 quest
+1 The Siren's Cadence | Act 1 quest
+1 The Way Forward | Act 1 and Act 2 quest
+1 The Lord's Labyrinth | Act 1 to Act 10 quest
+1 The Spirit Flame | Act 1 quest
+1 Through Sacred Ground | Act 2 quest
+1 Intruders in Black | Act 2 quest
+1 Sharp and Cruel | Act 2 quest
+1 The Root of the Problem | Act 2 quest
+1 -Deal with the Bandits | Act 2 quest
+1 The Bandit Lord @Kraityn | Act 2 quest
+1 The Bandit Lord @Alira | Act 2 quest
+1 The Bandit Lord @Oak | Act 2 quest
+1 Lost in Love | Act 3 quest
+1 Victario's Secrets | Act 3 quest
+1 The Gemling Queen | Act 3 quest
+1 Fiery Dust | Act 3 quest
+1 Sever the Right Hand | Act 3 quest
+1 A Fixture of Fate | Act 3 quest
+1 A Swig of Hope | Act 3 quest
+1 Piety's Pets | Act 3 quest
+1 The Eternal Nightmare | Act 4 quest
+1 Breaking the Seal | Act 4 quest
+1 The King of Fury | Act 4 quest
+1 The King of Desire | Act 4 quest
+1 @Corpus @Malachus | Act 4 quest
+1 An Indomitable Spirit | Act 4 quest
+1 -Return to @Oriath | Act 4 and Act 5 quest
+1 The Key to Freedom | Act 5 quest
+1 In Service to Science | Act 5 quest
+1 Death to Purity | Act 5 quest
+1 The King's Feast | Act 5 quest
+1 The Ravenous God | Act 5 quest
+1 Kitava's Torments | Act 5 quest
+1 Essence of @Umbra | Act 6 quest
+1 Fallen from Grace | Act 6 quest
+1 Bestel's Epic | Act 6 quest
+1 The Puppet Mistress | Act 6 quest
+1 The Cloven One | Act 6 quest
+1 The Master of a Million Faces | Act 7 quest
+1 Essence of the Artist | Act 7 quest
+1 Web of Secrets | Act 7 quest
+1 The Mother of Spiders | Act 7 quest
+1 The Silver Locket | Act 7 quest
+1 Kishara's Star | Act 7 quest
+1 Lighting the Way | Act 7 quest
+1 In Memory of @Greust | Act 7 quest
+1 Queen of Despair | Act 7 quest
+1 Essence of the Hag | Act 8 quest
+1 Lunar Eclipse | Act 8 quest
+1 Solar Eclipse | Act 8 quest
+1 Reflection of Terror | Act 8 quest
+1 Love is Dead | Act 8 quest
+1 The Gemling Legion | Act 8 quest
+1 Recurring Nightmare | Act 9 quest
+1 The Ruler of @Highgate | Act 9 quest
+1 @Fastis @Fortuna | Act 9 quest
+1 Queen of the Sands | Act 9 quest
+1 Safe Passage | Act 10 quest
+1 Death and Rebirth | Act 10 quest
+1 An End to Hunger | Act 10 and Epilogue quest
+1 No Love for Old Ghosts | Act 10 quest
+1 Map to @Tsoatha | Act 10 quest
+1 Vilenta's Vengeance | Act 10 quest
+1 -Toward the Future | Act 10 quest
+2 -Reaching @Clearfell | Act 1 quest
+2 Treacherous Ground | Act 1 quest
+2 Secrets in the Dark | Act 1 quest
+2 The Mysterious Shade | Act 1 quest
+2 Finding the Forge | Act 1 quest
+2 The Lost Lute | Act 1 quest
+2 Sorrow -Among Stones | Act 1 quest
+2 Ominous Altars | Act 1 quest
+2 The Trail of Corruption | Act 1 and Act 2 quest
+2 The Mad Wolf of @Ogham | Act 1 quest
+2 The Hunt Begins | Act 1 quest
+2 Blank Runes | Act 1 quest
+2 Cracks in the Earth | Act 1 quest
+2 Ancient Beacons | Act 1 to Act 3 quest
+2 A Call to Arms | Act 1 to Act 5 quest
+2 Forged in Blood | Act 1 quest
+2 Prospero's Offer | Act 1 quest
+2 Earning Passage | Act 2 quest
+2 The City of Seven Waters | Act 2 quest
+2 A Theft of Ivory | Act 2 quest
+2 A Crown of Stone | Act 2 quest
+2 The Forgotten Prisoner | Act 2 quest
+2 -Back in the Bottle | Act 2 quest
+2 Tradition's Toll | Act 2 quest
+2 Ancient Vows | Act 2 quest
+2 Ascent to Power | Act 2 quest
+2 Desert Omens | Act 2 quest
+2 Ash and Bone | Act 2 quest
+2 Taming the Serpents | Act 2 quest
+2 -What -Lies Sealed | Act 2 quest
+2 Legacy of the Vaal | Act 3 quest
+2 The Slithering Dead | Act 3 quest
+2 Treasures of @Utzaal | Act 3 quest
+2 Tribal Vengeance | Act 3 quest
+2 Savage Wilds | Act 3 quest
+2 Blood Offerings | Act 3 quest
+2 Leading the Lost | Act 3 quest
+2 Blood -Among the Filth | Act 3 quest
+2 The Search | Act 4 quest
+2 Land of the Kin | Act 4 quest
+2 Utopia | Act 4 quest
+2 Tribal Medicine | Act 4 quest
+2 Dark Mists | Act 4 quest
+2 -Greater Blank Runes | Act 4 quest
+2 Tawhoa's Test | Act 4 quest
+2 Tasalio's Test | Act 4 quest
+2 Ngamahu's Test | Act 4 quest
+2 Siren Pearl | Act 4 quest
+2 Hostile Takeover | Act 4 quest
+2 Tidal Omens | Act 4 quest
+2 March of the Kinfolk | Act 4 quest
+2 The Way of War | Act 4 quest
+2 Blood -Behind Bars | Act 4 quest
+2 The Siege of @Oriath | Act 5 quest
+2 Infiltrating @Oriath | Act 5 quest
+2 Pinned -Down | Act 5 quest
+2 The Blighted | Act 5 quest
+2 Gemling Orders | Act 5 quest
+2 The Edge of Oblivion | Act 6 quest
+2 The Runeseeker | Act 1 to Act 4 quest
+2 -Dear @Veronica | Act 5 quest
+2 The Rat Eater | Act 5 quest
+2 Pleasure and Pain | Act 5 quest
+2 Eternal Servants | Act 5 quest
+2 Blood -Beneath the Tombs | Act 5 quest
+2 Restoring the Supply | Act 5 quest
+2 Saving the Sekhema | Act 6 quest
+2 Saving the Thaumaturge | Act 6 quest
+2 Saving the Chieftain | Act 6 quest
+2 Grim Portents | Act 1 quest
+2 Grave Tidings | Act 1 quest
+2 Blood in the Water | Act 4 quest
+1 Shattered Past | Synthesis quest
+1 Into -The Nexus | Synthesis quest
+1 Figments Reforged | Synthesis quest
+1 Paying Tribute | Ritual quest
+1 Thirst -for Blood | Scourge quest
+1 Dying -for -a Fight | Ancestor quest
+1 -The Trarthan Code | Mercenaries of Trarthus quest
+1 Maiden Voyage | Curse of the Allflame quest
+1 @Einhar's Hunt | Bestiary quest
+1 @Einhar's Menagerie | Bestiary quest
+1 Strange Growths | Blight quest
+1 @Niko's Fuel | Delve quest
+1 @Niko's Mine | Delve quest
+1 @Niko's Explosives | Delve quest
+1 -The Lost Expedition | Expedition quest
+1 Explosive Archaeology | Expedition quest
+1 -No Time -like -the Present | Incursion quest
+1 -In Search -of -the Sanctum | Sanctum quest
+1 Sanctum Temptations | Sanctum quest
+1 Aiding -an Archivist | Sanctum quest
+1 Pound -of Flesh | Metamorph quest
+1 -A Choice -of Futures | Ultimatum quest
+1 Exploring Kingsmarch | Settlers of Kalguur quest
+1 Kingsmarch Prospecting | Settlers of Kalguur quest
+1 -A Glimpse Beyond | Side quest
+1 Safe -and Sound | Hideout quest
+1 Unearthing -the Past | Side quest
+1 Twisted Dreams | Side quest
+1 Into -the Breach | Side quest
+1 Altered Flesh | Side quest
+2 -The Trials -of Chaos | Act 3 quest
+2 -The Trial -of Time | Act 2 quest
+2 -Follow Tavakai | Act 4 quest
+
+# mechanic
+b Loot Filter | Player term
+b Respec | Player term
+b Glass+Cannon | Player term
+b Stun+Lock | Player term
+b Map+Juicing | Player term
+b Speed+Clear | Player term
+1 Logout | Player term
+b League+Start | Player term
+b Mule | Player term
+b Tank | Player term
+b Purity Rebellion {eternal,war} | Lore event, Voll, Chitus
+1 The Evacuation of Oriath {templar} | Lore event, Oriath
+1 Fall of the Ezomytes {ezomyte,war} | Lore event
+1 Slumber of the Gods {spirit} | Lore event, Pantheon
+2 Winter of the World {cold,maraketh} | Lore event
+2 Blood Fever {karui,blood} | Lore event, plague
+2 Gifting of Water {maraketh} | Maraketh rite
+2 Doom of the Desert {maraketh} | Maraketh belief
+b Sky Burial {maraketh,spirit} | Maraketh rite
+1 Dance with the Scorpion {maraketh,poison} | Maraketh rite
+1 Ebony Legion {eternal,war} | Lore faction
+1 Lords of Larceny {wealth} | Bandit lords, Oak, Kraityn, Alira
+1 Citizen Vanguard {war} | Kirac's evacuation force
+1 Brotherhood of Silence {night} | Vorici's order
+1 Covenite {night,sacrifice} | Covens of Umbra cultist
+2 Twilight Order {night} | Lore cult
+2 Jingakh {maraketh} | Maraketh word for outsider
+2 Kaivana {karui} | Karui word
+2 Rathin {madness} | Huntress word for corruption
+b Tala Moana {karui,sea} | Karui greeting
+b Thief of Virtue | Sin's title
+b Mother of Death {karui,undead} | Hinekora's title
+b Father of War {karui,war} | Tukohama's title
+2 Monkey God {vaal,wealth} | Kamasa's title
+1 Sovereign of Slaughter {karui,war} | Kaom's title
+1 Endless Tide
+1 Restless Ground
+1 Stalking Ruin
+1 Razor Dance
+1 Choking Miasma
+1 Raging Dead
+1 Blistering Cold
+1 Totem of Costly Might
+1 Cranial Thievery
+1 Divined Destiny
+1 Abyssal Souls
+1 Bone Feeders
+1 Deck of Fates
+1 Fate Cards
+1 Cauldron
+2 Rite of the Nameless
+2 Spreading Darkness
+2 Mysterious Rites
+2 Between Two Worlds
+2 Reborn in Shadow
+2 Bring Forth the Unseen
+2 Magnanimous Offerings
+2 Xesht's Fervour
+2 Tear Open the Rift
+2 Shape the Chains
+2 Swelling Hives
+2 Provoke the Swarm
+2 Sole Purpose
+2 Reality Wound
+2 Moment of Risk
+2 Trial of Madness
+2 Recurring Nightmares
+2 Fracturing Mirror
+2 Verisium Remnant
+2 Runic Inscription
+2 Lord of the Pit
+2 Stir the Swarm
+2 Armaments of Evil
+2 Stolen Authority
+2 Power Relays
+2 Transcendent Progress
+2 Royal Prerogative
+2 Bloodrite Vestments
+2 Shadow Over Ogham
+2 Sands of Ruin
+2 Death in the Ranges
+1 Viscera
+1 Wickerman
+1 Grim Fates
+b Bow
+b Quiver
+b Mace
+b Axe
+b Sword
+b Staff
+b Wand
+b Sceptre
+b Dagger
+b Claw
+2 Spear
+2 Quarterstaff
+2 Crossbow
+2 Flail
+2 Buckler
+2 Talisman
+b Strength
+b Dexterity
+b Intelligence
+2 Dodge+Roll
+2 Sprint
+b One+Shot
+b Weapon+Swap
+b Flask
+2 Charm
+2 Spirit
+b Energy Shield
+b Evasion
+b Mana | Resource, blue globe, mana pool
+b Life | Health, HP, hit points, red globe, life pool
+b Armour
+b Block
+b Life Leech
+1 Critical Strike
+2 Critical Hit
+1 Ward
+1 Spell Suppression
+b Totem
+b Trap
+1 Mine
+1 Reflect | Reflected damage, old map mod
+b Azmeri | Wildwood, wisps, spirits
+b Minion
+b Aura
+b Warcry
+1 Golem
+1 Ballista
+b Corruption
+1 Six+Link
+1 Influence
+b Fracture
+b Portal
+b Waypoint
+b Stash
+b Hideout
+b Rage
+b Power Charge
+1 Fortify
+1 Phasing
+2 Heavy Stun
+2 Combo
+2 Parry
+b Corpse
+b Crafting
+b Pinnacle
+2 Shapeshift
+b Skin
+b Supporter+Pack
+b Armour+Set | Player term
+b Pet
+b Trade
+b Bossing
+b Boss+Rush
+b Tink
+b Regeneration {nature} | Regen, recovery over time
+b Accuracy {hunt} | Accuracy rating, hit chance
+b Attack Speed {war} | Faster attacks
+b Cast Speed {spirit} | Faster casting
+b Area -of -Effect | AoE
+b Resistance | Resists, max res
+b Fire Resistance {fire} | Resists
+b Cold Resistance {cold} | Resists
+b Lightning Resistance {lightning} | Resists
+b Chaos Resistance {chaos} | Resists
+b Penetration {hunt} | Goes through resistance
+b Explosion {fire} | Enemies explode
+b Full -Life {nature} | Nothing lost
+b Ailment {poison} | Ailments
+b Socket {forge} | Sockets
+b Gem {forge} | Gems
+b Implicit | Modifier line
+b Explicit | Modifier line
+b Quality | Item quality
+b Crafting Bench {forge} | Bench craft
+b Vendor {wealth} | Vendors, selling
+1 Chaos Recipe {wealth,-chaos} | Vendor recipe
+b Pack Size {beast} | More monsters
+b Clear Speed {war} | Screen clear
+b Crowd Control {war} | CC
+b Kiting {hunt} | Keep your distance
+b Travel -Skill | Movement skills
+1 Guard -Skill | Guard skills
+1 Vaal -Skill {vaal} | Vaal gems
+b Helmet {war} | Armour slot
+b Gloves {war} | Armour slot
+b Body -Armour {war} | Chest slot
+b Amulet {wealth} | Jewellery slot
+b Belt {wealth} | Slot
+b Shield {war} | Off hand
+b Jewel {forge} | Passive tree jewels
+1 Tincture {poison} | Worn like a flask
+2 Tablet {forge} | Precursor tablets
+b Unarmed {war} | No weapon
+b Dual Wielding {war} | A weapon in each hand
+2 Uncut Gem {forge} | Skill gems to be cut
+2 Lineage Support {forge} | Named support gems
+2 Immobilise {forge} | Cannot move
+2 Critical Weakness {hunt} | Debuff
+2 Stealth {night} | Unseen
+2 Isolated {night} | Alone
+2 Possessed {spirit} | Azmeri spirits
+2 Sundered -Armour {war} | Armour broken past zero
+2 Decimating Strike {war} | Takes a share of life
+2 Final Strike {war} | Last hit of a skill
+2 Invocation {spirit} | Stored energy
+2 Overencumbered {physical} | Slowed by weight
+2 Faerie Fire {spirit,fire} | Debuff
+2 Withering -Ground {chaos} | Ground effect
+2 Oil -Ground {fire} | Ground effect
+2 Thorny -Ground {nature} | Ground effect
+2 Momentum Rune {war,kalguur} | Rune
+2 Arcane Rune {spirit,kalguur} | Rune
+2 Prismatic Rune {forge,kalguur} | Rune
+2 Cyclonic Rune {lightning,kalguur} | Rune
+2 Opulent Rune {wealth,kalguur} | Rune
+2 Bond Rune {oath,kalguur} | Rune
+2 Life Rune {nature,kalguur} | Rune
+1 Ghost Shroud {spirit,night} | Trickster buff
+2 Ancestral Boost {spirit,war} | Stronger slams
+2 Crushing Blows {physical,war} | Heavier hits
+b ^Nearby | Distance, proximity, how close, tooltip wording
+b ^Recently {time} | Within the last 4 seconds, four seconds, tooltip wording
+b Rune {kalguur} | Runes, socketed
+2 Idol {azmeri} | Idols, socketed
+2 Augment {forge} | Augments, socketed
+b Catalyst {void} | Catalysts
+2 Relic {holy} | Relics
+2 Effigy {mist} | Caer Tarth, effigy pieces
+2 Medallion {vaal} | Temple medallions
+b Slam {physical,war} | Slams
+b Slow {cold} | Slowed
+b Toughness {forge} | Monster toughness
+b Enraged {war} | Enrage, more damage
+1 Intangibility {spirit} | Allflame crafting
+2 Heat {fire} | Crossbow heat
+2 Affinity {fire,cold,lightning} | Trinity
+2 Divinity {holy} | Origin Tower
+2 Concentration | Witchbane
+2 Unravelling {chaos} | Chaos that ignites, freezes and shocks
+2 Irradiated {poison} | Higher map level
+2 Cleansed {holy} | Cleansed maps
+2 Biome {nature} | Grass, forest, swamp, desert
+2 Supplies {war} | Army missions
+2 Missions {war} | Army missions
+1 Wish {fate,maraketh} | Mirage, one of three
+b Jade {karui,war,sacrifice} | Greenstone, troop upgrades
+2 Jade Carver {karui,forge} | Karui building, jade
+1 Corpserot {undead,poison} | Keyword
+1 Bitterblood {blood} | Keyword
+1 Lamentation {spirit,undead} | Keyword
+1 Draugurflame {fire,undead} | Keyword
+1 ^Deified {holy,ascension} | Keyword
+2 Bloodwell {blood,sacrifice} | Keyword
+2 ^Bloodstained {blood,war} | Keyword
+2 Adaptation {nature,physical} | Keyword
+2 Pacification {holy,oath} | Keyword
+2 ^Satiated {blood,wealth} | Keyword
+2 ^Ravenous {beast,blood} | Keyword
+2 ^Feral {beast,azmeri} | Keyword
+2 ^Gigantic {beast,minion} | Keyword
+2 Packleader {beast,hunt} | Keyword
+2 ^Haunted {undead,spirit} | Keyword
+2 ^Snared {hunt,nature} | Keyword
+2 ^Surprised {madness,night} | Keyword
+2 Reckoning {war,fate} | Keyword
+2 Ordnance {war,fire} | Keyword
+2 Bombardier {war,fire} | Keyword
+2 Targe {war,ezomyte} | Keyword
+2 ^Parried {war,physical} | Keyword
+2 ^Hasted {hunt,time} | Keyword
+2 ^Invigorated {nature,sun} | Keyword
+2 ^Siphoned {chaos,void} | Keyword
+2 Overflow {sea,poison} | Keyword
+2 Whirlwind {lightning,sea} | Keyword
+2 ^Bejewelled {wealth,royal} | Keyword
+2 Jewellery {wealth} | Keyword
+2 Checkpoint {time,exile} | Keyword
+2 ^Aligned {fate,sun} | Keyword
+2 ^Unaffected {void,physical} | Keyword
+2 Empowerment {royal,ascension} | Keyword
+2 Efficiency {forge,kalguur} | Keyword
+2 Energy {lightning} | Keyword
+2 Difficulty {trial} | Keyword
+2 ^Adjacent {mist,madness} | Keyword
+b Tailwind {lightning} | Faster actions
+b Soul Eater {spirit,undead} | Stronger with every kill
+b -Maximum Life {nature} | Life pool
+b -Maximum Mana | Mana pool
+b Life Regeneration {nature} | Life regen
+b Mana Regeneration | Mana regen
+b Life Recoup {blood} | Damage taken comes back as life
+b Energy Shield Recharge {lightning} | Recharge rate, recharge delay
+b Block Chance {war} | Attack block
+1 Spell Block {war} | Blocks spells
+b Evade Chance {night} | Chance to evade
+b Damage Reduction {physical} | Physical mitigation
+b Elemental Resistance | All res, resists
+b -Maximum Resistance | Max res
+b Damage Taken {blood} | What still gets through
+2 Critical Hit Chance {hunt} | Crit chance
+2 Critical Damage Bonus {hunt} | Crit multi, crit multiplier
+1 Critical Strike Multiplier {hunt} | Crit multi
+1 Critical Strike Chance {hunt} | Crit chance
+b Physical Damage {physical} | Phys
+b Fire Damage {fire} | Flat fire
+b Cold Damage {cold} | Flat cold
+b Lightning Damage {lightning} | Flat lightning
+b Chaos Damage {chaos} | Flat chaos
+b Elemental Damage | Ele damage
+b Spell Damage | Spell power
+b Attack Damage {war} | Hits with a weapon
+b Area Damage | AoE damage
+b Projectile Damage {hunt} | Proj damage
+b Projectile Speed {hunt} | Proj speed
+b Melee Damage {war} | Close range
+b Minion Damage {undead} | Minions hit harder
+1 Double Damage {war} | Hits twice as hard
+b Damage Multiplier | More damage
+b Skill Speed {war} | Attack and cast speed
+1 Action Speed {war} | Everything you do
+b Warcry Speed {war} | Shouts faster
+1 Trap Throwing Speed | Trap speed
+1 Totem Placement Speed | Totem speed
+b Weapon Range {war} | Strike range
+b Skill Duration {time} | Effect duration
+b Cooldown Recovery Rate {time} | CDR
+b Life -on Hit {blood} | Life gain on hit
+b Life -on Kill {blood} | Life gain on kill
+b Mana -on Kill | Mana gain on kill
+b Mana Leech | Leech mana
+b Mana Cost | Skill cost
+b Curse Limit | Extra curses
+b Curse Effect | Curse magnitude
+b Aura Effect {holy} | Stronger auras
+b Flask Charges | Charges gained, charges used
+b Flask Effect | Stronger flasks
+1 Utility Flask | Utility flasks
+b Life Flask {blood} | Red flask
+b Mana Flask | Blue flask
+b Frenzy Charge {war} | Green charges
+b Endurance Charge {war} | Red charges
+b -Maximum Charges {war} | Max charges
+b Rage Effect {war} | Stronger rage
+b Ailment Threshold | How hard you are to ignite, freeze and shock
+2 Ailment Magnitude | Stronger ailments
+b Ignite Duration {fire} | Longer burns
+b Freeze Duration {cold} | Longer freezes
+2 Freeze Buildup {cold} | Freezes sooner
+b Shock Effect {lightning} | Stronger shocks
+b Chill Effect {cold} | Stronger chills
+b Poison Duration {poison} | Longer poison
+b Bleeding Duration {blood} | Longer bleeds
+1 Damage -over Time Multiplier | DoT multi
+b Exposure Effect | Stronger exposure
+b Wither Effect {chaos} | Stronger wither
+b Blind Effect {night} | Stronger blind
+b Stun Duration {war} | Longer stuns
+2 Stun Buildup {war} | Stuns sooner
+b Stun Recovery {war} | Block and stun recovery
+b Hit Chance {hunt} | Chance to hit
+b Quiver Effect {hunt} | Bonuses from the quiver
+2 Deflection Rating {night} | Deflect
+2 Deflect Chance {night} | Deflect
+b Item Rarity {wealth} | Rarity -of items found, IIR
+b Item Quantity {wealth} | Quantity -of items found, IIQ
+b All Attributes | Strength, dexterity and intelligence
+b Attribute Requirements | Stat requirements
+b Gem Level {forge} | Level -of skill gems
+b Global Defences | Armour, evasion and energy shield
+1 Omniscience {ascension} | Every attribute in one
+1 Devotion {holy} | Templar attribute
+b Experience Gain | Exp gained
+b Life -on Block {blood} | Life gained when you block
+b Block Recovery {war} | Block stun duration
+b Stun Chance {war} | Chance to stun
+2 Weapon Swap Speed {war} | Swaps faster
+2 Deflect Effect {night} | Damage prevented by deflecting
+2 Magnitude | How strong an effect is
+2 Presence Radius | Presence area
+b Average Hit | Average damage
+b Damaging Ailment {poison} | Ignite, bleeding and poison
+b Non-Damaging Ailment | Chill, freeze, shock and electrocute
+1 Hallowing Flame {holy} | Buff
+b Aftershock {war} | Slams again
+b Leech {blood} | Life leech, mana leech
+b Fishing {sea} | Fishing rod, Krillson, angling
+1 Exotic Fish {sea} | Fishing, Song of the Sirens
+1 Corrupted Fish {sea,vaal} | Fishing
+1 Foulborn Fish {sea} | Fishing
+1 Abyssal Fish {sea} | Fishing, The Wellhook
+1 Scourged Fish {sea} | Fishing
+1 Divine Fish {sea,holy} | Fishing
+1 Ancient Fish {sea} | Fishing, wishes
+1 Unique Fish {sea} | Fishing, Reefbane
+1 Dead Fish {sea} | Fishing, The Wellhook
+1 Red Herring {sea} | Krillson, fishing
+1 Fishing Hole {sea} | Magmatic, bestiary lures
+1 Ley Fishing Line {sea} | Winding Pier
+b Fishing Line Strength {sea} | How strong the line is
+b Fishing Pool Consumption {sea} | How fast a pool runs dry
+b Fishing Range {sea} | How far you cast
+b Quantity -of Fish Caught {sea} | More fish
+b Rarity -of Fish Caught {sea} | Rarer fish
+1 Size -of Fish Caught {sea} | Bigger fish
+1 Fish Bite Sensitivity {sea} | Talisman
+1 Reeling Stability {sea} | Fishing
+1 Reeling Speed {sea} | Fishing
+1 Fish School Size {sea} | Fishing
+1 @Krillson Affection {sea} | Per fish gifted, Krillson
+1 @Tasalio's Ire {sea,karui} | Per fish caught
+1 Molten One Confusion {sea,fire} | Per fish gifted
+b Overkill {war,physical} | Damage past death
+b Taunt {war} | Makes enemies attack you
+1 Unnerve {madness} | Debuff, more spell damage taken
+b Debilitate {physical} | Debuff, deals less damage
+1 Intimidate {war} | Debuff, more attack damage taken
+1 Alchemist's Genius {wealth} | Flask buff
+1 Sacrificial Zeal {sacrifice,holy} | Buff
+1 Chaotic Might {chaos} | Buff
+b Elusive {night} | Buff
+2 Archon {holy,royal} | Buff
+2 Jolt {lightning} | Debuff
+2 Anaemia {blood} | Debuff, blood loss
+2 Neurotoxin {poison} | Debuff
+2 Killstreak {war,blood} | Buff for killing
+2 Shadowcloak {night} | Buff
+2 Waking Nightmare {madness,night} | Debuff
+2 Hobble {physical} | Debuff
+2 Dismember {blood,physical} | Debuff
+2 Petrify {forge} | Turned to stone
+b Consecrated -Ground {holy} | Ground effect
+1 Profane -Ground {chaos} | Ground effect
+2 Desecrated -Ground {undead,chaos} | Ground effect
+b Caustic -Ground {poison} | Ground effect
+b Burning -Ground {fire} | Ground effect
+2 Ignited -Ground {fire} | Ground effect
+b Chilled -Ground {cold} | Ground effect
+b Shocked -Ground {lightning} | Ground effect
+2 Blood -Ground {blood} | Ground effect
+2 Presence {royal} | Area around you
+2 Surrounded {war} | Many enemies nearby
+2 Deflect {war} | Defence, deflection
+2 Hazard {fire} | Skills that lie in wait
+2 Volatile {chaos,fire} | Orbs that explode
+2 Remnant {spirit} | Picked up for a boost
+2 Infusion {lightning} | Elemental infusion
+2 Perfect Timing {time} | Release at the right moment
+b Culling Strike {hunt,blood} | Kills what is nearly dead
+2 Ambush {night,hunt} | Stealth attack
+b Thorns {nature} | Hurts whoever hits you
+2 Tempest Rune {lightning,kalguur} | Rune
+2 Moon Rune {night,kalguur} | Rune
+2 Oath Rune {oath,kalguur} | Rune
+2 Death Rune {undead,kalguur} | Rune
+2 Celestial Rune {spirit,kalguur} | Rune
+2 Tidal Rune {sea,kalguur} | Rune
+2 Soul Rune {spirit,kalguur} | Rune
+2 Time Rune {time,kalguur} | Rune
+2 Earth Rune {forge,kalguur} | Rune
+2 Sky Rune {lightning,kalguur} | Rune
+2 Rage Rune {war,kalguur} | Rune
+2 Wisdom Rune {fate,kalguur} | Rune
+2 Bloodletting Rune {blood,kalguur} | Rune
+2 Toxic Rune {poison,kalguur} | Rune
+1 Gloom Shrine {night} | Shrine
+1 Covetous Shrine {wealth} | Shrine
+1 Acceleration Shrine {hunt} | Shrine
+2 Greed Shrine {wealth} | Shrine
+2 -Spirit of the Owl {azmeri,night} | Azmeri spirit
+2 -Spirit of the Serpent {azmeri,poison} | Azmeri spirit
+2 -Spirit of the Primate {azmeri,beast} | Azmeri spirit
+2 -Spirit of the Boar {azmeri,beast} | Azmeri spirit
+2 -Spirit of the Ox {azmeri,beast} | Azmeri spirit
+2 -Spirit of the Stag {azmeri,nature} | Azmeri spirit
+2 -Spirit of the Cat {azmeri,night} | Azmeri spirit
+2 -Spirit of the Fox {azmeri,hunt} | Azmeri spirit
+2 Bear -Form {beast,nature} | Shapeshift
+2 Werewolf -Form {beast,night} | Shapeshift
+2 Wyvern -Form {beast,lightning} | Shapeshift
+b Banner {war,oath} | Banner skills
+b Valour {war,oath} | Gained with banners
+b Mark {hunt} | Mark skills
+b Herald {royal} | Herald skills
+1 Brand {templar,fire} | Brand skills
+1 Link {oath} | Link skills
+b Overcapped | Resistance above the maximum
+b Unlucky {fate} | Rolled twice, worse kept
+b Channelling {spirit} | Hold to keep casting
+b Trigger | Triggered skills
+b Cooldown {time} | Cooldown recovery
+b Reservation | Reserved mana, spirit
+1 Shotgunning {physical} | Many projectiles, one target
+
+# beast
+b Crocodile | Crocodile's prefix, armour and life
+1 Farric Tiger Alpha
+1 Farric Lynx Alpha
+1 Farric Wolf Alpha
+1 Farric Frost Hellion Alpha
+1 Farric Flame Hellion Alpha
+1 Farric Goliath
+1 Farric Goatman
+1 Farric Gargantuan
+1 Farric Chieftain
+1 Farric Pit Hound
+1 Farric Taurus
+1 Farric Ursa
+1 Farric Ape
+1 Farric Magma Hound
+1 Fenumal Devourer
+1 Fenumal Plagued Arachnid
+1 Fenumal Queen
+1 Fenumal Scorpion
+1 Fenumal Scrabbler
+1 Fenumal Widow
+1 Saqawine Rhoa
+1 Saqawine Vulture
+1 Saqawine Cobra
+1 Saqawine Blood Viper
+1 Saqawine Retch
+1 Saqawine Rhex
+1 Saqawine Chimeral
+1 Craicic Maw
+1 Craicic Vassal
+1 Craicic Savage Crab
+1 Craicic Sand Spitter
+1 Craicic Shield Crab
+1 Craicic Squid
+1 Craicic Spider Crab
+1 Craicic Watcher
+1 Black Morrigan
+1 Vicious Hound
+b Rhoa
+b Vulture
+b Crab
+b Monkey
+b Wolf
+b Bear
+b Hyena
+b Boar
+b Spider
+b Scorpion
+b Serpent
+b Bat
+b Goat
+b Rat
+b Stag
+b Panther
+b Owl
+b Raven
+1 Ursa
+1 Hellion
+1 Chimeral
+1 Lynx
+1 Craicic Chimeral
+1 Fenumal Hybrid Arachnid
+1 @Saqawal
+1 @Farrul
+1 @Fenumus
+1 @Craiceann
+2 Quadrilla
+2 Mastodon
+2 Silverback
+2 Wyvern
+2 Baboon
+2 Gorilla
+
+# meta
+b who: Godslayer = Godslayer | What the exile ends up being called
+b who: Demon of Atzoatl = Demon | What Doryani calls you, the player
+b who: Exile = Exile, TheExile | You, the player
+b thing: Microtransaction = Microtransactions, MTX | MTX, cosmetics, cash shop
+b thing: Quality of Life = QualityOfLife, QoL | QoL
+b thing: Patch Notes = PatchNotes | Patch, changelog
+b thing: Buff = Buffs | Balance changes
+b thing: Meta = Meta, MetaBuilds | Best builds
+b thing: Build Guide = BuildGuides, Guides | Guide, starter build
+b thing: Tier List = TierLists | Rankings
+b thing: Passive Tree = PassiveTrees, SkillTrees | Skill tree, passives
+b thing: Skill Points = SkillPoints | Passive points
+b thing: Stash Tabs = StashTabs, QuadTabs, PremiumTabs | Quad tab, premium tab
+b thing: Loot = Loot, Drops | Drops, items
+b thing: RNG = RNG, GoodRolls | Luck, random
+b thing: DPS = DPS, Damage | Damage per second
+b thing: Economy = Economy | Market, prices
+b thing: Price Check = PriceChecks | PC, how much is this worth
+b thing: Bulk Trade = BulkTrades | Trading, currency exchange
+b thing: Whisper = Whispers | Trade whisper, message
+b thing: Path of Building = PoB, PathOfBuilding | PoB, build planner
+b thing: Spreadsheet = Spreadsheets | Excel, profit tracking
+b thing: Wiki = Wiki, WikiTabs | Looking it up
+b thing: Hotfix = Hotfixes | Patch, fix
+b doing: Stalling = Stalling, StallingContent, TeaserSeason | padding the time before a league, nothing to play, waiting for patch notes, announcements, teasers, reacting, hype, content
+b thing: Teaser = Teasers | Reveal, trailer, spoilers
+b thing: Experience = Exp, Experience | XP, exp, levels
+b thing: Challenges = Challenges | League challenges, rewards
+b thing: Achievements = Achievements | Completionist
+b thing: Lore = Lore | Story
+b thing: Global Chat = GlobalChat | Chat, trade chat
+b thing: Mirror Service = MirrorServices | Mirror item, crafting service
+b thing: Minimum Modifier Level = MinimumModifierLevel, MinimumModifier | Crafting text, greater and perfect orbs, item level
+b thing: Upfront Cost = UpfrontCosts | Mana cost, price, tooltip
+2 thing: Proximal Tangibility = ProximalTangibility | Monster mod, rare mod
+b thing: Effective Chance = EffectiveChance, SurpassingChance | Luck, tooltip
+2 thing: Expected Knockback = ExpectedKnockback, UnexpectedKnockback | Tooltip, wording
+2 thing: Limb Modification = LimbModification | Transcension Device, body part
+b thing: Conditional Usage = ConditionalUsage | Tooltip, wording
+b thing: Revival Availability = RevivalAvailability | Portals, deaths left, revives
+b thing: Item Level = ItemLevel, MaximumItemLevel | ilvl
+2 thing: Recruitment Opportunity = RecruitmentOpportunity, Recruitment | Hiring, troops, Varric
+b trait: Account Bound = AccountBound | Untradeable, cannot be traded
+b trait: Naturally Spawning = NaturallySpawned | Monsters, tooltip
+2 trait: Non-Stacking = NonStacking | Does not stack, tooltip
+b thing: Movement Speed = MoveSpeed, MovementSpeed | MS, no ms, boots, fast
+b thing: Gear = Gear, BetterGear | Equipment, items
+b thing: Atlas Strategy = AtlasStrats | Atlas tree, farming strategy
+b thing: Guild = Guilds | Clan
+b thing: Carry Service = Carries, BossCarries | Boss carry
+b thing: Hideout Decorations = HideoutDecor, Decorations | Hideout design
+2 thing: Couch Co-op = CouchCoop | Co-op, local multiplayer
+2 thing: WASD = WASD | Keyboard movement
+b bad: Nerf = Nerfs | Nerfed, balance changes
+b bad: Lag = Lag, LagSpikes | Ping, latency
+b bad: Crash = Crashes | Client crash
+b bad: Server Issues = ServerIssues, Servers | Server down, maintenance
+b bad: Login Queue = LoginQueues, Queues | Queue, launch day
+b bad: Desync = Desync | Out of sync
+b bad: Disconnect = Disconnects | DC
+b bad: Loading Screen = LoadingScreens | Load times
+b bad: Bug = Bugs | Glitch, broken
+b thing: Bug Report = BugReports | Slash bug, reported, glitch
+b thing: Bugged Interaction = BuggedInteractions | Buggy mechanic, broken, bug
+b thing: Hotfix = Hotfixes | Bug fix, patch
+b thing: Slash Command = SlashCommands | Chat commands, /played, /deaths, /oos, /passives, /remaining, /bug
+b bad: Scam = Scams | Trade scam
+b bad: Experience Loss = ExpLoss | XP penalty, death penalty
+b bad: On-Death Effects = OnDeathEffects | Exploding corpses, ground effects
+b bad: Power Creep = PowerCreep | Balance
+b bad: Price Fixing = PriceFixing | Market manipulation
+b thing: MSPaint Build = MSPaintBuilds, MSPaint | Theorycraft, build idea, reddit, before patch notes
+b doing: Theorycraft = Theorycrafting | Build idea, on paper, pob
+b who: Theorycrafter = Theorycrafter | Build idea, on paper, pob
+b thing: Infinite Damage = InfiniteDps | Broken build, billion dps, theorycraft
+b thing: Hits Before Death = HitsBeforeDeath | PoB, ehp, theorycraft
+b thing: Effective Hit Pool = EffectiveHitPool, EHP | EHP, PoB, effective health pool, effective health pool
+b thing: Max Hit Taken = MaxHit, MaxHitTaken | PoB, maximum hit, ehp
+b thing: Uptime = Uptime | PoB, buff duration, flasks
+b thing: Stun Threshold = StunThreshold | PoB, stun
+b thing: Light Radius = LightRadius | PoB, radiance
+b thing: Degen = Degens | Damage over time, dot, PoB
+b thing: Recoup = Recoup | Recovery, PoB
+b thing: Overcapped = Overcaps, OvercappedResists | Resists, over cap, PoB
+b who: Twink = Twink | Levelling gear, alt character, hand me downs, leveling uniques
+b thing: Heirloom = Heirloom | Levelling gear, inherited, hand me downs, twink
+1 who: Surfcaster = Surfcaster | Legacy of Phrecia ascendancy, fishing rod
+1 mode: Scuba League = ScubaLeague, Scuba | Allflame, diving, underwater, Valerie, Vesper, bathysphere, lanterns, boat
+1 thing: Map Fragments = Fragments, MapFragments | Boss keys, crests, emblems, uber fragments, map device
+b thing: Boots = Boots | No movement speed, no ms, ms on boots
+b mode: Boat League = BoatLeague | Boat league when, shipping, ships, fishing, kingsmarch, allflame, secrets
+b thing: Fishing Secrets = FishingSecrets | Fishing, fish, boat, secrets, rod
+b thing: Landmine = Landmines | Merchant tab trap, one overpriced item among many, trade scam
+b mode: Minesweeper = Minesweeper | Merchant tab landmines, overpriced listings, bulk buying
+b bad: Overpriced = Overpricing | Merchant tab trap, wrong currency
+b thing: Booby Trap = BoobyTraps | Traps, mines, ambush
+b thing: Tripwire = Tripwires | Traps, mines, ambush
+b bad: Insurance Fraud = InsuranceFraud | Insurance, scam, claim
+b bad: Fraud = Fraud | Scam, forgery, tax fraud
+b who: Con Artist = ConArtist | Scammer, fraud, swindler
+b bad: Visual Clutter = VisualClutter | Can't see anything
+b bad: Burnout = Burnout | Tired of the league
+b bad: Rollback = Rollbacks | Server rollback
+b bad: Delay = Delays | League delay, postponed
+b bad: Bad Luck = BadLuck, BadRolls | RNG, unlucky
+b bad: Inventory Management = InventoryTetris, FullInventory | Inventory, bag space
+b bad: Rare Mob = RareMobs | Rares, monster mods
+b mode: Endgame = Endgame | Maps, atlas
+b mode: Campaign = Campaign, ActOne | Acts, story
+b mode: Trade League = TradeLeague | Softcore trade
+b mode: Private League = PrivateLeague, PrivLeague, PL, PrivLig~, PreevLeeg~, Ligma~, Leaguema~, Liggy~, Privy~, PrivvyLeeg~, Leegma~, LigmaLeague~, PreevLig~, PrivyLeegue~ | PL, custom league, fresh start
+b thing: Fresh Start = FreshStarts | New league, fresh economy, league start
+b thing: Le Toucan = LeToucan, Toucan, PraiseToucan, TwoCan~, ToucanSamurai~ | Praise, global chat, ASCII bird
+b thing: The Vision = Vision, TheVision, Vishun~, TheVizhun~ | friction, nerfs, design
+b mode: Beta = Beta, ClosedBeta | Early access, testing
+2 mode: Early Access = EarlyAccess, EarlyAccess, ZeroDotSix, EA, EarlyExcess~, EarlyAxes~, ZeroDotSux~, OneDotOhNo~, EarlyAxeCess~ | EA, 0.6, 1.0, zerodotsix, zero dot six, 0.7, still early access
+b mode: Town = Town | Trading in town, AFK
+b mode: Tutorial = TheTutorial | New player
+b mode: Ladder = TheLadder | Rankings, race
+b mode: Day One = DayOne | Launch day, league start
+b mode: Low Maps = LowMaps, WhiteMaps | White maps, low tier maps
+b doing: Grinding = Grinding | Grind, farm
+b doing: Leveling = Leveling | Levelling, exp
+b doing: Mapping = Mapping | Maps, endgame
+b doing: Racing = Racing | Race, ladder
+b doing: Farming = Farming, CurrencyFarming | Farm, currency
+b doing: Speedrunning = Speedrunning | Speedrun
+b mode: Any% = AnyPercent, AnyPercentRun | any percent, speedrunning term, finish as fast as possible
+b mode: Glitchless = Glitchless | speedrunning term
+b mode: Time Trial = TimeTrial, TimeAttack | time attack, rta, speedrunning term
+b mode: Week One = WeekOne | first week, league start
+b mode: Hour One = HourOne, FirstHour | first hour, league start, launch
+b thing: World First = WorldFirst, ServerFirst | first kill, race, wf, server first
+b thing: World Record = WorldRecord | wr, speedrunning term, fastest time
+b thing: Personal Best = PersonalBest, PB | pb, pr, speedrunning term, fastest time
+b thing: Gold Split = GoldSplit, SumOfBest | splits, sum of best, speedrun timer
+b bad: Enrage Timer = EnrageTimer, HardEnrage | dps check, raid boss, time limit
+b bad: Time Gate = TimeGate | timegating, timegated, daily limit
+b bad: Login Queue = LoginQueue | launch day, server queue, position in queue
+b doing: Theorycrafting = Theorycrafting | Build planning
+b doing: Flipping = Flipping, CurrencyFlipping | Buy low sell high, trade
+b doing: Rerolling = Rerolling | Reroll, new character
+2 thing: Holten Files = HoltenFiles, Holten | holten, temple exploit, release the files, crystals, energised crystal, waypoint, 60/60, atziri's temple
+2 thing: Path of Temple = PathOfTemple, PathOfDivine | vaal temple, 0.4, divine circus
+2 thing: Meaningful Combat = MeaningfulCombat | 0.2, dawn of the hunt, combat
+2 thing: Magic Gear = MagicGear, BlueItems | blue items, act 2, 0.1, no loot
+2 thing: Desecration = Desecration, OneMoreBone | desecrate, one more bone, abyss crafting, 0.3
+2 doing: Dodge Rolling = DodgeRolling, RollSimulator | roll simulator, elder of exile, souls
+2 thing: Tornado Bird = TornadoBird | trial of chaos, 0.1
+2 who: The Monkey = Monkey | Mighty Silverfist, act 3 miniboss, quadrilla, gorilla, ape, jungle ruins, slam, hardcore deaths, rite of passage
+2 thing: Rune Math = RuneMath | runes of aldur, 0.5, spreadsheet
+2 mode: Waiting Room = WaitingRoom, CopiumCalendar | waiting for 1.0, 0.5, maintenance
+2 who: Team Bear = TeamBear, Werebear | werebear, druid
+2 who: Team Wolf = TeamWolf | werewolf, druid
+1 who: Heist Main = HeistMain, DoorWatcher, ZeroHpRat | heist, doors, rogues, door opening simulator, ZHP, rat build
+1 who: Mole People = MolePeople, MolePerson, MoleKing, DeepDelver | delve main, deep delve, mole man
+1 who: No-Hit Runner = NoHitter, NoHitRunner | sanctum main, no hit, sanctum runner
+1 who: Conspiracy Board = ConspiracyBoard, CorkBoard, RedString | betrayal main, syndicate main, cheat sheet
+b who: Remnant Reader = RemnantReader, BombSquad, RogIsPog | expedition main, rog, rog is pog
+1 who: Gardener = Gardener, CropFarmer | harvest main, crops, lifeforce, farmer
+1 thing: Tower Defence = TowerDefence, BlightTowers | blight main, tower defense, AFK, towers
+b who: Hideout Warrior = HideoutWarrior, Flipper | flipper, crafter, trader, hideout
+b thing: Path of Excel = PathOfExcel, ExcelSheets | excel, spreadsheet, profit tracking
+b thing: Slot Machine = SlotMachine, FavourReroll | ritual main, ritual reroll, favours, gambling
+b doing: Zooming = Zooming | Zoom, fast, speed
+b doing: Gambling = Gambling | Gamble, gwennen
+b doing: Min-Maxing = MinMaxing, MinMaxed, MinMaxer | Optimise, minmax, min max, minmaxed, min maxed, min maxing
+b doing: Alt-Tabbing = AltTabbing | Alt tab
+b doing: No-Lifing = NoLifing | No life, all day
+b thing: Pog = Pog, Poggers, PogChamp | poggers, pogger, twitch, stream chat
+b thing: Big W = BigW, MassiveW, HugeW | W, dub, win, twitch, stream chat
+b thing: Big L = BigL, MassiveL, HugeL | L, loss, took the L, twitch, stream chat
+b thing: Sadge = Sadge | sad, emote, twitch
+b thing: KEKW = Kekw, Omegalul | lul, laugh, emote, twitch
+b thing: Twitch Chat = TwitchChat | chat, stream, viewers
+b doing: Malding = Malding | mad, balding, raging, twitch
+b thing: Let Him Cook = LetHimCook | cooking, cooked, twitch
+b who: Streamer = Streamer | Twitch, content creator
+b thing: Streamer Client = StreamerClient, GoodClient, StreemerClient~, SteamerClient~ | special client, better drops, normal client, rigged, login queue, streamer priority, ultimatum
+b who: Crafter = Crafter, MirrorCrafter | Crafting
+b who: Price Fixer = PriceFixer | Market manipulation
+b who: Scammer = Scammer | Trade scam
+b who: Loot Goblin = LootGoblin | Loot, greedy
+b who: Whale = Whale, MTXWhale | Big spender, supporter packs
+b who: Noob = Noob, Newbie | New player, beginner
+b who: Veteran = Veteran | Old player, beta player
+b who: Racer = Racer | Race, ladder
+b who: Bot = Bot | Botting
+b who: Aurabot = Aurabot, SupportMain | Support, party play
+b who: Guild Leader = GuildLeader | Guild master
+b who: Beta Tester = BetaTester | Playtest
+b who: Backseat Gamer = BackseatGamer | Chat, advice
+b who: Tryhard = Tryhard | Sweat
+b who: Zoomer = Zoomer | Speed, fast mapping
+b who: Slacker = Slacker | Still in campaign
+b trait: Solo Self-Found = SSF, SelfFound | SSF, solo self found, no trading
+b trait: Softcore = Softcore | SC
+b trait: Free to Play = FreeToPlay | F2P, no money spent
+b trait: Off-Meta = OffMeta | Homebrew, own build
+b trait: Casual = Casual | Weekend player, dad gamer
+b trait: Melee = Melee | Melee build, close range
+b trait: Undergeared = Undergeared | Bad gear
+b trait: Underleveled = Underleveled | Too low level
+b trait: AFK = AFK | Away from keyboard
+b trait: Tilted = Tilted | Angry, rage quit
+b trait: Overpowered = Overpowered, OP | OP, broken build
+
+# build
+b build: Essence Drain Contagion = EDC | EDC, ED contagion, chaos dot
+b build: Low Life = LL, LowLife | LL, low health
+1 build: Blink Arrow Mirror Arrow = BAMA | BAMA, bow clones
+1 build: CoC Ice Nova = CoCIceNova | Cast on crit, cospri
+1 build: CWDT Loop = CWDTLoop, WardLoop | Ward loop, wardloop, cast when damage taken loop
+b build: Magic Find = MF, MagicFind | MF, rarity, quantity
+b build: Damage over Time = DoT, DamageOverTime | DoT
+b build: Crit = Crit, CritBuild | Critical strikes
+b build: Self-Cast = SelfCast | Caster, spells
+b build: Max Block = MaxBlock | Block cap
+1 build: Max Res = MaxRes | Max resistances, res stacking
+b build: Chaos Damage over Time = ChaosDoT | Chaos dot
+1 build: Ele Hit = EleHit | Elemental hit
+b who: Stat Stacker = StatStacker, AttributeStacker | Stat stacking, attribute stacking, attribute stacker
+b who: Strength Stacker = StrStacker | Strength stacking, str stacking
+b who: Int Stacker = IntStacker | Intelligence stacking, int stacking, howa
+b who: ES Stacker = ESStacker | Energy shield stacking
+b who: Mana Stacker = ManaStacker | Mana stacking, archmage
+b who: Armour Stacker = ArmourStacker | Armour stacking
+b who: Charge Stacker = ChargeStacker | Charge stacking
+1 who: Aura Stacker = AuraStacker | Aura stacking
+b who: Rage Stacker = RageStacker | Rage stacking
+b who: Boss Killer = BossKiller, Bosser | Bossing, uber killer
+b who: Mapper = Mapper | Map clearer
+1 who: Autobomber = Autobomber | Herald autobomb
+1 who: Wander = Wander, WandUser | Wand build, power siphon, kinetic blast
+b who: Slammer = Slammer | Slam build, warcry slams
+b who: Bleeder = Bleeder, BleedBow | Bleed build
+b who: Igniter = Igniter | Ignite build, burning
+b who: Poisoner = Poisoner | Poison build
+b who: Trapper = Trapper | Trap build
+1 who: Miner = Miner | Mine build
+b who: Totem Player = TotemPlayer | Totem build
+b who: Minion Player = MinionPlayer | Minion build, summoner, necro
+1 who: Zoomancer = Zoomancer | Raise zombie build
+1 who: Golemancer = Golemancer | Golem build
+b who: Bow Player = BowPlayer | Bow build, archer
+1 build: Cyclone Shockwave = CycloneShockwave, Shockwave | CwS, shockwave cyclone, cyclone slayer
+1 build: Righteous Fire Chieftain = RFChieftain, RFChief | RF Chieftain, RF Chief, RF Jugg
+1 build: Lightning Arrow Deadeye = LADeadeye | LA Deadeye
+2 build: Lightning Arrow Deadeye = LADeadeye | LA Deadeye
+1 build: Toxic Rain Pathfinder = TRPathfinder, TRPF | TR Pathfinder, TR PF
+1 build: Explosive Arrow Ballista = EABallista | EA Ballista, EA totems, EA Champion
+1 build: Poison SRS = PoisonSRS | Poison summon raging spirit, SRS Necromancer
+1 build: Poison Animate Weapon = PoisonAW | Ranged animate weapon, poison ranged animate weapon
+1 build: Ethereal Knives Shrine Stacker = EKShrines | EK Shrine, EK Shrine Stacker
+1 build: Penance Brand Ignite = PenanceIgnite | Penance brand elementalist, ignite brand
+1 build: Kinetic Fusillade Ballista = KFBallista | KF Ballista, KF totems
+1 build: Holy Flame Totem Hierophant = HFT, HFTHiero | HFT, holy flame totem
+1 build: Storm Burst Totems = StormBurstTotem | Storm burst totem, storm burst hierophant
+1 build: Spectre Necromancer = SpectreNecro | Spectres, spectre summoner
+1 build: Zombie Necromancer = ZombieNecro | Zombies, carrion golems and zombies
+1 build: Boneshatter Juggernaut = BoneJugg | Boneshatter Jugg
+1 build: Flicker Strike Slayer = FlickerSlayer | Flicker Slayer, flicker berserker
+1 build: Raise Spider = SpiderArmy, RaiseSpider | Raise spider occultist, arakaali's fang
+1 build: Moonfall = Moonfall | Moonfall slayer
+1 build: Forbidden Engine = ForbiddenEngine | Forbidden engine occultist
+1 build: Arctic Salvo = ArcticSalvo | Arctic salvo elementalist
+b build: Minion Army = MinionArmy | Minion army lich, minion army infernalist, chaos minion army
+2 build: CoC Comet = CoCComet | Cast on crit comet, frostbolt comet
+2 build: Lightning Minions = LightningMinion | Lightning minion lich, lightning minion shaman
+2 build: ChronoNova = ChronoNova | Nova chronomancer
+2 build: Snap Comet = SnapComet | Snap and comet, comet stormweaver
+2 build: Oil Barrage Wyvern = OilWyvern | Oil barrage, wyvern
+2 build: Flameblast Oil Grenade = OilFlameblast | Oil grenade flameblast
+2 build: Shield Wall Warbringer = ShieldWall | Shield wall titan
+2 build: Bear Shaman = BearShaman | Walking calamity shaman, shapeshift bear
+2 build: Werewolf Oracle = WolfOracle | Wolf oracle, lunar assault werewolf
+2 build: Plant Druid = PlantDruid | Plants, entangle oracle, plant oracle
+2 build: Trap Infiltrator = TrapInfiltrator | Dart trap infiltrator, freezing trap infiltrator
+1 who: Life Stacker = LifeStacker | Life stacking
+1 who: Shrine Stacker = ShrineStacker | Shrine stacking
+1 who: Aurabot = Aurabot | Aura bot, support build
+2 who: Buff Stacker = BuffStacker | Buff stacking, galvanic buff stacker
+2 who: Grenadier = Grenadier | Grenade build, grenades
+b who: League Starter = LeagueStarter, LeagueStart, Starter | Starter build, league start

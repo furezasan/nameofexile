@@ -214,7 +214,7 @@
     const broadRows = new Map();
     yield;
     const eachRow = (text, set) => { for (const row of (text || "").split("\n")) { const i = row.indexOf(": "); if (i > 0) set(row.slice(0, i).toLowerCase(), row.slice(i + 2).split("|").map(x => x.trim().split(" ").filter(Boolean))); } };
-    for (const text of [window.NOE_BROAD, window.NOE_COLOURS]) eachRow(text, (k, [things, who, foes]) => broadRows.set(k, { things, who, foes, lines: [], jokes: [], jokeLines: [] }));      // tools/broad-ideas.txt
+    for (const text of [window.NOE_BROAD, window.NOE_COLOURS]) eachRow(text, (k, [things, who, foes]) => broadRows.set(k, { things, who, foes, lines: [], jokes: [], jokeLines: [] }));      // data/broad-ideas.txt
     eachRow(window.NOE_SAYINGS, (k, [lines, jokes, jokeLines]) => Object.assign(broadRows.get(k), { lines, jokes, jokeLines }));
     const activeRows = new Map((window.NOE_ACTIVE || "").split("\n").filter(r => r.includes(": ")).map(r => {
       const i = r.indexOf(": "), [ing, ed, base] = r.slice(i + 2).split("|").map(x => x.trim().split(" "));

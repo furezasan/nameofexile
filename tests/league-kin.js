@@ -45,7 +45,7 @@ for (const [who, cat, v, to] of [["Kitava", "god", "1", "Hinekora"], ["Count Geo
   delete alone.all; for (const c in alone) if (alone[c] > (c === "currency" || c === "place" ? 40 : 15)) bad.push(alone[c] + "% of " + c + " picks have nothing beside them"); out.push("alone " + JSON.stringify(alone));
 }
 // Nobody twice in one league: K'Tash, Hateful in Death and K'Tash, the Hate Shepherd. Different fights with one person are fine
-for (const row of require("node:fs").readFileSync(require("node:path").join(__dirname, "../tools/league-things.tsv"), "utf8").split(/\r?\n/)) {
+for (const row of require("node:fs").readFileSync(require("node:path").join(__dirname, "../data/league-things.tsv"), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
   const [league, v, l] = row.split("\t"), e = g.entries.find(x => x.name === league && x.cat === "league"), seen = new Map();
   for (const h of g.heaps(e.id, v)) if (h.d <= 1 && /boss|god|monster/.test(h.cat)) for (const n of h.names) { const k = n.split(",")[0]; if (l.split("; ").includes(n) && k !== n && seen.has(k) && seen.get(k) !== n) bad.push(league + " has " + k + " twice: " + n + " and " + seen.get(k)); if (l.split("; ").includes(n)) seen.set(k, n); }

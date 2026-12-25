@@ -47,7 +47,7 @@ const traits = new Map(), worn = new Map(), into = (m, k, v) => { if (!m.has(k))
 const seen = new Map();
 const give = (c, g, name, lines) => { if (!has(c, g, name)) return; const k = c + "|" + g + "|" + name; seen.set(k, [...new Set((seen.get(k) || "") + traitsOf(lines.map(plain)))].join("")); };
 
-/* What makes a unique famous, most telling first. The words for each are in tools/traits.txt */
+/* What makes a unique famous, most telling first. The words for each are in data/traits.txt */
 const SIGNS = {
   steal: /gain its modifiers/i, flaskup: /flask effects? cannot be removed|constantly apply their flask effects|flasks? (?:applied|do not|gain|you use)|during (?:any )?flask effect/i, legacies: /\blegacy of (?:sapphire|ruby|topaz)/i, charmup: /charms? (?:have|gain|use no)|random charm|per charm/i, mirror: /mirrored|reflected as|copy of|reflects opposite/i, sockets: /has no sockets|(?:abyssal|additional|white) sockets?/i,
   onelife: /(?:maximum )?life is 1\b|you have no life regen|lose \S+% of (?:maximum )?life|removes? (?:all|\S+%) of/i, lowlife: /on low life/i, cull: /culling strike|decapitat/i, sacrifice: /sacrifice/i, rare: /(?:kill|killed|against|near) an? rare|rare (?:or unique )?(?:enem|monster)/i, trigger: /\btrigger/i,
@@ -175,8 +175,8 @@ for (const g of ["1", "2"]) {
 }
 for (const [k, tr] of seen) if (!tr && k.startsWith("unique|") && both(k.split("|")[2])) into(traits, `unique ${k.split("|")[1]} 0`, k.split("|")[2]);
 for (const [k, tr] of seen) if (tr) { const [c, g, n] = k.split("|"); into(traits, `${c} ${g} ${tr}`, n); }
-/* Atlas passives, tagged by their mods the way uniques are: what they are about, most telling first. What each ties to is in tools/atlas-topics.txt, its words
-   are in tools/traits.txt. One that says nothing takes what the small passives of its own wheel are about. */
+/* Atlas passives, tagged by their mods the way uniques are: what they are about, most telling first. What each ties to is in data/atlas-topics.txt, its words
+   are in data/traits.txt. One that says nothing takes what the small passives of its own wheel are about. */
 const ATLAS_SIGNS = {
   abyss: /\babyss/i, syndicate: /syndicate|betrayal|interrogat|\bbargain/i, menagerie: /\beinhar|bestiary|(?:red|yellow) beast|\bbeasts?\b/i, blight: /\bblight/i, breach: /\bbreach|hiveblood|wombgift|ailith/i, delirium: /delirium|mirror of delirium|simulacrum/i, sulphite: /sulphite|\bniko|azurite/i,
   essence: /imprisoned monster|\bessence/i, expedition: /expedition|\bremnants?\b|logbook|runic monster|explosive/i, harbinger: /harbinger/i, harvest: /harvest|sacred (?:flora|fauna)|lifeforce/i, heist: /smuggler|heist|rogue's marker/i, incursion: /incursion|\balva\b|atzoatl/i, labyrinth: /labyrinth|lord's|trial of ascend/i,

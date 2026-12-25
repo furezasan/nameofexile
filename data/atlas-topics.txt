@@ -1,5 +1,5 @@
 # What belongs to what an atlas passive is about. tools/build-words.mjs puts these in the database and in js/words.js
-#   trait (tools/traits.txt) = the leagues it came with, or - for none | who and what belongs to it, _ for a space
+#   trait (data/traits.txt) = the leagues it came with, or - for none | who and what belongs to it, _ for a space
 
 [PoE1]
 abyss = Abyss | Amanamu Kulemak Kurgal

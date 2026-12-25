@@ -1,5 +1,5 @@
 # How the people of Wraeclast are tied: A, what A is to B, B, the game (1, 2 or b), then the game's own line that says so: its game, who speaks (* an item's flavour text), the line, and what was checked: game, wiki, implied or read (see tools/check-ties.mjs).
-# Every tie here has been read against its line. No line, no tie. A marked one needs no second look; what was turned down is in tools/ties-rejected.tsv.
+# Every tie here has been read against its line. No line, no tie. A marked one needs no second look; what was turned down is in data/ties-rejected.tsv.
 Kaom	slayer	Akoya	1	1	Akoya	Kaom took it, and my head, when he slew me in his bid to unite the tribes.	game
 Solaris	sister	Lunaris	b	1	Maramoa	Lunaris, Eternal goddess of the Moon and her sister, Solaris of the Sun, have risen to reclaim what was once their own.	game
 Arohongui	daughter	Lani	b	1	Maata	At night, we hunted by the light given by Lani Hua, and then Arohongui, her daughter.	game

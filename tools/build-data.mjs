@@ -3,7 +3,7 @@
 //   poedb{1,2}-*.json      poedb.tw / poe2db.tw         (fetch-poedb.mjs)
 //   pob{1,2}-*             Path of Building data       (fetch-pob.mjs)
 //   repoe*.json            class and NPC voice lines   (fetch-repoe.mjs)
-// Output lines use the js/data.js format:  <game> <name> [classes] {themes} | stat text
+// Output lines use the format of data/names.txt:  <game> <name> [classes] {themes} | stat text
 // Usage: node tools/build-data.mjs
 import { cutsOf, signed, wholeSign, wordSorts } from "./cut-phrases.mjs";
 import { readFile, writeFile, readdir } from "node:fs/promises";
@@ -11,6 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { buildHand } from "./build-hand.mjs";
 import { readTree2 } from "./ggg-tree.mjs";
 import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { writings } from "./writings.mjs";
@@ -96,15 +97,15 @@ function markWords(kind, name) {
 }
 
 const entries = new Map(); // cat|lowername -> entry
-// What its text says it is about, by the page on the graph: tools/ideas.txt. A plain stat on a unique says nothing, nor does a weapon in a long list of those a skill works with, nor what a support can't support, nor which slot a rune goes in
-const ABOUT = readFileSync(new URL("ideas.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [, page, says] = /^\+?([^=]+?) = [^|]*\| (.+)$/.exec(l); return [page, new RegExp("\\b(?:" + says + ")\\b", "i")]; });
+// What its text says it is about, by the page on the graph: data/ideas.txt. A plain stat on a unique says nothing, nor does a weapon in a long list of those a skill works with, nor what a support can't support, nor which slot a rune goes in
+const ABOUT = readFileSync(new URL("../data/ideas.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [, page, says] = /^\+?([^=]+?) = [^|]*\| (.+)$/.exec(l); return [page, new RegExp("\\b(?:" + says + ")\\b", "i")]; });
 const WEAPONS = new Set(["Bow", "Sword", "Axe", "Mace", "Staff", "Quarterstaff", "Wand", "Dagger", "Claw", "Spear", "Crossbow"]), PLAIN_STAT = /^[-+(\d][^.]*(?:to (?:maximum |total )?mana(?: per \w+| regeneration.*)?|mana regeneration rate|(?:maximum|reduced|increased) mana|mana (?:per|gained|on)[^.]*|critical (?:strike|hit)[^.]*|critical damage bonus[^.]*|chance to block[^.]*|block chance|stun[^.]*|(?:life|mana) (?:as )?leech[^.]*|leeched as (?:life|mana)|chance to (?:ignite|freeze|shock|poison|bleed|blind)[^.]*|with (?:bows|swords|axes|maces|staves|wands|daggers|claws))$/i;
 function aboutOf(kind, text) {
   const t = kind === "unique" || kind === "socket" ? text.split(kind === "socket" ? /\. |: |<br ?\/?>|\n|(?<=[a-z]) (?=(?:[A-Z][a-z]+(?:,? | or )?)+: )/ : ". ").filter(l => !PLAIN_STAT.test(l.trim())).join(". ") : kind === "support" || kind === "skill" ? text.split(/(?<=\.)\s/).filter(t => !/\b(?:cannot|can't|won't|does not|do not)\b/i.test(t)).join(" ").replace(/\btrigger\b(?=[a-z_ ]*$)/g, "") : text, l = ABOUT.filter(([, re]) => re.test(t)).map(([p]) => p), arms = l.filter(p => WEAPONS.has(p));
   return arms.length > 2 || kind === "socket" ? l.filter(p => !WEAPONS.has(p)) : l;
 }
 // Every mod line by line, for the mod table: [kind, name, game, line, family, tags]. A unique's and a base's mods take the family and tags of the prefix or suffix that says the same
-const modLines = [], STATS = readFileSync(new URL("stats.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [page, says, not] = l.split(" | ").map(s => s.trim()); return [page.replace(/ \|$/, ""), new RegExp("(?:" + says.replace(/ \|$/, "") + ")", "i"), not ? new RegExp("\\b(?:" + not + ")", "i") : null]; });
+const modLines = [], STATS = readFileSync(new URL("../data/stats.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [page, says, not] = l.split(" | ").map(s => s.trim()); return [page.replace(/ \|$/, ""), new RegExp("(?:" + says.replace(/ \|$/, "") + ")", "i"), not ? new RegExp("\\b(?:" + not + ")", "i") : null]; });
 const statsIn = line => STATS.filter(([, yes, no]) => yes.test(line) && !(no && no.test(line))).map(([p]) => p), sameMod = l => l.replace(/\(?[+-]?\d[\d.]*(?:-\d[\d.]*)?\)?/g, "#").replace(/[+-](?=#)/g, "").toLowerCase().trim();
 // today: a unique's mods without those only its older versions had
 function addEffects(e, effects, game, source = "game", today = effects) {
@@ -428,9 +429,9 @@ for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "u
   if (!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'wiki_page'").get()) throw new Error("no wiki pages in the database: run node tools/read-wiki.mjs first");
   const hold = (games, name) => { for (const g of games) { had[g].add(low(name)); if (name.includes(", ")) had[g].add(low(name.split(", ")[0])); } };
   for (const e of entries.values()) if (e.cat !== "quote" && e.cat !== "prefix" && e.cat !== "suffix") hold(e.games, e.name);
-  globalThis.window = {}; createRequire(import.meta.url)("../js/data.js");
-  for (const l of (window.NOE_DATA + "\n" + await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8")).split(/\r?\n/)) if (/^(?:- )?[12b] /.test(l)) { const r = rowOf(l.replace(/^- /, "").trim(), /^[12b] \w+: .+ = /.test(l) ? "meta" : "", true); hold(r.game === "b" ? ["1", "2"] : [r.game], r.name); if (/^(?:- )?[12b] @/.test(l)) folk.add(low(r.name)); }      // one we left out on purpose stays out
-  for (const l of (await readFile(join(ROOT, "tools", "other-names.txt"), "utf8")).split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
+  buildHand(); globalThis.window = {}; createRequire(import.meta.url)("../js/data.js");
+  for (const l of (window.NOE_DATA + "\n" + await readFile(join(ROOT, "data", "data-additions.txt"), "utf8")).split(/\r?\n/)) if (/^(?:- )?[12b] /.test(l)) { const r = rowOf(l.replace(/^- /, "").trim(), /^[12b] \w+: .+ = /.test(l) ? "meta" : "", true); hold(r.game === "b" ? ["1", "2"] : [r.game], r.name); if (/^(?:- )?[12b] @/.test(l)) folk.add(low(r.name)); }      // one we left out on purpose stays out
+  for (const l of (await readFile(join(ROOT, "data", "other-names.txt"), "utf8")).split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
   const fact = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field = ?"), said = (p, ...f) => f.map(k => fact.get(p.id, k)?.value).filter(Boolean).join(" ");
   const KIND = { SoulCore: "socket", StackableCurrency: "currency", Omen: "currency", Microtransaction: "mtx", "Active Skill Gem": "skill", "Meta Skill Gem": "skill", "Support Skill Gem": "support", QuestItem: "mechitem", MapFragment: "mechitem", VaultKey: "mechitem", PinnacleKeyStackable: "mechitem", TowerAugmentation: "mechitem", BrequelFruit: "mechitem" };
   // Another picture for an item we have, the pieces of an armour set, and passives that only say a number goes up
@@ -489,11 +490,11 @@ for (const cat of ORDER) {
   }
 }
 
-// tools/data-additions.txt goes over the downloaded data: new lines, better ones and ones to leave out
+// data/data-additions.txt goes over the downloaded data: new lines, better ones and ones to leave out
 const keyOf = l => l.split(/ (?=[\[{<|])/)[0];      // game and name
 const ordered = new Map();
 let section = null;
-for (const l of (await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8")).split(/\r?\n/)) {
+for (const l of (await readFile(join(ROOT, "data", "data-additions.txt"), "utf8")).split(/\r?\n/)) {
   if (!l || l.startsWith("//")) continue;
   if (l.startsWith("# ")) { const cat = l.slice(2); section = { lines: sections.get(cat) || [], extra: [] }; section.at = new Map(section.lines.map((x, i) => [keyOf(x), i])); ordered.set(cat, section); continue; }
   if (l.startsWith("- ")) { const i = section.at.get(l.slice(2)); if (i !== undefined) section.lines[i] = null; continue; }
@@ -522,7 +523,7 @@ for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { l
   const set = new Set([...ordered.get("socket").lines.filter(Boolean), ...ordered.get("socket").extra].map(keyOf)), c = ordered.get("currency"), twin = l => l && set.has(keyOf(l));
   c.lines = c.lines.filter(l => l && !twin(l)); c.extra = c.extra.filter(l => !twin(l));
 }
-/* Every name into the database, those of js/data.js as well, and the site's list out of it again */
+/* Every name into the database, those of data/names.txt as well, and the site's list out of it again */
 const db = openDb("data");
 {
   const rows = [...ordered].flatMap(([cat, s]) => s.lines.filter(Boolean).concat(s.extra).map(l => rowOf(l, cat, false))); let cat = "";
@@ -566,7 +567,7 @@ for (const r of db.prepare("SELECT * FROM name WHERE by_hand = 0 ORDER BY id").a
 const before = existsSync(join(ROOT, "js", "data.game.js")) ? ((await readFile(join(ROOT, "js", "data.game.js"), "utf8")).split("\nwindow.")[0].split("\n").length) : 0;
 if (lines.length < before * 0.98 && !process.argv.includes("--force")) throw new Error(`This would shrink js/data.game.js from ${before} to ${lines.length} lines. Use --force if that is intended.`);
 await writeFile(join(ROOT, "js", "data.game.js"), `/* GENERATED by tools/build-data.mjs from community game data.
- * Do not edit by hand: add or fix entries in js/data.js, which wins over this file, or in tools/data-additions.txt. */
+ * Do not edit by hand: add or fix entries in data/names.txt, which wins over this file, or in data/data-additions.txt. */
 window.NOE_GAME_DATA = \`${lines.join("\n")}
 \`;
 window.NOE_DROPS = ${JSON.stringify(drops)};

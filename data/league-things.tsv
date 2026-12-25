@@ -1,5 +1,5 @@
 # What belongs to a league, where the game's files don't say it outright. The Name Graph and the names both read it: league, game, names,
-# and, if it is not "appears in" or "comes from", how it is said from either side. A new league needs a row here, and its people in tools/lore-ties.tsv
+# and, if it is not "appears in" or "comes from", how it is said from either side. A new league needs a row here, and its people in data/lore-ties.tsv
 # From the league's page on poedb, or the character's own
 Abyss	1	Amanamu, Liege of the Lightless; Ulaman, Sovereign of the Well; Stygian Spire; Zorath, Vile Assembled			wiki
 Rise of the Abyssal	2	Kulemak			poedb

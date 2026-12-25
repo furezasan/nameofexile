@@ -1,5 +1,5 @@
 // The database the site's files are made from: tools/names.db, one SQLite file on your own computer. It holds nothing that can't be made again:
-// the downloads in tools/raw/ and the text files in tools/ and js/data.js are what counts, and a rebuild fills it from those.
+// the downloads in tools/raw/ and the lists in data/ are what counts, and a rebuild fills it from those.
 //   node tools/build-data.mjs    names, lines, and the words of tools/build-words.mjs
 //   node tools/build-words.mjs   stand-ins, short forms, other names (a second's work, after a change to one of those lists)
 //   node tools/build-facts.mjs   what is known of each name
@@ -15,11 +15,11 @@ const FILE = fileURLToPath(new URL("names.db", import.meta.url));
 // What each build fills. It empties its own tables first and leaves the others alone
 const TABLES = {
   data: `
-    -- Every name in the lists. raw is the name with its marks (@Kaom, -The); by_hand 1 for js/data.js, 0 for the downloads with tools/data-additions.txt over them
+    -- Every name in the lists. raw is the name with its marks (@Kaom, -The); by_hand 1 for data/names.txt, 0 for the downloads with data/data-additions.txt over them
     CREATE TABLE name (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, game TEXT NOT NULL, name TEXT NOT NULL, raw TEXT NOT NULL, classes TEXT, themes TEXT, does TEXT, note TEXT, by_hand INTEGER NOT NULL);
-    -- What a name's own effect text says it is about (tools/ideas.txt). source: game, or wiki where only the wiki has the text
+    -- What a name's own effect text says it is about (data/ideas.txt). source: game, or wiki where only the wiki has the text
     CREATE TABLE about (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, page TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, page));
-    -- Every mod of a unique, prefix, suffix, base or passive, a line each. family and tags are the game's own for it; stats: the pages it is about (tools/stats.txt), parted by |
+    -- Every mod of a unique, prefix, suffix, base or passive, a line each. family and tags are the game's own for it; stats: the pages it is about (data/stats.txt), parted by |
     CREATE TABLE mod (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, line TEXT NOT NULL, family TEXT, tags TEXT, stats TEXT);
     CREATE INDEX mod_name ON mod (name);
     CREATE INDEX mod_family ON mod (family);
@@ -36,26 +36,26 @@ const TABLES = {
     -- list: names, words or slang. place 1 is what most players mean by it. used 0: for the search box only
     CREATE TABLE short_form (short TEXT NOT NULL, full TEXT NOT NULL, list TEXT NOT NULL, place INTEGER NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (short, full, list));
     CREATE TABLE other_name (name TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (name, other));
-    -- The words for what a name is about. sort: idea (what it does), trait (what it is famous for, an atlas passive's topic) or broad (fire, death, luck: tools/broad-ideas.txt).
+    -- The words for what a name is about. sort: idea (what it does), trait (what it is famous for, an atlas passive's topic) or broad (fire, death, luck: data/broad-ideas.txt).
     -- page: a trait's or a broad idea's own on the graph, an idea's are in about. against: what stands against it
     CREATE TABLE idea (key TEXT NOT NULL, sort TEXT NOT NULL, page TEXT, things TEXT, describing TEXT, who TEXT, jokes TEXT, against TEXT, PRIMARY KEY (key, sort));
     CREATE TABLE atlas_topic (game INTEGER NOT NULL, key TEXT NOT NULL, leagues TEXT, names TEXT, PRIMARY KEY (game, key));
     CREATE TABLE atlas_box (game INTEGER NOT NULL, passive TEXT NOT NULL, boxes TEXT NOT NULL, PRIMARY KEY (game, passive));`,
   facts: `
     -- What is known of a name (tools/build-facts.mjs), as many rows as it has facts, a name of both games with its own for each.
-    -- field: sort (Body Armour, Rune, Map), attribute, level, people (whose make, whose man), creature (Beast, Undead ...), body (its sort in tools/bodies.txt), rarity, tag (a gem's), goes on (a mod's),
+    -- field: sort (Body Armour, Rune, Map), attribute, level, people (whose make, whose man), creature (Beast, Undead ...), body (its sort in data/bodies.txt), rarity, tag (a gem's), goes on (a mod's),
     -- act, land (a place's), tree (whose passive), set (how many cards), piece (a cosmetic's), part (a viscera's), since (the version it came with), began (a league's day), by (a letter's writer).
-    -- source: game, or wiki where the game's files don't say. Memes and slang: players, or knowyourmeme where the origin was looked up there (tools/memes.txt)
+    -- source: game, or wiki where the game's files don't say. Memes and slang: players, or knowyourmeme where the origin was looked up there (data/memes.txt)
     CREATE TABLE fact (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, field TEXT NOT NULL, value TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, field, value));
     CREATE INDEX fact_value ON fact (field, value);
-    -- What a fact brings up in names (tools/fact-words.txt)
+    -- What a fact brings up in names (data/fact-words.txt)
     CREATE TABLE fact_word (field TEXT NOT NULL, value TEXT NOT NULL, things TEXT NOT NULL, who TEXT, PRIMARY KEY (field, value));`,
   people: `
     -- The words that tell a name belongs to a people, an order, a house. is_name 0: an ordinary word too (a breach, a djinn)
     CREATE TABLE people (people TEXT NOT NULL, word TEXT NOT NULL, is_name INTEGER NOT NULL, PRIMARY KEY (people, word));
     -- You talk to them and never fight them
     CREATE TABLE never_fought (name TEXT PRIMARY KEY);
-    -- What a class or ascendancy has to do with. part is the list of tools/class-lore.txt, what the column: people, theme, weapon, sister, kin, foe, patron, title, image, voice ...
+    -- What a class or ascendancy has to do with. part is the list of data/class-lore.txt, what the column: people, theme, weapon, sister, kin, foe, patron, title, image, voice ...
     CREATE TABLE class_lore (class TEXT NOT NULL, game TEXT, part TEXT NOT NULL, what TEXT NOT NULL, word TEXT NOT NULL, place INTEGER NOT NULL);
     -- The words of a name that make something a sort of creature, the first sort that fits. person 1: a sort of people
     CREATE TABLE creature (creature TEXT NOT NULL, word TEXT NOT NULL, person INTEGER NOT NULL);

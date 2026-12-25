@@ -1,4 +1,4 @@
-# Ties that were looked into and are not so: A, what A is to B, B, why, when. tools/check-ties.mjs stops if one comes back to tools/lore-ties.tsv. Take one out only if new game text says so.
+# Ties that were looked into and are not so: A, what A is to B, B, why, when. tools/check-ties.mjs stops if one comes back to data/lore-ties.tsv. Take one out only if new game text says so.
 Huck	friend	Karst	They share a crew and Karst owes Huck money, which is in the list; nobody calls them friends	2026-12-25
 Ikiaho	spurner	Kiloava	Kiloava keeps asking, which is in the list; no line where Ikiaho turns him down	2026-12-25
 Kahuturoa	friend	Maata	Rivals in their own words	2026-12-25

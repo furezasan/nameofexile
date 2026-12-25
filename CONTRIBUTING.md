@@ -21,7 +21,7 @@ Odd is fine. `BloodOfTheWeary` isn't strict English, but it sounds like a charac
 
 ## Add a word
 
-Most words go in [`js/data.js`](js/data.js), one per line under a category heading. The top of the file explains the format.
+Most words go in [`data/names.txt`](data/names.txt), one per line under a category heading. The top of the file explains the format.
 
 ```
 # unique
@@ -36,9 +36,9 @@ b thing: World First = WorldFirst, ServerFirst | first kill, race
 
 The first character is the game: `1`, `2`, or `b` for both. For `meta` lines, the forms after `=` are used in names exactly as written.
 
-Slang and short forms, such as Resto for Restoration, go in `SLANG` in [`js/themes.js`](js/themes.js).
+Slang and short forms, such as Resto for Restoration, go under `[slang]` in [`data/short-forms.txt`](data/short-forms.txt).
 
-**Don't edit `js/data.game.js`:** it's made by a script, and your change would be lost. To correct something in it, add a line to [`tools/data-additions.txt`](tools/data-additions.txt) and say so in the pull request. Rebuilding needs downloaded game files that aren't in the repo, so a maintainer will do that part.
+**Don't edit `js/data.game.js`:** it's made by a script, and your change would be lost. To correct something in it, add a line to [`data/data-additions.txt`](data/data-additions.txt) and say so in the pull request. Rebuilding needs downloaded game files that aren't in the repo, so a maintainer will do that part.
 
 ## Add a pattern
 

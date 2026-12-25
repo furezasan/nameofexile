@@ -3,7 +3,7 @@
 //   wiki   a wiki's page of one names the other
 //   poedb  poedb's page of the league lists it
 //   read   looked up by hand; say where in the commit
-// tools/town-folk.tsv and tools/league-things.tsv have it in the row, one mark for all when they are the same, else name=mark for those that differ. Lists of words we
+// data/town-folk.tsv and data/league-things.tsv have it in the row, one mark for all when they are the same, else name=mark for those that differ. Lists of words we
 // chose ourselves (stand-ins, broad ideas, bodies) have nothing to check. Ties between people: tools/check-ties.mjs. Run: node tools/check-lists.mjs
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -29,7 +29,7 @@ const says = (m, g, a, b) => { const p = plain(b).replace(/^the /, ""); return (
 const markOf = (g, a, b) => (isFiled(g, a, b) || facts.has(g + plain(a) + "|" + plain(b)) || says(texts, g, a, b) || says(texts, g, b, a) ? "game" : says(pages, g, a, b) || says(pages, g, b, a) ? "wiki" : listed(g, a, b) ? "poedb" : "");
 const count = {}, open = [];
 for (const [file, cells, names, split] of [["town-folk.tsv", 3, r => [r[0], r[1], r[2]], ", "], ["league-things.tsv", 5, r => [r[0], r[1], r[2]], "; "]]) {
-  const out = readFileSync(at(file), "utf8").replace(/\s*$/, "").split(/\r?\n/).map(row => {
+  const out = readFileSync(at("../data/" + file), "utf8").replace(/\s*$/, "").split(/\r?\n/).map(row => {
     if (!row || row[0] === "#") return row;
     const r = row.split("\t"); while (r.length < cells) r.push("");
     const [to, g, list] = names(r), had = r[cells] || "", by = new Map(had.split("; ").filter(x => x.includes("=")).map(x => x.split("="))), rest = had.split("; ").find(x => x && !x.includes("="));
@@ -38,6 +38,6 @@ for (const [file, cells, names, split] of [["town-folk.tsv", 3, r => [r[0], r[1]
     const none = marks.some(x => !x[1]), said = !most[1] ? "" : none ? marks.filter(x => x[1]).map(x => x.join("=")).join("; ") : [most[0], ...marks.filter(x => x[1] !== most[0]).map(x => x.join("="))].join("; ");
     return [...r.slice(0, cells), said].join("\t").replace(/\t+$/, "");
   });
-  writeFileSync(at(file), out.join("\n") + "\n");
+  writeFileSync(at("../data/" + file), out.join("\n") + "\n");
 }
 console.log(count, open.length ? "\nNot marked yet:\n" + open.join("\n") : "\nEverything is marked");

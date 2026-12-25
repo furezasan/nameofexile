@@ -12,10 +12,10 @@ const g = require("../tests/load.js"), T = window.NOE_THEMES;
 const clean = s => s.replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/&#0?39;|\u2019/g, "'").replace(/&amp;/g, "&").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\\[nrt"]/g, " ").replace(/'/g, "").toLowerCase();
 const key = s => clean(s).match(/[a-z]+/g)?.join(" ") || "";
 
-// 1. Entries written by hand, in js/data.js or tools/data-additions.txt: are they in the game files?
+// 1. Entries written by hand, in data/names.txt or data/data-additions.txt: are they in the game files?
 const OURS = new Set(["concept", "meta", "build", "class", "own", "expansion", "league"]);      // player talk and our own ideas, never claimed as the game's
 const lines = t => { let cat = ""; const out = []; for (const l of t.split(/\r?\n/)) { const h = /^# (\w+)/.exec(l); if (h) { cat = h[1]; continue; } const m = /^([12b]) (.+?)(?= [\[{<|]|$)/.exec(l); if (m && cat && !OURS.has(cat) && !/\| Player term\s*$/.test(l)) out.push({ cat, game: m[1], name: m[2].split(" = ")[0].replace(/(^|[ ,"(])[@^-]+(?=[A-Z])/g, "$1").replace(/\+/g, " ").replace(/~$/, "").trim() }); } return out; };
-const byHand = [...lines(window.NOE_DATA).map(x => ({ ...x, from: "js/data.js" })), ...lines(readFileSync(join(ROOT, "tools/data-additions.txt"), "utf8")).map(x => ({ ...x, from: "data-additions" }))];
+const byHand = [...lines(window.NOE_DATA).map(x => ({ ...x, from: "names" })), ...lines(readFileSync(join(ROOT, "data/data-additions.txt"), "utf8")).map(x => ({ ...x, from: "data-additions" }))];
 const wanted = new Map();
 for (const x of byHand) wanted.set(key(x.name), false);
 const files = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? files(p) : [p]; }), said = new Map();

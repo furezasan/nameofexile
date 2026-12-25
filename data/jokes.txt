@@ -1,0 +1,144 @@
+// Jokes made for one name
+
+[spellings]
+// Joke spellings: <name in the lists>=<spelling>,<spelling>. Searchable, but only used in Silly names
+Microtransaction=MicroTaxAction,Emteeex
+Quality of Life=KwalityOfLyf,QuallyLife;Patch Notes=PatchNopes,PetchNoats,PatchNerfs;Buff=Boof,Buffalo,Buffy
+Meta=Meeta,Metuh,Mehta;Build Guide=BildGide,GuideDaddy;Tier List=TearList,TierLisp;Passive Tree=PassiveTwee,BigTree,TreeWithDots
+Stash Tabs=StashTubs,StonksTabs,StashDebt;Loot=Lewt,Loote,Looty,Shinies;RNG=Arrengee,RNJesus,RNGeezus;DPS=DeePeeEss,Dipps,Deeps
+Economy=Eggonomy,Econoomy;Price Check=PriceChonk,PrycChek;Whisper=Whisker,Wisper,PsstPsst;Path of Building=PoBby,PathOfBob,PobAndy
+Spreadsheet=Spreadshiet,SpreadSheep;Wiki=Wookie,Wikki;Hotfix=HotFricks,Hotfox,NotFix;Teaser=Tweezer,Teezer
+Experience=Expy,Eggsperience;Challenges=Chonklenges,Chullenges;Lore=Loar,LoreWhomst;Global Chat=GlobalChad,GlobalChatter
+Mirror Service=MirrorServus,MurrorService;Movement Speed=MoovSpeed,ZoomSpeed,LegSpeed;Gear=Geer,Gearz,Drip;Guild=Geeld,Gilded
+Carry Service=CurryService,KerryService;Hideout Decorations=HideousDecor,HideyDecor
+Nerf=Nurf,Nerfherder,Nerfed;Lag=Laggy,Lagerino,Lagzilla;Crash=Krash,Crashy,CrashBandito;Server Issues=SirverIssues,ServerTissues
+Login Queue=LoggingQueue,LoginQueQue;Desync=Deestink,DeSink,DeSank;Disconnect=Dizconnect,Discombobulate;Loading Screen=LoadingScream,LodingScrn
+Bug=Bugge,Buggy,NotABug;Scam=Scammo,Skam,Scamalot;Experience Loss=ExpLoose,ByeByeExp;Power Creep=PowerCreeper,PowerCrepe
+Burnout=Burnoot,Burntoast;Rollback=Rollbeck,RollyBack;Bad Luck=BadLuke,BadLukk;Inventory Management=InventoryMess,PocketTetris;Rare Mob=RareBlob,RawMob
+Endgame=Endgaem,Eggame;Campaign=Champagne,Campain,Campfire;Trade League=TradeLeeg,TraydLeague;Fresh Start=FreshFart,FleshStart,FreshTart
+Beta=Bayta,Beeta;Town=Toun,TownDowntown;Tutorial=Toot,TwoTutorial;Ladder=Ladder,Latter,LadderSadder;Day One=DayWan,DayYawn,DayOneish;Low Maps=LoMaps,SlowMaps
+Grinding=Grindage,Grynding;Leveling=Levelling,Leffeling;Mapping=Nappin,Mappin,Flapping;Farming=Farmin,Pharming,Farting;Gambling=Gamblin,Gambolling,Gumbling
+Speedrunning=SpeedWalking,Speedrunnin;Flipping=Flippin,FlipFlopping;Zooming=Zoomies,Zoomin;Rerolling=Rerollin,Reeeerolling;Min-Maxing=MinMackin,MidMaxing;No-Lifing=NoLyfing,YesLifing
+Streamer=Steamer,Screamer,Streemer;Crafter=Krafter,Crapter,Craftsy;Scammer=Skammer,Scamster;Loot Goblin=LootGobbler,LootGoober;Whale=Whayle,Wail,Whalelord;Noob=Nub,Newb,Nooblet,Boon
+Veteran=Vet,Veterinarian;Racer=Eraser;Bot=Bawt,Botty;Aurabot=Orabot,AuraButt,Aurabro;Tryhard=Trihard,TryHarder,Cryhard;Zoomer=Zoomba,Zoomr;Slacker=Slackr,Snacker
+Solo Self-Found=SoloShelfFound,SelfishFound,EssEssEff;Softcore=Sofcore,SoftServe,Softy;Hardcore=Hardcorn,Hardcoar,Ripcore;Free to Play=FreeToPay,FreeToCry;Casual=Cashewal,Kasual,Casuwul;Melee=Mealy,Meelay,Muhlee;AFK=Ayeffkay,BeeArrBee;Tilted=Tiltowers,Teelted;Overpowered=Overcooked,Owerpowered
+Low Life=LoLife,LowLyfe;Magic Find=MagikFind,MagicFinger;Damage over Time=DottyDot,DamageOverTea;Crit=Crittle,Kritz,Crittr;Max Block=MaxBlok,Blockbuster;Minion Army=MinyunArmy,MinionBarmy;League Starter=LeegStarter,LeagueFarter
+Boss Killer=BossTickler,BossKeeler;Mapper=Mappy,Napper;Autobomber=Autobumber;Slammer=Slamma,Slamwich;Totem Player=TowtemPlayer,Tootem;Stat Stacker=StatSnacker,StattyStack;Zoomancer=Zoomancy,Zumba;Bow Player=BoePlayer,Pewpewer
+Witch=Wich,Weetch,Sandwitch;Marauder=Marawder,Marooder,Mahrauder;Ranger=Raynger,Danger;Duelist=Doolist,Jewelist,Dueliced;Templar=Tempura,Templur,Temploar;Shadow=Shadoo,Shaddow,Shadoodle;Scion=Skion,Cyan,Psyon
+Monk=Munk,Chipmonk;Mercenary=Merkenary,Mercy;Huntress=Hauntress,Huntrix;Sorceress=Saucers,Sorcy,Sauceress;Warrior=Worrier,Warriyor;Druid=Droolid,Drood,Dru
+Juggernaut=Juggernut,Juggernot,Juggie;Berserker=Berzerker,Bizurker,Bezerkr;Chieftain=Cheeftain,Chiefton,Beeftain;Deadeye=Deadguy,Deddeye,Dadeye;Pathfinder=Pathfindr,Mathfinder,Bathfinder;Warden=Wardin,Wardrobe
+Necromancer=Neckromancer,Nekromancer,Neckbeard;Occultist=Occulist,Okkultist,Octopist;Elementalist=Elemenopee,Elementaryist;Slayer=Slaya,Sleigher,Sleyer;Gladiator=Gladiatoe,Gladihater,GladIAteHer;Champion=Champignon,Champeen,Chimpion
+Inquisitor=Inquizitor,Inkwizitor;Hierophant=Hieroelephant,Hyrofant;Guardian=Gardenian,Gourdian;Assassin=Asasin,Sassassin;Trickster=Twixter,Trixter;Saboteur=Sabotoor,Sabotage;Ascendant=Assendant,Pendant
+Titan=Tighten,Tatertot;Invoker=Invoicer,Invokr;Stormweaver=Stormbeaver,Snoreweaver;Chronomancer=Cronutmancer,Crumbomancer;Infernalist=Infurnace;Witchhunter=Wichhunter,WitchPunter;Lich=Leech,Lichen;Amazon=Amazin,AmazonPrime;Ritualist=Riddlist,Rituwualist;Shaman=Shamwow,Shayman
+Cyclone=Sighclone,Cycloan,Spinny,Beyblade;Righteous Fire=RiteousFire,RighteousFryer,WalkAndBurn;Lightning Arrow=LighteningArrow,ZapArrow,ZappyArrow;Tornado Shot=TornaydoShot,TomatoShot;Essence Drain=EssenceDrayn,AbsenceDrain;Contagion=Contagiun,Contajin
+Fireball=Fyrball,Furball,Fireballs;Frostbolt=Frostbutt,Frostbowl;Spark=Sperk,Sprak;Arc=Ark,Arrrc;Boneshatter=Bonesplatter,Bonechatter;Earthquake=Earthcake,Erfquake;Flicker Strike=FlickyStrike,FlickerSneeze;Leap Slam=LeapSpam,HopSlam
+Toxic Rain=ToxicRayne,TaxicRain;Detonate Dead=DonateDead,DetonateDad;Ball Lightning=BawlLightning,BallsLightning;Raise Zombie=RaiseZombro,PraiseZombie;Raise Spectre=RaiseSpectacle,RaiseSpecs;Ice Nova=IceNovuh,RiceNova;Molten Strike=MoltenStroke,MeltyStrike
+Rolling Slam=RollySlam,RollingSpam;Lightning Spear=LightningSpare,ZapSpear;Blade Vortex=BlaydVortex,BladeCortex;Explosive Arrow=ExplodyArrow,BoomArrow;Forbidden Rite=ForbiddenRight,ForbiddenRice;Penance Brand=PennantsBrand,PantsBrand;Lightning Strike=ZapStrike,LightningStrife
+Chaos Inoculation=ChaosInocuwhat,KayossInoc,OneHpAndy;Mind Over Matter=MindOverMutter,MineOverMatter;Resolute Technique=ResoluteTechnically,NoCritsPls;Blood Magic=BludMagic,FloodMagic;Eldritch Battery=EldritchBattery,EldritchBuffet;Acrobatics=Acrobatix
+Kitava=Kitty,Kittava,Kitavuh;Kitava, the Insatiable=Kitty,Kittava,Kitavuh;Sirus, Awakener of Worlds=Serious,Sirius,DieBeamGuy;The Maven=Mayven,Mavin,MavenMcMavenface;Atziri=Atzeeree,Atziwee,Catziri;Atziri, Queen of the Vaal=Atzeeree,Atziwee,Catziri
+The Shaper=Shapey,Shapur,Shapoopy;The Elder=Eldur,OldGuy,Eldest;Uber Elder=UberEats,UberDriver;Hillock=Hilluck,Hillbilly;Izaro=Lizaro,Izzaro,ZaroZaro;Brutus=Brootus,Bruteus;Merveil, the Siren=Marvel,Mervin
+Piety=Pie,Pietyful,Pietea;Dominus=Dominos,Dominoose;Malachai=Malachi,Mallakai,MalaChai;Innocence=Innosense,Innoscents;Zana=Zanna,Zanner,Zannah;Kirac=Kirack,Keyrack;Einhar=Einhorn,Einhair,FirstOnes;Navali=Navally;Alva=Elvah,Alvah,Alvin
+Niko=Nikko,Neeko;Cassia=Cassy,Cashia;Jun=Joon,June;Una=Yoona,Uno;Doryani=Doryarny,Dorito,Doriani;Count Geonor=CountGeoguessr,CountGenoa;Jamanra=Jamanji,Jamanrah;The Bloated Miller=BloatyMiller,BloatyMcBloat
+Mageblood=Magemud,Mageblud,MyMageBlud,Mageflood;Headhunter=Hedhunter,Headhonker,Headcounter;Tabula Rasa=TabulaRaisin,TabbyRasa,TabulaRizza;Kaom's Heart=KaomsFart,KaomsHart;Goldrim=Goldrum,Moldrim
+Divine Orb=Diviner,Dyvine,Devine,Divvy;Chaos Orb=Kayoss,Chayos,Chowder;Exalted Orb=Egzalt,Exhalted,Exhausted;Mirror of Kalandra=MurrorKalandra,MirrorOfCalendar,Mirrah;Vaal Orb=Vawl,Vaaaal,Waffle;Orb of Alchemy=Alky,Alchy;Orb of Annulment=Anull,Annoolment;Scroll of Wisdom=ScrollOfWizdum,WisDumb;Portal Scroll=PortalStroll,PortleScroll
+Covens of Umbra=Ovens,Cuvvins,CovensOfUmbrella,Umbrella;Curse of the Allflame=Allflamey,Lallflame,Scuba,ScubaLeague;Mirage=Meeraj,Marriage;Breach=Beach,Breech,Breeches;Delirium=Dilirium,Deliriyum;Ritual=Riduwul,Ritchual;Harvest=Hairvest,Horvest;Heist=Hayst,Hiest;Expedition=Eggspedition,Expedishun
+Blight=Blite,Bligh;Abyss=Abiss,Abyssmal;Betrayal=Betrayl,Betraywhal;Delve=Delf,Dwelve;Sanctum=Sanctumtum,Sankdum;Legion=Leejun,Lesion;Ultimatum=Ultimayto,Ultimatom;Conquerors of Wraeclast=CoW,HolyCoW,MooOfWraeclast,Mooquerors,CowquerorsOfMoo,Conkers,Konkerers
+Energy Shield=EnergySheeld,EnergyYield;Armour=Armoor,Armer,NotEnoughArmour;Evasion=Evashun,Invasion,TaxEvasion;Flask=Flassk,Flusk,Phlask;Rhoa=Rowa,Rhoarhoa,Chimken;Goatman=Gotman,Goatmang;Wraeclast=Raycast,Wraecless,Wreckless;Oriath=Oreo,Oriaff,Oryath;Waystone=Weighstone,Waystoned;Karui=Karooey,Curry
+
+[uniques]
+// What a unique is known for, from its current mods: jokes | lines grand enough for Epic
+b Headhunter: SixtySecondsOfGlory StoleTheRaresMods SixtySecondsLeft WhatDidThatRareHave MyBuffsRanOut RaresAreMyBuffs NeedAnotherRare YourModsAreMineNow | SixtyStolenSeconds WearerOfStolenPower PowerTakenFromTheRare EveryKillABorrowing
+1 Tabula Rasa: SixLinkNoStats SixLinksZeroLife WhiteSocketsOnly NakedButSixLinked ZeroStatsSixLinks StillInMyTabula TabulaInRedMaps | SixLinksAndNothing TheBlankSlate NothingButTheLinks TheEmptyVestment
+1 Kaom's Heart: NoSocketsJustLife NoSocketsNoProblem SixLinkWhereExactly WhereDoTheGemsGo ZeroSocketsAllHeart LifeOverLinks | AllHeartNoSockets AHeartWithoutSockets NoRoomForGems
+2 Kaom's Heart: AllHeartNoSpirit ThereGoesMySpirit SpiritNotIncluded AllLifeZeroSpirit WhoNeedsSpirit | TheHeartAteTheSpirit HeartWithoutSpirit NoSpiritRemains
+1 Shavronne's Wrappings: ChaosCantBypassThis LowLifeFullShield PoisonHitsTheShield ShavsBeforeShoes WrappedInShavs | WrappedAgainstChaos TheVenomFoundNoWay WhereChaosCannotPass
+1 Bottled Faith: BottledWalletPain FaithInABottle HolyGroundOnTap TripledRadiusOfFaith SpilledMyFaith | TheGroundMadeHoly FaithPouredOut ConsecratedByTheBottle
+1 Loreweave: SixtyRingsOneChest RingsIntoAChest SeventyEightAllRes | WovenFromLostRings ThreadsOfOldLore
+1 Skin of the Loyal: DontTouchMySockets SocketsAreFinal ColoursAreFinal WrongColoursForever | SocketsSetInBlood TheLoyalCannotChange
+1 Skin of the Lords: WrongKeystoneAgain WrongColoursAgain CorruptedOnArrival DontTouchMySockets | TheLordsCannotChange CorruptedByBirth
+1 Ralakesh's Impatience: ChargesByTechnicality TechnicallyMaxCharges CountsAsCharged ZeroChargesCountAsMax ChargedOnPaper | TooImpatientToCharge ChargesNeverEarned
+1 Coward's Legacy: CursedMyselfAgain LowLifeByCurse VulnerableByChoice CowardWithLowLife | CursedByMyOwnBelt TheCowardsBargain
+1 Atziri's Acuity: InstantLeechOrBust NoRegenJustCrits CritOrStarve ForgotHowToRegen | OnlyBloodRestoresMe NoHealingButBlood
+1 Indigon: OneMoreManaFlask MySpellCostsHowMuch ManaCostWentUpAgain SpendManaToSpendMana OutOfManaAgainAgain | EveryCastCostsMore ThePriceKeepsRising
+1 Kitava's Thirst: SpentAHundredMana AHundredManaPlease FiftyPercentTrigger HelmetCastsForMe | ThirstPaidInMana TheHelmThatCasts
+1 Melding of the Flesh: MinusEightyAllRes OneResToCapThemAll NegativeResGoodVibes ResMathIsHard | OneFleshOneCap ThreeResistsMadeOne
+1 Voidforge: RollingTheElements WhichElementIsIt RandomElementAgain SevenHundredPercent | ElementsFromTheVoid NothingButElements
+1 Paradoxica: DoubleDamageDouble DoubleDamageAlways TwiceTheDamage DoubleOrDouble | EveryBlowTwice TheBladeStrikesTwice
+1 Oni-Goroshi: BeachForTwelveHours FarmedTwilightStrand SheBurnsMeToo SelfIgniteSimulator BurningAtLevelTwo TwoHandsOneSword | InHerEmbraceIBurn HerEmbraceBurns
+1 Death's Oath: KilledByMyOwnChest TookMyOwnDegen MyChestHatesMe FourFiftyChaosToMe | EveryKillWoundsMe TheOathTakesItsToll
+1 Progenesis: DieFourSecondsLater DyingInInstalments PayTheDamageLater DamageOnFinance | DeathDelayed TheWoundThatWaits
+1 Soul Taker: ManaIsOptional ZeroManaStillSwinging OutOfManaDontCare | TwoSoulsForTheAxe TheAxeEatsSouls
+b Facebreaker: PunchItHarder NoWeaponNoProblem SoldMyWeapons WeaponIsMyFist PunchedTheBoss FistsAreFree | BareHandedToTheEnd TheUnarmedHand NoBladeButTheFist
+2 Facebreaker: OneMoreFaceToBreak BreakEveryBossFace FacesBrokenSoFar | AnotherFaceBroken
+1 Cospri's Malice: CritThenColdSpell QuarterSecondCooldown MySwordCastsSpells NoPhysOnThisSword | TheColdAnswersEachCut MaliceInEveryCut
+1 Wurm's Molt: LeechGoesBrrr ThousandPercentLeech AlwaysLeeching StarterLeechBelt | TheWurmDrinksDeep
+1 Abyssus: FiftyMorePhysTaken HugeDamageBothWays HurtsMeMoreThanYou BigCritsSmallHead AbyssusOneShotMe | TheHelmThatWoundsMe EveryWoundRunsDeeper
+1 The Baron: AllStrengthForZombies StatStickForZombies FiveHundredStrength OneMoreZombie HalfMyStrIsZombie | HalfMyStrengthIsTheirs TheDeadBorrowMyArm
+b Queen of the Forest: CannotGoAnyFaster TooFastToLoot SeventyFiveMoveSpeed EvasionMakesMeFast | SwiftAsTheForest TheForestCarriesMe
+b Quill Rain: FastButTickles ManyArrowsNoDamage TickledToDeath LessDamageMoreArrows MachineGunQuills | ARainOfLittleQuills SwiftButGentle
+1 Voltaxic Rift: InvertedChaosRes OneToSevenFifty OneDamageOrAllOfIt LowRollLightning | WhereLightningRots LightningTurnedChaos
+2 Voltaxic Rift: OneToFiveHundred OneDamageOrAllOfIt LowRollLightning | WhereLightningRots LightningTurnedChaos
+1 Windripper: ShatterForLoot FreezeForMoreLoot FrozenEnemiesDropMore ColdHardLoot | TheFrozenPayMore
+1 Dying Sun: TwoMoreProjectiles GoneInSeconds SunSetsTooSoon FlaskIsAlreadyOver | TwoMoreBeforeTheDark TheSunDiesQuickly
+1 Saffell's Frame: SpellBlockOnly BlocksSpellsNotClubs CannotBlockAttacks | NoGuardAgainstTheBlade
+1 Aegis Aurora: BlockToRefill HitMeINeedShield HitMeMorePlease EveryBlockIsAHeal | EveryBlowRestoresMe TheShieldFeedsItself
+b Rathpith Globe: CastingFromMyLife MyLifeIsMyMana SpellCostsMyBlood KilledByMyOwnSpell | EverySpellInBlood TheGlobeDrinksFirst
+1 Lightning Coil: MinusSixtyLightning PhysIsLightningNow WhereDidMyResGo FixingLightningRes | TheBlowBecameLightning TheCoilTakesHalf
+1 Atziri's Disfavour: BiggerAxeBiggerRange FlatPhysAndNothing BleedWithReach OneMetreMoreAxe | TheQueensHeavyAxe HerDisfavourFalls
+1 Starkonja's Head: LowLifeHighEvasion | TheHeadThatWouldNotFall
+1 The Taming: FreezeShockAndIgnite ThreeAilmentsOneRing TwoTamingsPlease OneOfEachAilment | FrostFireAndStorm ThreeElementsTamed
+b Astramentis: AllTheAttributes NoStatProblemsNow StatStickNecklace GemRequirementsMet FixedMyStats OneNeckAllStats | ALittleOfEverything StrengthOfAllThings
+1 Rat's Nest: TenPercentSmaller SmallButCrits TinyRatBigCrits IGotSmaller | SmallerSwifterDeadlier
+1 Mjolner: SpamHitAutoLightning HitThingGetLightning MyHammerCastsSpells ThreeHundredInt | EachBlowCallsTheStorm TheHammerCalledThunder
+2 Mjolner: TwoHundredIntHammer MyHammerNeedsInt | TheHammerCalledThunder
+1 Hrimsorrow: AllPhysIsColdNow HundredPercentCold ColdHandsColdPhys | EveryBlowTurnedToIce
+b Ventor's Gamble: RolledAllNegative OneMoreVentors VentorAlwaysWins AllResNegative NinetyNineVentors LostTheGamble | TheGambleWasLost VentorTookEverything
+1 Soulthirst: DontPressTheFlask LostAllMySouls ForgotAndSipped SoulsGoneOneSip | OneSipAndTheyAreGone
+1 Defiance of Destiny: AlmostDiedHealedUp HealsBeforeTheHit HealedThenOneShot | HealedBeforeTheBlow DestinyMissedAgain
+1 Badge of the Brotherhood: FrenzyEqualsPower ThatsMyFrenzyCharge LostAChargeAgain | FrenzyMatchedByPower
+1 Thread of Hope: NotConnectedToTree TreeWithoutPaths WrongRingSizeAgain RolledSmallRing | ThePathNotWalked UntetheredFromTheTree
+1 Bisco's Collar: WhiteMobsDropMore WhiteMobsAreLoot NormalMobsPayMyRent | TheHumbleDropMore
+1 The Squire: SixLinkInMyOffhand ShieldLinksMySword ThreeMoreLinks NineLinkEnjoyer | TheSquireLendsItsAid
+1 Svalinn: BlockIsLucky BlockTwiceRollOnce LuckyBlocksOnly GotBlockedByLuck | FortuneHoldsTheShield
+2 Svalinn: BlockIsLucky LuckyBlocksOnly GotBlockedByLuck | FortuneHoldsTheShield
+1 Atziri's Foible: GemsNeedLessNow CheaperGemReqs StatsAreOptional | TheQueensSmallMercy
+b Goldrim: AllResNothingElse ThirtyAllRes StarterHatForever GoldrimAtLevelNinety StillInMyGoldrim | TheOldGoldHelm
+1 Prism Guardian: AurasOnLifeAgain AurasCostMyLife ReservedMyOwnLife | AurasPaidInBlood
+1 Death's Opus: ThreeForOneArrows TwoExtraArrows | ThreeArrowsOneDeath
+1 Inpulsa's Broken Heart: ShockThenExplode FivePercentBoom EverythingExplodes PoppedTheWholePack | TheShockedBurstApart BrokenHeartsExplode
+1 Devoto's Devotion: GottaGoFastHelmet | SwiftIsTheDevoted
+1 Seven-League Step: FiftyMSNothingElse OnlyMoveSpeedBoots FastBootsNoStats FiftyMSTrustMe | SevenLeaguesAStep NothingButSpeed
+1 Perseverance: StunFortifyOnslaught FortifyGoesFast | FortifiedAndFurious
+1 Lioneye's Glare: CannotMissThis CantDodgeTheseArrows ItAttacksAgain | NoArrowGoesAstray NoneEvadeTheGlare
+1 Headhunter: DivinedMyHeadhunter | BeltOfAThousandHeads
+2 Temporalis: WhatCooldown NoCooldownsNoRules CooldownsAreForPoors BlinkBlinkBlink MinusTwoSeconds TwoSecondsBack | SecondsStolenBack TimeOwesMeSeconds
+2 Ingenuity: ThirtyPercentMoreRing MyBeltBuffsMyRings RingsButBetter | TheRingsGrowStronger
+2 Morior Invictus: FourSocketsOfHope FourSocketsFilled | UnconqueredInDeath
+2 Hoghunt: BonkSlowly SlowBonkBigCrit PigHuntingSeason | TheSlowHammerFalls
+2 Trephina: StunFirstCritLater AlwaysCritsTheStunned | TheStunnedDieFirst
+2 Sine Aequo: HalfwayIsFrozenEnough FiftyPercentIsEnough | HeldAtHalfTheCost
+2 The Adorned: CorruptAllTheJewels RolledAThreePercent ThreePercentAdorned AllJewelsNoGear | AdornedInCorruption
+2 Bluetongue: OutOfManaMoreDamage LowManaHighDamage | StrongestWhenDrained
+2 Redbeak: TechnicallyLowLife LowLifeTwentySeconds NearlyDiedForDamage | TheWoundStillAngry
+2 Black Sun Crest: WhoTurnedOffTheLight LessLightMoreStats CantSeeButStrong | DarknessGivesStrength
+1 Original Sin: ZeroChaosResForYou EverythingIsChaosNow AllElementsAreChaos | AllThingsTurnToChaos EveryElementCorrupted
+2 Original Sin: ZeroChaosResForYou EverythingIsChaosNow AllElementsAreChaos | AllThingsTurnToChaos EveryElementCorrupted
+2 Hateforge: MaxRageThenNothing LostAllMyRage RageThenCharge AngryUntilImNot | RageSpentInOneBlow
+2 Mask of the Stitched Demon: NoShieldJustRegen ShieldBecomesRegen CannotHaveES | TheShieldBecameFlesh
+2 Ghostwrithe: ThirdOfMyLifeIsES LifeWentToTheShield | FleshGivenToTheShield
+1 Cloak of Defiance: ManaTakesTheHit | MindBeforeFlesh
+2 Cloak of Defiance: HalfTheHitIsMana ManaTakesTheHit | MindBeforeFlesh
+2 Widowhail: QuiverDoesTheWork CarriedByMyQuiver BowIsAStatStick NoDamageOnTheBow QuiverTimesThree | TheQuiverIsTheWeapon
+2 Bones of Ullr: DeadMenPayLess MoreMinionsPlease | TheDeadServeCheaply
+2 Shankgonne: CannotSprint NoSprintingAllowed WalkingEverywhere | HeWhoCannotRun
+2 Indigon: RegenOnlyMana ManaFlaskDoesNothing MySpellCostsHowMuch ManaCostWentUpAgain | EveryCastCostsMore ThePriceKeepsRising
+2 Lavianga's Spirits: CannotDrinkThis PermanentlyDrunk FlaskIsAlwaysOn | TheCupNeverLowered
+2 Olroth's Resolve: HalfMyWardIsGuard DrankMyOwnWard | WardTradedForGuard
+2 Assailum: PerfectTimingEasier LongerPerfectWindow EvenICanTimeThis | TheMomentStretched
+2 Alpha's Howl: PackleaderOnline WolvesDoItForMe SixtyMoreSpirit | TheAlphaCallsThePack
+b Andvarius: RarityOverRes MinusTwentyRes GreedyLittleRing LootNowDieLater BrokeMyResForLoot | GoldAtTheCostOfLife TheGreedyRing
+2 Thief's Torment: OneRingOnly NoSecondRing LonelyRingFinger | ThereIsNoOtherRing
+2 Palm of the Dreamer: NoSpiritJustChaos ZeroSpiritLeft | DreamerWithoutSpirit
+2 The Whispering Ice: IntelligenceIsDamage StackMoreInt BigBrainIcestorm | TheIceKnowsMyMind
+2 Birth of Fury: SetTheFloorOnFire | WhereIWalkItBurns
+1 Ventor's Gamble: MinusFortyRarity

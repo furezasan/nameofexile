@@ -123,14 +123,14 @@
       return turnSeenGroups.get(key);
     }
     const turnKey = e => (turnOf(e) ? "|" + itemTurn.cell : "");
-    // The concepts it has to do with (tools/concepts.txt, by way of the graph), the narrowest first: { name, words, all: who else, by cat|name, far: how far they are, kind: the creature it is, of: what it is part of }
+    // The concepts it has to do with (data/concepts.txt, by way of the graph), the narrowest first: { name, words, all: who else, by cat|name, far: how far they are, kind: the creature it is, of: what it is part of }
     let generalAt = null;
     const conceptAt = new Map(), CREATURE = new Set(["monster", "beast", "boss", "god"]);
     function generalOf(e) {
       if (!generalAt) { const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.general) return []; generalAt = new Map(); conceptAt.clear(); const keys = T.names.map(n => n.split("|").slice(0, 2).join("|")); for (const [name, words, l, far, kind, of] of T.general.slice().sort((a, b) => a[3] - b[3])) { const row = { name, words: words.split(" ").filter(okWord), all: l.split(",").filter(Boolean).map(i => keys[i]), far, kind, of }; conceptAt.set(name, row); for (const k of row.all) keepIn(generalAt, k, row); if (!generalAt.has("mechanic|" + name)) generalAt.set("mechanic|" + name, [row]); } }
       return (generalAt.get(e.cat + "|" + e.name) || []).slice(0, 4);
     }
-    // Whose make it is, what the land is like, what kind of item it is where its name doesn't say (tools/fact-words.txt): { field, value, n, who }
+    // Whose make it is, what the land is like, what kind of item it is where its name doesn't say (data/fact-words.txt): { field, value, n, who }
     let factAt = null;
     function factsOf(e, game) {
       if (!factAt) {

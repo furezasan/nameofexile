@@ -1,7 +1,7 @@
 // What a league's own page on poedb or poe2db lists that the league does not have yet. For a new league, or to see if an old one is complete.
 // Usage: node tools/league-gaps.mjs            fetches the pages into tools/raw/leagues (one at a time, with a pause) and lists the gaps
-//        node tools/league-gaps.mjs 2 Ritual   one league          --rows prints them as rows for tools/league-things.tsv
-// "untied": the name is known, so a row in tools/league-things.tsv is enough. "unknown": it needs a line in tools/data-additions.txt first. Read them before adding: a page also lists what is only like the league
+//        node tools/league-gaps.mjs 2 Ritual   one league          --rows prints them as rows for data/league-things.tsv
+// "untied": the name is known, so a row in data/league-things.tsv is enough. "unknown": it needs a line in data/data-additions.txt first. Read them before adding: a page also lists what is only like the league
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 

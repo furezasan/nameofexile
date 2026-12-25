@@ -1,0 +1,74 @@
+// What the names in the lists are, where the list they are in says too little
+
+[kinds]
+// Unholy Might is no debuff and a Breachlord no god. The names stay in their lists, so older links still find them
+mechanic:Stat=Fishing Line Strength,Fishing Pool Consumption,Fishing Range,Quantity of Fish Caught,Rarity of Fish Caught,Size of Fish Caught,Fish Bite Sensitivity,Reeling Stability,Reeling Speed,Fish School Size,Krillson Affection,Tasalio's Ire,Molten One Confusion,Life on Block,Block Recovery,Stun Chance,Weapon Swap Speed,Deflect Effect,Magnitude,Presence Radius,Average Hit,Damaging Ailment,Non-Damaging Ailment,Leech,Maximum Life,Maximum Mana,Life Regeneration,Mana Regeneration,Life Recoup,Energy Shield Recharge,Block Chance,Spell Block,Evade Chance,Damage Reduction,Elemental Resistance,Maximum Resistance,Damage Taken,Critical Hit Chance,Critical Damage Bonus,Critical Strike Multiplier,Critical Strike Chance,Physical Damage,Fire Damage,Cold Damage,Lightning Damage,Chaos Damage,Elemental Damage,Spell Damage,Attack Damage,Area Damage,Projectile Damage,Projectile Speed,Melee Damage,Minion Damage,Double Damage,Damage Multiplier,Skill Speed,Action Speed,Warcry Speed,Trap Throwing Speed,Totem Placement Speed,Weapon Range,Skill Duration,Cooldown Recovery Rate,Life on Hit,Life on Kill,Mana on Kill,Mana Leech,Mana Cost,Curse Limit,Curse Effect,Aura Effect,Flask Charges,Flask Effect,Utility Flask,Life Flask,Mana Flask,Frenzy Charge,Endurance Charge,Maximum Charges,Rage Effect,Ailment Threshold,Ailment Magnitude,Ignite Duration,Freeze Duration,Freeze Buildup,Shock Effect,Chill Effect,Poison Duration,Bleeding Duration,Damage over Time Multiplier,Exposure Effect,Wither Effect,Blind Effect,Stun Duration,Stun Buildup,Stun Recovery,Hit Chance,Quiver Effect,Deflection Rating,Deflect Chance,Item Rarity,Item Quantity,All Attributes,Attribute Requirements,Gem Level,Global Defences,Omniscience,Devotion,Experience Gain,Strength,Dexterity,Intelligence,Energy Shield,Evasion,Mana,Life,Armour,Block,Life Leech,Critical Strike,Critical Hit,Ward,Runic Ward,Spirit,Spell Suppression,Rage,Accuracy,Attack Speed,Cast Speed,Area of Effect,Resistance,Fire Resistance,Cold Resistance,Lightning Resistance,Chaos Resistance,Penetration,Regeneration,Reservation,Deflect,Presence,Overkill,Toughness,Power Charge,Thorns,Light Radius
+ailment:Buff=Unholy Might,Onslaught
+ailment:Charge=Frenzy,Endurance
+god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph
+god:Demon=Beidat,Ghorr
+god:Lich=Kurgal
+mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline
+
+[stats]
+// Stats the generator has as player terms: on the graph they are stats like the rest
+meta:Movement Speed,Light Radius,Stun Threshold,Recoup,Degen,Overcapped,Effective Hit Pool,Hits Before Death,Max Hit Taken,Item Level,Experience,DPS
+build:Low Life,Damage over Time
+
+[odd]
+// Odd single words of the rules text, by theme: they turn up now and then beside anything of the same theme, until a word gets a row of its own
+Corpserot=undead,poison=n
+Bitterblood=blood=n
+Lamentation=spirit,undead=n
+Draugurflame=fire,undead=n
+Deified=holy,ascension=a
+Bloodwell=blood,sacrifice=n
+Bloodstained=blood,war=a
+Adaptation=nature,physical=n
+Pacification=holy,oath=n
+Satiated=blood,wealth=a
+Ravenous=beast,blood=a
+Feral=beast,azmeri=a
+Gigantic=beast,minion=a
+Packleader=beast,hunt=n
+Haunted=undead,spirit=a
+Snared=hunt,nature=a
+Surprised=madness,night=a
+Reckoning=war,fate=n
+Ordnance=war,fire=n
+Bombardier=war,fire=n
+Targe=war,ezomyte=n
+Parried=war,physical=a
+Hasted=hunt,time=a
+Invigorated=nature,sun=a
+Siphoned=chaos,void=a
+Overflow=sea,poison=n
+Whirlwind=lightning,sea=n
+Bejewelled=wealth,royal=a
+Jewellery=wealth=n
+Checkpoint=time,exile=n
+Aligned=fate,sun=a
+Unaffected=void,physical=a
+Empowerment=royal,ascension=n
+Efficiency=forge,kalguur=n
+Energy=lightning=n
+Difficulty=trial=n
+Adjacent=mist,madness=a
+
+[well known]
+// Names of the downloaded lists that everybody knows: they come up as often as those in names.txt, not as seldom as the rest
+The Eater of Worlds
+The Searing Exarch
+The Black Flag
+The Burning Monolith
+The Copper Citadel
+The Forbidden Sanctum
+The Iron Citadel
+The Matriarch Halls
+The Patriarch Halls
+The Stone Citadel
+The Temple of Atzoatl
+The Trial of Chaos
+The Twilight Strand
+The Utzaal Arena
+The Well of Souls

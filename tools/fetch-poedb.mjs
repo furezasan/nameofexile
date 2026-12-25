@@ -110,7 +110,7 @@ for (const game of games) {
   }
   if (!only || only === "talk") {
     // What the people in the towns say, each line under its topic. A topic is often a quest
-    const folk = (await readFile(new URL("town-folk.tsv", import.meta.url), "utf8")).split(/\r?\n/).map(l => l.split("\t")).filter(r => r[1] === String(game)).flatMap(r => r[2].split(", ")).map(w => w === "HoodedOne" ? "The Hooded One" : w).concat(game === 1 ? "Krillson, Master Fisherman" : []), rows = [];
+    const folk = (await readFile(new URL("../data/town-folk.tsv", import.meta.url), "utf8")).split(/\r?\n/).map(l => l.split("\t")).filter(r => r[1] === String(game)).flatMap(r => r[2].split(", ")).map(w => w === "HoodedOne" ? "The Hooded One" : w).concat(game === 1 ? "Krillson, Master Fisherman" : []), rows = [];
     // Dialla's page is Lady Dialla's: the name as the game's dialogue has it
     const full = [...new Set(JSON.parse(await readFile(join(OUT, `repoe${game}-npc.json`), "utf8")).flatMap(x => x.npcs || []))];
     for (const who of new Set(folk)) {

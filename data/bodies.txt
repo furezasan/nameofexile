@@ -1,7 +1,7 @@
 # What creatures and people are made of. tools/build-people.mjs puts these in the database and in js/people.js
 
 # Each sort of creature, once = the words of a name that make something one (the first sort that fits; s? may be there or not) | its parts | where it lives and what it is up to.
-# A crab has pincers and no pelt, a skeleton ribs and no liver. tools/concepts.txt says which of them are concepts on the graph
+# A crab has pincers and no pelt, a skeleton ribs and no liver. data/concepts.txt says which of them are concepts on the graph
 [creatures]
 hand = hands? handfinger | Hand Finger Palm Fingernail Knuckle Wrist | -
 squid = squid kraken octopus jellyfish cephalopod tentacles? kelpie | Tentacle Beak Sucker Ink Mantle Eye | Deep Tide Undertow Trench

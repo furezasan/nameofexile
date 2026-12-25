@@ -3,13 +3,14 @@
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { buildGenerator } from "./build-generator.mjs";
+import { buildHand } from "./build-hand.mjs";
 import { strip } from "./strip.mjs";
 
 const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root);
 const SITE = ["index.html", "404.html", "credits.html", "graph", "css", "js", "img", "fonts", "lists", "_headers"];
 
-buildGenerator();
+buildHand(); buildGenerator();
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist);
 for (const name of SITE) await cp(new URL(name, root), new URL(name, dist), { recursive: true, filter: f => !/[\\/]img[\\/]source$/.test(f) });      // the pictures img/art/ is cut from stay behind

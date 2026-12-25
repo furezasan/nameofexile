@@ -3,7 +3,7 @@ const { readFileSync } = require("node:fs"), { join } = require("node:path");
 const root = join(__dirname, ".."), bad = [];
 global.window = {}; require(join(root, "graph/data.js"));
 const D = window.NOE_GRAPH, name = i => D.nodes[i][0], find = w => D.nodes.findIndex(n => n[0] === w || n[0].startsWith(w + ","));
-const rows = readFileSync(join(root, "tools/lore-ties.tsv"), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => l.split("\t"));
+const rows = readFileSync(join(root, "data/lore-ties.tsv"), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => l.split("\t"));
 for (const r of rows) if (r.length !== 8 || r.some(x => !x)) bad.push("a tie without its line or its mark (node tools/check-ties.mjs): " + r.join(" ").slice(0, 60));
 for (const [a, b, type, ab, ba, game, l] of D.links) {
   if (a === b || !D.nodes[a] || !D.nodes[b]) bad.push("joined to nothing");

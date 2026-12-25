@@ -1,0 +1,25 @@
+// What the Raven, and your own class, taunt you about
+
+[voices]
+// Who somebody is in the game's files, and what the lines said under that name belong to
+The Raven,Strange Voice=Tangmazu, the Raven Trickster|Delirium|Delirium Fog|Simulacrum|Mirror of Delirium|Delirium Tablet|Delirium Orb|Simulacrum Splinter|Simulacrum of Delusion|Halls of Delirium|Tangmazu's Thurible
+
+[taunts]
+// What he taunts you about, by the word it is said with: his lines and those of your own class
+Mana=mana|you're drained
+Flask=flask
+Fear=fear
+Madness=mad|madness|insan(?:e|ity)|sanity|out of your mind|paranoia
+Luck=luck|lucky|fortune
+Greed=greed|pockets|crave|valuable|treasure|trinket
+Illusion=illusion|not real|cannot be real
+Dream=dream
+Despair=despair
+
+[frames]
+// Taunts about one thing, taken further: {a} is the pick, {x} something else he says you run out of
+Mana=OutOf{a}And{x} OutOf{a}OutOf{x} {x}Spent{a}Gone NotEnough{a}For{x} No{a}No{x} {a}SpentOn{x} {x}Costs{a} Drained{a}Drained{x}
+Flask=Empty{a}Empty{x} EmptyAsMy{a} {x}InAnEmpty{a} The{a}RanDry My{a}IsOutOf{x} No{a}Fixes{x} NoRefillsFor{x}
+
+[losses]
+Luck Time Power Rage Fear Hope Mind Breath Fortune Despair Madness Pain

@@ -1,7 +1,7 @@
 # What a class or ascendancy has to do with. tools/build-people.mjs puts these in the database and in js/people.js
 # The number in brackets is the game, where the two differ
 
-# Where a class is from = its peoples (tools/people.txt) | its themes (js/themes.js) | peoples it is only loosely tied to
+# Where a class is from = its peoples (data/people.txt) | its themes (js/themes.js) | peoples it is only loosely tied to
 [homes]
 marauder (1) = karui | karui | -
 ranger (1) = oriath | - | ezomyte

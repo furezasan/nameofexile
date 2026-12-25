@@ -1,0 +1,26 @@
+// What opens the way to a boss (PoE1): map fragments, crests, invitations. A boss and its keys can bring each other up
+
+The Shaper = Fragment of the Hydra; Fragment of the Chimera; Fragment of the Minotaur; Fragment of the Phoenix; Key to the Crucible; Cosmic Fragment
+The Elder = Fragment of Purification; Fragment of Constriction; Fragment of Eradication; Fragment of Enslavement; Key to Decay
+Uber Elder = Fragment of Knowledge; Fragment of Shape; Fragment of Emptiness; Fragment of Terror; Maddening Object; Decaying Fragment
+Sirus, Awakener of Worlds = Al-Hezmin's Crest; Baran's Crest; Drox's Crest; Veritania's Crest; Crest of the Elderslayers; Awakening Fragment
+Zorath, Vile Assembled = Zorath's Eye of Malevolence; Zorath's Eye of Authority; Zorath's Eye of the Inevitable; Zorath's Eye of the Endless
+The Maven = The Maven's Writ; Reality Fragment
+The Eater of Worlds = Devouring Fragment
+The Searing Exarch = Blazing Fragment
+Venarius = Synthesising Fragment
+Incarnation of Neglect = Echo of Loneliness; Lonely Fragment
+Incarnation of Fear = Echo of Trauma; Traumatic Fragment
+Incarnation of Dread = Echo of Reverence; Reverent Fragment
+The King in the Mists = An Audience With The King
+Oshabi = Sacred Blossom
+Catarina, Master of Undeath = Syndicate Medallion
+Saresh, of the Weeping Black = The Black Barya
+The Coven Queen = Cursed Poppet
+It That Was Esh = Hivebrain Gland
+It That Was Tul = Hivebrain Gland
+General Marceus Lioneye = Timeless Eternal Emblem
+Hyrri Ngamaku = Timeless Karui Emblem
+Aukuna, the Black Sekhema = Timeless Maraketh Emblem
+Cardinal Sanctus Vox = Timeless Templar Emblem
+Viper Napuatzi = Timeless Vaal Emblem
