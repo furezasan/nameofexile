@@ -40,14 +40,18 @@
     }
     // The connections of one thing: [kind, all it connects to, rel]. The one picked is looked at closely; those on the way only by what the game ties them to
     function waysFrom(o, game, close) {
-      const here = x => x && !x.hidden && (x.game === "b" || x.game === game), out = [], add = (kind, l, rel) => { if (l.length) out.push([kind, l, rel || "kin"]); }, groups = new Map();
+      const here = x => x && !x.hidden && (x.game === "b" || x.game === game), out = [], add = (kind, l, rel, far) => { if (l.length) out.push([kind, l, rel || "kin", far]); }, groups = new Map();
       for (const [x, kind, , rel] of tiesOf(o, game)) keepIn(groups, kind + "|" + rel, x);
       for (const [k, l] of groups) add(k.split("|")[0], l, k.split("|")[1]);
       const names = [o.name, o.name.split(",")[0]], items = ["unique", "viscera", "base", "mechitem", "currency"], find = (n, cats) => (byName.get(n) || []).find(x => here(x) && cats.includes(x.cat)), WHO = ["boss", "god", "monster"];
       add("drops", [...new Set(names.flatMap(n => dropsOf.get(n) || []))].filter(n => !dropsElsewhere(o.name, n, game)).map(n => find(n, items)).filter(Boolean), "loot");
       if (!close) return out;
       if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);      // makes the lists used here
-      for (const [, , l] of generalOf(o)) add("general", l.map(k => { const at = k.indexOf("|"); return find(k.slice(at + 1), [k.slice(0, at)]); }).filter(x => x && x !== o));      // what else has to do with fishing
+      {      // what else has to do with fish, then with fishing and with water, further off
+        const seen = new Set(), todo = generalOf(o).slice(), had = new Set([o]);
+        for (const c of todo) { if (seen.has(c)) continue; seen.add(c); for (const n of c.of) if (conceptAt.has(n)) todo.push(conceptAt.get(n)); }
+        for (const c of [...seen].sort((a, b) => a.far - b.far)) { const parts = [c, ...[...conceptAt.values()].filter(x => x.of.includes(c.name))]; add("general", [...new Set(parts.flatMap(x => x.all))].map(k => { const at = k.indexOf("|"); return find(k.slice(at + 1), [k.slice(0, at)]); }).filter(x => x && !had.has(x) && had.add(x)), "kin", c.far); }
+      }
       add("story", bondedTo(o, game).filter(here));      // told in the stories, with no line in the graph yet
       add("drops", (dropFrom.get(o.name) || []).filter(w => !dropsElsewhere(w, o.name, game)).map(w => find(w, WHO) || find(w.split(",")[0], WHO)).filter(Boolean), "drops");
       const atlas = atlasTied(o, game, true).filter(([x]) => here(x));
@@ -85,7 +89,7 @@
       const key = root.id + "|" + game;
       if (heapSeen.has(key)) return heapSeen.get(key);
       const words = new Set(root.name.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 4)), own = x => x.name.toLowerCase().split(/[^a-z]+/).some(w => words.has(w)), best = new Map([[root.id, { x: root, d: 0, way: [] }]]), rows = [];
-      const reach = (at, close) => { for (const [kind, l, rel] of waysFrom(at.x, game, close)) for (const x of new Set(l)) { const d = at.d + FAR[kind], b = best.get(x.id); if (d <= FARTHEST && (!b || d < b.d)) { const row = { x, d, kind, rel: at.way.length ? "kin" : rel, way: [...at.way, x] }; best.set(x.id, row); rows.push(row); } } };
+      const reach = (at, close) => { for (const [kind, l, rel, far] of waysFrom(at.x, game, close)) for (const x of new Set(l)) { const d = at.d + (far || FAR[kind]), b = best.get(x.id); if (d <= FARTHEST && (!b || d < b.d)) { const row = { x, d, kind, rel: at.way.length ? "kin" : rel, way: [...at.way, x] }; best.set(x.id, row); rows.push(row); } } };
       reach(best.get(root.id), true);
       for (let step = 0.5; step < FARTHEST; step += 0.5) for (let i = 0; i < rows.length; i++) { const b = rows[i]; if (b.d === step && best.get(b.x.id) === b && !HUBS.has(b.x.cat) && b.x.cat !== "quote" && !WAY_ENDS.has(b.kind)) reach(b); }
       const heaps = new Map();

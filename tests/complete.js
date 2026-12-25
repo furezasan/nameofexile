@@ -56,10 +56,14 @@ for (const [w, n] of [["Foulborn", 250], ["Synthesised", 850], ["Runeforged", 50
   const e = g.entries.find(e => e.name === "Einhar"), o = []; for (let i = 0; i < 150; i++) o.push(g.generate({ game: "1", cls: "any", asc: null, tone: "mixed", chips: [e.id], avoid: o.slice(-30).map(r => r.name) }));
   if (!o.some(r => r.parts.some(p => p.source && p.source.id >= 100000))) bad.push("no name from a long line"); if (!g.search("Red Herrings annoy", "1", 5).length) bad.push("a long line can't be searched"); }
 
-// General terms: names join them by themselves, and nothing that only looks alike does
+// Concepts: names join them by themselves, and nothing that only looks alike does
 { const at = n => G.nodes.findIndex(x => x[0] === n && G.cats[x[1]][3] === "term"), of = n => { const i = at(n); return new Set(G.links.filter(l => l[0] === i || l[1] === i).map(l => G.nodes[l[0] === i ? l[1] : l[0]][0])); };
-  if (G.nodes.filter(n => G.cats[n[1]][3] === "term").length < 35) bad.push("general terms are missing");
-  for (const [t, l] of [["Fishing", ["Krillson, Master Fisherman", "The Fishmonger", "Fishing Rod"]], ["Sailing", ["Captain Fairgraves"]], ["Smithing", ["The Anvil"]], ["Execution", ["The Executioner"]]]) for (const n of l) if (!of(t).has(n)) bad.push(n + " is not in " + t);
-  for (const [t, n] of [["Priesthood", "Monkey"], ["Music", "Harpy"], ["Royalty", "Kingsmarch"], ["Witchcraft", "The Covenant"]]) if (of(t).has(n)) bad.push(n + " is in " + t); }
+  if (G.nodes.filter(n => G.cats[n[1]][3] === "term").length < 75) bad.push("concepts are missing");
+  for (const [t, l] of [["Fishing", ["Krillson, Master Fisherman", "The Fishmonger", "Fishing Rod"]], ["Sailing", ["Captain Fairgraves"]], ["Smithing", ["The Anvil"]], ["Execution", ["The Executioner"]], ["Fish", ["Krillson, Master Fisherman", "Exotic Fish", "Fishing", "Water"]], ["Water", ["Sea", "Lakes", "Rivers"]], ["Nets", ["Simple Rope Net"]], ["Boats", ["Shipyard"]], ["Crabs", ["King Crab's Claw", "Cave Crab"]], ["Wolves", ["Fungal Wolf"]]]) for (const n of l) if (!of(t).has(n)) bad.push(n + " is not in " + t);
+  for (const [t, n] of [["Priesthood", "Monkey"], ["Music", "Harpy"], ["Royalty", "Kingsmarch"], ["Witchcraft", "The Covenant"], ["Birds", "The Ravenous God"], ["Marshes", "Marshal of Divinity"], ["Worms", "Life Leech"], ["Lakes", "Oath of Spring"], ["Sea", "Blast Waves"]]) if (of(t).has(n)) bad.push(n + " is in " + t); }
+
+// Krillson names his fish from time to time, and body parts draw no lines
+{ const e = g.entries.find(e => /^Krillson,/.test(e.name)); let n = 0; const o = []; for (let i = 0; i < 300; i++) { const r = g.generate({ game: "1", cls: "any", asc: null, tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: o.slice(-6) }); o.push(r.name); if (r.parts.some(p => p.source && p.source.id !== e.id && /fish|herring|shark|minnow|angl/i.test(p.source.name))) n++; } if (n < 6 || n > 60) bad.push("Krillson's fish: " + n + " of 300");
+  if (G.nodes.some(x => G.cats[x[1]][3] === "term" && /^(Claws?|Pincers?|Fangs?|Paws?)$/.test(x[0]))) bad.push("a body part is on the graph"); }
 
 console.log(bad.length ? "FAILED " + bad.join(" | ") : "ok " + core.length + " names from the game files, " + some.length + " searched and on the graph");

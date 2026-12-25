@@ -1,9 +1,18 @@
-# General terms: what a name can have to do with, whoever or whatever it is. Nothing is linked by hand: tools/build-graph.mjs reads every name, item text and
-# speaker, and what fits joins by itself. The generator takes its related words from here as well.
-# Term | words that make a name part of it (* any ending) | words that make an item's text or somebody's talk part of it, where they differ | related words for names
-Fishing | fish fishes fishing fisherm?n fishmonger angler* angling whaler* catfish swordfish bait baited lure* fishing-rod | fish fishes fishing fisherm?n angler* whaler* | Angler Hook Bait Tackle Net Rod Catch Harpoon Whaler Lure
-Sailing | sail sails sailing sailcloth sailor* ship ships shipping shipyard* shipment* shipwreck* captain* admiral* mariner* harbour* harbourmaster dock* boat* voyage* anchor anchors mast helmsm?n navigator* crew* galleon | ship ships sail sailed sailing sailor* harbour voyage crew captain* | Sail Mast Anchor Helm Voyage Crew Harbour Keel Rudder Compass
-Piracy | pirate* corsair* buccaneer* privateer* brinerot plunder* mutin* smuggler* | pirate* corsair* buccaneer* brinerot plunder* mutin* smuggler* | Corsair Plunder Cutlass Mutiny Plank Cannon Smuggler Buccaneer
+# Concepts: what a name can have to do with, whoever or whatever it is. Nothing is linked by hand: tools/build-graph.mjs reads every name, item text and
+# speaker, and what fits joins by itself. The generator takes its related words from here as well, and what else belongs: the fewer a concept has, the closer they are.
+# Concept = creature < what it is part of | words that make a name one (* any ending) | words that make an item's text or somebody's talk one, where they differ | related words for names
+# A creature is one of CREATURES in js/themes.js: everything of that sort joins, and its body parts and lair stay there. Those shape names and draw no lines
+Water | water waters watery drown* flood* | water waters drown* flood* | Water Flood Ripple Current Droplet Torrent Splash
+Sea < Water | sea seas ocean* tide tides tidal reef* coral* shoal* abyssal-depths brine briny coast* shore* seabed* beach* cove atoll* undertow* tidebreaker* | sea seas ocean* tide tides waves shore* coast* brine | Tide Reef Brine Shore Wave Coral Undertow Shoal
+Rivers < Water | river* riverbank* waterfall* falls canal canals waterway* ford fords stream streams brook delta aqueduct* riverways | river* stream streams | River Rapids Ford Waterfall Bank Delta Brook
+Lakes < Water | lake* lagoon* pond* pool pools mere oasis wellspring* springs desert-spring frozen-spring | lake lakes lagoon pond pool | Lake Lagoon Pond Pool Mere Oasis Wellspring
+Marshes < Water | marsh marshes marshland* swamp* bog bogs mire fen quagmire mangrove* wetland* | marsh marshes marshland* swamp* bog mire | Marsh Swamp Bog Mire Reed Peat Fen
+Boats < Sailing | boat boats ship ships shipyard* shipwreck* shipment* raft* galleon* longship* barge* ferry ferrym?n hull* rigging figurehead* keel* | boat boats ship ships raft | Hull Keel Raft Rigging Deck Stern Prow Figurehead
+Nets < Fishing | net nets netted trawl* | net nets netted | Net Trawler Mesh Knot
+Fish = fish < Fishing, Water | fish fishes catfish swordfish shark* eel eels piranha* carp anglerfish herring* minnow* | fish fishes herrings | Fin Gill Scale Shoal Herring Minnow
+Fishing | fishing fisherm?n fishmonger angler* angling whaler* bait baited lure lures fishing-rod harpoon* | fishing fisherm?n angler* whaler* fishing-rod | Angler Hook Bait Tackle Rod Catch Harpoon Whaler Lure
+Sailing < Sea | sail sails sailing sailor* captain* admiral* mariner* helmsm?n navigator* crew* voyage* anchor anchors harbour* docks | sail sailed sailing sailor* harbour voyage* crew | Sail Mast Anchor Helm Voyage Crew Harbour Keel Rudder Compass
+Piracy < Sailing | pirate* corsair* buccaneer* privateer* brinerot plunder* mutin* smuggler* | pirate* corsair* buccaneer* brinerot plunder* mutin* smuggler* | Corsair Plunder Cutlass Mutiny Plank Cannon Smuggler Buccaneer
 Smithing | smith smiths smithing smithy blacksmith* forge forges forgemaster* anvil* bellows foundry forged ironworks tongs | blacksmith* anvil* forge forged smith | Anvil Hammer Tongs Bellows Forge Blacksmith Ingot Furnace Rivet Quench
 Hunting | hunt hunted hunter* hunting hunts huntsm?n huntress trapper* poacher* stalker* tracker* quarry headhunter* falconer* snare* | hunt hunted hunter* hunting quarry trapper* | Quarry Snare Trail Trophy Tracker Trapper Prey Falcon Ambush
 Mining | mine mines miner* mineshaft* quarr* ore delve* delving delver* pickaxe* excavat* azurite prospector* | mine mines miner* mineshaft* ore delve delving | Pickaxe Lantern Shaft Ore Vein Tunnel Rubble Prospector Seam
@@ -22,15 +31,15 @@ Music | song* music* bard bards harp harps harpist* drum* choir* hymn* lute* dir
 Theatre | theatre* actor* jester* mask masks performer* puppet* curtain* carnival* circus* fool fools | theatre* actor* jester* mask masks puppet* audience | Mask Stage Curtain Jester Puppet Encore Audience Farce
 Scholarship | scholar* librar* archiv* tome* scribe* book books sage sages historian* history histories study studies research* scientist* professor* academ* | scholar* librar* archiv* tome tomes scribe* research* | Library Tome Scribe Quill Archive Scholar Ink Index Lecture
 Law | judge* judg* court courts law lawm?n verdict* justice* tribunal* magistrate* jury | judge judged judgement justice law laws verdict tribunal | Verdict Gavel Trial Judge Oath Sentence Magistrate Warrant
-Prison | prison* jail* gaol* dungeon* cell cells warden wardens inmate* shackle* cage cages caged captive* torture* | prison* jail* dungeon* shackle* captive* cage | Shackle Cell Jailer Warden Gallows Dungeon Convict Escape Fetter
-Execution | execution* headsm?n gallows hanged hangm?n guillotine* behead* decapitat* noose* butcher butchers butchery butcher's | execution* headsm?n gallows hanged behead* noose | Gallows Noose Headsman Axe Scaffold Blindfold Block Hangman
+Prison < Law | prison* jail* gaol* dungeon* cell cells warden wardens inmate* shackle* cage cages caged captive* torture* | prison* jail* dungeon* shackle* captive* cage | Shackle Cell Jailer Warden Gallows Dungeon Convict Escape Fetter
+Execution < Law | execution* headsm?n gallows hanged hangm?n guillotine* behead* decapitat* noose* butcher butchers butchery butcher's | execution* headsm?n gallows hanged behead* noose | Gallows Noose Headsman Axe Scaffold Blindfold Block Hangman
 Burial | grave graves gravekeeper* gravewalk* gravedigger* tomb* crypt crypts coffin* cemeter* mausole* undertaker* funeral* burial* catacomb* sepulch* sarcophag* shroud* | grave graves tomb tombs coffin* funeral* buried bury crypt crypts | Coffin Shroud Tomb Epitaph Gravedigger Hearse Mourner Crypt Wake
 Prophecy | prophe* oracle* seer seers omen* fate fates fated augur* diviner* divination fortune-teller* destin* tarot* | prophe* oracle* seer omen omens fate destiny | Omen Oracle Seer Vision Destiny Augury Riddle Portent
 Witchcraft | witch* hag hags coven covens coven's hex hexes hexer* hexed curse* cauldron* warlock* | witch* coven covens coven's hex hexes curse cursed | Coven Hex Cauldron Crone Broom Jinx Familiar Wart
 Priesthood | priest* bishop* archbishop* cleric* pontiff* preacher* chapel* cathedral* altar* prayer* templar* monk monks abbot* abbey* acolyte* | priest* bishop* altar pray* sermon* worship* | Altar Sermon Chapel Prayer Bishop Incense Relic Pilgrim Choir
 Royalty | king kings king's queen queens emperor* empress* throne* crown* prince princes princess* royal royals royalty monarch* regent* imperial | king kings queen emperor empress throne crown | Crown Throne Sceptre Regent Coronet Dynasty Court Decree
 Soldiery | soldier* legion legions general generals garrison* militia* barracks battalion* knight* vanguard* war warlord* battle* siege* | soldier* army armies battle battles war wars siege legion legions | Banner Garrison Siege Vanguard Barracks Soldier Bugle March Rampart
-Archery | archer* bow bows bowm?n arrow* quiver* marksm?n fletch* deadeye* sniper* ballista* crossbow* | archer* bow arrow arrows quiver marksm?n | Arrow Quiver Fletcher Bowstring Archer Volley Bullseye Longbow
+Archery < Soldiery | archer* bow bows bowm?n arrow* quiver* marksm?n fletch* deadeye* sniper* ballista* crossbow* | archer* bow arrow arrows quiver marksm?n | Arrow Quiver Fletcher Bowstring Archer Volley Bullseye Longbow
 Engineering | engineer* cogwork* clockwork* automat* machine* machinarium machinations machination inventor* contraption* gear gears piston* construct constructs mechanic* | machine* invention* engineer* automat* mechanism* | Cogwheel Piston Gear Lever Spring Engineer Blueprint Clockwork
 Astronomy | star stars starfall* constellat* celest* moon moons comet* meteor* eclipse* astral cosm* astrolabe* zodiac | star stars moon constellat* comet* eclipse* | Star Comet Eclipse Orbit Zenith Nebula Telescope Meteor
 Gardening | garden* bloom* flower* blossom* thorn* rose roses petal* vine* sapling* | garden* flower flowers bloom* blossom* petal petals | Petal Thorn Blossom Trellis Gardener Bouquet Pollen Ivy
@@ -38,3 +47,40 @@ Dreaming | dream dreams dreamer* dreaming nightmare* sleep* slumber* insomnia* l
 Exploration | explor* expedition* pathfinder* wander* wayfar* pilgrim* travel* frontier* pioneer* scout scouts scouting | expedition* explor* wander* travel* journey* | Frontier Lantern Trail Compass Pathfinder Wanderer Horizon Pioneer
 Espionage | spy spies agent agents operative operatives syndicate* infiltrat* assassin* informant* saboteur* | spy spies agent agents assassin* infiltrat* | Cipher Alias Dagger Informant Agent Disguise Intrigue Mole
 Masonry | mason* stonemason* sculpt* statue* quarrym?n pillar* monolith* architect* bricklayer* obelisk* | sculpt* statue* architect* pillar* masonry | Chisel Statue Pillar Sculptor Keystone Mortar Marble Obelisk
+
+# Creatures
+Crabs = crab < Sea | crab crabs crustacean* lobster*
+Squid = squid < Sea | squid kraken* octopus* tentacle*
+Turtles = turtle < Sea | turtle* tortoise*
+Sirens = siren < Sea | siren* mermaid* nymph*
+Spiders = spider | spider* arachnid* broodmother*
+Insects = insect | beetle* mantis locust* centipede* insect* cicada* moth moths wasp* hornet* cockroach*
+Scorpions = scorpion | scorpion*
+Birds = bird | bird birds raven ravens raven's crow crows vulture* owl owls eagle* hawk* falcon* magpie* gull gulls
+Rhoas = rhoa | rhoa rhoas
+Bats = bat | bat bats
+Wolves = wolf | wolf wolves wolf's hound* werewolf* direwolf*
+Bears = bear | bear bears ursa*
+Big Cats = cat | cat cats panther* lynx* tiger* lion lions leopard* jaguar*
+Apes = ape | ape apes monkey* baboon* gorilla* silverback*
+Rats = rat | rat rats rodent* vermin
+Boars = boar | boar boars warthog*
+Goats = goat | goat goats goatm?n ram rams
+Bulls = bull | bull bulls ox oxen bison minotaur*
+Stags = stag | stag stags elk deer hart
+Elephants = elephant | elephant* mammoth* mastodon*
+Snakes = snake | snake* serpent* viper* cobra* adder* python*
+Reptiles = reptile | lizard* crocodile* basilisk* iguana* salamander* newt*
+Dragons = dragon | dragon* drake drakes wyvern* wyrm* hydra* chimera*
+Frogs = frog | frog* toad toads
+Worms = worm | worm worms maggot* larva*
+Skeletons = skeleton < Undead | skeleton* skeletal
+Corpses = corpse < Undead | corpse corpses zombie* ghoul* cadaver* mummy mummies mummified
+Ghosts = ghost < Undead | ghost* spectre* phantom* phantasm* banshee* wraith* apparition* poltergeist*
+Undead | undead lich liches necromancer* necromanc* reanimat* | undead lich necromanc* | Lich Revenant Crypt Marrow Unrest Husk
+Vampires = vampire | vampire* vampiric bloodsucker*
+Treants = tree | treant* spriggan* sapling*
+Golems = stone | golem* gargoyle* colossus colossi
+Machines = machine < Engineering | automaton* cogwork*
+Demons = demon | demon demons demonic fiend fiends devil* imp imps
+Giants = giant | giant giants troll* ogre* goliath* cyclops titan titans behemoth*

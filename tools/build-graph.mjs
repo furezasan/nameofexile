@@ -469,32 +469,44 @@ for (const e of entries) {
   link(a, b, KNOWN, "is the " + how + " form of", "has the " + how + " form", e.game);
 }
 
-/* General terms (tools/general-terms.txt): fishing, sailing, the law. A name joins by its own words, an item by its text, somebody by what they keep talking about */
+/* Concepts (tools/concepts.txt): fishing, which is part of nothing, fish, which are part of it and of water. A name joins by its own words, an item by its text, somebody by what they keep talking about */
 const GENERAL = 26, general = [];
 {
   const NOT = new Set(["quote", "concept", "meta", "build", "own", "prefix", "suffix", "mtx", "stat", "class", "league", "expansion"]), rxOf = s => new RegExp("(?<![A-Za-z'])(?:" + s.trim().split(/\s+/).map(w => w.replace(/-/g, "[ -]").replace(/m\?n/g, "m[ae]n").replace(/\*/g, "[a-z]*")).join("|") + ")(?![a-z])", "i");
   const talkOf = new Map(); for (const v of ["1", "2"]) for (const x of JSON.parse(readFileSync(new URL("raw/repoe" + v + "-npc.json", import.meta.url), "utf8"))) for (const w of x.npcs) { if (!talkOf.has(w)) talkOf.set(w, new Set()); talkOf.get(w).add(x.text); }
   const speakers = [...talkOf].map(([w, l]) => [who(w), [...l]]).filter(([n, l]) => n && isPerson(n) && l.length > 3), all = entries.filter(e => !NOT.has(e.cat) && !/^(Runeforged|Runemastered|Synthesised|Foulborn) /.test(e.name) && !e.hidden), pairs = new Set(links.flatMap(l => [l.a.name + "|" + l.b.name, l.b.name + "|" + l.a.name])), nodeAt = new Map(nodes.map(n => [(n.was || n.cat) + "|" + n.name, n]));
   const nodeOf = e => { const k = e.cat + "|" + e.name; let n = exact(e.name, ["faction"]) || nodeAt.get(k); if (!n) { n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); nodeAt.set(k, n); call(n.name, n); } return n; };
-  for (const row of readFileSync(new URL("general-terms.txt", import.meta.url), "utf8").split(/\r?\n/)) {
-    if (!row || row[0] === "#") continue;
-    const [name, inName, inText, related] = row.split("|").map(s => s.trim()), rn = rxOf(inName), rt = rxOf(inText || inName);
+  const rows = readFileSync(new URL("concepts.txt", import.meta.url), "utf8").split(/\r?\n/).filter(r => r && r[0] !== "#").map(row => { const [head, inName, inText, related] = row.split("|").map(s => s.trim()), [, name, kind, parts] = /^([^=<]+?)(?: = (\w+))?(?: < (.+))?$/.exec(head); return { name, kind, of: parts ? parts.split(", ") : [], inName, inText: inText === undefined && kind ? "" : inText || inName, related: related || kind && (window.NOE_THEMES.LAIRS[kind] || []).join(" ") || "", joined: new Map() }; });
+  const CREATURE = new Set(["monster", "beast", "boss", "god"]), sortOf = new Map(all.filter(e => CREATURE.has(e.cat)).map(e => { const b = window.NOE_THEMES.bodyOf(e.name, e.cat); return [e, b && (b.kind === "own" ? b.like : b.kind)]; }));
+  const start = links.length;
+  for (const c of rows) {
+    const { name, kind, joined } = c, rn = rxOf(c.inName), rt = c.inText && rxOf(c.inText);
     let t = nodes.find(n => n.name === name && n.cat === "mechanic"); if (!t) { t = { name, cat: "term", game: "b", own: true }; nodes.push(t); } else { t.was = t.cat; t.cat = "term"; }
-    const joined = new Map(), join = (n, g) => { if (n !== t) joined.set(n, joined.has(n) && joined.get(n) !== g ? "b" : g); };
-    for (const e of all) if (rn.test(e.name)) join(nodeOf(e), e.game);
-    for (const f of flavour) if (rt.test(f.text)) { const e = all.find(e => e.cat === "unique" && e.name === f.name); if (e) join(nodeOf(e), e.game); }
-    for (const [n, l] of speakers) { const hits = l.filter(x => rt.test(x)).length; if (hits > 2 && hits / l.length >= 0.12) join(n, n.game); }
-    general.push([name, related, [...joined.keys()].map(n => (n.was || n.cat) + "|" + n.name)]);
+    c.node = t; const join = (n, g) => { if (n !== t) joined.set(n, joined.has(n) && joined.get(n) !== g ? "b" : g); };
+    for (const e of all) if (kind && sortOf.get(e) ? sortOf.get(e) === kind : rn.test(e.name)) join(nodeOf(e), e.game);      // a Hellion Hound is what it is, whatever else its name says
+    if (rt) {
+      for (const f of flavour) if (rt.test(f.text)) { const e = all.find(e => e.cat === "unique" && e.name === f.name); if (e) join(nodeOf(e), e.game); }
+      for (const [n, l] of speakers) { const hits = l.filter(x => rt.test(x)).length; if (hits > 2 && hits / l.length >= 0.12) join(n, n.game); }
+    }
     for (const [n, g] of joined) if (!pairs.has(n.name + "|" + t.name)) link(n, t, GENERAL, "has to do with", "has to do with", g);
-    if (process.argv.includes("--terms")) console.log(name + " " + joined.size + ": " + [...joined.keys()].map(n => n.name).slice(0, 400).join(", "));
+  }
+  // All of a concept, with what is part of it. The fewer they are, the more two of them have in common
+  const byName = new Map(rows.map(c => [c.name, c])), under = c => { const s = new Set([c]); for (const x of s) for (const y of rows) if (y.of.includes(x.name)) s.add(y); return s; };
+  const mark = links.length;
+  for (const c of rows) for (const p of c.of) { if (!byName.has(p)) throw new Error("no concept " + p); link(c.node, byName.get(p).node, GENERAL, "is part of", "takes in", "b"); }
+  links.splice(start, 0, ...links.splice(mark));      // Water: first the sea, the rivers and the lakes
+  for (const c of rows) {
+    const every = new Set([...under(c)].flatMap(x => [...x.joined.keys()])), far = Math.round(Math.max(1.5, Math.min(5.5, 1 + Math.log2(every.size / 18))) * 2) / 2;
+    general.push([c.name, c.related, [...c.joined.keys()], far, c.kind || "", c.of]);
+    if (process.argv.includes("--terms")) console.log(c.name + " " + c.joined.size + " (" + every.size + ", " + far + "): " + [...c.joined.keys()].map(n => n.name).join("; "));
   }
   baseThem();      // the uniques that came in just now
-  console.log({ generalTerms: general.length, joined: general.reduce((s, x) => s + x[2].length, 0) });
+  console.log({ concepts: general.length, joined: general.reduce((s, x) => s + x[2].length, 0) });
 }
 
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "General Term" };      // the rest as the generator says it
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "Concept" };      // the rest as the generator says it
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
@@ -521,7 +533,8 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 {
   const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|"), rows = use.map(l => [num(ids, call(l.a)), num(ids, call(l.b)), l.type, num(says, l.ab + "|" + l.ba), l.game === "b" ? 0 : l.game].join());
-  writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";"), general }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
+  const concepts = general.map(([name, words, l, far, kind, of]) => [name, words, l.map(n => num(ids, call(n))).join(), far, kind, of]);
+  writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";"), general: concepts }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
   console.log({ tiesForNames: rows.length });
 }
 // Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it

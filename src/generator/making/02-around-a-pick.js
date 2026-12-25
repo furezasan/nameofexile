@@ -122,10 +122,11 @@
       return turnSeenGroups.get(key);
     }
     const turnKey = e => (turnOf(e) ? "|" + itemTurn.cell : "");
-    // The general terms it has to do with, and their words (tools/general-terms.txt, by way of the graph)
+    // The concepts it has to do with (tools/concepts.txt, by way of the graph), the narrowest first: { name, words, all: who else, by cat|name, far: how far they are, kind: the creature it is, of: what it is part of }
     let generalAt = null;
+    const conceptAt = new Map(), CREATURE = new Set(["monster", "beast", "boss", "god"]);
     function generalOf(e) {
-      if (!generalAt) { const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.general) return []; generalAt = new Map(); for (const [t, words, l] of T.general) { const row = [t, words.split(" ").filter(okWord), l]; for (const k of l) keepIn(generalAt, k, row); if (!generalAt.has("mechanic|" + t)) generalAt.set("mechanic|" + t, [row]); } }
+      if (!generalAt) { const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.general) return []; generalAt = new Map(); conceptAt.clear(); const keys = T.names.map(n => n.split("|").slice(0, 2).join("|")); for (const [name, words, l, far, kind, of] of T.general.slice().sort((a, b) => a[3] - b[3])) { const row = { name, words: words.split(" ").filter(okWord), all: l.split(",").filter(Boolean).map(i => keys[i]), far, kind, of }; conceptAt.set(name, row); for (const k of row.all) keepIn(generalAt, k, row); if (!generalAt.has("mechanic|" + name)) generalAt.set("mechanic|" + name, [row]); } }
       return (generalAt.get(e.cat + "|" + e.name) || []).slice(0, 4);
     }
     function allGroupsOf(e, game) {
@@ -158,7 +159,7 @@
         put("made", 4, { n: bases.map(n => n.slice(5)).filter(okWord) });
         put("made", 4, { n: [...new Set(entries.filter(x => x.cat === "unique" && here(x) && worn.has(x.name)).flatMap(x => x.tokens.filter(t => t.pos === "n" && !t.loose && !t.derived && okWord(t.w)).map(t => t.w)))] });
       }
-      const about = generalOf(e); for (const [t, words] of about) put("general", 5 / about.length, { why: t.toLowerCase(), n: words });
+      const about = generalOf(e).filter(c => c.words.length && !(c.kind && CREATURE.has(e.cat))); for (const c of about) put("general", 5 / about.length, { why: c.name.toLowerCase(), n: c.words });      // a creature has its lair already
       const idea = linksIn(e, game).slice(0, 3).map(k => THEMES.conceptWords(k)).filter(Boolean), th = e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 3);
       if (NAMED_ONLY.has(e.cat)) { if (e.cat !== "meta") put("kind", 4, kindGroup.get(e.cat)); const all = TABLES[e.cat] ? tableGroups(e, game, out) : out; groupSeen.set(key, all); return all; }
       if (!b && idea.length) put("idea", 4, { n: [...new Set(idea.flatMap(x => x[0]))].filter(okWord), who: [...new Set(idea.flatMap(x => x[1]))].filter(okWord), jokes: idea.flatMap(x => x[2] || []) });

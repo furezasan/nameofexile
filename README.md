@@ -42,7 +42,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `tools/lore-ties.tsv`, `tools/town-folk.tsv`, `tools/league-things.tsv` and the game's text |
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole. Loaded after the first names. Made by `tools/build-data.mjs` |
-| `tools/general-terms.txt` | General terms such as fishing, sailing and smithing: the words that make a name part of one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
+| `tools/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
 | `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
