@@ -9,7 +9,7 @@ const ORDER = ["tied", "ties", "lines", "pick", "run", "ear", "talk", "mix", "pa
   nothing: [4, 0, 26, 3, 19, 7, 5, 0, 36],
   "a class": [0, 3, 28, 9, 24, 7, 4, 0, 24],
   "one pick": [25, 13, 21, 7, 17, 4, 2, 0, 11],
-  "two picks": [11, 4, 23, 14, 9, 5, 0, 24, 10]
+  "two picks": [10, 8, 20, 17, 9, 5, 0, 24, 7]
 };
 const KINDS = "unique skill god boss league mechanic concept place currency notable monster base".split(" ").filter(k => ["1", "2"].every(v => g.entries.some(e => e.cat === k && !e.hidden && !e.extra && (e.game === "b" || e.game === v)))), by = Object.fromEntries(KINDS.map(k => [k, g.entries.filter(e => e.cat === k && !e.hidden && !e.extra)]));
 const part = +process.argv[2] || 0, parts = process.argv[2] ? 4 : 1;

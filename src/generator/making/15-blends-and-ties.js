@@ -144,7 +144,7 @@
     /* Something to want, and the slam that is surely the one: MirrorGoals, RNGGoals, AboutToHit, KitavaAboutToHit */
     const GOALS = "GrindingGear|GrindingGear|Mirror:Mirror of Kalandra|Mirror:Mirror of Kalandra|RNG:RNG|RNG:RNG|Div:Divine Orb|Mageblood:Mageblood|Headhunter:Headhunter|LevelHundred|SixLink|TierOne|Uber|Hideout:Hideout|Stash:Stash|Loot:Loot|DPS:DPS|Exile|Endgame|Crafting:Crafting|Lootsplosion|MaxBlock".split("|").map(s => s.split(":"));
     const GOAL_FORMS = { mixed: ["{x}Goals:6", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "My{x}Goals:0.8"],
-      silly: ["{x}Goals:5", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "{x}GoalsAgain:0.7", "Failed{x}Goals:1", "Unreal{x}Goals:0.5", "Daily{x}Goals:0.8", "Lower{x}Goals:0.6", "NextOneIs{x}:1.2", "StillAboutToHit{x}:0.8", "Since{x}:2.5"] };      // TenDaysSinceMageblood
+      silly: ["{x}Goals:5", "AboutToHit{x}:2.5", "AlmostHit{x}:1", "{x}GoalsAgain:0.7", "Failed{x}Goals:1", "Unreal{x}Goals:0.5", "Daily{x}Goals:0.8", "Lower{x}Goals:0.6", "NextOneIs{x}:1.2", "StillAboutToHit{x}:0.8", "Since{x}:4"] };      // TenDaysSinceMageblood
     const ABOUT_TO = "AboutToHit AboutToHit AboutToHit JustAboutToHit StillAboutToHit ThisOneWillHit NextSlamWillHit AboutToHitBig ItsAboutToHit OneMoreAndItHits SwearItsAboutToHit AboutToBrick AlwaysAboutToHit NeverAboutToHit AboutToHitReset".split(" ");
     const GOAL_CATS = new Set(["unique", "currency", "card", "mechitem", "league", "mechanic", "boss", "god", "place", "own", "meta", "socket", "base"]);
     // GodTierDrops, GodTierRNG, GodTierMageblood, GodTierKitavaDrops

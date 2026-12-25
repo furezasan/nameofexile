@@ -492,12 +492,29 @@
   addEventListener("hashchange", () => open(location.hash.slice(1)));
 
   /* ---------- search ---------- */
+  // Nothing by that name: what is a letter or two off. "unfolding dawn" finds Enfolding Dawn. Every word typed has to be close to a word of the name
+  function offBy(a, b, most) {      // letters to change, add or leave out, no more than most
+    if (Math.abs(a.length - b.length) > most) return 9;
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+    return row[b.length] <= most ? row[b.length] : 9;
+  }
+  function nearMiss(name, q) {      // how far off, or 9 and more
+    const words = name.toLowerCase().split(/[^a-z]+/).filter(Boolean); let n = 0;
+    for (const x of q.split(/[^a-z]+/).filter(Boolean)) {
+      const most = x.length > 6 ? 2 : x.length > 3 ? 1 : 0; let off = 9;
+      for (const y of words) if (y.startsWith(x)) { off = 0; break; } else if (most && Math.abs(x.length - y.length) <= most) off = Math.min(off, offBy(x, y, most));
+      n += off; if (n > 8) return 9;
+    }
+    return n;
+  }
   function find(q) {
     q = q.toLowerCase().trim(); if (!q) return [];
     const tier = /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q); if (tier && !N.some(n => n.name.toLowerCase().includes(q))) q = tier[1];      // "Lesser Storm Rune": listed once, as Storm Rune
     if (/ (support|map)$/.test(q) && !N.some(n => n.name.toLowerCase().includes(q))) q = q.replace(/ \w+$/, "");      // "Dunes Map", as the game writes it
-    return N.map(n => { const t = (n.name + (n.also ? " / " + n.also : "") + (n.old ? " / " + n.old : "")).toLowerCase(), i = t.indexOf(q), said = n.shorts && n.shorts.toLowerCase().split(", ").includes(q); return [n, said ? 38 + Math.min(15, n.out.length / 2) : i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
+    const hits = N.map(n => { const t = (n.name + (n.also ? " / " + n.also : "") + (n.old ? " / " + n.old : "")).toLowerCase(), i = t.indexOf(q), said = n.shorts && n.shorts.toLowerCase().split(", ").includes(q); return [n, said ? 38 + Math.min(15, n.out.length / 2) : i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
       .filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 7).map(x => x[0]);
+    return hits.length || q.length < 4 ? hits : N.map(n => [nearMiss(n.name, q), n]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || b[1].out.length - a[1].out.length).slice(0, 7).map(x => x[1]);
   }
   for (const [id, pick] of [["from", n => go(n.slug)], ["to", n => go(me ? me.slug + "/" + n.slug : n.slug)]]) {
     const box = $(id), list = $(id + "List"); let hits = [], at = 0, typed = false;

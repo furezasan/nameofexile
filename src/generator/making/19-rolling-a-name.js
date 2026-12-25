@@ -42,7 +42,7 @@
         if (got > reach || (got === reach && s > top)) { best = r; top = s; }
         if (got > reach) { reach = got; good = 0; }
         if (got === reach) good++;
-        if (reach < full && (wants.length > 2 || k % 8 === 7)) groupTurn.name = null;      // this group has no room for all that was picked
+        if (reach < full && (wants.length > 2 || k % 8 === 7)) { groupTurn.name = null; groupTurn.out.clear(); }      // this group has no room for all that was picked
         const time = performance.now() - t0;
         if ((reach === full && (good >= n || top > 2.4 || time > 30)) || (time > 60 && k > 14) || time > 150) break;      // good enough, or a slow phone
       }
@@ -342,6 +342,22 @@
       return s.match(/(?:CoCIceNova|CoC|HoWA|CwC|CoS|QoL|PoB|MoM|AoF|HoA|HoT|HoI|DoT|PConc|PBoD|HotG|CoMD)(?![a-z])|[A-Z]{2,}(?=[A-Z][a-z]|$)|[A-Z][a-z]*/g) || [s];
     }
 
+    // Nothing by that name: what is a letter or two off. "unfolding dawn" finds Enfolding Dawn. Every word typed has to be close to a word of the name
+    function offBy(a, b, most) {      // letters to change, add or leave out, no more than most
+      if (Math.abs(a.length - b.length) > most) return 9;
+      let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+      return row[b.length] <= most ? row[b.length] : 9;
+    }
+    function nearMiss(name, q) {      // how far off, or 9 and more
+      const words = name.toLowerCase().split(/[^a-z]+/).filter(Boolean); let n = 0;
+      for (const x of q.split(/[^a-z]+/).filter(Boolean)) {
+        const most = x.length > 6 ? 2 : x.length > 3 ? 1 : 0; let off = 9;
+        for (const y of words) if (y.startsWith(x)) { off = 0; break; } else if (most && Math.abs(x.length - y.length) <= most) off = Math.min(off, offBy(x, y, most));
+        n += off; if (n > 8) return 9;
+      }
+      return n;
+    }
     function search(query, game, limit) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
@@ -375,7 +391,13 @@
       const plain = !scored.length && /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q);        // "Lesser Storm Rune": listed once, as Storm Rune
       if (plain) return search(plain[1], game, limit);
       scored.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
-      const most = limit || 12, l = scored.slice(0, most).map(s => s[1]);
+      const most = limit || 12;
+      let l = scored.slice(0, most).map(s => s[1]);
+      if (q.length > 3 && !(scored.length && scored[0][0] > 20)) {      // nothing has it as typed: names a letter or two off come before the loose ones
+        const lines = findLines(q, game, most); if (lines.length) return lines;
+        const near = entries.filter(e => !e.hidden && e.cat !== "quote").map(e => [nearMiss(e.name, q) + (game === "any" || e.game === "b" || e.game === game ? 0 : 0.5), e]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length).map(x => x[1]);
+        l = [...new Set([...near, ...l])].slice(0, most);
+      }
       return l.length < most ? [...l, ...findLines(q, game, most).filter(e => !l.includes(e))].slice(0, most) : l;      // then the long lines
     }
 
