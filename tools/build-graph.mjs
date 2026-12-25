@@ -2,7 +2,7 @@
 // Run: node tools/build-graph.mjs   (needs the files tools/fetch-*.mjs put in tools/raw/)
 // Ties between people come from tools/lore-ties.tsv, each read against its line; who is in which town from tools/town-folk.tsv. The rest comes from the game's data.
 import { readTree2 } from "./ggg-tree.mjs";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
@@ -63,6 +63,8 @@ const person = (w, game) => { const had = w === "Chaos" ? exact(w, ["god"]) : wh
   const n = { name: FULL[w] || w, cat: w === "Chaos" ? "god" : w === "Labyrinth" ? "place" : "boss", game, own: true }; nodes.push(n); people.push(n); call(n.name, n); missing.push(n.name); return n; };
 
 /* ---------- lines ---------- */
+// Dialogue that only a wiki has a copy of (tools/read-wiki.mjs)
+const copied = g => { const f = new URL(`raw/wiki${g}-speech.json`, import.meta.url); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).filter(x => x.npcs) : []; };
 const links = [], pairs = new Map(), lines = [], lineAt = new Map();
 const line = (text, by) => { const m = /^([A-Z][a-z]+): (?!.*\b[A-Z][a-z]+: )(.+)$/s.exec(text); if (m) [, by, text] = m;      // from a talk between two: the one who says it
   const k = text + "|" + by; if (!lineAt.has(k)) { lineAt.set(k, lines.length); lines.push([text, by]); } return lineAt.get(k); };
@@ -495,7 +497,7 @@ const WORKS = 27;
 const GENERAL = 26, general = [];
 {
   const NOT = new Set(["quote", "concept", "meta", "build", "own", "prefix", "suffix", "mtx", "stat", "class", "league", "expansion"]), rxOf = s => new RegExp("(?<![A-Za-z'])(?:" + s.trim().split(/\s+/).map(w => w.replace(/-/g, "[ -]").replace(/m\?n/g, "m[ae]n").replace(/\*/g, "[a-z]*")).join("|") + ")(?![a-z])", "i");
-  const talkOf = new Map(); for (const v of ["1", "2"]) for (const x of JSON.parse(readFileSync(new URL("raw/repoe" + v + "-npc.json", import.meta.url), "utf8"))) for (const w of x.npcs) { if (!talkOf.has(w)) talkOf.set(w, new Set()); talkOf.get(w).add(x.text); }
+  const talkOf = new Map(); for (const v of ["1", "2"]) for (const x of [...JSON.parse(readFileSync(new URL("raw/repoe" + v + "-npc.json", import.meta.url), "utf8")), ...copied(v)]) for (const w of x.npcs) { if (!talkOf.has(w)) talkOf.set(w, new Set()); talkOf.get(w).add(x.text); }
   const speakers = [...talkOf].map(([w, l]) => [who(w), [...l]]).filter(([n, l]) => n && isPerson(n) && l.length > 3), all = entries.filter(e => !NOT.has(e.cat) && !/^(Runeforged|Runemastered|Synthesised|Foulborn) /.test(e.name) && !e.hidden), pairs = new Set(links.flatMap(l => [l.a.name + "|" + l.b.name, l.b.name + "|" + l.a.name])), nodeAt = new Map(nodes.map(n => [(n.was || n.cat) + "|" + n.name, n]));
   const nodeOf = e => { const k = e.cat + "|" + e.name; let n = exact(e.name, ["faction"]) || nodeAt.get(k); if (!n) { n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); nodeAt.set(k, n); call(n.name, n); } return n; };
   const rows = readFileSync(new URL("concepts.txt", import.meta.url), "utf8").split(/\r?\n/).filter(r => r && r[0] !== "#").map(row => { const [head, inName, inText, related] = row.split("|").map(s => s.trim()), [, name, kind, parts] = /^([^=<]+?)(?: = (\w+))?(?: < (.+))?$/.exec(head); return { name, kind, of: parts ? parts.split(", ") : [], inName, inText: inText === undefined && kind ? "" : inText || inName, related: related || kind && (window.NOE_THEMES.LAIRS[kind] || []).join(" ") || "", joined: new Map() }; });
@@ -586,7 +588,11 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
   const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL, ABOUT, STAT]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|");
   put(db, "page", shown.map((n, i) => ({ id: i, kind: n.cat, name: n.name, game: n.game, also: n.also || null, listed: i < first.length ? 1 : 0, called: call(n) })));
-  put(db, "tie", links.map(l => ({ a: id.get(l.a), b: id.get(l.b), type: l.type, does: l.ab, done: l.ba, game: l.game, line: l.proof === undefined ? null : lines[l.proof][0], said_by: l.proof === undefined ? null : lines[l.proof][1] ?? null, in_names: AFTERWARDS.has(l.type) ? 0 : 1, source: l.source })));
+  // The whole speech each line is from: by the same speaker, or the item's text
+  const speeches = new Map(); for (const r of db.prepare("SELECT id, who, text FROM line").all()) for (const w of r.who.split("|")) { const k = plain(w.replace(/^From /, "")); if (!speeches.has(k)) speeches.set(k, []); speeches.get(k).push([r.id, plain(r.text)]); }
+  const wholeOf = lines.map(([text, by]) => { const k = plain(text.replace(/\n\s*[-\u2013\u2014][^\n]*$/, "")), w = plain(by || ""), look = l => (l || []).find(([, t]) => t.includes(k))?.[0]; return look(speeches.get(w)) ?? look([...speeches].filter(([n]) => w.length > 2 && n.length > 2 && (n.startsWith(w) || w.startsWith(n))).flatMap(([, l]) => l)) ?? null; });
+  console.log("lines with their whole speech", wholeOf.filter(x => x !== null).length, "of", lines.length);
+  put(db, "tie", links.map(l => ({ a: id.get(l.a), b: id.get(l.b), type: l.type, does: l.ab, done: l.ba, game: l.game, line: l.proof === undefined ? null : lines[l.proof][0], said_by: l.proof === undefined ? null : lines[l.proof][1] ?? null, whole: l.proof === undefined ? null : wholeOf[l.proof], in_names: AFTERWARDS.has(l.type) ? 0 : 1, source: l.source })));
   put(db, "concept", general.map(([name, words, , far, kind, up]) => ({ name, part_of: [].concat(up || []).join("|") || null, words: JSON.stringify(words), creature: kind || null, far })));
   put(db, "in_concept", general.flatMap(([concept, , l]) => l.map(n => ({ concept, page: id.get(n) }))));
   const rows = db.prepare("SELECT a.called AS a, b.called AS b, type, does, done, tie.game FROM tie JOIN page a ON a.id = tie.a JOIN page b ON b.id = tie.b WHERE in_names = 1 ORDER BY tie.id").all().map(r => [num(ids, r.a), num(ids, r.b), r.type, num(says, r.does + "|" + r.done), r.game === "b" ? 0 : r.game].join());
@@ -632,7 +638,7 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== 
     for (const n of [...story, ...shown]) if (n.cat === "place" ? story.has(n) || n.game === "b" && !everywhere.has(n.name) || n.game === g && !everywhere.has(n.name) : (n.game === g || n.game === "b") && (isPerson(n) || n.cat === "faction")) { const short = n.name.split(", ")[0], main = isPerson(n) && who(short); put(short, at.get(main && at.has(main) ? main : n)); if (n.short) put(n.short, at.get(n)); }
     const ofKrillson = g === "1" ? JSON.parse(readFileSync(new URL("raw/repoe1-npc.json", import.meta.url), "utf8")).filter(x => /\bKrillson\b/.test(x.text) && x.npcs[0] !== "Krillson").map(x => ({ topic: "Krillson", who: x.npcs[0], text: x.text })) : [];
     const topicOf = r => (/^Krillson/.test(r.who) ? (/^(_|Introduction|Claim)/.test(r.topic) ? QUEST_NAME : r.topic.replace(/^FishChat|, Master Cartographer$/g, "")) : r.topic);
-    for (const r of [...placesOf(g, "talk").map(r => ({ ...r, topic: topicOf(r) })), ...ofKrillson]) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
+    for (const r of [...placesOf(g, "talk").map(r => ({ ...r, topic: topicOf(r) })), ...ofKrillson, ...copied(g).map(x => ({ topic: x.topic, who: x.npcs[0], text: x.text }))]) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
   }
   // An item's own text, where no tie shows it already
   const mottos = new Set(flavour.filter(f => f.blood).map(f => f.name));

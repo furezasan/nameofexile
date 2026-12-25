@@ -40,7 +40,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/lore-ties.tsv`, `tools/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
 | `tools/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
-| `tools/read-wiki.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, and join names by the facts in them |
+| `tools/read-wiki.mjs`, `tools/wiki-speech.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, add the in-game dialogue that only they have a copy of, and join names by the facts in them |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists |
 | `src/generator/making/` | How a name is made, step by step |

@@ -22,8 +22,9 @@ const TABLES = {
     CREATE INDEX mod_name ON mod (name);
     CREATE INDEX mod_family ON mod (family);
     CREATE INDEX name_name ON name (name COLLATE NOCASE);
-    -- Everything said or written in the game, whole. who is parted by |; long is 1 when it can't be a name by itself
-    CREATE TABLE line (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, long INTEGER NOT NULL);
+    -- Everything said or written in the game, whole. who is parted by |; long is 1 when it can't be a name by itself. signed: the name under an item's text.
+    -- source: game, or wiki for dialogue that only a wiki has a copy of
+    CREATE TABLE line (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, long INTEGER NOT NULL, signed TEXT, source TEXT NOT NULL);
     CREATE INDEX line_who ON line (who);`,
   words: `
     CREATE TABLE stand_in (word TEXT NOT NULL, describes INTEGER NOT NULL, other TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (word, describes, other));
@@ -38,9 +39,9 @@ const TABLES = {
     -- A name on the graph. listed 0: no connections, so only the search box has it. called: how the generator knows it
     CREATE TABLE page (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, game TEXT NOT NULL, also TEXT, listed INTEGER NOT NULL, called TEXT NOT NULL);
     CREATE INDEX page_name ON page (name COLLATE NOCASE);
-    -- a does something to b, and b has it done; line and said_by are the game's own words for it.
+    -- a does something to b, and b has it done; line and said_by are the game's own words for it, and whole is the full speech those are from.
     -- source: game is canon, wiki is lore (what players expect, never against the game), ours is this site's own grouping
-    CREATE TABLE tie (id INTEGER PRIMARY KEY, a INTEGER NOT NULL REFERENCES page, b INTEGER NOT NULL REFERENCES page, type INTEGER NOT NULL, does TEXT NOT NULL, done TEXT NOT NULL, game TEXT NOT NULL, line TEXT, said_by TEXT, in_names INTEGER NOT NULL, source TEXT NOT NULL);
+    CREATE TABLE tie (id INTEGER PRIMARY KEY, a INTEGER NOT NULL REFERENCES page, b INTEGER NOT NULL REFERENCES page, type INTEGER NOT NULL, does TEXT NOT NULL, done TEXT NOT NULL, game TEXT NOT NULL, line TEXT, said_by TEXT, whole INTEGER REFERENCES line, in_names INTEGER NOT NULL, source TEXT NOT NULL);
     CREATE INDEX tie_a ON tie (a); CREATE INDEX tie_b ON tie (b);
     CREATE TABLE concept (name TEXT PRIMARY KEY, part_of TEXT, words TEXT, creature TEXT, far REAL NOT NULL);
     CREATE TABLE in_concept (concept TEXT NOT NULL REFERENCES concept, page INTEGER NOT NULL REFERENCES page, PRIMARY KEY (concept, page));`,
@@ -58,6 +59,9 @@ const TABLES = {
     -- The pages it names, and where: a field of the box, the opening lines ('') or a heading
     CREATE TABLE wiki_link (page INTEGER NOT NULL REFERENCES wiki_page, target TEXT NOT NULL, part TEXT NOT NULL, PRIMARY KEY (page, target, part));
     CREATE INDEX wiki_link_target ON wiki_link (target);
+    -- What it says, whole, under each heading. The wiki's own words: for looking things up, never for the site
+    CREATE TABLE wiki_text (page INTEGER NOT NULL REFERENCES wiki_page, part TEXT NOT NULL, text TEXT NOT NULL);
+    CREATE INDEX wiki_text_page ON wiki_text (page);
     -- A second way to a page: short forms, old names, other spellings. part: only that heading of the page is about it
     CREATE TABLE wiki_other_name (game INTEGER NOT NULL, other TEXT NOT NULL, title TEXT NOT NULL, part TEXT, PRIMARY KEY (game, other));`
 };

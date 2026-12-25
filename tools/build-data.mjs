@@ -316,9 +316,11 @@ const sentencesOf = text => TALK.test(text) ? [] : String(text).replace(/<contin
   .filter(s => /^[A-Z][^"“”*:;\[\]()0-9]*[a-z'’][.!?]$/.test(s) && !/\.\.|…/.test(s) && s.split(" ").length > 2);
 const isLong = text => text.replace(/<[^>]*>/g, "").replace(/[^A-Za-z]/g, "").length > 23;
 const aboutIt = s => themesOfText(s).length > 0 || (s.match(/[A-Z][a-z]{2,}/g) || []).some(w => NAMES.has(w));
+// Dialogue that only a wiki has a copy of (tools/read-wiki.mjs)
+const copied = async (game, by) => has(`wiki${game}-speech.json`) ? (await readJson(`wiki${game}-speech.json`)).filter(x => x[by]) : [];
 if (has("repoe2-voice.json")) {
   // Every class line is kept, even plain ones ("It's empty."): players know their class's lines.
-  for (const v of await readJson("repoe2-voice.json")) {
+  for (const v of [...await readJson("repoe2-voice.json"), ...await copied(2, "characters")]) {
     if (!(v.events || []).length) continue;      // somebody else talking to that class: Renly to the Warrior
     const text = quoteText(v.text);
     const classes = v.characters.map(c => c.toLowerCase());
@@ -328,7 +330,7 @@ if (has("repoe2-voice.json")) {
   }
 }
 // PoE1's classes (node tools/fetch-poedb.mjs voice 1). Most of what they say is long, so every sentence that fits is kept as well
-if (has("poedb1-voice.json")) for (const v of await readJson("poedb1-voice.json")) {
+if (has("poedb1-voice.json")) for (const v of [...await readJson("poedb1-voice.json"), ...await copied(1, "characters")]) {
   const said = { classes: v.characters.map(c => c.toLowerCase()), desc: v.characters.map(c => c + " line").join(", ") };
   add("quote", 1, quoteText(v.text), said);
   if (isLong(v.text)) for (const s of sentencesOf(v.text)) add("quote", 1, quoteText(s), said);
@@ -344,7 +346,7 @@ const tauntsOf = text => {
 for (const game of [1, 2]) {
   const f = `repoe${game}-npc.json`;
   if (!has(f)) continue;
-  for (const v of await readJson(f)) {
+  for (const v of [...await readJson(f), ...await copied(game, "npcs")]) {
     const text = quoteText(v.text);
     const who = v.npcs.map(n => plain(decode(n)).replace(/[|,]/g, "").trim()).filter(Boolean);
     if (!who.length) continue;
@@ -564,17 +566,20 @@ console.log("classes", Object.fromEntries(Object.entries(gameClasses).map(([g, l
 /* Every line into the database, whole, and those too long to be a name out of it again: js/lines1.game.js and js/lines2.game.js. The generator cuts phrases out of them when it needs some
    (src/generator/making/17-whole-lines.js). Who says it on the first line, then what they say, then an empty line */
 for (const game of [1, 2]) {
-  const said = new Map(), say = (who, text) => {
+  const said = new Map(), signs = new Map(), fromWiki = new Set(), say = (who, text, sign, wiki) => {
     const t = TALK.test(text) ? "" : decode(String(text).replace(/<continue>|\r?\n/g, " ").replace(/<[a-z]+>\{([^}]*)\}/gi, "$1").replace(/<[^>]*>/g, "").replace(/\{[^}]*\}/g, " ").replace(/\bNOAUDIO\b/g, " ")).replace(/\s+/g, " ").replace(/`/g, "'").trim();
     if (!who.length || !t) return;
-    if (!said.has(t)) said.set(t, new Set());
+    if (!said.has(t)) { said.set(t, new Set()); if (wiki) fromWiki.add(t); }
+    if (sign) signs.set(t, sign);
     for (const w of who) said.get(t).add(w);
   };
   if (has(`repoe${game}-npc.json`)) for (const v of await readJson(`repoe${game}-npc.json`)) say(v.npcs.map(n => plain(decode(n)).replace(/[|\n]/g, " ").trim()).filter(Boolean), v.text);
   const voice = game === 1 ? "poedb1-voice.json" : "repoe2-voice.json";
   if (has(voice)) for (const v of await readJson(voice)) if (game === 1 || (v.events || []).length) say(v.characters, v.text);
-  if (has(`pob${game}-FlavourText.lua`)) for (const item of values(await readLua(`pob${game}-FlavourText.lua`))) if (item.name) say(["From " + plain(decode(item.name))], values(item.text).map(String).filter(l => !/^\s*[-\u2013\u2014]/.test(l)).join(" "));
-  put(db, "line", [...said].map(([text, who]) => ({ game, who: [...who].sort().join("|"), text, long: isLong(text) ? 1 : 0 })));
+  if (has(`pob${game}-FlavourText.lua`)) for (const item of values(await readLua(`pob${game}-FlavourText.lua`))) if (item.name) say(["From " + plain(decode(item.name))], values(item.text).map(String).filter(l => !/^\s*[-\u2013\u2014]/.test(l)).join(" "), values(item.text).map(String).filter(l => /^\s*[-\u2013\u2014]/.test(l)).map(l => decode(l).replace(/^[\s\u2013\u2014-]+/, "").trim()).join(", "));
+  for (const v of await copied(game, "npcs")) say(v.npcs, v.text, "", true);
+  for (const v of await copied(game, "characters")) say(v.characters, v.text, "", true);
+  put(db, "line", [...said].map(([text, who]) => ({ game, who: [...who].sort().join("|"), text, long: isLong(text) ? 1 : 0, signed: signs.get(text) || null, source: fromWiki.has(text) ? "wiki" : "game" })));
   const rows = new Map(); for (const r of db.prepare("SELECT who, text FROM line WHERE game = ? AND long = 1 ORDER BY id").all(game)) rows.set(r.who, [...(rows.get(r.who) || []), r.text]);
   if (rows.size < 100) throw new Error("hardly any lines for game " + game);
   await writeFile(join(ROOT, "js", `lines${game}.game.js`), `/* GENERATED by tools/build-data.mjs. Dialogue and item text (c) Grinding Gear Games */\n(window.NOE_LINES = window.NOE_LINES || {})[${game}] = ${JSON.stringify([...rows].map(([k, l]) => k + "\n" + l.join("\n")).join("\n\n")).replace(/</g, "\\u003c")};\n`);

@@ -2161,7 +2161,7 @@ b Reap [sorceress,templar,witch] {physical} <crit,bleed,minion> | Spell, Physica
 2 Repulsion {physical} <curse> | Spell, Attack, AoE
 2 Requiem {cold} <crossbow> | Ammunition, Projectile, AoE
 2 Resonating Shield [warrior] {physical} <shield,slam,channel,mace> | Attack, AoE, Melee
-2 Rhoa Mount [huntress,ranger] {minion} <spear,bow,companion,curse> | Minion, Buff, Companion
+2 Rhoa Mount [huntress,ranger] {minion} <spear,bow,curse,companion> | Minion, Buff, Companion
 2 Righteous Descent {lightning,physical} <slam> | Melee, Slam, AoE
 1 Righteous Fire [templar] {fire} <ignite> | Spell, AoE, Fire
 1 Righteous Fire of Arcane Devotion [templar] {fire} <ignite,speed> | Spell, AoE, Fire
@@ -5195,7 +5195,7 @@ b Xoph's Blood <bleed,amulet,aura>
 1 Ylfeban's Trickery <helmet,shock,curse>
 1 Ynda's Stand <belt,stun>
 b Yoke of Suffering <amulet,bleed:2,shock,freeze:2>
-b Yriel's Fostering <poison,companion:2,curse:2,soul:2>
+b Yriel's Fostering <poison,curse:2,companion:2,soul:2>
 1 Zahndethus' Cassock <shield>
 2 Zaida's Longevity {maraketh} <ring,jewel>
 2 Zalatl's Ire {vaal}
@@ -22324,11 +22324,17 @@ b A brief failure {void} | Vruun Marshal of Xesht line
 2 A cruel parody of life [monk] | Monk line
 2 A cruel trick [druid] | Druid line
 2 A cruel twist o fate this [huntress] | Huntress line
+2 A cure [warrior] | Warrior line
+2 A cure For what [monk] | Monk line
+2 A cure For what ailment [ranger] | Ranger line
+2 A cure For what sickness [sorceress] | Sorceress line
+2 A cure Of course for what [witch] | Witch line
 1 A curious jewel | From Replica Cheap Construction
 2 A curious little curio [witch] | Witch line
 2 A curious mushroom [sorceress] | Sorceress line
 2 A curious object [sorceress] | Sorceress line
 b A curious paradox | From Scold's Bridle
+2 A curious tale Farrow [duelist] | Duelist line
 1 A curse for a curse | From Thirst for Horrors
 2 A curse or a gift | The Prisoner line
 2 A curse spoken A life unmade | Ciara the Curse Weaver line
@@ -22397,6 +22403,7 @@ b A fell wind brings death | From Sandstorm Visage
 2 A fellow Druid Not ye as well [druid] | Druid line
 b A fellow exile {void} | Sirus line
 2 A fellow practitioner [witch] | Witch line
+2 A fellow smith [warrior] | Warrior line
 2 A field as empty as you are {@delirium,madness} | The Raven line
 2 A fierce beast I am ready [monk] | Monk line
 b A fiery demise | Mysterious Voice line
@@ -22456,6 +22463,7 @@ b A fine job m'leige a fine job | Squire line
 2 A foul ritual in motion [sorceress] | Sorceress line
 2 A fourth relic [shadow] | Shadow line
 1 A fresh coat o paint | Vesper line
+2 A fresh start | Missionary Lorandis line
 1 A game of guards {void} | The Maven line
 1 A garden on a stone pedestal {void} | The Shaper line
 1 A geomantic wish Curious {maraketh} | Varashta line
@@ -22495,6 +22503,9 @@ b A good omen [sorceress] {vaal} | Sorceress line, Aukuna line, Servi line
 2 A good priority {vaal} | Doryani line
 2 A good thing he's on our side [duelist] | Duelist line
 2 A good trade | Asala line
+2 A Grand Project indeed [shadow] | Shadow line
+2 A grand project To what end [sorceress] | Sorceress line
+2 A Grand Project you say [duelist] | Duelist line
 2 A great challenge overcome | Balbala the Advisor line
 2 A great darkness comes | Servi line
 2 A great stronghold [sorceress] | Sorceress line
@@ -22527,6 +22538,7 @@ b A horde of hungry beasts {trial} | The Trialmaster line
 b A job Splendid | Niles line
 2 A job well done [mercenary] | Mercenary line
 b A job's a job | Karst line
+2 A job's a job Sure thing [mercenary] | Mercenary line
 1 A joyous conflict {void} | The Maven line
 2 A just cause | Nero line
 2 A just reward [sorceress,warrior] | Warrior line, Sorceress line
@@ -22545,6 +22557,7 @@ b A job's a job | Karst line
 2 A key Might come in handy [shadow] | Shadow line
 2 A kind man [ranger] | Ranger line
 1 A kind of blood marking | Research Journal line
+2 A kindred spirit | Ange line
 2 A king's ransom this [huntress] | Huntress line
 2 A knight without a sword [huntress] | Huntress line
 1 A Leader | From Maw of Conquest
@@ -22557,6 +22570,7 @@ b A job's a job | Karst line
 2 A light unbroken | From Igniferis
 2 A little fog don't bother me [huntress] | Huntress line
 b A little sliver of anarchy {chaos} | Chaos Entity line
+2 A lofty promise [shadow] | Shadow line
 2 A lot of words not much sense [shadow] | Shadow line
 2 A lovely creature [witch] | Witch line
 2 A loyal warrior [monk] | Monk line
@@ -22565,6 +22579,7 @@ b A little sliver of anarchy {chaos} | Chaos Entity line
 2 A magnificent beast [sorceress] | Sorceress line
 b A majestic feat | Mysterious Voice line
 2 A man after my own heart [witch] | Witch line
+2 A man has many fates {time} | Ketzuli Architect of Time line
 1 A man makes his own destiny {kalguur} | Dannig line
 1 A man makes his own fate Al [duelist] | Duelist line
 2 a man never bleeds alone {eternal,ezomyte} | From Dunkelhalt
@@ -22750,6 +22765,7 @@ b A reward fittin' for the Boss | Squire line
 2 A roving village How clever [witch] | Witch line
 2 A royal audience awaits [sorceress] | Sorceress line
 1 A ruinous choice {trial} | The Trialmaster line
+2 A Runeseeker after all eh | Farrow line
 1 A running battle Glorious | Vagan line
 b A Sacred Orb | Cadiro line
 2 A sacred wisp [huntress] | Huntress line
@@ -22765,6 +22781,7 @@ b A shame {chaos} | Chaos Entity line
 2 A shield of faith [monk] | Monk line
 1 A shift in tactics {void} | The Maven line
 1 a shining little paradox | From Replica Cheap Construction
+2 A shock to be sure [druid] | Druid line
 2 A shore but of what sea [monk] | Monk line
 1 A show for me {void} | The Maven line
 b A shrouded mind | From Thief's Torment
@@ -22825,6 +22842,7 @@ b A survivor just like Einhar | Einhar line
 1 A sword he brought | From Innsbury Edge
 2 A sword of legend | Squire line
 1 A tale as old as time {maraketh} | Varashta line
+2 A talkin' owl [mercenary] | Mercenary line
 b A taste of Midnight {templar} | From Duskblight
 2 A tear in the earth [sorceress] | Sorceress line
 2 A tempest rises [huntress] | Huntress line
@@ -22838,6 +22856,7 @@ b A taste of Midnight {templar} | From Duskblight
 2 A thousand bloody nights {royal} | Sevira Sovereign of Silas line
 2 A thousand cuts [shadow] {maraketh} | Shadow line, Kelari the Tainted Sands line
 2 A tidy sum [druid] | Druid line
+2 A time we can be proud of | Missionary Lorandis line
 1 A timely infusion | Johan line
 2 A tithing Thank you | Servitor Marius line
 1 A token from the sea {karui} | From Kaom's Sign, From Kaom's Way
@@ -22861,6 +22880,7 @@ b A trade has been completed {maraketh,wealth} | Salar Merchant Djinn line
 1 A truce Karui for now | Jun line
 2 A true display of might {trial} | The Trialmaster line
 2 A true Karui never yields | Taua the Ruthless line
+2 A true man of Oriath it seems [duelist] | Duelist line
 1 A true spectacle awaits {void} | The Maven line
 2 A true treasure | Squire line
 2 A true warrior spirit [sorceress] | Sorceress line
@@ -22908,6 +22928,7 @@ b A weight upon the soul {trial} | The Trialmaster line
 2 A well of power [monk] | Monk line
 2 A well to fuel my will [shadow] | Shadow line
 2 A wellspring of power [witch] | Witch line
+2 A what A whale [sorceress] | Sorceress line
 1 a whisper of deeds undone {void} | From Balefire
 2 A whisper of what might be [sorceress] | Sorceress line
 b A window | Tullina line
@@ -23006,6 +23027,7 @@ b According to plan | Isla line
 2 Ach Rotten witch [druid] | Druid line
 2 Ach was sure that would work [druid] | Druid line
 2 Ach Where've we ended up [druid] | Druid line
+2 Ach You sure [druid] | Druid line
 1 aching heart | From Death's Oath
 1 Acid will make this fun | Cameria line
 b Ack | Isla line
@@ -23032,12 +23054,14 @@ b Admiral Darnaw's dead | Faustus line
 1 adrift wanderers sleep | From Southbound
 2 Advance [duelist,monk,ranger] | Ranger line, Monk line, Duelist line
 2 Advance with me | Asala line
+2 Adventure calls Dannig [duelist] | Duelist line
 2 Aegis Formation {beast} | Viper line
 1 Affliction {royal} | Mora The Coven Queen line
 2 Affront against nature [huntress] | Huntress line
 2 Afraid are ya [druid] | Druid line
 2 Afraid not spirits too low [shadow] | Shadow line
 b Afraid of rats | Gianna line
+2 Afraid so [ranger] | Ranger line
 b After a quick sale eh | Davin The Boss Head line
 1 after a time | From Vulconus
 1 After all I'm in them [duelist] | Duelist line
@@ -23084,6 +23108,7 @@ b Agh y'get lost or somethin | Squire line
 2 Agnar to me {ezomyte} | Count Geonor line
 2 Agony {@delirium,madness} | The Raven line
 b Agreed {maraketh,wealth} | Salar Merchant Djinn line
+2 Agreed But how [ranger] | Ranger line
 b Agrik armach {mist,royal} | The King in the Mists line, The Bodach line
 2 Ah A control mechanism [sorceress] | Sorceress line
 b Ah a fellow warrior {kalguur} | Dannig line
@@ -23121,6 +23146,7 @@ b Ah here it is | Tibbs line
 b Ah I miss sleeping Dreaming {maraketh,wealth} | Salar Merchant Djinn line
 2 Ah I needed that [huntress] | Huntress line
 1 Ah I see your plans exile | Gravicius line
+2 Ah I should have known [witch] | Witch line
 1 Ah I'm out | Ikiaho line
 b Ah Isla our woman of science | Niles line
 2 Ah It's a trap [warrior] | Warrior line
@@ -23180,6 +23206,7 @@ b Ah the Viscera Cauldron | The Last to Die line
 1 Ah the War rune {kalguur} | Dannig line
 2 Ah the warmth of life | Sanguar Acolyte line
 2 Ah there it is [monk] | Monk line
+2 Ah There there sorry I asked [shadow] | Shadow line
 2 Ah There ye are | Varric line
 2 Ah There you are | Asala line
 2 Ah There's the ant mother [ranger] | Ranger line
@@ -23202,6 +23229,7 @@ b Ah what do you seek {maraketh,wealth} | Salar Merchant Djinn line
 1 Ah yes another memory | Zana line
 b Ah yes Daresso's Salute | Cadiro line
 1 Ah yes Doryani's cradle | Siosa line
+2 Ah yes I'm in hot demand [witch] | Witch line
 2 Ah yes Much appreciated | Vandros line
 2 Ah yes Nice | Cedrus line
 b Ah yes Olroth's Resolve | Cadiro line
@@ -23214,6 +23242,7 @@ b Ah you've a keen eye {maraketh,wealth} | Salar Merchant Djinn line
 2 Aha [duelist] | Duelist line
 b Aha Sailors | Gianna line
 1 Ahaha Bash their heads in | Vesper line
+2 Ahahaha I'm sure | Kaimana line
 1 Ahahahah Yes | Guff line
 1 Ahem Vagan | Guff line
 b Ahh | Zana line, Zarka line
@@ -23248,6 +23277,7 @@ b Ahh so this is what tidy is | Squire line
 2 Ahh the power [witch] | Witch line
 b Ahh the sights ye seen eh | Squire line
 2 Ahh There you are | Matiki line
+2 AHH Unworthy No No no no | Rafe the Pleasant line
 2 Ahh Veronica I presume [shadow] | Shadow line
 2 Ahh Vor taht xa | Ixlitzi line
 2 Ahh Went down a treat [shadow] | Shadow line
@@ -23367,6 +23397,7 @@ b All the world is my home {ezomyte} | From Wanderlust
 2 All things to ash [monk] | Monk line
 2 All this blood and for what [ranger] | Ranger line
 b All this f for a book For a cat | Vic line, Vinny line
+2 All this madness must end [druid] | Druid line
 2 All this power in my hands [witch] | Witch line
 1 All turn to earth and sand {maraketh} | From Primordial Harmony
 2 All very studious aren't you [witch] | Witch line
@@ -23395,17 +23426,24 @@ b Almost there [mercenary,shadow] | Shadow line, Mercenary line, Gianna line
 b Alright {kalguur,maraketh} | Niles line, Sonja line, Faustus line
 b Alright alright | Isla line, Rhodri line
 2 Alright alright break it up [mercenary] | Mercenary line
+2 Alright alright Fine [witch] | Witch line
+2 Alright Cedrus If you say so [huntress] | Huntress line
 b Alright everyone new plan | Kurai line
 2 Alright fine [shadow] | Shadow line
 2 Alright hand it over | Farrow line
 2 Alright have it back then | Farrow line
 2 Alright I made it [duelist] | Duelist line
+2 Alright I'll mess em up for ya [mercenary] | Mercenary line
 2 Alright I'll talk to myself | Kanu line
+2 Alright let's hear it [duelist] | Duelist line
+2 Alright point taken [ranger] | Ranger line
 2 Alright then | Elwynian line
+2 Alright then I'm in [ranger] | Ranger line
 2 Alright then Let's go [shadow] | Shadow line
 2 Alright then One last trial [duelist] | Duelist line
 2 Alright then round two [mercenary] | Mercenary line
 b Alright then We have it | Niles line
+2 Alright Who I gotta kill [mercenary] | Mercenary line
 1 Altor kaspeel ultool | Mora line
 2 Alva I must make haste [monk] | Monk line
 2 Alva ought to see this [duelist] | Duelist line
@@ -23433,6 +23471,7 @@ b Am I dead | Mektul line
 2 Am I going mad {kalguur} | Rog line
 b Am I late | Tibbs line
 2 Am I really all that's left [shadow] | Shadow line
+2 Am I to play some role in this [ranger] | Ranger line
 b Am I truly so forsaken | Ancient Etchings VI line
 2 Am I worthy of such a weapon | Squire line
 b Amadan thu {mist,royal} | The King in the Mists line, The Bodach line
@@ -23474,6 +23513,7 @@ b An exhilarating hunt exile | Einhar line
 1 An exile slain returns | Riker line
 1 An expected maneuver | Riker line
 1 An eye for an eye | From Retaliation Charm, From Thirst for Horrors
+2 An eye yes And a foot Hehehe | Rafe the Madman line
 2 An Ezomyte endures {ezomyte} | From Blackbraid
 2 An ill omen [monk] | Monk line
 2 An immovable object [duelist] | Duelist line
@@ -23555,6 +23595,7 @@ b and beyond {karui} | From Crest of Desire, From Honoured Alliance, From Defian
 2 And here's another [witch] | Witch line
 2 And here's my reward [shadow] | Shadow line
 1 and his fate | From Lioneye's Remorse
+2 And how do we go about that [ranger] | Ranger line
 2 And howled now in tune {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 2 And I accept my fate [sorceress] | Sorceress line
 2 And I am ravenous {beast,ezomyte,poison} | Geonor the Putrid Wolf line
@@ -23580,6 +23621,7 @@ b and loot | Tibbs line
 1 and more | From Ravenous Passion
 2 And my service continues {trial} | The Trialmaster line
 2 and no one cares {@delirium,madness} | The Raven line
+2 And not a rat [ranger] | Ranger line
 2 And now for the other [sorceress] | Sorceress line
 1 And now I stink of goat [duelist] | Duelist line
 2 And now I wish I hadn't {void} | Elder Madox line
@@ -23638,13 +23680,20 @@ b And the plans are complete | Nenet line
 1 and Wane | Mora line
 1 and Waste | Mora line
 1 and Weep | Mora line
+2 And what about Oriana [warrior] | Warrior line
 1 And what does that mean | Zana line
+2 And what happened to them [ranger] | Ranger line
+2 And what is your place [witch] | Witch line
+2 And what of Oriana [duelist] | Duelist line
+2 And what will befall Oriana [monk] | Monk line
 1 And what's that Guff | Tora line
 1 And when this is all over | From Zana's Ingenuity
+2 And Where is it [huntress] | Huntress line
 2 And Who are you [huntress,ranger] | Ranger line, Huntress line
 2 And who have we here [shadow] | Shadow line
 2 And who might you be [witch] | Witch line
 2 And who's going to stop me you [shadow] | Shadow line
+2 And why is that [monk] | Monk line
 2 And why shouldn't he [shadow] | Shadow line
 1 and Wilt | Mora line
 b And with a kind heart | Niko line
@@ -23781,6 +23830,7 @@ b Any bloodshed is on you | Vic line
 b Any more Huh | Vinderi line
 2 Any port in a storm [mercenary] | Mercenary line
 2 Anything catch your eye {kalguur} | Rog line, Servi line, Hilda line
+2 Anything darlin' What is it [druid] | Druid line
 2 Anything shiny Dead one {royal} | Queen of Filth line
 2 Anything take your fancy | Renly line
 b Anything to fill the void {chaos,vaal} | Puppet of Corruption line
@@ -23789,6 +23839,8 @@ b Anything you need | Kirac line, Sebastian Carroway line
 b Anytibbs Time | Vinderi line
 b Anytime | Kurai line
 2 Aoife [druid] | Druid line
+2 Aoife C can it be [druid] | Druid line
+2 Aoife Can it be [druid] | Druid line
 2 Aoife saw ye for what ye were [druid] | Druid line
 2 Aoife was brave [druid] | Druid line
 2 Aoife Ye've returned [druid] | Druid line
@@ -23835,6 +23887,7 @@ b are {cold,lightning,void} | It That Was Tul line, It That Was Esh line
 b Are we are we friends | Gianna line
 b Are ya finished yet | Squire line
 2 Are you {@delirium,madness} | The Raven line
+2 Are you a tale woman [sorceress] | Sorceress line
 2 Are you alright {@delirium,madness} | The Raven line
 b Are you bane or blessing | Balbala line
 b Are you being led into a trap {@delirium,hunt,madness} | Strange Voice line, The Raven line
@@ -23845,10 +23898,12 @@ b Are you being led into a trap {@delirium,hunt,madness} | Strange Voice line, T
 b Are you havin' a go at me {kalguur} | Tujen line
 2 Are you insane [duelist] | Duelist line
 2 Are you kidding me | Alva line
+2 Are you lost [witch] | Witch line
 2 Are you lost little rat {@delirium,beast,exile,madness} | The Raven line
 2 Are you lost too | Lachlann line
 b Are you mad [shadow] | Shadow line, Faustus line
 2 Are you not embarrassed {trial} | The Trialmaster line
+2 Are you of the spirit world [sorceress] | Sorceress line
 2 Are you ready Challenger {trial} | The Trialmaster line
 1 Are you ready my champion {void} | The Maven line
 1 Are you ready Riker | Tora line
@@ -23900,6 +23955,7 @@ b Arrogant toy {void} | The Maven line
 1 Arrows I hate arrows | Hillock line
 1 Arrrgh | Hillock line
 b As am I | Huck line, Niles line
+2 As am I Now {void} | Elder Madox line
 2 As are you {cold} | Gelida the Frost-Tongue line
 2 As cold as death {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 2 As cool as you like [mercenary] | Mercenary line
@@ -23915,6 +23971,7 @@ b As expected [warrior] {@delirium,madness,vaal} | Warrior line, Nenet line, Squ
 2 As it should be [warrior] | Warrior line
 b As long as you're paying | Tibbs line
 1 As man sins God weeps | From The Sorrow of the Divine
+2 As naive as you are mad I see [witch] | Witch line
 2 As night falls {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 1 As requested | Vesper line
 2 As soon as we are able | Vandros line
@@ -24055,6 +24112,7 @@ b Axebite {kalguur} | Medved line
 b Ay what's this one doin' ere | Squire line
 2 Aye a bit o peace at last [druid] | Druid line
 2 Aye And to you [druid] | Druid line
+2 Aye As ye wish [druid] | Druid line
 2 Aye as you wish [huntress] | Huntress line
 b Aye aye {kalguur} | Tujen line
 2 Aye aye Captain [mercenary] | Mercenary line
@@ -24064,19 +24122,26 @@ b Aye aye {kalguur} | Tujen line
 2 Aye Good to know [huntress] | Huntress line
 2 Aye honour bound and loyal | Varric line
 2 Aye I can vouch for that lot | Varric line
+2 Aye I will [huntress] | Huntress line
 2 Aye I'll do what I can [huntress] | Huntress line
 2 Aye I'll put a stop to it [huntress] | Huntress line
+2 Aye I'm no a rat [druid] | Druid line
 2 Aye I'm no scholar [huntress] | Huntress line
 2 Aye If ye're sure I'll do it [druid] | Druid line
+2 Aye In the flesh [druid] | Druid line
 2 Aye lad Duly noted [druid] | Druid line
+2 Aye lad So it seems [druid] | Druid line
 2 Aye lass As you wish [druid] | Druid line
 2 Aye ready Let's do this | Delwyn line
 2 Aye ready to hunt | Delwyn line
 2 Aye Spirit thank you | Delwyn line
+2 Aye That it damn well must | Varric line
 2 Aye that roused em [druid] | Druid line
 2 Aye That you are | Delwyn line
 2 Aye that'll do nicely [druid] | Druid line
 2 Aye that's the lot [druid] | Druid line
+2 Aye That's what I'm wonderin' [huntress] | Huntress line
+2 Aye the Spirit judges us all [huntress] | Huntress line
 2 Aye the world is cruel [huntress] | Huntress line
 2 Aye then To the monolith [huntress] | Huntress line
 2 Aye there it is let's move | Delwyn line
@@ -24085,6 +24150,8 @@ b Aye aye {kalguur} | Tujen line
 2 Aye this is it Olroth's near [druid] | Druid line
 2 Aye This is my power now [druid] | Druid line
 2 Aye traveller | Delwyn line
+2 Aye True enough [huntress] | Huntress line
+2 Aye we were fools [druid] | Druid line
 2 Aye worth every coin | Delwyn line
 2 Aye You the boss lady then [huntress] | Huntress line
 2 Aye you're a big'un [huntress] | Huntress line
@@ -24143,6 +24210,8 @@ b Back to the dust {vaal} | Aukuna line
 2 Back to the earth you two [shadow] | Shadow line
 2 Back to the fray | Squire line
 2 Back to the grave [mercenary,shadow] | Mercenary line, Shadow line, Cedrus line
+2 Back to the Grelwood then [warrior] | Warrior line
+2 Back to the Grelwood we go [mercenary] | Mercenary line
 1 Back to the Inquisition | Elreon line
 2 Back to the kiln [witch] | Witch line
 2 Back to the muck [huntress] | Huntress line
@@ -24362,6 +24431,7 @@ b Begone fiends | Ailith line
 2 Begone meddler {faridun,royal} | Jamanra the Risen King line
 2 Begone vision [sorceress] | Sorceress line
 2 Behave yourself Matiki | Matiki line
+2 Behave yourselves will ya [huntress] | Huntress line
 2 Behind you [shadow] | Shadow line
 2 Behold [monk] {kalguur,vaal} | Monk line, Doryani line, Mektul line
 2 Behold burning hope | The Catha line
@@ -24437,6 +24507,7 @@ b Best I not speak on this one | Cadiro line
 b Best pick that up quick | Squire line
 1 Best Prove {void} | The Maven line
 1 Best run {trial} | The Trialmaster line
+2 Best seek Doryani's advice [ranger] | Ranger line
 2 Best show em my worth eh [mercenary] | Mercenary line
 2 Best show it to Dannig [druid] | Druid line
 2 Best show it to Farrow [monk] | Monk line
@@ -24464,6 +24535,7 @@ b Better pick well | Squire line
 2 Better safe than sorry [sorceress] | Sorceress line
 2 Better take cover [mercenary] | Mercenary line
 2 Better than a poke in the eye | Finn line
+2 Better than dead I suppose [ranger] | Ranger line
 2 Better than most | Hilda line
 2 Better the devil ye know [druid] | Druid line
 2 Better watch out [ranger] | Ranger line
@@ -24865,6 +24937,7 @@ b but alive | From Kaltensoul, From Kaltenhalt
 2 But at what cost Oriana | The Hooded One line
 2 But better for a throne [witch] | Witch line
 1 But death is not a toy {karui} | Navali line
+2 But Farrow'll do fine | Farrow line
 2 But first what's this | Farrow line
 1 but he endured | From Kaom's Binding
 2 but his power does not | From Mask of the Sanguimancer
@@ -24891,13 +24964,19 @@ b but one {lightning,void} | It That Was Esh line
 2 But Rog may want it [warrior] | Warrior line
 1 But sinew beneath stone | Zana line
 2 But soon all were devoured {beast,ezomyte,poison} | Geonor the Putrid Wolf line
+2 But that is why we have faith [warrior] | Warrior line
+2 But that's what faith is for [huntress] | Huntress line
 2 but the blade is greedy | From Sable Edge
 b But the fool did not bow | From Choir of the Storm
+2 But then Cedrus saved you [warrior] | Warrior line
 1 But then I got lost | Einhar line
 1 But there's a time and a place | Leo line
 b But they do exist | Adiyah line
 1 But this'll soften them up | From Gorebreaker
+2 But we did not | Rafe the Madman line
+2 But we're not dead yet [druid] | Druid line
 b But what | Vinderi line
+2 But what will it take Asala [duelist] | Duelist line
 1 But which one am I | From The Saviour
 1 But who's counting [duelist] | Duelist line
 1 But why | Eagon line
@@ -24933,6 +25012,7 @@ b By my authority | Drox line
 2 By the Dreamer [monk] | Monk line
 2 By the Dreamer The city [monk] | Monk line
 2 By the Dreamer What is this [monk] | Monk line
+2 By the Dreamer who are you [monk] | Monk line
 1 By the Dreamer You did it | Ailith line
 2 By the Dreamer's will [monk] | Monk line
 2 By the grace of the gods [sorceress] | Sorceress line
@@ -24965,6 +25045,7 @@ b Bye bye [mercenary] | Mercenary line, Hillock line
 2 C'mon now madam Let's be civil [mercenary] | Mercenary line
 b C'mon soldier C'mon | Huck line
 b C'mon then {pirate,sea} | Brinerot Corsair line, Cedrus line
+2 C'mon then Lady's waitin' [mercenary] | Mercenary line
 2 C'mon then what are you hidin' [huntress] | Huntress line
 2 Cackling fiend [duelist] | Duelist line
 2 Cackling freaks [witch] | Witch line
@@ -24983,6 +25064,7 @@ b Call me Huck | Huck line
 2 Call out to your Dreamer {ezomyte} | Count Geonor line
 2 Call yourself a prince [ranger,witch] | Witch line, Ranger line
 2 Called that one didn't I [mercenary] | Mercenary line
+2 Calm one day ragin' the next [druid] | Druid line
 1 Cameria is an avid listener | Kosis line
 1 Can I bash you Cameria | Hillock line
 b Can I come take notes | Isla line
@@ -24991,6 +25073,7 @@ b Can it wait | Tibbs line
 1 Can the turtle be taken down | Kiloava line
 b Can we go | Tibbs line
 b Can we keep this short | Tullina line
+2 Can we not leave her to rot [druid] | Druid line
 2 Can you breathe | Diamora line
 1 Can you feel her gratitude | Ailith line
 b Can you feel it {@delirium,madness} | Strange Voice line, The Raven line
@@ -24998,6 +25081,7 @@ b Can you feel them {@delirium,madness} | Strange Voice line, The Raven line
 1 Can you hear it exile | Haku line
 1 Can you hear them Aisling | Catarina line
 1 Can you hear them exile | Niko line
+2 Can you pinpoint where it is [sorceress] | Sorceress line
 1 Can you take orders Hillock | Riker line
 2 Can't all be useless can they {kalguur} | Tujen line
 2 Can't always get it right [mercenary] | Mercenary line
@@ -25117,6 +25201,7 @@ b Chaos is a ladder {chaos} | Chaos Entity line
 b Chaos made flesh {cold,void} | It That Was Tul line
 1 Chaos offers possibility | From Ixchel's Temptation
 2 Chaos reign {trial} | The Trialmaster line
+2 Chaos sees what can happen {blood} | Atalui Blood Priestess line
 b Chaos spreads [ranger] {lightning,void} | Ranger line, It That Was Esh line
 2 Chaos unleashed {blood} | Zolin Blood Priest line
 b Chaos within Chaos {chaos} | Chaos Entity line
@@ -25194,6 +25279,7 @@ b Clash of arms | Niles line
 2 Clean as you like [ranger] | Ranger line
 2 Clean Blood | Micata The Remade line
 b Clean Good | Huck line
+2 Cleaning up the corpses [shadow] | Shadow line
 2 Cleanse | Benedictus line
 2 Cleanse us Tasalio | Tavakai line
 1 Cleansing {fire,void} | The Searing Exarch line
@@ -25563,6 +25649,7 @@ b Cut down {eternal,forge,kalguur} | Akoya line, Draven line, Cualli Fallen Smit
 1 Cut off her head this time | Divinia line
 2 Cut them down [duelist,shadow,sorceress] | Sorceress line, Duelist line, Shadow line
 2 Cut to pieces {eternal} | Veron Eternal Vivisector line
+2 Cut to the chase mate [mercenary] | Mercenary line
 2 Cut you down [duelist,ranger] | Ranger line, Duelist line
 2 Cut you down to size [mercenary] | Mercenary line
 2 Cute trick [ranger] | Ranger line
@@ -25664,6 +25751,7 @@ b Dare I ask why not | Tullina line
 b Dark effigy {mist,royal} | The King in the Mists line
 2 Dark forces bid my call [shadow] | Shadow line
 1 Dark forces of the sea aid me {sea} | Velka the Tide Witch line
+2 Dark foreboding seas [witch] | Witch line
 2 dark knowledge {void} | From Mind of the Council
 2 Dark omen {@delirium,chaos,fate,madness} | The Raven line
 2 Dark one Assist us | Mortimer line
@@ -25933,8 +26021,10 @@ b Devour {void} | The Eater of Worlds line, Ishtaroth the Perennial line
 2 Deyja | Styrn Knight of Aldur line
 1 Dialla the Gemling Queen | Dialla line
 2 Diamond in the rough that is | Hilda line
+2 Did Alva come this way [ranger] | Ranger line
 1 Did I just lose {void} | The Maven line
 2 Did I not mention no refunds | Finn line
+2 Did our scouts find you {maraketh} | Sekhema Asala line
 2 Did she just explode [witch] | Witch line
 b Did someone say my name | Isla line
 2 Did that hurt Good | Bronnach the Manhunter line
@@ -25954,6 +26044,7 @@ b Did you say heat powered | Tibbs line
 b Did you see that back there | Vinderi line
 1 Did you see that exile | Zana line
 1 Did you see that fiend Talk | Jun line
+2 Did you think him mad too [sorceress] | Sorceress line
 1 Did you win your battle {karui} | Kahuturoa line
 2 Did Zarka send you outsider | Asala line
 2 Didn't break a sweat [sorceress] | Sorceress line
@@ -26052,7 +26143,7 @@ b Divine fury | Mysterious Voice line
 1 Do not bore me again {karui} | Kahuturoa line
 1 Do not dally | Eagon line
 2 Do not deny him {royal} | Sevira Sovereign of Silas line
-2 Do not despair | Ailith line, From Reverie
+2 Do not despair | Ailith line, The Hooded One line, From Reverie
 2 Do not fail again | Kulemak line
 2 Do not fail me {vaal} | Doryani the Prodigium line
 2 Do not falter | Vel Anxa of the Order line
@@ -26072,6 +26163,7 @@ b Do not worry little beast | Einhar line
 2 Do they ever tire [warrior] | Warrior line
 1 Do they go on as dreams | Cavas line, Zana line
 2 Do they know their fate [warrior] | Warrior line
+2 Do they not feel the Spirit [huntress] | Huntress line
 1 Do try to dodge {void} | The Maven line
 b Do what I say {void} | The Maven line
 1 Do what you do Cameria | Riker line
@@ -26097,6 +26189,7 @@ b Do you remember what to do | Nenet line
 b Do you see Lady Kurai | Vic line
 1 Do you see that altar | Divinia line
 2 Do you two mind [mercenary] | Mercenary line
+2 Do you worship Innocence [duelist] | Duelist line
 2 Do your worst [duelist,monk] | Monk line, Duelist line, Squire line
 1 Dodge {void} | The Maven line
 1 Dodge Quick {void} | The Maven line
@@ -26104,6 +26197,7 @@ b Dodge this [duelist,mercenary,ranger,shadow,warrior] {void} | Warrior line, Ra
 1 Doedre is close [scion] | Scion line
 1 Doedre the Darktongue | Sin line
 1 Doedre was silent | From Doedre's Skin
+2 Does it bear a tale [warrior] | Warrior line
 b Doesn't get any easier | Tibbs line
 2 Doesn't look Karui [shadow] | Shadow line
 2 Dogs and a lot of them [shadow] | Shadow line
@@ -26114,7 +26208,11 @@ b Doin' well m'lord | Squire line
 2 Dominion | Mektul line
 1 Dominus and Piety | Kira line
 2 Dominus broke that poor man [sorceress] | Sorceress line
+2 Dominus can't hurt you now [warrior] | Warrior line
+2 Dominus is dead [duelist,monk,warrior] | Monk line, Warrior line, Duelist line
 1 Dominus must catch you {karui} | Hinekora line
+2 Dominus was a vile man [sorceress] | Sorceress line
+2 Dominus was killed | The Hooded One line
 2 Don't ask me how I got it | Gwendolyn Albright line
 2 Don't ask where I found it [warrior] | Warrior line
 1 Don't ask where I got it {oath} | The Breaker of Oaths line
@@ -26142,6 +26240,7 @@ b Don't fail me now rookie | Karst line
 2 Don't fall behind {trial} | The Trialmaster line
 1 Don't fight me with that | Kiloava line
 1 Don't flinch | From Kaom's Roots
+2 Don't forget but {vaal} | Doryani line
 1 Don't forget Scion {holy,templar} | Piety line
 1 Don't get back up fiend | Jun line
 1 Don't get in the way | Hillock line
@@ -26239,8 +26338,11 @@ b Doradas ert thek thuram {mist,royal} | The King in the Mists line
 2 Doryani did you intend this [sorceress] | Sorceress line
 1 Doryani is dead | Siosa line
 2 Doryani is that you [huntress,monk] | Huntress line, Monk line
+2 Doryani may know more [huntress] | Huntress line
+2 Doryani the healer [druid] | Druid line
 2 Doryani What have you done [ranger] | Ranger line
 b Doryani's Fist hmm | Cadiro line
+2 Doryani's got a piece of it [mercenary] | Mercenary line
 1 Double {void} | The Maven line
 1 Double attack {void} | The Maven line
 2 Double the danger {@delirium,madness} | The Raven line
@@ -26285,6 +26387,7 @@ b Dreamer protect me | Ailith line
 b Dreamer save me | Ailith line
 b Dreamer's will | Ailith line
 2 Dreamer's will be done [monk] | Monk line
+2 Dreams teach us [monk] | Monk line
 2 Drink and be healed {maraketh} | Zarka line
 1 Drink and be invigorated | Mektul line
 1 Drink and be refreshed {maraketh} | Varashta line
@@ -26410,6 +26513,7 @@ b Einhar's a sweetheart | Zana line
 2 El who [witch] | Witch line
 2 El Who is that [warrior] | Warrior line
 b Elder abuse | Vinderi line
+2 Elder are you well [sorceress] | Sorceress line
 2 Elder Madox What ails ye [druid] | Druid line
 2 Electrify [ranger] | Ranger line
 2 Electrocute [ranger] | Ranger line
@@ -26419,6 +26523,7 @@ b Elder abuse | Vinderi line
 2 Elevation [monk] | Monk line
 b Ello ello [mercenary] | Mercenary line, Karst line
 b Ello everyone | Huck line, Karst line
+2 Ello fella You uhh alright [mercenary] | Mercenary line
 2 Embers of hate {fire} | Nyassa the Flaming Hand line
 b Embers swirl | From The Coming Calamity
 2 Embers to inferno {fire} | Nyassa the Flaming Hand line
@@ -26488,6 +26593,7 @@ b Engulf [ranger,sorceress] {fire} | Sorceress line, Ranger line, The Deceitful 
 2 Enjoy | Finn line
 1 Enjoy that | Faustus line
 1 Enjoy that one {oath} | The Breaker of Oaths line
+2 Enlighten me Kalguuran [monk] | Monk line
 2 Enlightening [monk] | Monk line
 b Enough [warrior] {ezomyte,karui,madness,mist,royal,sea} | Warrior line, Kaom line, The King in the Mists line
 2 Enough already [mercenary] | Mercenary line
@@ -26782,6 +26888,7 @@ b Fall damn you [scion] {faridun} | Scion line, Jamanra the Abomination line
 2 Fancy another scrap | Varric line
 b Fancy seein' you here | First Mate line, Delwyn line
 2 Fancy this [huntress] | Huntress line
+2 Fancy trick I liked that one [witch] | Witch line
 2 Fang and venom {vaal} | Atziri line
 2 Fang tooth and claw {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 2 Fangs and fury | Elzarah line
@@ -26801,6 +26908,7 @@ b Farewell for now exile | Helena line
 2 Farrow will want to see it [sorceress] | Sorceress line
 2 Farrow will want to see this [monk] | Monk line
 2 Farrow'll know for sure [huntress] | Huntress line
+2 Farrow's a quick learner {kalguur} | Dannig line
 2 Farrul guides my hand [warrior] | Warrior line
 2 Farrul lend me your might [warrior] | Warrior line
 b Fas {mist,royal} | The King in the Mists line, The Bodach line
@@ -26858,6 +26966,7 @@ b Fear controls you {@delirium,madness} | Strange Voice line, The Raven line
 2 Fear my undying will | The Prisoner line
 2 Fear not | Aoife line
 1 Fear not death | From Rigwald's Command
+2 Fear not old one [sorceress] | Sorceress line
 b Fear not progress | Oshabi line
 2 Fear not sweet Naoma {maraketh} | From Vow of Naoma
 1 Fear not the dark | From Maloney's Nightfall
@@ -27073,6 +27182,7 @@ b First round is on Tibbs | Karst line
 1 First time for everything [duelist] | Duelist line
 2 First your master now you [duelist] | Duelist line
 2 First your pet now you [huntress] | Huntress line
+2 Firstly {void} | Elder Madox line
 2 Fish breath [mercenary] | Mercenary line
 1 Fishguts {pirate,sea} | Brinerot Corsair line
 2 Fits like a glove [shadow] | Shadow line
@@ -27221,6 +27331,7 @@ b For the King {kalguur} | Vorana line, Olroth line, Medved line
 b For the Queen {beast} | Viper Napuatzi line, Viper line
 2 For the Ravenous | Kaho line
 2 For the Slumborn [duelist] | Duelist line
+2 For the Vaal's progress {vaal} | Doryani line
 b For Tukohama [marauder] | Marauder line, Hyrri Ngamaku line, Chieftain line
 1 For Valako | Kiloava line
 b For victory | Ailith line
@@ -27260,6 +27371,7 @@ b Forget what | Vinderi line
 2 Forgive me Dannig | Farrow line
 2 Forgive me Dominus {sun} | Anatolia the Dawn Artist line
 b Forgive me Ezomyr | Rigwald line
+2 Forgive me for askin' Cedrus [huntress] | Huntress line
 1 Forgive me I was not myself | Incarnation of Fear line
 2 Forgive me m'lady [duelist] | Duelist line
 b Forgive me my akhara {vaal} | Aukuna line
@@ -27556,6 +27668,7 @@ b Give passage I have a plan | Gianna line
 b Give the order {kalguur} | Gwennen line
 2 Give the order General | Varric line
 1 Give them hell {pirate} | Pirate line
+2 Give them time [monk] | Monk line
 2 Give up all hope [witch] | Witch line
 2 Give up you weak mutt [duelist] | Duelist line
 2 Give us a hand will you | Sebastian Carroway line
@@ -27629,6 +27742,7 @@ b Go on | Tullina line
 1 Go on then Just try it | Leo line
 b Go on then Make a path | Vinderi line
 b Go on then squire {kalguur} | Tujen line
+2 Go on then Time's wastin' [druid] | Druid line
 b Go on Tibbs you're a big guy | Tibbs line
 1 Go on tree man {karui} | Kahuturoa line
 1 Go retrieve more for me {void} | The Maven line
@@ -27690,6 +27804,7 @@ b Good [witch] {vaal,void} | Witch line, Tullina line, The Maven line
 1 Good choice my friend | Ahuana line
 1 Good choice Now listen up | Vagan line
 1 Good day | Tane line
+2 Good day Kanu [sorceress] | Sorceress line
 2 Good day to you peg leg | Missionary Lorandis line
 b Good deal {kalguur} | Rog line
 b Good Don't slow down | Karst line
@@ -27762,6 +27877,7 @@ b Good Then let's continue | Kurai line
 b Good Time to leave | Tullina line
 2 Good to go [duelist,mercenary] | Mercenary line, Duelist line
 2 Good to know [ranger] | Ranger line
+2 Good to meet you Kanu [warrior] | Warrior line
 1 Good turn | Sonja line
 b Good Very good | Tullina line, Niles line
 2 Good We're making headway [duelist] | Duelist line
@@ -27781,7 +27897,9 @@ b Goodbye | Maata line, Balbala the Advisor line
 2 Gor {undead} | Tek Bor Gug the Bonemancer line
 2 Gorom por | Og line, Og The Mangler line
 2 Gorthir's fury [warrior] | Warrior line
+2 Gosh Cheer up You're welcome [witch] | Witch line
 2 Got a certain charm that one | Oswald line
+2 Got a charter here [huntress] | Huntress line
 1 Got a few contracts on offer | Whakano line
 b Got a fight on our hands | Huck line
 b Got a higher priority | Huck line
@@ -27864,6 +27982,7 @@ b Grasp {cold,void} | Oshabi line, The Maven line, It That Was Tul line
 1 Grasping {void} | The Maven line
 1 Grasping coils {void} | The Maven line
 2 Grave diggin' halfwits [druid] | Druid line
+2 Grave news called me here {void} | Elder Madox line
 2 Grave turmoil awaits you {fire} | The Arbiter of Ash line
 2 Grave walker [druid] | Druid line
 1 Gravewalker {royal} | Mora The Coven Queen line
@@ -27975,6 +28094,8 @@ b Ha Really what are my orders | Huck line
 1 Ha We're that rich are we | Vesper line
 2 Ha Where is your Auria now [witch] | Witch line
 b Ha You cannot be serious | Kurai line
+2 Ha You're bloody unhinged | Farrow line
+2 Ha You're jealous aren't you [witch] | Witch line
 1 Haaaaa | The Black Knight line
 b Habra Ahn | Aul line, The Black Knight line
 1 hack open flesh | From Jack, the Axe
@@ -28004,7 +28125,9 @@ b Hah Gettem | Squire line
 2 Hah That'll show ya [mercenary] | Mercenary line
 2 Hah Try again | Squire line
 2 Hah Weak winterborn {fire,oath} | Ignatia the Flame-Sworn line
+2 Hah Well done [sorceress] | Sorceress line
 b Hah You diminish us {cold,void} | It That Was Tul line
+2 Hah You dirty old dog [mercenary] | Mercenary line
 2 Haha [mercenary] | Mercenary line
 1 Haha Don't waste it now | Vesper line
 2 Haha Gruesome [witch] | Witch line
@@ -28108,6 +28231,8 @@ b Have you lost weight master {minion} | The Master's Servant line
 b Have you met my friend {@delirium,madness} | Strange Voice line, The Raven line
 2 Have you no shame [sorceress] {@delirium,madness} | Sorceress line, The Raven line
 b Haven't got all day {wealth} | Man In The Box line, Apparition of Greed line
+2 Haven't the foggiest [druid] | Druid line
+2 Haven't we all What of it [witch] | Witch line
 1 He asked of me a sacrifice | Weathered Carving line
 1 He betrayed us [marauder] | Marauder line
 2 He better survive all this [druid] | Druid line
@@ -28117,6 +28242,7 @@ b Haven't got all day {wealth} | Man In The Box line, Apparition of Greed line
 2 He decieves you {void} | Vruun Marshal of Xesht line
 2 He defiles the dead [sorceress] | Sorceress line
 2 He defiles us He burns us all {fire} | Yseld the Raging Pyre line
+2 He does not hear me [sorceress] | Sorceress line
 1 He does not love | From Maligaro's Cruelty
 2 He gave you everything {@delirium,madness} | The Raven line
 2 He gazed at death's face {kalguur,void} | From Uhtred's Chalice
@@ -28129,6 +28255,7 @@ b He is a mighty rhoa | Einhar line
 1 He is from the Courts | Zana line, Cavas line
 2 He is himself the bellows {eternal,templar} | From The Hallowed Monarch
 1 He is hungry for me [marauder] | Marauder line
+2 He is long dead [warrior] | Warrior line
 1 He is not himself | Zana the Originator line
 1 He is not the Father I knew | Zana the Originator line
 2 He is perfection {sun} | Anatolia the Dawn Artist line
@@ -28157,6 +28284,7 @@ b He wants to | Kurai line
 1 He was bloody well right | Tarkleigh line
 2 He was dead either way [shadow] | Shadow line
 2 He was innocent {@delirium,madness} | The Raven line
+2 He was raised here too [mercenary] | Mercenary line
 1 He was small time | Whakano line
 2 He will learn in time | Mining Ledger line
 2 He won't last long unaided [sorceress] | Sorceress line
@@ -28168,12 +28296,14 @@ b He's a good man | Tibbs line
 2 He's a spirited wee thing [druid] | Druid line
 2 He's almost finished [mercenary] | Mercenary line
 1 He's ambitious | From Intuitive Leap
+2 He's an expert on the Beast [witch] | Witch line
 1 He's blocking my sun | Kraityn line
 2 He's bold for one so young [sorceress] | Sorceress line
 2 He's dead and you're next [shadow] | Shadow line
 2 He's down again [warrior] | Warrior line
 2 He's eating the sulphite [warrior] | Warrior line
 1 He's found a new heart you see | Dialla line
+2 He's gone stark ravin' mad [druid] | Druid line
 2 He's gonna be sick | Matiki line
 2 He's gonna puke | Matiki line
 2 He's got a bit o gold on him [mercenary] | Mercenary line
@@ -28263,6 +28393,7 @@ b Hello Niles Please join us | Kurai line
 b Hello there [shadow] {kalguur} | Shadow line, Rog line
 2 Hello there I'm Alva Valai | Alva line
 1 Hello to you Great Dreamer | Silk line
+2 Hello to you Whoever you are [huntress] | Huntress line
 b Hello What is the plan | Nenet line
 2 Hello what's this [huntress] | Huntress line
 2 Hello what's this then [huntress] | Huntress line
@@ -28322,6 +28453,7 @@ b Here I am | Isla line
 2 Here is what we have | Zolin line
 2 Here is your gold | Asala line
 2 Here it comes [duelist,huntress,mercenary,shadow] | Mercenary line, Huntress line, Duelist line
+2 Here take this You'll need it | Farrow line
 b Here they come [duelist,huntress,mercenary,monk,ranger] | Mercenary line, Monk line, Huntress line
 2 Here to hunt are ya | Delwyn line
 2 Here we are [huntress] {maraketh} | Huntress line, Makoru line, Rhodri line
@@ -28367,6 +28499,7 @@ b Hey I need assistance | Tullina line
 b Hey mates | Tibbs line
 2 Hey not bad | Finn line
 2 Hey now Not bad | Hilda line
+2 Hey now watch it | Cedrus line
 2 Hey Outsider Over here | Ruhaki line
 b Hey stop it | Niles line
 2 Hey That tickles [witch] | Witch line
@@ -28380,6 +28513,7 @@ b Hi Niles | Tullina line
 b Hideout sweet hideout | Squire line
 2 Hiding in the shadows [warrior] | Warrior line
 b High risk high reward {kalguur} | Gwennen line
+2 High Templar Dominus | The Hooded One line
 1 Higher and higher | Faustus line
 1 Hilarious {void} | The Maven line
 2 Hinekora has seen you {karui} | Navali line
@@ -28490,6 +28624,7 @@ b Hmm Curious [witch] | Witch line, Akoya line
 2 Hmm Powerful but dangerous [duelist] | Duelist line
 1 Hmm really | Faustus line
 2 Hmm Refreshing [shadow] | Shadow line
+2 Hmm seems not [warrior] | Warrior line
 b Hmm Seems simple enough | Tullina line
 2 Hmm shocking [monk,ranger] | Ranger line, Monk line
 2 Hmm Signs of witchcraft [duelist] | Duelist line
@@ -28506,6 +28641,7 @@ b Hmm Seems simple enough | Tullina line
 2 Hmm this is rather curious [ranger] | Ranger line
 2 Hmm This place is strange [sorceress] | Sorceress line
 1 Hmm Unusual Kill it Now {void} | The Maven line
+2 Hmm we shall see {vaal} | Doryani line
 2 Hmm What did that do [druid] | Druid line
 2 Hmm what do we have here [druid] | Druid line
 2 Hmm What is this place [warrior] | Warrior line
@@ -28522,7 +28658,9 @@ b Hmmm Perhaps next time | High Priest line
 b Hmph | Oshabi line
 2 Hmph A savage custom [duelist] | Duelist line
 2 Hmph A waste of breath {fire,oath} | Ignatia the Flame-Sworn line
+2 Hmph Answer the question [witch] | Witch line
 2 Hmph Beginner's luck | Doran the Deft line
+2 Hmph Could've fooled me [duelist] | Duelist line
 2 Hmph even uglier in death {vaal} | Atziri line
 2 Hmph Food for thought [duelist] | Duelist line
 2 Hmph It's like I never left [duelist] | Duelist line
@@ -28634,6 +28772,7 @@ b How can I help | Kurai line
 2 How can I perfect myself [witch] | Witch line
 2 How can I serve my lord | Squire line
 2 How can this be mother | Lumerius line
+2 How can we get there [ranger] | Ranger line
 2 How cute {@delirium,madness} | The Raven line
 2 How d'ya like this [mercenary] | Mercenary line
 1 How dare we accept this fate {karui} | Utula line
@@ -28649,13 +28788,16 @@ b How deep do the dead dwell {@delirium,madness,undead} | Strange Voice line, Th
 b How did you do exile | Faustus line
 1 How did you lose the leg | Raulf line
 2 How did you reach me {royal} | Xipocado Royal Architect line
+2 How did you survive [duelist] | Duelist line
 2 How disappointing {trial} | The Trialmaster line, Bronnach the Manhunter line
 2 How disgusting [monk] | Monk line
 2 How do I learn this power [witch] | Witch line
 2 How do they live like this [duelist] | Duelist line
+2 How do we start [warrior] | Warrior line
 b How do ya do it | Squire line
 b How do you keep winning {trial} | The Trialmaster line
 2 How do you like this | Madam Valora line
+2 How do you measure success [witch] | Witch line
 2 How do you sleep at night [duelist] | Duelist line
 b How do you stay entertained | Gianna line
 1 How does anyone keep track [scion] | Scion line
@@ -28676,18 +28818,21 @@ b How generous of em | Squire line
 b How in the oh Found it | Vinderi line
 1 How inelegant | Vorici line
 2 How informative [ranger] | Ranger line
+2 How is that even possible [warrior] | Warrior line
 b How is this possible [monk,scion] | Monk line, Scion line, Alva line
 1 How it chokes the heart {faridun,maraketh} | From The Dark Monarch
 2 How lovely [witch] | Witch line
 2 How many fools are out here [sorceress] | Sorceress line
 2 How many of these are there [duelist] | Duelist line
 b How many times did you die eh | Squire line
+2 How might she do such a thing [druid] | Druid line
 2 How ominous [witch] | Witch line
 1 How original {karui} | Kaom line
 1 How pathetic {fire,void} | The Searing Exarch line
 2 How peculiar [druid] | Druid line
 b How quick are you | Al-Hezmin line
 2 How quickly the fog fades [witch] | Witch line
+2 How so [duelist] | Duelist line
 2 How the tables have turned [witch] | Witch line
 b How then did he go mad {kalguur} | Tujen line
 1 How uncivilised | Vorici line
@@ -28925,6 +29070,7 @@ b I am your sword | Baran's Journal IV line
 2 I applaud your bravery {trial} | The Trialmaster line
 1 I appreciate it | Tora line
 1 I ask in the name of Oriath | Bannon line
+2 I assume you are dead Aoife [witch] | Witch line
 2 I awaken | Sanguar Acolyte line
 2 I banish you [sorceress] | Sorceress line
 1 I barely recognise myself [witch] | Witch line
@@ -28933,15 +29079,18 @@ b I am your sword | Baran's Journal IV line
 2 I bear you no ill [sorceress] | Sorceress line
 2 I become death [witch] | Witch line
 1 I beg of you God [templar] | Templar line
+2 I beg to differ [witch] | Witch line
 b I believe I was requested | Nenet line
 1 I believe in my warriors | Maata line
 2 I believe in you General | Varric line
 2 I believe when I must [witch] | Witch line
 2 I believed Kelari's words [sorceress] | Sorceress line
 2 I bend but do not break [warrior] | Warrior line
+2 I bet it's worth a fortune [shadow] | Shadow line
 1 I bet on you and lost {karui} | Kahuturoa line
 b I bleed for my akhara {vaal} | Aukuna line
 2 I bloody knew it [druid] | Druid line
+2 I bloody told you so | Rafe the Madman line
 2 I bring fire frost and fury {lightning} | Hesperia the Arcane Tempest line
 2 I bring good news {physical} | The Swordmaster line
 2 I bring only your doom [sorceress] | Sorceress line
@@ -28949,6 +29098,7 @@ b I bleed for my akhara {vaal} | Aukuna line
 2 I bring ruin {fire,maraketh,physical} | Ruzhan the Blazing Sword line
 2 I bring your death [shadow] | Shadow line
 2 I bring your reckoning [warrior] | Warrior line
+2 I burned non believers {templar} | Innocence line
 2 I call and the sun obeys {sun} | Ketzuli High Priest of the Sun line
 1 I call foul | Vagan line
 2 I call it a death wish [ranger] | Ranger line
@@ -28972,6 +29122,7 @@ b I can do this | Ailith line
 2 I can master death | Kulka line
 2 I can rest a while here [druid] | Druid line
 1 I can see why you loved her [ranger] | Ranger line
+2 I can see you two are close [warrior] | Warrior line
 2 I can spare a little [witch] | Witch line
 2 I can take a bit of pain [witch] | Witch line
 2 I can take it [mercenary] | Mercenary line
@@ -29014,6 +29165,7 @@ b I cannot die You know this | Lycia line
 1 I cannot do this yet [marauder] | Marauder line
 2 I cannot fail {vaal} | Doryani the Prodigium line
 2 I cannot give up {faridun} | Jamanra the Abomination line
+2 I cannot imagine such a fate [sorceress] | Sorceress line
 b I cannot just now | Nenet line
 b I cannot let you leave here | Kalandra line
 2 I cannot look [warrior] | Warrior line
@@ -29047,6 +29199,7 @@ b I certainly hope so | Nenet line, The Hooded One line
 2 I deserve this [witch] | Witch line
 2 I despise fungus [mercenary] | Mercenary line
 2 I despise necromancers [mercenary] | Mercenary line
+2 I did as you asked Now what [ranger] | Ranger line
 1 I did it All by myself | Janus line
 1 I did it for love | From Dialla's Malefaction
 1 I did not foresee that | Ipaatiki line
@@ -29093,6 +29246,7 @@ b I don't | Tullina line
 2 I don't believe we've met [shadow] | Shadow line
 1 I don't envy Brutus hangover | Bestel line
 2 I don't envy the Maraketh [shadow] | Shadow line
+2 I don't get it [witch] | Witch line
 2 I don't got the boots for this [mercenary] | Mercenary line
 2 I don't have enough mana [ranger] | Ranger line
 2 I don't have much choice [ranger] | Ranger line
@@ -29156,6 +29310,7 @@ b I felt sick to my bones | Book of Memories line
 2 I fight alone [huntress] | Huntress line
 2 I fight for my people {faridun,royal} | Jamanra the Risen King line
 2 I fight in his name | Taua the Ruthless line
+2 I forced my ascension {templar} | Innocence line
 2 I forgive your ignorance | Lumerius line
 2 I found Olroth again {kalguur} | Dannig line
 2 I gave it my all [warrior] | Warrior line
@@ -29224,6 +29379,7 @@ b I have very good ears | Nenet line
 2 I have walked through fire [monk] | Monk line
 2 I have weathered your storm [witch] | Witch line
 2 I haven't found everything [sorceress] | Sorceress line
+2 I haven't the faintest idea {kalguur} | Dannig line
 2 I haven't the foggiest [huntress] | Huntress line
 2 I hear a voice [witch] | Witch line
 2 I hear battle up ahead [shadow] | Shadow line
@@ -29236,6 +29392,7 @@ b I hear you but cannot yet | Nenet line
 2 I heard a click [ranger] | Ranger line
 1 I heard about Oriath | Isla line
 1 I heard the news exile | Whakano line
+2 I heard Tukohama was dead [witch] | Witch line
 2 I help all those in need [monk] | Monk line
 2 I hit hard not fast [warrior] | Warrior line
 2 I hold the line [warrior] | Warrior line
@@ -29254,6 +29411,7 @@ b I hope you know what yer doin' | Squire line
 1 I hope you lose makanga {karui} | Kahuturoa line
 b I hope you will share that | Nenet line
 2 I hope you're happy with it | Alva line
+2 I hoped you could tell me [warrior] | Warrior line
 2 I Hunger {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 1 I hunt to eat and I eat to live {beast,hunt} | The Primal Huntress line
 b I I don't remember Do you | Vinderi line
@@ -29265,6 +29423,7 @@ b I I don't remember Do you | Vinderi line
 b I just want to be useful | Nenet line
 2 I kill for glory | Taua the Ruthless line
 1 I knew Dominus well | Cassia line
+2 I knew I could count on you | Mortimer line
 b I knew I would be required | Niles line
 1 I knew that already somehow [ranger] | Ranger line
 b I knew we could do it | Nenet line
@@ -29318,6 +29477,7 @@ b I like you exile {kalguur} | Jorgin line, Faustus line, Rog line
 2 I loathe your kind [huntress] | Huntress line
 2 I look forward to it [duelist,ranger] | Ranger line, Duelist line
 b I look like Kurai next to you | Huck line
+2 I lost my way | Tavakai line
 2 I love a challenge | Bronnach the Manhunter line
 b I love Alva | Einhar line
 b I love hunting | Einhar line
@@ -29327,11 +29487,13 @@ b I love Niko | Einhar line
 1 I love this job {kalguur} | Tujen line
 1 I loved Malachai | Dialla line
 1 I loved your work Piety [witch] | Witch line
+2 I made no such pledge [druid] | Druid line
 2 I make my own luck [ranger,shadow] | Ranger line, Shadow line
 1 I make my own luck thank you [witch] | Witch line
 2 I make my own reality [witch] | Witch line
 2 I make this look easy [mercenary] | Mercenary line
 2 I make this look easy yeah [mercenary] | Mercenary line
+2 I may be mistaken {vaal} | Doryani line
 1 I may not remember Ah {void} | The Shaper line
 b I mean I can show y | Tibbs line
 b I mean is everyone healthy | Tullina line
@@ -29420,6 +29582,7 @@ b I need to focus | Niles line
 2 I needed that [ranger] | Ranger line
 2 I never do [witch] | Witch line
 1 I never doubted the result {void} | The Maven line
+2 I never doubted you Farrow [warrior] | Warrior line
 1 I never knew it was this bad [scion] | Scion line
 1 I never made any promises | Vagan line
 2 I never miss [huntress,mercenary,monk] | Monk line, Huntress line, Mercenary line
@@ -29440,6 +29603,7 @@ b I prefer not to answer that | Adiyah line
 2 I prefer to be unburdened [shadow] | Shadow line
 1 I preferred the old look [witch] | Witch line
 2 I prevail [sorceress] | Sorceress line
+2 I promise you [warrior] | Warrior line
 b I promise you a revelation | Baran line
 1 I promise you that [duelist] | Duelist line
 b I put my faith in science | Niles line
@@ -29476,10 +29640,12 @@ b I saw everything back there | Nenet line
 1 I saw only death | From Calamitous Visions
 2 I saw that coming [shadow] | Shadow line
 1 I saw the Queen of the Vaal | Zana line
+2 I saw Utzaal with me own eyes [huntress] | Huntress line
 2 I saw you coming [witch] | Witch line
 b I see | Nenet line, Balbala the Advisor line, The Hooded One line
 1 I see ghosts | Petarus and Vanja line
 1 I see her spirit | Yeena line
+2 I see How can I assist you [sorceress] | Sorceress line
 2 I see in it a radiant future | From Echo of Kalandra
 2 I see many paths [monk] | Monk line
 2 I see no one around to stop me [sorceress] | Sorceress line
@@ -29492,6 +29658,7 @@ b I see only prey | Inscription line
 2 I see through you | Oriana the Fractured line, Rithva line
 2 I see through your lies [warrior] | Warrior line
 b I see what they've done here | Tullina line
+2 I see what you mean [huntress] | Huntress line
 b I see you [shadow] | Shadow line, Ahuana line, Yama line
 2 I see you down there [witch] | Witch line
 2 I see you know your swords {physical} | The Swordmaster line
@@ -29550,6 +29717,7 @@ b I shall remain | Mektul line
 2 I shall see the world burn [witch] | Witch line
 2 I shall seek out this Makoru [monk] | Monk line
 b I shall show you the light | Baran line
+2 I shall stay my hand [warrior] | Warrior line
 1 I shall strike you down | Sin line
 2 I shall tear you apart | Laukoto line
 b I shall try | Nenet line
@@ -29629,6 +29797,7 @@ b I thank you exile | Adiyah line
 2 I thank you friend | Vandros line
 2 I thank you kindly darlin' [mercenary] | Mercenary line
 2 I thank you lady [warrior] | Warrior line
+2 I the hunter [ranger] | Ranger line
 2 I think he knows I'm here [mercenary] | Mercenary line
 1 I think I can sell that | Faustus line
 2 I think I did him a favour [shadow] | Shadow line
@@ -29665,6 +29834,7 @@ b I thirst for freedom | Devora line, Kaladi the Water Priestess line
 b I trust all went well | Adiyah line
 2 I trust you appreciate that {faridun} | Risu Faridun Defector line, Risu line
 2 I trust you know its worth {physical} | The Swordmaster line
+2 I trust you Lord Dannig [sorceress] | Sorceress line
 b I uh meant you | Karst line
 1 I underestimated Elreon | Jun line
 b I understand {maraketh} | Kurai line, Zarka line
@@ -29731,6 +29901,7 @@ b I wasn't bloody joking | Niko line
 1 I welcome you | Ailith line
 1 I welcome your challenge | Jorgin line
 2 I were bred for battle [huntress] | Huntress line
+2 I were lost for a long while [druid] | Druid line
 2 I wield the Elements [sorceress] | Sorceress line
 2 I wield your doom [shadow] | Shadow line
 2 I will accept this honour [monk] | Monk line
@@ -29787,6 +29958,7 @@ b I will have what I want {void} | The Maven line
 2 I will hold onto this [warrior] | Warrior line
 2 I will hold them back | Asala line
 2 I will hunt you down [ranger] | Ranger line
+2 I will join you [sorceress] | Sorceress line
 2 I will make them bleed [warrior] | Warrior line
 2 I will make use of this [monk] {vaal} | Monk line, Doryani line
 2 I will master the darkness [witch] | Witch line
@@ -29826,6 +29998,7 @@ b I will preserve this one {cold,void} | It That Was Tul line
 2 I will put you down [witch] | Witch line
 2 I will relay the order | Vandros line
 2 I will remember this day [sorceress] | Sorceress line
+2 I will remember your tales [sorceress] | Sorceress line
 1 I will remind it [marauder] | Marauder line
 1 I will repay your gift [marauder] | Marauder line
 b I will return [scion] | Scion line, Ormud line
@@ -29856,6 +30029,7 @@ b I will try | Nenet line
 2 I won't bite yet | Armando the Depraved line
 b I won't die so easily | Ailith line
 2 I won't die today | Sebastian Carroway line
+2 I won't either [ranger] | Ranger line
 b I won't fail | Ailith line
 1 I won't fail this time [scion] | Scion line
 2 I won't fall for your tricks [ranger] | Ranger line
@@ -29872,6 +30046,7 @@ b I won't hold back this time | Al-Hezmin line
 2 I won't meet the same fate [duelist] | Duelist line
 2 I won't miss [shadow] | Shadow line
 2 I won't soon forget [ranger] | Ranger line
+2 I won't soon forget it [mercenary] | Mercenary line
 2 I won't stop now [ranger] | Ranger line
 1 I won't tell you a single word | Korell line
 b I wonder [sorceress] {@delirium,madness} | Sorceress line, Strange Voice line, The Raven line
@@ -29888,6 +30063,7 @@ b I wouldn't be here if I didn't | Jun line
 1 I Zarokh am not so baseless {faridun} | Zarokh The Temporal line, Saresh The Weeping Black line
 2 I'd be a fool to part with this [druid] | Druid line
 1 I'd be dead if I hadn't | From Replica Heatshiver
+2 I'd best speak with Doryani [warrior] | Warrior line
 2 I'd best steel meself [druid] | Druid line
 2 I'd call that a mercy [duelist] | Duelist line
 1 I'd consider that a win | Faustus line
@@ -30006,6 +30182,7 @@ b I'll handle it | Tullina line
 2 I'll kill every last one o ya [huntress] | Huntress line
 2 I'll kill you [huntress] | Huntress line
 b I'll let you know {maraketh} | Faustus line, Zarka line
+2 I'll look into it [ranger] | Ranger line
 2 I'll lower our tally | Zolin line
 b I'll make it happen | Davin The Boss Head line
 2 I'll make short work o this [druid] | Druid line
@@ -30048,6 +30225,7 @@ b I'll rustle somethin' up | Man In The Box line
 2 I'll scorch your flesh [sorceress] | Sorceress line
 2 I'll search for more | Balbala the Advisor line
 2 I'll see it done | Varric line, Castrian line
+2 I'll see myself out [shadow] | Shadow line
 b I'll see what I can do | Man In The Box line
 2 I'll see ye starve [druid] | Druid line
 2 I'll see you soon {@delirium,madness} | The Raven line
@@ -30119,6 +30297,7 @@ b I'm ahead of the competition | Davin The Boss Head line
 2 I'm already banished [huntress] | Huntress line
 2 I'm Alva Valai | Alva line
 2 I'm always here to help {kalguur} | Dannig line
+2 I'm at home on land not sea [druid] | Druid line
 b I'm back with the goods | Fleabag Finnegan line
 b I'm bad with names | Isla line
 1 I'm beginning to understand [scion] | Scion line
@@ -30154,6 +30333,7 @@ b I'm focusing | Niles line
 b I'm gettin' a bad feeling mate | Tibbs line
 1 I'm glad you defeated Utula | Ahuana line
 2 I'm glad you were here | Delwyn line
+2 I'm glad you're with us boss [mercenary] | Mercenary line
 b I'm going to be ill | Niles line
 1 I'm going to burn you | Korell line
 2 I'm going to enjoy this {trial} | The Trialmaster line
@@ -30173,6 +30353,7 @@ b I'm in a haggling mood {kalguur} | Tujen line
 1 I'm just evening things out {vaal} | From Timetwist
 2 I'm just glad the thing works [duelist] | Duelist line
 1 I'm leading this hunt now | Tora line
+2 I'm listening [ranger] | Ranger line
 2 I'm making adjustments [shadow] | Shadow line
 2 I'm more built for brawling [duelist] | Duelist line
 b I'm never against treasure {kalguur} | Gwennen line
@@ -30226,6 +30407,7 @@ b I'm packed and ready | Tibbs line
 2 I'm pleased to help {ezomyte} | Una line
 1 I'm pleased to see you too [witch] | Witch line
 b I'm ready [duelist,huntress,mercenary,shadow,warrior] | Warrior line, Huntress line, Mercenary line
+2 I'm ready Let's end this [ranger] | Ranger line
 2 I'm right here {@delirium,madness} | The Raven line
 2 I'm runnin' out of time [druid] | Druid line
 2 I'm running out of time [duelist,monk] | Duelist line, Monk line
@@ -30269,6 +30451,7 @@ b I've always got more {kalguur} | Rog line, Gwennen line
 2 I've angered it now [duelist] | Duelist line
 1 I've beaten you {karui} | Utula line
 2 I've been deceived [monk] | Monk line
+2 I've been on the sea [monk] | Monk line
 1 I've been too ambitious [witch] | Witch line
 b I've been waitin' ere for ages | Squire line
 1 I've been waiting for you {karui} | Navali line
@@ -30383,6 +30566,7 @@ b If it ain't broke it will be | Tibbs line
 2 If this is my penance so be it | Ulfred the Afflicted line
 2 If this must be then so be it {lightning} | Sondar the Stormbinder line
 2 If we don't take it no one will | Varric line
+2 If you get my drift | Ange line
 b If you insist [duelist] {maraketh,wealth} | Duelist line, Nenet line, Salar Merchant Djinn line
 2 If you must | Hilda line, Zolin line
 b If you need help I am here | Nenet line
@@ -30397,6 +30581,7 @@ b Ignore not this lesson {@delirium,madness} | Strange Voice line, The Raven lin
 b Ignore them Keep moving | Kurai line
 1 Ikiaho knows something {karui} | Utula line
 2 Ill gotten goods [monk] | Monk line
+2 Illuminating Heh Good one | Farrow line
 2 Illumination {@delirium,madness} | The Raven line
 2 Illusion made real {@delirium,madness} | The Raven line
 2 Illusions made real [monk] | Monk line
@@ -30481,12 +30666,14 @@ b In running from death | From Seven-League Step
 2 In the Dark we thrive | Kulemak line
 1 In the dirt worm | Jun line
 2 In the dream I was hollow | Alva line
+2 In the flesh [warrior] | Warrior line
 2 In the hands of Orbala | From Tangletongue
 1 In the light of Solaris | From Night's Hold
 2 In the Light we burn | Kulemak line
 2 In the Martyr's name | Althea line
 2 In the mists they dwell | From The Barrow Dweller
 1 In the new void {void} | From Doedre's Tongue
+2 In the trees [druid] | Druid line
 b In the veil her voice is lost {chaos,vaal} | Puppet of Corruption line
 1 In their crimson nightmare {vaal} | From The Queen's Hunger
 2 In these forests | Delwyn line
@@ -30496,9 +30683,11 @@ b In the veil her voice is lost {chaos,vaal} | Puppet of Corruption line
 2 In time she too would be fed | From Cradle of Blood
 2 In unending war {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 2 In we go [huntress] | Huntress line
+2 In which case you are mad [witch] | Witch line
 1 In you go | Val line
 b In your absence we toil {chaos,vaal} | Puppet of Corruption line
 2 In your honour | Castrian line
+2 In your own time of course | Farrow line
 b Inbound shipment of stuff | Fleabag Finnegan line
 2 Incendiary bolts [ranger] | Ranger line
 2 Incinerate [sorceress] {fire,oath} | Sorceress line, Ignatia the Flame-Sworn line, The Immured Fury line
@@ -30597,6 +30786,7 @@ b Invasive growth {mist,royal} | The King in the Mists line
 2 Is he eating the sulphite [witch] | Witch line
 b Is is it over {beast} | Viper Napuatzi line
 1 Is it day or night right now {karui} | Kahuturoa line
+2 Is it really that simple [duelist] | Duelist line
 2 Is it really you Approach | Ailith line
 2 Is it the fog causing this [witch] | Witch line
 1 Is it your day off Sonja {kalguur} | Tujen line
@@ -30639,6 +30829,7 @@ b Is that wise | Nenet line
 2 Is that you commodore | Admiral Korvan line
 2 Is that you Doryani [warrior] | Warrior line
 b Is there sweeter music {ezomyte} | From Hrimnor's Dirge, From Hrimnor's Hymn
+2 Is this a game [witch] | Witch line
 2 Is this a portal of time [sorceress] | Sorceress line
 2 Is this about me or you {@delirium} | From the Delirium atlas passives
 2 Is this alive [duelist] | Duelist line
@@ -30668,6 +30859,7 @@ b Isn't it though | Huck line
 2 It began a long time ago [duelist] | Duelist line
 2 It begins {vaal} | Doryani line
 2 It breaks my heart to do this [duelist] | Duelist line
+2 It breaks our heart | Rafe the Pleasant line
 2 It burns | Balbala the Advisor line
 2 It calls my hand [druid] | Druid line
 b It can be burned {madness} | Ailith line, The Word of the Dreamer line
@@ -30680,6 +30872,7 @@ b It can't be | Aisling line, Delwyn line
 1 It can't have it No no no no | It That Fled line
 2 It cannae be Aoife [druid] | Druid line
 b It cannot be destroyed | Oshabi line
+2 It certainly is [monk] | Monk line
 b It comes {cold,void} | It That Was Tul line
 1 It continues {void} | The Maven line
 2 It could be better {faridun} | Risu Faridun Defector line, Risu line
@@ -30704,11 +30897,14 @@ b It has been so long | Balbala line
 b It howls Nomad | The Envoy line
 2 It hums with Corruption [druid] | Druid line
 b It hurts me {void} | The Maven line
+2 It is a beautiful blade [monk] | Monk line
 b It is a good day {minion} | The Master's Servant line
 2 It is a matter of science | Kulka line
 2 It is a trap you see | The Hooded One line
 b It is a well honed talent | Niles line
 2 It is acknowledged {mist,royal} | The King in the Mists line
+2 It is an honour Elder [monk] | Monk line
+2 It is believe it or not [duelist] | Duelist line
 b It is done [monk,scion,sorceress,warrior] {ezomyte,faridun,physical} | Warrior line, Monk line, Sorceress line
 2 It is done Let us proceed {vaal} | Doryani line
 2 It is done Xesht is no more | Ailith line
@@ -30748,9 +30944,11 @@ b It is time {beast,hunt} | The Primal Huntress line, Ailith line
 b It is time to catch it | Einhar line
 b It is time to come home | Adiyah line
 b It is time to hunt | Einhar line
+2 It is too late to be sorry | Tavakai line
 2 It is up to fate now {physical} | The Swordmaster line
 1 It is very very old {azmeri,karui,vaal} | From Ahn's Heritage
 2 It is warm And beautiful [sorceress] | Sorceress line
+2 It is What of it [huntress] | Huntress line
 1 It is your fate | Ipaatiki line
 2 It is yours | Zolin line, Servi line, Shambrin line
 2 It just had to be fungus [mercenary] | Mercenary line
@@ -30795,6 +30993,7 @@ b It takes one moment {chaos,vaal} | Puppet of Corruption line
 2 It waits ahead the Beast | Asala line
 2 It walks Of course [ranger] | Ranger line
 2 It wants me to take it [mercenary] | Mercenary line
+2 It was a close one To be sure [mercenary] | Mercenary line
 b It was a distraction exile | Kurai line
 b It was a figure of speech | Huck line
 2 It was a joy to put you down [huntress] | Huntress line
@@ -30813,13 +31012,15 @@ b It was not to be {trial} | The Trialmaster line
 2 It was only a matter of time {trial} | The Trialmaster line
 1 It was only playing | It That Fled line
 2 It was quite cheap before | Ange line
+2 It was Says who then You [huntress] | Huntress line
 b It was self defence right | Squire line
 2 It was Solerai herself | From Beacon of Azis
 b It was unworthy {chaos,vaal} | Puppet of Corruption line
+2 It was utter chaos | Alva line
 1 It was you who slew Catarina | Undertaker Arimor line
 1 It wasn't me {madness} | From Delirious Bloodline
 b It wasn't my decision | Tullina line
-2 It whispered a promise | Farrow line
+2 It whispered a promise [mercenary] | Mercenary line, Farrow line
 b It will | Tullina line
 2 It will always end this way {@delirium,madness} | The Raven line
 2 It will be brief {cold} | Gelida the Frost-Tongue line
@@ -30849,6 +31050,7 @@ b It's a building not a bomb | Nenet line
 2 It's a deal | Servi line
 2 It's a dream [duelist] | Duelist line
 1 It's a gilded wonder | Faustus line
+2 It's a Kalguuran settlement [witch] | Witch line
 2 It's a load of shite Doryani [mercenary] | Mercenary line
 2 It's a long way down {@delirium,madness} | The Raven line
 b It's a trap [huntress] | Huntress line, Alva line
@@ -30914,6 +31116,7 @@ b It's just a shadow | Nenet line
 1 It's Kiloava time | Kiloava line
 2 It's left me a parting gift [witch] | Witch line
 2 It's locked [shadow] | Shadow line
+2 It's madness out there | Varric line
 2 It's mine now | Ruhaki line
 1 It's my Daresso | Cavas line
 b It's my lucky day {kalguur} | Gwennen line
@@ -30929,7 +31132,7 @@ b It's not over yet [warrior] | Warrior line, Ahuana line
 b It's not too late {vaal} | Atziri line
 2 It's now In pieces | Servi line
 2 It's on the list | Castrian line
-b It's only a matter of time [shadow] {void} | Shadow line, The Shaper line, Kosis line
+b It's only a matter of time [ranger,shadow] {void} | Shadow line, Ranger line, The Shaper line
 2 It's opening [duelist,warrior] | Warrior line, Duelist line
 1 It's out there exile | Niko line
 b It's over [duelist] | Duelist line, Sasan line
@@ -30943,6 +31146,7 @@ b It's quite clear to me | Nenet line
 b It's right there Grab it | Gianna line
 2 It's rising [warrior] | Warrior line
 2 It's sealed shut [duelist] | Duelist line
+2 It's simple really [ranger] | Ranger line
 1 It's starve or steal | Zana line
 b It's still not over {kalguur} | Dannig line
 b It's strong exile | Niko line
@@ -31031,10 +31235,12 @@ b Joining us on this job Tibbs | Huck line
 1 Joyful blood {void} | The Maven line
 2 Judged | Magnus line
 2 Judgement | Bearer Of Penitence line, The Immured Fury line
+2 Judgement What do you mean [monk] | Monk line
 2 Jump give in | Kulemak line
 1 Jun is lying to you | Kosis line
 b Jun keeps to herself | Helena line
 b Jun with her combat prowess | Helena line
+2 Just a bit of paperwork [huntress] | Huntress line
 1 Just a hollow victory [duelist] | Duelist line
 2 Just a little further | Elwynian line
 1 Just a little tighter oops | Isla line
@@ -31048,6 +31254,7 @@ b Just a moment | Isla line
 2 Just as it should be | Rithva line
 2 Just barely made it out [druid] | Druid line
 2 Just browsing I guess | Finn line
+2 Just calling it as it is | Cedrus line
 1 Just death and politics | Korell line
 2 Just die already | Asinia line
 1 Just do it ya git | Guff line
@@ -31066,6 +31273,7 @@ b Just keep moving | Vinderi line
 2 Just like that eh | Alva line
 2 Just like the arena [duelist] | Duelist line
 1 Just like the old days | Cameria line
+2 Just like your Vaal [huntress] | Huntress line
 2 Just look at me now [mercenary] | Mercenary line
 2 Just look at you now {@delirium,madness} | The Raven line
 b Just me Or | Vinderi line
@@ -31111,6 +31319,7 @@ b Just wait He's so tall that | Karst line
 1 Kahuturoa how goes it | Maata line
 2 Kaimana can make use of this [duelist] | Duelist line
 2 Kalguuran Karui I don't care [witch] | Witch line
+2 Kalguurans are not like us | Missionary Lorandis line
 2 Kalguurans by the look of it [druid] | Druid line
 2 Kalguurans got here first [huntress] | Huntress line
 2 Kalguurans here [witch] | Witch line
@@ -31214,6 +31423,7 @@ b Keeps me busy at least {wealth} | Treasurer line
 2 Keth's shame lingers still [druid] | Druid line
 1 Khatal was Faridun {faridun,maraketh} | Varashta line, From Khatal's Weeping
 2 Ki inib | Xolotl line
+2 Kidnapping but no ransom [mercenary] | Mercenary line
 2 Kids these days [duelist] | Duelist line
 2 Kifbe ibiik {forge} | Cualli Fallen Smith line
 1 Kill {void} | The Maven line
@@ -31234,12 +31444,14 @@ b Kill them all [witch] {karui,trial} | Witch line, The Trialmaster line, Utula 
 1 Kill them dead Hahahaha | Hillock line
 2 Kill them on sight | Leona Master of Ordinance line
 b Killed em dead you did | Squire line
+2 Killed him too back in Ogham [huntress] | Huntress line
 2 Killing blow [duelist] | Duelist line
 2 Killing time [mercenary] | Mercenary line
 1 Kiloava of the Valako Tribe {karui} | Navali line
 2 Kinfolk filth [druid] | Druid line
 2 Kinfolk swine [duelist] | Duelist line
 1 Kings fall {maraketh} | From Primordial Harmony
+2 Kings only cause suffering [sorceress] | Sorceress line
 b Kirac | Zana line
 b Kirac now | Zana line
 b Kirac's been kind to me | Niko line
@@ -31252,6 +31464,7 @@ b Kirac's been kind to me | Niko line
 2 Kitava lives in my blood {blood} | Raok the Bloodthirsty line
 2 Kitava showed us the Way | Kaho line
 1 Kitava's belly rumbles [marauder] | Marauder line
+2 Kitava's power perhaps | Elwynian line
 b Kitava's Thirst eh | Cadiro line
 2 Knaves and their rituals [ranger] | Ranger line
 2 Kneel [ranger] {blood} | Ranger line, Raok the Bloodthirsty line
@@ -31430,11 +31643,13 @@ b Let the waters flow forth | Devora line, Kaladi the Water Priestess line
 2 let us command them {eternal,ezomyte} | From Ashrend
 2 Let us drown in one another {royal} | Sevira Sovereign of Silas line
 1 Let us go hunting | Sin line
+2 Let us hope so [monk] | Monk line
 2 Let us move | The Hooded One line
 2 Let us see what waits beyond [sorceress] | Sorceress line
 2 Let us see which is stronger {eternal,karui} | From Lioneye's Glare
 1 Let us share our thirsts | From Wellwater Phylactery
 b Let us through or die | Tullina line
+2 Let us travel to the Vastiri | The Hooded One line
 2 Let vengeance fly | Lythara the Wayward Spear line
 2 Let water flow [sorceress] | Sorceress line
 1 Let winter come | From Pyre
@@ -31603,6 +31818,7 @@ b Like clockwork | Isla line
 2 Like lightning [duelist] | Duelist line
 1 Like my mother did for me [ranger] | Ranger line
 2 Like nothing I've ever seen [druid] | Druid line
+2 Like Oswald and his ilk [druid] | Druid line
 2 Like part of a puzzle [mercenary] | Mercenary line
 1 Like stepping into a dream [duelist,templar] | Duelist line, Templar line
 2 Like the desert sun [sorceress] | Sorceress line
@@ -31638,6 +31854,7 @@ b Live another day | Lieutenant line
 1 Live Longer {void} | The Maven line
 1 Live on Live on {void} | The Maven line
 2 Live through me | Kulemak line
+2 Live to hunt another day [huntress] | Huntress line
 2 Living death reborn | Kulemak line
 1 Living grip | Maata line
 2 Load o nonsense [druid] | Druid line
@@ -31654,6 +31871,7 @@ b Loathsome | Veritania line
 2 Lob gog zaht {undead} | Tek Bor Gug the Bonemancer line
 b Local Need your aid {kalguur} | Tujen line
 2 Lock and load [mercenary] | Mercenary line
+2 Lock em up with a quadrilla | Varric line
 2 Lock n load [mercenary] | Mercenary line
 2 Locked Always is [ranger] | Ranger line
 2 Locked I'll need a key [ranger] | Ranger line
@@ -31758,6 +31976,7 @@ b Luck aid me {kalguur} | Gwennen line
 b Luck favours you this day {kalguur} | Gwennen line
 b Luckily for you | Karst line
 2 Lucky | Hilda line
+2 Lucky for some I suppose [ranger] | Ranger line
 b Lucky guess {kalguur} | Gwennen line
 b Lucky it's straightforward | Tullina line
 2 Lucky me [duelist] | Duelist line
@@ -31858,11 +32077,14 @@ b Make your stand {trial} | The Trialmaster line
 b Makin' a Masterpiece I see | Squire line
 1 Making beautiful swords | Hillock line
 2 making room {vaal} | From Flesh Crucible
+2 Makoru can do it {kalguur} | Tujen line
 2 Makoru is no weakling | Kanu line
 2 Makoru is saved | Jacob the Town Crier line
+2 Makoru is strong [warrior] | Warrior line
 2 Makoru should know [ranger] | Ranger line
 2 Makoru will do the rest [druid] | Druid line
 1 Malachai liked spines | Dialla line
+2 Malachai sought power | The Hooded One line
 b Malachai's Awakening eh | Cadiro line
 b Malachai's Vision eh | Cadiro line
 2 Malformed beast [druid] | Druid line
@@ -31921,6 +32143,7 @@ b Master your will is done {minion} | The Master's Servant line
 1 Match Leo | Leo line
 b Mate I'm busy | Tibbs line
 b Mate we've talked about this | Huck line
+2 Mate you lost your mind [mercenary] | Mercenary line
 1 Mates you're all screwed | Leo line
 1 May a new dawn arise | Sin line
 2 May be a temple | Oswald line
@@ -32049,6 +32272,7 @@ b Might of Chaos {trial} | The Trialmaster line
 2 Might of the Saviour | Cnaeus of the Order line
 2 Might over magic | Taua the Ruthless line
 2 Might regret this [ranger] | Ranger line
+2 Might that be dangerous [sorceress] | Sorceress line
 b Might've just soiled meself | Squire line
 1 Mightier {void} | The Maven line
 2 Mighty steed you must rest [sorceress] | Sorceress line
@@ -32218,6 +32442,7 @@ b Mortals are so insecure {@delirium,madness,undead} | Strange Voice line, The R
 1 Mortifying | Janus line
 2 Most certainly a trap [shadow] | Shadow line
 2 most cruel {ezomyte} | From The Smiling Knight
+2 Most impressive [monk] | Monk line
 2 Most impressive Cedrus [sorceress] | Sorceress line
 1 Mother of Death a gift | Haku line
 1 Motion purpose | From The Arkhon's Tools
@@ -32332,6 +32557,7 @@ b My collection is complete {void} | The Maven line
 2 My faith made fury | Lythara the Wayward Spear line
 2 My faith shall keep me safe [sorceress] | Sorceress line
 2 My faithful friend | Asala line
+2 My fate cannot be changed {time} | Ketzuli Architect of Time line
 b My fault for asking | Huck line
 2 My favourite [witch] | Witch line
 1 My favourite outcome {void} | The Maven line
@@ -32386,6 +32612,7 @@ b My love | Sin line, Aoife line
 1 My master is watching | Kosis line
 2 My masterpiece {sun} | Anatolia the Dawn Artist line
 2 My memory a haze [druid] | Druid line
+2 My mind I see I hear [warrior] | Warrior line
 b My mind shall dwarf theirs | Niles line
 2 My mother died at sea | Squire line
 2 My my aren't you a sight [witch] | Witch line
@@ -32468,6 +32695,8 @@ b My word is my bond | Adiyah line
 1 My word It is him Father | Eagon line
 2 My words strike true {@delirium,madness,physical} | The Raven line
 2 My would be executioner [witch] | Witch line
+2 Mysteries abound in Ezomyr [monk] | Monk line
+2 Mysterious [monk] | Monk line
 1 Mystic pain will bring ruin {trial} | The Trialmaster line
 b N no the | Karst line
 2 Na'ka ayok ta en lu kina {forge} | Cualli Fallen Smith line
@@ -32476,6 +32705,7 @@ b Nah go on you got em | Karst line
 b Nah mate you're strong | Tibbs line
 2 Name of Makoru {kalguur} | Tujen line
 2 Name your pleasure | Madam Valora line
+2 Name yourself [warrior] | Warrior line
 2 Nameless husks [druid] | Druid line
 2 Napuatzi relished the pain {vaal} | From Viper's Pledge
 2 Napuatzi The Fang [witch] | Witch line
@@ -32580,8 +32810,11 @@ b Never enough time {trial} | The Trialmaster line
 2 Never forget that [witch] | Witch line
 b Never forget this | Cadiro line
 2 Never in doubt [duelist,shadow] | Duelist line, Shadow line
+2 Never knew it were that easy [huntress] | Huntress line
 2 Never learn do I [mercenary] | Mercenary line
 2 Never mind the pain it's only {vaal} | From Flesh Crucible
+2 Never said it wasn't [ranger] | Ranger line
+2 Never seen anything like it [huntress] | Huntress line
 2 Never seen so much death [mercenary] | Mercenary line
 2 Never seen such darkness [ranger] | Ranger line
 2 Never stood a chance [mercenary,ranger] | Ranger line, Mercenary line
@@ -32676,6 +32909,7 @@ b No deal | Jun line
 1 No death only combat {void} | The Maven line
 2 No deaths this time [warrior] | Warrior line
 b No defence will be enough {trial} | The Trialmaster line
+2 No Divinity no Corruption | Missionary Lorandis line
 b No don't | Zana line
 1 No don't want to die again | Hillock line
 2 No doubt this was stolen [warrior] | Warrior line
@@ -32696,6 +32930,7 @@ b No for the family | Kurai line
 2 No forge can craft a soul [warrior] | Warrior line
 1 No forget I asked | Tarkleigh line
 2 No further | Xolotl line
+2 No gods no Corruption [witch] | Witch line
 2 No goin' back now [huntress] | Huntress line
 2 No gold just who's this then [mercenary] | Mercenary line
 2 No great loss that one [mercenary] | Mercenary line
@@ -32709,6 +32944,7 @@ b No hard feelins Nenet | Karst line
 b No Huck You're strong | Tibbs line
 2 No humanity left in ya [huntress] | Huntress line
 2 No I cannot withstand them | Ailith line
+2 No I didn't | Elwynian line
 2 No I have to hurry [sorceress] | Sorceress line
 b No I must fight {vaal} | Aukuna line
 b No I need time | Huck line
@@ -32725,6 +32961,7 @@ b No I'm Tul | Tullina line
 b No It's not ready | Ciergan line
 b No Just flat no {kalguur} | Tujen line
 2 No key no entry [mercenary] | Mercenary line
+2 No kiddin' [mercenary] | Mercenary line
 1 No lashes | From Seablister
 b NO LATER | Tibbs line
 2 No less than I deserve [duelist,ranger] | Ranger line, Duelist line
@@ -32734,6 +32971,7 @@ b No lock can bar me | Nenet line
 2 No Look away It isn't ready {sun} | Anatolia the Dawn Artist line
 1 No loose threads | Vorici line
 2 No luck catching the Raven [shadow] | Shadow line
+2 No magic of mine I assure you | Farrow line
 2 No man burns alone | From Radiant Grief
 2 No man nor beast can stop me [huntress] | Huntress line
 2 No mana [druid,duelist,huntress,mercenary,monk,ranger,shadow,sorceress,warrior] {@delirium,madness} | Warrior line, Monk line, Druid line
@@ -32789,6 +33027,7 @@ b No one but me {@delirium,madness} | Strange Voice line, The Raven line
 2 No one knows where you are {@delirium,madness} | The Raven line
 b No one knows your name {@delirium,madness} | Strange Voice line, The Raven line
 1 No one likes a quiet encore | From Amplification Rod
+2 No one owns me missionary [ranger] | Ranger line
 b No one say yes | Tullina line
 1 No one thaws Ikiaho {karui} | Kaom line
 2 No one told me to bring a gift [mercenary] | Mercenary line
@@ -32804,6 +33043,7 @@ b No one will remember you {@delirium,madness} | Strange Voice line, Vinny line,
 b No pray no pay | Clayborne line
 2 No prisoners [warrior] | Warrior line, Cedrus line, Asala line
 2 No promise of a way out [ranger] | Ranger line
+2 No promises [shadow] | Shadow line
 b No pursuit | Adiyah line
 b No quarter [huntress,monk] {pirate,sea} | Huntress line, Monk line, Brinerot Corsair line
 2 No Queen o mine [druid] | Druid line
@@ -32872,6 +33112,7 @@ b No useless prayers today | Niles line
 2 No wall will keep me out [duelist] | Duelist line
 2 No walls will hold me back [monk] | Monk line
 b No way mate | Tibbs line
+2 No way we coulda known [huntress] | Huntress line
 b No way you can't be dead | Squire line
 2 No weapon No problem [duelist] | Duelist line
 2 No weapon no tether [ranger] | Ranger line
@@ -32894,6 +33135,7 @@ b No you can't | Kurai line
 2 No You can't be here Not now | Gnaeus the Fell Sculptor line
 2 No You will suffer for this {blood} | Zelina Blood Priestess line
 2 None are left to fight [monk,sorceress] | Monk line, Sorceress line
+2 None are promised to you now [warrior] | Warrior line
 2 None can best you | Squire line
 1 None can defeat us {void} | The Maven line
 2 None can oppose me [witch] | Witch line
@@ -32934,6 +33176,7 @@ b Not a problem | Nenet line, Huck line, Niles line
 2 Not a warrior among em [huntress] | Huntress line
 2 Not afraid of a little mud [druid] | Druid line
 2 Not again [huntress,ranger] | Huntress line, Ranger line
+2 Not all are hostile {vaal} | Explorer's Guide to Utzaal line
 1 Not all battles can be won | Johan line
 1 Not all bindings are a curse {maraketh} | Varashta line
 b Not all murders are equal [shadow] | Shadow line
@@ -32988,11 +33231,13 @@ b Not good Not good at all | Isla line, Rafe the Pleasant line
 b Not here [ranger] | Ranger line, Elreon line
 2 Not here Not now [shadow,sorceress] | Sorceress line, Shadow line
 2 Not if I take yours first [witch] | Witch line
+2 Not if we can help it [ranger] | Ranger line
 b Not ill advised just risky | Kurai line
 b Not in all my years | Squire line
 b Not in my city | Kirac line
 1 Not in the world I know [ranger] | Ranger line
 1 Not in this place of filth | Riker line
+2 Not in waging war [monk] | Monk line
 b Not including you madam | Niles line
 2 Not interested Fine | Elwynian line
 1 Not It of Sharp Claws | It That Fled line
@@ -33056,6 +33301,7 @@ b Not the people down stairs | Vinderi line
 2 Not the worst | Hilda line
 2 Not the worst foe I've fought | Doran the Deft line
 b Not the worst trap | Vinderi line
+2 Not to worry Elder [warrior] | Warrior line
 b Not today [mercenary] {kalguur} | Mercenary line, Niles line, Gwennen line
 2 Not today I understand {faridun} | Risu Faridun Defector line, Risu line
 2 Not today No problem | Farrow line
@@ -33068,6 +33314,7 @@ b Not too shabby mate | Tibbs line
 2 Not what you're after | Delwyn line
 2 Not with these muscles [ranger] | Ranger line
 b Not yet [mercenary,monk,ranger,sorceress,witch] {void} | Monk line, Ranger line, Witch line
+2 Not yet indeed [warrior] | Warrior line
 2 Not yet Weaken him | Matiki line
 1 notch away at our despair | From Infractem
 1 Noted | Faustus line
@@ -33101,6 +33348,7 @@ b Nothing Ku | Gianna line, Tibbs line
 b Nothing less will serve {chaos,vaal} | Puppet of Corruption line
 b Nothing ma'am Sorry | Huck line
 1 Nothing more nothing less | From The Stampede
+2 Nothing new I assure you | Farrow line
 2 Nothing of you shall remain | Locustmaster line
 2 Nothing short of butchery [duelist] | Duelist line
 2 Nothing That's okay {ezomyte} | Una line
@@ -33120,6 +33368,7 @@ b Now [huntress,witch] {sea} | Witch line, Huntress line, Kirac line
 b Now be gone from here {minion} | The Master's Servant line
 2 Now be still | The Hooded One line
 1 Now behold your Coven Queen {royal} | Mora The Coven Queen line
+2 Now best we go take a look | Farrow line
 2 Now Charge | Urion High Invoker line
 2 Now choose your fate | Kulemak line
 2 Now cold as death [witch] | Witch line
@@ -33156,6 +33405,7 @@ b Now I can focus | Ailith line
 1 Now I'm the one on top Tora | Vagan line
 2 Now I've done it [huntress] | Huntress line
 1 Now I've seen everything [witch] | Witch line
+2 Now is not the time [monk] | Monk line
 2 Now is not the time for that [sorceress] | Sorceress line
 2 Now is our time | The Countess line
 1 Now is the time | Ikiaho line
@@ -33191,6 +33441,7 @@ b Now Righto catch | Vinderi line
 2 Now Sekhema BOW TO YOUR KING {faridun} | Jamanra the Abomination line
 2 Now shut Up {kalguur} | Tujen line
 b Now So unprofessional | Tullina line
+2 Now stay your blade | Jado line
 2 Now step aside | The Hooded One line
 2 Now that is a mighty beast | Varric line
 2 Now that is not bad at all | Farrow line
@@ -33236,6 +33487,7 @@ b Now THIS is a hideout | Squire line
 2 Now to see what awaits above [sorceress] | Sorceress line
 2 Now To the lever [monk] | Monk line
 2 Now unleash fury upon them | Leona Master of Ordinance line, Rastinis Artillery Captain line, Petra Grand Bombardier line
+2 Now we all bear the cost | Tavakai line
 1 Now we cannot fail | Gravicius line
 2 Now we finish them [ranger] | Ranger line
 2 Now we must face my Queen {vaal} | Doryani line
@@ -33245,6 +33497,7 @@ b Now THIS is a hideout | Squire line
 2 Now we're even [warrior] | Warrior line
 2 Now we're talkin' [huntress] | Huntress line
 2 Now we're talking | Alva line
+2 Now what brings you to Ogham [ranger] | Ranger line
 2 Now what did we learn today [witch] | Witch line
 2 Now what have we here | Farrow line
 2 Now what might that be [shadow] | Shadow line
@@ -33292,6 +33545,7 @@ b Now Zana | Kirac line
 2 Nowhere to run tale woman | Mektul line
 2 Nowt between us now Jamanra [huntress] | Huntress line
 2 Nowt but a pest [huntress] | Huntress line
+2 Nowt good I'd wager [huntress] | Huntress line
 2 Nowt like a good defence [huntress] | Huntress line
 2 Nowt mightier than the mind [huntress] | Huntress line
 2 Nowt stoppin' us now [huntress] | Huntress line
@@ -33334,6 +33588,7 @@ b Of course It is my duty | Adiyah line
 b Of course lady Kurai | Tibbs line
 b Of course my lady | Nenet line
 2 Of course They're alive [witch] | Witch line
+2 Of course What must I do [monk] | Monk line
 1 Of course you are Keely | Ahuana line
 1 Of course you lost to him {karui} | Utula line
 1 Of course you lost to Kaom | Kiloava line
@@ -33362,6 +33617,7 @@ b Oh Apologies | Gianna line
 1 Oh Argus I shall miss you {eternal} | Izaro line
 2 Oh Asala's going to love this [shadow] | Shadow line
 1 Oh assassin how expected | Elreon line
+2 Oh aye I'm sure of it [druid] | Druid line
 2 Oh aye She's too kind [druid] | Druid line
 2 Oh aye they'll pack a wallop | Varric line
 1 Oh beautiful just You Wait {kalguur} | Dannig line
@@ -33373,6 +33629,7 @@ b Oh Apologies | Gianna line
 1 Oh boy hoo Guff's done it now | Guff line
 b Oh but Sirus | Kirac line
 b Oh Can you catch me up | Gianna line
+2 Oh come now We mean no harm | Farrow line
 b Oh come on [mercenary,witch] | Witch line, Mercenary line, Kiloava line
 2 Oh dear Bye then [witch] | Witch line
 2 Oh dear Did I wake you [witch] | Witch line
@@ -33442,6 +33699,7 @@ b Oh my | Isla line
 1 Oh my God no [scion] | Scion line
 2 Oh my goodness | Alva line
 2 Oh My head it aches | Freya Hartlin line
+2 Oh my is she dead [witch] | Witch line
 2 Oh my what is this | Alva line
 2 Oh my what's in here [witch] | Witch line
 2 Oh my word Incredible [huntress] | Huntress line
@@ -33459,6 +33717,7 @@ b Oh no no no no | Karst line
 b Oh no OH NO | Vinderi line
 2 Oh no This ain't good [mercenary] | Mercenary line
 1 Oh no this sounds hard too | Hillock line
+2 Oh no What are you selling [witch] | Witch line
 b Oh no What happened | Tibbs line
 b Oh no you don't | Kirac line
 1 Oh no you won't see it coming | Rin line
@@ -33472,6 +33731,7 @@ b Oh Oh Oh | Vinderi line
 b Oh okay then | Gianna line, Kanu line, Rhodri line
 1 Oh okay yes that'll work | Raulf line
 1 Oh Perandus thy name is liar | Gravicius line
+2 Oh really What happened [duelist] | Duelist line
 2 Oh right Of course {maraketh} | Zarka line
 2 Oh Shiny [duelist] | Duelist line
 2 Oh shite [mercenary] | Mercenary line, Farrow line
@@ -33501,6 +33761,7 @@ b Oh tis the way of life | Squire line
 b Oh to no one's surprise | Squire line
 2 Oh was that it [witch] | Witch line
 1 Oh wasn't all bad | Sonja line
+2 Oh we'll find it alright [huntress] | Huntress line
 2 Oh well [witch] | Witch line, Alva line
 1 Oh well can't win em all | Val line
 b Oh well Start again shall we {kalguur} | Gwennen line
@@ -33561,6 +33822,7 @@ b Oi incoming | Vinderi line
 b Oi oi down here On the table | Davin The Boss Head line
 b Oi Over here {kalguur} | Tujen line
 b Oi watch the hands | Karst line
+2 Oi Where did Alva get to [huntress] | Huntress line
 b Oi who's this | Squire line
 2 Oi You lot Listen up | Makoru line
 1 Oi You Out Now | Guff line
@@ -33580,6 +33842,7 @@ b Ol Niko knew what to do right | Niko line
 b Old but strong | Vinderi line
 2 Old dog New tricks [druid] | Druid line
 2 Old hag [mercenary] | Mercenary line
+2 Old man are you okay [warrior] | Warrior line
 b Old man under attack | Vinderi line
 2 Old power burns anew [druid] | Druid line
 2 Old roots find new soil [druid] | Druid line
@@ -33593,6 +33856,7 @@ b Olroth the Gallant {kalguur} | From Olroth's Resolve
 2 Olroth was the great hero {kalguur} | Dannig line
 2 Olroth's shadow looms [monk] | Monk line
 b Omens are rarely so clear {kalguur} | Dannig line
+2 Ominous Any idea why [witch] | Witch line
 2 Ominous indeed [sorceress] | Sorceress line
 2 On a misty forested island {ezomyte} | From Amor Mandragora
 b On a swivel | Huck line, Tullina line
@@ -33630,6 +33894,7 @@ b Once more into the fray [sorceress] | Sorceress line, Chieftain line
 b Once more into the lake | Kalandra line
 b Once this task is complete | Huck line
 b one {cold,void} | It That Was Tul line
+2 One after me own heart [huntress] | Huntress line
 2 One after the other [huntress] | Huntress line
 2 One battle does not end a war [sorceress] | Sorceress line
 2 One battle ended [monk] | Monk line
@@ -33683,6 +33948,7 @@ b ONE Just ONE {kalguur} | Tujen line
 2 One of the ancient Sekhemas [ranger] | Ranger line
 2 One of the Count's men [sorceress] | Sorceress line
 2 One of your own [witch] | Witch line
+2 One often follows the other [huntress] | Huntress line
 2 One part of a whole [druid] | Druid line
 1 One returns with the seal | From Mutewind Seal
 2 One root severed [druid] | Druid line
@@ -33776,12 +34042,14 @@ b Ooh that was close | Squire line
 b Ooh that's gotta hurt | Squire line
 2 Ooh that's nasty [mercenary] | Mercenary line
 2 Ooh that's rather warm [mercenary] | Mercenary line
+2 Ooh what do they look like [witch] | Witch line
 1 Ooh what's next {void} | The Maven line
 2 Ooh You deserved that one {@delirium,madness} | The Raven line
 2 Ooh You look like a bit of fun [witch] | Witch line
 2 Oolo gab ni | Rashida line
 1 Ooo That'll work {kalguur} | Rog line
 2 Ooof Hahahaha Now I get you | Yama line
+2 Oooh Ominous [mercenary] | Mercenary line
 b Oooh that's soooo pretty | Gianna line
 1 Oooo | Isla line
 2 Oooo yes Treasure [mercenary] | Mercenary line
@@ -33845,9 +34113,12 @@ b Ordinance going down | Huck line
 2 Oriana I should've known [duelist] | Duelist line
 2 Oriana loved her son [ranger] | Ranger line
 2 Oriana my dear have faith | Letter to Oriana line
+2 Oriana raised him here [warrior] | Warrior line
 2 Oriana used it against me {beast,ezomyte,poison} | Geonor the Putrid Wolf line
 2 Oriana what have you done [sorceress] | Sorceress line
 2 Oriana you fool | The Hooded One line
+2 Oriana's days are numbered [duelist] | Duelist line
+2 Oriath has been torn apart | The Hooded One line
 2 Oriath is cursed {poison} | Derian Plagued Groundskeeper line
 2 Oriath is long fallen [duelist] | Duelist line
 1 Oriath is uninhabitable | Tane line
@@ -34004,6 +34275,7 @@ b Pain {void} | The Maven line, Xolotl line
 2 Pain is meaningless | The Prisoner line
 b Pain is nothing {beast} | Viper Napuatzi line
 2 Pain is the great equaliser | Bronnach the Manhunter line
+2 Pain misery and death | Renly line
 2 Pain misery death and fear | Tavakai line
 b Pain only fuels me | Hyrri Ngamaku line
 b Pain sharpens the mind {beast} | Viper Napuatzi line, Viper line
@@ -34157,6 +34429,8 @@ b Please don't | Tullina line
 1 Please find Tolman for us | Maramoa line
 2 Please Get me out of here {faridun} | Risu Faridun Defector line
 2 Please give it to the lake | Kalandra line
+2 Please Go on [sorceress] | Sorceress line
+2 Please heed my words {void} | Elder Madox line
 2 Please help | The Obscure Being line
 2 Please help help me | The Obscure Being line
 2 Please I require aid | Althea line
@@ -34509,9 +34783,11 @@ b Reality bends {void} | The Maven line
 1 Reality unravels {royal} | Mora The Coven Queen line
 1 Really Again {sacrifice} | Sacrificial Faustus line
 1 Really Alright | Faustus line
+2 Really Are you sure [ranger] | Ranger line
 b Really Don't test me | Tullina line
 b Really good find | Gianna line
 b Really How strange | Niles line
+2 Really None at all [huntress] | Huntress line
 b Really Now | Vinderi line
 b Reap {kalguur} | Vorana line
 1 Reap this bounty {void} | The Maven line
@@ -34629,7 +34905,7 @@ b Repugnant | Veritania line
 1 Resist the assault {void} | The Maven line
 2 Resist the enemy's embrace | The Arbiter of Divinity line
 2 Resounding doom [monk] | Monk line
-2 Rest assured Aoife [ranger] | Ranger line
+2 Rest assured Aoife [monk,ranger] | Ranger line, Monk line
 2 Rest assured Una [warrior] | Warrior line
 2 Rest awhile | Balbala the Advisor line
 2 Rest easy Halani [mercenary] | Mercenary line
@@ -34659,6 +34935,7 @@ b Return [monk] | Monk line, Venarius line, Zarokh the Temporal line
 2 Return to ash {fire,maraketh,physical} | Ruzhan the Blazing Sword line
 2 Return to death [ranger,sorceress,warrior] | Warrior line, Ranger line, Sorceress line
 2 Return to dust | Zarokh the Temporal line
+2 Return to Kingsmarch | The Hooded One line
 1 Return to Kitava [marauder] | Marauder line
 2 Return to me {madness} | The Dreamer line
 2 Return to nothin' [huntress] | Huntress line
@@ -34687,6 +34964,7 @@ b Return to your barren world | Ailith line
 2 Reveal yourself [druid] | Druid line
 2 Reveal yourself Utzaal [witch] | Witch line
 2 Revel in death | Kulemak line
+2 Revel in your mortality [monk] | Monk line
 b Revenge | Kurai line
 2 Reverse the flow of time | Zarokh the Temporal line
 2 Reverse the polarity {vaal} | Doryani line
@@ -34775,6 +35053,7 @@ b Rith {mist,royal} | The King in the Mists line
 2 Rog'll like that [huntress] | Huntress line
 2 Rog'll love it [ranger] | Ranger line
 b Rog's around here somewhere {kalguur} | Tujen line
+2 Rog's your man for that | Makoru line
 b Rollin' in it | Squire line
 b Rookie ROOK | Karst line
 b Roots coil {cold,void} | It That Was Tul line
@@ -35020,7 +35299,9 @@ b Seek refuge here | Lieutenant line
 2 Seems I'm not alone here [druid] | Druid line
 2 Seems I'm playin' hero today [mercenary] | Mercenary line
 2 Seems I've a decision to make [druid] | Druid line
+2 Seems I've a job to do [druid] | Druid line
 2 Seems I've drawn his ire [druid] | Druid line
+2 Seems it's Freya's lucky day [shadow] | Shadow line
 2 Seems it's Renly's lucky day [huntress] | Huntress line
 2 Seems like a good deal | Alva line, Ange line
 2 Seems like overkill [ranger] | Ranger line
@@ -35066,6 +35347,7 @@ b Serve as I have served | Devora line, Kaladi the Water Priestess line
 2 Serve me [sorceress] | Sorceress line
 2 Serve me Vessel of hate | Kulemak line
 1 Serve your Queen {royal} | Mora The Coven Queen line
+2 Serves who [ranger] | Ranger line
 2 Serves you right you lil git [huntress] | Huntress line
 1 Set a man on fire | From Dreadsurge
 2 Set ablaze {royal} | Xipocado Royal Architect line
@@ -35093,6 +35375,7 @@ b Shall we light it up {kalguur} | Gwennen line
 2 Shamblin' dead [huntress] | Huntress line
 1 Shame {kalguur} | Rog line, Sonja line
 b Shame Farewell Lady Kurai | Vinny line
+2 Shameful behaviour [warrior] | Warrior line
 2 Shameful renegades [monk] | Monk line
 2 Shaped by ancient hands [druid] | Druid line
 1 Share my fire if you wish {beast,hunt} | The Primal Huntress line
@@ -35116,6 +35399,7 @@ b She acts and we think | From Hand of Wisdom and Action
 1 She grows once more Behold | Ailith line
 1 She had to be put down [scion] | Scion line
 1 She has no power of prophecy {trial} | The Trialmaster line
+2 She has nurtured the Beast {templar} | Innocence line
 2 She has suffered long here [warrior] | Warrior line
 2 She has the look of a shaman [sorceress] | Sorceress line
 2 She has wisdom to share [ranger] | Ranger line
@@ -35182,6 +35466,7 @@ b She's a beaut | Vinderi line
 2 Shear [duelist] | Duelist line
 2 Sheer power {vaal} | Doryani line
 2 Sheesh Bit of a dump ain't it [mercenary] | Mercenary line
+2 Sheesh Keep it subtle eh [mercenary] | Mercenary line
 b shell {cold,void} | It That Was Tul line
 2 Shell cracks like any bone [sorceress] | Sorceress line
 b Shh | Tibbs line
@@ -35423,6 +35708,7 @@ b So distracting and awful | Gianna line
 2 So ends their assault [warrior] | Warrior line
 2 So even their kind knew war [druid] | Druid line
 2 So falls another foe [druid] | Druid line
+2 So fellas where's Alva [mercenary] | Mercenary line
 1 So go finish the hunt Ranger {holy,templar} | Piety line
 1 So goes the descent | From Blood of Summer, From Rust of Winter, From Ashes of the Sun
 1 So good then | Ahuana line
@@ -35430,6 +35716,8 @@ b So distracting and awful | Gianna line
 b So how's | Huck line
 1 So hush dear say not a word | From The Goddess Unleashed, From Oni-Goroshi
 2 So I made a new covenant | Azmadi line, Azmadi's Ambition line
+2 So I've heard [shadow] | Shadow line
+2 So I've wasted my time then [ranger] | Ranger line
 1 So is Kitava | Lani line
 2 So is my path [monk] | Monk line
 2 So it flows {maraketh} | Navira the Last Mirage line
@@ -35441,6 +35729,7 @@ b So how's | Huck line
 1 So it must be | Jorgin line
 2 So it shall be [monk] {maraketh,physical} | Monk line, Balbala the Advisor line, Navira the Last Mirage line
 2 So it shall burn {fire,maraketh,physical} | Ruzhan the Blazing Sword line
+2 So it would seem [sorceress] | Sorceress line
 b So it's a quick sale you want | Fleabag Finnegan line
 1 So Kraityn has fallen {nature} | Oak line, Definitely Oak line
 1 So large yet so small [witch] | Witch line
@@ -35450,6 +35739,7 @@ b So it's a quick sale you want | Fleabag Finnegan line
 2 So many fools in one place [huntress] | Huntress line
 1 So many limbs so little time | Cameria line
 b So many possibilities {chaos} | Chaos Entity line
+2 So many voices [huntress] | Huntress line
 2 So much ash [ranger] | Ranger line
 2 So much blood [ranger] | Ranger line
 2 So much death [druid] | Druid line
@@ -35461,6 +35751,7 @@ b So much time wasted {void} | Sirus' Journal III line
 b So much violence | Squire line
 1 So my Malachai is dead | Dialla line
 2 So now no mercy {vaal} | Atziri line
+2 So Oriana is doomed [druid] | Druid line
 1 So says the Eternal It | It That Fled line
 b So should we hurry | Tullina line
 b So stop | Kurai line
@@ -35486,6 +35777,7 @@ b So this is what tidy is Huh | Squire line
 1 So this is Wraeclast eh | Sonja line
 b So uh where we eaded today | Squire line
 b So what's the play | Tullina line
+2 So where is Alva [monk] | Monk line
 b So where we headed today | Squire line
 b So wonderful | Gianna line
 b So Yes | Tullina line, Adiyah line
@@ -35495,6 +35787,7 @@ b So you admit you are evil | Nenet line
 1 So you take me for a phantom | Fairgraves line
 2 So you will help us | Alva line
 1 So you're Oak's lackey are you | Kraityn line
+2 So you're the Chieftain [monk] | Monk line
 1 So you're the exile | Korell line
 2 Soar | From Decree of Flight
 2 Sod off the both o ya [huntress] | Huntress line
@@ -35538,9 +35831,11 @@ b Some bloodlust you've got eh | Squire line
 2 Somehow someway I survive [duelist] | Duelist line
 2 Somehow we made it [warrior] | Warrior line
 1 Someone get me some mead | Kiloava line
+2 Someone got a sickness [mercenary] | Mercenary line
 2 Someone is bound to buy that | Ange line
 2 Someone is home it seems [witch] | Witch line
 2 Someone is watching me [witch] | Witch line
+2 Someone other than Tavakai [shadow] | Shadow line
 2 Someone please help me | The Obscure Being line
 b Someone sold you a lemon | Man In The Box line
 2 Someone still alive Here [druid] | Druid line
@@ -35591,7 +35886,9 @@ b Sorry you were | Huck line
 2 Soulless creation [duelist] | Duelist line
 2 Soulless one [warrior] | Warrior line
 2 Soulless wretch [druid] | Druid line
+2 Sounds about right [ranger] | Ranger line
 2 Sounds awful Thanks [mercenary] | Mercenary line
+2 Sounds like certain death [shadow] | Shadow line
 b Sounds promising | Tibbs line
 2 Sovereign join this battle | Kulemak line
 2 Sow and reap [druid] | Druid line
@@ -35626,6 +35923,7 @@ b Spineless | Vinny line, Vic line, Laukoto line
 2 Spirit forgive me for this [huntress] | Huntress line
 2 Spirit give me strength [huntress] | Huntress line
 2 Spirit guide me | Lythara the Wayward Spear line
+2 Spirit guide me I didn't know [huntress] | Huntress line
 2 Spirit guide me That's four [huntress] | Huntress line
 2 Spirit guide my spear | Lythara the Wayward Spear line
 2 Spirit guide them home [huntress] | Huntress line
@@ -35762,6 +36060,7 @@ b Stay the course exile | Kirac line
 1 Stay vigilant exile | Divinia line
 2 Steady [duelist] | Duelist line
 2 Steady now [ranger] | Ranger line
+2 Stealer of Kulemak's spark | Lurking Creature line
 2 Steel and ire [duelist] | Duelist line
 b Steel and pain {trial} | The Trialmaster line
 2 Steel and strength [warrior] | Warrior line
@@ -35771,6 +36070,7 @@ b Steel yourself [warrior] | Warrior line, High Priest line, Razel line
 2 Steeled by the Saviour | Vel Anxa of the Order line
 b Stem the tide {trial} | The Trialmaster line
 2 Step aside goatman [warrior] | Warrior line
+2 Step back vile wretch [sorceress] | Sorceress line
 2 Step by bloody step [druid] | Druid line
 2 Step forth face me [warrior] | Warrior line
 b Step into the light {holy} | Saint Cecilia line, Armando the Depraved line
@@ -35827,7 +36127,7 @@ b Stop resisting {void} | The Maven line
 2 Stop this at once | Mortimer line
 2 Stop this desecrator [sorceress] | Sorceress line
 2 Stop trying to hit and hit me | Squire line
-2 Stop wasting time {vaal} | Doryani line
+2 Stop wasting time [witch] {vaal} | Witch line, Doryani line
 1 Stop wasting time Leo | Haku line
 2 Stop wriggling [ranger] | Ranger line
 2 Stopped in your tracks | Ayon Gemling Commander line
@@ -36010,6 +36310,7 @@ b Sun's fury | Adiyah line, Nashta line, Asala line
 1 Sunder my every foe | From Relentless Fury
 2 Suppose I can take a look [duelist] | Duelist line
 2 Suppose I owe you one Rafe [duelist] | Duelist line
+2 Sure But how we gettin' there [mercenary] | Mercenary line
 1 Sure can pick em can't ya Leo | Leo line
 2 Sure enough [druid] | Druid line
 2 Sure Have it back | Ruhaki line
@@ -36094,6 +36395,7 @@ b Take it and go | Man In The Box line
 2 Take it easy would ya [mercenary] | Mercenary line
 b Take it Go ahead {trial} | The Trialmaster line
 b Take it It's yours | Huck line
+2 Take it to Makoru {kalguur} | Dannig line
 1 Take my gift of flame | Ailith line
 b Take no prisoners | Clayborne line
 2 Take our gold and go | Zolin line
@@ -36133,6 +36435,7 @@ b Tala moana warrior | Haku line, Chieftain line
 2 Tala moana wayborn | Kaimana line
 1 Talamoana holy man | Haku line
 1 Talamoana son of stone | Haku line
+2 Tales are told of this Raven [sorceress] | Sorceress line
 2 Talkin' to myself I am | Rhodri line
 b Taller than Tibbs | Vinderi line
 2 Tame kinfolk That's a first [huntress] | Huntress line
@@ -36299,6 +36602,7 @@ b That is a powerful choice | Maata line
 1 That is Einhar's business | Einhar line
 b That is Einhar's job | Einhar line
 2 That is for me | Squire line
+2 That is how I ascended {templar} | Innocence line
 b That is my name exile | Einhar line
 2 That is my promise | Lumerius line
 2 That is my vow | Sanguar Codex line
@@ -36363,6 +36667,7 @@ b That one almost had ya | Squire line
 b That oughta do it | Davin The Boss Head line
 2 That poor wee girl [huntress] | Huntress line
 1 That power incredible [witch] | Witch line
+2 That remains to be seen [duelist] | Duelist line
 2 That seems quite a tall tale | Farrow line
 b That seems reasonable | Davin The Boss Head line
 b That seems wise {maraketh,wealth} | Salar Merchant Djinn line
@@ -36376,8 +36681,10 @@ b That seems wise {maraketh,wealth} | Salar Merchant Djinn line
 2 That sound It's gonna blow [warrior] | Warrior line
 2 That sounds bloody awful | Alva line
 2 That sounds like Oriana [monk] | Monk line
+2 That sounds ominous [ranger] | Ranger line
 2 That statue how ominous [monk] | Monk line
 1 That Sulphur I smell | Vesper line
+2 That thing was a dog [warrior] | Warrior line
 2 That thing's outta control [mercenary] | Mercenary line
 2 That tickles {@delirium,madness} | The Raven line
 2 That trader's in trouble [druid] | Druid line
@@ -36405,6 +36712,7 @@ b That was harsh | Squire line
 2 That was no ordinary bell [warrior] | Warrior line
 2 That was no ordinary toll [sorceress] | Sorceress line
 b That was quite an adventure | Huck line
+2 That was quite spectacular [sorceress] | Sorceress line
 2 That was rather fun [witch] | Witch line
 1 That was satisfactory {void} | The Maven line
 1 That was the Tukohama [duelist] | Duelist line
@@ -36414,6 +36722,7 @@ b That was quite an adventure | Huck line
 1 That was worth the wait {void} | The Maven line
 b That wasn't a compliment | Niles line
 1 That wasn't very nice [witch] | Witch line
+2 That we do [duelist] | Duelist line
 2 That were a bloody marathon [huntress] | Huntress line
 2 That were a good hunt | Delwyn line
 2 That were a lucky escape [huntress] | Huntress line
@@ -36467,6 +36776,7 @@ b That'll work {kalguur} | Rakiata line, Rog line, Sonja line
 2 That's a big one [sorceress] | Sorceress line
 2 That's a disgusting rumour | From Murkshaft
 2 That's a fair exchange {kalguur} | Dannig line
+2 That's a fine blade [shadow] | Shadow line
 b That's a funny word Loot | Isla line
 2 That's a good one | Renly line
 b That's a good price trust me | Fleabag Finnegan line
@@ -36487,12 +36797,14 @@ b That's all of them {kalguur} | Rog line
 1 That's Arakaali [duelist] | Duelist line
 b That's better [mercenary,sorceress,witch] | Sorceress line, Witch line, Mercenary line
 2 That's beyond me [duelist] | Duelist line
+2 That's bloody well brutal [mercenary] | Mercenary line
 2 That's both of em Time to move [druid] | Druid line
 2 That's canoes in Karui | Rhodri line
 2 That's cleared em out [huntress] | Huntress line
 2 That's cold [duelist] | Duelist line
 1 That's dark news indeed | Grigor line
 1 That's Dead Man's Sulphur | Val line
+2 That's disgusting [duelist] | Duelist line
 2 That's done it [druid] | Druid line
 2 That's done it whatever it is [mercenary] | Mercenary line
 2 That's enough already [shadow] | Shadow line
@@ -36500,6 +36812,7 @@ b That's better [mercenary,sorceress,witch] | Sorceress line, Witch line, Mercen
 2 That's enough outta you [huntress] | Huntress line, Cedrus line
 2 That's enough outta you lot [huntress] | Huntress line
 1 That's Faith for you {chaos} | Vilenta line
+2 That's fine Let me explain [sorceress] | Sorceress line
 2 That's five sorted [duelist] | Duelist line
 2 That's for gettin' in my way [mercenary] | Mercenary line
 2 That's going to be trouble [monk] | Monk line
@@ -36527,6 +36840,7 @@ b That's my job | Niles line
 1 That's nature for you [ranger] | Ranger line
 2 That's neat [mercenary] | Mercenary line
 2 That's new [ranger,warrior,witch] | Witch line, Ranger line, Warrior line
+2 That's no bloody good [huntress] | Huntress line
 2 That's no church bell [ranger] | Ranger line
 2 That's no Karui shrine [warrior] | Warrior line
 2 That's no ordinary vermin [duelist] | Duelist line
@@ -36549,6 +36863,7 @@ b That's our cue to leave | Gianna line
 b That's our mark Grab it and go | Tibbs line
 b That's personal | Nenet line
 1 That's probably a good thing [duelist] | Duelist line
+2 That's quite a promise [duelist] | Duelist line
 2 That's quite nice [ranger] | Ranger line
 2 That's rather a lot of blood [shadow] | Shadow line
 1 That's real gold | Faustus line
@@ -36564,6 +36879,7 @@ b That's something {kalguur} | Gwennen line
 2 That's the lot of them [ranger] | Ranger line
 b That's the mark You got it | Tullina line
 2 That's the one put it down | Delwyn line
+2 That's the spirit [duelist] | Duelist line
 2 That's the third [witch] | Witch line
 b That's the way life goes | Squire line
 2 That's three [duelist,warrior] | Warrior line, Duelist line
@@ -36633,10 +36949,12 @@ b The Atlas will fuel me {void} | Sirus line
 2 The Azak tribe in the flesh [witch] | Witch line
 1 The Azmeri are gone [scion] | Scion line
 b The Azmeri exiled me | Oshabi line
+2 The Azmeri remember [huntress] | Huntress line
 1 The battle begins {maraketh} | Varashta line
 2 The battle ends [warrior] | Warrior line
 1 the battle for survival | From Geofri's Legacy
 1 The battle has been won {maraketh} | Varashta line
+2 The battle is not yet lost [sorceress] | Sorceress line
 2 The battle is won [duelist,ranger] | Duelist line, Ranger line
 1 The battle turns {void} | The Maven line
 b The battlefield awaits | Chieftain line
@@ -36644,11 +36962,13 @@ b The battlefield awaits | Chieftain line
 2 The Beast has Asala as well [ranger] | Ranger line
 2 The beast hungers {ezomyte} | Count Geonor line, Lumerius line
 2 The Beast is close [monk] | Monk line
+2 The Beast is enormous [sorceress] | Sorceress line
 1 The Beast is gone | Petarus and Vanja line
-2 The Beast is in Oriath | Jacob the Town Crier line
+2 The Beast is in Oriath [ranger] | Ranger line, Jacob the Town Crier line
 2 The Beast is massive now [ranger] | Ranger line
 1 The Beast is not Death | Tasuni line
 1 The Beast is our enemy | Kira line
+2 The Beast is there [huntress] | Huntress line
 1 The Beast knows that I'm here [scion] | Scion line
 2 The Beast overwhelms him [sorceress] | Sorceress line
 2 The Beast waits ahead [sorceress] | Sorceress line
@@ -36673,6 +36993,7 @@ b The big man's here | Karst line
 1 The blackest shadow | Dialla line
 b The blackguard girl | Einhar line
 1 the blade hardens | From Lord of Steel
+2 The blade means a lot to you [warrior] | Warrior line
 2 The blade's still sharp [druid] | Druid line
 b The Bleakworth Alley job | Tullina line
 1 The blood bond grows thick | Ailith line
@@ -36899,6 +37220,7 @@ b The Eye of Innocence huh | Cadiro line
 2 The final beacon [monk] | Monk line
 2 The final gate is open {vaal} | Doryani line
 2 The final link in the chain [sorceress] | Sorceress line
+2 The final rush of the hunt [huntress] | Huntress line
 1 The finest armour {maraketh} | Varashta line
 2 The finest available {kalguur} | Rog line
 b The finest in Wraeclast | Squire line
@@ -36968,6 +37290,7 @@ b The fun part | Isla line
 2 The future of the Vaal {vaal} | Doryani the Prodigium line
 b The garden hums with energy | Oshabi line
 2 The gaze of the Vaal {sun} | Ketzuli High Priest of the Sun line
+2 The gems are of the Beast [huntress] | Huntress line
 2 The genius of the Vaal [sorceress] | Sorceress line
 2 The gift of Amanamu | Kulemak line
 2 The glimmer of gold | Alva line
@@ -37065,6 +37388,7 @@ b The jig's up | Isla line
 1 The Karui always win {karui} | Kaom line
 2 The Karui are a proud people | Rhodri line
 2 The Karui are brave [huntress] | Huntress line
+2 The Karui have many gods [warrior] | Warrior line
 2 The Karui have to as well | Makoru line
 2 The Karui honour me [sorceress] | Sorceress line
 1 The Karui paid the price | Weathered Carving line
@@ -37104,10 +37428,12 @@ b The locksmith Good good | Niles line
 2 The longer she would burn {ezomyte} | From Candlemaker
 2 The Lost Men are with us | Varric line
 2 The Lost Men dug too deep [warrior] | Warrior line
+2 The lost son who saved us all | Matiki line
 1 The loyal must be avenged {eternal} | Izaro line
 1 The machines do not hate | From Profane Proxy
 1 The Malignance | Mora line
 2 The man himself eh [huntress] | Huntress line
+2 The man's long dead [ranger] | Ranger line
 2 The Manor must be near [witch] | Witch line
 1 The Many become The Few | It That Fled line
 2 The Maraketh are with you | Asala line
@@ -37166,6 +37492,7 @@ b The new moon approaches | Vinderi line, Zarka line
 1 The odds are against you | The Black Knight line
 2 The old ways answer [druid] | Druid line
 2 The old ways still whisper [druid] | Druid line
+2 The one and only [huntress] | Huntress line
 2 The only demon here is you [duelist] | Duelist line
 2 The only way is up [ranger] | Ranger line
 2 The only way out is through [huntress] | Huntress line
@@ -37207,6 +37534,7 @@ b The people hail their king | Drox's Journal IV line
 2 The rarest of treasures [sorceress] | Sorceress line
 2 The rat who loves its cage {@delirium,beast,madness} | The Raven line
 2 The rathin has taken root [huntress] | Huntress line
+2 The Raven Trickster [huntress] | Huntress line
 1 The Ravenous One {karui} | Utula line
 2 The realm splits before us [duelist] | Duelist line
 1 The Reaper's Song | From Death's Harp, From Death's Opus
@@ -37321,6 +37649,7 @@ b The Soul Drinker {@delirium,madness,undead} | Strange Voice line, The Raven li
 2 The Spirit always provides | From Nascent Hope
 2 The Spirit calls | Delwyn line
 1 the spirit grows strong | From Apep's Slumber
+2 The Spirit is all I know [huntress] | Huntress line
 2 The Spirit is near | Delwyn line
 2 The Spirit is within me [huntress] | Huntress line
 2 The Spirit provides [huntress] | Huntress line
@@ -37369,11 +37698,13 @@ b The struggle never ends | Kalandra line
 1 The Sword King | Dialla line, Petarus and Vanja line
 1 The Syndicate fights as one | Haku line
 2 The tail [huntress,monk,ranger,sorceress,warrior,witch] | Monk line, Ranger line, Witch line
+2 The task is done [warrior] | Warrior line
 1 The taste is hard to forget | Zana line, Cavas line
 2 The tear is mended [monk] | Monk line
 1 The Tempest | Mora line
 1 The tempest is nigh {trial} | The Trialmaster line
 1 The Templar | Mora line
+2 The Templars are all gone | Elwynian line
 2 The Templars were scared | The Gilded Lie line
 2 The Temple beckons [duelist] | Duelist line
 1 The test is ready {void} | The Maven line
@@ -37396,11 +37727,13 @@ b The tide turns | Devora line, Kaladi the Water Priestess line
 1 The tides may turn {void} | The Maven line
 2 The tides slowly erode you {@delirium,madness,sea} | The Raven line
 2 The time for talk is over | Tavakai line
-b The time has come {lightning,mist,royal,void} | It That Was Esh line, The King in the Mists line
+b The time has come {lightning,mist,royal,vaal,void} | It That Was Esh line, The King in the Mists line, Doryani line
 b The time is nigh {ezomyte} | Count Geonor line, From Uul-Netol's Vow
 1 The time is now | Eagon line
 1 The time nears | Zana line, Cavas line
+2 The time o the sparrow [druid] | Druid line
 2 The time of the gods is over | Magnus line
+2 The time of the Great Fire [duelist] | Duelist line
 2 The time to meet is nigh {mist,royal} | The King in the Mists line
 b The time traveller | Niko line
 b The toffees | Gianna line
@@ -37437,8 +37770,10 @@ b The truth is even stranger | Faustus line
 2 The Vaal could pack a punch [duelist] | Duelist line
 2 The Vaal had some good ideas [mercenary] | Mercenary line
 2 The Vaal made their own sun [shadow] | Shadow line
+2 The Vaal peacekeeping [ranger] | Ranger line
 2 The Vaal rise again {vaal} | Doryani the Prodigium line
 2 The Vaal steep to new lows [sorceress] | Sorceress line
+2 The Vaal Why [warrior] | Warrior line
 2 The Vaal will be saved {sun} | Ketzuli High Priest of the Sun line
 2 The Vaal will endure {vaal} | Doryani line
 2 The vapors are inescapable {trial} | The Trialmaster line
@@ -37458,6 +37793,7 @@ b The veil lowers {chaos,vaal} | Puppet of Corruption line
 2 The very earth boils [ranger] | Ranger line
 2 The very earth trembles [huntress] | Huntress line
 2 The very man who enslaved me [witch] | Witch line
+2 The very same [monk] | Monk line
 2 The very trees are dead here [duelist] | Duelist line
 2 The victim begged for death | From Vile Communion
 2 The Viper strikes {beast} | Viper line
@@ -37531,6 +37867,7 @@ b The Wildwood's power is mine {mist,royal} | The King in the Mists line
 2 The winds shift | Lythara the Wayward Spear line
 2 The winds whisper your end {lightning} | Hesperia the Arcane Tempest line
 2 The Winter Owl knows why {void} | Elder Madox line
+2 The Winter Owl spoke to me {void} | Elder Madox line
 2 The Winter Sekhema | Zarokh the Temporal line
 1 The wise plant a forest | Tawhanuku line
 2 The wisps guide me and I them [huntress] | Huntress line
@@ -37569,11 +37906,13 @@ b their {lightning,void} | It That Was Esh line
 2 their screams {eternal,templar} | From Screamcatcher
 2 Their signal strengthens [sorceress] | Sorceress line
 2 Their soul is ours | Kulemak line
+2 Their souls are clean | Missionary Lorandis line
 2 Their strength is now my own [ranger] | Ranger line
 2 Their tale lives on [sorceress] | Sorceress line
 2 Their true colours return [warrior] | Warrior line
 2 Their Way is to fight to win | Varric line
 2 Their webs won't hold me [huntress] | Huntress line
+2 Then are we not lost [sorceress] | Sorceress line
 1 Then carry it far and wide | From Rotblood Promise
 b Then come take it from me | Jun line
 b Then compete we shall | Isla line
@@ -37584,6 +37923,7 @@ b Then compete we shall | Isla line
 1 Then how do you relax {kalguur} | Tujen line
 2 Then I am the light [warrior] | Warrior line
 2 Then I go no further [warrior] | Warrior line
+2 Then I welcome his guidance [huntress] | Huntress line
 1 Then I'll bash you too | Hillock line
 2 Then I'll do what must be done [duelist] | Duelist line
 b Then I'll kill Drox | Al-Hezmin's Journal IV line
@@ -37592,7 +37932,9 @@ b Then I'll kill Drox | Al-Hezmin's Journal IV line
 2 Then let us do battle | Asala line
 2 Then she's got good taste [mercenary] | Mercenary line
 2 Then shut up and fight [mercenary] | Mercenary line
+2 Then some pearls grew dark {maraketh} | Sekhema Asala line
 2 Then speak no more [witch] | Witch line
+2 Then stop him we shall [monk] | Monk line
 1 Then the great fall | From Tulborn
 1 Then they begin again | From Elixir of the Unbroken Circle
 2 Then they die first {fire,oath} | Ignatia the Flame-Sworn line
@@ -37605,6 +37947,7 @@ b Then I'll kill Drox | Al-Hezmin's Journal IV line
 2 There [duelist,mercenary] | Mercenary line, Duelist line
 2 There A way to the Cisterns [sorceress] | Sorceress line
 2 There after the Spirit | Delwyn line
+2 There already isn't [duelist] | Duelist line
 2 There An entrance [warrior] | Warrior line
 2 There another beacon [huntress,mercenary] | Huntress line, Mercenary line
 b There another one goes | Squire line
@@ -37779,6 +38122,7 @@ b They fought well | Adiyah line
 1 They got one | Ikiaho line
 1 They got us | Akoya line, Ahuana line
 2 They grow unstoppable {trial} | The Trialmaster line
+2 They had a wonderful time [witch] | Witch line
 2 They had to use souls [shadow] | Shadow line
 b They have chosen death | Adiyah line
 b They have me | Nenet line
@@ -37825,8 +38169,10 @@ b They test our faith | Gianna line
 2 They wanted blood [monk] | Monk line
 b They wanted to eat me exile | Niko line
 2 They were all dead | Alva line
+2 They were all insane [duelist] | Duelist line
 2 They were lucky I was here [sorceress] | Sorceress line
 1 They were the past | From Replica Hinekora's Sight
+2 They were the prey [ranger] | Ranger line
 2 They weren't prepared for me [duelist] | Duelist line
 2 They Who Never Surrender {void} | From Nightfall
 1 They will burn | Dialla line
@@ -37863,6 +38209,7 @@ b They're already bloody dead | Tibbs line
 b They're in my personal space | Isla line
 2 They're in over their heads [huntress] | Huntress line
 2 They're jumpin' down [mercenary] | Mercenary line
+2 They're likely dead [witch] | Witch line
 2 They're lucky I was here [warrior] | Warrior line
 2 They're not dead Not yet [ranger] | Ranger line
 1 They're on their way {kalguur} | Tujen line
@@ -37973,6 +38320,7 @@ b This happen a lot to ya | Squire line
 2 This here's the harbour {kalguur} | Tujen line
 2 This here's Vaal work [huntress] | Huntress line
 2 This holds great power [ranger] | Ranger line
+2 This insanity must end [witch] | Witch line
 1 This is a bad omen exile | Niko line
 b This is a bloody ruckus | Tibbs line
 2 This is a dream Sekhema [warrior] | Warrior line
@@ -38052,6 +38400,7 @@ b This is no longer enjoyable | Al-Hezmin line
 b This is not the end {mist,royal} | The King in the Mists line
 2 This is not the way [warrior] {karui} | Warrior line, Tukohama line
 2 This is not the Way Tavakai [warrior] | Warrior line
+2 This is not unique to Ogham [sorceress] | Sorceress line
 2 This is not you Tavakai [ranger] | Ranger line
 2 This is not your war {eternal} | Draven line
 2 This is one of the busts [sorceress] | Sorceress line
@@ -38094,7 +38443,7 @@ b This is your final scene | Gianna line
 b This lot don't look friendly | Karst line
 2 This madness can't go on [warrior] | Warrior line
 2 This madness has to end [duelist] | Duelist line
-2 This madness must end {faridun} | Risu Faridun Defector line, Risu line
+2 This madness must end [huntress,shadow] {faridun} | Huntress line, Shadow line, Risu Faridun Defector line
 1 This make any sense to you | Hillock line
 2 This makes three [monk] | Monk line
 2 This man is no leader [warrior] | Warrior line
@@ -38180,6 +38529,7 @@ b This should be quick {trial} | The Trialmaster line
 1 This shouldn't be happening [ranger] | Ranger line
 1 This shouldn't take a moment | Eagon line
 2 This Soul Core is larger [ranger] | Ranger line
+2 This sounds serious [sorceress] | Sorceress line
 1 This spark exquisite [witch] | Witch line
 2 This spear is disgusting [shadow] | Shadow line
 2 This Spirit holds power [duelist] | Duelist line
@@ -38203,6 +38553,7 @@ b This time I may show mercy | Veritania line
 b This too was foretold | Razel line
 1 This tower says it all [scion] | Scion line
 2 This treasure is mine now [duelist] | Duelist line
+2 This trial was a gift [sorceress] | Sorceress line
 2 This trial will not claim me [monk] | Monk line
 b This vessel is lacking {void} | Vruun Marshal of Xesht line
 1 This victory shall be mine | Gravicius line
@@ -38287,6 +38638,7 @@ b Thought and motion nears {lightning,void} | It That Was Esh line
 2 Thought I was done for there [mercenary] | Mercenary line
 2 Thought maybe I'd lost me way | Delwyn line
 1 Thought so | Faustus line
+2 Thought they were mad | Elwynian line
 2 Thrax is still the Champion | Thrax Cyclops of Trarthus line
 2 Thrax the Cyclops [duelist] | Duelist line
 1 Three {void} | The Maven line
@@ -38345,6 +38697,7 @@ b Time in the Atlas is a mirage | Baran's Journal III line
 b Time is a veil {@delirium,madness,mist,time} | Strange Voice line, The Raven line
 b Time is an illusion {@delirium,madness,time} | Strange Voice line, The Raven line
 b Time is my oldest enemy | Kalandra line
+2 Time is not entirely hidden {time} | Ketzuli Architect of Time line
 1 Time is not to be wasted {eternal} | Izaro line
 2 Time is of the essence | Asala line
 b Time is short [duelist] | Duelist line, Kirac line
@@ -38357,6 +38710,7 @@ b Time makes fools of us all | Razel line
 b Time splinters | Razel line
 2 Time stands still {@delirium,madness,time} | The Raven line
 2 Time stands still here [witch] | Witch line
+2 Time the Beast met its end [druid] | Druid line
 b Time ticks ever onwards | Razel line
 2 Time to bust this thing open [mercenary] | Mercenary line
 b Time to celebrate yeah | Karst line
@@ -38461,6 +38815,7 @@ b Tithes for their lord | Drox line
 b To arms [druid] | Druid line, Vinderi line
 2 To ashes {fire,oath} | Ignatia the Flame-Sworn line, Yseld the Raging Pyre line
 b To battle {karui} | Niles line, Kaom line
+2 To be as great as Garukhan {maraketh} | Sekhema Asala line
 1 To be fed upon when he wakes | From United in Dream
 1 To burn unnaturally fierce | From The Draugur's Lantern
 1 To damnation with you [templar] | Templar line
@@ -38484,6 +38839,7 @@ b To me quickly | Nenet line
 1 To navigate the Atlas | Eagon line
 2 To Ngakanu | Makoru line
 b To no one's surprise | Squire line
+2 To Ogham then | The Hooded One line
 2 To Plunder's Point we sail | Makoru line
 1 To shreds {trial} | The Trialmaster line
 b To stay handsome | Gianna line
@@ -38550,6 +38906,7 @@ b Tonight I will feast | Rigwald line
 2 Tonight Ogham shall burn | Yseld's Valediction line
 2 Tonight we begin anew {eternal} | From Reins of the Lord
 2 Too bloody hot [mercenary] | Mercenary line
+2 Too bloody right [mercenary] | Mercenary line
 2 Too bloody tall [huntress] | Huntress line
 1 Too brief {void} | The Maven line
 b Too cheap it was | Davin The Boss Head line
@@ -38651,6 +39008,8 @@ b trapped in its prison | From Nebuloch
 2 Trapped yes but not tamed [sorceress] | Sorceress line
 2 Traps How very like the Vaal [monk] | Monk line
 2 Trarthan diplomacy [mercenary] | Mercenary line
+2 Trarthus never changes {blood} | Atalui Blood Priestess line
+2 Travel into the woods {ezomyte} | Una line
 b Traveller's bane {mist,royal} | The King in the Mists line
 2 Treacherous [mercenary] | Mercenary line
 2 Treacherous bog [monk] | Monk line
@@ -38659,6 +39018,7 @@ b Treacherous earth | Ailith line
 2 Treacherous warrior [duelist] | Duelist line
 b Tread carefully | Balbala line
 1 Tread carefully here exile | Divinia line
+2 Tread carefully Sekhema [mercenary] | Mercenary line
 2 Tread lightly [shadow] | Shadow line
 1 Tread lightly exile | Tane line
 1 Tread no further villain {void} | The Shaper line
@@ -38668,6 +39028,7 @@ b Treasure begets danger | Kalandra line
 b Treasure Check Keep moving | Isla line
 2 Treasure Don't mind if I do [duelist] | Duelist line
 b Treasure for the taking | Nenet line
+2 Treasure hunters they say | Varric line
 b Treasure or life | Nenet line
 2 Treasure or trap [ranger] | Ranger line
 2 Treasure piled high [monk] | Monk line
@@ -38699,6 +39060,7 @@ b Truly | Nenet line
 b Try again friend {kalguur} | Tujen line
 1 Try again next time friend | Ahuana line
 2 Try again perhaps {faridun} | Risu Faridun Defector line, Risu line
+2 Try and get along you two [warrior] | Warrior line
 2 Try and run | Oswin the Dread Warden line
 1 Try as much as you like [ranger] | Ranger line
 2 Try it [monk] | Monk line
@@ -38727,6 +39089,7 @@ b Trying to get us killed | Karst line
 1 Tukohama how did I fail | Haku line
 b Tukohama is expecting you {@delirium,karui,madness} | Strange Voice line, The Raven line
 2 Tukohama may be asleep {karui} | From Blood of the Warrior
+2 Tukohama saw him | Kaimana line
 1 Tukohama the Father of War | Sin line
 1 Tukohama was pleased | Weathered Carving line
 2 Tul the Caring | Keeper Congregation line
@@ -38904,6 +39267,7 @@ b Ugh now don't look so shocked | Fleabag Finnegan line
 2 Ugh Redemption | Sicarius Hand of Truth line
 2 Ugh Revolting [sorceress] | Sorceress line
 2 Ugh Should've known [ranger] | Ranger line
+2 Ugh Shoulda known [huntress] | Huntress line
 2 Ugh Sickening [ranger] | Ranger line
 2 Ugh Spirit forgive us | Delwyn line
 2 Ugh Spirit's breath [huntress] | Huntress line
@@ -38947,6 +39311,7 @@ b Ugh what a right pigsty | Squire line
 2 Ugh what are they doing [monk] | Monk line
 2 Ugh what is he doing [ranger] | Ranger line
 2 Ugh what is wrong with ye [druid] | Druid line
+2 Ugh What should I do then [huntress] | Huntress line
 2 Ugh What's happening [duelist] | Duelist line
 2 Ugh what've they done to me [huntress] | Huntress line
 2 Ugh where am I [monk] | Monk line
@@ -38992,6 +39357,7 @@ b Uh huh | Tibbs line
 2 Uh I demand adherence | Kulka line
 2 Uh I did not anticipate this {royal} | Xipocado Royal Architect line
 2 Uh I return to battle {forge} | Cualli Fallen Smith line
+2 Uh I think so Is it important [mercenary] | Mercenary line
 2 Uh I will go on {forge} | Cualli Fallen Smith line
 2 Uh I will not falter {forge} | Cualli Fallen Smith line
 2 Uh I'm in a bad way | Squire line
@@ -39001,6 +39367,7 @@ b Uh huh | Tibbs line
 2 Uh that means nothing | Huitzil line
 2 Uh you'll die slow for that | Huitzil line
 b Uhh is this the right way | Squire line
+2 Uhh the second best [sorceress] | Sorceress line
 b Uhh this the right way | Squire line
 2 Uhh what [sorceress] | Sorceress line
 b Uhh yeah that was a mistake | Gianna line
@@ -39012,7 +39379,9 @@ b Uhh Yes | Tibbs line
 2 Ultimate discipline [monk] | Monk line
 b Ultimatum {trial} | The Trialmaster line
 2 Um sure | Ange line
+2 Um yes [witch] | Witch line
 1 Umbra heeds your call | Mora line
+2 Umm did we do that [witch] | Witch line
 b Un natural | Oshabi line
 2 Una begins to play {ezomyte} | Una line
 2 Una's lute lives on [duelist] | Duelist line
@@ -39044,6 +39413,7 @@ b undone {cold,void} | It That Was Tul line
 2 Unending pain | Oriana the Fractured line
 2 Unerring intent [witch] | Witch line
 1 Unfathomable | Rin line
+2 Unforgettable Ha | Matiki line
 b Unfortunately | Vinderi line
 1 Unhand my God fiend [templar] | Templar line
 b Unite | Nenet line
@@ -39342,10 +39712,12 @@ b Walk in the park for you Boss | Squire line
 1 War confusion terror | Maligaro's Manifesto line
 1 War has come | From Uul-Netol's Vow
 1 War is a thriving infection | From Sinvicta's Mettle
+2 War is coming [mercenary] | Mercenary line
 2 War is nigh {maraketh} | Asala line
 2 War is not free you know | Varric line
 2 War isn't free y'know | Varric line
 2 War isn't free you know | Varric line
+2 Warlords vying for power [mercenary] | Mercenary line
 b Warm greetings to all | Nenet line
 2 Warm nights | Balbala the Advisor line
 2 Warped beyond recognition [monk] | Monk line
@@ -39356,6 +39728,7 @@ b Warriors are remembered | Chieftain line
 2 Warriors in training [duelist] | Duelist line
 1 Warriors of Tawhoa press on | Maata line
 1 Warriors ravage this place {karui} | Utula line
+2 Was Geonor always like this | Varric line
 1 Was I a person of faith exile | Cavas line
 b Was it worth it | Squire line
 b Was it worth it in the end | Squire line
@@ -39396,6 +39769,7 @@ b Watch beauty crumble {fire,void} | Sirus line, The Neglected Flame line
 1 Watch carefully exile | Rin line
 2 Watch how I do it [shadow] | Shadow line
 2 Watch it [huntress,mercenary,witch] | Huntress line, Mercenary line, Witch line
+2 Watch it Farrow [ranger] | Ranger line
 2 Watch out [duelist,huntress,shadow,witch] {faridun} | Witch line, Huntress line, Duelist line
 2 Watch out for the smash | Matiki line
 2 Watch out He's a mad bastard | Matiki line
@@ -39494,6 +39868,7 @@ b We decided to pass the time | Vinny line
 b We demand to exist {mist,royal} | The King in the Mists line
 2 We did it Incredible | Ailith line
 1 We did not despise Kitava {karui} | Navali line
+2 We didn't know that before [monk] | Monk line
 1 We die and we rejoin nature [ranger] | Ranger line
 b We do as you ask {chaos,vaal} | Puppet of Corruption line
 2 We do not bow We never will {holy,maraketh} | Asala the Divine Sekhema line
@@ -39552,6 +39927,7 @@ b we hunger {cold,void} | It That Was Tul line
 1 We just keep winning | Kiloava line
 2 We just need more time | Jiquani's Frustration line
 1 We know all that you think | From Mind of the Council
+2 We learn all the time | Kaimana line
 1 We learn from our mistakes | Eramir line
 2 We live for one another {blood} | Zolin Blood Priest line
 2 We live in great times | Ailith line
@@ -39566,6 +39942,7 @@ b We made it Hurry | Tibbs line
 b We may be spotted soon | Nenet line
 2 We mean no harm | Alva line
 2 We meet again {@delirium,madness} | Delwyn line, The Raven line
+2 We meet again Elder Madox [ranger] | Ranger line
 2 We meet again Templar | The Executioner line
 b We might get noticed | Huck line
 1 We might just be here all day {trial} | The Trialmaster line
@@ -39575,6 +39952,7 @@ b We must all start somewhere | Maata line
 2 We must be the same this day | Varric line
 b We must continue | Nenet line
 2 We must fight harder [sorceress] | Sorceress line
+2 We must get to Oriath [huntress] | Huntress line
 b We must harness the swarm {cold,void} | It That Was Tul line
 1 We must hurry exile | Zana line
 2 We must learn more {vaal} | Doryani line
@@ -39675,7 +40053,9 @@ b We will survive this I trust | Nenet line
 1 We will tear you to shreds | Rin line
 2 We will trade another day | Shambrin line
 1 We will win this together {void} | The Maven line
+2 We won't forget | Matiki line
 1 We won't let you get away | Zana line
+2 We'd be in your debt {kalguur} | Tujen line
 1 We'll battle again | Rakiata line
 b We'll be paupers at this rate {maraketh,wealth} | Salar Merchant Djinn line
 2 We'll break it down {kalguur} | Rog line
@@ -39746,6 +40126,7 @@ b We've been waiting for you {chaos,vaal} | Puppet of Corruption line
 b We've done it master {minion} | The Master's Servant line
 2 We've done it We survived [warrior] | Warrior line
 b We've got a fight on our hands | Tullina line
+2 We've got an army to feed | Varric line
 1 We've got so few moves left | Kirac line
 2 We've got them outnumbered [shadow] | Shadow line
 b We've got trouble | Gianna line
@@ -39800,7 +40181,7 @@ b Welcome Gianna | Huck line, Kurai line
 2 Welcome Magus [witch] | Witch line
 1 Welcome my friend | Tane line
 b Welcome Tibbs | Kurai line
-b Welcome to Kingsmarch {kalguur} | Raulf line, Dannig line
+b Welcome to Kingsmarch {kalguur} | Raulf line, Dannig line, Farrow line
 b Welcome to my humble shop {maraketh,wealth} | Salar Merchant Djinn line
 2 Welcome to Rog's Rarities {kalguur} | Rog line
 2 Welcome to the Ardura oh hmm | Zarka line
@@ -39820,6 +40201,7 @@ b Well | Tullina line, Niles line
 b Well can I ask the Boss | Vinderi line
 2 Well Cedrus Not bad at all [druid] | Druid line
 2 Well Cedrus now you die | Odyg Watch Sergeant line
+2 Well don't leave me hangin' [mercenary] | Mercenary line
 2 Well don't let me keep ya [mercenary] | Mercenary line
 b Well done | Eagon line, Farrow line
 2 Well done dear | Aoife line
@@ -39831,6 +40213,7 @@ b Well done my Lord | Lieutenant line
 2 Well earned [duelist] | Duelist line
 1 Well fought Oak [duelist] | Duelist line
 b Well glad that's over | Niles line
+2 Well good luck with that [mercenary] | Mercenary line
 2 Well guess we know they work [huntress] | Huntress line
 2 Well he's certainly unique [ranger] | Ranger line
 2 Well he's lost it [mercenary] | Mercenary line
@@ -39841,12 +40224,14 @@ b Well I mean | Karst line
 2 Well I never it's you | Hilda line
 1 Well I never trusted Kira | Petarus and Vanja line
 2 Well I owe you a drink Rafe [mercenary] | Mercenary line
+2 Well I should go [duelist] | Duelist line
 2 Well I'll be | Delwyn line
 2 Well I'll be the judge of that {kalguur} | Tujen line
 2 Well I'm impressed [shadow] | Shadow line
 2 Well I'm not crushed yet [shadow] | Shadow line
 2 Well I've seen it all now [witch] | Witch line
 b Well I've taken worse | Tullina line
+2 Well if you say so | Elwynian line
 2 Well isn't this grotesque [witch] | Witch line
 2 Well it was fun last time [witch] | Witch line
 2 Well it works [sorceress] | Sorceress line
@@ -39871,6 +40256,7 @@ b Well now we improvise | Gianna line
 b Well safe travels Boss | Squire line
 2 Well some made it [monk] | Monk line
 2 Well that can't be good [duelist,ranger] | Ranger line, Duelist line
+2 Well that doesn't sound fun [witch] | Witch line
 2 Well that got messy fast [witch] | Witch line
 1 Well that is disappointing | Vorici line
 2 Well That was an experience [shadow] | Shadow line
@@ -39886,6 +40272,8 @@ b Well safe travels Boss | Squire line
 2 Well that's that then [duelist] | Duelist line
 2 Well then Another victory | Varric line
 2 Well then what's in her belly [witch] | Witch line
+2 Well then who are you [warrior] | Warrior line
+2 Well then Who might you be [huntress] | Huntress line
 2 Well they didn't last long | Cedrus line
 2 Well they tried [witch] | Witch line
 b Well they're moving Swiftly | Niles line
@@ -39910,6 +40298,7 @@ b Well well [mercenary] | Mercenary line, Vinderi line
 2 Well well Nice work | Hilda line
 2 Well well still works [mercenary] | Mercenary line
 b Well well well | Squire line
+2 Well well What a go getter [witch] | Witch line
 2 Well well what have we here [shadow] | Shadow line
 2 Well what do I do now | Alva line
 2 Well what do you reckon | Farrow line
@@ -39920,6 +40309,7 @@ b Well well well | Squire line
 1 Well you've passed ma test | Jorgin line
 2 Were I of fleeter foot [huntress] | Huntress line
 b Were they really a god | Squire line
+2 Were they Templars [warrior] | Warrior line
 b Were we expecting visitors | Ara line
 1 Were you aimin' | Sasan line
 b Were you close | Squire line
@@ -39963,6 +40353,7 @@ b What a right pigsty | Squire line
 2 What a ruckus [mercenary] | Mercenary line
 2 What a rush [witch] | Witch line
 b What a shame | Karst line, Squire line
+2 What a story Good for you [warrior] | Warrior line
 2 What a strange being [warrior] | Warrior line
 2 What a strange hammer [sorceress] | Sorceress line
 2 What a strange kind of magic [duelist] | Duelist line
@@ -39985,13 +40376,16 @@ b What an anticlimax | Gianna line
 b What appened | Squire line
 b What are my orders | Huck line
 2 What are these for [sorceress] | Sorceress line
+2 What are these nightmares [ranger] | Ranger line
 2 What are they doin' this deep [mercenary] | Mercenary line
 2 What are they preparin' for [druid] | Druid line
 2 What are they searching for [duelist] | Duelist line
 2 What are those fools doing [witch] | Witch line
 1 What are we after this time | Vesper line
 2 What are ya doin' [huntress] | Huntress line
+2 What are ye talkin' about [druid] | Druid line
 1 What are you | Venarius line
+2 What are you A spirit [ranger] | Ranger line
 2 What are you doing | Alva line, Asala line
 2 What are you doing Help me | Freya Hartlin line
 2 What are you doing No NO {sacrifice} | Sacrificial Ange line
@@ -40000,13 +40394,17 @@ b What are you hiding eh | Karst line
 2 What are you interested in {kalguur} | Rog line
 2 What are you laughin' at [mercenary] | Mercenary line
 2 What are you lot looking at | From The Sunken Vessel
+2 What are you raving about [ranger] | Ranger line
 1 What Are you sure | Faustus line
+2 What are you talking about [sorceress] | Sorceress line
 2 What are you trying to prove {@delirium,madness} | The Raven line
 2 What are you ugh [ranger] | Ranger line
 b What are you waiting for | Niles line
 2 What Aww guess it's yours now | Hilda line
+2 What became o them [huntress] | Huntress line
 b What business have we | Nenet line
 1 What can be found in a dream {void} | The Shaper line
+2 What can I do [huntress] | Huntress line
 b What can I do for you {kalguur} | Rog line, Dannig line
 2 What can't the Vaal engineer [duelist] | Duelist line
 1 What could be more relaxing [duelist] | Duelist line
@@ -40017,6 +40415,8 @@ b What can I do for you {kalguur} | Rog line, Dannig line
 2 What did he mean by that [warrior] | Warrior line
 2 What did I do to deserve this {sacrifice} | Ulfred the Afflicted line, Sacrificial Ange line
 1 What did you discover exile | Zana line
+2 What did you just do [ranger] | Ranger line
+2 What did you sacrifice [warrior] | Warrior line
 2 What do they want with rhoas [witch] | Witch line
 2 What do we do | Alva line
 b What do we have here | Karst line
@@ -40024,6 +40424,7 @@ b What do we have here | Karst line
 2 What do you know it even fits | Squire line
 b What do you mean | Tibbs line, Mysterious Acolyte line
 b What do you need | Ailith line, Zolin line
+2 What do you need it for [warrior] | Warrior line
 2 What do you ramble about {blood} | Zelina Blood Priestess line
 2 What do you require | Asala line
 b What do you say exile {kalguur} | Dannig line
@@ -40034,9 +40435,11 @@ b What do you think | Ahuana line, Servi line, Zelina line
 2 What do you think Useful | Farrow line
 2 What does that fin belong to [sorceress] | Sorceress line
 1 What does that mean exile | Cavas line
+2 What Don't say that again [witch] | Witch line
 b What else do I have Hmm {kalguur} | Gwennen line
 b What else is new eh | Karst line
 2 What even are you [duelist] | Duelist line
+2 What exactly do you do here [shadow] | Shadow line
 2 What Expecting praise {trial} | The Trialmaster line
 2 What exquisite flesh [witch] | Witch line
 b What fell spring this is {kalguur} | Dannig line
@@ -40049,8 +40452,10 @@ b What fish | Vinderi line
 b What happened | Squire line
 2 What happened here {ezomyte} | Una line
 2 What happened to Ailith [huntress] | Huntress line
+2 What happened to them [warrior] | Warrior line
 2 What happened to you boy {void} | Elder Madox line
 2 What happened to you Miller | Mortimer line
+2 What happens if I forget [mercenary] | Mercenary line
 b What have I become {kalguur} | Vorana line
 2 What have I done | Ulfred the Afflicted line
 2 What have I got to lose [warrior] | Warrior line
@@ -40060,7 +40465,10 @@ b What have I become {kalguur} | Vorana line
 2 What have you done {@delirium,madness} | The Raven line, Oriana line
 2 What have you done Tavakai [warrior] | Warrior line
 2 What have you done woman [witch] | Witch line
+2 What have you got there | Makoru line
+2 What Have you hit your head | Tavakai line
 b What hope have you | From Perfidy
+2 What How {vaal} | Doryani line
 2 What How long has it been {vaal} | Doryani line
 2 What I miscalculated {royal} | Xipocado Royal Architect line
 b What I was trying to | Huck line
@@ -40082,16 +40490,19 @@ b What interests you {maraketh,wealth} | Salar Merchant Djinn line
 2 What is it [warrior] | Warrior line
 2 What is it doing [duelist] | Duelist line
 2 What is it doing Eugh [warrior] | Warrior line
+2 What is it that you do here [monk] | Monk line
 b What is it this time | Squire line
 b What is it you wish | Razel line
 2 What is mana anyway [mercenary] | Mercenary line
 2 What is she cooking there [warrior] | Warrior line
+2 What is success to you [monk] | Monk line
 2 What is that [duelist] | Duelist line
 2 What is that El El [monk] | Monk line
 2 What is that horrid racket [witch] | Witch line
 2 What is that smell [mercenary] | Mercenary line
 2 What is that strange heat | Alva line
 2 What is that you have {madness} | The Dreamer line
+2 What is the cause of this [warrior] | Warrior line
 2 What is the meaning of this [monk,sorceress,warrior] | Monk line, Warrior line, Sorceress line
 2 What is this [druid,duelist,huntress,mercenary,monk,ranger,shadow,sorceress,warrior,witch] | Warrior line, Sorceress line, Shadow line
 2 What is this a memory [mercenary] | Mercenary line
@@ -40104,24 +40515,35 @@ b What is it you wish | Razel line
 2 What is within this pit [monk] | Monk line
 1 What is your desire {maraketh} | Varashta line
 b What is your destination | Adiyah line
+2 What is your place [warrior] | Warrior line
+2 What is your role here [ranger] | Ranger line
 2 What is your will | Squire line, Demon Magus line
+2 What kind of cure [huntress] | Huntress line
+2 What kind of grand project [warrior] | Warrior line
+2 What kind of secrets [warrior] | Warrior line
 2 What kind of temple is this [warrior] | Warrior line
+2 What kinda magic is this [mercenary] | Mercenary line
 2 What lies below the surface {@delirium,madness} | The Raven line
 2 What luck [ranger] {@delirium,madness} | Ranger line, The Raven line
 2 What magic is this [witch] | Witch line
+2 What makes you say that [ranger] | Ranger line
+2 What makes you think so [warrior] | Warrior line
 2 What manner o beast are you [druid] | Druid line
 2 What manner of nest is this [warrior] | Warrior line
 2 What might I find here [witch] | Witch line
+2 What must be done [warrior] | Warrior line
 2 What new wonder is this [warrior] | Warrior line
 b What next | Niles line
 1 What No | Aisling line
 2 What No Daughter | Tavakai line
+2 What No No quiet yourself | Rafe the Pleasant line
 1 What No No we had a deal | Aisling line
 b What no plot twist | Gianna line
 b What No tip | First Mate line
 2 What nonsense do you speak {blood} | Zolin Blood Priest line
 2 What Not again No {sacrifice} | Sacrificial Ange line
 b What Now | Vinderi line, Kosis line
+2 What of the Kalguurans here [warrior] | Warrior line
 2 What of the others | Lumerius line
 b What Oh thank the gods | Vinderi line
 1 What pirate doesn't | Lilly line
@@ -40141,6 +40563,7 @@ b What shall we pursue exile {kalguur} | Dannig line
 2 What should I do with this {vaal} | Doryani line
 2 What should we build next | Varric line
 2 What stands before me [monk] | Monk line
+2 What stopped her [warrior] | Warrior line
 2 What strange machinery [monk] | Monk line
 2 What strange sorcery [druid] | Druid line
 2 What strength [warrior] | Warrior line
@@ -40152,7 +40575,9 @@ b What shall we pursue exile {kalguur} | Dannig line
 2 What Too scared to fight me [mercenary] | Mercenary line
 2 What trickery is this [sorceress] | Sorceress line
 2 What twisted nightmare [monk] | Monk line
+2 What use is a shark [ranger] | Ranger line
 b What vivid imagery | Tullina line
+2 What was all that [ranger] | Ranger line
 1 What was I doing again | Isla line
 b What was it this time hmm | Squire line
 2 What was lost is now mine [warrior] | Warrior line
@@ -40165,8 +40590,10 @@ b What was that [shadow] | Shadow line, Squire line, Sasan line
 1 What We're on the same team | Janus line
 2 What were we doing again {maraketh} | Zarka line
 2 What Wha no no | Kanu line
+2 What whale incident [warrior] | Warrior line
 2 What WHAT {royal} | Queen of Filth line
 1 What What do you mean | Eagon line
+2 What What happened [huntress] | Huntress line
 2 What what have I done | Tavakai line
 1 What what is this | Ailith line
 2 What What just happened [duelist] | Duelist line
@@ -40198,14 +40625,18 @@ b What's a god | Nenet line
 2 What's all this then | Oswald line
 1 What's below the bones | Niko line
 1 What's below the bones exile | Niko line
+2 What's doing this Father [warrior] | Warrior line
 2 What's done this to the roots [ranger] | Ranger line
+2 What's even left to break | Rafe the Madman line
 2 What's goin' on [huntress] | Huntress line
 2 What's going on [mercenary,ranger,shadow] | Mercenary line, Ranger line, Shadow line
+2 What's going on Did we do that [ranger] | Ranger line
 2 What's gotten into you Asala [shadow] | Shadow line
 2 What's happened here [warrior] | Warrior line
 b What's happening [duelist,ranger] | Ranger line, Duelist line, Ailith line
 2 What's hers is mine [huntress] | Huntress line
 2 What's it doin [mercenary] | Mercenary line
+2 What's it saying [warrior] | Warrior line
 b What's it this time | Squire line
 2 What's it to be | Delwyn line
 1 What's mine is mine | Hillock line
@@ -40217,10 +40648,12 @@ b What's next Boss | Squire line
 2 What's that knocking [ranger] | Ranger line
 b What's that smell Oh it's me | Fleabag Finnegan line
 2 What's that supposed to mean {kalguur} | Tujen line
+2 What's that you have there {kalguur} | Dannig line
 b What's the difference | Gianna line
 b What's the job | Tullina line, Tibbs line
 2 What's the matter Scared {trial} | The Trialmaster line
 b What's the play | Tullina line
+2 What's the problem then [huntress] | Huntress line
 b What's theirs is ours | Nenet line
 2 What's this [huntress,ranger,witch] | Witch line, Ranger line, Huntress line
 2 What's this A hidden alcove [sorceress] | Sorceress line
@@ -40230,10 +40663,12 @@ b What's this one doin' ere | Squire line
 b What's wrong Lady Kurai | Vinny line
 1 What's wrong Vorici | Jun line
 2 What's your excuse {@delirium,madness} | The Raven line
+2 What's your King playin' at [druid] | Druid line
 2 What's yours is mine [ranger,witch] | Ranger line, Witch line
 b What'sup | Squire line
 2 What've I done [huntress] | Huntress line
 2 What've ye done with Makoru [druid] | Druid line
+2 What've you learned so far [huntress] | Huntress line
 b Whatcha need doin' | Davin The Boss Head line
 b Whatever God whispers | Baran's Journal IV line
 2 Whatever it was it's dead now [huntress,mercenary] | Huntress line, Mercenary line
@@ -40259,8 +40694,11 @@ b Where are we | Squire line
 2 Where are you off to Magus [witch] | Witch line
 2 Where are you taking me [shadow] | Shadow line
 2 Where d'ye think you're goin' [druid] | Druid line
+2 Where did Alva go [sorceress] | Sorceress line
 2 Where did she come from [ranger] | Ranger line
 2 Where did you come from [ranger] | Ranger line
+2 Where do we start [mercenary] | Mercenary line
+2 Where do you think she is now [ranger] | Ranger line
 2 Where does that trail lead [ranger] | Ranger line
 2 Where has Aoife led me [monk] | Monk line
 2 Where have you hid the Beast [shadow] | Shadow line
@@ -40268,6 +40706,7 @@ b Where are we | Squire line
 2 Where is everyone [warrior] | Warrior line
 1 Where is his heart | Zana the Originator line
 b Where is it | Vic line
+2 Where is it coming from [warrior] | Warrior line
 2 Where is Makoru [monk,sorceress] | Monk line, Sorceress line
 2 Where is the Beast [monk] | Monk line
 b Where is the target | Adiyah line
@@ -40289,6 +40728,7 @@ b Where would you like to go | Adiyah line
 2 Where's everyone gone [huntress] | Huntress line
 2 Where's everyone hiding [witch] | Witch line
 2 Where's he off to [duelist,huntress] | Huntress line, Duelist line
+2 Where's it coming from [ranger] | Ranger line
 2 Where's Makoru [ranger] | Ranger line
 b Where's my backup dammit | Huck line
 b Where's my protection | Tullina line
@@ -40318,7 +40758,9 @@ b Who could've done this to ya | Squire line
 b Who Dares {kalguur} | Olroth line
 2 Who dares to face me [sorceress] | Sorceress line
 2 Who dares tread my halls | Asinia line
+2 Who do we have here then [mercenary] | Mercenary line
 1 Who do you fight for exile | Gravicius line
+2 Who do you serve [monk] | Monk line
 1 Who do you serve mortal {faridun} | Saresh The Weeping Black line
 b Who do you think I am | Kalandra line
 b Who do you think you are | Kalandra line
@@ -40336,6 +40778,7 @@ b Who goes there | Balbala line, Rector Austerus line
 2 Who is this El [sorceress] | Sorceress line
 2 Who is this guy [mercenary] | Mercenary line
 2 Who is this then [shadow] | Shadow line
+2 Who is this we {maraketh} | Sekhema Asala line
 2 Who is this woman [warrior] | Warrior line
 2 Who knows what prizes await | Finn line
 b Who me | Huck line
@@ -40374,6 +40817,7 @@ b Who's this | Squire line
 2 Who's this El then [mercenary] | Mercenary line
 2 Who's this then [druid,huntress] | Huntress line, Druid line
 2 Whoa [huntress] | Huntress line
+2 Whoa Is that because of us [mercenary] | Mercenary line
 b Whoa Look at ye go | Squire line
 b Whoa lucky you | Squire line
 2 Whoa there [shadow] | Shadow line
@@ -40394,6 +40838,7 @@ b Why are you doing that now | Isla line
 b Why cling to your sanity | From Lochtonial Caress
 1 Why did I come here | Cameria line
 2 Why do I touch anything [mercenary] | Mercenary line
+2 Why do they fear their King [huntress] | Huntress line
 1 Why do we have no record of it | From Replica Dragonfang's Flight
 2 Why Do you feel scared [duelist] | Duelist line
 b Why do you keep goin' back | Squire line
@@ -40410,6 +40855,7 @@ b Why fight progress | Oshabi line
 1 Why is It doing this to It | It That Fled line
 1 Why is it familiar [scion] | Scion line
 1 Why me | Vagan line
+2 Why must I seek a shark [monk] | Monk line
 2 Why must we fight [sorceress] | Sorceress line
 2 Why not | Elwynian line
 1 Why not go even higher | Faustus line
@@ -40427,6 +40873,8 @@ b Why're we bringing her along | Karst line
 b Why're you singling me out | Karst line
 b Why've you gone and done that | Squire line
 2 Wicked crone [warrior] | Warrior line
+2 Wield the Beast [ranger] | Ranger line
+2 Wield the Beast against me [witch] | Witch line
 2 Wild and reckless {cold} | Gelida the Frost-Tongue line
 2 Wild beast [sorceress] | Sorceress line
 2 Wild fool [huntress] | Huntress line
@@ -40498,6 +40946,7 @@ b With bubbles | Tibbs line
 2 With me [shadow] | Shadow line, Apparition of Pride line
 1 With piety and justice {templar} | From Crest of Perandus
 2 With such good judgement {@delirium,madness} | The Raven line
+2 With the edge of a blade | Varric line
 2 With this you'll live | Asala line
 2 Withdraw {holy,maraketh} | Asala the Divine Sekhema line
 b Wither {chaos,mist,royal} | The King in the Mists line, Mora line, Adrienne the Malignant Rose line
@@ -40573,20 +41022,24 @@ b Worth fighting for | Huck line
 1 Worthy {void} | The Maven line
 2 Worthy additions | Althea line
 1 Worthy of my skills | Mektul line
+2 Would that work [monk] | Monk line
 b Would you | Gianna line
 2 Would you look at that [mercenary] | Mercenary line, Squire line
 2 Would you shut up [mercenary] | Mercenary line
 2 Wouldn't you like to know [shadow,witch] | Witch line, Shadow line
 b Wow I knew you had it in ya | Squire line
 b Wow Knew you had it in ya | Squire line
+2 Wraeclast could use that [sorceress] | Sorceress line
 2 Wraeclast favours me [witch] | Witch line
 1 Wraeclast has changed | Yeena line
 1 Wraeclast has changed me [ranger] | Ranger line
 1 Wraeclast is a disaster {karui} | Kahuturoa line
 1 Wraeclast is fractured | Jun line
+2 Wraeclast is in peril [warrior] | Warrior line
 1 Wraeclast is protected [ranger] | Ranger line
 1 Wraeclast must be set right [templar] | Templar line
 1 Wraeclast needs me | Venarius line
+2 Wraeclast never holds back [warrior] | Warrior line
 1 Wraeclast will serve | Venarius line
 b Wrath | Veritania line, Incarnation of Fear line
 2 Wrath and damnation [duelist] | Duelist line
@@ -40693,6 +41146,7 @@ b Yeah let's do your thing | Isla line
 b Yeah Not bad | Squire line
 2 Yeah right Git {kalguur} | Tujen line
 2 Yeah Should fit | Cedrus line
+2 Yeah that'd do it [mercenary] | Mercenary line
 2 Yeah Up the ante [mercenary] | Mercenary line
 b Yeah Yeaaaaaah | Karst line
 1 Yeah yeah {kalguur} | Tujen line, Val line
@@ -40703,6 +41157,7 @@ b Yeah you got lucky | Squire line
 b Yeearghh | Lieutenant line
 b Yeowch | Niles line
 b Yep All good | Tullina line
+2 Yep that's him alright [mercenary] | Mercenary line
 2 Yer binds are broken [druid] | Druid line
 2 Yer cowardice is showing [druid] | Druid line
 2 Yer deception's unravelled [druid] | Druid line
@@ -40718,6 +41173,8 @@ b Yes [duelist] {kalguur,void,wealth} | Duelist line, Zana line, Kurai line
 b Yes Add some spice {kalguur} | Gwennen line
 1 Yes All of them | Mora line
 2 Yes alright I'll find them [witch] | Witch line
+2 Yes And they're not a rat | Rafe the Madman line
+2 Yes Bad Rafe Very naughty [witch] | Witch line
 2 Yes best keep on my toes [witch] | Witch line
 b Yes bring Chaos to the Atlas {chaos} | Chaos Entity line
 2 Yes Cedrus Well observed [shadow] | Shadow line
@@ -40732,13 +41189,16 @@ b Yes come lose a trial {trial} | The Trialmaster line
 1 Yes Finally a brawl | Leo line
 b Yes go after the treasure {kalguur} | Rog line
 2 Yes Good | Varric line
+2 Yes He serves me now [witch] | Witch line
 1 Yes Hurry | Mora line
+2 Yes I did unfortunately [ranger] | Ranger line
 2 Yes I do [shadow] | Shadow line
 2 Yes I know Dannig | Freya Hartlin line
 2 Yes I revoke my name [druid,duelist,huntress,mercenary,monk,ranger,shadow,sorceress,warrior,witch] | Monk line, Ranger line, Huntress line
 2 Yes I think I'll rest now | Freya Hartlin line
 2 Yes I'll take it Definitely | Cedrus line
 1 Yes in Oriath | Tasuni line
+2 Yes it is Do you need it [monk] | Monk line
 2 Yes it will [monk] | Monk line
 1 Yes It's mine {void} | The Maven line
 1 Yes just like that | Ailith line
@@ -40766,8 +41226,10 @@ b Yes No | Adiyah line
 2 Yes Spread [witch] | Witch line
 1 Yes spread my will | Zarokh The Temporal line
 2 Yes Thank you | Keeper line
+2 Yes That is Doryani [sorceress] | Sorceress line
 1 Yes that's it Death sweeps in | Venarius line
 2 Yes That's it Keep it up | Aoife line
+2 Yes that's where I found it [ranger] | Ranger line
 b Yes The usual | Nenet line
 1 Yes this is a start | Venarius line
 b Yes this is Einhar's mask | Einhar line
@@ -40776,9 +41238,11 @@ b Yes this is Einhar's mask | Einhar line
 b Yes truly | Kurai line
 b Yes Vinderi it is I | Niles line
 1 Yes We did it | Val line
+2 Yes What of it [duelist] | Duelist line
 b Yes yes | Niles line
 1 Yes yes enter | Raulf line
 2 Yes yes hello to you too [witch] | Witch line
+2 Yes Yes I have [ranger] | Ranger line
 b Yes yes I have just the thing | Vinderi line
 2 Yes yes I should | Ailith line
 b Yes yes I'll try me best | Fleabag Finnegan line
@@ -40812,6 +41276,8 @@ b You after some coin | Davin The Boss Head line
 2 You against me [ranger] | Ranger line
 b You ain't gonna like this | Tibbs line
 b You alright | Squire line, Elwynian line
+2 You and all your Ezomytes [mercenary] | Mercenary line
+2 You and El seem close [duelist] | Duelist line
 2 You and me both {kalguur} | Dannig line
 1 You and only you I shall save | Sin line
 2 You and your bloody sun [mercenary] | Mercenary line
@@ -40839,6 +41305,8 @@ b You are caught in a loop {@delirium,madness} | Strange Voice line, The Raven l
 b You are chaos incarnate | Drox line
 2 You are chosen | The Goddess line
 b You are completely alone {@delirium,madness} | Strange Voice line, The Raven line
+2 You are dead are you not [huntress] | Huntress line
+2 You are dead yes [warrior] | Warrior line
 2 You are desperate {@delirium,madness} | The Raven line
 2 You are directionless {@delirium,madness} | The Raven line
 2 You are doing well champion | Aoife line
@@ -40862,6 +41330,7 @@ b You are mad exile | Vinderi line
 2 You are no challenge {holy,maraketh} | Asala the Divine Sekhema line
 2 You are no Deshret | Zarokh the Temporal line
 2 You are no fun {vaal} | Atziri line
+2 You are no Lich | Lurking Creature line
 2 You are no more [monk] | Monk line
 2 You are no natural creature [druid] | Druid line
 2 You are no noble beast [warrior] | Warrior line
@@ -40924,6 +41393,7 @@ b You blind Or just daft | Vinderi line
 2 You bring another Djinn | Balbala the Advisor line
 1 You brute | Gravicius line
 2 You call all this savin' them [druid] | Druid line
+2 You call it progress [warrior] | Warrior line
 2 You call that witchcraft [huntress] | Huntress line
 2 You call this order [monk] | Monk line
 2 You came I am glad of it | Ailith line
@@ -40948,6 +41418,7 @@ b You can't even carry this {kalguur} | Tujen line
 2 You can't hide [duelist] | Duelist line
 b You can't hide from me {eternal} | Marceus Lioneye line
 b You can't leave this dream {@delirium,madness} | Strange Voice line, The Raven line
+2 You can't let me in [huntress] | Huntress line
 b You can't rush engineering | Isla line
 b You can't rush perfection | Gianna line
 2 You can't scare me anymore {@delirium} | From the Delirium atlas passives
@@ -41074,6 +41545,7 @@ b You good now | Tibbs line
 1 You got crushed | Kiloava line
 2 You got friends now [huntress] | Huntress line
 2 You got him | Matiki line
+2 You got it mate [mercenary] | Mercenary line
 b You got lucky {blood} | Aisling line, Zolin Blood Priest line
 1 You got me {karui} | Kahuturoa line
 b You got space for me Do you | Niko line
@@ -41101,11 +41573,13 @@ b You have chosen death | Niles line
 1 You have lost {karui} | Kahuturoa line
 1 You have much to learn child | Maata line
 1 You have murdered an artist | Maligaro line
+2 You have my attention [monk] | Monk line
 1 You have my pity slave [scion] | Scion line
 2 You have my thanks [monk,ranger,sorceress] | Monk line, Sorceress line, Ranger line
 2 You have my thanks Azmerian | Asala line
 2 You have my thanks druid | Asala line
 2 You have my thanks Karui | Asala line
+2 You have my word | Tavakai line
 2 You have no chance [ranger] | Ranger line
 2 You have no honour [warrior] | Warrior line
 2 You have no one else {@delirium,madness} | The Raven line
@@ -41171,6 +41645,7 @@ b You like dyin' or somethin | Squire line
 1 You may call me ally for now {madness} | The Dreamer line
 b you may forget to live | From Seven-League Step
 b You may leave {wealth} | Treasurer line
+2 You mean the Den of Pleasure [duelist] | Duelist line
 1 You met Grigor yet | Hargan line
 2 You met the Trialmaster | Oswald line
 1 You might not {kalguur} | Dannig line
@@ -41184,12 +41659,14 @@ b You must be destroyed | Kalandra line
 2 You must be out of your mind {@delirium,madness} | The Raven line
 2 You must be Zarokh [shadow] | Shadow line
 b You must carry on the war | The Last to Die line
+2 You must do better next time {blood} | Atalui Blood Priestess line
 1 You must face your prophecy {karui} | Navali line
 2 You must flee from here | Imperial Knight line
 2 You must stop them | Balbala the Advisor line
 2 You must subdue it Alone | The Hooded One line
 2 You must surrender [sorceress] | Sorceress line
 2 You must take what is left {templar} | Innocence line
+2 You named a sword [witch] | Witch line
 2 You need it back | Asala line
 2 You need more Fine [shadow] | Shadow line
 b You need muscle | Tibbs line
@@ -41217,6 +41694,8 @@ b You only delay your destiny {beast} | Viper Napuatzi line
 2 You promised him a home {@delirium,madness,oath} | The Raven line
 2 You rage in vain {royal} | Lady Elswyth line
 2 You reach for more {@delirium,madness} | The Raven line
+2 You really are strange [witch] | Witch line
+2 You reap the rewards [ranger] | Ranger line
 2 You recoil {@delirium,madness} | The Raven line
 2 You reek of burnt flesh [duelist] | Duelist line
 2 You reek of death [witch] | Witch line
@@ -41260,6 +41739,7 @@ b You should run | Rigwald line
 2 You smell like an outhouse [mercenary] | Mercenary line
 b You smell that No Eh good | First Mate line
 2 You soil her glory {forge} | Cualli Fallen Smith line
+2 You speak of the Great Fire [monk] | Monk line
 1 You speak to me of hate {faridun,maraketh} | From The Dark Monarch
 2 You squealed so sweet | Oswin the Dread Warden line
 b You stand on the other exile | Kirac line
@@ -41270,6 +41750,7 @@ b You stay away from me witch | Niles line
 2 You stink of rot [duelist] | Duelist line
 2 You stink worse than me [huntress] | Huntress line
 2 You strike first [monk] | Monk line
+2 You studied the Beast [monk] | Monk line
 b You Stupid fools | Friedrich line
 b You succeeded I take it | Adiyah line
 2 You sure about that [mercenary] | Mercenary line
@@ -41411,11 +41892,13 @@ b You won't go to waste | Ciergan line
 2 You would doom us all | Servi line
 2 You would never understand {kalguur,vaal} | Olroth line, Doryani the Prodigium line
 2 You wring your hands {@delirium,madness} | The Raven line
+2 You wrought carnage [monk] | Monk line
 2 You wrought death and ruin [monk] | Monk line
 2 You you did it | Lachlann line
 1 You You have improved | Vorici line
 1 You you savage | Rin line
 2 You You've much to answer for [druid] | Druid line
+2 You'd have to ask the Azmeri | Zelina line
 2 You'd have to catch me first [ranger] | Ranger line
 2 You'd look good under my boot [mercenary] | Mercenary line
 2 You'll amount to nothing | Rector Austerus line
@@ -41435,6 +41918,7 @@ b You'll feed my empire | Friedrich line
 2 You'll find out soon enough [ranger] | Ranger line
 b You'll get em next time | Squire line
 1 You'll get me next time {karui} | Kahuturoa line
+2 You'll get there one day [witch] | Witch line
 1 You'll go far in those | Vesper line
 b You'll have to wait | Karst line
 2 You'll kill us both [shadow] | Shadow line
@@ -41473,6 +41957,7 @@ b You're being an arse {kalguur} | Tujen line
 2 You're blinded by bloodlust [duelist] | Duelist line
 1 You're braindead Hillock | Janus line
 b You're certain Alright {maraketh,wealth} | Salar Merchant Djinn line
+2 You're damn right it's on you | Tavakai line
 2 You're dead [mercenary] | Mercenary line
 2 You're dead already | Cedrus line
 2 You're done [mercenary] {@delirium,madness} | Mercenary line, The Raven line
@@ -41556,6 +42041,7 @@ b You've a keen eye {maraketh,wealth} | Salar Merchant Djinn line, Renly line
 2 You've broken my toys {@delirium,madness} | The Raven line
 2 You've brought some friends {@delirium,madness} | The Raven line
 b You've caught me on a good day {kalguur} | Tujen line
+2 You've changed your tune [huntress] | Huntress line
 2 You've crossed a line [huntress] | Huntress line
 1 You've done for Gravicius | Hargan line
 1 You've done it | Eagon line
@@ -41716,6 +42202,7 @@ b Your junk has arrived | Fleabag Finnegan line
 2 Your kin will rot here too | Oswin the Dread Warden line
 2 Your king will see you now {mist,royal} | The King in the Mists line
 2 Your legend fades [sorceress] | Sorceress line
+2 Your leylines do that [huntress] | Huntress line
 1 Your lies are our strength | From Surgebinders
 2 Your life escapes you | Rithva line
 2 Your life is a lie | Sicarius Hand of Truth line
@@ -41843,6 +42330,7 @@ b Zana | Kirac line
 1 Zana wait | Eagon line
 1 Zana Zana Zana | Valdo line
 b Zana's hiding something | Niko line
+2 Zarka's suspicions are true {maraketh} | Sekhema Asala line
 2 Zarokh I take it [huntress] | Huntress line
 1 Zarokh Lend me your power {faridun} | Saresh The Weeping Black line
 2 Zarokh must be destroyed | Balbala the Advisor line

@@ -3,7 +3,7 @@
 //   wiki     only a wiki says so
 //   implied  the line does not name them both, but leaves little doubt
 //   read     read against its line by hand; the line is not in our copy of the game's text
-// A new tie has no mark: this looks its line up and marks it game, or lists it for a look by hand. A marked one is left alone, unless its line has gone from the game's text.
+// One marked read becomes game once its line turns up. A new tie has no mark: this looks its line up and marks it game, or lists it for a look by hand. A marked one is left alone, unless its line has gone from the game's text.
 // It stops if a tie in tools/ties-rejected.tsv has come back. Run: node tools/check-ties.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -21,7 +21,7 @@ const out = rows.map(row => {
   if (mark && !MARKS.includes(mark)) throw new Error("No such mark: " + mark + " on " + tie);
   if (mark === "game" && !found) look.push("its line has gone: " + tie);
   if (!mark && !found) look.push("new, line not found: " + tie);
-  const now = mark || (found ? "game" : ""); count[now || "not marked"] = (count[now || "not marked"] || 0) + 1;
+  const now = mark === "read" && found ? "game" : mark || (found ? "game" : ""); count[now || "not marked"] = (count[now || "not marked"] || 0) + 1;
   return [a, how, b, game, from, by, text, ...(now ? [now] : [])].join("\t");
 });
 if (back.length) throw new Error("Rejected before:\n" + back.join("\n"));
