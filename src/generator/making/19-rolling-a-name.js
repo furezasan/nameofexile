@@ -321,7 +321,7 @@
       const bare = s => s.replace(/[^a-z]/g, ""), said = bare(q);        // "You're the crazy one!"
       const [, short, sort] = /^(.+) (support|map)$/.exec(q) || [], SORT = { support: "support", map: "place" };        // "Dunes Map", as the game writes it
       const scored = [];
-      for (const e of entries) {
+      for (const e of [...entries, ...runed]) {
         const n = e.name.toLowerCase();
         let score = -1;
         const alias = e.alias || (isTerm(e.cat) ? e.desc.toLowerCase().split(", ") : []);

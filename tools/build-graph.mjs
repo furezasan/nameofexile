@@ -441,9 +441,27 @@ const KNOWN = 20;
   console.log({ fromTheGenerator: more });
 }
 
+// Stats: the generator has them among its mechanics, and some as terms of the players. A mastery is about the stat it is called after
+const STATS = new Map([...(window.NOE_KINDS.match(/mechanic:Stat=([^;]*)/) || [, ""])[1].split(",").map(n => [n, "mechanic"]), ...window.NOE_STATS.split(";").flatMap(r => { const [cat, l] = r.split(":"); return l.split(",").map(n => [n, cat]); })]);
+for (const [name, cat] of STATS) {
+  const e = entries.find(e => e.name === name && e.cat === cat); if (!e) throw new Error("no stat " + name);
+  let n = nodes.find(n => n.name === name && n.cat === cat); if (!n) nodes.push(n = { name, cat, game: e.game }); n.was = cat; n.cat = "stat"; n.game = e.game;
+}
+for (const e of entries) if (/^Passive mastery/.test(e.desc)) for (const w of e.name.replace(/ Mastery$/, "").split(" and ")) {
+  const s = nodes.find(n => n.cat === "stat" && [w, w + " Damage", w + " Chance", { Leech: "Life Leech", Attributes: "All Attributes", Critical: "Critical Strike", Recovery: "Regeneration" }[w]].includes(n.name)); if (!s) continue;
+  let m = nodes.find(n => n.name === e.name && n.cat === "notable"); if (!m) { nodes.push(m = { name: e.name, cat: "notable", game: "1" }); call(m.name, m); } link(m, s, KNOWN, "is the mastery for", "has the mastery", "1");
+}
+
+// The runeforged versions of a base belong to it
+for (const e of entries) {
+  const m = e.cat === "base" && /^Rune(forged|mastered) (.+)$/.exec(e.name), p = m && entries.find(x => x.cat === "base" && x.name === m[2]); if (!p) continue;
+  const [a, b] = [e, p].map(x => { let n = nodes.find(n => n.cat === "base" && n.name === x.name); if (!n) { nodes.push(n = { name: x.name, cat: "base", game: x.game }); call(n.name, n); } return n; });
+  link(a, b, KNOWN, "is the rune" + m[1] + " form of", "has the rune" + m[1] + " form", "2");
+}
+
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest" };      // the rest as the generator says it
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat" };      // the rest as the generator says it
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
@@ -453,7 +471,7 @@ const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOO
 const tiedAs = new Map([...tied].map(n => [n.cat + "|" + n.name, n]));      // Momentum is a gem of both games, though only one of them ties it to something
 for (const e of entries) { const n = tiedAs.get(e.cat + "|" + e.name); if (n && n.game !== e.game) n.game = "b"; }
 for (const n of [...nodes, ...entries]) {
-  if (tied.has(n) || OURS_NOT_GAME.has(n.cat) || n.cat === "faction" || there.has(bare(n)) || isPerson(n) && known.has(n.name.replace(/^The /, "").toLowerCase()) || LOOSE.has(n.cat) && names.has(n.name.toLowerCase())) continue;      // Breach the mechanic is Breach the league's page
+  if (tied.has(n) || STATS.get(n.name) === n.cat || OURS_NOT_GAME.has(n.cat) || n.cat === "faction" || there.has(bare(n)) || isPerson(n) && known.has(n.name.replace(/^The /, "").toLowerCase()) || LOOSE.has(n.cat) && names.has(n.name.toLowerCase())) continue;      // Breach the mechanic is Breach the league's page
   const k = bare(n), had = others.get(k); if (!had) others.set(k, n.links && !nodes.includes(n) ? { name: n.name, cat: n.cat, game: n.game } : n); else if (had.game !== n.game) had.game = "b";
 }
 const rest = [...others.values()].map((n, i) => [n, i]).sort(([a, i], [b, j]) => a.cat.localeCompare(b.cat) || String(a.game).localeCompare(String(b.game)) || i - j).map(x => x[0]), first = nodes.filter(n => tied.has(n)), shown = [...first, ...rest], at = new Map(shown.map((n, i) => [n, i])), cats = [...new Set(first.map(n => n.cat))], G = g => (g === "b" ? 0 : +g);
@@ -465,7 +483,7 @@ const MONSTER = "#eeabab";      // a pale rose: the generator's red for monsters
 const GROUP = "#82b96c";
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const two = new Set(l.map(x => x[2])).size > 1; return [at.get(n), l.map(([act, text, g]) => [two ? "PoE" + g + " " + act : act, text])]; });
-const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
+const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
   const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
@@ -526,9 +544,9 @@ data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), 
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 // The rest: a list of names for each kind and game, in the same order as here
 {
-  const MORE = { boss: "Character", god: "God", place: "Place", card: "Divination Card" }, groups = [];
+  const MORE = { boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
   for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
-  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
   if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
@@ -540,7 +558,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   const byName = new Map(), here = new Set(shown.map(n => n.cat + ":" + slug(n.name))), out = {};
   for (const n of shown) for (const w of new Set([n.name, n.name.split(", ")[0], ...(n.also || "").split(" / ")].filter(Boolean).map(low))) byName.set(w, [...(byName.get(w) || []), n]);
   for (const e of entries) {
-    const key = e.cat + ":" + slug(e.name); if (OURS_NOT_GAME.has(e.cat) || here.has(key)) continue;
+    const key = e.cat + ":" + slug(e.name); if (STATS.get(e.name) === e.cat) { out[key + (e.game === "b" ? "" : ":" + e.game)] = "stat:" + slug(e.name); continue; } if (OURS_NOT_GAME.has(e.cat) || here.has(key)) continue;
     const kinds = [WHO, WHAT].find(l => l.includes(e.cat)) || [], l = (byName.get(low(e.name)) || []).filter(n => kinds.includes(n.cat) && (isPerson(n) || /^The /.test(n.name) === /^The /.test(e.name)) && (e.game === "b" || n.game === "b" || n.game === e.game)).sort((a, b) => (count.get(b) || 0) - (count.get(a) || 0));      // the page with the most to read
     out[key + (e.game === "b" ? "" : ":" + e.game)] = l.length ? l[0].cat + ":" + slug(l[0].name) : "";
   }

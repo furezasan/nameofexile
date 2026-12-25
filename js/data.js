@@ -77,7 +77,7 @@ window.NOE_CATEGORIES = {
 
 /* What some of them are, where the list they are in says too little: Unholy Might is no debuff and a Breachlord no god.
    The names stay in their lists, so older links still find them. */
-window.NOE_KINDS = "ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal;mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline";
+window.NOE_KINDS = "mechanic:Stat=Life on Block,Block Recovery,Stun Chance,Weapon Swap Speed,Deflect Effect,Magnitude,Presence Radius,Average Hit,Damaging Ailment,Non-Damaging Ailment,Leech,Maximum Life,Maximum Mana,Life Regeneration,Mana Regeneration,Life Recoup,Energy Shield Recharge,Block Chance,Spell Block,Evade Chance,Damage Reduction,Elemental Resistance,Maximum Resistance,Damage Taken,Critical Hit Chance,Critical Damage Bonus,Critical Strike Multiplier,Critical Strike Chance,Physical Damage,Fire Damage,Cold Damage,Lightning Damage,Chaos Damage,Elemental Damage,Spell Damage,Attack Damage,Area Damage,Projectile Damage,Projectile Speed,Melee Damage,Minion Damage,Double Damage,Damage Multiplier,Skill Speed,Action Speed,Warcry Speed,Trap Throwing Speed,Totem Placement Speed,Weapon Range,Skill Duration,Cooldown Recovery Rate,Life on Hit,Life on Kill,Mana on Kill,Mana Leech,Mana Cost,Curse Limit,Curse Effect,Aura Effect,Flask Charges,Flask Effect,Utility Flask,Life Flask,Mana Flask,Frenzy Charge,Endurance Charge,Maximum Charges,Rage Effect,Ailment Threshold,Ailment Magnitude,Ignite Duration,Freeze Duration,Freeze Buildup,Shock Effect,Chill Effect,Poison Duration,Bleeding Duration,Damage over Time Multiplier,Exposure Effect,Wither Effect,Blind Effect,Stun Duration,Stun Buildup,Stun Recovery,Hit Chance,Quiver Effect,Deflection Rating,Deflect Chance,Item Rarity,Item Quantity,All Attributes,Attribute Requirements,Gem Level,Global Defences,Omniscience,Devotion,Experience Gain,Strength,Dexterity,Intelligence,Energy Shield,Evasion,Mana,Life,Armour,Block,Life Leech,Critical Strike,Critical Hit,Ward,Runic Ward,Spirit,Spell Suppression,Rage,Accuracy,Attack Speed,Cast Speed,Area of Effect,Resistance,Fire Resistance,Cold Resistance,Lightning Resistance,Chaos Resistance,Penetration,Regeneration,Reservation,Deflect,Presence,Overkill,Toughness,Power Charge,Thorns,Light Radius;ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal;mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline";
 
 window.NOE_DATA = `
 # skill
@@ -1912,6 +1912,105 @@ b Jade {karui,war,sacrifice} | Greenstone, troop upgrades
 2 ^Adjacent {mist,madness} | Keyword
 b Tailwind {lightning} | Faster actions
 b Soul Eater {spirit,undead} | Stronger with every kill
+b -Maximum Life {nature} | Life pool
+b -Maximum Mana | Mana pool
+b Life Regeneration {nature} | Life regen
+b Mana Regeneration | Mana regen
+b Life Recoup {blood} | Damage taken comes back as life
+b Energy Shield Recharge {lightning} | Recharge rate, recharge delay
+b Block Chance {war} | Attack block
+1 Spell Block {war} | Blocks spells
+b Evade Chance {night} | Chance to evade
+b Damage Reduction {physical} | Physical mitigation
+b Elemental Resistance | All res, resists
+b -Maximum Resistance | Max res
+b Damage Taken {blood} | What still gets through
+2 Critical Hit Chance {hunt} | Crit chance
+2 Critical Damage Bonus {hunt} | Crit multi, crit multiplier
+1 Critical Strike Multiplier {hunt} | Crit multi
+1 Critical Strike Chance {hunt} | Crit chance
+b Physical Damage {physical} | Phys
+b Fire Damage {fire} | Flat fire
+b Cold Damage {cold} | Flat cold
+b Lightning Damage {lightning} | Flat lightning
+b Chaos Damage {chaos} | Flat chaos
+b Elemental Damage | Ele damage
+b Spell Damage | Spell power
+b Attack Damage {war} | Hits with a weapon
+b Area Damage | AoE damage
+b Projectile Damage {hunt} | Proj damage
+b Projectile Speed {hunt} | Proj speed
+b Melee Damage {war} | Close range
+b Minion Damage {undead} | Minions hit harder
+1 Double Damage {war} | Hits twice as hard
+b Damage Multiplier | More damage
+b Skill Speed {war} | Attack and cast speed
+1 Action Speed {war} | Everything you do
+b Warcry Speed {war} | Shouts faster
+1 Trap Throwing Speed | Trap speed
+1 Totem Placement Speed | Totem speed
+b Weapon Range {war} | Strike range
+b Skill Duration {time} | Effect duration
+b Cooldown Recovery Rate {time} | CDR
+b Life -on Hit {blood} | Life gain on hit
+b Life -on Kill {blood} | Life gain on kill
+b Mana -on Kill | Mana gain on kill
+b Mana Leech | Leech mana
+b Mana Cost | Skill cost
+b Curse Limit | Extra curses
+b Curse Effect | Curse magnitude
+b Aura Effect {holy} | Stronger auras
+b Flask Charges | Charges gained, charges used
+b Flask Effect | Stronger flasks
+1 Utility Flask | Utility flasks
+b Life Flask {blood} | Red flask
+b Mana Flask | Blue flask
+b Frenzy Charge {war} | Green charges
+b Endurance Charge {war} | Red charges
+b -Maximum Charges {war} | Max charges
+b Rage Effect {war} | Stronger rage
+b Ailment Threshold | How hard you are to ignite, freeze and shock
+2 Ailment Magnitude | Stronger ailments
+b Ignite Duration {fire} | Longer burns
+b Freeze Duration {cold} | Longer freezes
+2 Freeze Buildup {cold} | Freezes sooner
+b Shock Effect {lightning} | Stronger shocks
+b Chill Effect {cold} | Stronger chills
+b Poison Duration {poison} | Longer poison
+b Bleeding Duration {blood} | Longer bleeds
+1 Damage -over Time Multiplier | DoT multi
+b Exposure Effect | Stronger exposure
+b Wither Effect {chaos} | Stronger wither
+b Blind Effect {night} | Stronger blind
+b Stun Duration {war} | Longer stuns
+2 Stun Buildup {war} | Stuns sooner
+b Stun Recovery {war} | Block and stun recovery
+b Hit Chance {hunt} | Chance to hit
+b Quiver Effect {hunt} | Bonuses from the quiver
+2 Deflection Rating {night} | Deflect
+2 Deflect Chance {night} | Deflect
+b Item Rarity {wealth} | Rarity -of items found, IIR
+b Item Quantity {wealth} | Quantity -of items found, IIQ
+b All Attributes | Strength, dexterity and intelligence
+b Attribute Requirements | Stat requirements
+b Gem Level {forge} | Level -of skill gems
+b Global Defences | Armour, evasion and energy shield
+1 Omniscience {ascension} | Every attribute in one
+1 Devotion {holy} | Templar attribute
+b Experience Gain | Exp gained
+b Life -on Block {blood} | Life gained when you block
+b Block Recovery {war} | Block stun duration
+b Stun Chance {war} | Chance to stun
+2 Weapon Swap Speed {war} | Swaps faster
+2 Deflect Effect {night} | Damage prevented by deflecting
+2 Magnitude | How strong an effect is
+2 Presence Radius | Presence area
+b Average Hit | Average damage
+b Damaging Ailment {poison} | Ignite, bleeding and poison
+b Non-Damaging Ailment | Chill, freeze, shock and electrocute
+1 Hallowing Flame {holy} | Buff
+b Aftershock {war} | Slams again
+b Leech {blood} | Life leech, mana leech
 b Overkill {war,physical} | Damage past death
 b Taunt {war} | Makes enemies attack you
 1 Unnerve {madness} | Debuff, more spell damage taken
@@ -2144,7 +2243,7 @@ b doing: Theorycraft = Theorycrafting | Build idea, on paper, pob
 b who: Theorycrafter = Theorycrafter | Build idea, on paper, pob
 b thing: Infinite Damage = InfiniteDps | Broken build, billion dps, theorycraft
 b thing: Hits Before Death = HitsBeforeDeath | PoB, ehp, theorycraft
-b thing: Effective Hit Pool = EffectiveHitPool, EHP | EHP, PoB, effective health pool
+b thing: Effective Hit Pool = EffectiveHitPool, EHP | EHP, PoB, effective health pool, effective health pool
 b thing: Max Hit Taken = MaxHit, MaxHitTaken | PoB, maximum hit, ehp
 b thing: Uptime = Uptime | PoB, buff duration, flasks
 b thing: Stun Threshold = StunThreshold | PoB, stun
@@ -3017,6 +3116,8 @@ window.NOE_ATLAS_TIES2 = "abyss:Abyss,Rise of the Abyssal:Kulemak Kurgal,_the_Bl
 /* Who somebody is in the game's files, and what the lines said under that name belong to */
 window.NOE_VOICES = "The Raven,Strange Voice=Tangmazu, the Raven Trickster|Delirium|Delirium Fog|Simulacrum|Mirror of Delirium|Delirium Tablet|Delirium Orb|Simulacrum Splinter|Simulacrum of Delusion|Halls of Delirium|Tangmazu's Thurible";
 /* Other names somebody goes by, for the search box */
+// Stats the generator has as player terms: on the graph they are stats like the rest
+window.NOE_STATS = "meta:Movement Speed,Light Radius,Stun Threshold,Recoup,Degen,Overcapped,Effective Hit Pool,Hits Before Death,Max Hit Taken,Item Level,Experience,DPS;build:Low Life,Damage over Time";
 window.NOE_ALIASES = "Brine King=soul of the brine king;Arakaali=soul of arakaali;Solaris=soul of solaris;Lunaris=soul of lunaris;Abberath=soul of abberath;Gruthkul=soul of gruthkul;Yugul=soul of yugul;Shakari=soul of shakari;Tukohama=soul of tukohama;Ralakesh=soul of ralakesh;Garukhan=soul of garukhan;Ryslatha=soul of ryslatha;Risu=risu, faridun defector;Zolin=zolin, blood priest;Zelina=zelina, blood priestess;Lythara=lythara, the wayward spear;Rafe=rafe, the pleasant|rafe, the madman;Red=crimson|scarlet|vermilion;Green=emerald|viridian;Blue=azure|cobalt;Orange=copper|tangerine;Yellow=lemon;Pink=magenta|rose|coral;Purple=violet|indigo|lilac|lavender;Black=ebony;White=ivory|alabaster;Grey=gray|ash grey;Brown=umber;Teal=cyan|turquoise|aquamarine;Golden=gold colour;Jade=greenstone|encased in jade;Packleader=pack;Targe=targes;Checkpoint=checkpoints;Whirlwind=whirlwinds;Enraged=periodically enrages|enrage|enrages;Stun=light stun;Tank=invincible|unkillable;Experience=level 100|max level;Meta=off meta|off-meta;Reservation=mana reservation;Tangmazu, the Raven Trickster=the raven|raven|the raven trickster|raven trickster|the trickster|trickster|strange voice|the strange voice|delirium boss;Frenzy=frenzy charge|frenzy charges;Endurance=endurance charge|endurance charges;Crit=crit chance|crit multi|crit multiplier|critical strike chance|critical strike multiplier|critical damage bonus;Spell Suppression=suppression|suppress|suppressed;Block=spell block|chance to block;Life Leech=leech;Regeneration=regen|life regen;Area of Effect=aoe|area damage;Resistance=resists|max res|elemental resistance;Fire Resistance=fire res;Cold Resistance=cold res;Lightning Resistance=lightning res;Chaos Resistance=chaos res;Explosion=explode|explodes|corpse explosion;Ailment=ailments|ailment threshold;Socket=white socket|white sockets;Six Link=6 link|6l|five link|5 link;Gem=support gem|skill gem|meta gem|spirit gem|gemcutting|awakened gem;Hideout=alpine hideout|arboreal hideout|backstreet hideout|baleful hideout|brutal hideout|coastal hideout|coral hideout|desert hideout|divided hideout|enlightened hideout|excavated hideout|glacial hideout|haunted hideout|immaculate hideout|lush hideout|luxurious hideout|nocturnal hideout|overgrown hideout|primeval hideout|sanguine hideout|skeletal hideout|stately hideout|sunken hideout|syndicate hideout|undercity hideout|unearthed hideout|canal hideout|farmlands hideout|felled hideout|limestone hideout|prison hideout|shoreline hideout|shrine hideout;Pinnacle=pinnacle boss|uber boss|uber bosses|deadly map boss;Vendor=vendor recipe|sold to vendor;Clear Speed=screen clear;Helmet=helm;Gloves=gauntlets;Body Armour=chest|chestplate;Travel Skill=movement skill|movement skills;Jewel=abyss jewel|abyssal jewel;Autobomber=auto bomber;One Shot=oneshot|one-shot;Kiting=kite|kited;Corruption=double corrupt|corrupted;Orb of Chance=chance orb;Orb of Annulment=annul;Shapeshift=shapeshifting;Archon=ice archon|flame archon|lightning archon|elemental archon;Fire=fire damage;Cold=cold damage;Lightning=lightning damage;Chaos=chaos damage;Physical=physical damage;Immobilise=immobilised;Armour Break=break armour;Critical Weakness=crit weakness;Expedition Logbook=logbook;Totem=totems;Taunt=taunted|aggro;Volatile=volatiles;Channelling=channel|channeling;Overcapped=overcap;Lineage Support=lineage gem;Shotgunning=shotgun;Cooldown=cooldown recovery";
 /* What he taunts you about, by the word it is said with: his lines and those of your own class */
 window.NOE_TAUNTS = "Mana=mana|you're drained;Flask=flask;Fear=fear;Madness=mad|madness|insan(?:e|ity)|sanity|out of your mind|paranoia;Luck=luck|lucky|fortune;Greed=greed|pockets|crave|valuable|treasure|trinket;Illusion=illusion|not real|cannot be real;Dream=dream;Despair=despair";

@@ -442,6 +442,11 @@ for (const l of (await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8
   const i = section.at.get(keyOf(l));
   if (i === undefined) section.extra.push(l); else section.lines[i] = l;
 }
+// The Runeforged and Runemastered versions of the second game's bases
+{
+  const base = ordered.get("base"), seen = new Set();
+  for (const f of (await readdir(join(RAW, "bases"))).filter(f => f.startsWith("pob2-"))) for (const [, name] of (await readFile(join(RAW, "bases", f), "utf8")).matchAll(/^\tname = "(Rune(?:forged|mastered) [^"]+)"/gm)) if (!seen.has(name)) { seen.add(name); base.extra.push(`2 ${name} {forge}`); }
+}
 for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { lines, extra: [] });
 const lines = [], counts = {};
 for (const [cat, s] of ordered) {

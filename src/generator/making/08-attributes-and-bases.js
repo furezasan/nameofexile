@@ -111,7 +111,7 @@
       if (branchSeen.has(e.id)) return branchSeen.get(e.id);
       let out = Object.keys(BRANCHES).find(k => [BRANCHES[k].name, DEFENCES[k][0]].includes(e.name.toLowerCase())) || "";
       if (!out && e.cat === "keystone") out = treeSide.get(curGame + "|" + e.name) || treeSide.get("1|" + e.name) || treeSide.get("2|" + e.name) || "";
-      if (!out && e.cat === "base") out = baseAttr.get(e.game + "|" + e.name) || baseAttr.get("1|" + e.name) || baseAttr.get("2|" + e.name) || "";
+      if (!out && e.cat === "base") { const n = e.name.replace(/^Rune(?:forged|mastered) /, ""); out = baseAttr.get(e.game + "|" + n) || baseAttr.get("1|" + n) || baseAttr.get("2|" + n) || ""; }
       if (!out && ["skill", "support", "notable", "keystone", "class"].includes(e.cat)) {
         const l = (e.cat === "class" ? [e.parentClass || e.name] : e.classes || []).map(c => CLASS_ATTR[String(c).toLowerCase()]).filter(Boolean);
         out = l.length ? [...l[0]].filter(k => l.every(x => x.includes(k))).join("") || [...new Set(l.join(""))].join("") : "";

@@ -33,4 +33,13 @@ const letters = g.entries.filter(e => e.cat === "writing"); if (letters.length <
 const masteries = g.entries.filter(e => e.cat === "notable" && e.desc.startsWith("Passive mastery")); if (masteries.length < 60) bad.push("only " + masteries.length + " masteries");
 const said = fs.readFileSync(join(root, "graph/talk.js"), "utf8"); for (const t of ["Dear Shavronne", "Transcribed by Irwen of Theopolis", "The sceptre is a success"]) if (!said.includes(t)) bad.push("no text: " + t);
 
+// Stats: every one can be picked, and is on the graph as a stat, tied to something or not
+const statsOn = new Set([...G.nodes.filter(n => G.cats[n[1]][3] === "stat").map(n => n[0]), ...R.groups.filter(x => x[0] === "stat").flatMap(x => x[2].split("|"))]), stats = g.entries.filter(e => e.kind === "Stat");
+if (stats.length < 100) bad.push("only " + stats.length + " stats"); for (const n of [...stats.map(e => e.name), "Movement Speed", "Light Radius", "Recoup", "Stun Threshold"]) if (!statsOn.has(n)) bad.push(n + " is not a stat on the graph");
+
+// Item bases: every one in the game files, whether or not a unique is made on it
+const allNames = new Set(g.entries.map(e => flat(e.name))), dirB = join(root, "tools/raw/bases");
+if (fs.existsSync(dirB)) for (const f of fs.readdirSync(dirB)) for (const b of fs.readFileSync(join(dirB, f), "utf8").split(/(?=itemBases\[")/).slice(1)) { const n = (/^\tname = "([^"]+)"/m.exec(b) || /itemBases\["([^"]+)"/.exec(b))[1].replace(/ \(.*\)$/, ""); if (!allNames.has(flat(n))) bad.push("no base " + n); }
+if (g.entries.filter(e => e.cat === "base").length < 2800) bad.push("item bases are missing");
+
 console.log(bad.length ? "FAILED " + bad.join(" | ") : "ok " + core.length + " names from the game files, " + some.length + " searched and on the graph");

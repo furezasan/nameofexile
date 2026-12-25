@@ -3824,6 +3824,7 @@ b Omen of Resurgence
 1 Who Asked
 
 # base
+1 Sanctified Relic
 1 Amethyst Flask
 1 Aquamarine Flask
 1 Basalt Flask
