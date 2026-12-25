@@ -59,7 +59,8 @@
   const ties = n => n.out.filter(inGame).sort((a, b) => rank(a) - rank(b) || plenty(a) - plenty(b));
   // A place or base of both games: which game each one is from
   const mixed = (n, type) => [1, 2].every(g => n.out.some(o => o.type === type && o.game === g)), from = (o, n) => (!game && o.game && [MEET, NEXT, BASE].includes(o.type) && mixed(n, o.type) ? " (" + GAMES[o.game] + ")" : "");
-  const caption = (o, n) => o.done.replace(/^(is|are|was) (?!(a|an|the)$)(?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
+  const joined = (does, n) => (n.said.startsWith("the ") ? does.replace(/ the$/, "") : does) + " " + n.said;      // "includes the" and "the Chronomancer"
+  const caption = (o, n) => joined(o.done.replace(/^(is|are|was) (?!(a|an|the)$)(?=.)/, ""), n);      // beside Akoya, on Kaom's page: "slain by Kaom"
   // What an idea brings up. A word that is an idea itself leads to its page; the ideas that name this one come after its own words
   const IDEA = [["Other Words", CLOSE], ["Who Deals In It", -1], ["What Stands Against It", AGAINST]];
   const words = n => (n.words ? IDEA.map(([title, type], i) => {
@@ -87,7 +88,7 @@
     if (flip) { hidden = !hidden; try { localStorage.setItem("noe-graph-spoilers", hidden ? "hidden" : "shown"); } catch {} for (const x of document.querySelectorAll(".spoil.seen")) x.classList.remove("seen"); saySpoilers(); toast(eyeSays()); }
   }, true);
   // Ties a name is not part of: the ones they tell of, and the ones whose line names them
-  const aside = (n, title, list) => (list.length ? `<h2 class="label">${title}</h2><ul>${list.map(o => `<li${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(o.does)} ${esc(o.to.said)}</span></button>${twist(o) ? COVER : ""}${quote(o, n)}</li>`).join("")}</ul>` : "");
+  const aside = (n, title, list) => (list.length ? `<h2 class="label">${title}</h2><ul>${list.map(o => `<li${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(joined(o.does, o.to))}</span></button>${twist(o) ? COVER : ""}${quote(o, n)}</li>`).join("")}</ul>` : "");
 
   /* What a name belongs to, and who else does: Hard Knocks is on the Skill Tree, as Proficiency is. Those that share the most with it come first, and the group itself has them all */
   const JOINS = new Set([IN, CAME, BASE, PASSIVE, GENERAL, ABOUT, STAT, FACT]), alsoIn = o => o.to.out.filter(p => p.type === o.type && !p.first && (o.type === ABOUT || p.does === o.done) && inGame(p));

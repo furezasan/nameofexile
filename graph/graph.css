@@ -69,10 +69,10 @@
 .near :is(b, small) { opacity: var(--e, 1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near:hover b { color: var(--gold-bright); }
 .near:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
-.me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 260px; padding: 30px 12px; text-align: center; }
+.me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 300px; min-width: min-content; padding: 30px 12px; text-align: center; }
 /* a round shade for the lines to fade into, whatever the length of the name */
 .me::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 400px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--panel-deep) 25%, color-mix(in srgb, var(--panel-deep) 85%, transparent) 45%, color-mix(in srgb, var(--panel-deep) 45%, transparent) 68%, color-mix(in srgb, var(--panel-deep) 13%, transparent) 86%, transparent); }
-.me h1 { margin: 10px 0 0; font: 500 38px/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.me h1 { margin: 10px 0 0; font: 500 38px/1.05 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }      /* a word is never broken: the box grows to the longest */
 .me p { margin: 8px 0 0; color: var(--muted); font: italic 400 16px/1.3 var(--serif); }
 .me .label { color: var(--c); }
 .side { position: absolute; top: 24px; }
