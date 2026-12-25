@@ -4,7 +4,7 @@ for (const cat of [...new Set(g.entries.map(e => e.cat))].filter(c => !["own", "
   const l = g.entries.filter(e => e.cat === cat && / /.test(e.name) && e.full.length > 7 && e.full.length < 24), quote = cat === "quote"; if (l.length < 2) continue;
   let n = 0, same = 0; const roll = times => { for (let i = 0; i < times; i++) { const e = l[Math.floor(rnd() * l.length)]; for (let j = 0; j < 12; j++) { const r = g.generate({ game: e.game === "b" ? "2" : e.game, cls: "any", tone: ["epic", "mixed", "silly"][j % 3], chips: [e.id], avoid: [] }); if (r) { n++; if (flat(r.name) === flat(e.name)) same++; } } } };
   // About one in a hundred comes back whole, as it should now and then. Two in 120 is still chance, so look at 600 more before calling it a habit
-  roll(quote ? 60 : 10); if (!quote && same > n * 0.01) roll(50);
+  roll(quote ? 60 : 10); if (same > n * 0.01) roll(quote ? 180 : 50);      // a few lines can only come back whole: one of them is 11 in a row
   out[cat] = same; if (same > n * 0.02) bad.push(cat + " copied " + same + " of " + n);
 }
 // Several picks share one line or name, and all of them show; PoE1's classes have their own lines; without a class the pick is seldom set beside just anybody

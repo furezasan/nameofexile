@@ -90,6 +90,8 @@
       const via = e.cat === "meta" || stays ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = freely(() => rollOnce(mine));
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, group: "tied", tells: e.id, via: way.map(y => y.id) } : null;
     }
+    // Most players keep to a word or two, and jokes run long: in Silly a long one is often rolled again
+    const SHORTER_JOKES = 0.6, longJoke = (r, opts) => opts.tone === "silly" && (!opts.size || opts.size === "mixed") && (!r.group || r.group === "talk") && splitCamel(r.name).length > 2;
     function generateOnce(opts) {
       let r = null;
       if (groupTurn && groupTurn.tied) {
@@ -98,6 +100,7 @@
       }
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
+        if (r && k < 5 && longJoke(r, opts) && Math.random() < SHORTER_JOKES) continue;
         if (!r || reads(r, opts) && (k > 5 || sizeFits(r, opts) && !madeLately(r, opts))) return r;
       }
       return r;

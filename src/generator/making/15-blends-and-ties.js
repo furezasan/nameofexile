@@ -192,7 +192,7 @@
     function questTale(c) {
       const e = c.e; if (c.picks && !e || e && (curClass && e.cat !== "quest" || ["meta", "build", "quote", "class", "league", "expansion", "mtx", "prefix", "suffix"].includes(e.cat))) return null;
       const own = e && e.cat === "quest", me = curClass ? classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game) : null;
-      if (own && Math.random() < 0.05) return madeOf(camel(e.name), "quest", null, [{ word: camel(e.name), source: { id: e.id, name: e.name, cat: e.cat } }], c);      // word for word, once in a long while
+      if (own && Math.random() < 0.015) return madeOf(camel(e.name), "quest", null, [{ word: camel(e.name), source: { id: e.id, name: e.name, cat: e.cat } }], c);      // word for word, once in a long while
       const forms = QUEST_FORMS.filter(f => (c.tone !== "epic" || !f.silly) && (!own || f.quest === e.name) && questAt.has(f.quest)); if (!forms.length) return null;
       let x, src = null, kind;
       if (e && !own) {
