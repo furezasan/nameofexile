@@ -143,6 +143,8 @@ Luck: LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | BadLuc
 Revenge: NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | StrongEmail OneStarReview MadAboutIt | ReportedForLoot PettyAsHell RageWhispered
 Treachery: EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | GuildStashThief AwkwardMeeting ScammedAgain | TookTheGuildStash KickedFromParty ItWasJustBusiness
 Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | TookOneForTheTeam NotTheGoat VolunteeredYou | SacrificedMyWeekend GoatNotIncluded TeamPlayer
+Mote of the Martyr's Power: MoteOfPower MoteOfTheMartyr TheMartyrsMote ClaimTheMote PowerOfTheMartyr OneMoteRemains | MoteTaxCollector FreePassivePoint SmallMoteBigPower | ThanksForThePoint SomeoneElseDied MoteEnjoyer
+Martyr of the First Edict: TheFirstEdict ByTheFirstEdict MartyrOfTheEdict ChosenByTheEdict HundredLevelsGiven | LevelHundredRegret TookTheEdictForYou | YouGotAPointForThis WasLevelHundred
 Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
 Greed: NeverEnough GreedAteTheKing TheHungryPurse OneCoinTooMany | FullStash JustOneMoreTab MineMineMine | StashTabSale PickedUpWisdoms LootsEverything
 Hunger: StillHungry TheFeastNeverEnds FedOnNothing TheMawRemembers LastSupperAlone | SnackTime SecondBreakfast MidnightKebab | SkippedLunch OrderedPizza HangryBuild

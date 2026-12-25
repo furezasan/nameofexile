@@ -29,7 +29,7 @@ export function buildWords() {
     twice(seen, list + ": " + short, "short-forms.txt");
     l.split(" / ").forEach((full, i) => shorts.push({ short, full: full.replace(/^~/, ""), list, place: i + 1, used: full[0] === "~" ? 0 : 1 }));
   }
-  for (const [, name, l] of rows("other-names.txt")) { twice(seen, "other: " + name, "other-names.txt"); for (const other of l.split(" / ")) others.push({ name, other }); }
+  for (const [, names, l] of rows("other-names.txt")) for (const name of names.split(" / ")) { twice(seen, "other: " + name, "other-names.txt"); for (const other of l.split(" / ")) if (other !== name.toLowerCase()) others.push({ name, other }); }
   const ideas = [], topics = [], boxes = [], none = s => (s && s !== "-" ? s : null), { conceptWords, CONCEPT_KEYS } = createRequire(import.meta.url)("../js/themes.js");
   for (const key of CONCEPT_KEYS) { const [n, who, jokes] = conceptWords(key); ideas.push({ key, sort: "idea", page: null, things: n.join(" "), describing: null, who: who.join(" "), jokes: (jokes || []).join(" ") }); }
   for (const [, key, l] of rows("traits.txt")) { const [page, things, describing, jokes] = l.split("|").map(s => s.trim()); ideas.push({ key, sort: "trait", page: none(page), things, describing, who: null, jokes }); }

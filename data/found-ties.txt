@@ -256,7 +256,8 @@ mechanic 1 | Direct Flight | term:Projectile | | | poedb
 mechanic 1 | Draugurflame | The Draugur's Lantern | comes from | brings | game
 mechanic 1 | Miraged Area | league:Mirage; faction:Afarud | | | poedb
 mechanic 1 | Deified | term:Map Bosses | | | poedb
-mechanic 1 | Tormented Area; Tormented Embezzler; Tormented Heretic; Tormented Procurator; Tormented Shrines | mechanic:Tormented Spirit | | | poedb
+mechanic 1 | Tormented Area; Tormented Embezzler; Tormented Heretic; Tormented Procurator; Tormented Smuggler; Tormented Shrines | mechanic:Tormented Spirit | | | poedb
+mechanic 1 | Tormented Spirit; Tormented Embezzler; Tormented Heretic; Tormented Procurator; Tormented Smuggler | term:Ghosts | is one of the | includes | wiki
 mechanic 1 | Tormented Spirit | league:Torment | comes from | brought | wiki
 mechanic 1 | Tormented Shrines; Evolving Shrine; Terror Shrines; Gloom Shrine; Acceleration Shrine; Covetous Shrine | term:Shrines | is one of the | includes | poedb
 mechanic 1 | Gloom Shrine; Acceleration Shrine | Screams of the Desiccated | comes from | brings | game
@@ -1139,6 +1140,54 @@ mechitem 1 | Map Device | base:Map | takes a | goes into the | wiki
 mechitem 2 | Map Device | place:Waystone; place:Precursor Tablet | takes a | goes into the | wiki
 mechitem 1 | Map Device | mechitem:Breachstone; mechitem:Inscribed Ultimatum; mechitem:Chronicle of Atzoatl; mechitem:Maligaro's Map; mechitem:Flesh Compass; mechitem:Luminous Astrolabe; mechitem:The Maven's Beacon | works with the | works with the | wiki
 mechitem 1 | Map Device | mechitem:Abyss Thread; mechitem:Bestiary Thread; mechitem:Betrayal Thread; mechitem:Blight Thread; mechitem:Breach Thread; mechitem:Expedition Thread; mechitem:Incursion Thread; mechitem:Legion Thread; mechitem:Ritual Thread; mechitem:Ultimatum Thread | takes the | goes into the | wiki
+
+# --- Groups: names that were missing from a group they belong to. Found on 25 Dec 2026 by comparing all names three ways: their creature and body, the first sentence of their
+# wiki page, and what the others with the same first or last word have in common. What a fact of the game says (data/fact-pages.txt) isn't repeated here.
+# Looked at and left out: a Vaal Claw or Karui Sceptre (the base says so already), a Bone Bird or Carrion Golem (called like its family, but another creature), map bosses of a Shrine Map,
+# ascendancy passives that share a word with ones on the tree, areas next to a Corrupted one, and the Frost and Flame Sentinels (a ghost's body, but built)
+boss 1 | Ailentia Rac; Ainsley Varrich; Antalie Napora; Antonio Bravadi; Aria Vindicia; Armios Bell; Ash Lessard; Augustina Solaria; Aurelio Voidsinger; Baracus Phraxisanct; Batoor, of the Afarud; Damoi Tui; Dena Lorenni; Doven Falsetongue; Eoin Greyfur; Haki Karukaru; Igna Phoenix; Jarek Irontrap; Jonah Unchained; Kirmes Olli; Lael Furia; Magnus Stonethorn; Minara Anemina; Ohne Trix; Orra Greengate; Oyra Ona; Rukh, of the Afarud; Sevet Tetherein; Silva Fearsting; Thom Imperial; Tinevin Highdove; Torr Olgosso; Toryal, of the Afarud; Ultima Thule; Ulysses Morvant; Vanth Agiel; Vickas Giantbone; Wilorin Demontamer; Xandro Blooddrinker; Zacharie Desmarais | mechanic:Rogue Exile | is one of the | includes | wiki
+mechanic 1 | Arbitrary Tenets; Black Thumb; Cassia's Pride; Dance of Destruction; Destructive Play; Eldritch Gaze; Endless Tide; Extreme Archaeology; Fungal Remission; Gruelling Gauntlet; Loved by the Sun; Ominous Silence; Ruinous Wager; Sealed Domain; Secular Focus; Speaker of the Dead; Straight and Narrow; Thorough Exploration; Timeless Conflict; Trade Embargo; Twist of Fate; Wellspring of Creation; Wrath of the Cosmos | mechanic:Idol | is also the name of an | has one called | wiki
+boss 1 | Ahuana; Akoya; Ikiaho; Kahuturoa; Kiloava; Maata; Tawhanuku | place:Karui | is one of the | has among them | wiki
+god b | Hinekora; Valako | place:Karui | is one of the | has among them | wiki
+boss b | Kaom; Rakiata | place:Karui | is one of the | has among them | wiki
+monster 1 | Queen Hyrri Ngamaku | place:Karui | is one of the | has among them | wiki
+boss 1 | Asenath; Aukuna, the Black Sekhema | faction:Maraketh | is one of the | has among them | wiki
+monster 1 | Scorpion Sentinel | faction:Maraketh | is one of the | has among them | wiki
+boss 1 | Achioc, the Glacier; Boka; Izioc, the Abyss; Kuduku, the False God; Levioc, the Volcano; Olmec, the All Stone; Rua; Rukuku, the Pagan God; Torchoak Grove; Wha; Zorioc, the Storm | mechanic:Totem |  |  | wiki
+monster 1 | Grinning Totem; Vaal Totem | mechanic:Totem |  |  | wiki
+mechitem 1 | Ducat of Tsoatha's Gift; Ducat of the Eucarid Isle; Ducat of the Fallen Stars; Ducat of the Foul Kin; Ducat of the Grasping Deep; Ducat of the Undead Sea; Golden Key; Silver Key | mechanic:Quest Item | is a kind of | includes | wiki
+mechitem 2 | Atziri's Medallion; Azak Key; Bandit Key; Bust of Gallio; Bust of Maxarius; Bust of Speratus; Bust of Voll; Chapel Key; Crypt Key; Cultist's Key; Deranging Book of Knowledge; Estate Key; Frost Core; Gate Key; Hutch Key; Karui Key; Kinfolk Key; Lazarin Vault Key; Lost Men Key; Morukoa Vault Key; Otherworldly Book of Knowledge; Outpost Key; Quarry Key; Rathmire Vault Key; Raven's Reflection; Reservoir Key; Ritual Key; Ritualistic Book of Knowledge; Runic Book of Knowledge; Sanguar Vault Key; Seafarer's Key; Serpent Key; Temple Key; Treasury Key; Watchtower Key | mechanic:Quest Item | is a kind of | includes | wiki
+boss 1 | Anacuacotli, Death's Worship; Beheader Ataguchu; Calxipher; Cava, Artist of Pain; Ch'aska, Maker of Rain; Cintiq, the Inescapable; Commander of Flesh; Coniraya, Shadow of Malice; Curator Miem; Exartze, the Woven Stone; Guraq, Daylight's Blade; Harbinger of Disorder; Haviri, Vaal Metalsmith; Huitepa the Blind; Inti of the Blood Moon; Iorphia, Dream Eater; K'aj A'alai; K'aj Q'ura; K'aj Y'ara'az; Kamaq, Soilmaker; Konu, Maker of Wind; Kutec, Vaal Fleshsmith; M'gaska, the Living Pyre; Mother of the Hive; Ossecati, Boneshaper; Q'uru; Rima, Deep Temptress; Shadow of Vengeance; Shrapnelbearer; Simi, the Nature Touched; The All-seeing Eye; The Sunburst Queen; Thornrunner; Vaal Flesh Merchant; Wiraq, the Impaler; Wiraqucha, Ancient Guardian; Xibaqua; Xuatl, Cutting Wind; Zerphi | place:Vaal |  |  | wiki
+monster 1 | Ancient Construct; Bone Warden; Cairn Annihilator; Colossal Vaal Fallen; Crypt Stalker; Frozen Supplicant; Prayer Guard; Serpentine Construct; Storming Supplicant; Undead Vaal Archer; Undead Vaal Commander; Vaal Bone Warden; Vaal Fallen; Vaal Flame Guardian; Vaal Frost Guardian; Vaal Frostguard; Vaal Gargantuan; Vaal Slayer; Vaal Construct | place:Vaal | is one of the | has among them | wiki
+boss b | Viper Napuatzi; Atziri, the Red Queen | place:Vaal | is one of the | has among them | wiki
+boss 2 | Xipocado, Royal Architect | place:Vaal | is one of the | has among them | wiki
+mechitem 1 | Sacrifice at Dawn; Sacrifice at Dusk; Sacrifice at Midnight; Sacrifice at Noon; Timeless Vaal Emblem | place:Vaal |  |  | wiki
+monster 1 | Foreman | term:Ghosts | is one of the | includes | wiki
+boss 1 | Ondar, the Betrayer | term:Ghosts | is one of the | includes | wiki
+monster 1 | Adherent of Zarokh; Conjuror of Rot; Imperfect Adherent of Zarokh; Imperfect Conjuror of Rot; Perfect Adherent of Zarokh; Perfect Conjuror of Rot | term:Undead |  |  | wiki
+mechitem 1 | Necromancy Net; Reinforced Iron Net; Reinforced Rope Net; Reinforced Steel Net; Simple Iron Net; Simple Rope Net; Simple Steel Net; Strong Iron Net; Strong Rope Net; Strong Steel Net; Thaumaturgical Net | term:Beast |  |  | wiki
+currency 2 | Bloodbound Essence; Essence of the Sanguar | term:Essences | is one of the | includes | game
+currency b | Essence of Delirium; Essence of Horror; Essence of Hysteria; Essence of Insanity | mechanic:Corruption |  |  | wiki
+beast 1 | Farric Pit Hound; Farric Taurus; Farric Magma Hound; Saqawine Retch; Craicic Squid; Vicious Hound | term:Beast | is one of the | includes | game
+mechitem 1 | Breach Scarab; Cartography Scarab; Divination Scarab; Elder Scarab; Reliquary Scarab; Shaper Scarab; Veiled Scarab | mechanic:Scarab | is a kind of | includes | wiki
+mechanic 1 | Wish for Jewels; Wish for Titans; Wish for Phantoms; Wish for Augury; Wish for Fishes; Wish for Threads; Wish for Tides | mechanic:Wish | is one of the | includes | game
+unique 1 | Replica Dragonfang's Flight; Replica Fragility; Replica Gifts from Above; Replica Heatshiver; Replica Hinekora's Sight; Replica Hyrri's Ire; Replica Maata's Teaching; Replica Pacifism; Replica Powerlessness; Replica Witchfire Brew; Replica Cortex; Replica Pillars of Arun; Replica Poorjoy's Asylum | league:Heist | comes from | brings | wiki
+currency 1 | Omen of Amelioration; Omen of Refreshment | league:Ritual | belongs to | is where you find | game
+mechitem 1 | Omen of Acceleration; Omen of Bequeathal; Omen of Revenge | league:Ritual | belongs to | is where you find | game
+mechitem 1 | Allflame Ember of Scientists; Allflame Ember of The First Ones | league:Necropolis | belongs to | is where you find | game
+notable 1 | Martial Mastery | mechanic:Mastery | is one of the | includes | game
+monster 1 | Primal Rhoa; Unbound Rhoa | term:Rhoas | is one of the | includes | game
+monster 1 | Bone Rhoa; Restless Bone Rhoa; Restless Small Bone Rhoa; Spectral Bowman | term:Skeletons | is one of the | includes | ours
+monster 1 | Spectral Wolf Companion; Spectral Tiger Companion | term:Ghosts | is one of the | includes | ours
+mechanic 2 | Obelisk of Corruption | mechanic:Corruption |  |  | wiki
+term b | Crabs; Squid; Turtles; Spiders; Insects; Scorpions; Birds; Rhoas; Bats; Wolves; Bears; Big Cats; Apes; Rats; Boars; Goats; Bulls; Stags; Elephants; Snakes; Reptiles; Frogs; Worms | term:Beast | is one of the | includes | ours
+mechanic 2 | Martyr of the First Edict | term:Martyrdom | is one who chose | has the | wiki
+mechanic 2 | Martyr of the First Edict | place:Site of the Chosen | is made at the | is where a level 100 character is given up to become the | wiki
+mechanic 2 | Martyr of the First Edict | mechanic:Mote of the Martyr's Power; term:Void | | | wiki
+mechanic 2 | Mote of the Martyr's Power | term:Martyrdom | is what is left by | leaves behind the | wiki
+mechanic 2 | Mote of the Martyr's Power | place:Site of the Chosen | appears at the | is where you find the | wiki
+mechanic 2 | Mote of the Martyr's Power | mechanic:Skill Tree | gives a point for the | gets a point from the | wiki
+place 2 | Site of the Chosen | term:Martyrdom | | | wiki
 
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
 none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)

@@ -1422,6 +1422,8 @@ b @Wraeclast
 2 -Follow Tavakai | Act 4 quest
 
 # mechanic
+2 Martyr of the First Edict {sacrifice} | The player who gives up a level 100 character, once per league
+2 Mote of the -Martyr's Power {sacrifice} | One more passive point for everyone else in the league
 b Loot Filter | Player term
 b Respec | Player term
 b Skill+Tree | Passive Skill Tree, passive tree, passives

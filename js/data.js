@@ -1408,6 +1408,8 @@ b @Wraeclast
 2 -Follow Tavakai | Act 4 quest
 
 # mechanic
+2 Martyr of the First Edict {sacrifice} | The player who gives up a level 100 character, once per league
+2 Mote of the -Martyr's Power {sacrifice} | One more passive point for everyone else in the league
 b Loot Filter | Player term
 b Respec | Player term
 b Skill+Tree | Passive Skill Tree, passive tree, passives
@@ -2615,6 +2617,8 @@ Luck: LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | BadLuc
 Revenge: NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | StrongEmail OneStarReview MadAboutIt | ReportedForLoot PettyAsHell RageWhispered
 Treachery: EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | GuildStashThief AwkwardMeeting ScammedAgain | TookTheGuildStash KickedFromParty ItWasJustBusiness
 Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | TookOneForTheTeam NotTheGoat VolunteeredYou | SacrificedMyWeekend GoatNotIncluded TeamPlayer
+Mote of the Martyr's Power: MoteOfPower MoteOfTheMartyr TheMartyrsMote ClaimTheMote PowerOfTheMartyr OneMoteRemains | MoteTaxCollector FreePassivePoint SmallMoteBigPower | ThanksForThePoint SomeoneElseDied MoteEnjoyer
+Martyr of the First Edict: TheFirstEdict ByTheFirstEdict MartyrOfTheEdict ChosenByTheEdict HundredLevelsGiven | LevelHundredRegret TookTheEdictForYou | YouGotAPointForThis WasLevelHundred
 Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
 Greed: NeverEnough GreedAteTheKing TheHungryPurse OneCoinTooMany | FullStash JustOneMoreTab MineMineMine | StashTabSale PickedUpWisdoms LootsEverything
 Hunger: StillHungry TheFeastNeverEnds FedOnNothing TheMawRemembers LastSupperAlone | SnackTime SecondBreakfast MidnightKebab | SkippedLunch OrderedPizza HangryBuild

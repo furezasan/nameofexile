@@ -32,6 +32,22 @@ sort | Sanctum Floor | Sanctum
 sort | Essence | Essences
 sort | Tempest | Tempest
 sort | Bloodline | Bloodlines
+sort | Side Area, Soul Core, Vaal Limb | Vaal
+sort | Mercenary | Mercenaries of Trarthus
+# What sort of creature it is, and what a gem is tagged with
+creature | Demon | Demons
+creature | Construct | Constructs
+tag | AoE | Area of Effect
+tag | Critical | Critical Strike
+tag | Melee | Melee Damage
+tag | Travel, Movement, Blink | Travel Skill
+tag | Hex | Curse
+tag | Guard | Guard Skill
+tag | Nova | Nova Skills
+tag | Orb | Orb Skills
+tag | Persistent | Persistent Skills
+tag | Lineage | Lineage Support
+tag | Werewolf | Werewolf Form
 goes on | Heist Gear | Heist
 goes on | Foci | Focus
 piece | Helmet Skin, Helmet Attachment | Helmet

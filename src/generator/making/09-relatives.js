@@ -20,13 +20,13 @@
        One ranking for every pick, and nothing in it is ordered by hand. Each kind of connection has a length, lengths add up along the way, and the longer the way
        the rarer. What a boss of a league drops (1 + 1) comes before an item whose flavour text names that boss (1 + 3). What many things share is worth less to each.
        The connections are those of the Name Graph (js/ties.js, made by tools/build-graph.mjs): what is added there is in the names as well. A new kind needs a length here */
-    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, holds: 1, asked: 1.5, about: 2, isOf: 2.5, listed: 3, tagged: 3, mod: 3, changes: 4, looks: 4, cameWith: 3, works: 3, next: 3.5, ours: 4, theme: 4, general: 4 }, FARTHEST = 6, FADES = 0.45;
+    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, holds: 1, asked: 1.5, about: 2, carry: 2, isOf: 2.5, listed: 3, tagged: 3, mod: 3, changes: 4, looks: 4, cameWith: 3, works: 3, next: 3.5, ours: 4, theme: 4, general: 4 }, FARTHEST = 6, FADES = 0.45;
     // The graph's kinds of connection by number, and how the generator speaks of one from either side
     const TIE_KINDS = { 0: ["story", "kin", "kin"], 1: ["mention", "folk", "kin"], 2: ["says", "kin", "kin"], 3: ["drops", "loot", "drops"], 4: ["wins", "kin", "kin"], 5: ["opens", "content", "content"], 6: ["same", "kin", "kin"], 7: ["ours", "kin", "kin"], 8: ["same", "kin", "kin"],
       9: ["lives", "area", "boss"], 10: ["next", "kin", "kin"], 13: ["mention", "kin", "kin"], 14: ["cameWith", "kin", "kin"], 15: ["inIt", "content", "content"], 17: ["base", "worn", "made"], 18: ["named", "kin", "kin"], 19: ["used", "content", "content"], 21: ["inIt", "kin", "kin"], 23: ["inIt", "kin", "kin"], 24: ["story", "kin", "kin"], 25: ["mention", "folk", "kin"], 27: ["works", "content", "content"] };
     // The long lists of a page, one side each: Skill Tree holds its passives, and a passive is of the Skill Tree, one of two thousand
-    const LISTED = ["holds", "asked", "about", "isOf", "listed", "tagged", "mod", "changes", "looks"], LIST_KINDS = { 13: ["asked", "asked"], 20: ["listed", "listed"], 22: ["listed", "listed"], 28: ["about", "about"], 29: ["changes", "changes"], 30: ["general", "general"], 31: ["general", "general"], 32: ["isOf", "holds"] };
-    const LIST_SAYS = { "asks for": "tagged", "is tagged with": "tagged", "is a mod found on": "mod", "changes the look of": "looks" };      // of a page's facts, those that say less than what it is
+    const LISTED = ["holds", "carry", "asked", "about", "isOf", "listed", "tagged", "mod", "changes", "looks"], LIST_KINDS = { 13: ["asked", "asked"], 20: ["listed", "listed"], 22: ["listed", "listed"], 26: ["general", "about"], 28: ["about", "about"], 29: ["changes", "changes"], 30: ["general", "general"], 31: ["general", "general"], 32: ["isOf", "holds"] };
+    const LIST_SAYS = { "asks for": "tagged", "is tagged with": "tagged", "is a mod found on": "mod", "changes the look of": "looks" };      // of a page's facts, those that say less than what it is. The gems tagged Fire say more about fire than fire does about each of them
     let listsAt = null;
     // What else its page in the graph lists: [entry, kind, rel, how it is said from here]
     function listedWith(e, game, to1) {      // to1: is this one listed?
@@ -35,7 +35,7 @@
         listsAt = new Map(); for (const row of T.more.split(";")) { const [head, l] = row.split(":"), [to, g, type, say] = head.split(",").map(Number); let at = 0; const set = { to, g, type, says: T.says[say].split("|"), all: l.split(" ").map(d => (at += parseInt(d, 36))) }; keepIn(listsAt, AS_LISTED[to].id, [set, 1]); for (const i of set.all) keepIn(listsAt, AS_LISTED[i].id, [set, 0]); }
       }
       const out = [];
-      for (const [set, side] of listsAt.get(e.id) || []) if (!set.g || String(set.g) === game) { const kind = set.type === 32 && LIST_SAYS[set.says[0]] || LIST_KINDS[set.type][side]; for (const i of side ? set.all : [set.to]) if (!to1 || AS_LISTED[i] === to1) out.push([AS_LISTED[i], kind, side ? "content" : "kin", set.says[side]]); }
+      for (const [set, side] of listsAt.get(e.id) || []) if (!set.g || String(set.g) === game) { const kind = set.type === 32 && (side && set.says[0] === "is tagged with" ? "carry" : LIST_SAYS[set.says[0]]) || LIST_KINDS[set.type][side]; for (const i of side ? set.all : [set.to]) if (!to1 || AS_LISTED[i] === to1) out.push([AS_LISTED[i], kind, side ? "content" : "kin", set.says[side]]); }
       return out;
     }
     const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set([...LISTED, "theme", "ours", "cameWith", "base", "general", "works"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another

@@ -432,7 +432,8 @@ for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "u
   for (const e of entries.values()) if (e.cat !== "quote" && e.cat !== "prefix" && e.cat !== "suffix") hold(e.games, e.name);
   buildHand(); globalThis.window = {}; createRequire(import.meta.url)("../js/data.js");
   for (const l of (window.NOE_DATA + "\n" + await readFile(join(ROOT, "data", "data-additions.txt"), "utf8")).split(/\r?\n/)) if (/^(?:- )?[12b] /.test(l)) { const r = rowOf(l.replace(/^- /, "").trim(), /^[12b] \w+: .+ = /.test(l) ? "meta" : "", true); hold(r.game === "b" ? ["1", "2"] : [r.game], r.name); if (/^(?:- )?[12b] @/.test(l)) folk.add(low(r.name)); }      // one we left out on purpose stays out
-  for (const l of (await readFile(join(ROOT, "data", "other-names.txt"), "utf8")).split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
+  // An older name is the same thing; what a group also goes by isn't: a pirate is no reason to leave out the Pirate
+  for (const l of (await readFile(join(ROOT, "data", "other-names.txt"), "utf8")).split("# The groups of the graph")[0].split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
   const fact = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field = ?"), said = (p, ...f) => f.map(k => fact.get(p.id, k)?.value).filter(Boolean).join(" ");
   const KIND = { DivinationCard: "card", SoulCore: "socket", StackableCurrency: "currency", Omen: "currency", Microtransaction: "mtx", "Active Skill Gem": "skill", "Meta Skill Gem": "skill", "Support Skill Gem": "support", QuestItem: "mechitem", MapFragment: "mechitem", VaultKey: "mechitem", PinnacleKeyStackable: "mechitem", TowerAugmentation: "mechitem", BrequelFruit: "mechitem" };
   // Another picture for an item we have, the pieces of an armour set, and passives that only say a number goes up

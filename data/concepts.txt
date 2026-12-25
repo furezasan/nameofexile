@@ -80,7 +80,8 @@ Ghosts = ghost < Undead | ghost* spectre* phantom* phantasm* banshee* wraith* ap
 Undead | undead lich liches necromancer* necromanc* reanimat* | undead lich necromanc* | Lich Revenant Crypt Marrow Unrest Husk
 Vampires = vampire | vampire* vampiric bloodsucker*
 Treants = tree | treant* spriggan* sapling*
-Golems = stone | golem* gargoyle* colossus colossi
-Machines = machine < Engineering | automaton* cogwork*
+Golems = stone < Constructs | golem* gargoyle* colossus colossi
+Machines = machine < Engineering, Constructs | automaton* cogwork*
+Constructs | construct constructs automaton* | construct constructs automaton* | Construct Automaton Golem Sentinel Cog Gear Statue Colossus
 Demons = demon | demon demons demonic fiend fiends devil* imp imps
 Giants = giant | giant giants troll* ogre* goliath* cyclops titan titans behemoth*

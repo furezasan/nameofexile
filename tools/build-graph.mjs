@@ -584,6 +584,7 @@ for (const ev of EVENTS) {
 
 /* What its facts lead to, for every name; and for those that nothing is joined to, what their own words name (tools/fact-ties.mjs) */
 const FACT = 32, newly = new Set();      // joined to something only here
+let factsAgain;
 {
   const low = s => s.toLowerCase(), here = (x, g) => x.game === g || x.game === "b", at = new Map(), keep = n => { const k = low(n.name); if (!at.has(k)) at.set(k, []); at.get(k).push(n); }; nodes.forEach(keep);
   const lists = new Map(); for (const e of entries) if (!e.hidden && e.cat !== "quote") lists.set(low(e.name), [...(lists.get(low(e.name)) || []), e]);
@@ -607,6 +608,8 @@ const FACT = 32, newly = new Set();      // joined to something only here
   const NAMES = ["god", "boss", "league", "faction", "ailment", "stat", "mechanic", "unique", "currency", "skill", "keystone", "term", "place", "mechitem", "class"], named = g => nodes.filter(n => joined.has(n) && here(n, g) && NAMES.includes(n.cat)).sort((a, b) => NAMES.indexOf(b.cat) - NAMES.indexOf(a.cat)).flatMap(n => { const short = n.name.split(", ")[0], bare = short.replace(/^The /, ""); return WORD.test(short) ? [[n.name, n]].filter(([w]) => w !== short) : [[n.name, n], [short, n], ...(bare === short || / /.test(bare) || /^(?:Shaper|Elder|Maven)$/.test(bare) ? [[bare, n]] : [])]; });      // the Decay is someone, decay is not
   console.log("from a name's own words", loneTies({ lone: [...once.values()], get, tie: tie(ABOUT), tied, named }), "of", once.size);
   console.log("from facts", factTies({ get, tie: tie(FACT), tied }));
+  // Fire, Spell and Beast only have a page once the broad ideas are in
+  factsAgain = () => { const known = new Set([...at.values()].flat()); nodes.forEach(n => { if (!known.has(n)) keep(n); }); console.log("from facts, on the ideas", factTies({ get, tie: tie(FACT), tied, again: true })); };
 }
 
 /* The broad ideas (data/broad-ideas.txt): fire, luck, war. Those the lists have as a concept get a page as one, the others are on their ailment's, stat's or mechanic's page.
@@ -633,6 +636,7 @@ const CLOSE = 30, AGAINST = 31, ideaWords = new Map();
   }
   source = "game"; console.log("broad ideas", made, "on", ideaWords.size, "pages");
 }
+factsAgain();
 function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
 /* What nothing said anything about, looked up by hand (data/found-ties.txt). After the ideas, which many of these lead to */
@@ -724,8 +728,8 @@ const data = { words: words.filter(([i]) => i < first.length), places: places.fi
   const concepts = db.prepare("SELECT * FROM concept ORDER BY rowid").all().map(c => [c.name, JSON.parse(c.words), within.all(c.name).map(r => num(ids, r.called)).join(), c.far, c.creature || "", c.part_of ? c.part_of.split("|") : []]);
   // All the rest of what a page lists, such as the passives of the Skill Tree: many to one, so by the one: "one,game,kind,says:the many", each as how far it is on in the generator's own list
   const OTHERS = new Set([QUEST, KNOWN, RECIPE, ABOUT, STAT, FACT, CLOSE, AGAINST]), byCall = new Map(), sets = new Map(); entries.forEach((e, i) => { if (e.hidden || e.cat === "quote") return; for (const k of [e.cat + "|" + e.name.toLowerCase(), ...(isPerson(e) ? ["who|" + e.name.split(",")[0].toLowerCase()] : [])]) byCall.set(k, [...(byCall.get(k) || []), i]); });
-  const entryOf = (n, g) => { const l = n.as ? entries.map((e, i) => i).filter(i => entries[i].id === n.as) : [(n.was || n.cat) + "|" + n.name.toLowerCase(), n.cat === "term" ? "concept|" + n.name.toLowerCase() : n.cat === "stat" ? "mechanic|" + n.name.toLowerCase() : "", ...(isPerson(n) ? ["who|" + n.name.split(",")[0].toLowerCase()] : [])].map(k => byCall.get(k)).find(Boolean) || []; return l.find(i => entries[i].game === "b" || String(entries[i].game) === g); }, seenAs = new Map(), at1 = (n, g) => { const k = (id.get(n) ?? n.name) + "|" + g; if (!seenAs.has(k)) seenAs.set(k, entryOf(n, g)); return seenAs.get(k); };
-  for (const l of links) if (OTHERS.has(l.type)) {
+  const entryOf = (n, g) => { const l = n.as ? entries.map((e, i) => i).filter(i => entries[i].cat === "concept" && "concept:" + slugOf(entries[i].name) === n.as) : [(n.was || n.cat) + "|" + n.name.toLowerCase(), n.cat === "term" ? "concept|" + n.name.toLowerCase() : n.cat === "stat" ? "mechanic|" + n.name.toLowerCase() : "", ...(isPerson(n) ? ["who|" + n.name.split(",")[0].toLowerCase()] : [])].map(k => byCall.get(k)).find(Boolean) || []; return l.find(i => entries[i].game === "b" || String(entries[i].game) === g); }, seenAs = new Map(), at1 = (n, g) => { const k = (id.get(n) ?? n.name) + "|" + g; if (!seenAs.has(k)) seenAs.set(k, entryOf(n, g)); return seenAs.get(k); };
+  for (const l of links) if (OTHERS.has(l.type) || l.type === GENERAL && l.b.as) {      // what has to do with ghosts is for whoever picks Ghost
     const two = (l.game === "b" ? ["1", "2"] : [String(l.game)]).map(g => [g, at1(l.a, g), at1(l.b, g)]).filter(([, a, b]) => a !== undefined && b !== undefined && a !== b), same = two.length === 2 && two[0][1] === two[1][1] && two[0][2] === two[1][2];
     for (const [g, a, b] of same ? [["0", two[0][1], two[0][2]]] : two) { const k = [b, g, l.type, num(says, l.ab + "|" + l.ba)].join(); (sets.get(k) || sets.set(k, new Set()).get(k)).add(a); }
   }
@@ -810,8 +814,9 @@ const calledToo = [];
 {
   const KINDS = ["keystone", "skill", "support", "unique", "mechanic", "class", "stat"], shorts = new Map(), old = new Map((window.NOE_OLD_NAMES || "").split(";").filter(Boolean).map(r => r.split("="))), low = s => s.replace(/^The /, "").toLowerCase(), had = new Set(data.also.map(x => x[0]));
   for (const r of window.NOE_SHORTHAND.split(";")) { const [s, full] = r.replace("~", "").split("="); shorts.set(low(full), [...(shorts.get(low(full)) || []), s]); }
+  const saidFor = new Map(window.NOE_ALIASES.split(";").map(r => r.split("=")).map(([n, l]) => [low(n), l]));      // phantom for Ghosts (data/other-names.txt)
   const oldLow = new Map([...old].map(([n, l]) => [low(n), l])), first = new Map(); for (const n of shown) if (KINDS.includes(n.cat)) { const k = low(n.name), x = first.get(k); if (!x || KINDS.indexOf(n.cat) < KINDS.indexOf(x.cat)) first.set(k, n); }
-  shown.forEach((n, i) => { const k = low(n.name), s = first.get(k) === n && shorts.get(k), o = !["quest", "act", "league", "stat", "term", "writing"].includes(n.cat) && oldLow.get(k); if (n.cat === "meta" || n.cat === "habit") { const w = memes.get(n.name).said; if (w) calledToo.push([i, w, ""]); return; } if (s || o) calledToo.push([i, s ? [...new Set(s)].join(", ") : "", o ? o.replace(/\|/g, " / ") : ""]); });
+  shown.forEach((n, i) => { const k = low(n.name), s = first.get(k) === n && shorts.get(k), o = [!["quest", "act", "league", "stat", "term", "writing"].includes(n.cat) && oldLow.get(k), n.cat !== "mtx" && n.cat !== "writing" && saidFor.get(k)].filter(Boolean).join("|"); if (n.cat === "meta" || n.cat === "habit") { const w = memes.get(n.name).said; if (w) calledToo.push([i, w, ""]); return; } if (s || o) calledToo.push([i, s ? [...new Set(s)].join(", ") : "", o ? o.replace(/\|/g, " / ") : ""]); });
   data.called = calledToo.filter(x => x[0] < data.nodes.length);
   console.log({ shortForms: calledToo.filter(x => x[1]).length, oldNames: calledToo.filter(x => x[2]).length, both: calledToo.filter(x => had.has(x[0])).length });
 }
