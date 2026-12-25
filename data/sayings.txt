@@ -354,6 +354,59 @@ Intangibility: NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThro
 Heat: TheBarrelGlowsRed FeedItToTheFurnace | TooHotToHandle BlowOnIt | OverheatedAgain BlowOnItFirst
 Affinity: ThreeStormsOneHand FlameKnowsMyName | GoodChemistry JustClicked | GreatChemistry GetsAlongWithFire
 Precursors: OlderThanTheOldest BeforeTheVaal YouMustForgeIt TheForgeRemembers WhatTheyBuiltRemains LegacyOfTheFirst | AncientAliensDidIt ReadTheManual WhoBuiltThis | TowerStillUnderWarranty SkippedThePrecursorLore
+Rivers: TheRiverTakesAll WhereTheRiverEnds NoBridgeLeft | UpTheRiver | FordedTheRiver
+Lakes: BeneathTheStillWater TheLakeRemembers | JumpInTheLake | StillAtTheLake
+Boats: BurnTheBoats NoShipReturned | WrongBoat ThisIsNotABoat | StillNoBoatLeague
+Nets: TheNetClosesIn CaughtInTheMesh | NothingButNet | EmptyNetAgain
+Fish: TheDeepOnesBite | SomethingsFishy FishOutOfWater | NoFishOnlyBoots
+Sailing: SailPastTheEdge NoHarbourWaits TheLastVoyage | SeasickSailor | SailingWithoutAMap
+Piracy: NoKingAtSea MutinyAtMidnight ColoursOfBlack | WalkThePlank PoorlyMadePeg | MyLootIsBuried
+Smithing: BornOnTheAnvil WhereIronWeeps StruckWhileBurning | HammerTime | OneMoreWhetstone
+Hunting: TheHunterIsHunted RunLittlePrey NoQuarryEscapes | WrongQuarry | HuntingForUpgrades
+Mining: DugTooDeep TheMountainBites NoLightBelow | StrikeTheEarth | OutOfSulphiteAgain
+Cooking: TheFinalFeast SupperForTheDead | BurntTheSoup TooManyCooks | CookingWithIgnite
+Brewing: TheBitterCup LastOrders | HoldMyMead OneTooMany | DrunkOnFlasks
+Alchemy: LeadIntoGold DrinkAndBeChanged ThePriceOfGold | DontDrinkThat WhoShookTheVial | AlchAndGo
+Medicine: TheCureWasWorse NoRemedyForDeath | TwoPillsAndPray TheDoctorIsOut | FlaskIsMyDoctor
+Thievery: StolenFromTheGods TheVaultIsEmpty NoLockHoldsMe | FiveFingerDiscount | AlarmWasRaised
+Cartography: BeyondTheLastMap WhereTheMapEnds HereBeMonsters | HoldingItUpsideDown | OutOfMapsAgain
+Gemcutting: CutFromTheLight EveryFacetLies | ShinyRockHobby | NineteenQualityAgain
+Weaving: TheThreadIsCut WovenInShadow PullTheThread | LooseThread SewWhat | WebOfBadCrafts
+Music: TheSongBeforeTheEnd DirgeForTheLiving LastVerseIsBlood | TwoLeftLutes | WonderwallOnLute
+Theatre: TheCurtainFalls EveryMaskSlips NoOneLeftClapping | BreakALeg | WorstPlayEver
+Scholarship: TheLibraryBurned WrittenInTheirBlood ForbiddenFootnotes | OverdueBooks | ReadTheWikiTwice
+Law: TheVerdictIsDeath NoLawBeyondThis | ObjectionOverruled | TermsOfServiceBroken
+Prison: NoKeyForThisCell TheWardenNeverSleeps ChainsRemember | FreeMeInFive | StuckInAxiomPrison
+Burial: TooShallowAGrave BuriedStillBreathing NoNameOnTheStone | DigYourself | SixFeetOfLoot
+Witchcraft: SheWasNeverBurned CovenAtMidnight TheHexIsSpoken | BroomParkingOnly DoubleBubble | WitchDiffAgain
+Priesthood: PrayToNoOne TheAltarBleeds LastSermon | HolyHandwave | PrayToTheRng
+Royalty: TheThroneIsEmpty HeavyIsTheCrown NoHeirRemains | RoyalPain | KingOfTheScrubs
+Soldiery: HoldTheLastRampart NoOneRelievedUs TheyMarchedAndFell | LeftRightLeftLeft | FrontlineSpecHardcore
+Archery: TheArrowKnowsYou DarkenTheSky OneArrowLeft | MissedTheBarn | BowBuildNoArrows
+Engineering: TheEngineNeverStops BuiltToOutliveUs | SparePartsLeftOver | WorksOnMyBuild
+Astronomy: TheStarsWentOut UnderDeadStars NoMoonTonight | LostInSpace | StaringAtTheAtlas
+Gardening: EveryRoseDrewBlood TheGardenFeeds | MindTheRoses | HarvestWasBetter
+Dreaming: TheDreamerStirs DoNotWakeHim | FiveMoreMinutes | DreamingOfDivines
+Exploration: PastTheLastFire NoRoadGoesBack | AreWeThereYet | FullClearedTheAct
+Espionage: TrustNoWhisper TheMaskHasEars | NotASpy TotallyNormalExile | SpyingOnYourGear
+Masonry: TheStatueBlinked BuiltOnTheirBones | TookItForGranite | HitTheWall
+Squid: TheDeepHasArms | ThinkInInk | SquidGameplay
+Turtles: TheShellOutlasts | SlowAndUnsteady | TurtleBuildStillDied
+Sirens: SheSangThemUnder DrownedByASong | SwipedRight | SirenDiff
+Insects: TheSwarmRemembers | BugReport | ItsABugNotAFeature
+Birds: WhenRavensGather | BirdBrained | TornadoBirdSurvivor
+Big Cats: PrideBeforeTheKill | HereKittyKitty | CatStoleMyLoot
+Bulls: RedIsAllItSees | NoBull | BullRushedTheBoss
+Elephants: TheTuskersMarch | InTheRoom | NeverForgetsLoot
+Reptiles: ColdBloodWarmKill | SeeYouLater | LizardBrainBuild
+Frogs: TheToadKnows | HopToIt | FrogInTheMachine
+Worms: FeastForWorms | CanOfWorms | WormTookMyLoot
+Vampires: InviteMeIn TheThirstNeverEnds | FangsForNothing | LifeLeechEnjoyer
+Giants: WhereTitansFell | FeeFiFo | BigGuySmallLoot
+Constructs: TheMachineWokeFirst | SomeAssembly | ConstructivelyBad
+Rare Monsters: FourNamesOneDeath | WellDone | TooManyModifiers
+Atlas Memories: TheAtlasRemembers | ForgotMyMemory | MemoryNotFound
+Divination Cards: TheCardsFoldedFirst | PickACard | OneCardShortAgain
 Divinity: GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | HolierThanThou GodComplex | MildGodComplex HolierThanYourBuild
 Concentration: TheMindBreaksFirst NoThoughtLeftToYou | OrangeJuice LostMyTrain | ForgotWhatIWasDoing NeedsAQuietRoom
 Unravelling: TheSeamsOfTheWorld OneThreadUndoesAll | LooseThread PulledTheWrongOne | PulledALooseThread NeedsRestitching

@@ -123,6 +123,8 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
 :is(blockquote, .words, .facts) button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 :is(blockquote, .words, .facts) button:hover { color: var(--gold-bright); text-decoration-color: currentColor; }
 :is(blockquote, .words, .facts) button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+#facts a { color: var(--muted); text-underline-offset: 3px; }
+#facts a:hover, #facts a:focus-visible { color: var(--text); }
 
 /* from one name to another */
 .thread { position: absolute; inset: 0; overflow-y: auto; padding: 34px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; scrollbar-color: var(--line) transparent; }

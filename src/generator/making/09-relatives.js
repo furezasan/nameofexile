@@ -35,7 +35,7 @@
         listsAt = new Map(); for (const row of T.more.split(";")) { const [head, l] = row.split(":"), [to, g, type, say] = head.split(",").map(Number); let at = 0; const set = { to, g, type, says: T.says[say].split("|"), all: l.split(" ").map(d => (at += parseInt(d, 36))) }; keepIn(listsAt, AS_LISTED[to].id, [set, 1]); for (const i of set.all) keepIn(listsAt, AS_LISTED[i].id, [set, 0]); }
       }
       const out = [];
-      for (const [set, side] of listsAt.get(e.id) || []) if (!set.g || String(set.g) === game) { const kind = set.type === 32 && (side && set.says[0] === "is tagged with" ? "carry" : LIST_SAYS[set.says[0]]) || LIST_KINDS[set.type][side]; for (const i of side ? set.all : [set.to]) if (!to1 || AS_LISTED[i] === to1) out.push([AS_LISTED[i], kind, side ? "content" : "kin", set.says[side]]); }
+      for (const [set, side] of listsAt.get(e.id) || []) if (!set.g || String(set.g) === game) { const kind = set.type === 32 && (side && set.says[0] === "is tagged with" ? "carry" : LIST_SAYS[set.says[0]]) || LIST_KINDS[set.type][side]; for (const i of side ? set.all : [set.to]) if (to1 ? AS_LISTED[i] === to1 : AS_LISTED[i].cat !== "meta") out.push([AS_LISTED[i], kind, side ? "content" : "kin", set.says[side]]); }
       return out;
     }
     const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set([...LISTED, "theme", "ours", "cameWith", "base", "general", "works"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another
@@ -112,7 +112,8 @@
       for (let step = 0.5; step < FARTHEST; step += 0.5) for (let i = 0; i < rows.length; i++) { const b = rows[i]; if (b.d === step && best.get(b.x.id) === b && !HUBS.has(b.x.cat) && b.x.cat !== "quote") { if (!WAY_ENDS.has(b.kind)) reach(b); else if (idea && b.kind === "about" && b.way.length < 3) { reach(b); onFrom(b); } } }
       const heaps = new Map();
       for (const b of best.values()) if (b.x !== root && b.x.cat !== "class" && b.x.cat !== "expansion" && (root.cat === "league" || b.kind === "holds" || idea && b.kind === "about" || !own(b.x)) && !(b.x.cat === "league" && (b.kind !== "inIt" || b.way.length > 1))) keepIn(heaps, b.d + "|" + b.kind + "|" + (b.kind === "theme" ? "" : b.x.cat === "god" ? "boss" : b.x.cat), b);
-      const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (root.cat === "league" && l[0].kind !== "theme" && PERSON.has(l[0].x.cat) ? 4 : 1) / (l.length > 40 ? Math.log(l.length / 40) * (l[0].kind === "holds" ? 0.3 : 1) + 1 : 1) }));
+      // An idea is told by what is on its page before the ideas next to it: Beast by the beasts, not by Birds and Turtles
+      const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (root.cat === "league" && l[0].kind !== "theme" && PERSON.has(l[0].x.cat) ? 4 : 1) * (root.cat === "concept" && l[0].x.cat === "concept" ? 0.25 : 1) / (l.length > 40 ? Math.log(l.length / 40) * (l[0].kind === "holds" ? 0.3 : 1) + 1 : 1) }));
       // What is in a league itself is at least half of it, however much else it is tied to
       if (root.cat === "league") { const sum = f => out.reduce((n, h) => n + (f(h.l[0].d < 2) ? h.w : 0), 0), own = sum(x => x), far = sum(x => !x); if (own && far > own) for (const h of out) if (h.l[0].d >= 2) h.w *= own / far; }
       if (heapSeen.size > 60) heapSeen.clear();

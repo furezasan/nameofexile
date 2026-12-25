@@ -1012,6 +1012,59 @@ b Honour {war,oath}
 b Secret {night}
 b Knowledge {fate}
 b Machine {forge}
+b Rivers {sea}
+b Lakes {sea}
+b Boats {sea}
+b Nets {sea}
+b Fish {sea}
+b Sailing {sea}
+b Piracy {sea,wealth}
+b Smithing {forge}
+b Hunting {hunt}
+b Mining {physical,night}
+b Cooking {fire}
+b Brewing {fire,sea}
+b Alchemy {poison,fire}
+b Medicine {blood}
+b Thievery {night,wealth}
+b Cartography {fate}
+b Gemcutting {wealth}
+b Weaving {fate}
+b Music {spirit}
+b Theatre {madness}
+b Scholarship {time}
+b Law {holy,war}
+b Prison {night}
+b Burial {undead}
+b Witchcraft {chaos,night}
+b Priesthood {holy}
+b Royalty {royal}
+b Soldiery {war}
+b Archery {hunt}
+b Engineering {forge}
+b Astronomy {void}
+b Gardening {nature}
+b Dreaming {madness,night}
+b Exploration {fate}
+b Espionage {night}
+b Masonry {physical}
+b Squid {sea}
+b Turtles {sea}
+b Sirens {sea}
+b Insects {nature}
+b Birds {beast}
+b Big Cats {beast}
+b Bulls {beast}
+b Elephants {beast}
+b Reptiles {beast,poison}
+b Frogs {beast}
+b Worms {undead}
+b Vampires {blood,night}
+b Giants {physical}
+b Constructs {forge}
+b Rare Monsters {chaos}
+b Atlas Memories {time,void}
+b Divination Cards {fate}
 b Precursors {forge} | The people before all others
 b Speed
 b Damage
@@ -1412,6 +1465,34 @@ b @Wraeclast
 2 -The Trial -of Time | Act 2 quest
 2 -Follow Tavakai | Act 4 quest
 
+1 Brave New Worlds | Epilogue quest, Zana
+1 Chasing a Dream | Epilogue quest, Kirac
+1 Fertilising -the Genesis Tree | Breach quest
+1 Gifts for -the Genesis Tree | Breach quest
+1 Kingsmarch Disenchanting | Kingsmarch quest
+1 Kingsmarch Farming | Kingsmarch quest
+1 Kingsmarch Mapping | Kingsmarch quest
+1 Kingsmarch Shipping | Kingsmarch quest
+1 Kingsmarch Smelting | Kingsmarch quest
+1 Lost Voidstones | Epilogue quest
+1 Prisoner of Fate | Act 1 quest, until 3.17
+1 The Awakener of Worlds | Epilogue quest, Sirus
+1 The Immortal Syndicate | Act 9 quest, Jun
+1 The Maven's Game | Epilogue quest, The Maven
+1 Threads of the Originator | Epilogue quest, Eagon Caeserius
+1 Turning -the Tide | Endgame quest, Velka
+2 Abyssal Power | Endgame quest, Abyss
+2 Clearing -the Way | Interlude quest
+2 Doryani's Science | Endgame quest, Doryani
+2 Hilda's Hunting | Endgame quest, Hilda
+2 Howling Winds | Interlude quest, Hilda
+2 Jado's Spycraft | Endgame quest, Jado
+2 Legacy of the Maji | Endgame quest, Ritual
+2 Recruit -the Ezomytes | Interlude quest
+2 Recruit -the Maraketh | Interlude quest
+2 Recruit -the Vaal | Interlude quest
+2 Strange Reflection | Endgame quest, Delirium
+2 The Grand Expedition | Endgame quest, Expedition
 # mechanic
 2 The -First Edict | Of the Precursors
 2 The -Second Edict | Of the Precursors
@@ -2158,6 +2239,17 @@ b who: Crafter = Crafter, MirrorCrafter | Crafting
 b who: Price Fixer = PriceFixer | Market manipulation
 b who: Scammer = Scammer | Trade scam
 b who: Loot Goblin = LootGoblin | Loot, greedy
+b trait: Still Sane = StillSane, BarelySane | still sane exile, zana, strange voice, insanity, atlas
+b trait: Close Your Eyes = EyesClosed, BlindSlamming | close your eyes, exalt slam, slamming, crafting, gambling
+b bad: Two HP Regen = TwoHpRegen | 2 hp regen, 2 life regen, slam 2 hp regen, exalt slam, crafting, bad roll
+b who: Small Indie Company = IndieCompany, SmallIndieCompany | indie, developers, bugs, crash
+b thing: No Fun Allowed = NoFun, NoFunAllowed | nerfs, patch notes, fun
+b own: RNGesus = RNGesus | rnjesus, rngsus, rng gods, luck, prayer, drops
+b trait: Clived = Clived | closed beta, down, broken, server
+b bad: Orb of Refusing = OrbOfRefusing | orb of fusing, fusings, six link, 6l, links
+b thing: Path of Nerfs = PathOfNerfs | nerfs, patch notes, balance manifesto, 3.1
+1 doing: M-Posting = MPosting | the letter m, press m, legacy league, shop, monolith
+1 thing: Golden Door = GoldenDoors | golden key, izaro, labyrinth, lab
 b who: Whale = Whale, MTXWhale | Big spender, supporter packs
 b who: Noob = Noob, Newbie | New player, beginner
 b who: Veteran = Veteran | Old player, beta player
@@ -2835,6 +2927,59 @@ Intangibility: NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThro
 Heat: TheBarrelGlowsRed FeedItToTheFurnace | TooHotToHandle BlowOnIt | OverheatedAgain BlowOnItFirst
 Affinity: ThreeStormsOneHand FlameKnowsMyName | GoodChemistry JustClicked | GreatChemistry GetsAlongWithFire
 Precursors: OlderThanTheOldest BeforeTheVaal YouMustForgeIt TheForgeRemembers WhatTheyBuiltRemains LegacyOfTheFirst | AncientAliensDidIt ReadTheManual WhoBuiltThis | TowerStillUnderWarranty SkippedThePrecursorLore
+Rivers: TheRiverTakesAll WhereTheRiverEnds NoBridgeLeft | UpTheRiver | FordedTheRiver
+Lakes: BeneathTheStillWater TheLakeRemembers | JumpInTheLake | StillAtTheLake
+Boats: BurnTheBoats NoShipReturned | WrongBoat ThisIsNotABoat | StillNoBoatLeague
+Nets: TheNetClosesIn CaughtInTheMesh | NothingButNet | EmptyNetAgain
+Fish: TheDeepOnesBite | SomethingsFishy FishOutOfWater | NoFishOnlyBoots
+Sailing: SailPastTheEdge NoHarbourWaits TheLastVoyage | SeasickSailor | SailingWithoutAMap
+Piracy: NoKingAtSea MutinyAtMidnight ColoursOfBlack | WalkThePlank PoorlyMadePeg | MyLootIsBuried
+Smithing: BornOnTheAnvil WhereIronWeeps StruckWhileBurning | HammerTime | OneMoreWhetstone
+Hunting: TheHunterIsHunted RunLittlePrey NoQuarryEscapes | WrongQuarry | HuntingForUpgrades
+Mining: DugTooDeep TheMountainBites NoLightBelow | StrikeTheEarth | OutOfSulphiteAgain
+Cooking: TheFinalFeast SupperForTheDead | BurntTheSoup TooManyCooks | CookingWithIgnite
+Brewing: TheBitterCup LastOrders | HoldMyMead OneTooMany | DrunkOnFlasks
+Alchemy: LeadIntoGold DrinkAndBeChanged ThePriceOfGold | DontDrinkThat WhoShookTheVial | AlchAndGo
+Medicine: TheCureWasWorse NoRemedyForDeath | TwoPillsAndPray TheDoctorIsOut | FlaskIsMyDoctor
+Thievery: StolenFromTheGods TheVaultIsEmpty NoLockHoldsMe | FiveFingerDiscount | AlarmWasRaised
+Cartography: BeyondTheLastMap WhereTheMapEnds HereBeMonsters | HoldingItUpsideDown | OutOfMapsAgain
+Gemcutting: CutFromTheLight EveryFacetLies | ShinyRockHobby | NineteenQualityAgain
+Weaving: TheThreadIsCut WovenInShadow PullTheThread | LooseThread SewWhat | WebOfBadCrafts
+Music: TheSongBeforeTheEnd DirgeForTheLiving LastVerseIsBlood | TwoLeftLutes | WonderwallOnLute
+Theatre: TheCurtainFalls EveryMaskSlips NoOneLeftClapping | BreakALeg | WorstPlayEver
+Scholarship: TheLibraryBurned WrittenInTheirBlood ForbiddenFootnotes | OverdueBooks | ReadTheWikiTwice
+Law: TheVerdictIsDeath NoLawBeyondThis | ObjectionOverruled | TermsOfServiceBroken
+Prison: NoKeyForThisCell TheWardenNeverSleeps ChainsRemember | FreeMeInFive | StuckInAxiomPrison
+Burial: TooShallowAGrave BuriedStillBreathing NoNameOnTheStone | DigYourself | SixFeetOfLoot
+Witchcraft: SheWasNeverBurned CovenAtMidnight TheHexIsSpoken | BroomParkingOnly DoubleBubble | WitchDiffAgain
+Priesthood: PrayToNoOne TheAltarBleeds LastSermon | HolyHandwave | PrayToTheRng
+Royalty: TheThroneIsEmpty HeavyIsTheCrown NoHeirRemains | RoyalPain | KingOfTheScrubs
+Soldiery: HoldTheLastRampart NoOneRelievedUs TheyMarchedAndFell | LeftRightLeftLeft | FrontlineSpecHardcore
+Archery: TheArrowKnowsYou DarkenTheSky OneArrowLeft | MissedTheBarn | BowBuildNoArrows
+Engineering: TheEngineNeverStops BuiltToOutliveUs | SparePartsLeftOver | WorksOnMyBuild
+Astronomy: TheStarsWentOut UnderDeadStars NoMoonTonight | LostInSpace | StaringAtTheAtlas
+Gardening: EveryRoseDrewBlood TheGardenFeeds | MindTheRoses | HarvestWasBetter
+Dreaming: TheDreamerStirs DoNotWakeHim | FiveMoreMinutes | DreamingOfDivines
+Exploration: PastTheLastFire NoRoadGoesBack | AreWeThereYet | FullClearedTheAct
+Espionage: TrustNoWhisper TheMaskHasEars | NotASpy TotallyNormalExile | SpyingOnYourGear
+Masonry: TheStatueBlinked BuiltOnTheirBones | TookItForGranite | HitTheWall
+Squid: TheDeepHasArms | ThinkInInk | SquidGameplay
+Turtles: TheShellOutlasts | SlowAndUnsteady | TurtleBuildStillDied
+Sirens: SheSangThemUnder DrownedByASong | SwipedRight | SirenDiff
+Insects: TheSwarmRemembers | BugReport | ItsABugNotAFeature
+Birds: WhenRavensGather | BirdBrained | TornadoBirdSurvivor
+Big Cats: PrideBeforeTheKill | HereKittyKitty | CatStoleMyLoot
+Bulls: RedIsAllItSees | NoBull | BullRushedTheBoss
+Elephants: TheTuskersMarch | InTheRoom | NeverForgetsLoot
+Reptiles: ColdBloodWarmKill | SeeYouLater | LizardBrainBuild
+Frogs: TheToadKnows | HopToIt | FrogInTheMachine
+Worms: FeastForWorms | CanOfWorms | WormTookMyLoot
+Vampires: InviteMeIn TheThirstNeverEnds | FangsForNothing | LifeLeechEnjoyer
+Giants: WhereTitansFell | FeeFiFo | BigGuySmallLoot
+Constructs: TheMachineWokeFirst | SomeAssembly | ConstructivelyBad
+Rare Monsters: FourNamesOneDeath | WellDone | TooManyModifiers
+Atlas Memories: TheAtlasRemembers | ForgotMyMemory | MemoryNotFound
+Divination Cards: TheCardsFoldedFirst | PickACard | OneCardShortAgain
 Divinity: GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | HolierThanThou GodComplex | MildGodComplex HolierThanYourBuild
 Concentration: TheMindBreaksFirst NoThoughtLeftToYou | OrangeJuice LostMyTrain | ForgotWhatIWasDoing NeedsAQuietRoom
 Unravelling: TheSeamsOfTheWorld OneThreadUndoesAll | LooseThread PulledTheWrongOne | PulledALooseThread NeedsRestitching

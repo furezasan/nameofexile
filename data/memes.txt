@@ -4,6 +4,8 @@
 # "| beside:" is another of these that goes with it. Every story ("| means:") was confirmed by a player on 25 Dec 2026: don't look them up again. Those of Pog, Sadge, KEKW, Malding, Let Him Cook, Big W and Big L are from their Know Your Meme pages.
 # Where they were found: Holten Files, sportskeeda.com on the Holten farm; Boat League, gamerant.com on the 3.15 teaser; Fishing Secrets, poewiki.net Fishing; Boots, pathofexile.com forum 3637570; Tornado Bird, forum 3643729; Streamer Client, gamespot.com and gamesradar.com on the Ultimatum queue, April 2021.
 # Path of Temple: the fresh start is from the host's words in pathofexile.com forum 3902986; the extra slots from the developers and "biggest so far" from the host's post on X, 6 Jan 2026; about 40,000 from that thread and mmojugg.com (some say 48,000 or 50,000 later, not confirmed). No post by the developers about it was found.
+# Added 25 Dec 2026 from pathofexile.com forum threads, each story read there and then confirmed by a player like the others: Still Sane, 2013570 and 2007745; Close Your Eyes, Two HP Regen, Small Indie Company and No Fun Allowed, 3120211; Path of Nerfs, 2035872; Orb of Refusing and Clived, 957976; Golden Door, 2007745; M-Posting, 1832045; RNGesus, 456909 and its Know Your Meme page.
+# Who said "close your eyes" first was looked for and not found. That Small Indie Company began with other games is from a Blizzard forum thread, which names League of Legends (not confirmed).
 # Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
 
 [Meme | Path of Exile Players]
@@ -35,9 +37,22 @@ Path of Excel | means: The real endgame: spreadsheets of profit per hour.
 Slot Machine | about: Ritual | means: Rerolling the favours in Ritual once more, in case something big turns up.
 Streamer Client | about: Ultimatum | means: When Ultimatum launched in 2021, players waited hours to log in while streamers were let in first. The developers called it a mistake, but the joke stuck: streamers must play on a client of their own, with better drops.
 Fishing Secrets | about: Fishing Rod; Krillson, Master Fisherman | means: The developers keep hinting that you can fish. Nobody has ever shown it, and players say that anyone who tells the secret gets banned. | knowyourmeme: subcultures/path-of-exile
+Still Sane | said: Still Sane Exile | about: Zana, the Originator; Madness | means: Zana greets you with "Still sane, exile?" every single time. By the thousandth it is a fair question, and players ask it of each other.
+Close Your Eyes | about: Exalted Orb; Crafting; Gambling | beside: Two HP Regen | means: How to use an Exalted Orb: shut your eyes, slam and hope. Players throw the line back at the developers whenever crafting comes down to luck.
+Two HP Regen | said: Slam 2 HP Regen | about: Exalted Orb; Life Regeneration | beside: Close Your Eyes | means: What the item gets when you finally use that expensive Exalted Orb on it: two life regenerated per second.
+No Fun Allowed | beside: Path of Nerfs | means: What players read between the lines of the patch notes when a strong build gets nerfed.
+Path of Nerfs | about: War for the Atlas | beside: No Fun Allowed | means: The game by another name, whenever the patch notes hurt. The developers used it too: it was their own title for the list of nerfs in 3.1, in December 2017.
+Orb of Refusing | about: Orb of Fusing; Six Link; Socket | means: The Orb of Fusing, for anyone who has used hundreds and still has no six link. From the joke dictionary players wrote on the forum in 2014.
+Golden Door | about: Izaro; The Lord's Labyrinth; Golden Key | means: Where there is a golden key there must be a golden door. Izaro says so on every run of the Labyrinth, and players can recite it along.
+M-Posting | about: Legacy | means: Before Legacy league in 2017 players put a lone M everywhere. Some took it for a hint at the name of the next league, others for a reminder to press M, which opens the shop.
+Clived | beside: Small Indie Company | means: Broken, or down. In closed beta the servers went down just after a player had asked for it. It was planned, but the developers said it was that player's fault, and the name became the word for it.
 
 [Meme | Every Game With Loot]
-Loot Goblin | about: Loot; Loot Filter | means: Whoever stops for every drop, fight or no fight. Any game where monsters leave things behind has a few.
+Loot Goblin | about: Loot; Loot Filter; Greed | means: Whoever stops for every drop, fight or no fight. Any game where monsters leave things behind has a few.
+RNGesus | about: Luck; Gambling; Loot | means: The god of random drops: RNG and Jesus in one. Players pray for loot, and some leave a rare on the ground before each map as an offering. Gamers were already using the word by 2009. | knowyourmeme: rngesus
+
+[Meme | Other Online Games]
+Small Indie Company | beside: Clived | means: Said of a big studio whenever something breaks: be kind, they are only a small indie company. Players of other online games said it first.
 
 [Meme | Stream Chat]
 Le Toucan | means: A toucan drawn in text, with the words that it has arrived. It gets posted in global chat, and everyone answers with praise. It came from Twitch chat. | knowyourmeme: le-toucan

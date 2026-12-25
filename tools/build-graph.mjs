@@ -683,7 +683,13 @@ function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-
     const how = said(p.id, "drop_text"); if (said(p.id, "drop_enabled") === "false" || said(p.id, "is_drop_restricted") === "true" && !/\b(?:drops?|dropped|chests?|monsters?|boss(?:es)?|encounters?)\b/i.test(how)) continue;
     take(find(p.name, String(p.game), ["currency"]), "falls", "drops as", "includes the currency", String(p.game), "wiki");
   }
-  db.close(); source = "game"; console.log("loot", made);
+  // The second game's quests have their rewards in the text of the page only: "Level 5 Uncut Skill Gem, 200 Gold". The names in it, the longest first
+  const things = entries.filter(e => ["currency", "mechitem", "base", "socket", "support", "skill"].includes(e.cat) && e.game !== "1" && !e.hidden).sort((a, b) => b.name.length - a.name.length), handed = new Set();
+  for (const r of all("SELECT w.name, x.text FROM wiki_page w JOIN wiki_text x ON x.page = w.id WHERE w.kind = 'quest' AND w.game = 2 AND x.part IN ('Reward', 'Rewards') ORDER BY w.name")) {
+    let text = " " + r.text.replace(/\([^)]*(?:increased|Grants|applies)[^)]*\)/g, " ").replace(/(?:bringing|Recreate) the [^:]*?(?: to |:)/g, " ").replace(/\s+/g, " ") + " "; const quest = nodes.find(n => n.cat === "quest" && n.name === r.name && n.game !== "1");
+    for (const e of things) { const i = text.indexOf(e.name); if (i < 0 || /[A-Za-z]/.test(text[i - 1] + text[i + e.name.length])) continue; text = text.split(e.name).join(" "); const n = find(e.name, "2", [e.cat]); take(n, "given", "can be handed out as", "includes the reward", "2", "wiki"); source = "wiki"; const k = r.name + ": " + e.name; if (quest && !handed.has(k)) link(quest, n, ABOUT, "is repaid with", "is what you get for", "2"); handed.add(k); }
+  }
+  db.close(); source = "game"; console.log("loot", made, handed.size + " rewards in the second game's quests");
 }
 
 /* The passives next to each other on the tree. The generator has these from the tree itself */
@@ -750,6 +756,11 @@ const data = { words: words.filter(([i]) => i < first.length), places: places.fi
     const two = (l.game === "b" ? ["1", "2"] : [String(l.game)]).map(g => [g, at1(l.a, g), at1(l.b, g)]).filter(([, a, b]) => a !== undefined && b !== undefined && a !== b), same = two.length === 2 && two[0][1] === two[1][1] && two[0][2] === two[1][2];
     for (const [g, a, b] of same ? [["0", two[0][1], two[0][2]]] : two) { const k = [b, g, l.type, num(says, l.ab + "|" + l.ba)].join(); (sets.get(k) || sets.set(k, new Set()).get(k)).add(a); }
   }
+  // What a meme is on (data/memes.txt): Golden Door brings Izaro into a name, Izaro no meme (09-relatives.js)
+  for (const r of db.prepare("SELECT DISTINCT name, value FROM fact WHERE kind = 'meta' AND field = 'about'").all()) for (const g of ["1", "2"]) {
+    const a = entryOf({ cat: "meta", name: r.name }, g), b = nodes.filter(n => n.name === r.value && n.cat !== "meta").map(n => at1(n, g)).find(i => i !== undefined); if (a === undefined || b === undefined) continue;
+    const k = [b, g, ABOUT, num(says, "is a joke about|is joked about in")].join(); (sets.get(k) || sets.set(k, new Set()).get(k)).add(a);
+  }
   const more = [...sets].map(([k, l]) => { let was = 0; return k + ":" + [...l].sort((a, b) => a - b).map(i => { const d = i - was; was = i; return d.toString(36); }).join(" "); });
   console.log({ moreForNames: [...sets.values()].reduce((n, l) => n + l.size, 0) });
   db.close();
@@ -809,9 +820,9 @@ data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !==
 }
 // What is known of each name, from the fact table: a file of its own as well. values once, then for each page [game, or 0 for both, which fact, its values]
 {
-  const db = openDb(), SHOWN = ["sort", "origin", "means", "about", "beside", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
+  const db = openDb(), SHOWN = ["sort", "origin", "means", "dev", "about", "beside", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
   const num = v => { if (!valueAt.has(v)) valueAt.set(v, values.push(v) - 1); return valueAt.get(v); };
-  for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); if (r.field === "about" && !shown.some(n => n.name === r.value && n.cat !== "meta")) throw new Error(`memes.txt: no page is called ${r.value}`); }
+  for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); if (r.field === "about" && !shown.some(n => n.name === r.value && n.cat !== "meta")) throw new Error(`memes.txt: no page is called ${r.value}`); if (r.field === "dev" && !shown.some(n => n.name === r.name && n.cat === r.kind)) throw new Error(`dev-lore.txt: no page is called ${r.kind}: ${r.name}`); }
   db.close();
   shown.forEach((n, i) => {
     const l = byName.get((n.cat === "habit" ? "meta" : n.cat) + "|" + n.name), rows = []; if (!l) return;

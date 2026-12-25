@@ -43,6 +43,7 @@
     }
     const signsFor = (e, v) => (atlasIds.has(e.id) ? (atlasOf.get(v + "|" + e.id) || { signs: [] }).signs : e.cat === "unique" ? signsOf.get(v + "|" + e.name) || signsOf.get((v === "1" ? "2" : "1") + "|" + e.name) || [] : []);
     const PIECE_DULL = /^(?:The|Of|And|For|From|With|Replica|Greater|Lesser|Perfect|Deafening|Shrieking|Screaming|Wailing|Weeping|Muttering|Whispering|Support|Beyond|Under|Over|Into|One|Two|Three|His|Her|All|Core|Shot|General|Self)$/;
+    const SET_PHRASE = /^(?:Close Your Eyes|Orb of Refusing|Path of Nerfs)$/;      // jokes only as they are said: not YourPupil, SphereOfRefusing or RoadOfNerfs
     const single = w => w.replace(/([^su])s$/, "$1");
     // Mage and Blood for Mageblood, Head and Hunter for Headhunter: both halves have to be words of their own
     const known = w => synOf.has(w) || synAdj.has(w) || THEMES.themesOfWord(w).length > 0;
@@ -146,7 +147,7 @@
       const out = [], put = (kind, weight, m) => { if (m && (m.n.length || (m.a || []).length)) out.push({ kind, weight, n: [], a: [], who: [], hues: [], jokes: [], ...m }); };
       for (const s of signsFor(e, game)) put("sign", s === "legacies" ? 16 : 5, signWords.get(s) && { ...signWords.get(s), sign: s });      // eight things at once: its legacies say it best
       if (e.name === "Low Life") put("sign", 8, signWords.get("lowlife"));
-      else if (!NAMELESS.has(e.cat)) {
+      else if (!NAMELESS.has(e.cat) && !(isTerm(e.cat) && SET_PHRASE.test(e.name))) {
         const ps = piecesOf(e.name).filter(p => e.kind !== "Bloodline" || !/^(?:Blood|Line|Bloodline)$/i.test(p)), halves = ps.filter(p => !new RegExp("\\b" + p + "\\b").test(e.name));
         ps.forEach((p, i) => { const w = pieceWords(p); put("piece", i === ps.length - 1 || halves.length ? 4 : 3, { ...w, n: halves.includes(p) && !synAdj.has(p) ? w.n.concat(p, p) : w.n, at: i }); });
       }

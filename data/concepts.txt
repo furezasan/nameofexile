@@ -81,6 +81,9 @@ Undead | undead lich liches necromancer* necromanc* reanimat* | undead lich necr
 Vampires = vampire | vampire* vampiric bloodsucker*
 Treants = tree | treant* spriggan* sapling*
 Golems = stone < Constructs | golem* gargoyle* colossus colossi
+Heresy | heres* heretic* heretech blasphem* profan* sacrileg* | heres* heretic* blasphem* sacrileg* | Heretic Blasphemy Sacrilege Pyre Apostate Doubt
+Silence | silenc* silent mute muted hush* | silenc* silent hushed | Hush Whisper Stillness Mute
+Plague | plague* pestilen* contagi* epidemic* pox disease* | plague* pestilen* contagi* disease* | Pestilence Pox Contagion Fever Quarantine
 Precursors | precursor precursors | precursor precursors | Edict Forge Reactor Origin Beacon Leyline Monolith Tower Relic Ruin Machine
 Machines = machine < Engineering, Constructs | automaton* cogwork*
 Constructs | construct constructs automaton* | construct constructs automaton* | Construct Automaton Golem Sentinel Cog Gear Statue Colossus

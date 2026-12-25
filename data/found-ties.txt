@@ -1289,6 +1289,152 @@ boss 1 | Bestel; Silk; Maramoa; Tasuni; Vilenta | term:Gambling | takes your gol
 boss b | Faustus; Alva; Tujen; Ange | term:Gambling | takes your gold for | is run by | wiki
 boss 2 | Finn; Risu; The Hooded One; Sekhema Asala | term:Gambling | takes your gold for | is run by | wiki
 
+# --- Quests: who gives them, where they lead, who waits at the end, and what they give. From each quest's page on the wiki, the wiki's table of the Atlas's landmarks and the game's own quest lines (read 25 Dec 2026)
+# Nothing was found on Back in the Bottle, The Blind Beast and Pinned Down. Siege of Oriath (the interludes) is left out beside The Siege of Oriath (Act 5)
+quest 2 | Strange Reflection | league:Delirium | is the quest of | has the quest | wiki
+quest 2 | Strange Reflection | boss:Elder Madox | begins with | begins | wiki
+quest 2 | Strange Reflection | place:The Withered Hollow | leads to | is part of | wiki
+quest 2 | Strange Reflection | boss:Tangmazu, the Raven Trickster | ends with | is met in | wiki
+quest 2 | Strange Reflection | term:Mirror |  |  | game
+quest 2 | Legacy of the Maji | league:Ritual | is the quest of | has the quest | wiki
+quest 2 | Legacy of the Maji | boss:Aoife | begins with | begins | wiki
+quest 2 | Legacy of the Maji | place:Caer Tarth | leads to | is part of | wiki
+quest 2 | Legacy of the Maji | boss:The Bodach | ends with | is met in | wiki
+quest 2 | The Grand Expedition | league:Expedition | is the quest of | has the quest | wiki
+quest 2 | The Grand Expedition | boss:Farrow | begins with | begins | wiki
+quest 2 | The Grand Expedition | place:Ruins of Kingsmarch | leads to | is part of | wiki
+quest 2 | The Grand Expedition | boss:The Aberration | ends with | is met in | wiki
+quest 2 | The Grand Expedition | mechitem:Triskelion Flame | puts together again the | is made whole in | wiki
+quest 2 | Abyssal Power | league:Abyss | is the quest of | has the quest | wiki
+quest 2 | Abyssal Power | boss:Lurking Creature | begins with | begins | wiki
+quest 2 | Abyssal Power | place:The Well of Souls | leads to | is part of | wiki
+quest 2 | Fate of the Vaal | place:Vaal Ruins | leads to | is part of | wiki
+quest 2 | Fate of the Vaal | boss:Xipocado, Royal Architect; boss:Atziri, the Red Queen | ends with | is met in | wiki
+quest 2 | Doryani's Science | boss:Doryani | is the quest of | has the quest | wiki
+quest 2 | Doryani's Science | place:Corrupted Nexus | begins with | begins | wiki
+quest 2 | Hilda's Hunting | boss:Hilda | is the quest of | has the quest | wiki
+quest 2 | Hilda's Hunting | place:Hilda's Campsite | begins with | begins | wiki
+quest 2 | Hilda's Hunting | mechanic:Great Beast | hunts down every | is hunted in | wiki
+quest 2 | Jado's Spycraft | boss:Jado | is the quest of | has the quest | wiki
+quest 2 | Doryani's Science; Hilda's Hunting; Jado's Spycraft | mechanic:Atlas Tree | gives points for the | gets points from | wiki
+quest 2 | Clearing the Way | boss:Risu | is given by | gives out | wiki
+quest 2 | Clearing the Way | boss:Akthi, the Final Sting; boss:Anundr, the Sandworm | ends with | is met in | wiki
+quest 2 | Clearing the Way | place:The Khari Crossing; place:The Khari Bazaar | leads to | is part of | wiki
+quest 2 | Howling Winds | boss:Hilda | is given by | gives out | wiki
+quest 2 | Howling Winds | monster:The Abominable Yeti | ends with | is met in | wiki
+quest 2 | Howling Winds | place:The Glade | begins with | begins | wiki
+quest 2 | Recruit the Ezomytes; Recruit the Maraketh; Recruit the Vaal | boss:The Hooded One | begins with | begins | wiki
+quest 2 | Recruit the Ezomytes | place:Ezomyte; place:Ogham | leads to | is part of | wiki
+quest 2 | Recruit the Ezomytes | boss:Thane Wulfric; boss:Lady Elswyth | ends with | is met in | wiki
+quest 2 | Recruit the Maraketh | faction:Maraketh; place:The Khari Bazaar | leads to | is part of | wiki
+quest 2 | Recruit the Maraketh | boss:Azmadi | ends with | is met in | wiki
+quest 2 | Recruit the Vaal | place:Vaal; place:Mount Kriar | leads to | is part of | wiki
+quest 2 | Recruit the Vaal | boss:Zelina; boss:Zolin | ends with | is met in | wiki
+quest 1 | Brave New Worlds | boss:Zana, the Originator | is given by | gives out | wiki
+quest 1 | Chasing a Dream | boss:Kirac | is given by | gives out | wiki
+quest 1 | Chasing a Dream | boss:Baran, The Crusader | is the search for | is looked for in | wiki
+quest 1 | Fertilising the Genesis Tree; Gifts for the Genesis Tree | place:The Genesis Tree | feeds | is fed in | wiki
+quest 1 | Fertilising the Genesis Tree; Gifts for the Genesis Tree | boss:Ailith, First of the Keepers | is given by | gives out | wiki
+quest 1 | Fertilising the Genesis Tree; Gifts for the Genesis Tree | league:Breach | is the quest of | has the quest | wiki
+quest 1 | Fertilising the Genesis Tree | mechitem:Hiveblood | needs the | is needed for | wiki
+quest 1 | Kingsmarch Disenchanting; Kingsmarch Farming; Kingsmarch Mapping; Kingsmarch Shipping; Kingsmarch Smelting | place:Kingsmarch | helps build | is built up in | wiki
+quest 1 | Kingsmarch Disenchanting; Kingsmarch Farming; Kingsmarch Mapping; Kingsmarch Shipping; Kingsmarch Smelting | boss:Johan, the King's Hand | is paid for by | pays for | wiki
+quest 1 | Kingsmarch Disenchanting | boss:Rog | begins with | begins | wiki
+quest 1 | Kingsmarch Farming | boss:Sonja | begins with | begins | wiki
+quest 1 | Kingsmarch Farming | term:Gardening |  |  | wiki
+quest 1 | Kingsmarch Mapping | boss:Isla | begins with | begins | wiki
+quest 1 | Kingsmarch Shipping | boss:Tujen | begins with | begins | wiki
+quest 1 | Kingsmarch Shipping | mechanic:Shipping | is about | is taught in | wiki
+quest 1 | Kingsmarch Smelting | boss:Dannig | begins with | begins | wiki
+quest 1 | Kingsmarch Smelting | mechanic:Smelting | is about | is taught in | wiki
+quest 1 | Lost Voidstones | mechanic:Voidstone | brings back every | comes back through | wiki
+quest 1 | Lost Voidstones | boss:Kirac | is given by | gives out | wiki
+quest 1 | Prisoner of Fate | boss:Navali | sets free | is set free in | wiki
+quest 1 | Prisoner of Fate | boss:The Faun | ends with | is met in | wiki
+quest 1 | Prisoner of Fate | league:Prophecy | is the quest of | has the quest | wiki
+quest 1 | Prisoner of Fate | term:Fate; term:Prison |  |  | game
+quest 1 | The Awakener of Worlds | boss:Sirus, Awakener of Worlds | ends with | is met in | wiki
+quest 1 | The Awakener of Worlds | expansion:Conquerors of the Atlas | is the quest of | has the quest | wiki
+quest 1 | The Immortal Syndicate | boss:Jun | is given by | gives out | wiki
+quest 1 | The Immortal Syndicate | league:Betrayal | is the quest of | has the quest | wiki
+quest 1 | The Immortal Syndicate | faction:Immortal Syndicate | hunts the | is hunted in | wiki
+quest 1 | The Maven's Game | boss:The Maven | ends with | is met in | wiki
+quest 1 | The Maven's Game | mechitem:The Maven's Writ | needs the | is needed for | wiki
+quest 1 | The Maven's Game | place:Absence of Mercy and Empathy | leads to | is part of | wiki
+quest 1 | The Maven's Game | mechitem:Ceremonial Voidstone | unlocks the | is unlocked by | wiki
+quest 1 | Threads of the Originator | boss:Eagon Caeserius | begins with | begins | wiki
+quest 1 | Threads of the Originator | boss:Zana, the Originator | is the search for | is looked for in | wiki
+quest 1 | Threads of the Originator | mechitem:Originator Voidstone | unlocks the | is unlocked by | wiki
+quest 1 | Threads of the Originator | expansion:Secrets of the Atlas | is the quest of | has the quest | wiki
+quest 1 | Threads of the Originator | currency:Memory of Loneliness | leads to | is part of | wiki
+quest 1 | Turning the Tide | boss:Velka, the Tide Witch | ends with | is met in | wiki
+quest 1 | Turning the Tide | mechitem:Velka's Allflame | is about | is wanted in | wiki
+quest 1 | Turning the Tide | boss:Vesper; boss:Valerie, the Corsair | is helped along by | helps in | wiki
+quest 1 | Turning the Tide | league:Curse of the Allflame | is the quest of | has the quest | wiki
+quest 1 | The Lord's Labyrinth | boss:Izaro | ends with | is met in | wiki
+quest 1 | The Lord's Labyrinth | mechanic:Ascendancy Class | gives you your | comes from | wiki
+quest 1 | The Root of the Problem | mechitem:Maligaro's Spike; mechitem:Baleful Gem | needs the | is needed for | wiki
+quest 1 | The Root of the Problem | place:The Wetlands | leads to | is part of | wiki
+quest 1 | The Root of the Problem | boss:Helena | is given by | gives out | wiki
+quest 1 | The Root of the Problem | ailment:Poison |  |  | wiki
+quest 1 | Solar Eclipse | mechitem:Sun Orb | is about the | is wanted in | wiki
+quest 1 | Solar Eclipse | boss:Dawn, Harbinger of Solaris; god:Solaris, Eternal Sun; god:Lunaris, Eternal Moon | ends with | is met in | wiki
+quest 1 | Solar Eclipse | term:Sun |  |  | game
+quest 2 | The Mysterious Shade | boss:The Hooded One | brings back | is brought back in | wiki
+quest 2 | The Mysterious Shade | boss:Una | is helped along by | helps in | wiki
+quest 2 | The Mysterious Shade | place:The Grim Tangle | leads to | is part of | wiki
+quest 2 | The Mysterious Shade | mechitem:Count Lachlann's Ring | needs the | is needed for | wiki
+quest 2 | Blank Runes; Greater Blank Runes | mechitem:Blank Rune | is about the | is wanted in | ours
+quest 2 | Cracks in the Earth | boss:Mortimer | is given by | gives out | wiki
+quest 2 | Cracks in the Earth | league:Abyss; league:Rise of the Abyssal | is the quest of | has the quest | wiki
+quest 2 | Cracks in the Earth | term:Earth |  |  | game
+quest 2 | Ancient Beacons | place:Atziri's Temple | leads to | is part of | wiki
+quest 2 | Ancient Beacons | league:Fate of the Vaal | is the quest of | has the quest | wiki
+quest 2 | Grim Portents; Grave Tidings; Desert Omens; Ash and Bone; Savage Wilds; Blood Offerings; Blood in the Water; Tidal Omens | league:Ritual | is the quest of | has the quest | game
+quest 2 | Grim Portents; Desert Omens; Tidal Omens | term:Fate |  |  | ours
+quest 2 | Ash and Bone | term:Ash; term:Bone |  |  | game
+quest 2 | Blood Offerings | term:Blood; term:Martyrdom |  |  | ours
+quest 2 | Blood in the Water | term:Blood; term:Water |  |  | game
+quest 2 | Ancient Vows | mechitem:Sun Clan Relic; mechitem:Kabala Clan Relic | needs the | is needed for | wiki
+quest 2 | Ancient Vows | place:Valley of the Titans | leads to | is part of | wiki
+quest 2 | Ancient Vows | mechanic:Charm | gives a slot for a | gets a slot from | wiki
+quest 2 | The Well of Souls | place:The Well of Souls; place:Lightless Passage; place:Mastodon Badlands | leads to | is part of | wiki
+quest 2 | The Well of Souls | boss:Kulemak | ends with | is met in | wiki
+quest 2 | The Well of Souls | league:Abyss | is the quest of | has the quest | wiki
+quest 2 | Shrike Island; Land of the Kin; Whakapanu Island; Abandoned Prison | quest:The Search | is part of | leads to | wiki
+quest 2 | Shrike Island | boss:Scourge of the Skies | ends with | is met in | wiki
+quest 2 | Land of the Kin | boss:Krutog, Lord of Kin | ends with | is met in | wiki
+quest 2 | Land of the Kin | place:Isle of Kin; place:Volcanic Warrens | leads to | is part of | wiki
+quest 2 | Whakapanu Island | boss:Diamora, Song of Death | ends with | is met in | wiki
+quest 2 | Whakapanu Island | place:Singing Caverns | leads to | is part of | wiki
+quest 2 | Abandoned Prison | boss:The Prisoner | ends with | is met in | wiki
+quest 2 | Abandoned Prison | place:Solitary Confinement | leads to | is part of | wiki
+quest 2 | Abandoned Prison | term:Prison |  |  | game
+quest 2 | Hostile Takeover | boss:Ange | is given by | gives out | wiki
+quest 2 | Hostile Takeover | place:Shoreline Hideout | leads to | is part of | wiki
+quest 2 | The Siege of Oriath; Infiltrating Oriath | place:Oriath | leads to | is part of | game
+quest 2 | Prospero's Offer | boss:Prospero | is made by | makes | ours
+quest 2 | The Forgotten Prisoner | term:Prison |  |  | ours
+quest 2 | The Rat Eater | term:Rats |  |  | ours
+quest 2 | Siren Pearl | term:Sirens |  |  | ours
+quest 1 | Twisted Dreams | term:Dreaming |  |  | ours
+quest 1 | The Maven's Game | mechitem:Atlas Book of Skill | is repaid with a | is what you get for | wiki
+boss 1 | The Eater of Worlds; The Searing Exarch; The Elder; The Maven | mechitem:Atlas Book of Skill | is repaid with a | is what you get for | wiki
+boss 1 | The Elder | mechitem:Decayed Voidstone | unlocks the | is unlocked by | wiki
+quest 1 | Through Sacred Ground | mechitem:Book of Skill | is repaid with a | is what you get for | wiki
+quest 1 | No Love for Old Ghosts | mechanic:Respec | gives points for a | gets points from | wiki
+place 1 | The Maven's Crucible | mechanic:Atlas Tree | gives points for the | gets points from | wiki
+place 2 | The Matriarch Halls; The Patriarch Halls; Precursor Fortress; Precursor Tower | mechanic:Atlas Tree | gives points for the | gets points from | wiki
+boss 2 | Xesht, We That Are One | mechanic:Atlas Tree | gives points for the | gets points from | wiki
+boss 2 | Kabala, Constrictor Queen | mechitem:Book of Specialisation | leaves behind a | is left behind by | wiki
+place 2 | Wolvenhold | mechitem:Warden's Ledger | is where you find the | is found in | wiki
+monster 2 | The Crowbell; Mighty Silverfist | mechitem:Book of Specialisation | leaves behind a | is left behind by | wiki
+place 2 | Aggorat | mechanic:Skill Tree | gives points for the | gets points from | wiki
+place 2 | Aggorat | term:Martyrdom |  |  | wiki
+faction 1 | Brotherhood of Silence | term:Silence |  |  | game
+stat b | Physical Damage; Fire Damage; Cold Damage; Lightning Damage; Chaos Damage; Elemental Damage; Spell Damage; Attack Damage; Area Damage; Projectile Damage; Melee Damage; Minion Damage; Damage Multiplier | term:Damage | is a kind of | takes in | game
+stat b | Damage Reduction; Damage Taken | term:Defence |  |  | ours
+
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
 none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)
 none | habit: Stalling; Twink | A word for how somebody plays, not a thing of the game

@@ -50,15 +50,16 @@
     const LEAGUE_KIN = 0.65, HELD_KIN = 0.5;
     const WAY_ONLY = new Set(["class", "mtx", "meta", "build", "expansion"]);
     function byItsKin(opts) {
-      const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && (e.cat === "league" || (e.cat === "mechanic" || e.cat === "concept" || e.cat === "place" || e.cat === "quest") && opts.chips.length < 2)), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
-      const game = opts.game === "2" ? "2" : "1", near = e.cat === "league" ? 3 : e.cat === "concept" ? 3.5 : 2.5, heaps = heapsOf(e, game).filter(h => e.cat === "league" || (h.l[0].d < near || e.cat === "concept" && h.l[0].kind !== "theme" && h.l[0].kind !== "general") && h.l[0].x.cat !== "quote" && !WAY_ONLY.has(h.l[0].x.cat)); if (Math.random() > Math.min(e.cat === "league" ? LEAGUE_KIN : HELD_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 || e.cat === "concept" ? h.l.length * (e.cat === "league" ? 0.15 : e.cat === "concept" ? 0.06 : h.l[0].kind === "about" ? 0.08 : 0.025) : h.l[0].kind === "cameWith" ? Math.min(0.2, h.l.length * 0.02) : 0), 0))) return null;
+      const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && (e.cat === "league" || (e.cat === "mechanic" || e.cat === "concept" || e.cat === "place" || e.cat === "quest" || e.cat === "meta") && opts.chips.length < 2)), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
+      const game = opts.game === "2" ? "2" : "1", near = e.cat === "league" ? 3 : e.cat === "concept" ? 3.5 : 2.5, heaps = heapsOf(e, game).filter(h => e.cat === "league" || (h.l[0].d < near || e.cat === "concept" && h.l[0].kind !== "theme" && h.l[0].kind !== "general") && h.l[0].x.cat !== "quote" && !WAY_ONLY.has(h.l[0].x.cat)); if (Math.random() > Math.min(e.cat === "league" ? LEAGUE_KIN : HELD_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 || e.cat === "concept" ? h.l.length * (e.cat === "league" ? 0.15 : e.cat === "concept" ? 0.06 : h.l[0].kind === "about" ? (e.cat === "meta" ? 0.2 : 0.08) : 0.025) : h.l[0].kind === "cameWith" ? Math.min(0.2, h.l.length * 0.02) : 0), 0))) return null;
       for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps); if (r) return r; }
       return null;
     }
     function kinRoll(opts, e, heaps) {
       let at = Math.random() * heaps.reduce((n, h) => n + h.w, 0), i = 0; while (i < heaps.length - 1 && (at -= heaps[i].w) > 0) i++;
       const { x, kind, way } = pick(heaps[i].l), from = way.length > 1 && (kind === "story" || kind === "mention" || Math.random() < 0.4) ? way[way.length - 2] : null;      // somebody further off comes with the one they are tied to
-      const via = from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
+      // A meme stays in the name, beside what the joke is on: nobody would guess Golden Door from Izaro alone
+      const via = e.cat === "meta" ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, tells: e.id, via: way.map(y => y.id) } : null;
     }
     function generateOnce(opts) {

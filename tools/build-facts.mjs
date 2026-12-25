@@ -176,6 +176,15 @@ export function buildFacts() {
     }
     for (const n of names) if (n.kind === "meta") only(n, "sort", "Player Term", "players"); else if (n.kind === "build") { only(n, "sort", "Player Build", "players"); }
   }
+  // What the developers told on the forum (data/dev-lore.txt), with the post it is from. Some pages, a few gods', are only on the graph, so the kind is given and tools/build-graph.mjs checks that the page is there
+  {
+    let from = ""; for (const l of readFileSync(new URL("../data/dev-lore.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+      if (!l || l[0] === "#") continue; if (l[0] === "[") { from = l; if (!/^\[\d+ \| [A-Z][a-z]{2} \d{4}\]$/.test(l)) throw new Error("dev-lore.txt: " + l); continue; }
+      const [pages, sure, text] = l.split(" | "); if (!["firm", "hedged"].includes(sure) || !text || !from) throw new Error("dev-lore.txt: " + l);
+      if (sure === "hedged" && !/likely|possibly|perhaps|might|guess|believes|suggests|must be|left open/i.test(text)) throw new Error("dev-lore.txt: hedged, but the text doesn't say so: " + l);
+      for (const p of pages.split("; ")) { const [, only1, kind, name] = p.match(/^(1 )?(\w+): (.+)$/), its = names.filter(n => n.kind === kind && n.name === name); for (const n of (its.length ? its : ["1", "2"].map(game => ({ kind, name, game }))).filter(n => !only1 || n.game === "1")) fact(n, "dev", text + " " + from, sure === "firm" ? "dev" : "dev, hedged"); }
+    }
+  }
   // A version is what the plain one is
   const VERSION = /^(Synthesised|Foulborn|Runeforged|Runemastered|Corrupted|Replica) (.+)$/, factsAt = new Map(); for (const r of rows) { const k = [r.kind, r.name, r.game].join("|"); factsAt.set(k, [...(factsAt.get(k) || []), r]); }
   for (const n of names) { const m = VERSION.exec(n.name), l = m && factsAt.get([n.kind, m[2], n.game].join("|")); if (!l) continue; const own = new Set((factsAt.get([n.kind, n.name, n.game].join("|")) || []).map(r => r.field)); fact(n, "version", m[1]); for (const r of l) if (r.field !== "since" && !own.has(r.field)) fact(n, r.field, r.value, r.source); }

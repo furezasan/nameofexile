@@ -1,0 +1,71 @@
+# Lore told by the developers on pathofexile.com, not by the game: what their news posts and answers say of a page of the graph, in our own words. The page shows it as "Developers Say", with a link to the post.
+# [thread | when]
+# kind: Page; kind: Page | firm or hedged | what they say. The kind is the one the graph uses (boss, god, place, mechitem, mechanic, league, expansion), and term for a concept. A page that isn't there stops the build.
+# 1 in front: the page covers both games, but this is so in the first one only.
+# hedged: they said likely, possibly, or gave it as their own guess. Its text has to say so too: don't make it surer than it was. All were read in the post itself on 25 Dec 2026: don't look them up again.
+# A tie in data/lore-ties.tsv needs a line in the game. What is only here doesn't make one.
+
+[2859605 | May 2020]
+boss: The Elder | firm | The Elder falls after Kitava does, and before the Epilogue begins.
+
+[2912852 | Jul 2020]
+1 place: Wraeclast | firm | Every new character washes ashore at the same moment, Day Zero, and lives in a timeline of their own. The history before that day is the same for all of them.
+1 league: Breach; 1 league: Abyss | firm | Breach and Abyss took place on the same dates, each in a timeline of its own. That is why leagues seldom speak of one another.
+expansion: Conquerors of the Atlas | firm | It moved the start of the endgame to a second Day Zero. The Shaper and the Elder became history that every exile shares.
+
+[2991402 | Nov 2020]
+term: Time | firm | The Eternal Empire counted seven days: Solaro, Lunaro, Fiero, Glacio, Galvano, Kaso and Sacrato. Its year had thirteen moons: Verusi, Divini, Derivi, Phreci, Caspiri, Astrali, Eterni, Atziri, Vivici, Lurici, Sagari, Vitali and Azmeri. The harvest fell in Derivi, the snow in Astrali, new life in Vivici and the heat in Vitali.
+place: Highgate | hedged | Every virtue gem comes from the mines of Mount Veruso, under Highgate. The Beast lay beneath the same mountain, which suggests that the two are connected, but nobody can be certain.
+mechitem: Ankh of Eternity | hedged | More likely a gift from the 3,126 Vaal who survived the Fall to the Veruso line, perhaps to one of Tarcus' ancestors, than to Tarcus Veruso himself.
+boss: Vaal Oversoul | hedged | Only a construct, built to house a darkness. It is likely the same darkness that Alano Phrecia drove away, and the exile who breaks the seal in the Vaal Ruins lets it out.
+mechitem: Golden Hand; place: The Fellshrine Ruins | firm | The Good Man was Saint Corutino the Golden Hand, who lived in Phrecia Cathedral, now called Fellshrine.
+boss: Archbishop Geofri the Abashed | firm | Killed with Maligaro's Etcher at the foot of Saint Corutino's shrine, then raised as an undead guardian.
+
+[2996851 | Nov 2020]
+god: Innocence, God-Emperor of Eternity | firm | Innocence draws on Divinity, which comes from believers and their faith. Long ago anyone with enough followers could become a god, and what the followers believed then changed the god.
+mechanic: Corruption | firm | The opposite of Divinity. The Beast fed on faith, and Corruption is the waste it leaked: Divinity is ordered and focused, Corruption is chaotic and maddening.
+boss: The Beast | firm | Sin made it to feed on faith. With nothing left from their followers, the gods fell asleep, and while the Beast lived nobody could become one.
+god: Sin | hedged | Sin stayed human, likely because the Templar religion vilified him where it worshipped others.
+boss: High Templar Avarius | firm | High Templar for only a short time. He took over some time after Dominus died, and rose to prominence once Innocence woke and possessed him.
+boss: Dominus, High Templar | hedged | High Templar since Venarius disappeared, at a guess two or three decades. In the end he was so steeped in Corruption that he could not wield the Sign of Purity.
+boss: Piety, the Abomination | firm | Her spells came from virtue gems: Ball Lightning, Ice Shot with more projectiles, and a fire melee gem. Her blood minions and her own changes were an early form of Corruption.
+boss: Clarissa | hedged | She sold illegal gems and flasks in Oriath, and Vinia, later Piety, was one of her buyers. She was likely exiled as a loose end.
+boss: Hargan | hedged | Nobody is sure why he was exiled. One writer believes he never was, and left Oriath to go on watching over Clarissa.
+
+[2969605 | Oct 2020]
+boss: Riker Maloney | firm | He is also the Midnight Tinkerer, a client in Heist.
+boss: Vic Vox; boss: Vinny Vox; boss: Cardinal Sanctus Vox | hedged | The twins Vic and Vinny Vox are likely related to Cardinal Sanctus Vox, with at least a few generations between them.
+boss: Aisling | hedged | Aisling Laffrey is possibly related to Anton Laffrey, a client in Heist.
+
+[3031121 | Jan 2021]
+boss: The Decay | firm | The Elder was only sealed, never defeated, and the Decay behind it was not weakened at all.
+
+[3106179 | May 2021]
+1 boss: The Trialmaster | hedged | He speaks to the player, not to the character, which is why he remembers you on another one. His master, Chaos, is the first to know of the many timelines, and possibly the only one.
+
+[3159966 | Aug 2021]
+place: Kalguur | firm | Too far from the Beast to have virtue gems, so its gear has no sockets: it has Ward and runes. Its people had never heard of gods, and their priests are closer to spiritual engineers.
+
+[3209875 | Nov 2021]
+boss: The Last to Die; mechitem: Blood Crucible | hedged | The Blood Crucible works through a pact with Chaos. The Last to Die has been to other Wraeclasts, and that pact must be what lets her shift between them.
+
+[3245186 | Feb 2022]
+boss: The Tangle; boss: The Cleansing Fire | firm | The Tangle and the Cleansing Fire cannot clash without tearing the cosmos apart, so their Struggle is settled by duels between mortal champions.
+boss: The Maven | firm | In the Struggle over the Atlas the exile is her champion. Without her we would have no claim to it, and without us she would lose it to older powers.
+
+[3433971 | Sep 2023]
+boss: Akoya | firm | Not Akayo, the man Kaom kills in the comics: Kaom beheaded both. Akoya is the Chainbreaker of the Timeless Jewel.
+god: Hinekora | hedged | She might not see that her reasons for the Halls of the Dead don't sound wholly selfless. Sartre's play No Exit was an inspiration.
+
+[3465031 | Dec 2023]
+place: The Viridian Wildwood | firm | The Azmeri made it. Its wisps share the colours of Harvest's lifeforce.
+
+[3566234 | Aug 2024]
+place: Kingsmarch | firm | It still stands twenty years later, in Path of Exile 2.
+
+[3805704 | Jul 2025]
+boss: Incarnation of Neglect; boss: Incarnation of Fear; boss: Incarnation of Dread | firm | One of three made from Zana's childhood memories of her father.
+boss: Zana, the Originator | hedged | Whether Zana is the Originator was left open on purpose.
+
+[416452 | Jun 2013]
+boss: Lazhwar; place: The Eternal Laboratory | firm | Archbishop Lazhwar made miniature worlds to rule as a god, and Voll's courts burned him. Malachai built the Eternal Laboratory from his designs. This is where maps come from.

@@ -48,6 +48,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
 | `tools/fetch-creatures.mjs` | Looks up creatures the game files leave without a type, each once, for `tools/build-facts.mjs` |
 | `data/memes.txt` | Which of the players' own words are memes, and where they come from |
+| `data/dev-lore.txt` | Lore the developers told on the forum and not in the game, each with its post and whether they were sure |
 | `data/traits.txt`, `data/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `data/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `data/lore-ties.tsv`, `data/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
