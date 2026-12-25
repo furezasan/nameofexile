@@ -11,7 +11,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTree2 } from "./ggg-tree.mjs";
-import { parseLuaTable } from "./lua-table.mjs";
+import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { createRequire } from "node:module";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), RAW = join(ROOT, "tools", "raw"), OUT = join(ROOT, "js", "data.game.js");
@@ -45,7 +45,7 @@ const traits = new Map(), worn = new Map(), into = (m, k, v) => { if (!m.has(k))
 const seen = new Map();
 const give = (c, g, name, lines) => { if (!has(c, g, name)) return; const k = c + "|" + g + "|" + name; seen.set(k, [...new Set((seen.get(k) || "") + traitsOf(lines.map(plain)))].join("")); };
 
-/* What makes a unique famous, most telling first. The words for each are NOE_SIGN_WORDS in js/data.js */
+/* What makes a unique famous, most telling first. The words for each are in tools/traits.txt */
 const SIGNS = {
   steal: /gain its modifiers/i, flaskup: /flask effects? cannot be removed|constantly apply their flask effects|flasks? (?:applied|do not|gain|you use)|during (?:any )?flask effect/i, legacies: /\blegacy of (?:sapphire|ruby|topaz)/i, charmup: /charms? (?:have|gain|use no)|random charm|per charm/i, mirror: /mirrored|reflected as|copy of|reflects opposite/i, sockets: /has no sockets|(?:abyssal|additional|white) sockets?/i,
   onelife: /(?:maximum )?life is 1\b|you have no life regen|lose \S+% of (?:maximum )?life|removes? (?:all|\S+%) of/i, lowlife: /on low life/i, cull: /culling strike|decapitat/i, sacrifice: /sacrifice/i, rare: /(?:kill|killed|against|near) an? rare|rare (?:or unique )?(?:enem|monster)/i, trigger: /\btrigger/i,
@@ -56,11 +56,6 @@ const SIGNS = {
 // The PoE2 Mageblood only names its mods. What each does: poe2db.tw/us/Mageblood
 const LEGACIES = { Amethyst: "Chaos Resistance", Basalt: "increased Armour", Bismuth: "all Elemental Resistances", Diamond: "Critical Hit Chance", Gold: "Rarity of Items found", Granite: "to Armour", Jade: "to Evasion Rating", Quicksilver: "Movement Speed",
   Ruby: "to Fire Resistance", Sapphire: "to Cold Resistance", Silver: "Attack Speed and Cast Speed", Stibnite: "increased Evasion Rating", Sulphur: "increased Damage", Topaz: "to Lightning Resistance" };
-// A mod only older versions of the item had ({version:1} of 3, or a variant called "Pre 3.11.0") says nothing about it today
-const nowOnly = lines => {
-  const versions = lines.filter(l => /^Version:/.test(l)).length, variants = lines.filter(l => /^Variant:/.test(l)).map(l => l.slice(8).trim());
-  return lines.filter(l => { const v = /\{version:([\d,]+)\}/.exec(l), w = /\{variant:([\d,]+)\}/.exec(l); return !(v && versions && !v[1].split(",").includes(String(versions))) && !(w && w[1].split(",").every(i => /^Pre /.test(variants[i - 1] || ""))); });
-};
 const says = new Map(), sayOf = (g, n) => { const k = g + " " + n; if (!says.has(k)) says.set(k, { words: new Set(), skills: new Set() }); return says.get(k); };
 const skillIn = g => [...(known.get("skill|" + g) || [])].map(n => [n, / /.test(n) ? { test: s => s.includes(n) } : new RegExp("(?:Level (?:\\S+ )?|Triggers? |Grants? |Skill |Casts? |Socketed )" + n + "\\b(?! (?:Resist|Damage|Rating))")]), skillsOf = { 1: skillIn("1"), 2: skillIn("2") };
 const both = n => has("unique", "1", n) && has("unique", "2", n);
@@ -188,8 +183,8 @@ if (existsSync(join(RAW, "pob1-spectres.lua"))) for (const row of (await read("p
   const hit = BODY_TAGS.find(([, t]) => (typeof t === "string" ? tags.includes('"' + t + '"') : t.test(family)));
   if (hit) { bodied.add(name); if (!bodies.has(hit[0])) bodies.set(hit[0], []); bodies.get(hit[0]).push(name); }
 }
-/* Atlas passives, tagged by their mods the way uniques are: what they are about, most telling first. What each ties to is NOE_ATLAS_TIES in js/data.js, its words
-   are in NOE_SIGN_WORDS. One that says nothing takes what the small passives of its own wheel are about. */
+/* Atlas passives, tagged by their mods the way uniques are: what they are about, most telling first. What each ties to is in tools/atlas-topics.txt, its words
+   are in tools/traits.txt. One that says nothing takes what the small passives of its own wheel are about. */
 const ATLAS_SIGNS = {
   abyss: /\babyss/i, syndicate: /syndicate|betrayal|interrogat|\bbargain/i, menagerie: /\beinhar|bestiary|(?:red|yellow) beast|\bbeasts?\b/i, blight: /\bblight/i, breach: /\bbreach|hiveblood|wombgift|ailith/i, delirium: /delirium|mirror of delirium|simulacrum/i, sulphite: /sulphite|\bniko|azurite/i,
   essence: /imprisoned monster|\bessence/i, expedition: /expedition|\bremnants?\b|logbook|runic monster|explosive/i, harbinger: /harbinger/i, harvest: /harvest|sacred (?:flora|fauna)|lifeforce/i, heist: /smuggler|heist|rogue's marker/i, incursion: /incursion|\balva\b|atzoatl/i, labyrinth: /labyrinth|lord's|trial of ascend/i,

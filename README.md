@@ -35,6 +35,8 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/data.js` | Words written by hand: items, bosses, leagues, player terms. The format is explained at the top |
 | `js/themes.js` | Themes, related words and creatures |
 | `tools/stand-ins.txt`, `tools/short-forms.txt`, `tools/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
+| `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
+| `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
 | `tools/read-wiki.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, and join names by the facts in them |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |

@@ -6,12 +6,12 @@
 // Output lines use the js/data.js format:  <game> <name> [classes] {themes} | stat text
 // Usage: node tools/build-data.mjs
 import { readFile, writeFile, readdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { readTree2 } from "./ggg-tree.mjs";
-import { parseLuaTable } from "./lua-table.mjs";
+import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { writings } from "./writings.mjs";
 import { lineOf, openDb, put, rowOf } from "./db.mjs";
 import { buildWords } from "./build-words.mjs";
@@ -94,7 +94,17 @@ function markWords(kind, name) {
 }
 
 const entries = new Map(); // cat|lowername -> entry
-function addEffects(e, effects) {
+// What its text says it is about, by the page on the graph: tools/ideas.txt. A plain stat on a unique says nothing, nor does a weapon in a long list of those a skill works with, nor what a support can't support, nor which slot a rune goes in
+const ABOUT = readFileSync(new URL("ideas.txt", import.meta.url), "utf8").split(/\r?\n/).filter(l => l && l[0] !== "#").map(l => { const [, page, says] = /^\+?([^=]+?) = [^|]*\| (.+)$/.exec(l); return [page, new RegExp("\\b(?:" + says + ")\\b", "i")]; });
+const WEAPONS = new Set(["Bow", "Sword", "Axe", "Mace", "Staff", "Quarterstaff", "Wand", "Dagger", "Claw", "Spear", "Crossbow"]), PLAIN_STAT = /^[-+(\d][^.]*(?:to (?:maximum |total )?mana(?: per \w+| regeneration.*)?|mana regeneration rate|(?:maximum|reduced|increased) mana|mana (?:per|gained|on)[^.]*|critical (?:strike|hit)[^.]*|critical damage bonus[^.]*|chance to block[^.]*|block chance|stun[^.]*|(?:life|mana) (?:as )?leech[^.]*|leeched as (?:life|mana)|chance to (?:ignite|freeze|shock|poison|bleed|blind)[^.]*|with (?:bows|swords|axes|maces|staves|wands|daggers|claws))$/i;
+function aboutOf(kind, text) {
+  const t = kind === "unique" || kind === "socket" ? text.split(kind === "socket" ? /\. |: |<br ?\/?>|\n|(?<=[a-z]) (?=(?:[A-Z][a-z]+(?:,? | or )?)+: )/ : ". ").filter(l => !PLAIN_STAT.test(l.trim())).join(". ") : kind === "support" || kind === "skill" ? text.split(/(?<=\.)\s/).filter(t => !/\b(?:cannot|can't|won't|does not|do not)\b/i.test(t)).join(" ").replace(/\btrigger\b(?=[a-z_ ]*$)/g, "") : text, l = ABOUT.filter(([, re]) => re.test(t)).map(([p]) => p), arms = l.filter(p => WEAPONS.has(p));
+  return arms.length > 2 || kind === "socket" ? l.filter(p => !WEAPONS.has(p)) : l;
+}
+// today: a unique's mods without those only its older versions had
+function addEffects(e, effects, game, source = "game", today = effects) {
+  if (game && today && source === "game") (e.texted ||= new Set()).add(game);
+  if (game) for (const [, text] of today || []) for (const p of aboutOf(e.cat, text)) { const k = game + "|" + p; e.about ||= new Map(); if (e.about.get(k) !== "game") e.about.set(k, source); }
   for (const [weight, text] of effects || []) conceptsOfText(text).forEach(c => e.links.set(c, Math.max(e.links.get(c) || 0, weight)));
 }
 function add(kind, game, rawName, extra = {}) {
@@ -109,7 +119,7 @@ function add(kind, game, rawName, extra = {}) {
   (extra.themes || []).forEach(t => e.themes.add(t));
   // Concepts: what it does, by its name (counts most), tags and effect text
   conceptsOfText(kind === "mechanic" ? name.replace(/ Bloodline$/, "") : name).forEach(c => e.links.set(c, 3));
-  addEffects(e, extra.effects);
+  addEffects(e, extra.effects, Number(game), extra.source);
   // Stat text: keep up to three distinct parts across sources and tiers.
   for (const part of String(extra.desc || "").split(/\s*[·,]\s*/)) {
     const p = part.trim();
@@ -168,8 +178,8 @@ if (has("effects")) for (const file of (await readdir(join(RAW, "effects"))).sor
     for (const [, block] of text.matchAll(/\[\[\n([\s\S]*?)\]\]/g)) {
       const [name, base, ...rest] = block.split("\n").map(l => l.trim()).filter(Boolean);
       const src = rest.filter(l => /^Source:/.test(l)).join(" ");
-      const stats = rest.filter(l => !/^(Variant|League|Source|Requires|Implicits|LevelReq|Selected|Has Alt|Allow Duplicate|Version|Upgrade|Sockets|Item Level|Quality|Crafted|Limited|Radius)\b/i.test(l)).map(plainEffect);
-      effectsOf.push(["unique", name, { game, effects: [[2, part + " " + plainEffect(base || "")], [1, stats.join(". ")]] }]);
+      const HEAD = /^(Variant|League|Source|Requires|Implicits|LevelReq|Selected|Has Alt|Allow Duplicate|Version|Upgrade|Sockets|Item Level|Quality|Crafted|Limited|Radius)\b/i, statsOf = l => l.filter(l => !HEAD.test(l)).map(plainEffect), stats = statsOf(rest);
+      effectsOf.push(["unique", name, { game, today: [[1, statsOf(nowOnly(rest)).join(". ")]], effects: [[2, part + " " + plainEffect(base || "")], [1, stats.join(". ")]] }]);
       if (/Drops? (?:only )?from unique/i.test(src)) for (const [, who] of src.matchAll(/unique\{([^}]+)\}/g)) {
         for (const all of [drops, dropsIn[g]]) {
           const list = all[who.replace(/ \(.*\)$/, "")] ||= [];
@@ -182,7 +192,7 @@ if (has("effects")) for (const file of (await readdir(join(RAW, "effects"))).sor
       const name = (/\n\tname = "([^"]+)"/.exec(block) || [])[1], says = (/\n\tdescription = "((?:[^"\\]|\\.)*)"/.exec(block) || [])[1];
       if (!name || !says || /\n\thidden = true/.test(block)) continue;
       // The opening sentences say what it does; later ones are small print
-      effectsOf.push([part.startsWith("sup") ? "support" : "skill", name.replace(/ Support$/, ""), { effects: [[2, says.split(/(?<=\.)\s/).slice(0, 2).join(" ")]] }]);
+      effectsOf.push([part.startsWith("sup") ? "support" : "skill", name.replace(/ Support$/, ""), { game, effects: [[2, says.split(/(?<=\.)\s/).slice(0, 2).join(" ")]] }]);
     }
   }
 }
@@ -421,17 +431,17 @@ for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "u
     const name = plain(p.name).trim(), first = name.split(", ")[0]; if (had[p.game].has(low(name)) || name.includes(", ") && had[p.game].has(low(first)) || !SAFE.test(name) || /^(?:Lesser|Greater|Perfect) /.test(name) && had[p.game].has(low(name.replace(/^\w+ /, ""))) || /\b(?:DNT|UNUSED|Hideout|Test)\b/i.test(name)) continue;
     const rarity = said(p, "rarity_id"), kind = p.kind === "item" ? KIND[p.sort] || (rarity === "unique" ? "unique" : NOT_WORN.test(p.sort || "") ? null : "base") : p.kind === "monster" ? (/unique/i.test(p.sort || "") || /,/.test(name) ? "boss" : "monster") : { npc: "boss", passive: atlas.get(p.id) ? "mechanic" : "notable", quest: "quest", area: "place" }[p.kind];
     if (!kind || NOT_A_NAME[kind]?.test(name) || kind === "boss" && had[3 - p.game].has(low(name))) continue;      // somebody of the other game is one of ours already
-    const text = said(p, "stat_text", "gem_description", "description", "augment_stat_text"); add(kind, p.game, name, { themes: themesOfText(name), effects: text ? [[1, text]] : undefined, desc: kind === "mechanic" ? "Atlas passive" : kind === "base" ? p.sort.replace(/([a-z])([A-Z])/g, "$1 $2") : "" });
+    const text = said(p, "stat_text", "gem_description", "description", "augment_stat_text"); add(kind, p.game, name, { themes: themesOfText(name), effects: text ? [[1, text]] : undefined, source: "wiki", desc: kind === "mechanic" ? "Atlas passive" : kind === "base" ? p.sort.replace(/([a-z])([A-Z])/g, "$1 $2") : "" });
     hold([p.game], name); (kinds[kind] ||= []).push(name);
   }
   db.close(); console.log("only in the wikis", Object.fromEntries(Object.entries(kinds).map(([k, l]) => [k, l.length]))); if (process.argv.includes("--wiki")) for (const [k, l] of Object.entries(kinds)) console.log(k + ": " + l.join("; "));
 }
 
 /* ---------- write ---------- */
-for (const [kind, name, { effects, game }] of effectsOf) {
+for (const [kind, name, { effects, game, today }] of effectsOf) {
   const e = entries.get(kind + "|" + plain(decode(name)).trim().toLowerCase());
-  if (e) addEffects(e, effects);
-  if (e && game) for (const [, text] of effects) for (const c of conceptsOfText(text)) ((e.by ||= {})[game] ||= new Set()).add(c);
+  if (e) addEffects(e, effects, game, "game", today);
+  if (e && kind === "unique") for (const [, text] of effects) for (const c of conceptsOfText(text)) ((e.by ||= {})[game] ||= new Set()).add(c);
 }
 // A unique in both games keeps what only one of them does to that game: Mageblood is about flasks in PoE1 only
 const MINOR = { "Mageblood flask": 1 };      // PoE2's has a line on flask recovery, but its legacies are what it is about
@@ -492,6 +502,18 @@ const db = openDb("data");
   const rows = [...ordered].flatMap(([cat, s]) => s.lines.filter(Boolean).concat(s.extra).map(l => rowOf(l, cat, false))); let cat = "";
   for (const l of window.NOE_DATA.split(/\r?\n/)) if (l.startsWith("# ")) cat = l.slice(2).trim(); else if (/^[12b] /.test(l)) rows.push(rowOf(l.trim(), cat, true));
   put(db, "name", rows);
+  // What each name is about. The game's own text is canon; a wiki's counts for a name the game files gave us no text for
+  const about = new Map(), texted = new Set(), low = s => plain(decode(s)).trim().toLowerCase(), tell = (kind, name, game, page, source) => { const k = [kind, name, game, page].join("|"); if (!about.has(k)) about.set(k, { kind, name, game, page, source }); };
+  for (const e of entries.values()) for (const [k, source] of e.about || []) { tell(e.cat, e.name, +k[0], k.slice(2), source); texted.add(k[0] + "|" + e.cat + "|" + low(e.name)); }
+  for (const e of entries.values()) if (e.texted) for (const g of e.texted) texted.add(g + "|" + e.cat + "|" + low(e.name));
+  const listed = new Map(); for (const r of db.prepare("SELECT kind, name, game FROM name WHERE kind IN ('unique', 'skill', 'support', 'notable', 'keystone', 'currency', 'socket', 'mechitem', 'base')").all()) for (const g of r.game === "b" ? [1, 2] : [+r.game]) listed.set(g + "|" + r.kind + "|" + low(r.name), r);
+  for (const [kind, name, { effects, game, today = effects }] of effectsOf) { const k = game + "|" + kind + "|" + low(name), r = listed.get(k); if (!r || entries.has(kind + "|" + low(name))) continue; texted.add(k); for (const [, text] of today) for (const page of aboutOf(kind, text)) tell(kind, r.name, game, page, "game"); }
+  const fields = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field IN ('stat_text', 'gem_description', 'augment_stat_text')");
+  for (const p of db.prepare("SELECT id, game, name FROM wiki_page WHERE gone = 0 AND kind IN ('item', 'passive') ORDER BY id").all()) for (const kind of ["unique", "skill", "support", "notable", "keystone", "currency", "socket", "mechitem", "base"]) {
+    const k = p.game + "|" + kind + "|" + low(p.name), r = listed.get(k); if (!r || texted.has(k)) continue;
+    for (const { value } of fields.all(p.id)) for (const page of aboutOf(kind, value)) tell(kind, r.name, p.game, page, "wiki");
+  }
+  put(db, "about", [...about.values()]); console.log("about", Object.fromEntries(["game", "wiki"].map(s => [s, [...about.values()].filter(r => r.source === s).length])));
 }
 // Old names and other names the wikis lead on from, for the search box: Advanced War Spear is Swift Spear now. Not a word that is only a form of another (Burning, for Ignite)
 const otherNames = new Map();

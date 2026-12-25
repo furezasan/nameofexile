@@ -15,6 +15,8 @@ const TABLES = {
   data: `
     -- Every name in the lists. raw is the name with its marks (@Kaom, -The); by_hand 1 for js/data.js, 0 for the downloads with tools/data-additions.txt over them
     CREATE TABLE name (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, game TEXT NOT NULL, name TEXT NOT NULL, raw TEXT NOT NULL, classes TEXT, themes TEXT, does TEXT, note TEXT, by_hand INTEGER NOT NULL);
+    -- What a name's own effect text says it is about (tools/ideas.txt). source: game, or wiki where only the wiki has the text
+    CREATE TABLE about (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, page TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, page));
     CREATE INDEX name_name ON name (name COLLATE NOCASE);
     -- Everything said or written in the game, whole. who is parted by |; long is 1 when it can't be a name by itself
     CREATE TABLE line (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, long INTEGER NOT NULL);
@@ -23,13 +25,18 @@ const TABLES = {
     CREATE TABLE stand_in (word TEXT NOT NULL, describes INTEGER NOT NULL, other TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (word, describes, other));
     -- list: names, words or slang. place 1 is what most players mean by it. used 0: for the search box only
     CREATE TABLE short_form (short TEXT NOT NULL, full TEXT NOT NULL, list TEXT NOT NULL, place INTEGER NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (short, full, list));
-    CREATE TABLE other_name (name TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (name, other));`,
+    CREATE TABLE other_name (name TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (name, other));
+    -- The words for what a name is about. sort: idea (what it does) or trait (what it is famous for, an atlas passive's topic). page: a trait's own on the graph, an idea's are in about
+    CREATE TABLE idea (key TEXT NOT NULL, sort TEXT NOT NULL, page TEXT, things TEXT, describing TEXT, who TEXT, jokes TEXT, PRIMARY KEY (key, sort));
+    CREATE TABLE atlas_topic (game INTEGER NOT NULL, key TEXT NOT NULL, leagues TEXT, names TEXT, PRIMARY KEY (game, key));
+    CREATE TABLE atlas_box (game INTEGER NOT NULL, passive TEXT NOT NULL, boxes TEXT NOT NULL, PRIMARY KEY (game, passive));`,
   graph: `
     -- A name on the graph. listed 0: no connections, so only the search box has it. called: how the generator knows it
     CREATE TABLE page (id INTEGER PRIMARY KEY, kind TEXT NOT NULL, name TEXT NOT NULL, game TEXT NOT NULL, also TEXT, listed INTEGER NOT NULL, called TEXT NOT NULL);
     CREATE INDEX page_name ON page (name COLLATE NOCASE);
-    -- a does something to b, and b has it done; line and said_by are the game's own words for it
-    CREATE TABLE tie (id INTEGER PRIMARY KEY, a INTEGER NOT NULL REFERENCES page, b INTEGER NOT NULL REFERENCES page, type INTEGER NOT NULL, does TEXT NOT NULL, done TEXT NOT NULL, game TEXT NOT NULL, line TEXT, said_by TEXT, in_names INTEGER NOT NULL);
+    -- a does something to b, and b has it done; line and said_by are the game's own words for it.
+    -- source: game is canon, wiki is lore (what players expect, never against the game), ours is this site's own grouping
+    CREATE TABLE tie (id INTEGER PRIMARY KEY, a INTEGER NOT NULL REFERENCES page, b INTEGER NOT NULL REFERENCES page, type INTEGER NOT NULL, does TEXT NOT NULL, done TEXT NOT NULL, game TEXT NOT NULL, line TEXT, said_by TEXT, in_names INTEGER NOT NULL, source TEXT NOT NULL);
     CREATE INDEX tie_a ON tie (a); CREATE INDEX tie_b ON tie (b);
     CREATE TABLE concept (name TEXT PRIMARY KEY, part_of TEXT, words TEXT, creature TEXT, far REAL NOT NULL);
     CREATE TABLE in_concept (concept TEXT NOT NULL REFERENCES concept, page INTEGER NOT NULL REFERENCES page, PRIMARY KEY (concept, page));`,

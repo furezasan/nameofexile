@@ -64,3 +64,9 @@ export function parseLuaTable(src) {
   if (src.startsWith("return", i)) i += 6;
   return value();
 }
+
+// A mod only older versions of the item had ({version:1} of 3, or a variant called "Pre 3.11.0") says nothing about it today
+export const nowOnly = lines => {
+  const versions = lines.filter(l => /^Version:/.test(l)).length, variants = lines.filter(l => /^Variant:/.test(l)).map(l => l.slice(8).trim());
+  return lines.filter(l => { const v = /\{version:([\d,]+)\}/.exec(l), w = /\{variant:([\d,]+)\}/.exec(l); return !(v && versions && !v[1].split(",").includes(String(versions))) && !(w && w[1].split(",").every(i => /^Pre /.test(variants[i - 1] || ""))); });
+};

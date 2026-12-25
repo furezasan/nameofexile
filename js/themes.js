@@ -766,7 +766,7 @@
   // Parts only some creatures have: anything else has to do without them
   const BEASTLY = new Set("Fang Claw Pelt Howl Antler Talon Hide Maw Tusk Paw Horn Wing Feather Beak Hound Stag Fur Tail Hoof Muzzle Carapace Stinger Web Venom Prowl".split(" "));
 
-  const api = { bodyOf, LAIRS, BODIES, BEASTLY, bridge, ideasOf, BRIDGES, SYNONYMS, TAILS, LABELS, LINKS, RELATED, WORDS: words, FACTIONS, themesOfWord, themesOfText, classThemes, homeOf, isOf, tiesOf, ascLore, patronOf, circlesOf, NAMES, gearOf, isGear, conceptsOfText, talismanIs, conceptWords };
+  const api = { CONCEPT_KEYS, bodyOf, LAIRS, BODIES, BEASTLY, bridge, ideasOf, BRIDGES, SYNONYMS, TAILS, LABELS, LINKS, RELATED, WORDS: words, FACTIONS, themesOfWord, themesOfText, classThemes, homeOf, isOf, tiesOf, ascLore, patronOf, circlesOf, NAMES, gearOf, isGear, conceptsOfText, talismanIs, conceptWords };
   if (typeof window !== "undefined") window.NOE_THEMES = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

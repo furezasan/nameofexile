@@ -1,0 +1,75 @@
+# What belongs to what an atlas passive is about. tools/build-words.mjs puts these in the database and in js/words.js
+#   trait (tools/traits.txt) = the leagues it came with, or - for none | who and what belongs to it, _ for a space
+
+[PoE1]
+abyss = Abyss | Amanamu Kulemak Kurgal
+syndicate = Betrayal | Jun Catarina Aisling Immortal_Syndicate
+menagerie = Bestiary | Einhar Imprinted_Bestiary_Orb Farrul Craiceann Fenumus Saqawal
+blight = Blight | Cassia Blight_Scarab
+breach = Breach | Xoph Tul Esh Uul-Netol Chayula
+delirium = Delirium | Simulacrum_Splinter Mirror_of_Delirium
+sulphite = Delve | Niko Azurite Aul
+essence = Essence | Remnant_of_Corruption
+expedition = Expedition | Tujen Rog Gwennen Dannig Expedition_Logbook Olroth
+harbinger = Harbinger | Harbinger's_Orb
+harvest = Harvest | Oshabi Lifeforce
+heist = Heist | Kurai Heist_Contract Heist_Blueprint
+incursion = Incursion | Alva Temple_of_Atzoatl Vaal_Omnitect Atziri
+labyrinth = - | Izaro Labyrinth Goddess_of_Justice
+legion = Legion | Timeless_Monolith Timeless_Karui_Splinter General_Kiloava
+mercenary = Mercenaries of Trarthus | Mercenary_Warrant
+mirage = Mirage | Varashta
+torment = Torment | Tormented_Spirit
+ritual = Ritual | Ritual_Altar Ritual_Vessel
+ore = Settlers of Kalguur | Kingsmarch Verisium_Infusion
+wildwood = Affliction | Wildwood_Primalist Wild_Wisps
+strongbox = Ambush | Strongbox
+shrine = Domination | Shrine
+synthesis = Synthesis | Cavas Venarius
+memory = - | Incarnation_of_Fear Incarnation_of_Dread Incarnation_of_Neglect
+ultimatum = Ultimatum | The_Trialmaster Inscribed_Ultimatum
+demons = Beyond | Beidat Ghorr
+rogueexile = Anarchy | Rogue_Exile
+exarch = - | The_Searing_Exarch The_Black_Star
+eater = - | The_Eater_of_Worlds The_Infinite_Hunger
+conqueror = - | Sirus Baran Drox Veritania Al-Hezmin
+maven = - | The_Maven Maven's_Chisel_of_Avarice
+scarab = - | Cartography_Scarab
+sentinel = Sentinel | Ancient_Apex_Sentinel
+cards = - | Stacked_Deck Divination_Scarab
+corrupt = - | Vaal_Orb Corruption
+mapboss = - | The_Shaper The_Elder
+
+[PoE2]
+abyss = Abyss, Rise of the Abyssal | Kulemak Kurgal,_the_Blackblooded Amanamu,_Liege_of_the_Lightless Ulaman,_Sovereign_of_the_Well Tecrod Abyssal_Depths
+ritual = Ritual, Forbidden Rites | The_King_in_the_Mists Ritual_Altar Omen Ritual_Site The_Viridian_Wildwood
+breach = Breach | Ailith Xesht The_Genesis_Tree Hiveblood Breachstone Breach_Stronghold
+delirium = Delirium | Tangmazu,_the_Raven_Trickster Simulacrum Delirium_Fog Mirror_of_Delirium
+expedition = Expedition | Olroth Tujen Rog Gwennen Dannig Expedition_Logbook
+incursion = Fate of the Vaal | Atziri Xipocado,_Royal_Architect Alva Temple_of_Atziri Architect's_Orb
+azmeri = - | Azmeri_Spirit Azmeri The_Viridian_Wildwood
+circle = - | Summoning_Circle
+strongbox = - | Strongbox
+shrine = - | Shrine
+rogueexile = - | Rogue_Exile
+city = - | Citadel Iron_Citadel Stone_Citadel Copper_Citadel
+tower = - | Precursor_Fortress Precursor_Tablet
+corrupt = - | Vaal_Orb
+mapboss = - | Arbiter_of_Ash Arbiter_of_Divinity
+jado = - | Jado Jado's_Campsite
+doryani = - | Doryani
+hilda = - | Hilda Hilda's_Campsite
+
+[strongboxes]
+# Passives that name a kind of strongbox, over those about strongboxes at large: game and passive = the boxes
+1 Augured Cache = Diviner's Strongbox
+1 Explorer's Reliquary = Empyrean Apparatus
+1 Secrets of the Vaal = Vaal Vessel, Atziri's Vessel
+1 Exotic Repositories = unique
+2 Craftsman's Creed = Blacksmith's Strongbox, Armourer's Strongbox, Basic Strongbox
+2 Bardiyan Craftsmanship = Arcane Strongbox, Cartographer's Strongbox, Jeweller's Strongbox, Researcher's Strongbox
+2 Symbiotic Strongboxes = Basic Strongbox
+2 Adversary's Hoard = Secured Strongbox
+2 Ghastly Relics = Abyssal Strongbox, Abyssal Armoury, Abyssal Arsenal, Abyssal Cache, Abyssal Coffer, Abyssal Trove
+2 Trove Seekers = unique
+2 Stolen Relics = Legacy of the Order
