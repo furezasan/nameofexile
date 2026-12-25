@@ -592,7 +592,7 @@ function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-
 
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "Concept", meta: "Meme" };      // the rest as the generator says it
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "Concept", meta: "Meme", habit: "Player Habit" };      // the rest as the generator says it
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
@@ -600,10 +600,11 @@ for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "bos
 const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].map(n => n.name.toLowerCase()));
 const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOOSE = new Set(["mechanic", "ailment", "mechitem", "socket", "expansion", "viscera"]), others = new Map();
 // The memes among the players' own words have a page (tools/memes.txt), as they are: no dot, and no ties but what the joke is on
-const memes = (() => { const db = openDb(), l = db.prepare("SELECT DISTINCT name FROM fact WHERE kind = 'meta' AND field = 'sort' AND value = 'Meme'").all().map(r => r.name); db.close(); return new Set(l); })(), noPage = n => OURS_NOT_GAME.has(n.cat) && !(n.cat === "meta" && memes.has(n.name));
+const memes = (() => { const db = openDb(), l = db.prepare("SELECT DISTINCT name, value FROM fact WHERE kind = 'meta' AND field = 'sort' AND value IN ('Meme', 'Player Habit')").all(), said = db.prepare("SELECT name, value FROM fact WHERE kind = 'meta' AND field = 'said'").all(); db.close(); return new Map(l.map(r => [r.name, { sort: r.value, said: (said.find(x => x.name === r.name) || {}).value }])); })(), noPage = n => OURS_NOT_GAME.has(n.cat) && !(n.cat === "meta" && memes.has(n.name)), pageAs = n => (n.cat === "meta" && memes.get(n.name).sort === "Player Habit" ? { ...n, cat: "habit", was: "meta" } : n);      // Stalling is no joke, but what players do
 const tiedAs = new Map([...tied].map(n => [n.cat + "|" + n.name, n]));      // Momentum is a gem of both games, though only one of them ties it to something
 for (const e of entries) { const n = tiedAs.get(e.cat + "|" + e.name); if (n && n.game !== e.game) n.game = "b"; }
-for (const n of [...nodes, ...entries]) {
+for (const e of [...nodes, ...entries]) {
+  const n = !noPage(e) && e.cat === "meta" ? pageAs(e) : e;
   if (tied.has(n) || STATS.get(n.name) === n.cat || noPage(n) || n.cat === "faction" || there.has(bare(n)) || isPerson(n) && known.has(n.name.replace(/^The /, "").toLowerCase()) || LOOSE.has(n.cat) && names.has(n.name.toLowerCase())) continue;      // Breach the mechanic is Breach the league's page
   const k = bare(n), had = others.get(k); if (!had) others.set(k, n.links && !nodes.includes(n) ? { name: n.name, cat: n.cat, game: n.game } : n); else if (had.game !== n.game) had.game = "b";
 }
@@ -690,12 +691,12 @@ data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !==
 }
 // What is known of each name, from the fact table: a file of its own as well. values once, then for each page [game, or 0 for both, which fact, its values]
 {
-  const db = openDb(), SHOWN = ["sort", "origin", "means", "about", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
+  const db = openDb(), SHOWN = ["sort", "origin", "means", "about", "beside", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
   const num = v => { if (!valueAt.has(v)) valueAt.set(v, values.push(v) - 1); return valueAt.get(v); };
   for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); if (r.field === "about" && !shown.some(n => n.name === r.value && n.cat !== "meta")) throw new Error(`memes.txt: no page is called ${r.value}`); }
   db.close();
   shown.forEach((n, i) => {
-    const l = byName.get(n.cat + "|" + n.name), rows = []; if (!l) return;
+    const l = byName.get((n.cat === "habit" ? "meta" : n.cat) + "|" + n.name), rows = []; if (!l) return;
     for (const f of SHOWN) {
       const its = g => l.filter(r => r.field === f && r.game === g).map(r => r.value), a = its(1), b = its(2), same = a.length && a.slice().sort().join() === b.slice().sort().join();
       if (f === "sort" && [a, b].flat().every(v => v === LABEL[n.cat] || v === CATS[n.cat])) continue;      // the page says so already
@@ -713,7 +714,7 @@ const calledToo = [];
   const KINDS = ["keystone", "skill", "support", "unique", "mechanic", "class", "stat"], shorts = new Map(), old = new Map((window.NOE_OLD_NAMES || "").split(";").filter(Boolean).map(r => r.split("="))), low = s => s.replace(/^The /, "").toLowerCase(), had = new Set(data.also.map(x => x[0]));
   for (const r of window.NOE_SHORTHAND.split(";")) { const [s, full] = r.replace("~", "").split("="); shorts.set(low(full), [...(shorts.get(low(full)) || []), s]); }
   const oldLow = new Map([...old].map(([n, l]) => [low(n), l])), first = new Map(); for (const n of shown) if (KINDS.includes(n.cat)) { const k = low(n.name), x = first.get(k); if (!x || KINDS.indexOf(n.cat) < KINDS.indexOf(x.cat)) first.set(k, n); }
-  shown.forEach((n, i) => { const k = low(n.name), s = first.get(k) === n && shorts.get(k), o = !["quest", "act", "league", "stat", "term", "writing"].includes(n.cat) && oldLow.get(k); if (s || o) calledToo.push([i, s ? [...new Set(s)].join(", ") : "", o ? o.replace(/\|/g, " / ") : ""]); });
+  shown.forEach((n, i) => { const k = low(n.name), s = first.get(k) === n && shorts.get(k), o = !["quest", "act", "league", "stat", "term", "writing"].includes(n.cat) && oldLow.get(k); if (n.cat === "meta" || n.cat === "habit") { const w = memes.get(n.name).said; if (w) calledToo.push([i, w, ""]); return; } if (s || o) calledToo.push([i, s ? [...new Set(s)].join(", ") : "", o ? o.replace(/\|/g, " / ") : ""]); });
   data.called = calledToo.filter(x => x[0] < data.nodes.length);
   console.log({ shortForms: calledToo.filter(x => x[1]).length, oldNames: calledToo.filter(x => x[2]).length, both: calledToo.filter(x => had.has(x[0])).length });
 }
@@ -728,9 +729,9 @@ data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), 
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 // The rest: a list of names for each kind and game, in the same order as here
 {
-  const MORE = { meta: "Meme", boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
+  const MORE = { meta: "Meme", habit: "Player Habit", boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
   for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
-  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c] || LABEL[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), words: words.filter(([i]) => i >= first.length), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c] || LABEL[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c === "habit" ? "meta" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), words: words.filter(([i]) => i >= first.length), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
   if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
@@ -742,7 +743,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   const byName = new Map(), here = new Set(shown.map(n => n.cat + ":" + slug(n.name))), out = {};
   for (const n of shown) for (const w of new Set([n.name, n.name.split(", ")[0], ...(n.also || "").split(" / ")].filter(Boolean).map(low))) byName.set(w, [...(byName.get(w) || []), n]);
   for (const e of entries) {
-    const key = e.cat + ":" + slug(e.name); if (STATS.get(e.name) === e.cat) { out[key + (e.game === "b" ? "" : ":" + e.game)] = "stat:" + slug(e.name); continue; } if (noPage(e)) continue; if (e.cat === "meta") { out[key] = key; continue; } if (here.has(key)) continue;
+    const key = e.cat + ":" + slug(e.name); if (STATS.get(e.name) === e.cat) { out[key + (e.game === "b" ? "" : ":" + e.game)] = "stat:" + slug(e.name); continue; } if (noPage(e)) continue; if (e.cat === "meta") { out[key] = pageAs(e).cat + ":" + slug(e.name); continue; } if (here.has(key)) continue;
     const kinds = [WHO, WHAT].find(l => l.includes(e.cat)) || [], l = (byName.get(low(e.name)) || []).filter(n => kinds.includes(n.cat) && (isPerson(n) || /^The /.test(n.name) === /^The /.test(e.name)) && (e.game === "b" || n.game === "b" || n.game === e.game)).sort((a, b) => (count.get(b) || 0) - (count.get(a) || 0));      // the page with the most to read
     out[key + (e.game === "b" ? "" : ":" + e.game)] = l.length ? l[0].cat + ":" + slug(l[0].name) : "";
   }

@@ -228,6 +228,7 @@ window.NOE_GRAPH_NAMES = {"expansion:the-forbidden-sanctum:1":"place:the-forbidd
 "mechanic:time-rune:2":"",
 "mechanic:reservation":"stat:reservation",
 "meta:dps":"stat:dps",
+"meta:stalling":"habit:stalling",
 "meta:experience":"stat:experience",
 "meta:item-level":"stat:item-level",
 "meta:movement-speed":"stat:movement-speed",

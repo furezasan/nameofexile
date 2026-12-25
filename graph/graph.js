@@ -113,10 +113,10 @@
     for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
   }, () => { all = null; });
   // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
-  const SAID = { sort: "Kind", origin: "Comes From", means: "The Joke", about: "About", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
+  const SAID = { sort: "Kind", origin: "Comes From", means: "The Story", about: "About", beside: "Goes With", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // The page a fact leads to, if there is one: which sorts of page it may be. The Templar people are not the class, and Temple the map is no kind of land
-  const LEADS = { about: /^(?!Meme)/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
+  const LEADS = { about: /^(?!Meme|Player Habit)/, beside: /^(Meme|Player Habit)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
   let named = null, hasAll = false; const foundAs = new Map();
   const pagesOf = (f, v, g) => {
     if (!LEADS[f]) return []; const k = f + g + v; if (foundAs.has(k)) return foundAs.get(k);
@@ -140,7 +140,7 @@
     }).catch(() => {});
   }
   // And the way back: on a page that facts lead to, everything they lead from. Those already tied to it are above; the versions of an item go without saying
-  const BACK = { about: "Memes", people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
+  const BACK = { about: "Memes", beside: "Goes With", people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
   let backs = null;
   function back(n, K) {
     if (me !== n || !$("back")) return;
