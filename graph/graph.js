@@ -96,9 +96,9 @@
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
-    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
+    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about" id="alone">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
       words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
-      aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + (isLetter(n) ? "" : `<div id="talk"></div>`);
+      aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="back"></div>` + (isLetter(n) ? "" : `<div id="talk"></div>`);
     $("told").scrollTop = 0; facts(n); talk(n);
     document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
@@ -113,17 +113,49 @@
     for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
   }, () => { all = null; });
   // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
-  const SAID = { sort: "Kind", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
+  const SAID = { sort: "Kind", origin: "Comes From", about: "About", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  let leads = null;      // a league, a class or a people that has a page of its own
+  // The page a fact leads to, if there is one: which sorts of page it may be. The Templar people are not the class, and Temple the map is no kind of land
+  const LEADS = { about: /^(League|Class|Place)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
+  let named = null, hasAll = false; const foundAs = new Map();
+  const pagesOf = (f, v, g) => {
+    if (!LEADS[f]) return []; const k = f + g + v; if (foundAs.has(k)) return foundAs.get(k);
+    if (!named) { named = new Map(); for (const x of N) named.set(x.name, [...(named.get(x.name) || []), x]); }
+    const at = w => (named.get(w) || []).filter(x => LEADS[f].test(x.kind) && (!g || !x.game || x.game === g)).sort((a, b) => (a.kind === "League" ? 0 : 1) - (b.kind === "League" ? 0 : 1)).slice(0, 1);
+    let l = f === "act" ? (g ? [g] : [1, 2]).flatMap(i => at((/^\d/.test(v) ? "Act " : "") + v + ", Path of Exile" + (i === 2 ? " 2" : ""))) : f === "goes on" ? [...at(v), ...at(v.replace(/s$/, ""))].slice(0, 1) : at(v);
+    // The versions go by short: Settlers, Ambush and Invasion
+    if (f === "since" && !l.length && v !== "Early Access") l = v.split(" and ").flatMap(w => { const exact = at(w), near = exact.length ? exact : N.filter(x => x.kind === "League" && x.name.split(" ").includes(w)); return near.length === 1 ? near : []; });
+    foundAs.set(k, l); return l;
+  };
+  const known = (K, s) => (s || "").split(";").filter(Boolean).map(r => { const [g, f, v] = r.split(","); return [+g, K.fields[f], v.split(" ").map(i => K.values[i])]; }), since = (K, g, v) => K.versions[g || 1][v] || "";
   function facts(n) {
     file("facts.js").then(() => {
-      const K = window.NOE_KNOWN, l = (K.of[N.indexOf(n)] || "").split(";").filter(Boolean).map(r => { const [g, f, v] = r.split(","); return [+g, K.fields[f], v.split(" ").map(i => K.values[i])]; }).filter(([g]) => !g || g === (game || n.game || g)); if (me !== n || !l.length || !$("facts")) return;
-      if (!leads) { leads = new Map(); for (const x of N) if (/^(Group|Class|Ascendancy|League)$/.test(x.kind) && !leads.has(x.name)) leads.set(x.name, x); }
-      const to = (w, text = w) => link(leads.get(w), text, n), one = (f, v, g) => (f === "since" ? esc(v) + (K.versions[g || 1][v] && K.versions[g || 1][v] !== n.name ? " " + to(K.versions[g || 1][v]) : "") : f === "began" ? day(v) : /^(people|tree|league)$/.test(f) ? to(v) : esc(v)), rows = new Map();
+      const K = window.NOE_KNOWN, l = known(K, K.of[N.indexOf(n)]).filter(([g]) => !g || g === (game || n.game || g)); if (me !== n || !$("facts")) return;
+      const to = (f, v, g) => { const p = pagesOf(f, v, g || n.game).filter(x => x !== n); return p.length > 1 && f === "since" ? p.map(x => link(x, x.name, n)).join(", ") : link(p[0], v, n); };
+      const one = (f, v, g) => (f === "since" ? esc(v) + (since(K, g, v) && since(K, g, v) !== n.name ? " " + to(f, since(K, g, v), g) : "") : f === "began" ? day(v) : to(f, v, g)), rows = new Map();
       for (const [g, f, v] of l) rows.set(f, [...(rows.get(f) || []), v.map(x => one(f, x, g)).join(", ") + (g && !game && !n.game ? " (" + GAMES[g] + ")" : "")]);
-      $("facts").innerHTML = [...rows].map(([f, v]) => `<div><dt>${SAID[f]}</dt><dd>${v.join("<br>")}</dd></div>`).join(""); $("facts").hidden = false;
-    }, () => {});
+      if (l.length) { $("facts").innerHTML = [...rows].map(([f, v]) => `<div><dt>${SAID[f]}</dt><dd>${v.join("<br>")}</dd></div>`).join(""); $("facts").hidden = false; if ($("alone") && l.some(([, f]) => f === "about")) $("alone").remove(); }
+      // Karui has a page, but among the other names
+      return others().then(() => { if (hasAll) return back(n, K); hasAll = true; named = null; foundAs.clear(); facts(n); });
+    }).catch(() => {});
+  }
+  // And the way back: on a page that facts lead to, everything they lead from. Those already tied to it are above; the versions of an item go without saying
+  const BACK = { about: "Memes", people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
+  let backs = null;
+  function back(n, K) {
+    if (me !== n || !$("back")) return;
+    if (!backs) {
+      backs = new Map(); const version = K.fields.indexOf("version");
+      for (const [i, s] of Object.entries(K.of)) { if (s.split(";").some(r => +r.split(",")[1] === version)) continue; for (const [g, f, l] of known(K, s)) for (const v of l) for (const p of pagesOf(f, f === "since" ? since(K, g, v) : v, g || N[i].game)) { if (p === N[i]) continue; if (!backs.has(p)) backs.set(p, []); backs.get(p).push([f, N[i], g]); } }
+    }
+    const tied = new Set(n.out.map(o => o.to)), l = (backs.get(n) || []).filter(([, x, g]) => !tied.has(x) && (!game || (!g || g === game) && (!x.game || x.game === game))), FEW = 12, lists = [];
+    $("back").innerHTML = Object.entries(BACK).map(([f, title]) => {
+      const kinds = new Map(); for (const [, x] of l.filter(r => r[0] === f)) { if (f === "since" && l.some(r => r[0] === "league" && r[1] === x)) continue; if (!kinds.has(x.kind)) kinds.set(x.kind, new Set()); kinds.get(x.kind).add(x); } if (!kinds.size) return "";
+      const names = l => l.map(x => link(x, x.name, n)).join("&#8288;, ");      // no line starts with a comma
+      return `<h2 class="label">${title}</h2><dl class="facts">${[...kinds].sort((a, b) => a[1].size - b[1].size).map(([kind, s]) => { const all = [...s].sort((a, b) => b.out.length - a.out.length); if (all.length > FEW + 3) lists.push(() => names(all)); return `<div><dt>${f === "about" ? "On This" : esc(kind)}</dt><dd>${all.length > FEW + 3 ? names(all.slice(0, FEW)) + `, <button type="button" class="all" data-all="${lists.length - 1}">All ${all.length.toLocaleString("en-GB")}</button>` : names(all)}</dd></div>`; }).join("")}</dl>`;
+    }).join("");
+    if (l.length && $("alone")) $("alone").remove();
+    for (const b of $("back").querySelectorAll("[data-all]")) b.addEventListener("click", e => { e.stopPropagation(); const dd = b.parentNode; dd.innerHTML = lists[b.dataset.all](); dd.tabIndex = -1; dd.focus({ preventScroll: true }); });
   }
   function talk(n) {
     file("talk.js").then(() => {

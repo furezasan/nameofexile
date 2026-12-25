@@ -159,8 +159,8 @@ export function buildFacts() {
     const terms = new Map(); for (const n of names) if (n.kind === "meta") terms.set(n.name, [...(terms.get(n.name) || []), n]);
     let sort = "", from = ""; for (const l of readFileSync(new URL("memes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
       if (!l || l[0] === "#") continue; if (l[0] === "[") { [sort, from] = l.slice(1, -1).split(" | "); continue; }
-      const [name, seen] = l.split(" | "), source = from === "The Game" ? "game" : seen ? "knowyourmeme" : "players"; if (!terms.has(name)) throw new Error(`memes.txt: no player term is called ${name}`);
-      for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); }
+      const [name, ...more] = l.split(" | "), said = k => (more.find(x => x.startsWith(k + ": ")) || "").slice(k.length + 2), seen = said("knowyourmeme"), source = from === "The Game" ? "game" : seen ? "knowyourmeme" : "players"; if (!terms.has(name)) throw new Error(`memes.txt: no player term is called ${name}`);
+      for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); only(n, "about", said("about"), "players"); }
     }
     for (const n of names) if (n.kind === "meta") only(n, "sort", "Player Term", "players"); else if (n.kind === "build") { only(n, "sort", "Player Build", "players"); }
   }

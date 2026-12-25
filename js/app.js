@@ -490,7 +490,7 @@
     const kw = s => `<span class="kw">${esc(s)}</span>`;
     // A name with a page on the graph links to it
     const graphLink = (e, text) => {
-      const key = e && e.cat + ":" + e.name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), g = e && e.game === "b" ? gameNow() : e && e.game, to = window.NOE_GRAPH_NAMES || {}, at = !e || /^(?:own|quote|meta|build)$/.test(e.cat) ? "" : to[key + ":" + g] ?? to[key] ?? (e.cat === "concept" ? "" : key);
+      const key = e && e.cat + ":" + e.name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), g = e && e.game === "b" ? gameNow() : e && e.game, to = window.NOE_GRAPH_NAMES || {}, at = !e || /^(?:own|quote|build)$/.test(e.cat) ? "" : to[key + ":" + g] ?? to[key] ?? (/^(?:concept|meta)$/.test(e.cat) ? "" : key);
       return at ? `<a class="kw" href="graph/#${at}:${g}" target="_blank" rel="noopener" title="Open on the Name Graph">${esc(text)}</a>` : kw(text);
     };
     const credit = s => s.split(", ").map(x => { const m = /^(From )?(.*?)( line)?$/.exec(x); return (m[1] ? "from " : "") + kw(m[2]) + (m[3] || ""); }).join(", ");      // Drox line, from Moonsorrow

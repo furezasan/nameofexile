@@ -95,6 +95,8 @@
 .facts div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+.facts dd:focus { outline: none; }
+.facts .all { white-space: nowrap; color: var(--gold-bright); }
 .told .words button { color: var(--text); }
 .told ul { list-style: none; margin: 0; padding: 0; }
 .told li { padding: 13px 0; border-top: 1px solid var(--line-soft); }

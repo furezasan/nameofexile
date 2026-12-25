@@ -1,33 +1,34 @@
 # Memes, and the other words players have for things. They were made up in chat, on forums and on social media, so no game file and no wiki tells where they come from.
 # These facts have the source "players". With "| knowyourmeme: page" the origin was looked up there on 25 Dec 2026: don't look it up again.
+# "| about:" names what in the game the joke is on: a page of the graph. Memes have pages there, with no dot on the map.
 # Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
 
 [Meme | Path of Exile Players]
 MSPaint Build
 Boat League
-Scuba League
+Scuba League | about: Curse of the Allflame
 Boots
 Minesweeper
 Private League
 The Vision
-Holten Files
-Path of Temple
-Meaningful Combat
+Holten Files | about: Holten
+Path of Temple | about: Fate of the Vaal
+Meaningful Combat | about: Dawn of the Hunt
 Magic Gear
-Tornado Bird
-Rune Math
+Tornado Bird | about: The Trial of Chaos
+Rune Math | about: Runes of Aldur
 Waiting Room
-Team Bear
-Team Wolf
-Heist Main
-Mole People
-Conspiracy Board
-Remnant Reader
-Gardener
-Tower Defence
+Team Bear | about: Druid
+Team Wolf | about: Druid
+Heist Main | about: Heist
+Mole People | about: Delve
+Conspiracy Board | about: Betrayal
+Remnant Reader | about: Expedition
+Gardener | about: Harvest
+Tower Defence | about: Blight
 Hideout Warrior
 Path of Excel
-Slot Machine
+Slot Machine | about: Ritual
 Streamer Client
 Fishing Secrets | knowyourmeme: subcultures/path-of-exile
 
