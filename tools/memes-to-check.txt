@@ -1,0 +1,38 @@
+# Stories behind the memes, looked up on 25 Dec 2026 and waiting to be confirmed by a player who was there. Nothing here is on the site.
+# Confirmed: move the story to tools/memes.txt as "| means: ..." and take the row out. Wrong: put it right first. Don't search for these again.
+# number, meme | the story | how sure: found (a source tells it), part (the facts are sourced, the joke is not), none (no source: only what the name suggests) | sources
+
+[found]
+1 Holten Files | Vaal Beacons in Holten kept appearing right by the waypoint. Players reset the zone over and over, filled up on crystals and ran temples far faster than intended, until a patch moved them. | found, but not the words "Holten Files" | sportskeeda.com path-exile-2-holten-temple-divine-orb-farming-exploit-explained; poecurrency.com on 0.4.0d
+2 Boat League | For years players hoped for a pirate league, most of all when Heist was announced. It grew into a joke about a league that is always the next one. Kingsmarch brought ships, and Curse of the Allflame a pirate captain. | found | gamerant.com path-of-exile-3-15-expansion-teaser-boat-league-hype; progameguides.com the-path-of-exile-community-has-decided-to-start-boat-league-early
+3 Fishing Secrets | The developers keep hinting that you can fish. Nobody has ever shown it, and players say that anyone who tells the secret gets banned. | found | knowyourmeme.com subcultures/path-of-exile; poewiki.net Fishing
+4 Le Toucan | A toucan drawn in text, with the words that it has arrived. It gets posted in global chat, and everyone answers with praise. It came from Twitch chat. | found | knowyourmeme.com le-toucan
+5 Boots | Boots without movement speed are worthless, however good the rest is. | found | pathofexile.com forum threads 3637570, 3691700
+6 Tornado Bird | Bahlak, the Sky Seer, the bird at the end of a Trial of Chaos, whose tornadoes killed melee characters in seconds. | found, but not the nickname | pathofexile.com forum thread 3643729
+7 Streamer Client | The belief that streamers play a special version of the game with better drops. | found as "streamer accounts" | mein-mmo.de on streamers and loot
+
+[part]
+8 The Vision | What players say when a nerf or a chore is defended as good design: it is all part of the vision. | part: in 2021 Chris Wilson answered talk that he was taking the game back to his first idea of it | mmos.com on Expedition; pathofexile.com forum thread 3778296
+9 Meaningful Combat | The developers wanted slow fights with combos. In 0.2, Dawn of the Hunt, players only felt the nerfs and threw the words back at them. | part | pcgamer.com on 0.2, 7 Apr 2025
+10 Path of Temple | In Fate of the Vaal, a chain of rooms called snaking paid out so many Divine Orbs that running anything else seemed pointless. | part | pcgamesn.com return-of-the-ancients-divine-orbs
+11 Magic Gear | At the start of early access so little dropped that people went through the campaign in blue items. | part | pcgamer.com devs-respond-to-the-cries-of-the-loot-starved-masses
+12 Scuba League | Curse of the Allflame sends you to the sea floor in a bathysphere, with lanterns that hold the water back. | part | gamedeveloper.com press release; massivelyop.com 16 Jul 2026
+13 Heist Main | Somebody who spends the whole league in Heist, watching rogues open doors. | part: "door opening simulator" is from the forum | pathofexile.com forum thread 3207953
+14 Gardener | Harvest had you plant a garden of monsters. Nobody liked the gardening, everybody wanted the crafting. | part | destructoid.com on Harvest crafting; pcgamer.com monster-gardener
+15 Tower Defence | Blight is a tower defence game inside Path of Exile, so some build towers and never touch a monster. | part | pcgamer.com mixes-tower-defense-with-fungal-alchemy
+16 Conspiracy Board | The Immortal Syndicate's board of faces and links, which looks like a detective's wall. | part | pathofexile.com forum thread 2643935
+17 Remnant Reader | Somebody who lives in Expedition: reading remnants, setting explosives and crafting with Rog. | part | maxroll.gg leaguestart-rog-profit-crafting-guide
+18 Slot Machine | Rerolling the favours in Ritual once more, in case something big turns up. | part | maxroll.gg poe2 ritual
+19 Team Bear, Team Wolf | Which of the Druid's forms you swear by. The wyvern came as a surprise. | part | pcgamer.com, pcgamesn.com on 0.4.0
+
+[none]
+20 MSPaint Build | A build drawn up in MS Paint before the patch notes are out, with infinite damage on paper.
+21 Minesweeper | Buying in bulk from a merchant tab where one item among the cheap ones has a very different price.
+22 Mole People | Players who go down the Azurite Mine and don't come back up.
+23 Hideout Warrior | Somebody who trades and crafts all league and never leaves the hideout.
+24 Path of Excel | The real endgame: spreadsheets of profit per hour.
+25 Rune Math | Working out which runes to combine in Runes of Aldur.
+26 Waiting Room | Waiting for the next league, or for 1.0.
+27 Private League | A joke on what the letters PL can be made to sound like.
+
+# The other seven are Know Your Meme's: Pog, Sadge, KEKW, Malding, Let Him Cook, Big W, Big L (tools/memes.txt has the pages)
