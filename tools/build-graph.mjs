@@ -44,7 +44,7 @@ for (const [keep, short] of [["Alira Darktongue", "Alira"], ["Hector Titucius", 
 const TRICKSTER = ["Tekaru", "The Strange Voice", "The Raven"];      // to the Karui, in the first game, in the second
 byKey.get("boss|Tangmazu, the Raven Trickster").also = ["The Raven Trickster", ...TRICKSTER].join(" / ");
 for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"], ["Risu", "Risu, Faridun Defector"], ["Zolin", "Zolin, Blood Priest"], ["Zelina", "Zelina, Blood Priestess"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
-const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites|House (Keita|Cyaxan|Azadi|Bardiya))$/;
+const PEOPLES = /^(Black Scythe Mercenaries|Twilight Order|Order of the Djinn|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites|House (Keita|Cyaxan|Azadi|Bardiya))$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
 // Peoples the generator knows only by where they live: the Ardura have their caravan, the Azak their bog
 for (const name of ["Ardura", "Azak", "Orok", "Abyssals", "Meridian Free Traders", "First Ones", "Afarud"]) byKey.set("faction|" + name, { name, cat: "faction", game: /^(Abyssals|Meridian Free Traders|First Ones)$/.test(name) ? "b" : name === "Afarud" ? "1" : "2", own: true });
@@ -80,8 +80,10 @@ const link = (a, b, type, ab, ba, game, proof) => {
 };
 
 // How a tie reads from each side: "Kaom slew Akoya", "Akoya was slain by Kaom"
-const SAME = { is: "is", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old friend": "was once a friend of", "old bunkmate": "is an old bunkmate of" };
+const SAME = { is: "is", estranged: "is no longer on speaking terms with", foe: "is a foe of", friend: "is a friend of", rival: "is a rival of", lover: "is the lover of", ally: "is an ally of", cousin: "is a cousin of", "old mate": "is an old mate of", "old friend": "was once a friend of", "old bunkmate": "is an old bunkmate of" };
 const READS = {
+  lieutenant: ["was the right hand of", "had as a right hand"], nurturer: ["nurtured", "was nurtured by"], employer: ["employed", "worked for"], tracker: ["seeks the blood of", "is sought for its blood by"], shipmate: ["is the first mate of", "has as its first mate"], bestower: ["gave a divine spark to", "was given a divine spark by"], luller: ["put to sleep", "was put to sleep by"],
+  wielder: ["sought to control", "was sought for its power by"], scholar: ["studied", "was studied by"], learner: ["learned from", "taught"], debtor: ["owes a new life to", "gave a new life to"], worrier: ["worried about", "was worried over by"],
   harbourmaster: ["is the harbourmaster of", "has as its harbourmaster"], treasurer: ["is the treasurer of", "has as its treasurer"], recruits: ["recruits for", "has as its recruiter"], runs: ["runs", "is run by"], maker: ["makes", "is made by"],
   avatar: ["is an avatar of", "has as an avatar"], keeper: ["once owned", "belonged to"], freer: ["seeks to free", "could be freed by"], outcaster: ["cast out", "was cast out by"],
   descendant: ["is a descendant of", "is an ancestor of"], ruler: ["ruled", "was ruled by"], "first king": ["was the first king of", "had as its first king"], conqueror: ["conquered", "was conquered by"], sender: ["sent out", "was sent out by"], charterer: ["gave a charter to", "was given a charter by"], charter: ["holds the charter of", "is chartered by"], native: ["is from", "is the homeland of"], on: ["is on", "is the continent of"],
@@ -624,7 +626,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;

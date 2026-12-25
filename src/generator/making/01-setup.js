@@ -70,7 +70,7 @@
     const SLURS = /nigg|fagg|kike|trann[yi]/i, SLUR_WORD = /[Nn]iga[sz]?(?![a-z])/;     // HalaniGates is fine
     const PEOPLE_OUT = "Trump Maga Elon Musk Epstein Ghislaine Biden Obama Clinton Kamala Pelosi Desantis Netanyahu Putin Zelensky Zelenskyy Jinping Macron Merkel Meloni Farage Starmer Thatcher Trudeau Modi Erdogan Orban Bolsonaro Milei " +
       "Khamenei Assad Hitler Himmler Goebbels Mengele Fuhrer Nazi Mussolini Stalin Lenin Pinochet Gaddafi Saddam Osama Taliban Hamas Zuckerberg Bezos Weinstein Diddy Cosby Breivik Dahmer Bundy Fritzl";
-    const PAIRS_OUT = "BinLaden JongUn PolPot LePen AndrewTate CharlieKirk", OUT = (PEOPLE_OUT + " " + PAIRS_OUT).split(" ").join("|");
+    const PAIRS_OUT = "MrBeast BinLaden JongUn PolPot LePen AndrewTate CharlieKirk", OUT = (PEOPLE_OUT + " " + PAIRS_OUT).split(" ").join("|");
     const WORD_OUT = new RegExp("(?:" + OUT + ")s?(?![a-z])"), ALL_OUT = new RegExp("^(?:" + OUT + ")+s?$", "i");
     const blocked = v => { const x = String(v).replace(/[^A-Za-z]/g, ""); return SLURS.test(x) || SLUR_WORD.test(x) || WORD_OUT.test(x) || ALL_OUT.test(x); };
     function ownWord(text) {
