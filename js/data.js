@@ -662,7 +662,6 @@ b Standard
 1 Siege of the Atlas
 1 The Awakening
 1 The Fall of @Oriath
-1 The Forbidden Sanctum
 2 The -Last of the Druids
 2 The -Third Edict
 1 Trial of the Ancestors
@@ -683,7 +682,6 @@ b Standard
 1 Baleful Gem {poison} | Act 2 quest
 1 Thaumetic Sulphite {fire} | Act 3 quest
 1 Infernal Talc {fire} | Act 3 quest
-1 Black Flag {pirate} | Act 6 quest, Weylam Roth
 1 The Black Crest {pirate,sea} | Weylam Roth's ship
 1 The Merry Gull {sea} | Bestel's wrecked ship
 1 The Fair Marylene {pirate,sea} | Faustus's ship
@@ -977,7 +975,6 @@ b @Atziri
 1 @Dominus
 b @Doryani
 1 @Drox
-1 Eater of Worlds
 1 @Einhar
 1 @Hillock
 1 @Innocence
@@ -996,7 +993,6 @@ b @Kalandra
 1 @Oshabi
 1 @Piety
 2 @Renly
-1 Searing Exarch
 1 @Shavronne
 2 @Sin
 1 @Sirus
@@ -1306,25 +1302,16 @@ b @Skothe {ezomyte} | Ezomyte isles
 1 The Black Current {sea,pirate} | Allflame league Charts
 1 Pondium {pirate,sea} | Brinerot stronghold
 1 Winding Pier | Krillson, fishing secrets
-1 Utzaal Arena
-1 Forbidden Sanctum
 1 Banquet Hall
 2 The Edge of Nothingness
 2 Breach Stronghold
 2 The Genesis Tree
 2 Ziggurat Refuge
-2 Well of Souls
 2 River Keep
 2 Desert Rampart
 2 Island Stronghold
 2 Enigma Chamber
-2 Burning Monolith
 2 Precursor Fortress
-2 Patriarch Halls
-2 Matriarch Halls
-2 Iron Citadel
-2 Stone Citadel
-2 Copper Citadel
 2 Chamber of Souls
 2 Bronzeworks
 2 Spymaster's Study
@@ -1359,7 +1346,6 @@ b Sacrificial Chamber
 2 Legion Barracks
 2 Garrison
 1 Apex of Atzoatl
-1 Temple of Atzoatl
 1 Throne of Atziri
 1 Hall of Lords
 1 Royal Meeting Room
@@ -1439,8 +1425,6 @@ b @Maraketh
 1 Sanctum
 b @Sarn
 1 @Theopolis
-2 Trial of Chaos
-1 Twilight Strand
 2 @Utzaal
 b ^Vaal
 2 Waystone
@@ -3129,3 +3113,5 @@ window.NOE_TAUNTS = "Mana=mana|you're drained;Flask=flask;Fear=fear;Madness=mad|
 /* Taunts about one thing, taken further: {a} is the pick, {x} something else he says you run out of */
 window.NOE_TAUNT_FRAMES = "Mana=OutOf{a}And{x} OutOf{a}OutOf{x} {x}Spent{a}Gone NotEnough{a}For{x} No{a}No{x} {a}SpentOn{x} {x}Costs{a} Drained{a}Drained{x}|Flask=Empty{a}Empty{x} EmptyAsMy{a} {x}InAnEmpty{a} The{a}RanDry My{a}IsOutOf{x} No{a}Fixes{x} NoRefillsFor{x}";
 window.NOE_TAUNT_LOSSES = "Luck Time Power Rage Fear Hope Mind Breath Fortune Despair Madness Pain";
+// Names of the downloaded lists that everybody knows: they come up as often as those in this file, not as seldom as the rest
+window.NOE_WELL_KNOWN = "The Eater of Worlds;The Searing Exarch;The Black Flag;The Burning Monolith;The Copper Citadel;The Forbidden Sanctum;The Iron Citadel;The Matriarch Halls;The Patriarch Halls;The Stone Citadel;The Temple of Atzoatl;The Trial of Chaos;The Twilight Strand;The Utzaal Arena;The Well of Souls";

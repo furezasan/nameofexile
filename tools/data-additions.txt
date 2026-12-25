@@ -2188,6 +2188,7 @@ b @Ange
 2 Breachstone | Breach
 2 Mirror of Delirium {madness} | Delirium
 2 Expedition Logbook | Expedition
+1 -The Black Flag {pirate} | Act 6 quest, Weylam Roth
 2 Inscribed Ultimatum | Trial of Chaos
 2 Soul Core {vaal} | Trial of Chaos
 2 Omen | Ritual

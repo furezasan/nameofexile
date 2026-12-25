@@ -43,6 +43,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `tools/lore-ties.tsv`, `tools/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
+| `tools/town-folk.tsv`, `tools/league-things.tsv` | Who is in which town and what belongs to which league, with a mark for what was checked. `tools/check-lists.mjs` marks new ones and lists the rest |
 | `tools/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
 | `tools/read-wiki.mjs`, `tools/wiki-speech.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, add the in-game dialogue that only they have a copy of, and join names by the facts in them |
@@ -55,6 +56,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole, with where its phrases begin and end (`tools/cut-phrases.mjs`). Loaded after the first names. Made by `tools/build-data.mjs` |
 | `tools/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
+| `lists/` | Ready-made names for other tools, 1,000 for each game and tone: `https://nameofexile.com/lists/poe1-epic.txt`. `lists/index.json` says what there is. Made by `tools/build-lists.mjs` |
 | `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |

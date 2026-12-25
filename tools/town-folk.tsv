@@ -1,21 +1,21 @@
 # Who you meet in each town: the place, the game, the people. From the codes the game gives its NPCs (CedrusTown, AngeKingsmarch) and their own lines.
-Lioneye's Watch	1	Tarkleigh, Nessa, Bestel, Lilly Roth, Sin
-The Forest Encampment	1	Yeena, Greust, Eramir, Silk, Helena
-The Sarn Encampment	1	Clarissa, Maramoa, Hargan, Grigor, Sin
-Highgate	1	Kira, Tasuni, Oyun, Petarus, Vanja, Dialla, Irasha, Sin
-Overseer's Tower	1	Lani, Vilenta, Utula, Bannon
-The Bridge Encampment	1	Weylam, Yeena, Eramir, Helena, Sin
-Oriath Docks	1	Lani, Lilly Roth, Weylam, Bannon, Innocence, Sin
-Karui Shores	1	Kirac, Lilly Roth
-The Rogue Harbour	1	Kurai, Adiyah, Whakano, Faustus, Karst, Tullina, Tibbs, Isla, Gianna, Vinderi, Nenet, Niles, Huck
-Azurite Mine Encampment	1	Niko
-The Menagerie	1	Einhar
-Kingsmarch	1	Johan, Faustus, Isla, Tujen, Rog, Dannig, Raulf, Sonja
-Clearfell Encampment	2	Una, Finn, Renly, Leitis, HoodedOne
-The Ardura Caravan	2	Ardura, Asala, Zarka, Shambrin, Risu, HoodedOne
-Ziggurat Encampment	2	Alva, Oswald, Servi, Doryani, HoodedOne
-Kingsmarch	2	Makoru, Rhodri, Rog, Dannig, Tujen, Ange, Alva, Doryani, HoodedOne
-The Hideaway	2	Cedrus, Elwynian, HoodedOne
-All That Remains	2	Asala, Doryani, Tavakai, HoodedOne
-The Ziggurat Refuge	2	Doryani, Alva, Oswald
-Journey's End	2	Freya Hartlin, Tujen
+Lioneye's Watch	1	Tarkleigh, Nessa, Bestel, Lilly Roth, Sin	game; Lilly Roth=wiki
+The Forest Encampment	1	Yeena, Greust, Eramir, Silk, Helena	wiki
+The Sarn Encampment	1	Clarissa, Maramoa, Hargan, Grigor, Sin	wiki
+Highgate	1	Kira, Tasuni, Oyun, Petarus, Vanja, Dialla, Irasha, Sin	game; Kira=wiki; Petarus=wiki; Vanja=wiki
+Overseer's Tower	1	Lani, Vilenta, Utula, Bannon	game; Vilenta=wiki
+The Bridge Encampment	1	Weylam, Yeena, Eramir, Helena, Sin	wiki
+Oriath Docks	1	Lani, Lilly Roth, Weylam, Bannon, Innocence, Sin	wiki
+Karui Shores	1	Kirac, Lilly Roth	Kirac=wiki
+The Rogue Harbour	1	Kurai, Adiyah, Whakano, Faustus, Karst, Tullina, Tibbs, Isla, Gianna, Vinderi, Nenet, Niles, Huck	wiki
+Azurite Mine Encampment	1	Niko	wiki
+The Menagerie	1	Einhar	game
+Kingsmarch	1	Johan, Faustus, Isla, Tujen, Rog, Dannig, Raulf, Sonja	game; Sonja=wiki
+Clearfell Encampment	2	Una, Finn, Renly, Leitis, HoodedOne	wiki; Renly=game
+The Ardura Caravan	2	Ardura, Asala, Zarka, Shambrin, Risu, HoodedOne	wiki
+Ziggurat Encampment	2	Alva, Oswald, Servi, Doryani, HoodedOne	wiki
+Kingsmarch	2	Makoru, Rhodri, Rog, Dannig, Tujen, Ange, Alva, Doryani, HoodedOne	game; Rhodri=wiki
+The Hideaway	2	Cedrus, Elwynian, HoodedOne	wiki; Cedrus=game
+All That Remains	2	Asala, Doryani, Tavakai, HoodedOne	game; Asala=wiki; Doryani=wiki
+The Ziggurat Refuge	2	Doryani, Alva, Oswald	wiki
+Journey's End	2	Freya Hartlin, Tujen	game; Freya Hartlin=wiki

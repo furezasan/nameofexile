@@ -39,7 +39,7 @@
     }
     const NEVER_SPOKEN_OF = new Set(["own", "quote", "meta", "build", "expansion", "mtx"]);
     const saidOf = (e, game) => { if (!e || NEVER_SPOKEN_OF.has(e.cat)) return 0; const h = phrasesFor(e, game); return Math.max(Math.min(1, h.sum / 15), Math.min(0.45, h.more / 30)); };
-    const saidRich = c => (!wholeAll[c.game].length ? 0 : !c.picks ? 1 : c.e ? saidOf(c.e, c.game) : c.picks.length > 2 ? 0 : c.picks.reduce((n, e) => n + (e.cat === "class" ? 0 : saidOf(e, c.game)), 0) / 2);
+    const saidRich = c => (!wholeAll[c.game].length ? 0 : !c.picks ? 1 : c.e ? saidOf(c.e, c.game) * (c.e.cat === "class" ? 0.06 : 1) : c.picks.length > 2 ? 0 : c.picks.reduce((n, e) => n + (e.cat === "class" ? 0 : saidOf(e, c.game)), 0) / 2);
     const camelsOf = ws => ws.map(w => cap(lettersOnly(w))).join(""), DOES_IT = /^(?:will|must|can|cannot|shall|may|might|would|could|should|had|did|saw|went|came|knew|took|gave|made|fell|died|lost|found)$/i;
     // Taken? Something else the same one says, or another of the lines the pick goes in
     function saidInstead(r, c, from, who) {
@@ -100,5 +100,8 @@
       }
       const a = camelsOf(ws.slice(0, at)), b = camelsOf(ws.slice(at + 1)), name = a + x.w + b;
       if (name.length > MAX_LEN || x.name && /(?:^|[a-z])An?$/.test(a) || c.recent.has(name.toLowerCase()) || blocked(name) || (a + b).toLowerCase().includes(x.w.replace(/^The/, "").toLowerCase()) || !valid(name, [{ w: x.w, pos: "n", src: x.src }, { w: (a || b) + "line", pos: "n", src: q }], {})) return null;
-      return { r: { name, ...told, template: "told-said", pattern: null, parts: [...(a ? [{ word: a, source: ref(q) }] : []), { word: x.w, source: ref(x.src) }, ...(b ? [{ word: b, source: ref(q) }] : [])], variants: variants(name, splitCamel(name), { id: "quote" }) } };
+      // Two picks: both are to be read in it, so the one whose line this is keeps a word of its own there (TheGrovesKing: Undersea Groves and Brine King)
+      const seen = several ? ws.findIndex((w, i) => i !== at && mineIs.tokens.some(t => t.w.length > 2 && single(lettersOnly(w).toLowerCase()) === single(t.w.toLowerCase()))) : -1; if (several && seen < 0) return null;
+      const side = (from, to) => [[from, Math.min(to, Math.max(from, seen)), q], ...(seen >= from && seen < to ? [[seen, seen + 1, mineIs], [seen + 1, to, q]] : [[Math.min(to, Math.max(from, seen)), to, q]])].filter(p => p[1] > p[0]).map(p => ({ word: camelsOf(ws.slice(p[0], p[1])), source: ref(p[2]) }));
+      return { r: { name, ...told, template: "told-said", pattern: null, parts: [...side(0, at), { word: x.w, source: ref(x.src) }, ...side(at + 1, ws.length)], variants: variants(name, splitCamel(name), { id: "quote" }) } };
     }

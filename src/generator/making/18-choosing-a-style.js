@@ -5,7 +5,7 @@
       //            ascendancy  class  neither  more     ascendancy  class  neither
       fuse:       [  33,    36,     0,     26,       0,       0,     0],     // CrimsonTusk: a word of the capsule and one of the pick
       capsule:    [  31,    25,     7,      6,      28,      25,     9],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
-      said:       [  70,    70,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
+      said:       [  22,    22,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
       ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
       company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
       voice:      [  20,    23,    23,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
@@ -76,7 +76,7 @@
     const STYLES = {
       fuse: { tries: 12, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 0.4 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 0.4 : 1), make: c => fuseTale(c.game, c.recent, c.picks, c.eyes) },
       capsule: { tries: 4, tune: c => (c.tone === "epic" && c.picks ? (curClass ? 0.95 : 1.3) : 1) * (c.e && ({ meta: 0.45, quote: 0.45, mtx: 0.6 })[c.e.cat] || 1), make: c => { const typed = c.picks ? c.picks.filter(e => e.cat === "own") : []; return typed.length > 1 ? null : ascTale(c.game, c.recent, typed.length ? typed : c.picks, c.eyes); } },
-      said: { tries: 16, extra: true, tune: saidRich, make: saidTale },
+      said: { tries: 16, extra: true, tune: c => saidRich(c) * (curClass && c.e && ["boss", "god", "writing", "concept"].includes(c.e.cat) ? 0.4 : 1), make: saidTale },      // with a class chosen, the class is to be seen too
       ties: { tries: 6, extra: true, tune: c => tieRich(c.e, c.game) * (c.e && ["boss", "god"].includes(c.e.cat) ? 2 : 1), make: tieTale },      // people are named often enough
       company: { tries: 8, make: companyTale },
       voice: { tries: 14, make: voiceTale },

@@ -22,10 +22,10 @@
       return name && src ? madeOf(name, "fore", f + " {" + (PATTERN_SAID[src.cat] || "word") + "}", [{ word: f, source: null }, { word: x.w, source: src }], c) : null;
     }
     /* Straight there, nothing else: ExarchRush, Mavenrush, LabRush, ActSixRush. With nothing picked it is one of the things players do rush */
-    const RUSHED = { 1: ("Searing Exarch:Exarch|Eater of Worlds:Eater|The Maven:Maven|The Shaper:Shaper|The Elder:Elder|Sirus:Sirus|Atziri:Atziri|Kitava:Kitava|Cortex:Cortex|Catarina:Catarina|Dominus:Dominus|Merveil:Merveil|Piety:Piety|Malachai:Malachai|Brutus:Brutus|Innocence:Innocence|" +
-        "Labyrinth:Lab|Labyrinth:Lab|Labyrinth:Lab|Temple of Atzoatl:Temple|Forbidden Sanctum:Sanctum|The Docks:Docks|Oriath:Oriath|Highgate:Highgate|The Sewers:Sewers|Voidstone:Voidstone|Voidstone:Voidstone|Voidstone:Voidstone").split("|"),
+    const RUSHED = { 1: ("The Searing Exarch:Exarch|The Eater of Worlds:Eater|The Maven:Maven|The Shaper:Shaper|The Elder:Elder|Sirus:Sirus|Atziri:Atziri|Kitava:Kitava|Cortex:Cortex|Catarina:Catarina|Dominus:Dominus|Merveil:Merveil|Piety:Piety|Malachai:Malachai|Brutus:Brutus|Innocence:Innocence|" +
+        "Labyrinth:Lab|Labyrinth:Lab|Labyrinth:Lab|The Temple of Atzoatl:Temple|The Forbidden Sanctum:Sanctum|The Docks:Docks|Oriath:Oriath|Highgate:Highgate|The Sewers:Sewers|Voidstone:Voidstone|Voidstone:Voidstone|Voidstone:Voidstone").split("|"),
       2: ("Zarokh, the Temporal:Zarokh|The Trialmaster:Trialmaster|Count Geonor:Geonor|Jamanra:Jamanra|Doryani:Doryani|Olroth:Olroth|Atziri, the Fell Serpent:Atziri|Arbiter of Divinity:Arbiter|The Rust King:RustKing|" +
-        "Trial of Chaos:Chaos|Trial of the Sekhemas:Sekhemas|Iron Citadel:Citadel|Simulacrum:Simulacrum|Temple of Atziri:Temple|Ogham:Ogham|Utzaal:Utzaal|Clearfell:Clearfell|Kingsmarch:Kingsmarch").split("|") };
+        "The Trial of Chaos:Chaos|Trial of the Sekhemas:Sekhemas|The Iron Citadel:Citadel|Simulacrum:Simulacrum|Temple of Atziri:Temple|Ogham:Ogham|Utzaal:Utzaal|Clearfell:Clearfell|Kingsmarch:Kingsmarch").split("|") };
     const RUSH_TIMES = "DayOne|HourOne|HourTwo|WeekOne|Midnight|Weekend|Christmas|LeagueStart|Endgame|Campaign|FirstMap|RedMap|LunchBreak|LastMinute".split("|"), ACT_NO = "One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten".split("|");
     const RUSH_CATS = new Set(["boss", "god", "place", "league", "mechanic", "own"]), CLOCK_CATS = new Set([...RUSH_CATS, "unique", "skill"]);
     // {x} is what is rushed, {t} a time in front of it
@@ -103,7 +103,7 @@
       "1|Harvest|Harvesting|Lifeforce;1|Ritual|Ritualing|Vessels;2|Ritual|Ritualing|Omens;1|Legion|Legion|Splinters Emblems Incubators;1|Expedition|Expedition|Logbooks Artifacts;2|Expedition|Expedition|Logbooks Artifacts;1|Delirium|Delirium|Clusters Splinters;2|Delirium|Delirium|Splinters;" +
       "1|Abyss|Abyss|Stygians;2|Abyss|Abyss|Bones;2|Rise of the Abyssal|Abyss|Bones;1|Bestiary|Bestiary|Beasts;1|Betrayal|Betrayal|Scarabs;1|Ultimatum|Ultimatum|Catalysts;1|Harbinger|Harbinger|Shards;1|Metamorph|Metamorph|Catalysts Organs;1|Labyrinth|Labbing|Gems Ascendancy;" +
       "1|Settlers of Kalguur|Settlers|Gold Ore Runes;1|Ancestor|Ancestor|Tattoos Omens;1|Necropolis|Necropolis|Coffins Corpses;1|Affliction|Affliction|Wisps Charms Tinctures;1|Perandus|Perandus|Coins;1|Talisman|Talisman|Talismans;2|Runes of Aldur|Aldur|Runes Verisium;" +
-      "2|Trial of Chaos|Chaos|SoulCores;2|Trial of the Sekhemas|Sekhemas|Relics").split(";").map(r => r.split("|"));
+      "2|The Trial of Chaos|Chaos|SoulCores;2|Trial of the Sekhemas|Sekhemas|Relics").split(";").map(r => r.split("|"));
     const LOOT_ANY = "Divs Divs Divs Tinks Mirrors Mageblood Exalts Loot Uniques Gold".split(" "), LOOT_ANY_2 = "Divs Divs Divs Tinks Mirrors Exalts Loot Uniques Gold Omens".split(" "), LOOT_DOING = "Grinding Grinding Farming Mapping Bossing Gambling Fishing Leveling".split(" ");
     const LOOT_NAMED = { Divs: "Divine Orb", Tinks: "Tink", Mirrors: "Mirror of Kalandra", Mageblood: "Mageblood", Exalts: "Exalted Orb", Gold: "Gold", Lifeforce: "Lifeforce", Vessels: "Ritual Vessel", Logbooks: "Expedition Logbook", Clusters: "Cluster Jewel", Stygians: "Stygian Vise", Coins: "Exotic Coinage", Contracts: "Heist Contract", Blueprints: "Heist Blueprint", Splinters: "Simulacrum Splinter" };
     const LOOT_FORMS = { mixed: ["{v}For{l}:8", "Still{v}For{l}:1", "{v}OnlyFor{l}:0.7"], silly: ["{v}For{l}:6", "Still{v}For{l}:1.5", "{v}ForNo{l}:1.3", "{v}ForMy{l}:0.7", "{v}For{l}Again:0.7", "{v}For{l}Irl:0.5"] };

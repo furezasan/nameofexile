@@ -95,6 +95,8 @@
       const heaps = new Map();
       for (const b of best.values()) if (b.x !== root && b.x.cat !== "class" && b.x.cat !== "expansion" && (root.cat === "league" || !own(b.x)) && !(b.x.cat === "league" && (b.kind !== "inIt" || b.way.length > 1))) keepIn(heaps, b.d + "|" + b.kind + "|" + (b.kind === "theme" ? "" : b.x.cat === "god" ? "boss" : b.x.cat), b);
       const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (root.cat === "league" && l[0].kind !== "theme" && PERSON.has(l[0].x.cat) ? 4 : 1) / (l.length > 40 ? Math.log(l.length / 40) + 1 : 1) }));
+      // What is in a league itself is at least half of it, however much else it is tied to
+      if (root.cat === "league") { const sum = f => out.reduce((n, h) => n + (f(h.l[0].d < 2) ? h.w : 0), 0), own = sum(x => x), far = sum(x => !x); if (own && far > own) for (const h of out) if (h.l[0].d >= 2) h.w *= own / far; }
       if (heapSeen.size > 60) heapSeen.clear();
       heapSeen.set(key, out);
       return out;

@@ -517,6 +517,11 @@ for (const l of (await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8
   version("base", "Synthesised", names);
 }
 for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { lines, extra: [] });
+// Tattoos and runegrafts are currency to the game files and go with what is socketed here: one name, one entry
+{
+  const set = new Set([...ordered.get("socket").lines.filter(Boolean), ...ordered.get("socket").extra].map(keyOf)), c = ordered.get("currency"), twin = l => l && set.has(keyOf(l));
+  c.lines = c.lines.filter(l => l && !twin(l)); c.extra = c.extra.filter(l => !twin(l));
+}
 /* Every name into the database, those of js/data.js as well, and the site's list out of it again */
 const db = openDb("data");
 {

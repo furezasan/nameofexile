@@ -10,7 +10,7 @@ for (const c of "Red Green Blue Orange Yellow Pink Purple Black White Grey Brown
   for (let i = 0; i < 150; i++) {
     const r = make(e, i % 2 ? "1" : "2", i);
     if (!r) { bad.push(c + " no name"); break; }
-    names.add(r.name); if (r.parts.some(p => p.source && p.source.id === e.id)) shown++;
+    names.add(r.name); if (r.tells === e.id || r.parts.some(p => p.source && p.source.id === e.id)) shown++;      // or a phrase of the game about it: PrettyBlueEyes
     if (SHADES[c]) for (const o in SHADES) if (o !== c && r.parts.some(p => p.source && p.source.id === e.id && SHADES[o].split(" ").includes(p.word))) mixed++;
   }
   if (shown < 140 || names.size < 110 || mixed) bad.push(c + " shown " + shown + " different " + names.size + " mixed " + mixed);

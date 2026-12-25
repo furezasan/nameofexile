@@ -16,7 +16,7 @@
         const list = s => (s ? s.split(",").map(x => x.trim()).filter(Boolean) : []);
         const e = makeEntry(id++, m[1], m[2], cat, list(m[3]), false, null, list(m[4]), m[6] || "", list(m[5]).map(k => k.split(":")[0]));
         for (const k of list(m[5])) if (k.includes(":")) (e.onlyIn = e.onlyIn || {})[k.split(":")[0]] = k.split(":")[1];      // flask:1, only so in PoE1
-        e.extra = extra;
+        e.extra = extra && !(typeof window !== "undefined" && window.NOE_WELL_KNOWN || "").split(";").includes(e.name);
         entries.push(e);
       }
     };

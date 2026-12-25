@@ -14,5 +14,5 @@ const nodes=g.passives(cls,G,asc);for(const k of kinds){const P=pool[G+k];if(!P.
 const own=set([e.name,...e.tokens.map(t=>t.w)]);if(!near.has(G+e.id))near.set(G+e.id,set(g.around(e.id,G).flatMap(m=>[...m.n,...m.a,...m.who,...m.hues,...m.jokes])));const nr=near.get(G+e.id);
 let n=0,u=0,c=0,b=0,fail=0;const names=[],un=[],cn=[];
 for(let j=0;j<ROLLS;j++){const r=g.generate({game:G,cls,asc:asc||undefined,tone,chips:[e.id],avoid:names.slice(-8)});if(!r){fail++;continue}names.push(r.name);n++;const w=words(r.name);
-const x=!!r.via&&r.tells===e.id||r.parts.some(p=>p.source&&p.source.id===e.id)||w.some(z=>own.has(z)||nr.has(z)),y=w.some(z=>mine.has(z)&&!own.has(z))||r.parts.some(p=>p.source&&!p.kin&&p.source.id!==e.id&&(p.source.cat==="class"||nodes.has(p.source.id)));u+=x;c+=y;b+=x&&y;if(!x)un.push(r.name);if(!y)cn.push(r.name+"~"+r.template)}
+const x=r.tells===e.id||r.parts.some(p=>p.source&&p.source.id===e.id)||w.some(z=>own.has(z)||nr.has(z)),y=w.some(z=>mine.has(z)&&!own.has(z))||r.parts.some(p=>p.source&&!p.kin&&p.source.id!==e.id&&(p.source.cat==="class"||nodes.has(p.source.id)));u+=x;c+=y;b+=x&&y;if(!x)un.push(r.name);if(!y)cn.push(r.name+"~"+r.template)}
 console.log(JSON.stringify([G,cls,asc,tone,k,e.name,n,u,c,b,fail,new Set(names).size,un.slice(0,2),cn.slice(0,3),names.slice(0,3)]))}}});

@@ -27,8 +27,8 @@ if (!g.search("the raven", "2", 1).some(e => /^Tangmazu/.test(e.name))) bad.push
 const his = x => x && x.cat === "quote" && /(?:The Raven|Strange Voice) line|Delirium atlas passives/.test(x.desc || ""), taunts = {};
 for (const [n, c, v, least, most] of [["Tangmazu, the Raven Trickster", "boss", "2", 32, 180], ["Delirium", "league", "2", 32, 180], ["Delirium", "league", "1", 17, 180], ["Mana", "mechanic", "2", 2, 90], ["Flask", "mechanic", "2", 1, 90]]) {
   const e = (v === "2" ? find2 : find)(n, c), rolls = 400; let k = 0, whole = 0; const same = {};
-  for (let i = 0; i < rolls; i++) { const r = e && g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && lines.has(r.name.toLowerCase())) whole++; if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) { k++; same[r.name] = (same[r.name] || 0) + 1; } }
-  if (whole > 16) bad.push(n + " copies " + whole + " of " + rolls);      // remade, seldom word for word
+  for (let i = 0; i < rolls; i++) { const r = e && g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && r.template !== "told-line" && lines.has(r.name.toLowerCase())) whole++; if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) { k++; same[r.name] = (same[r.name] || 0) + 1; } }
+  if (whole > 16) bad.push(n + " copies " + whole + " of " + rolls);      // remade, seldom word for word. A phrase as it was said is a kind of its own
   if (Math.max(...Object.values(same), 0) > 4) bad.push(n + " repeats " + JSON.stringify(same));
   // The raven has fewer lines in PoE1: a longer look, so chance does not decide
   if (v === "1") { for (let i = 0; i < rolls * 3; i++) { const r = g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) k++; } k = Math.round(k / 4); }
@@ -38,7 +38,7 @@ for (const [n, c, v, least, most] of [["Tangmazu, the Raven Trickster", "boss", 
 const names = new Set(g.entries.filter(e => !["own", "meta", "build", "mtx", "class", "quote"].includes(e.cat) && / /.test(e.name)).map(e => e.full.toLowerCase())), remade = {};
 for (const [n, c] of [["Cyclone", "skill"], ["Headhunter", "unique"], ["Fire", null], ["", null]]) {
   const e = n && g.entries.find(x => x.name === n && (c ? x.cat === c : x.cat !== "quote" && x.cat !== "mtx") && x.game !== "1"); let k = 0, whole = 0;
-  for (let i = 0; i < 500; i++) { const r = g.generate({ game: "2", cls: "any", tone: "mixed", chips: e ? [e.id] : [], avoid: [] }); if (!r) continue; const low = r.name.toLowerCase(); if (lines.has(low) || names.has(low)) whole++; if (/^told-re(?:made|shaped)$/.test(r.template)) { k++; if (e && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push(r.name + " without " + n); } }
+  for (let i = 0; i < 500; i++) { const r = g.generate({ game: "2", cls: "any", tone: "mixed", chips: e ? [e.id] : [], avoid: [] }); if (!r) continue; const low = r.name.toLowerCase(); if (r.template !== "told-line" && (lines.has(low) || names.has(low))) whole++; if (/^told-re(?:made|shaped)$/.test(r.template)) { k++; if (e && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push(r.name + " without " + n); } }
   remade[n || "no pick"] = k; if (k < 8) bad.push(n + " remade " + k + " of 500"); if (whole > 12) bad.push(n + " copies " + whole + " of 500");
 }
 for (const l of ["YoureOutOfMana", "ThatFlaskIsEmpty", "TryNotDying", "StillSaneExile"]) if (!lines.has(l.toLowerCase())) bad.push("no taunt " + l);

@@ -76,8 +76,19 @@
     const [text, by, who, named] = o.line; let s = "", at = 0; for (const [i, len, n] of named) { s += esc(text.slice(at, i)) + link(N[n], text.substr(i, len), here); at = i + len; }
     return `<blockquote>${s + esc(text.slice(at))}<cite>${link(N[who], by, here)}</cite></blockquote>`;
   };
+  /* Spoilers: who killed, betrayed or became whom, and what people say. Shown unless you choose otherwise; then each waits behind a button of its own */
+  const TWIST = /^(?:is|slew|was slain by|betrayed|was betrayed by|imprisoned|was imprisoned by|became|was once|became queen of|can become|is a new form of|cast out|was cast out by|overthrew|was overthrown by|conquered|was conquered by|succeeded|was succeeded by|fooled|was fooled by|infected|drank|raised from the dead|brought down|made|saved|defected from)$|vessel|took the body|raised from the dead|laid waste|brought down|divine spark|disguise|took the shape|infected by|to sleep|abandoned by|plot|heart|experimented|drunk by|avatar|new life|saved by|trapped|is the prison|sought to control|sought for its power|target of/;
+  const twist = o => !!o.line && o.type === 0 && TWIST.test(o.does), COVER = `<button type="button" class="cover" data-reveal>Story Spoiler. Show</button>`;
+  let hidden = false; try { hidden = localStorage.getItem("noe-graph-spoilers") === "hidden"; } catch {}
+  const eyeSays = () => (hidden ? "Spoilers Hidden" : "Spoilers Shown");      // an open eye, or one crossed out
+  const spoilers = () => `<button type="button" data-spoilers aria-label="Hide Spoilers" aria-pressed="${hidden}" title="${eyeSays()}">${EYE}</button>`, saySpoilers = () => { document.body.classList.toggle("nospoil", hidden); for (const b of document.querySelectorAll("[data-spoilers]")) { b.setAttribute("aria-pressed", hidden); b.title = eyeSays(); } };
+  document.addEventListener("click", e => {
+    const show = e.target.closest("[data-reveal]"), flip = e.target.closest("[data-spoilers]");
+    if (show) { e.stopPropagation(); const at = show.closest(".spoil"); at.classList.add("seen"); const to = at.querySelector("button:not(.cover), blockquote"); if (to) { if (to.tagName === "BLOCKQUOTE") to.tabIndex = -1; to.focus({ preventScroll: true }); } }
+    if (flip) { hidden = !hidden; try { localStorage.setItem("noe-graph-spoilers", hidden ? "hidden" : "shown"); } catch {} for (const x of document.querySelectorAll(".spoil.seen")) x.classList.remove("seen"); saySpoilers(); toast(eyeSays()); }
+  }, true);
   // Ties a name is not part of: the ones they tell of, and the ones whose line names them
-  const aside = (n, title, list) => (list.length ? `<h2 class="label">${title}</h2><ul>${list.map(o => `<li><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(o.does)} ${esc(o.to.said)}</span></button>${quote(o, n)}</li>`).join("")}</ul>` : "");
+  const aside = (n, title, list) => (list.length ? `<h2 class="label">${title}</h2><ul>${list.map(o => `<li${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(o.does)} ${esc(o.to.said)}</span></button>${twist(o) ? COVER : ""}${quote(o, n)}</li>`).join("")}</ul>` : "");
   const cap = s => s[0].toUpperCase() + s.slice(1);
 
   /* ---------- one name ---------- */
@@ -93,11 +104,11 @@
     $("scene").innerHTML =
       `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` +
       (left.length ? `<span class="label side" style="left:26px">${n.kind === "Act" ? "Places and quests" : "Items and places"}${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
-      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
+      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}${twist(p.o) ? " spoil" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about" id="alone">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
-      words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+      words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${twist(o) ? COVER : ""}${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="back"></div>` + (isLetter(n) ? "" : `<div id="talk"></div>`);
     $("told").scrollTop = 0; facts(n); talk(n);
     document.title = n.short + ": Name Graph";
@@ -160,7 +171,7 @@
   function talk(n) {
     file("talk.js").then(() => {
       const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game), f = ((window.NOE_FLAVOUR || {})[N.indexOf(n)] || []).filter(x => !game || !x[1] || x[1] === game); if (me !== n || !(l.length || f.length) || !$("talk")) return;
-      $("talk").innerHTML = (f.length ? `<h2 class="label">${isLetter(n) ? "What It Says" : isMastery(n) ? "What You Can Choose" : "Flavour Text"}</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2><ul>` + l.map(([who, by, text]) => `<li><blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote></li>`).join("") + "</ul>");
+      $("talk").innerHTML = (f.length ? `<h2 class="label">${isLetter(n) ? "What It Says" : isMastery(n) ? "What You Can Choose" : "Flavour Text"}</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2><div class="spoil"><button type="button" class="cover" data-reveal>May Spoil The Story. Show</button><ul>` + l.map(([who, by, text]) => `<li><blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote></li>`).join("") + "</ul></div>");
     }, () => {});
   }
   // Too many for the picture: some of every sort, the closest first
@@ -174,8 +185,9 @@
   const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, LINK = icon('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>');
   const OTHER = icon('<circle cx="4.5" cy="12" r="2"/><path d="M6.5 12c5.5 0 4-6.5 9.5-6.5h4.5M17.5 2.5l3 3-3 3M6.5 12c5.5 0 4 6.5 9.5 6.5h4.5M17.5 15.5l3 3-3 3"/>');
   const SPARKLE = icon('<path d="M11 4c.8 5 2.5 6.7 7.5 7.5-5 .8-6.7 2.5-7.5 7.5-.8-5-2.5-6.7-7.5-7.5C8.5 10.7 10.2 9 11 4zM19 3v4M17 5h4M19.5 17v3M18 18.5h3"/>');
+  const EYE = icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="shut" d="m4 4 16 16"/>');
   const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
-  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
+  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`}${spoilers()}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
   const passed = (x, n) => { for (; x; x = x.back) if (x.n === n) return true; return false; };      // never the same name twice
@@ -214,9 +226,9 @@
     const all = ways(a, b), at = turn < all.length ? turn : 0, steps = all[at], n = steps && steps.length, again = document.activeElement?.hasAttribute("data-next"); turn = at;
     cast = null;
     $("scene").innerHTML = steps
-      ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map((o, i) => `<div class="step ${o.type === OURS ? "ours" : ""}" style="animation-delay:${i * 180 + 80}ms"><p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
+      ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map((o, i) => `<div class="step ${o.type === OURS ? "ours" : ""}${twist(o) ? " spoil" : ""}" style="animation-delay:${i * 180 + 80}ms">${twist(o) ? COVER : ""}<p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No connection found</h1><p>${game ? "Not in this game alone. Try Both." : "No line found in the game that connects them yet."}</p></div></div>`;
-    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">${OTHER}Another Path</button>` : ""}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
+    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">${OTHER}Another Path</button>` : ""}${spoilers()}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
     document.title = `${a.short} to ${b.short}: Name Graph`; $("scene").querySelector(".thread").scrollTop = 0; if (again) $("told").querySelector("[data-next]")?.focus();
     return steps ? [a, ...steps.map(o => o.to)] : [a, b];
   }
@@ -254,7 +266,7 @@
   let moves = !matchMedia("(prefers-reduced-motion: reduce)").matches; try { const m = localStorage.getItem("noe-graph-motion"); if (m) moves = m === "on"; } catch {}
   const sayMotion = () => { $("motion").innerHTML = moves ? MOVING + "Motion On" : STILL + "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
   const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; draw(); };      // the regions open like flowers
-  $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion();
+  $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion(); saySpoilers();
 
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };

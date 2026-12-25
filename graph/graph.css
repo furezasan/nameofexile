@@ -83,10 +83,11 @@
 
 /* the same in words, each with the game's own line */
 .told h2 { margin: 30px 0 4px; }
-.told .does { display: flex; flex-wrap: wrap; gap: 8px; }
+.told .does { display: flex; gap: 8px; white-space: nowrap; }
 .told .does + p { margin: 16px 0 0; }
-.told .does :is(a, button) { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.told .does :is(a, button) { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
 .told .does :is(a, button):hover { border-color: var(--gold); }
+@media (max-width: 350px) { .told .does :is(a, button):not([data-spoilers]) .ic { display: none; } }      /* one line on the smallest phones too */
 .told :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .about { color: var(--muted); font-size: 14px; }
 .told .words { margin: 8px 0 0; line-height: 1.6; }
@@ -101,6 +102,15 @@
 .told ul { list-style: none; margin: 0; padding: 0; }
 .told li { padding: 13px 0; border-top: 1px solid var(--line-soft); }
 .told li:first-child { border-top: 0; }
+/* Spoilers hidden: the story part waits behind a button */
+.told .spoil > .cover, .cover { display: none; }
+body.nospoil .spoil:not(.seen) > .cover { all: unset; display: block; width: fit-content; margin-top: 6px; cursor: pointer; color: var(--muted); font-size: 14px; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-underline-offset: 3px; }
+body.nospoil .spoil:not(.seen) > .cover:hover { color: var(--gold-bright); }
+body.nospoil .spoil:not(.seen) > .cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+.nospoil .spoil:not(.seen) > :is(blockquote, ul, p), .nospoil li.spoil:not(.seen) > button:not(.cover) span, .nospoil .near.spoil small { display: none; }
+.told .does [data-spoilers] { flex: none; width: 38px; padding: 0; justify-content: center; }
+[data-spoilers][aria-pressed="false"] .shut { display: none; }
+.told .does [data-spoilers][aria-pressed="true"] { border-color: rgba(226, 189, 116, 0.6); background: rgba(226, 189, 116, 0.13); color: var(--gold-bright); }
 .told li > button { all: unset; box-sizing: border-box; cursor: pointer; line-height: 1.35; }
 .told li > button b { font-weight: 600; }
 .told li > button span { color: var(--muted); }

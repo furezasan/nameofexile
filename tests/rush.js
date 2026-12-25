@@ -1,7 +1,7 @@
 // Straight there or against the clock: ExarchRush, Mavenrush, LabRush, ActSixRush, TwoVoidRush, LabAnyPercent. Never in Epic, never an act or a Voidstone the game does not have
 const g = require("./load.js"), bad = new Set(), P = l => l[Math.floor(Math.random() * l.length)], T = Date.now(), seen = { 1: new Set(), 2: new Set() };
 const find = (n, G) => g.entries.find(e => e.name === n && ["boss", "god", "place", "mechanic"].includes(e.cat) && (e.game === "b" || e.game === G));
-const want = [["Searing Exarch", "1", /ExarchRush/], ["The Maven", "1", /Mavenrush/], ["Labyrinth", "1", /LabRush/], ["Voidstone", "1", /VoidstoneRush/], ["Voidstone", "1", /(?:Two|Three|Four)VoidRush/], ["Voidstone", "1", /FirstToVoidstone/], ["Arbiter of Ash", "2", /ArbiterRush/], ["Labyrinth", "1", /Lab(?:AnyPercent|Speedrun)/]];
+const want = [["The Searing Exarch", "1", /ExarchRush/], ["The Maven", "1", /Mavenrush/], ["Labyrinth", "1", /LabRush/], ["Voidstone", "1", /VoidstoneRush/], ["Voidstone", "1", /(?:Two|Three|Four)VoidRush/], ["Voidstone", "1", /FirstToVoidstone/], ["Arbiter of Ash", "2", /ArbiterRush/], ["Labyrinth", "1", /Lab(?:AnyPercent|Speedrun)/]];
 for (const [n, G, re] of want) {
   const e = find(n, G), t = Date.now(); let ok = false;
   if (!e) { bad.add("no entry " + n); continue; }
