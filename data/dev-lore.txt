@@ -5,8 +5,15 @@
 # hedged: they said likely, possibly, or gave it as their own guess. Its text has to say so too: don't make it surer than it was. All were read in the post itself on 25 Dec 2026: don't look them up again.
 # A tie in data/lore-ties.tsv needs a line in the game. What is only here doesn't make one.
 
+[2656173 | Oct 2019]
+boss: Cassia | firm | A nun and a Templar engineer, exiled for misusing the Templars' resources and still somewhat brainwashed by them. While they were making her the developers called her Technonun. Cassia is also a name for cinnamon, which keeps fungus away.
+
 [2859605 | May 2020]
 boss: The Elder | firm | The Elder falls after Kitava does, and before the Epilogue begins.
+
+[2891772 | Jun 2020]
+mechitem: Lifeforce | hedged | It might be only Corruption by another name: it makes and changes monsters, alters people and items, and tempts people into ruin.
+boss: Oshabi | firm | Meant to be pitied, not hated. She had done questionable things, but Corruption lured her in and tricked her.
 
 [2912852 | Jul 2020]
 1 place: Wraeclast | firm | Every new character washes ashore at the same moment, Day Zero, and lives in a timeline of their own. The history before that day is the same for all of them.

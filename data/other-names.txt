@@ -222,3 +222,4 @@ Vaal = vaal empire / vaal civilisation
 Karui = karui tribe / karui people
 Maraketh = maraketh tribe / desert people
 Riker Maloney = the midnight tinkerer
+Cassia = technonun

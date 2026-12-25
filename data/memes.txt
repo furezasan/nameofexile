@@ -5,6 +5,7 @@
 # Where they were found: Holten Files, sportskeeda.com on the Holten farm; Boat League, gamerant.com on the 3.15 teaser; Fishing Secrets, poewiki.net Fishing; Boots, pathofexile.com forum 3637570; Tornado Bird, forum 3643729; Streamer Client, gamespot.com and gamesradar.com on the Ultimatum queue, April 2021.
 # Path of Temple: the fresh start is from the host's words in pathofexile.com forum 3902986; the extra slots from the developers and "biggest so far" from the host's post on X, 6 Jan 2026; about 40,000 from that thread and mmojugg.com (some say 48,000 or 50,000 later, not confirmed). No post by the developers about it was found.
 # Added 25 Dec 2026 from pathofexile.com forum threads, each story read there and then confirmed by a player like the others: Still Sane, 2013570 and 2007745; Close Your Eyes, Two HP Regen, Small Indie Company and No Fun Allowed, 3120211; Path of Nerfs, 2035872; Orb of Refusing and Clived, 957976; Golden Door, 2007745; M-Posting, 1832045; RNGesus, 456909 and its Know Your Meme page.
+# Added 25 Dec 2026 too, and confirmed by a player like the others: Spork Totems, Wormblaster and Spellicopter. All three are named in the developers' post Celebrating Seven Years Since Open Beta, 28 Jan 2020. The rest is from pathofexile.com forum threads 284282 (Spork), 2130484 (Wormblaster) and 2170914 (Spellicopter), and the developers' Build of the Week post of 11 Jul 2018.
 # Who said "close your eyes" first was looked for and not found. That Small Indie Company began with other games is from a Blizzard forum thread, which names League of Legends (not confirmed).
 # Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
 
@@ -45,6 +46,9 @@ Path of Nerfs | about: War for the Atlas | beside: No Fun Allowed | means: The g
 Orb of Refusing | about: Orb of Fusing; Six Link; Socket | means: The Orb of Fusing, for anyone who has used hundreds and still has no six link. From the joke dictionary players wrote on the forum in 2014.
 Golden Door | about: Izaro; The Lord's Labyrinth; Golden Key | means: Where there is a golden key there must be a golden door. Izaro says so on every run of the Labyrinth, and players can recite it along.
 M-Posting | about: Legacy | means: Before Legacy league in 2017 players put a lone M everywhere. Some took it for a hint at the name of the next league, others for a reminder to press M, which opens the shop.
+Spork Totems | about: Spark; Fork; Spell Totem | means: Spark and Fork, cast by totems. Early in open beta, in 2013, they filled whole rooms with sparks and took the community by storm.
+Wormblaster | about: The Writhing Jar | beside: Path of Nerfs | means: A build that breaks the worms out of The Writhing Jar and blows them up, and everything around them too. The developers kept nerfing it and it kept coming back.
+Spellicopter | about: Weapon Swap; Blade Vortex | means: A build from 2018 that casts spells by swapping weapons as fast as it can, like the blades of a helicopter, until the server drops you. The developers called it a meme and showed it off anyway.
 Clived | beside: Small Indie Company | means: Broken, or down. In closed beta the servers went down just after a player had asked for it. It was planned, but the developers said it was that player's fault, and the name became the word for it.
 
 [Meme | Every Game With Loot]

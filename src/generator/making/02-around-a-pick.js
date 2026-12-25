@@ -43,7 +43,7 @@
     }
     const signsFor = (e, v) => (atlasIds.has(e.id) ? (atlasOf.get(v + "|" + e.id) || { signs: [] }).signs : e.cat === "unique" ? signsOf.get(v + "|" + e.name) || signsOf.get((v === "1" ? "2" : "1") + "|" + e.name) || [] : []);
     const PIECE_DULL = /^(?:The|Of|And|For|From|With|Replica|Greater|Lesser|Perfect|Deafening|Shrieking|Screaming|Wailing|Weeping|Muttering|Whispering|Support|Beyond|Under|Over|Into|One|Two|Three|His|Her|All|Core|Shot|General|Self)$/;
-    const SET_PHRASE = /^(?:Close Your Eyes|Orb of Refusing|Path of Nerfs)$/;      // jokes only as they are said: not YourPupil, SphereOfRefusing or RoadOfNerfs
+    const SET_PHRASE = /^(?:Close Your Eyes|Orb of Refusing|Path of Nerfs|Spork Totems)$/;      // jokes only as they are said: not YourPupil, SphereOfRefusing, RoadOfNerfs or IdolBeneathEffigy
     const single = w => w.replace(/([^su])s$/, "$1");
     // Mage and Blood for Mageblood, Head and Hunter for Headhunter: both halves have to be words of their own
     const known = w => synOf.has(w) || synAdj.has(w) || THEMES.themesOfWord(w).length > 0;
