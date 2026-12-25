@@ -118,6 +118,17 @@ export function buildFacts() {
     const WIKI = { unique: "item", base: "item", currency: "item", mechitem: "item", socket: "item", viscera: "item", card: "item", mtx: "item", skill: "item", support: "item", monster: "monster", boss: "monster npc", god: "monster npc", beast: "monster item", place: "area", notable: "passive", keystone: "passive", mechanic: "keyword event passive", ailment: "keyword", quest: "quest", writing: "item", league: "event" };
     const factsOf = db.prepare("SELECT field, value FROM wiki_fact WHERE page = ?"), groupsOf = db.prepare("SELECT name FROM wiki_group WHERE page = ? AND box = 0"), pages = new Map(), worn = new Map();
     for (const p of all("SELECT * FROM wiki_page WHERE gone = 0")) { const k = p.game + low(p.name); pages.set(k, [...(pages.get(k) || []), p]); }
+    // The patches: when it came, when it left if it did, and those whose notes speak of it. Of a page that is gone only when no other has the name
+    const left = new Map(), notes = new Map(), patch = v => /^\d+\.\d+/.exec(v || "")?.[0];
+    for (const p of all("SELECT * FROM wiki_page WHERE gone = 1")) { const k = p.game + low(p.name); left.set(k, [...(left.get(k) || []), p]); }
+    for (const r of all("SELECT page, patch FROM wiki_change ORDER BY rowid")) (notes.get(r.page) || notes.set(r.page, []).get(r.page)).push(patch(r.patch));
+    for (const n of names) {
+      const its = m => (m.get(n.game + low(n.name)) || []).filter(p => WIKI[n.kind]?.split(" ").includes(p.kind)), here = its(pages), l = here.length ? here : its(left); if (!l.length) continue;
+      if (!here.length) { const out = l.map(p => p.removed); if (l.every(p => patch(p.since))) only(n, "since", patch(l[0].since), "wiki"); const last = out.every(Boolean) && patch(out.sort((a, b) => b.localeCompare(a, "en", { numeric: true }))[0]);
+        // A later note on it may mean it came back. A unique's are about the copies people still have
+        if (last && (n.kind === "unique" || !l.some(p => (notes.get(p.id) || []).some(v => v.localeCompare(last, "en", { numeric: true }) > 0)))) fact(n, "removed", last, "wiki"); }
+      const came = new Set(l.map(p => patch(p.since))); for (const v of [...new Set(l.flatMap(p => notes.get(p.id) || []))].filter(v => v && !came.has(v)).sort((a, b) => b.localeCompare(a, "en", { numeric: true }))) fact(n, "notes", v, "wiki");
+    }
     for (const n of names) for (const p of pages.get(n.game + low(n.name)) || []) {
       if (!WIKI[n.kind] || !WIKI[n.kind].split(" ").includes(p.kind)) continue;
       const f = {}; for (const r of factsOf.all(p.id)) (f[r.field] ||= []).push(r.value); const one = k => (f[k] || [""])[0].trim(), num = k => (/^\d+$/.test(one(k)) ? +one(k) : 0), W = "wiki";

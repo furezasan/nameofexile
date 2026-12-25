@@ -79,12 +79,17 @@ const TABLES = {
   wiki: `
     -- A page of a community wiki, a source of its own: nothing here is the game's own word until the game files say so too.
     -- kind is its info box (item, monster, npc, area, passive, keyword, quest, event, class) or 'other'; sort says more: the item class, the rarity.
-    -- gone 1: no longer in the game, by the page's own history
-    CREATE TABLE wiki_page (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, title TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL, sort TEXT, since TEXT, gone INTEGER NOT NULL);
+    -- gone 1: no longer in the game, by the page's own history; removed: the patch that took it out
+    CREATE TABLE wiki_page (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, title TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL, sort TEXT, since TEXT, gone INTEGER NOT NULL, removed TEXT);
     CREATE INDEX wiki_page_name ON wiki_page (game, name COLLATE NOCASE);
     -- What its info box says, without the markup
     CREATE TABLE wiki_fact (page INTEGER NOT NULL REFERENCES wiki_page, field TEXT NOT NULL, value TEXT NOT NULL);
     CREATE INDEX wiki_fact_page ON wiki_fact (page, field);
+    -- What the patch notes said of it, whole, newest first: a change, a fix, or only a mention
+    CREATE TABLE wiki_change (page INTEGER NOT NULL REFERENCES wiki_page, patch TEXT NOT NULL, text TEXT NOT NULL);
+    CREATE INDEX wiki_change_page ON wiki_change (page);
+    -- Every patch and hotfix, and the day it came
+    CREATE TABLE wiki_patch (game INTEGER NOT NULL, patch TEXT NOT NULL, day TEXT, PRIMARY KEY (game, patch));
     -- What it is filed under: a category, or the box of links at its foot
     CREATE TABLE wiki_group (page INTEGER NOT NULL REFERENCES wiki_page, name TEXT NOT NULL, box INTEGER NOT NULL, PRIMARY KEY (page, name, box));
     -- The pages it names, and where: a field of the box, the opening lines ('') or a heading

@@ -40,13 +40,18 @@ function linksOf(s) {
   return out;
 }
 /* "Introduced to the game." is the last row of a page's history; the newest row that speaks of coming or going says which it is now */
-function history(t) {
+// Leaving has to be said of the page itself: "Removed from the game", or its own name first. A page on a skill also has "Anomalous gems have been removed"
+function history(t, name) {
+  const left = new RegExp("^\\**\\s*(?:(?:Removed|Disabled) from the game|No longer (?:exists|in the game)|(?:The )?" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?: [A-Z][a-z]+){0,4} (?:(?:is|are|was|were|has been|have been) (?:now )?(?:removed|disabled)(?: from the game|\\.|$)|no longer exists?))", "im");
   const rows = templates(t).filter(x => /^version history table row$/i.test(x.name)).map(x => [x.args[0]?.trim(), words(x.args.slice(1).join("|"))]);
-  const about = rows.map(([v, s]) => [v, /\b(?:re-?introduced|re-?added|returned to)\b/i.test(s) ? "in" : /(?:^|\n)\*?\s*(?:Introduced to|Added to) the game/i.test(s) ? "in" : /\b(?:removed from the game|no longer (?:exists|in the game)|has been removed(?: from the game)?\.|disabled from the game)/i.test(s) ? "out" : ""]).filter(x => x[1]);
-  return { since: about.filter(x => x[1] === "in").pop()?.[0] || null, gone: about[0]?.[1] === "out" };
+  const about = rows.map(([v, s]) => [v, /\b(?:re-?introduced|re-?added|returned to)\b/i.test(s) ? "in" : /(?:^|\n)\*?\s*(?:Introduced to|Added to) the game/i.test(s) ? "in" : left.test(s) ? "out" : ""]).filter(x => x[1]);
+  return { since: about.filter(x => x[1] === "in").pop()?.[0] || null, gone: about[0]?.[1] === "out", last: about[0], rows };
 }
 
-const db = openDb("wiki"), pages = [], facts = [], groups = [], links = [], others = [], texts = [];
+// 3.10.0 is later than 3.9.2b
+const later = (a, b) => a.localeCompare(b, "en", { numeric: true }) > 0;
+
+const db = openDb("wiki"), pages = [], facts = [], groups = [], links = [], others = [], texts = [], changes = [], patches = new Map();
 for (const game of [1, 2]) {
   const heard = [];
   const dir = `${FROM}/poe${game}/`; if (!existsSync(dir + ".state.json")) { console.log("no pages for game", game); continue; }
@@ -75,8 +80,11 @@ for (const game of [1, 2]) {
     }
     for (const g of group) { const [name, b] = g.split("\n"); groups.push({ page: id, name, box: +b }); }
     for (const l of linked) { const [target, p] = l.split("\n"); links.push({ page: id, target, part: p }); }
-    const h = history(t);
-    pages.push({ id, game, title, name: title.replace(/ \([^()]*\)$/, ""), kind, sort: had.class_id || had.rarity || had.subheader || had.type || null, since: h.since, gone: h.gone || had.removal_version ? 1 : 0 });
+    const h = history(t, title.replace(/ \([^()]*\)$/, "")), out = had.removal_version || (h.gone ? h.last[0] : ""), back = h.last?.[1] === "in" && had.removal_version && later(h.last[0], had.removal_version);
+    for (const [patch, text] of h.rows) if (/^\d+\.\d/.test(patch || "") && text) changes.push({ page: id, patch, text });
+    const v = all.find(x => /^version$/i.test(x.name)), is = k => words(v?.args.find(a => a.split("=")[0].trim() === k)?.split("=").slice(1).join("=") || "").trim();
+    if (v && /^\d/.test(is("patch"))) { const day = new Date(is("patchdate") + " UTC"); patches.set(game + " " + is("patch"), { game, patch: is("patch"), day: isNaN(day) ? null : day.toISOString().slice(0, 10) }); }
+    pages.push({ id, game, title, name: title.replace(/ \([^()]*\)$/, ""), kind, sort: had.class_id || had.rarity || had.subheader || had.type || null, since: h.since, gone: h.gone || had.removal_version ? 1 : 0, removed: !back && /^\d+\.\d/.test(out) ? out : null });
   }
   /* Only what we don't have: the game's own wording wins. The wiki's copies have slips in them, so a speech is known when most runs of four words in it are; a short one when it is
      there as it stands. One that is on two pages counts once */
@@ -92,6 +100,6 @@ for (const game of [1, 2]) {
   console.log("game", game, "speeches", heard.length, "new to us", fresh.length);
   console.log("game", game, "titles", state.completed_titles.length, "without a file", lost.length, lost.slice(0, 5).join(", "));
 }
-put(db, "wiki_page", pages); put(db, "wiki_fact", facts); put(db, "wiki_group", groups); put(db, "wiki_link", links); put(db, "wiki_other_name", others); put(db, "wiki_text", texts);
-console.log({ pages: pages.length, facts: facts.length, groups: groups.length, links: links.length, otherNames: others.length });
+put(db, "wiki_page", pages); put(db, "wiki_fact", facts); put(db, "wiki_group", groups); put(db, "wiki_link", links); put(db, "wiki_other_name", others); put(db, "wiki_text", texts); put(db, "wiki_change", changes); put(db, "wiki_patch", [...patches.values()]);
+console.log({ pages: pages.length, facts: facts.length, groups: groups.length, links: links.length, otherNames: others.length, changes: changes.length, patches: patches.size });
 db.close();
