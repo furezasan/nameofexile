@@ -154,6 +154,16 @@ export function buildFacts() {
     const b = T.bodyOf(n.name, n.kind), k = b && (b.kind === "own" ? b.like : b.kind); if (k && T.bodyOf(n.name, "monster")) only(n, "body", k, "ours");
     const body = bodyIs.get([n.kind, n.name, n.game].join("|")); if (body && !(n.kind === "god")) only(n, "creature", byBody.get(body), "ours");
   }
+  // Memes and players' own words (tools/memes.txt): nobody but the players tells where they come from
+  {
+    const terms = new Map(); for (const n of names) if (n.kind === "meta") terms.set(n.name, [...(terms.get(n.name) || []), n]);
+    let sort = "", from = ""; for (const l of readFileSync(new URL("memes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+      if (!l || l[0] === "#") continue; if (l[0] === "[") { [sort, from] = l.slice(1, -1).split(" | "); continue; }
+      const [name, seen] = l.split(" | "), source = from === "The Game" ? "game" : seen ? "knowyourmeme" : "players"; if (!terms.has(name)) throw new Error(`memes.txt: no player term is called ${name}`);
+      for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); }
+    }
+    for (const n of names) if (n.kind === "meta") only(n, "sort", "Player Term", "players"); else if (n.kind === "build") { only(n, "sort", "Player Build", "players"); }
+  }
   // A version is what the plain one is
   const VERSION = /^(Synthesised|Foulborn|Runeforged|Runemastered|Corrupted|Replica) (.+)$/, factsAt = new Map(); for (const r of rows) { const k = [r.kind, r.name, r.game].join("|"); factsAt.set(k, [...(factsAt.get(k) || []), r]); }
   for (const n of names) { const m = VERSION.exec(n.name), l = m && factsAt.get([n.kind, m[2], n.game].join("|")); if (!l) continue; const own = new Set((factsAt.get([n.kind, n.name, n.game].join("|")) || []).map(r => r.field)); fact(n, "version", m[1]); for (const r of l) if (r.field !== "since" && !own.has(r.field)) fact(n, r.field, r.value, r.source); }

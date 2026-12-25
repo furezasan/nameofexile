@@ -1,0 +1,80 @@
+# Memes, and the other words players have for things. They were made up in chat, on forums and on social media, so no game file and no wiki tells where they come from.
+# These facts have the source "players". With "| knowyourmeme: page" the origin was looked up there on 25 Dec 2026: don't look it up again.
+# Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
+
+[Meme | Path of Exile Players]
+MSPaint Build
+Boat League
+Scuba League
+Boots
+Minesweeper
+Private League
+The Vision
+Holten Files
+Path of Temple
+Meaningful Combat
+Magic Gear
+Tornado Bird
+Rune Math
+Waiting Room
+Team Bear
+Team Wolf
+Heist Main
+Mole People
+Conspiracy Board
+Remnant Reader
+Gardener
+Tower Defence
+Hideout Warrior
+Path of Excel
+Slot Machine
+Streamer Client
+Fishing Secrets | knowyourmeme: subcultures/path-of-exile
+
+[Meme | Stream Chat]
+Le Toucan | knowyourmeme: le-toucan
+Pog | knowyourmeme: pogchamp
+Sadge | knowyourmeme: sadge
+KEKW | knowyourmeme: kekw
+Malding | knowyourmeme: malding
+
+[Meme | The Internet]
+Let Him Cook | knowyourmeme: let-him-cook-let-that-boy-cook
+Big W | knowyourmeme: l-and-w-slang
+Big L | knowyourmeme: l-and-w-slang
+
+[Player Term | Speedrunning]
+Any%
+Glitchless
+Time Trial
+World Record
+Personal Best
+Gold Split
+Speedrunning
+
+# What the game calls you
+[Name For You | The Game]
+Godslayer
+Demon of Atzoatl
+Exile
+
+# Words of the game's own tooltips and text
+[Game Term | The Game]
+Minimum Modifier Level
+Proximal Tangibility
+Effective Chance
+Expected Knockback
+Limb Modification
+Conditional Usage
+Revival Availability
+Item Level
+Recruitment Opportunity
+Account Bound
+Naturally Spawning
+Non-Stacking
+Movement Speed
+Stun Threshold
+Light Radius
+Recoup
+Challenges
+Achievements

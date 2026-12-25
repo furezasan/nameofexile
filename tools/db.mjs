@@ -42,7 +42,7 @@ const TABLES = {
     -- What is known of a name (tools/build-facts.mjs), as many rows as it has facts, a name of both games with its own for each.
     -- field: sort (Body Armour, Rune, Map), attribute, level, people (whose make, whose man), creature (Beast, Undead ...), body (its sort in tools/bodies.txt), rarity, tag (a gem's), goes on (a mod's),
     -- act, land (a place's), tree (whose passive), set (how many cards), piece (a cosmetic's), part (a viscera's), since (the version it came with), began (a league's day), by (a letter's writer).
-    -- source: game, or wiki where the game's files don't say
+    -- source: game, or wiki where the game's files don't say. Memes and slang: players, or knowyourmeme where the origin was looked up there (tools/memes.txt)
     CREATE TABLE fact (kind TEXT NOT NULL, name TEXT NOT NULL, game INTEGER NOT NULL, field TEXT NOT NULL, value TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, name, game, field, value));
     CREATE INDEX fact_value ON fact (field, value);
     -- What a fact brings up in names (tools/fact-words.txt)
