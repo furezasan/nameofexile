@@ -223,7 +223,7 @@
       for (const [v] of left) add(v);
       far.forEach(add); said.forEach(add);
       for (const [v] of loose) add(v);
-      const again = blendsAgain(r, opts || {}).filter(good), ways = reshaped(r.name, opts && opts.tone, mine, /^(?:told-voice|told-open|told-state|told-rest|quote|told-line)$/.test(r.template), /^mix-stack$/.test(r.template));
+      const again = blendsAgain(r, opts || {}).filter(good), ways = reshaped(r.name, opts && opts.tone, mine, /^(?:told-voice|told-open|told-state|told-rest|told-said|quote|told-line)$/.test(r.template), /^mix-stack$/.test(r.template));
       const adds = (ways.extra || []).filter(([v]) => good(v)), put = (l, most) => { for (const v of l) if (out.length < most && good(v) && !out.includes(v)) out.push(v); };
       if (again.length) out.splice(0, out.length, ...out.filter(v => !again.includes(v)).slice(0, 1));
       put(again, 3); put(ways, 4); put(pairAgain(r, opts || {}, mine), adds.length ? 3 : 4);

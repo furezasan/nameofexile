@@ -5,6 +5,7 @@
       //            ascendancy  class  neither  more     ascendancy  class  neither
       fuse:       [  33,    36,     0,     26,       0,       0,     0],     // CrimsonTusk: a word of the capsule and one of the pick
       capsule:    [  31,    25,     7,      6,      28,      25,     9],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
+      said:       [  70,    70,   110,      0,      20,      20,    25],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
       ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
       company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
       voice:      [  20,    23,    23,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
@@ -75,7 +76,8 @@
     const STYLES = {
       fuse: { tries: 12, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 0.4 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 0.4 : 1), make: c => fuseTale(c.game, c.recent, c.picks, c.eyes) },
       capsule: { tries: 4, tune: c => (c.tone === "epic" && c.picks ? (curClass ? 0.95 : 1.3) : 1) * (c.e && ({ meta: 0.45, quote: 0.45, mtx: 0.6 })[c.e.cat] || 1), make: c => { const typed = c.picks ? c.picks.filter(e => e.cat === "own") : []; return typed.length > 1 ? null : ascTale(c.game, c.recent, typed.length ? typed : c.picks, c.eyes); } },
-      ties: { tries: 6, tune: c => tieRich(c.e, c.game) * (c.e && ["boss", "god"].includes(c.e.cat) ? 2 : 1), make: tieTale },      // people are named often enough
+      said: { tries: 16, extra: true, tune: saidRich, make: saidTale },
+      ties: { tries: 6, extra: true, tune: c => tieRich(c.e, c.game) * (c.e && ["boss", "god"].includes(c.e.cat) ? 2 : 1), make: tieTale },      // people are named often enough
       company: { tries: 8, make: companyTale },
       voice: { tries: 14, make: voiceTale },
       reuse: { tries: 4, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 5 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 4 : 1), make: c => (c.picks && c.picks.length > 1 ? togetherTale(c) : reuseTale(c)) },
@@ -128,7 +130,7 @@
       const col = !c.picks ? (curAsc ? 4 : curClass ? 5 : 6) : c.picks.length > 1 ? 3 : curAsc ? 0 : curClass ? 1 : 2;
       const sized = SIZE_SHARES[curSize] || {}, share = id => (id === "clip" && curSize === "short" && !c.picks ? Math.min(SHORT_CLIP, clippable(c.game).length / 4) : SHARES[id][col]) * (id in sized ? sized[id] : 1);
       const open = Object.keys(SHARES).filter(id => STYLES[id] && share(id) && (!only || only.includes(id))).map(id => ({ s: STYLES[id], full: share(id), w: share(id) * (STYLES[id].tune ? STYLES[id].tune(c) : 1) }));
-      const rest = share("patterns") + open.reduce((n, x) => n + Math.max(0, x.full - x.w) / 2, 0) + (only ? 60 : 0);      // what a tone turns down goes to the patterns
+      const rest = share("patterns") + open.reduce((n, x) => n + (x.s.extra ? 0 : Math.max(0, x.full - x.w) / 2), 0) + (only ? 60 : 0);      // what a tone turns down goes to the patterns. An extra is for picks that have it: the others are as they were
       for (;;) {
         let r = Math.random() * (rest + open.reduce((n, x) => n + x.w, 0)) - rest;
         if (r < 0) return null;
@@ -174,7 +176,7 @@
       s += Math.min(mood, 1.8);
       if (opts.tone === "epic") {      // one clear picture: not three things in a row, not a workshop part, not one more X Feared Y
         const whole = ws.filter(w => w.length > 2 && !/^(?:The|And|For|With|From|Under|Before|After|Beneath|Between|Beyond|Without|Against|Into|Upon)$/.test(w));
-        if (mine.length < 2 && whole.length > 2 && r.template !== "mix-vow" && !/^mix-(?:letter|echo|mirror|vowel|beat|initials)$/.test(r.template) && !(r.tells && /^told-(?:remade|picked|line)$/.test(r.template)) && r.template !== "told-voice" && r.template !== "told-open") s -= 0.8;
+        if (mine.length < 2 && whole.length > 2 && r.template !== "mix-vow" && !/^mix-(?:letter|echo|mirror|vowel|beat|initials)$/.test(r.template) && !(r.tells && /^told-(?:remade|picked|line|said)$/.test(r.template)) && r.template !== "told-voice" && r.template !== "told-open") s -= 0.8;
         if (WORKSHOP.test(r.name) && !wanted((WORKSHOP.exec(r.name) || [])[0])) s -= 1;
         if (SET_VERB.test(r.name)) s -= 0.5;
       }

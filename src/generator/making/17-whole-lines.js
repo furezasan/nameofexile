@@ -8,7 +8,7 @@
     const PHRASE_HANGING = /^(?:of|than|that|which|whom|whose|as|is|are|was|were|and|or|nor|has|have|had|been|be|did|it'?s|either|rather|so|yet|then|if|would|could|should|to|it|this|also|too|though|about|out|up|by|at|not|there|there's|even|but|many|any|some|her to|his to|in (?:the future|this strange|general|fact|time|case|order)|find many|i don't want|from people|he|she|they|them|him|do|does)\b/i;
     function addLines(game, text) {
       for (const block of String(text || "").split("\n\n")) {
-        const said = block.split("\n"), who = said.shift().split("|"), row = { game: String(game), who, said };
+        const lines = block.split("\n"), who = lines.shift().split("|"), at = lines.map(l => l.indexOf("\t")), said = lines.map((l, i) => l.slice(at[i] + 1)), row = { game: String(game), who, said, cuts: lines.map((l, i) => l.slice(0, Math.max(0, at[i]))) };
         if (!said.length) continue;
         wholeAll[game].push(row);
         for (const w of who) keepIn(wholeBy, game + "|" + w.toLowerCase(), row);
@@ -44,7 +44,7 @@
     const saidIn = row => row.who.map(w => (/^From /.test(w) ? w : w + " line")).slice(0, 3).join(", ");
     function hearLines(rows, about) {      // rows: [line, who said it]
       slotsOf(gameNow);
-      for (const [text, row] of rows) for (const p of phrasesOf(text)) {
+      for (const [text, row, cuts] of rows) for (const p of new Set([...phrasesOf(text), ...cutsIn(text, cuts).map(x => x.text)])) {
         if (phraseMade.size >= PHRASES_KEPT) return;
         const fresh = !wholeKnown.has(p.toLowerCase()), q = phraseEntry(p, row.game, saidIn(row), row.who);
         if (!q) continue;
@@ -54,25 +54,29 @@
         for (const w of row.who) if (/^From /.test(w)) tieTo(flavourOf, w.slice(5), q); else keepIn(bySpeaker, w, q);
       }
     }
+    // All that somebody says, and what others say of them
+    function heardFor(e, game) {
+      const key = game + "|" + e.id;
+      if (!heardOf.has(key)) {
+        const short = e.name.split(", ")[0], bare = short.replace(/^The /, ""), names = [...new Set([e.name, short, bare, ...(/^(?:boss|god)$/.test(e.cat) && THEMES.NAMES.has(bare.split(" ")[0]) ? [bare.split(" ")[0]] : []), "From " + e.name].map(n => game + "|" + n.toLowerCase()))], own = new Set(names.flatMap(n => wholeBy.get(n) || [])), left = [];
+        for (const r of own) r.said.forEach((l, i) => left.push([l, r, r.cuts[i]]));
+        const about = [], call = e.cat === "class" || bare.length < 4 ? null : bare;
+        if (call) for (const r of wholeAll[game]) if (!own.has(r)) for (let k = 0; k < r.said.length; k++) { const l = r.said[k], i = l.indexOf(call); if (i >= 0 && !/[A-Za-z]/.test(l[i - 1] || " ") && !/[a-z]/.test(l[i + call.length] || " ")) about.push([l, r, r.cuts[k]]); }
+        heardOf.set(key, { own: shuffled(left), about: shuffled(about), all: [left.filter(x => x[2]), about.filter(x => x[2])] });
+      }
+      return heardOf.get(key);
+    }
     // Whose lines a pick brings: its own, its item text, and what others say of it. Read a few at a time, so no roll has to wait
     function listen(opts, game) {
       if (!wholeAll[game].length) return;
       const picks = (opts.chips || []).map(id => byId.get(id)).filter(e => e && !["own", "quote", "meta", "build"].includes(e.cat)), who = [...picks];
       if (opts.cls && opts.cls !== "any") who.push(...entries.filter(e => e.cat === "class" && e.name.toLowerCase() === (opts.asc || opts.cls).toLowerCase()).slice(0, 1), ...(opts.asc ? entries.filter(e => e.cat === "class" && e.name.toLowerCase() === opts.cls.toLowerCase()).slice(0, 1) : []));
       for (const e of who) {
-        const key = game + "|" + e.id;
-        if (!heardOf.has(key)) {
-          const short = e.name.split(", ")[0], bare = short.replace(/^The /, ""), names = [...new Set([e.name, short, bare, ...(/^(?:boss|god)$/.test(e.cat) && THEMES.NAMES.has(bare.split(" ")[0]) ? [bare.split(" ")[0]] : []), "From " + e.name].map(n => game + "|" + n.toLowerCase()))], own = new Set(names.flatMap(n => wholeBy.get(n) || [])), left = [];
-          for (const r of own) for (const l of r.said) left.push([l, r]);
-          const about = [], call = e.cat === "class" || bare.length < 4 ? null : bare;
-          if (call) for (const r of wholeAll[game]) if (!own.has(r)) for (const l of r.said) { const i = l.indexOf(call); if (i >= 0 && !/[A-Za-z]/.test(l[i - 1] || " ") && !/[a-z]/.test(l[i + call.length] || " ")) about.push([l, r]); }
-          heardOf.set(key, { own: shuffled(left), about: shuffled(about) });
-        }
-        const h = heardOf.get(key);
+        const h = heardFor(e, game);
         if (h.own.length) hearLines(h.own.splice(0, LINES_A_ROLL));
         if (h.about.length) hearLines(h.about.splice(0, 10), e);
       }
-      if (!who.length) { const r = pick(wholeAll[game]), i = Math.floor(Math.random() * r.said.length); hearLines(r.said.slice(i, i + 6).map(l => [l, r])); }
+      if (!who.length) { const r = pick(wholeAll[game]), i = Math.floor(Math.random() * r.said.length); hearLines(r.said.slice(i, i + 6).map((l, k) => [l, r, r.cuts[i + k]])); }
     }
     // A long line someone looks for: the phrases of it that can be picked
     function findLines(q, game, most) {
