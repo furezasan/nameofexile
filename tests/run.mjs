@@ -40,6 +40,7 @@ const TESTS = {
   bodies: [1, t => /^ok /.test(t)],
   complete: [1, t => /^ok /.test(t)],
   ties: [1, t => /^ok /.test(t)],
+  held: [1, t => /^ok$/m.test(t)],
   picked: [1, t => /^ok /.test(t)],
   mechs: [1, t => /^ok /.test(t)],
   colours: [1, t => /^ok /.test(t)],

@@ -67,7 +67,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole, with where its phrases begin and end (`tools/cut-phrases.mjs`). Loaded after the first names. Made by `tools/build-data.mjs` |
 | `data/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
-| `js/ties.js` | The same connections for the names, made along with the graph |
+| `js/ties.js` | The same connections for the names, made along with the graph, and the long lists of a page: what is on the Skill Tree, every scarab. How close each group counts is `FAR` in `src/generator/making/09-relatives.js` |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |
 

@@ -20,11 +20,25 @@
        One ranking for every pick, and nothing in it is ordered by hand. Each kind of connection has a length, lengths add up along the way, and the longer the way
        the rarer. What a boss of a league drops (1 + 1) comes before an item whose flavour text names that boss (1 + 3). What many things share is worth less to each.
        The connections are those of the Name Graph (js/ties.js, made by tools/build-graph.mjs): what is added there is in the names as well. A new kind needs a length here */
-    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, cameWith: 3, works: 3, next: 3.5, ours: 4, theme: 4, general: 4 }, FARTHEST = 6, FADES = 0.45;
+    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, holds: 1, asked: 1.5, about: 2, isOf: 2.5, listed: 3, tagged: 3, mod: 3, changes: 4, looks: 4, cameWith: 3, works: 3, next: 3.5, ours: 4, theme: 4, general: 4 }, FARTHEST = 6, FADES = 0.45;
     // The graph's kinds of connection by number, and how the generator speaks of one from either side
     const TIE_KINDS = { 0: ["story", "kin", "kin"], 1: ["mention", "folk", "kin"], 2: ["says", "kin", "kin"], 3: ["drops", "loot", "drops"], 4: ["wins", "kin", "kin"], 5: ["opens", "content", "content"], 6: ["same", "kin", "kin"], 7: ["ours", "kin", "kin"], 8: ["same", "kin", "kin"],
       9: ["lives", "area", "boss"], 10: ["next", "kin", "kin"], 13: ["mention", "kin", "kin"], 14: ["cameWith", "kin", "kin"], 15: ["inIt", "content", "content"], 17: ["base", "worn", "made"], 18: ["named", "kin", "kin"], 19: ["used", "content", "content"], 21: ["inIt", "kin", "kin"], 23: ["inIt", "kin", "kin"], 24: ["story", "kin", "kin"], 25: ["mention", "folk", "kin"], 27: ["works", "content", "content"] };
-    const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set(["theme", "ours", "cameWith", "base", "general", "works"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another
+    // The long lists of a page, one side each: Skill Tree holds its passives, and a passive is of the Skill Tree, one of two thousand
+    const LISTED = ["holds", "asked", "about", "isOf", "listed", "tagged", "mod", "changes", "looks"], LIST_KINDS = { 13: ["asked", "asked"], 20: ["listed", "listed"], 22: ["listed", "listed"], 28: ["about", "about"], 29: ["changes", "changes"], 30: ["general", "general"], 31: ["general", "general"], 32: ["isOf", "holds"] };
+    const LIST_SAYS = { "asks for": "tagged", "is tagged with": "tagged", "is a mod found on": "mod", "changes the look of": "looks" };      // of a page's facts, those that say less than what it is
+    let listsAt = null;
+    // What else its page in the graph lists: [entry, kind, rel, how it is said from here]
+    function listedWith(e, game, to1) {      // to1: is this one listed?
+      if (!listsAt) {
+        const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.more || T.list !== LIST_MARK) return [];      // made for the full list
+        listsAt = new Map(); for (const row of T.more.split(";")) { const [head, l] = row.split(":"), [to, g, type, say] = head.split(",").map(Number); let at = 0; const set = { to, g, type, says: T.says[say].split("|"), all: l.split(" ").map(d => (at += parseInt(d, 36))) }; keepIn(listsAt, AS_LISTED[to].id, [set, 1]); for (const i of set.all) keepIn(listsAt, AS_LISTED[i].id, [set, 0]); }
+      }
+      const out = [];
+      for (const [set, side] of listsAt.get(e.id) || []) if (!set.g || String(set.g) === game) { const kind = set.type === 32 && LIST_SAYS[set.says[0]] || LIST_KINDS[set.type][side]; for (const i of side ? set.all : [set.to]) if (!to1 || AS_LISTED[i] === to1) out.push([AS_LISTED[i], kind, side ? "content" : "kin", set.says[side]]); }
+      return out;
+    }
+    const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set([...LISTED, "theme", "ours", "cameWith", "base", "general", "works"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another
     let tieAt = null;
     function tiesOf(e, game, to1) {      // to1: is it tied to this one?      // [entry, kind, how it is said from here, rel]
       if (!tieAt) {
@@ -46,6 +60,8 @@
       const names = [o.name, o.name.split(",")[0]], items = ["unique", "viscera", "base", "mechitem", "currency"], find = (n, cats) => (byName.get(n) || []).find(x => here(x) && cats.includes(x.cat)), WHO = ["boss", "god", "monster"];
       add("drops", [...new Set(names.flatMap(n => dropsOf.get(n) || []))].filter(n => !dropsElsewhere(o.name, n, game)).map(n => find(n, items)).filter(Boolean), "loot");
       if (!close) return out;
+      const lists = new Map(), had = new Set(out.flatMap(([, l]) => l)); for (const [x, kind, rel] of listedWith(o, game)) if (here(x) && !had.has(x) && !VERSION.test(x.name)) keepIn(lists, kind + "|" + rel, x);
+      for (const [k, l] of lists) add(k.split("|")[0], l, k.split("|")[1]);
       if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);      // makes the lists used here
       {      // what else has to do with fish, then with fishing and with water, further off
         const seen = new Set(), todo = generalOf(o).slice(), had = new Set([o]);
@@ -93,8 +109,8 @@
       reach(best.get(root.id), true);
       for (let step = 0.5; step < FARTHEST; step += 0.5) for (let i = 0; i < rows.length; i++) { const b = rows[i]; if (b.d === step && best.get(b.x.id) === b && !HUBS.has(b.x.cat) && b.x.cat !== "quote" && !WAY_ENDS.has(b.kind)) reach(b); }
       const heaps = new Map();
-      for (const b of best.values()) if (b.x !== root && b.x.cat !== "class" && b.x.cat !== "expansion" && (root.cat === "league" || !own(b.x)) && !(b.x.cat === "league" && (b.kind !== "inIt" || b.way.length > 1))) keepIn(heaps, b.d + "|" + b.kind + "|" + (b.kind === "theme" ? "" : b.x.cat === "god" ? "boss" : b.x.cat), b);
-      const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (root.cat === "league" && l[0].kind !== "theme" && PERSON.has(l[0].x.cat) ? 4 : 1) / (l.length > 40 ? Math.log(l.length / 40) + 1 : 1) }));
+      for (const b of best.values()) if (b.x !== root && b.x.cat !== "class" && b.x.cat !== "expansion" && (root.cat === "league" || b.kind === "holds" || !own(b.x)) && !(b.x.cat === "league" && (b.kind !== "inIt" || b.way.length > 1))) keepIn(heaps, b.d + "|" + b.kind + "|" + (b.kind === "theme" ? "" : b.x.cat === "god" ? "boss" : b.x.cat), b);
+      const out = [...heaps.values()].map(l => ({ l, w: FADES ** (l[0].d - 1) * Math.min(1, 0.3 + l.length * 0.12) * (root.cat === "league" && l[0].kind !== "theme" && PERSON.has(l[0].x.cat) ? 4 : 1) / (l.length > 40 ? Math.log(l.length / 40) * (l[0].kind === "holds" ? 0.3 : 1) + 1 : 1) }));
       // What is in a league itself is at least half of it, however much else it is tied to
       if (root.cat === "league") { const sum = f => out.reduce((n, h) => n + (f(h.l[0].d < 2) ? h.w : 0), 0), own = sum(x => x), far = sum(x => !x); if (own && far > own) for (const h of out) if (h.l[0].d >= 2) h.w *= own / far; }
       if (heapSeen.size > 60) heapSeen.clear();
@@ -280,7 +296,9 @@
         if ((bossAt.get(e.id) || []).includes(p)) put(17.5, p, "its boss", { say: e.cat === "place" ? "home of" : "fought in" });
         else if ((homeOf(game).get(e.id) || []).includes(p)) put(17, p, "its home", { say: e.cat === "place" ? "home of" : "lives in" });
         if (e.cat === "support" && p.cat === "skill" && gemFits(p, e) || p.cat === "support" && e.cat === "skill" && gemFits(e, p)) put(5, p, "support gems", { say: e.cat === "support" ? "supports" : "supported by" });
-        for (const [x, kind, say] of tiesOf(e, game, p)) if (x === p) put(kind === "ours" ? 3 : 15.5 - FAR[kind], p, ([e, p].find(l => l.cat === "league") || { name: "tie" }).name, { say: say.replace(/^(?:is|are|was|were) /, "").replace(/^(?:an?|the) /, "") });
+        const plainly = say => say.replace(/^(?:is|are|was|were) /, "").replace(/^(?:an?|the) /, "");
+        for (const [, kind, , say] of listedWith(e, game, p)) put(13.5 - FAR[kind], p, "tie", { say: plainly(say) });      // the page's lists, after a tie of its own
+        for (const [x, kind, say] of tiesOf(e, game, p)) if (x === p) put(kind === "ours" ? 3 : 15.5 - FAR[kind], p, ([e, p].find(l => l.cat === "league") || { name: "tie" }).name, { say: plainly(say) });
         if (atlasTied(e, game).some(([x]) => x === p) || atlasTied(p, game).some(([x]) => x === e)) put(13, p, "the atlas");
         if (p.cat === "league" && WHO.includes(e.cat) && metIn(e, p, game)) put(10.5, p, "league", { say: "met in" });
         for (const n of leaguesOf(e, game)) if (leaguesOf(p, game).includes(n)) put(11, p, n + (/ (?:of|the) /.test(n) ? "" : " league"));

@@ -434,9 +434,10 @@
       const l = contentSeen.get(v).get(e.id) || [], many = e.cat === "league" ? l.filter(([x]) => atlasIds.has(x.id)).length : 0;      // a league with three passives shows them as often as one with twelve
       return (all ? l : shuffled(l).slice(0, 24)).map(([x, w]) => [x, many && atlasIds.has(x.id) ? Math.max(w, 24 / many) : w]);
     }
+    const BOND_USES = 12;      // these are a dozen of each group. A tree has two thousand passives, so others get their turn
     function bondsOf(e, game) {
       const key = game + "|" + e.id;
-      if (bondsSeen.has(key)) return bondsSeen.get(key);
+      const kept = bondsSeen.get(key); if (kept && (kept.uses = (kept.uses || 0) + 1) < BOND_USES) return kept;
       const out = [];
       for (const [x, , rel, weight] of nearRow(e, game, 60)) if (!["quote", "class", "mtx"].includes(x.cat)) { const ws = goodWords(x).filter(v => !e.full.toLowerCase().includes(v.w.toLowerCase())), o = ws[0] || companyWord(x); if (o && !e.full.toLowerCase().includes(o.w.toLowerCase())) out.push({ rel, x, w: o.w, name: o.name, weight, ws }); }
       // Little is tied to an essence or a runegraft: those most like it

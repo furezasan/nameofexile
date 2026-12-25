@@ -479,10 +479,12 @@
       }
       return out;
     }
-    return { entries: [...entries, ...versions], byId, search, addLines, lineNamed, phrases: () => [...phraseMade.values()], partsAgain, fromName: (name, corrupted, opts) => {
+    // The list as js/ties.js counts it, before any lines join it, and a mark to tell that both were made from the same data
+    const AS_LISTED = [...entries, ...versions], LIST_MARK = AS_LISTED.reduce((n, e) => (n * 31 + e.name.length) % 1000003, AS_LISTED.length);
+    return { entries: AS_LISTED, byId, search, addLines, lineNamed, phrases: () => [...phraseMade.values()], partsAgain, fromName: (name, corrupted, opts) => {
         const r = suggest(fromName(name, corrupted), opts);
         return { ...r, variants: r.variants.filter(v => !holdsAny(v.replace(/_/g, ""), opts && opts.never)) };
-      }, ownWord, blocked, segments, holdsAny, heaps: (id, game) => heapsOf(byId.get(id), game).map(h => ({ d: h.l[0].d, kind: h.l[0].kind, cat: h.l[0].x.cat, w: h.w, names: h.l.map(b => b.x.name) })), shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo, wayTo, company: (id, game) => bondsOf(byId.get(id), game).map(b => b.x.id),
+      }, ownWord, blocked, segments, holdsAny, listMark: () => LIST_MARK, heaps: (id, game) => heapsOf(byId.get(id), game).map(h => ({ d: h.l[0].d, kind: h.l[0].kind, cat: h.l[0].x.cat, w: h.w, names: h.l.map(b => b.x.name) })), shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo, wayTo, company: (id, game) => bondsOf(byId.get(id), game).map(b => b.x.id),
       // for the tests: the words that belong to a class, an ascendancy or a game
       passives: (cls, game, asc) => new Set(cls && cls !== "any" ? classIds(game, cls, asc) : []),      // ids of all that the class draws on
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,
