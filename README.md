@@ -35,6 +35,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/data.js` | Words written by hand: items, bosses, leagues, player terms. The format is explained at the top |
 | `js/themes.js` | Themes, related words and creatures |
 | `tools/stand-ins.txt`, `tools/short-forms.txt`, `tools/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
+| `tools/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `js/data.js` |
 | `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `tools/lore-ties.tsv`, `tools/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |

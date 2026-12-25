@@ -31,8 +31,9 @@ const TABLES = {
     -- list: names, words or slang. place 1 is what most players mean by it. used 0: for the search box only
     CREATE TABLE short_form (short TEXT NOT NULL, full TEXT NOT NULL, list TEXT NOT NULL, place INTEGER NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (short, full, list));
     CREATE TABLE other_name (name TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (name, other));
-    -- The words for what a name is about. sort: idea (what it does) or trait (what it is famous for, an atlas passive's topic). page: a trait's own on the graph, an idea's are in about
-    CREATE TABLE idea (key TEXT NOT NULL, sort TEXT NOT NULL, page TEXT, things TEXT, describing TEXT, who TEXT, jokes TEXT, PRIMARY KEY (key, sort));
+    -- The words for what a name is about. sort: idea (what it does), trait (what it is famous for, an atlas passive's topic) or broad (fire, death, luck: tools/broad-ideas.txt).
+    -- page: a trait's or a broad idea's own on the graph, an idea's are in about. against: what stands against it
+    CREATE TABLE idea (key TEXT NOT NULL, sort TEXT NOT NULL, page TEXT, things TEXT, describing TEXT, who TEXT, jokes TEXT, against TEXT, PRIMARY KEY (key, sort));
     CREATE TABLE atlas_topic (game INTEGER NOT NULL, key TEXT NOT NULL, leagues TEXT, names TEXT, PRIMARY KEY (game, key));
     CREATE TABLE atlas_box (game INTEGER NOT NULL, passive TEXT NOT NULL, boxes TEXT NOT NULL, PRIMARY KEY (game, passive));`,
   graph: `

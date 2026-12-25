@@ -2731,7 +2731,7 @@ Aggorat: Monk=FoulSporesCloyTheWind; Shadow=HaveMercyUponMySenses TheSmellIsUnbe
 The Grelwood: Witch=ASisterInTheGrelwood IThinkIPreferItThisWay; Mercenary=ImBeingHunted; Druid=AHomeToMagicksMostFoul NowItKnowsOnlyHunger; Duelist=SignsOfWitchcraft; Monk=WhatFoulnessDwellsHere
 `;
 
-// Broad ideas: other words for it | who does it | jokes | its opposites | lines | joke lines
+// Broad ideas. What they bring up is in tools/broad-ideas.txt; here is how they talk: lines | jokes | joke lines. The colours are all here: other words for it | who wears it | its opposites
 /* The concepts as something that happens. "Name: is doing | was done to it | do". After a slash, the past tense where it differs
    (Frozen/Froze); nothing after the slash: it only describes. */
 // People you talk to and never fight: no throne, no skull, no slayer for them
@@ -2840,271 +2840,285 @@ Energy Shield: Shimmering Fading Recharging | Shielded Warded Veiled Shattered |
 Armour: Clanking Enduring Rusting | Armoured Ironclad/ Plated Dented | Endure Rust Clank
 Evasion: Dodging Flickering Vanishing Dancing | Evaded Eluded Outwitted Dodged | Dodge Vanish Dance
 Minion: Serving Obeying Marching Swarming | Summoned Commanded Raised | Serve Obey March Swarm`;
-window.NOE_BROAD = `
-Fire: Flame Ember Ash Pyre Cinder Blaze Inferno Smoke Flames Embers Ashes Bonfire Wildfire Furnace Torch Kindling Hearth Conflagration Brimstone Scorch Heat Coal Soot Beacon Lava Magma | Arsonist Pyromancer Firebrand Kindler Flamekeeper Ashwalker Emberborn Torchbearer | FireHazard SmokeAlarm BurntToast Barbecue ThisIsFine Marshmallow HotSauce | Frost Rain Winter Water Tide Snow Ice Flood | NeverGoesOut WhenTheFireDies TheLongBurning FedToTheFlames TheHearthWentCold BornOfFlame NothingLeftToBurn WhatTheFireSpared AshesRemember TheFirstSpark | JustAddWater ItsOnlyWarm NoOpenFlames StopDropAndRoll WhoLitThis EverythingIsFuel
-Cold: Frost Ice Rime Winter Glacier Blizzard Hail Snow Icicle Permafrost Hoarfrost Tundra Sleet Snowfall Avalanche Shiver Iceberg Snowdrift Frostbite | Cryomancer Icebinder Frostwalker Winterborn Snowblind Frostborn Icebreaker Coldheart | BrainFreeze Popsicle ColdFeet Snowman WearAScarf FridgeDoor IceCream | Flame Summer Ember Sun Hearth Thaw Fire Spring | WinterNeverLeft TheLongWinter NoSpringAfterThis SnowOnTheGrave TheThawNeverCame ColderThanTheGrave WhereWinterSleeps LastWarmNight FrozenMidPrayer | ForgotMyJacket CloseTheDoor SomebodyShutAWindow ColdHandsColdLoot IceToMeetYou
-Lightning: Thunder Storm Spark Bolt Tempest Static Voltage Thunderbolt Stormcloud Thunderclap Current Arc Surge Flash | Stormcaller Thunderer Conductor Stormborn Sparkborn Thunderchild Stormchaser | ForkInSocket PowerBill StaticSocks BlownFuse LooseWire UnpluggedIt | Earth Calm Silence Stone Roots Stillness | CountTheSeconds BeforeTheThunder StruckTwice TheSkyKeepsScore ThunderComesAfter TheCalmNeverCame WrittenInLightning TheSkyAnswered | TurnItOffAndOn DontTouchThatWire GroundedByMum HairStandingUp FiveBarsNoSignal
-Chaos: Entropy Ruin Decay Doom Shadow Malice Void Corruption Disorder Havoc Turmoil Mayhem Pandemonium Unravelling Anarchy Rot Oblivion | Occultist Defiler Corruptor Doombringer Anarchist Unmaker Heretic | ChaosResWhen NegativeSixty OopsAllChaos ForgotChaosRes NoPlanAtAll | Order Peace Harmony Law Reason Purity Silence | NothingStaysWhole OrderWasALie TheCentreFell AllThingsUnravel OutOfOrder PeaceWasBrief TheUnmaking LawOfNoLaws | ThisWasThePlan ItGotOutOfHand OrganisedMess CappedTheWrongRes
-Physical: Steel Iron Blood Bone Muscle Bruise Scars Sinew Knuckle Fist Impact Brawn Blade Hammer | Bruiser Brawler Gladiator Ironclad Breaker Pugilist Wrecker | GymMembership LegDay PunchedIt Bonk ProteinShake | Spirit Magic Mind Spell Ghost | OnlySteelAnswers FleshAndIron BoneOnBone NoMagicOnlySteel WhatFistsAreFor TheWeightOfIron BruisedNotBroken | HitItHarder ViolenceSolvesIt SkippedLegDay ReadsWithFists
-Elemental: Flame Frost Thunder Ember Rime Spark Prism Tempest Blaze Snow Storm Trinity | Elementalist Stormcaller Pyromancer Cryomancer Conduit Primalist | WeatherReport AllTheColours RainbowBuild FourSeasons | Steel Flesh Stone Chaos | FlameFrostAndThunder ThreeStormsOneSky AllThreeAtOnce AshIceAndThunder EverySkyAtOnce | PickAnElement AllResAreRed WeatherAppBuild SeventyFiveIsPlenty
-Curse: Hex Malice Jinx Omen Bane Malison Affliction Blight Enmity Spite Torment | Hexer Cursebearer Jinxer Witch Hag Malefactor | BadLuck JinxedIt CurseWords BrokenMirror | Blessing Grace Mercy Prayer Favour | HexedAndHaunted CursedToRemember NoBlessingLeft MyMothersCurse SpokenOnce BlessedByNoOne TheCurseHoldsStill | HexesMostlyExes CursedInstall MildlyHexed BlameTheHex
-Spell: Incantation Sigil Glyph Arcana Rune Grimoire Cantrip Invocation Sorcery Enchantment Ritual Verse Chant | Spellweaver Archmage Magus Conjurer Warlock Sorcerer Runecaller Scholar | WizardHat FingerWiggle AbraCadaver HocusPocus BookClub | Steel Silence Sword Fist | WordsThatBurn TheUnspokenWord LastPageMissing SpokenInAsh TheSpellRemembers WrittenInMarrow | SpellingBee WrongIncantation ReadItBackwards CastedNotCast
-Projectile: Arrow Volley Bolt Barrage Salvo Shrapnel Hail Missile Shard Fletching | Marksman Deadeye Sharpshooter Archer Fletcher Sniper | PewPew MissedAgain Offscreened StormtrooperAim MoreArrows | Shield Wall Bulwark Fist | ArrowsLikeRain TheLastArrow NeverSeenComing LooseTheVolley FarBeyondReach OneArrowLeft | ShootsFirst AimIsOptional NeedsMoreProj CantHitABarn
-Storm: Tempest Thunder Gale Squall Deluge Thunderhead Downpour Maelstrom Cloudburst Cyclone Monsoon | Stormcaller Stormborn Stormchaser Stormrider Thunderer | BadWeather Umbrella WeatherMan WetSocks | Calm Harbour Stillness Dawn Shelter Silence | EyeOfTheStorm TheStormBreaks NoHarbourLeft CalmBeforeMe TheStormHasAName AfterTheRain | ForgotMyUmbrella LightDrizzle RainCheck
-Death: Grave Tomb Funeral Shroud Coffin Dirge Reaper Crypt Wake Burial Demise Mortality Epitaph Requiem Pallor | Undertaker Gravedigger Mortician Mourner Psychopomp Deathbringer Pallbearer | RespawnTimer SkillIssue FreeFuneral BuyOneGraveGetOne | Life Birth Breath Dawn Mercy Tomorrow | DeathCanWait NotYetSaidDeath TheGraveIsPatient NoGraveForMe DeathKnewMyName DiedStandingUp LastBreathFirst TheReaperBlinked | DiedToGround BackToTheShore DeathByLag GraveyardShift SixPortalsLater
-Blood: Vein Gore Heart Wound Crimson Haemorrhage Scar Artery Bloodline Bloodshed Marrow Flesh Clot | Bloodletter Butcher Bleeder Leech Sanguinary Haemophage | BandAid PaperCut Nosebleed BloodTest TypeO | Water Ash Mercy Milk Wine | BloodRemembers PaidInBlood ThickerThanWater BloodForNoOne TheVeinRunsDry WrittenInBlood NoCleanHands | DonatedTooMuch BloodTypeRed ItsNotMyBlood
-Bone: Marrow Skull Rib Ossuary Skeleton Spine Knuckle Femur Vertebra Cairn Relic | Bonesetter Bonecarver Ossifier Gravedigger Bonepicker | Calcium MilkDrinker FunnyBone SpookyScary | Flesh Skin Muscle | BoneRemembers DownToTheMarrow BonesDontLie TheThroneOfRibs WhatFleshForgot | DrinkYourMilk NoBonesDay BadToTheBone
-Holy: Halo Prayer Psalm Relic Grace Censer Sermon Hymn Sanctity Light Blessing Miracle Altar Benediction Scripture | Saint Martyr Pilgrim Paladin Confessor Priest Zealot Apostle | HolyCow HolyMoly SundaySchool ChoirPractice | Sin Heresy Blasphemy Profane Hell | SaintOfNothing NoPrayerAnswered TheHaloSlipped GraceDeferred FaithOutlivedGod ThePewsAreEmpty | OnlyOnSundays HolierThanLoot PrayToRNG AmenIGuess
-Heresy: Vice Sin Guilt Shame Lust Pride Wrath Envy Gluttony Sloth Blasphemy Temptation | Sinner Heretic Penitent Blasphemer Tempter | GuiltyPleasure SorryNotSorry OopsAgain | Virtue Grace Innocence Mercy Purity | SinWithoutShame NoSaintInMe ForgiveNothing TheSeventhSin VirtueWasBoring | SinBinned ItWasWorthIt ConfessedInGlobal
-Light: Dawn Radiance Glow Beacon Halo Lantern Glimmer Gleam Lustre Candle Daybreak Starlight | Lightbearer Lamplighter Beacon Torchbearer Seraph | TurnTheLightsOn FlashPhotography SunglassesOn | Dark Shadow Night Gloom Dusk Void | TheLastLantern LightAtNoTunnel LeaveTheLightOn WhereLightFails TheCandleHeldOut BlindedByDawn | LightModeUser BulbNeedsChanging HundredLightRadius
-Darkness: Shadow Gloom Night Dusk Murk Void Shade Eclipse Umbra Midnight Blackness Chasm | Shadowborn Nightwalker Shade Darkling Lurker | WhoTurnedItOff DarkMode StubbedMyToe | Light Dawn Lantern Sun Day Candle | TheDarkKnowsMe NoLanternLeft WhatTheDarkHides AfterTheLastLight SwallowedByNight TheDarkIsKind | DarkModeUser OutOfFlares CantSeeMyLoot
-Water: Tide Wave Flood Rain River Undertow Deluge Brine Ocean Torrent Current Tears Whirlpool | Mariner Tidecaller Diver Drowner Ferryman Siren | WetSocks PoolParty SurfsUp Hydrated | Fire Sand Drought Dust Ember Desert | TheTideReturns DrownedTwice StillWatersRunRed TheRiverTookMe NoShoreInSight AllRiversEndHere | DrinkMoreWater NoLifeguard WaterIsWet
-Earth: Stone Boulder Tremor Fissure Bedrock Quake Mountain Soil Clay Dust Cavern Crag | Mason Earthshaker Quaker Delver Stoneborn | RockBottom PotholeMaker RockAndRoll | Sky Wind Storm Cloud Heaven | TheMountainWaits StoneRemembers BuriedAlive TheGroundGaveWay RootsRunDeep | TouchedGrass DirtNap MudOnMyBoots FlatWraeclast
-Wind: Gale Gust Squall Zephyr Breeze Whirlwind Tempest Updraft Whisper Cyclone | Windcaller Stormrider Drifter Windborn | LeafBlower HairDryer DeskFan Breezy | Stone Earth Stillness Silence Mountain | TheWindKnows GoneWithTheGale WhereTheWindDies CarriedByNothing NoWindNoMercy | BreakingWind BadHairDay SecondWind
-War: Battle Siege Conquest Banner Slaughter Campaign Crusade Carnage Vanguard Skirmish Trench | Warlord Soldier General Conqueror Veteran Warmonger | PillowFight SnackBreak WarOnDrops | Peace Truce Harvest Mercy Home | NoOneWonTheWar TheWarCameHome PeaceIsForTheDead AfterTheSiege TheLastBanner WarNeverSleeps | WarCrimesPending SorryAboutTheMess PeaceWasNoLoot
-Madness: Delirium Frenzy Lunacy Mania Hysteria Nightmare Folly Paranoia Whispers Delusion Raving | Madman Lunatic Raver Dreamer Fanatic Maniac | TinfoilHat LostTheRemote TalksToChests | Reason Sanity Calm Wisdom Silence | SanityWasOverrated TheVoicesAgree MadnessIsPatient ReasonLeftFirst TheWallsAnswered | OneMoreMap TouchGrassPlease FineProbably FiveThousandHours
-Dream: Slumber Vision Reverie Nightmare Sleep Fantasy Mirage Trance Memory Lullaby | Dreamer Sleepwalker Oneiromancer Visionary | FiveMoreMinutes OverSlept AlarmClock Snooze | Waking Dawn Truth Morning | NeverWakeMe TheDreamerDreamsMe WokeUpWrong StillAsleep DreamsDieAtDawn TheLongSleep | SleepIsForSC HitSnooze AltF4Dream
-Night: Midnight Dusk Moon Shadow Twilight Nightfall Starlight Eventide Gloom Eclipse | Nightwalker Nightborn Watchman Owl Prowler | PastMyBedtime NightShift LateSnack | Day Dawn Sun Noon Morning | NightWithoutEnd TheMoonIsWatching DawnIsALie TheNightKeepsMe NoMorningComes | OneMoreMapThenBed UpUntilPatch SleepSchedule
-Sun: Dawn Daybreak Noon Radiance Zenith Corona Solstice Sunfire Sunrise Summer | Sunborn Sunpriest Dawnbringer Solarite | Sunscreen SunBurnt PraiseIt Vitamins | Moon Night Eclipse Shadow Winter | TheSunForgotUs LastSunrise SunOverRuins NoonHasNoShadow TheSunBleeds | TooMuchSun WhatIsTheSun FactorFifty
-Moon: Crescent Eclipse Lunacy Tide Moonlight Midnight Silver Moonrise | Moonborn Moonchild Lunatic Moonsinger | CheeseRock HowlingAgain FullMoonAgain | Sun Dawn Noon Day | TheMoonIsHungry DaughterOfTheMoon BloodOnTheMoon TheMoonLiedToMe | MadeOfCheese OverTheMoon HalfMoonHalfOff
-Void: Emptiness Nothing Oblivion Vacuum Null Silence Chasm Hollow Eternity | Voidborn Voidwalker Shaper Elder Maven | ShoutedAtNothing VoidWhereProhibited NullAndVoid | Star Light Dawn Life Creation | TheVoidLooksBack NothingAnswered WhereNoStarBurns SilenceBetweenStars TheVoidRemembers | StaredBackAwkwardly VoidedMyWarranty NothingToSeeHere
-The Void: Gamble Wager Prize Mystery Unknown Chance Lottery | Gambler Dealer Collector | AnotherVaalOrb NotAMageblood FiveTurnInsLater | Certainty Promise | ReachedIntoTheVoid ClaimedByTheVoid ThePrizeWithin WhatTheVoidReturned TheVoidOwesAPrize | VoidPaidInVaalOrbs TheVoidKeptMyCard CouldBeAnything OneCardAnyPrize
-Star: Comet Constellation Nova Starlight Meteor Cosmos Heaven Zenith Starfall | Stargazer Astronomer Starborn Wanderer | OneStarReview StarStruck GoldStar | Void Mud Earth Pit | TheStarsWentOut BornUnderNoStar CountingDeadStars TheStarThatStayed | FiveStarUseless WouldNotRecommend
-Fate: Destiny Prophecy Omen Doom Augury Thread Lot Fortune Verdict | Prophet Oracle Seer Augur Fateweaver | FortuneCookie Horoscope BadRolls | Choice Chance Will Freedom | FateLookedAway WrittenByNoOne NoFateNoMaster TheThreadSnapped FateOwesMe | ItWasRigged RNGesusSaves BlameTheRolls
-Luck: Fortune Chance Gamble Wager Dice Windfall Clover Coin | Gambler Hustler Dicer Rogue | BadLuckProtection FreeDivine ThirteenthTry | Misfortune Skill Fate Ruin | LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | SkillNotIncluded SSFLuck NeverLucky HalfMyDivs
-Revenge: Vengeance Retribution Reckoning Vendetta Grudge Wrath Spite Justice Payback | Avenger Reaver Nemesis Executioner | StrongEmail OneStarReview MadAboutIt | Mercy Forgiveness Peace Pardon | NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | ReportedForLoot PettyAsHell RageWhispered
-Treachery: Betrayal Treason Deceit Backstab Lie Perfidy Knife Mask Bargain | Traitor Judas Turncoat Deceiver Informant | GuildStashThief AwkwardMeeting ScammedAgain | Loyalty Trust Oath Honour Faith | EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | TookTheGuildStash KickedFromParty ItWasJustBusiness
-Martyrdom: Offering Sacrifice Tribute Altar Ritual Martyrdom Tithe Libation Knife Pyre | Martyr Supplicant Priest Victim Chosen | TookOneForTheTeam NotTheGoat VolunteeredYou | Greed Mercy Salvation Survival | TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | SacrificedMyWeekend GoatNotIncluded TeamPlayer
-Wealth: Gold Treasure Hoard Coin Fortune Riches Vault Plunder Jewel Bounty | Merchant Hoarder Magnate Banker Miser | TaxSeason ThreeHundredTabs PriceFixed | Poverty Rags Debt Dust Famine | GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | StillPoor OneChaosOffer NetWorthZero
-Greed: Avarice Hunger Hoard Gluttony Coin Vault Gold Want | Hoarder Miser Glutton Collector | FullStash JustOneMoreTab MineMineMine | Charity Mercy Enough Generosity | NeverEnough GreedAteTheKing TheHungryPurse OneCoinTooMany | StashTabSale PickedUpWisdoms LootsEverything
-Hunger: Famine Feast Appetite Starvation Thirst Maw Gluttony Craving | Devourer Glutton Cannibal Starveling | SnackTime SecondBreakfast MidnightKebab | Feast Plenty Fullness Harvest | StillHungry TheFeastNeverEnds FedOnNothing TheMawRemembers LastSupperAlone | SkippedLunch OrderedPizza HangryBuild
-Pain: Agony Torment Anguish Suffering Misery Ache Torture Sting Lash | Tormentor Torturer Sufferer Masochist | Ouch StubbedToe WalkItOff | Joy Comfort Mercy Bliss Relief | PainIsATeacher WeWhoSuffer AgonyKnowsMe NoComfortHere TaughtByScars | ItOnlyHurtsALot PainPeko TakeAnAspirin
-Silence: Hush Stillness Quiet Void Whisper Calm Muteness | Listener Mute Monk Watcher | MutedGlobal LibraryVoice ShhhLoot | Noise Thunder Scream Song Roar | TheSilenceAnswered AfterTheLastWord HushSaidTheGrave NoSongLeft | MicWasMuted GlobalChatOff ReadTheRoom
-Downfall: Ruin Rubble Wreck Collapse Downfall Ashes Desolation Decay Remnant Wasteland | Ruiner Wrecker Scavenger Despoiler | OopsBrokeIt SomeAssembly BrickedIt | Glory Empire Creation Dawn Hope | AmongTheRuins RuinCameEarly NothingWorthSaving AllEmpiresEnd WhatRuinLeftMe | RenovationNeeded BrickedMyBuild FixerUpper
-Hope: Dawn Promise Faith Light Spring Tomorrow Salvation Wish | Dreamer Pilgrim Believer Saviour | CopiumDealer NextLeagueSurely TrustTheProcess | Despair Doom Dread Grief | HopeDiesLast NoHopeNoFear TheLastGoodDawn HopeWasTheTrap StillStandingSomehow | SurelyThisTime HopiumEnjoyer PatchWillFixIt
-Love: Heart Kiss Passion Devotion Longing Romance Embrace Beloved | Lover Bride Widow Sweetheart | LoveLetter FirstDate LeftOnRead | Hatred Grief Spite Solitude | LovedAndLost BuriedMyHeart LoveOutlivesUs TheLastKiss HeartlessByChoice | LoveIsAMimic SwipedLeft DivorcedByPoE
-Glory: Honour Oath Valour Duty Virtue Renown Loyalty Creed | Champion Knight Warrior Chieftain | HonourSystem NoHonourNoLoot GoodSport | Shame Disgrace Betrayal Cowardice | DiedWithHonour HonourOutlivesUs NoShameInDying BoundByHonour TheLastHonestMan | FoughtFairLost HonourResZero OneMoreHonour
-Fury: Rage Wrath Frenzy Anger Ferocity Tantrum Storm Outrage | Berserker Rager Ravager | AngerIssues CapsLock RageQuit | Calm Patience Peace Serenity | FuryWithoutEnd WrathNeedsNoReason PatienceIsGone TheQuietBeforeMe | BrokeMyKeyboard DeepBreaths LowOnPatience
-Nature: Thorn Root Grove Briar Moss Bramble Oak Bloom Forest Wilds Vine Seed | Druid Gardener Warden Woodsman | HousePlant TouchGrass HayFever | Steel City Empire Machine Ruin | TheForestTakesBack RootsBeneathRuins TheWildsRemember ThornsForTheKing | AllergicToGrass Compostable WateredDaily
-Beast: Fang Claw Pelt Howl Maw Talon Antler Hide Pack Predator Monster | Beastmaster Tamer Hunter Houndmaster | GoodBoy PetTheBeast BadDog | Hunter Cage King Prey | TheBeastWasLonely FangsBeforeMercy NoLeashHolds WhatTheHunterFeared | WhoLetItOut BeastMode NeedsWalkies
-Undead: Ghoul Zombie Wraith Revenant Lich Corpse Skeleton Crypt Spectre Shambler | Necromancer Gravecaller Deathspeaker | NeedsCoffee MondayMorning SmellsFunny | Living Dawn Breath Flesh | DiedAndStayedAnyway RestlessAndRotten TheGraveSaidNo NotDeadEnough | StillClockingIn DecomposingWell MyKneesHurt
-Ghost: Spirit Phantom Wraith Spectre Shade Apparition Haunting Echo | Medium Ghostcaller Seancer | Ghosted BooScary SheetOnHead | Flesh Living Body | StillHauntingYou NobodyBuriedMe TheEmptyChair IWasNeverHere | GhostedByTrade NoReplyFromTrade BooHoo
-Speed: Haste Momentum Rush Swiftness Dash Velocity Sprint Gallop Quicksilver | Runner Racer Sprinter Courier Outrider | Zoomies GottaGoFast SpeedingTicket ZoomZoom | Stillness Patience Slow Weight | FasterThanDeath OutranTheGrave NoTimeToMourn GoneBeforeDawn | TooFastToLoot CantStopWontStop RanPastTheBoss BootsFirst
-Damage: Ruin Harm Carnage Havoc Destruction Wound Devastation | Destroyer Wrecker Ravager | BigNumbers TooltipWarrior PoBSaysYes | Defence Mercy Shield Peace | OnlyRuinFollows ThisWillHurt HarmWithoutHate | DamageIsDefence ZeroDefences TooltipLied
-Ice: Frost Glacier Icicle Rime Floe Iceberg Hoarfrost Permafrost Frostbite Blizzard Snow Winter | Icebinder Icewalker Icebreaker Frostborn Iceheart | IceCream IceCube ThinIce IceBath | Ember Flame Thaw Ash Summer Pyre | TheIceRemembers BeneathTheIce TheIceIsThin WhenTheIceCracks NothingUnderTheIce FrozenBeforeDawn | SlippedOnIce ExtraIcePlease NoSaltOnTheRoad
-Winter: Frost Snow Blizzard Solstice Snowfall Hearth Ice Sleet Hoarfrost Avalanche | Winterborn Snowwalker Wintersmith Frostborn | WoolSocks SnowDay Mittens Snowman | Summer Spring Harvest Sun Bloom | WinterNeverLeft TheLastWinter AfterTheSnow NoSpringForMe WinterKeepsItsDead | SnowedInAgain ScarfSeason HotCocoaBuild
-Thunder: Storm Lightning Thunderclap Tempest Thunderbolt Gale Rumble Thunderhead | Thunderer Stormcaller Thunderborn Stormrider | LoudNoises WokeTheBaby Woofer | Silence Calm Hush Whisper | ThunderAnswered BeforeTheThunder TheThunderKnows LastThunder WhenThunderSleeps | JustThunderNoLoot CountedToThree
-Sea: Tide Ocean Brine Wave Reef Undertow Shipwreck Harbour Anchor Kraken Salt | Mariner Corsair Sailor Seafarer Tidecaller | SeaSick FishAndChips MessageInABottle | Desert Shore Dust Mountain Land | TheSeaRemembers NoShoreInSight TheSeaTookThem SaltAndSorrow TheTideKnowsMyName | LostMyAnchor SeagullStoleIt WrongBoat
-Stone: Rock Boulder Granite Obelisk Cairn Monolith Slab Marble Basalt Flint | Mason Stonecutter Stoneborn Sculptor | RockSolid PetRock StonedAgain | Water Wind Feather Glass | StoneRemembers WrittenInStone TheStoneWept CarvedTheirNames NoStoneUnbroken | PaperBeatsMe StubbedMyToe
-Metal: Iron Steel Copper Bronze Anvil Alloy Rust Blade Chain Ore | Smith Ironmonger Forgeborn Blacksmith | HeavyMetal TinFoil ScrapPile | Flesh Wood Glass Bone | ForgedInWraeclast TheIronHolds SteelNeverSleeps RustTakesAll | MetalButNotLoud RustyAgain
-Ash: Cinder Ember Soot Dust Pyre Smoke Coal Urn Remnant | Ashwalker Ashborn Cinderling | BurntToast AshtrayBuild | Bloom Flame Spring Water | AshesRemember AshOnMyTongue BornOfAsh WhereTheAshSettles OnlyAshRemains | WhoBurntDinner SweepingUp
-Smoke: Haze Ember Ash Cinder Incense Fume Soot Pyre | Smokewalker Firestarter | SmokeBreak SmokeAlarm HolySmokes | Flame Air Clarity Dawn | SmokeOnTheMarsh NoFireOnlySmoke FollowTheSmoke AfterTheSmoke | SetOffTheAlarm WhereTheresSmoke
-Mist: Fog Haze Shroud Veil Vapour Gloom Marsh Dew | Mistwalker Fogborn Wanderer | FogMachine WhoTurnedOutTheSun | Dawn Clarity Sun Noon | TheMistRemembers LostInTheMist OutOfTheMist TheMistHasEyes | CantSeeTheLoot LowVisibility
-Rain: Storm Downpour Deluge Drizzle Cloud Puddle Flood Drought | Rainmaker Rainwalker Stormcaller | WetSocks ForgotUmbrella PuddleJumper | Drought Sun Desert Dust | AfterTheRain BeforeTheRain RainOnTheGrave TheRainWontWash | RainedOffAgain SoggyBoots
-Forest: Oak Thicket Grove Root Bramble Canopy Hollow Moss Glade Wildwood | Woodsman Forester Warden Druid | TreeHugger LostInTheWoods SquirrelBuild | Desert Axe Ash City | TheForestWatches NoPathHome TheTreesRemember RootsRunDeep | HuggedATree LeafMeAlone
-Desert: Dune Sand Oasis Mirage Dust Drought Scorpion Caravan | Nomad Duneborn Sandwalker Wanderer | SandInMyBoots NoWaterHere BeachWithoutSea | Sea Rain River Oasis | TheSandRemembers BeneathTheDunes ThirstBeforeDawn TheDunesHaveMoved | SandEverywhere ForgotTheWater
-Mountain: Peak Summit Crag Cliff Ridge Avalanche Cavern Boulder | Mountaineer Cragborn Climber | UphillBothWays MoleHill | Valley Sea Abyss Plain | TheMountainWaits BeneathTheMountain NoHigherPeak TheMountainFell | TookTheStairs ShouldHaveTurnedBack
-Sky: Cloud Heaven Horizon Star Storm Dawn Zenith Wing | Skyborn Skywalker Windrider | SkyIsTheLimit CloudStorage | Earth Abyss Grave Pit | TheSkyIsBurning BeneathNoSky TheSkyFellFirst UnderDeadSkies | LookedUpAndDied PieInTheSky
-Dawn: Daybreak Sunrise Morning Light Horizon Gold Dew | Dawnbringer Dawnbreaker Lightbearer | FiveMoreMinutes CoffeeFirst | Dusk Night Midnight Grave | DawnIsALie BeforeTheDawn TheLastDawn NoDawnForUs | StillUpAtDawn DawnRaidMissed
-Dusk: Twilight Shadow Gloom Evening Sunset Nightfall Ember | Duskwalker Duskborn Nightwatcher | AlmostBedtime | Dawn Noon Morning Sun | DuskTakesAll AfterDusk TheLongDusk DuskWithoutDawn | HomeByDusk LateAgain
-Life: Breath Heart Pulse Blood Vigour Seed Birth Heartbeat | Healer Survivor Lifebinder | GetALife TouchGrass HealthBar | Death Grave Silence Rot | StillBreathing OneLifeLeft LifeAfterWraeclast NotDeadYet | NoLifeAllMaps LifeOnHit
-Soul: Spirit Ghost Essence Shade Phantom Vessel Echo Wraith | Soulbinder Reaper Soultaker Seancer | SoulFood SoldItForLoot | Flesh Body Bone Husk | WhoseSoulIsThis SoulWithoutHome NoSoulLeft TheSoulRemembers | SoulForSale OneCarefulOwner
-Shadows: Gloom Shade Dusk Silhouette Veil Umbra Darkness Whisper | Lurker Prowler Stalker Shadowborn | ShadyDeal HideAndSeek | Light Dawn Flame Sun | ShadowsRemember OnlyShadowsKnow AmongTheShadows TheShadowsMoved | ShadowPuppets ScaredOfMyOwn
-Time: Hourglass Moment Eternity Age Clock Sand Epoch Memory | Timekeeper Chronicler Wanderer | OutOfTime TickTock WasteOfTime | Eternity Moment Stillness | NoTimeLeft BorrowedTime TimeTakesAll TheHourIsLate BeforeOurTime | TimeForAnotherMap LostTrackOfTime
-Eternity: Forever Infinity Ages Oblivion Epoch Immortal | Immortal Eternal Watcher | StillLoading QueueForever | Moment Death End Instant | EternityIsTooLong AnEternityAgo ForeverAndADay | EternityInTrade WaitingForPatch
-King: Throne Crown Sceptre Regent Emperor Realm Court Tyrant | Regent Usurper Emperor Monarch | BurgerCrown KingSizeBed | Beggar Peasant Exile Slave | TheKingIsDead NoKingsHere LongLiveNobody ThroneOfNothing | KingOfMyHideout HeavyIsTheHat
-Crown: Throne Diadem Circlet Tiara Coronet Halo Helm | Crownbearer Usurper Kingmaker | WrongHatSize PaperCrown | Chains Rags Dust Gallows | CrownOfNothing TheCrownIsEmpty HeavyIsTheCrown NoHeadForIt | CrownTooBig FoundItInAStash
-Fear: Dread Terror Panic Horror Fright Phobia Nightmare | Dreadborn Coward Fearmonger | ScaredOfSpiders HidUnderTheBed | Courage Hope Valour | FearTheDark NothingToFear FearKnowsMe LetThemFear | ScreamedALittle NotScaredJustCold
-Nightmare: Dream Terror Horror Dread Phantom Delusion Sleep | Dreamer Sleepwalker Nightborn | BadDream TooMuchCheese | Dawn Waking Peace | NeverWokeUp TheNightmareWakes DreamtOfDying StillAsleep | FiveMoreNightmares CheeseBeforeBed
-Rot: Decay Mould Blight Maggot Carrion Filth Gangrene Pus | Rotborn Gravedigger Carrioneer | LeftoversBuild ExpiredMilk | Bloom Seed Spring Life | TheRotSpreads RotTakesAll SweetSmellOfRot AlreadyRotting | PastItsBestBefore SmellsLikeLoot
-Plague: Pestilence Pox Blight Contagion Fever Vermin Miasma Rat | Plaguebearer Ratcatcher Carrier | CoughCough WashYourHands | Cure Purity Mercy | ThePlagueReturns BringOutYourDead NoCureForMe LastOneCoughing | CaughtItInTown StayHome
-Venom: Fang Poison Toxin Sting Viper Scorpion Serpent Bile | Viperborn Poisoner Snakecharmer | LickedAToad | Antidote Cure Milk | OneDropIsEnough VenomRunsDeep TheFangRemembers | DontLickIt AntidoteSoldOut
-Serpent: Viper Fang Scale Cobra Venom Snake Coil | Snakecharmer Viperborn Serpentkin | SnekBuild NopeRope DangerNoodle | Eagle Mongoose Dove | TheSerpentWaits CoiledInTheDark TheSerpentKnows | SteppedOnASnake SsssSorry
-Demon: Fiend Devil Imp Hell Horn Brimstone Pact | Demonologist Exorcist Hellborn Warlock | SpeedDemon InnerDemons | Angel Saint Prayer | TheDemonKnows DealWithADemon NoDemonButMe HellIsEmpty | DemonOnWeekends BadBargain
-Dragon: Wyrm Drake Scale Wing Hoard Claw Wyvern | Dragonborn Dragonslayer Drakeling | DragonMyFeet HoardingProblem | Knight Lamb Mouse | HereBeDragons TheDragonSleeps LastOfTheDragons | TrainedMyDragon ItWasALizard
-Magic: Spell Sorcery Rune Hex Arcanum Enchantment Wand Thaumaturgy | Wizard Sorcerer Mage Conjurer Thaumaturge | CardTrick RabbitInAHat MagicFind | Steel Iron Reason | MagicHasAPrice NoMagicLeft TheLastSpell | PickACard BlueItemsOnly
-Crystal: Shard Prism Gem Quartz Facet Diamond Geode Glass | Gemcutter Crystalborn | CrystalClear HealingCrystals | Mud Dust Coal | EveryShardRemembers CrystalAndBone BeforeItShatters | FakeDiamond DroppedTheGlass
-Mirror: Reflection Glass Shard Double Image Kalandra Vanity | Twin Doppelganger | BadHairDay SevenYearsBadLuck | Truth Blindness | TheMirrorLied NotMyReflection WhoIsInTheMirror SevenYearsLeft | MirrorNeverDrops SmudgedIt
-Faith: Prayer Creed Altar Gospel Relic Vow Sermon Devotion | Believer Pilgrim Zealot Disciple | HaveALittleFaith | Doubt Heresy Sin | FaithIsNotEnough LostMyFaith KneelNoMore FaithBeforeFlame | PrayingForDrops FaithInRNG
-Justice: Verdict Gallows Judgement Law Scales Noose Sentence | Judge Executioner Hangman Magistrate | JuryDuty ParkingTicket | Mercy Crime Pardon | NoJusticeHere JusticeIsBlind TheVerdictIsDeath | ObjectionOverruled SueMe
-Honour: Oath Valour Duty Banner Creed Vow Pride | Champion Knight Swordsworn | HonourAmongThieves | Shame Treachery Cowardice | HonourIsDead HonourBeforeGold NoHonourLeft DiedWithHonour | HonourableMention
-Secret: Whisper Cipher Key Veil Riddle Lock Truth | Keeper Spy Confidant | SecretRecipe DontTellMum | Truth Light Confession | NobodyMustKnow KeepMySecret BuriedSecrets TheSecretIsOut | ToldEveryone SecretStash
-Knowledge: Tome Lore Scroll Library Wisdom Ink Archive Page | Scholar Sage Scribe Archivist | ReadTheWiki OpenedGuide | Ignorance Folly | KnowledgeIsPain WhatThePagesHid IKnowTooMuch | DidNotReadIt SkippedTheDialogue
-Machine: Gear Cog Engine Automaton Clockwork Contraption Spring | Tinkerer Engineer Machinist | TurnItOffAndOn OutOfWarranty | Flesh Nature Heart | TheMachineWakes GhostInTheMachine TheGearsTurn | HaveYouTriedOilingIt WarrantyVoid
-Defence: Bulwark Rampart Bastion Aegis Wall Fortress Ward Citadel | Guardian Defender Sentinel Warden | Turtle PillowFort Unkillable | Ruin Breach Siege Glass | TheWallHolds NoOnePasses LastWallStanding StillStandingHere | GlassCannon WhatDefences DiedAnyway
-Ignite: Cinder Ember Pyre Scorch Blaze Flame Smoke Ash Wildfire Tinder Torch Brand Smoulder Flashfire | Igniter Arsonist Kindler Firebrand Torchbearer | BurntToast FireHazard SmokeAlarm Barbecue | Rain Frost Water Snow | StillBurning LitFromWithin BurnedToTheRoot OneSparkLeft KindledInGrief | GotALight FlammableFriend BurnBabyBurn
-Freeze: Frostbite Rime Icicle Hoarfrost Glacier Winter Permafrost Icebound Frost Snow Stasis | Icebinder Frostwalker Cryomancer Icebreaker | BrainFreeze Popsicle ColdFeet IceCream | Thaw Flame Spring Ember | HeldInIce NeverThawed FrozenInRegret TheIceRemembers | NobodyMove StuckInIce LetItGo
-Chill: Shiver Frost Breeze Rime Draught Snow | Icebinder Shiverer | AbsoluteZero ColdFeet Relaxed | Warmth Hearth Fever Ember | SomethingWalkedOver AChillInTheBone | JustChilling TakeItEasy
-Shock: Jolt Static Surge Spark Thunder Voltage Bolt Current Arc | Shocker Conductor Sparkmaker | ForkInSocket StaticSocks PowerBill | Calm Earth Stillness | StruckTwice TheSkyAnswered HeartRestarted | PikachuFace ShockedToLearn WhoTouchedIt
-Poison: Venom Toxin Blight Bane Hemlock Nightshade Miasma Plague Antidote Bile Sting Spore Fang | Poisoner Venomancer Blighter Apothecary | FoodPoisoning ExpiredMilk GasStationSushi | Cure Antidote Remedy Purity Honey | ASlowGoodbye NoCureForMe OneMoreSip TheCupWasSweet VenomIsPatient | ToxicInGlobal AteTheMushroom DontDrinkThat
-Bleed: Wound Scar Haemorrhage Vein Gash Laceration Crimson Gore Artery | Bleeder Bloodletter Butcher Surgeon | PaperCut Nosebleed BandAid | Bandage Mercy Suture | StillBleeding BledForNothing TheWoundRemembers OpenedOldWounds | JustAScratch NeedsStitches StopMovingThen
-Stun: Concussion Daze Impact Stagger Vertigo Blackout | Stunner Concusser | SeeingStars Headache | Balance Clarity Focus | ForgotMyOwnName TheBellRang DownForTheCount | StunLocked HelmetHair WhatDayIsIt
-Fear: Terror Dread Horror Panic Nightmare Phobia Fright Menace | Coward Terrorbringer | ChecksUnderTheBed NightLight | Courage Valour Hope Bravery | FearKnowsMyName NothingLeftToFear TheDreadBelow | HidingInHideout RanFromAPack LoggedOutInTime
-Despair: Misery Sorrow Grief Hopelessness Gloom Anguish Woe | Mourner Penitent | UninstalledAgain SadTrombone | Hope Joy Faith Dawn | NoDawnForMe HopeLeftFirst TheLongMourning | StandardSoon BackToStandard
-Life: Heart Breath Pulse Vitality Birth Bloom Health Heartbeat | Survivor Healer | GetALife WorkLifeBalance HalfLife | Death Grave Decay Tomb | StillBreathing OneHeartbeatLeft LifeWasBrief ClungToLife | NoLifeNoWife OneHitPoint LifeIsAStat
-Mana: Wellspring Mind Font Reservoir Lifeforce Essence | Scholar Mindweaver Sage | OutOfMana BlueJuice | Drought Thirst Emptiness | TheWellRanDry MindOverMatter DrankTheSky | BluePotionPlease ManaIsForMages
-Energy Shield: Aegis Barrier Ward Veil Halo Bubble | Warden Mindguard | BubbleWrap BubbleBoy | Chaos Flesh Ruin | TheVeilHolds SkinOfLight BehindTheVeil | PoppedMyBubble OneHPForever
-Armour: Plate Mail Steel Bulwark Shell Carapace Iron Ironhide | Ironclad Knight Sentinel | TinCan HeavyMetal | Flesh Silk Rust Skin | IronBeforeFlesh BuriedInArmour RustBeforeRest | CantScratchMyBack ClankClank
-Evasion: Shadow Mist Feint Sidestep Flicker Smoke Sleight | Dodger Acrobat Trickster Ghost | MissMe TooSlow NotToday | Chain Net Certainty | NeverWhereYouLook OnlyTheMistKnows TouchedByNothing | UntilOneHits CantTouchThis DodgedTheBill
-Minion: Horde Legion Servant Host Thrall Army Swarm Retinue Puppet | Summoner Overlord Puppeteer Commander | DoesNothing UnpaidInterns MiddleManager | Master Solitude Mutiny | TheyDieForMe NeverTrulyAlone LordOfTheRestless TheHordeRemembers | TheyDoTheWork UnionisedMinions AFKManager
-Tailwind: Gale Breeze Gust Zephyr Draught Momentum Haste | Windcaller Outrider Drifter Runner | Zoomies DeskFan AlwaysDownwind | Anchor Stillness Weight Calm | WindAtMyBack TheWindTookSides CarriedByTheGale NoWindLeftBehind | WindDidTheWork SneezedAndZoomed RanPastTheLoot
-Soul Eater: Soul Feast Maw Hunger Harvest Spectre Essence | Devourer Reaper Soulbinder Glutton | SoulFood SecondHelping AteTheWholePack | Mercy Peace Fasting Rest | FedOnTheFallen EverySoulASupper TheFeastOfGhosts NoSoulLeftOver | SoulFoodCritic StillPeckish EatingForTwenty
-Overkill: Carnage Slaughter Massacre Ruin Havoc Excess | Butcher Slayer Executioner Ravager | BitMuch DeadTwice WayTooDead | Restraint Mercy Enough Peace | KilledItTwice PastTheLastBreath DeadAndThenSome NothingLeftToBury | ItWasDeadAlready UsedTooMuchDamage KillingTheCorpse
-Taunt: Challenge Insult Mockery Scorn Jeer Provocation | Jester Champion Challenger Heckler | ComeAtMe YoMama HitMeInstead | Silence Fear Courtesy Peace | StrikeMeInstead ScornIsMyShield LookOnlyAtMe TheInsultLanded | YourMotherWasARhoa ComeSayItInTown LoudAndUnkillable
-Unnerve: Dread Unease Terror Shiver Whisper Menace | Whisperer Harrower Terrorizer | SpookedYou CreepyStare | Calm Courage Resolve | TheyFeltItFirst NoNerveLeft WhisperedToTheBone | GotTheJitters StaredTooLong BreathingOnYou
-Debilitate: Weakness Frailty Exhaustion Fatigue Ruin | Crippler Tormentor Breaker | NeedsANap LegsGoneAgain | Strength Vigour Might | StrengthLeftYou TheArmForgotItself TooWeakToKneel | SkippedBreakfast FeelingFragile CarryMeHome
-Intimidate: Menace Glare Terror Roar Dread Threat | Bully Tyrant Brute Warlord | BigScaryMan StareContest | Mercy Kindness Fear | TheyKneltEarly OneLookWasEnough FearDidTheRest | FlexedOnThem ActuallyVeryNice LoudVoiceSmallBuild
-Alchemist's Genius: Elixir Tonic Vial Brew Mixture Mercury | Alchemist Brewer Apothecary Genius | ShakenNotStirred TrustTheChemist | Poison Thirst Folly | GeniusInAGlass TheFormulaHeld BrewedInMadness | DrankTheHomework OneMoreSipScience ChemistryDegree
-Sacrificial Zeal: Zeal Offering Fervour Altar Devotion Knife | Zealot Martyr Fanatic Priest | TooKeen VolunteersFirst | Doubt Mercy Caution | ZealCutsBothWays BledForTheFaith TheKeenestKnife | OverlyDedicated BledForAttention
-Chaotic Might: Entropy Might Havoc Turmoil Ruin Power | Anarchist Defiler Ravager | ChaosDidIt UnplannedPower | Order Weakness Calm | MightWithoutReason PowerFromRuin OrderBrokeFirst | StrongButConfused FlexedInChaos
-Elusive: Shadow Smoke Mist Whisper Flicker Phantom | Trickster Phantom Rogue Vanisher | CantFindMe LostMyself NotHereSorry | Certainty Lantern Snare | NeverQuiteThere GoneWhenYouLooked OnlySmokeRemained TheShadowMoved | LastSeenInHideout HidingFromTrades GhostedTheBoss
-Archon: Throne Radiance Crown Majesty Power Ascension | Sovereign Regent Seraph Ruler | MainCharacter FinalForm | Servant Mortal Dust | CrownedInPower NoThroneAboveMe MortalNoLonger TheHourOfArchons | FinalFormPending PoweredUpBriefly CrownKeepsSlipping
-Jolt: Spark Static Surge Current Voltage Thunder | Conductor Shocker Stormcaller | MorningCoffee StaticSocks | Calm Stillness Earth | OneJoltTooMany TheHeartJumped WokenByThunder | LickedTheBattery TouchedTheSocket CoffeeButAngry
-Anaemia: Pallor Blood Vein Leech Wound Weakness | Leech Bloodletter Haemophage | NeedsIron PaleAgain BloodBankClosed | Iron Vigour Heart Health | NoBloodLeftToGive PaleAsTheGrave TheVeinsRanQuiet BledToAWhisper | ForgotMySpinach IronDeficientExile NeedsMoreIron
-Neurotoxin: Venom Toxin Sting Bile Miasma Nerve | Venomancer Poisoner Stinger | CantFeelMyFace LegsGoneNumb | Antidote Cure Feeling | TheNumbHour StillAsTheStung VenomHoldsMe NothingObeysMe | TongueWentNumb BrainOffline DentistSaidRelax
-Killstreak: Slaughter Carnage Massacre Rampage Tally Bloodbath | Slayer Butcher Reaper Ravager | OnARoll MultiKill DontStopNow | Mercy Pause Peace Rest | NoneBetweenKills TheCountGoesOn ManyAndCounting TheTallyBleeds | LostItToATree StreakEndedInTown LagEndedMyStreak
-Shadowcloak: Shadow Cloak Shroud Veil Gloom Dusk | Shade Nightwalker Lurker | BoughtItInBlack CapeEnjoyer | Lantern Dawn Light | WornByTheNight CloakedInDusk TheDarkFitsMe NightIsMyArmour | CapesAreCool TrippedOnMyCloak OnlyWearsBlack
-Waking Nightmare: Nightmare Dread Terror Delirium Vision Horror | Dreamer Sleepwalker Harrower | NeedCoffee AlarmClock | Sleep Dawn Peace Rest | AwakeAndStillFalling TheDreamFollowedMe NoWakingFromThis EyesOpenStillThere | MondayAgain ForgotMyTrousers UpAllLeague
-Hobble: Limp Ankle Shackle Knee Stagger Crutch | Crippler Trapper Hunter | RolledMyAnkle OldKnees | Haste Sprint Flight | NoRunningNow TheLimpingHour AnkleBeforeThrone | ArrowToTheAnkle LimpedToTown StubbedItAgain
-Dismember: Limb Cleaver Gore Stump Butchery Carcass | Butcher Headsman Cleaver Surgeon | SomeAssembly PartsMissing CostAnArm | Suture Mercy Whole | LimbFromLimb OnePieceAtATime NothingLeftWhole TheButchersCount | CostAnArmAndALeg LentThemAHand DisarmedThem
-Petrify: Stone Statue Granite Gaze Marble Rubble | Gorgon Sculptor Mason | StoneCold GardenStatue RockSolid | Flesh Motion Breath | HeldInStone TheStatueWept StoneBeforeSorrow TheGazeThatStays | StoodStillInTown LawnDecoration GotStonedAgain
-Consecrated Ground: Altar Sanctity Halo Grace Prayer Blessing | Priest Pilgrim Paladin Templar | HolyFloor ShoesOffPlease | Heresy Sin Profane | StandWhereSaintsFell HolyUnderfoot TheBlessedEarth | HolyFloorPolish NoShoesOnTheHoly StoodInTheGoodStuff
-Profane Ground: Sin Blasphemy Heresy Hex Malice Curse | Heretic Defiler Blasphemer | CursedCarpet BadFloor | Grace Blessing Prayer | NoSaintWalksHere WhereSinTookRoot UnblessedEarth | HexedTheCarpet StoodInTheBadStuff
-Desecrated Ground: Grave Rot Corpse Plague Crypt Decay | Defiler Gravedigger Necromancer | GraveDirt BadFloor | Grace Rest Blessing | TheEarthWentSour NothingRestsHere GraveBeneathGrave | StoodInTheGraveJuice WhoDugThisUp
-Caustic Ground: Acid Venom Bile Toxin Miasma Slime | Poisoner Alchemist Defiler | AcidPuddle MindThePuddle | Water Antidote Honey | TheEarthHisses WhereVenomPools GreenAndPatient | BootsAreMelting MopNeeded StoodInTheGreenStuff
-Burning Ground: Ember Cinder Ash Coal Scorch Blaze | Firewalker Arsonist Emberborn | TheFloorIsLava HotFeet | Rain Snow Water | WalkOnEmbers AshBeneathMyHeel TheEarthStillBurns | FloorIsActuallyLava NeedNewBoots StoodInTheRedStuff
-Ignited Ground: Ember Cinder Ash Coal Scorch Blaze | Firewalker Arsonist Emberborn | TheFloorIsLava HotFeet | Rain Snow Water | WalkOnEmbers AshBeneathMyHeel TheEarthStillBurns | FloorIsActuallyLava NeedNewBoots StoodInTheRedStuff
-Chilled Ground: Frost Ice Rime Snow Permafrost Hail | Frostwalker Icebinder Winterborn | SlippedAgain ColdFeet | Hearth Ember Thaw | WinterUnderfoot TheEarthSleepsCold FrostKeepsMySteps | IceSkatingBuild SlippedInTown StoodInTheBlueStuff
-Shocked Ground: Static Spark Voltage Current Surge Thunder | Conductor Stormcaller Sparkborn | StaticCarpet RubberBoots | Earth Calm Stillness | ThunderUnderfoot TheEarthRemembersIt StormBeneathMe | RubbedTheCarpet RubberBootsBuild
-Blood Ground: Gore Blood Crimson Wound Clot Vein | Bloodletter Butcher Bleeder | RedCarpet CleanThatUp | Rain Water Mercy | TheEarthDrankDeep RedUnderfoot WhereWeBled | RolledOutTheRed SlippedInTheRed
-Presence: Aura Radiance Throne Majesty Shadow Gravity | Sovereign Herald Tyrant | TooCloseMate PersonalSpace | Absence Void Distance | FeltBeforeSeen TheRoomWentQuiet StandNearMe WhereIStandTheyFall | PersonalSpacePlease TeacherSaidPresent FourMetresPlease
-Surrounded: Horde Swarm Siege Circle Pack Multitude | Survivor Champion Veteran | TooManyFriends SendHelp | Solitude Escape Clearing | EverySideAnEnemy NoWayButThrough TheCircleCloses AloneAmongMany | RightWhereIWantThem PopularInMaps SurroundedByIdiots
-Deflect: Parry Buckler Feint Edge Shield Glance | Duelist Fencer Defender | WasntMe NotMyProblem | Wound Impact Target | TurnedAsideAgain TheBladeSlidOff NeverStruckTrue | ItBouncedOffMe DeflectsQuestions ReturnToSender
-Hazard: Trap Snare Peril Tripwire Pitfall Danger | Saboteur Trapper Bombardier | WetFloor MindYourStep WatchOut | Safety Caution Path | DangerSleepsHere EveryStepAGamble WhereYouShouldnt | WetFloorSign HealthAndSafety SteppedInItAgain
-Volatile: Ember Orb Rupture Flux Spark Powder | Meddler Bombardier Arsonist | ShakeWell HandleWithCare | Calm Order Stillness | OneSparkFromRuin NothingHoldsLong ItFollowedMeHome | ShakenTooHard ItsFollowingMe HandleWithCareMate
-Remnant: Relic Echo Shard Ember Trace Ruin | Scavenger Collector Wanderer | Leftovers FinderKeeper | Whole Dawn Oblivion | WhatTheFallenLeft LastOfTheLast StillGlowingAfter | LeftoversForLunch PickedUpTheGlow FinishYourPlate
-Infusion: Essence Spark Ember Flame Frost Surge | Conduit Alchemist Channeler | HerbalTea SteepedTooLong | Emptiness Drought Void | FilledWithStorms TheSparkWentIn BrimmingWithFlame | CuppaBeforeBossing TeaBagBuild
-Perfect Timing: Moment Hourglass Release Rhythm Heartbeat Instant | Timekeeper Marksman Fencer | WaitForIt NowOrNever | Haste Delay Regret | NotAMomentLate TheHeldBreath StrikeOnTheBeat WaitThenEndIt | MissedByAFrame TooEarlyAgain LagRuinedIt
-Culling Strike: Reaper Harvest Scythe Verdict Guillotine Mercy | Executioner Reaper Headsman | KillStealer FinishedForYou | Mercy Pardon Survival | TheLastTenth MercyByTheAxe EndedBeforeTheEnd TheFinalCut | StoleYourKill LastHitHero TookTheCredit
-Strongbox: Coffer Chest Vault Lockbox Safe Lock Latch Casket | Locksmith Warden Guard Burglar | ClickedTheBox FrozenOnOpen BoxGoesBoom | Key Empty | TheLockRemembers WhatTheBoxGuards OpenedInHubris GuardiansOfTheCoffer | OpenedItAtLowLife OneMoreBox BoxKilledMe
-Ambush: Shadow Dagger Snare Alley Whisper Dusk | Assassin Cutthroat Stalker Lurker | SurpriseParty Boo BehindYou | Warning Daylight Guard | TheyNeverTurnedRound FromTheDarkEdge WaitedInTheGrass NoWarningGiven | SneezedInTheBush SurpriseItsMe WrongBush
-Thorns: Bramble Briar Nettle Barb Spike Rose | Briarheart Warden Gardener | HugMe DontTouch PricklyMood | Silk Petal Mercy | TouchMeAndBleed TheRoseHitBack BloodOnTheBriar YourFistMyThorns | FreeHugsBuild PricklyBeforeCoffee StopHittingYourself
-Bear Form: Bear Claw Hide Maul Roar Den | Shapeshifter Druid Skinwalker | HoneyFirst BearWithMe | Hunter Winter Cage | TheBearRemembers WokenFromWinter ClawBeforeCounsel | BearWithMePlease HibernatingUntilPatch RanOutOfHoney
-Werewolf Form: Wolf Moon Howl Fang Pelt Pack | Skinwalker Lycan Shapeshifter | NeedsAShave GoodBoy | Silver Dawn Hunter | TheMoonCalledMe FangUnderSkin HowlBeforeSunrise | NeedsAShaveAgain WhoIsAGoodBoy ShedOnTheSofa
-Wyvern Form: Wing Scale Talon Storm Sky Fang | Skinwalker Shapeshifter Skyborn | NotADragon ScalyBoy | Earth Cage Arrow | WingsBeforeWords TheSkyGrewTeeth ScalesUnderSkin | TechnicallyNotADragon BudgetDragon
-Banner: Standard Pennant Flag War Oath Legion | Bannerman Herald Standard Captain | FlagPole CampingAgain | Retreat Surrender Silence | TheBannerStillStands NoFlagButMine RallyToTheTorn | PlantedAFlagAndLeft CampedOnTheFlag
-Valour: Courage Honour Glory Oath Heart Renown | Champion Knight Hero | ForGlory TryHard | Fear Shame Retreat | ValourOutlivesUs StoodWhenTheyRan TheBravestGrave | BraveUntilBossing ValourResZero
-Mark: Target Quarry Omen Scar Sigil Brand | Hunter Assassin Stalker Deadeye | XMarksTheSpot WrongTarget | Mercy Shelter Escape | ISawYouFirst MarkedBeforeDawn TheQuarryKnows NoneMarkedReturn | MarkedAsRead OhHiMark
-Herald: Omen Trumpet Crown Dawn Banner Tidings | Messenger Prophet Bannerman | BreakingNews TownCrier | Silence Ending Dusk | IBringTheEnd TheOmenWalksAhead TidingsOfAsh | DeliveredBadNews NewsFromGlobal
-Brand: Sigil Seal Scar Glyph Iron Judgement | Inquisitor Brander Sealer | OwnBrand NameBrand TempTattoo | Mercy Pardon Balm | SealedByFire TheMarkStillGlows BurnedIntoLaw | OffBrandBuild BrandNewExile
-Link: Chain Bond Tether Oath Shackle Thread | Guardian Binder Warden | LinkInBio ClingyBuild | Solitude Severance Freedom | BoundToYourFall OneThreadBetweenUs TheChainHolds | LinkInBioExile WrongLinkAgain ClingySupport
-Overcapped: Excess Bulwark Summit Bastion Brim Surplus | Hoarder Guardian Warden | TooMuchRes PastSeventyFive | Penetration Exposure Lack | PastTheBrim MoreThanEnoughWall NothingGetsIn | ResistsTheUrge CappedAndThenSome WastedAffixes
-Unlucky: Omen Misfortune Jinx Curse Doom Raven | Gambler Beggar Fool | BlackCat BrokenMirror WorseOfTwo | Fortune Clover Blessing | TheDiceDespiseMe FortuneLookedAway BornUnderNoLuck | RolledTheOtherOne WorseOfTwoRolls NeverDroppedADiv
-Channelling: Torrent Stream Trance Focus Current Vigil | Conduit Channeler Medium | HoldingRightClick FingerCramp | Interruption Silence Rest | DoNotLetGo TheRiverThroughMe HeldUntilTheEnd | FingerCrampBuild HoldThePhone StuckKeyExile
-Trigger: Spark Fuse Reflex Snare Powder Catalyst | Gunner Saboteur Marksman | OopsFired HairPin | Patience Restraint Calm | ItNeededNoHand TheSparkBeforeRuin NothingWaitsLong | EasilyTriggered FiredByAccident ItCastsItself
-Cooldown: Hourglass Moment Pause Patience Eon Rest | Timekeeper Waiter Chronicler | WaitingRoom NotYet AlmostReady | Haste Rush Now | TheLongPause OneMoreMoment PatienceThenRuin | AlmostReadyMate TouchGrassMeanwhile StillOnCooldown
-Reservation: Aura Vessel Oath Debt Price Bond | Bannerman Ascetic Warden | TableForOne FullyBooked | Freedom Plenty Overflow | HalfMySoulIsPledged NothingLeftUnpledged | TableForSix FullyBookedMana NoManaTableForOne
-Shotgunning: Shrapnel Volley Barrage Salvo Blast Scatter | Marksman Gunner Bombardier | PointBlankPlease TooClose | Distance Shield Wall | EveryArrowAtOnce CloseEnoughToSee NoRoomToMiss | CalledShotgun FrontSeatPlease
-Spirit of the Owl: Owl Feather Talon Moon Hoot Nocturne Perch | Watcher Nightwalker Seer | HootHoot UpAllNight HeadSpinner | Dawn Mouse Noon | TheOwlSawEverything SilentOnTheWing WisdomHasTalons | OwlBeBack HootAndLoot
-Spirit of the Serpent: Serpent Fang Scale Coil Venom Viper Snake | Snakecharmer Venomancer Stalker | DangerNoodle HissyFit | Heron Eagle Boot | TheSerpentShedMyName CoiledAndPatient FangBeforeWarning | DangerNoodleBuild HissHissExile NoLegsNoProblem
-Spirit of the Primate: Ape Monkey Fist Howl Vine Troop | Climber Brawler Howler | MonkeyBusiness GoBananas | Cage Silence | TheOldApeRemembers FistsLikeFalling LordOfTheCanopy | GoneBananas MonkeySeeMonkeyLoot
-Spirit of the Boar: Boar Tusk Hog Bristle Charge Mud Snout | Charger Rager Hunter | HogWild BaconBits | Spear Wolf Patience | TuskBeforeReason TheBoarNeverTurned BristleAndBlood | HogWildBuild BaconInDanger
-Spirit of the Ox: Ox Horn Hoof Bull Yoke Hide | Ploughman Charger Herdsman | TooStrong BeefyBoy | Wolf Rope Haste | TheOxBowsToNoOne HornAgainstHeaven BearTheYoke | BeefyBuild StubbornInMaps
-Spirit of the Stag: Stag Antler Hart Hoof Crown Forest Doe | Strider Woodsman Hunter | OhDeer HeadlightEyes | Arrow Wolf Hunter | TheAntlerCrown KingOfTheQuietWood TheStagStoodStill | OhDeerExile StagNight
-Spirit of the Cat: Cat Claw Whisker Paw Prowl Purr | Prowler Stalker Mouser | NineLives KnockedItOver | Dog Rain Mouse | NineLivesNoneLeft TheCatWalksAlone PurrBeforeTheClaw | KnockedItOffTheTable FedAtFiveAm
-Spirit of the Fox: Fox Trick Den Cunning Tail Snare | Trickster Thief Rogue | SlyDog WhatDoesItSay | Hound Hunter Trap | TheFoxKnowsTheWay CunningOverClaw NoHoundHasMyScent | StoleYourChicken OutfoxedAgain
-Regeneration: Renewal Healing Mending Bloom Sap Heartbeat | Healer Troll Survivor | WalkItOff BetterAlready | Decay Wound Rot | TheWoundForgetsMe GrownBackStronger ItNeverStaysBroken | WalkedItOff JustNeedsAMinute GrewItBack
-Accuracy: Aim Bullseye Arrow Sight Precision Target | Marksman Sniper Deadeye | MissedAgain LuckyShot | Blindness Fog Error | NeverMissedTwice TheArrowKnewTheWay OneBreathOneArrow | AimedForTheOther MissedTheBarnDoor
-Attack Speed: Flurry Frenzy Haste Fury Tempo Whirlwind | Duelist Berserker Fencer | ButtonMasher TooFastTooAngry | Sloth Patience Weight | StruckBeforeTheThought NoTimeToBleed ThreeCutsOneBreath | WristHurtsAgain MashedTheButton
-Cast Speed: Chant Haste Tempo Incantation Whisper Frenzy | Caster Channeler Sorcerer | SpeedReader MumblesFast | Silence Sloth Pause | SpokenBeforeThought NoBreathBetweenWords TheHurriedChant | SkippedTheIncantation MumbledTheSpell
-Area of Effect: Radius Blast Splash Shockwave Circle Nova | Bombardier Devastator | HitEverything SorryNeighbours | Point Needle Focus | WhereverYouStand NoneOutsideTheRing EverywhereAtOnce | HitTheWholeStreet SorryAboutTheTable
-Resistance: Bulwark Ward Bastion Shelter Wall Endurance | Warden Guardian Defender | CappedAtLast MissingTenPercent | Exposure Weakness Penetration | NothingGetsIn TheWallHeld IOutlastYourStorm | ResistanceIsFutile ForgotToCapIt CannotResistLoot
-Fire Resistance: Bulwark Salamander Ward Ash Hearth | Firewalker Warden | HeatProof OvenGloves | Tinder Ember Exposure | FlamesKnowMyName NoFireOwnsMe WalkedOutOfTheFire | NeedsMoreSunscreen FireproofTrousers
-Cold Resistance: Bulwark Pelt Hearth Ward Fur | Frostwalker Warden | WarmSocks ScarfWeather | Shiver Frostbite Exposure | WinterCannotKeepMe TheFrostLetGo WarmInTheWhite | ThickSocksBuild MumPackedAScarf
-Lightning Resistance: Bulwark Ward Rod Earth Shelter | Stormwalker Warden | RubberBoots WellGrounded | Spark Exposure Storm | ThunderPassedMeBy TheStormBrokeOnMe LetTheSkyStrike | RubberDuckBuild WellGroundedExile
-Chaos Resistance: Bulwark Ward Order Antidote Remedy | Warden Purifier | NegativeSixty IgnoredItAgain | Venom Entropy Wither | OrderInMyBones VenomFindsNoHome RuinPassedOver | StillNegativeSixty ForgotChaosResAgain
-Penetration: Lance Needle Breach Pierce Point Arrow | Lancer Piercer | StraightThrough PointyEnd | Bulwark Shield Wall | NoWallThickEnough ThroughShieldAndBone YourWardMeansNothing | PokedThroughIt PointyEndFirst
-Explosion: Blast Detonation Rupture Shrapnel Powder Boom | Bombardier Saboteur Arsonist | KaBoom BigBadaBoom | Silence Calm Fuse | TheFallenBurstToo NothingLeftButEcho OneBecameAThunder | WentBoomAgain PopLikePopcorn CoveredInRhoa
-Full Life: Vigour Heart Bloom Zenith Health Brim | Survivor Champion Untouched | FeelingFine NotAScratch | Wound Scar Death | NotAScratchOnMe WholeBeforeTheWar NoWoundHasMyName | NotAScratchYet FreshFromTown
-Ailment: Fever Plague Affliction Malady Sickness Blight | Plaguebearer Leper Physician | CalledInSick ManFlu | Remedy Cure Health | EveryPlagueAtOnce ThereIsNoCure FeverInTheBlood | CalledInSickToday ItsJustManFlu
-Socket: Link Colour Hollow Setting Facet Chain | Jeweller Gemcutter | OffColour WrongColours | Seal Filling Whole | ThreeRedNoLuck TheEmptySetting HollowForAGem | AllBlueAgain NeedsMoreGreen
-Gem: Facet Ruby Emerald Sapphire Prism Crystal | Gemcutter Jeweller Collector | ShinyRock PrettyStone | Dust Gravel Mud | CutFromStarlight TheStoneSpeaks FacetsOfRuin | AtItsShiniest VendoredAtTwenty ShinyRockEnjoyer
-Quality: Polish Sheen Finery Masterwork Lustre Craft | Artisan Craftsman | TwentyPercent GoodEnough | Flaw Rust Scrap | WroughtWithoutFlaw NoFlawForgiven TheMastersHand | TwentyPercentBetter GoodEnoughForMaps
-Crafting Bench: Anvil Hammer Workshop Bench Tool Craft | Artisan Crafter Smith | MeasuredOnce BenchWarmer | Ruin Scrap | WroughtByMyOwnHand TheAnvilRemembers ShapedNotFound | BrickedItOnTheBench MeasuredOnceCutTwice
-Vendor: Trade Coin Bargain Stall Market Scrap | Merchant Peddler Haggler | BuyOneGetNone NoRefunds | Hoard Gift Theft | SoldForAWisp EveryOathHasAPrice CoinBeforeKin | VendoredMyMirror NoRefundsHere SoldItForAScrap
-Chaos Recipe: Hoard Scrap Coin Bargain Trade | Hoarder Collector Merchant | OneRingShort MissingGloves | Fortune Mirror | GatheredPieceByPiece ACoinForEveryCorpse | StillMissingARing NeedsOneMoreHelmet
-Pack Size: Horde Swarm Throng Herd Brood Multitude | Packleader Shepherd | MoreTheMerrier BigFamily | Solitude Few | ManyMakeOneGrave LetThemAllCome TheHordeGrew | TheMoreTheMerrier BroughtTheFamily
-Clear Speed: Sweep Wake Blur Rampage Haste Torrent | Reaper Sprinter Harvester | GottaGoFast BlinkedAndDone | Crawl Sloth Remnant | GoneBeforeTheyFell NothingLeftBehindMe TheScreenFellSilent | NothingLeftOnScreen MissedTheLootAgain
-Crowd Control: Shackle Snare Stagger Leash Cage Hold | Warden Jailer Shepherd | NobodyMove StayThere | Freedom Riot Escape | NoneMayMove TheHordeStoodStill KeepThemWhereTheyKneel | BouncerAtTheMaps EverybodyStayCalm
-Kiting: Distance Retreat Feint Chase Circle Arrow | Runner Skirmisher Outrider | CantCatchMe LapsAroundBoss | Embrace Stand Corner | ForeverOneStepAhead ArrowsOverMyShoulder ChaseMeToTheGrave | LapsAroundTheBoss TooScaredToMelee
-Helmet: Crown Visor Crest Brow Skull Helm | Warden Knight | BucketHead HatEnjoyer | Bareheaded Scar | CrownOfDentedIron NoCrownButThis | BucketOnMyHead HatsOffToYou NiceHatMate
-Gloves: Gauntlet Fist Grip Finger Palm Knuckle | Boxer Brawler | GlovesOff MittensOnly | Barehand Blister | IronOverKnuckle TheGripThatStays | LostTheLeftOne MittensOfDoom
-Body Armour: Plate Chestpiece Mail Breastplate Robe Ribcage | Knight Armourer Warden | StillOnFourLinks TightFit | Nakedness Wound | PlateOverHeart IronAroundMyRibs | StillOnAFourLink DoesntFitAnymore
-Amulet: Pendant Locket Talisman Charm Necklace Chain | Jeweller Oracle | NeckCandy BlingBling | Bareness Curse | WornOverTheHeart ASaintAroundMyNeck | HeavyOnTheNeck BlingBeforeDefence
-Belt: Buckle Strap Sash Girdle Leather Cord | Champion Beltmaker | OneNotchTighter TrousersDown | Slack | ANotchForEveryGrave IronAtTheWaist | OnlyThingHoldingOn OneNotchTooTight
-Shield: Bulwark Aegis Buckler Guard Wall Bastion | Defender Guardian Shieldbearer | HidingBehindIt BigPlate | Spear Wound Arrow | BehindIronAndOath TheShieldRemembers NoArrowPassed | HidingBehindTheBigOne UsedAsADinnerPlate
-Jewel: Facet Cobalt Crimson Viridian Prism Gleam | Jeweller Collector | ShinyShiny OneMoreSocket | Dust Coal | AStarInMySkull TheGleamWithin | StashFullOfThem WorthOneAlchemy
-Tincture: Elixir Tonic Dose Vial Brew Salve | Apothecary Brewer Healer | SipResponsibly BurnsGoingDown | Thirst Poison | OneDropOfRuin StainedByTheDose | TakeWithFood ReadTheLabelFirst
-Tablet: Relic Inscription Slab Stone Etching | Scholar Keeper Scribe | TakeTwoDaily ScreenTime | Dust Silence | WrittenBeforeUs TheStoneStillSpeaks | TakeTwoDaily ForgotToPlaceIt
-Unarmed: Fist Knuckle Palm Punch Bone Brawl | Brawler Pugilist Monk | NoWeaponNoProblem HandsOnly | Blade Armoury | TheseHandsAreEnough FistsBeforeFaith NothingButKnuckle | LostMySwordAgain SoldTheWeapon
-Dual Wielding: Twin Blades Pair Mirror Flurry | Duelist Gladiator | TwoForOne BothHands | Shield Single | ABladeForEachGod TwoEdgesOneGrave NeitherHandIdle | CantOpenDoors NoHandsForLoot
-Uncut Gem: Facet Shard Crystal Rough Stone | Gemcutter Jeweller | StillInWrapper SomeAssembly | Polish Facet | NotYetWhatItWillBe TheStoneBeforeTheCut | StashTabFullOfThem WrongLevelAgain
-Lineage Support: Heritage Ancestor Blood Legacy Bloodline | Heir Ancestor Scion | FamilyDiscount GrandpasGem | Orphan Exile | BloodRemembersBlood TheNamesBeforeMine | GrandpasOldGem CostsMoreThanMe
-Immobilise: Shackle Root Snare Stillness Chain | Trapper Jailer Warden | StuckAgain CantMove | Freedom Flight Stride | RootedWhereYouStand NoStepFurther TheStillnessTakesYou | StuckOnADoor GlueOnMyBoots
-Critical Weakness: Flaw Crack Fracture Vulnerability Chink | Assassin Deadeye Hunter | RightThere SoftSpot | Bulwark Resolve | IKnowWhereYouBreak TheFlawInYourArmour | HitTheSoftBit ItsRightThere
-Stealth: Shadow Hush Whisper Shroud Creep Veil | Assassin Lurker Prowler | TipToes DidYouHearThat | Lantern Bell Noise | HeardByNoOne ShadowBeforeSteel UnseenUntilTheEnd | SteppedOnATwig WearsLoudBoots
-Isolated: Solitude Exile Silence Island Outcast | Hermit Loner Outcast | SoloQueue NoFriends | Horde Company Kin | NoOneHeardYou AloneWithTheBlade FarFromEveryFire | SoloSelfFoundMyself NoOneInGuildChat
-Possessed: Spirit Demon Whisper Ghost Vessel | Medium Exorcist Vessel | NotMyself VoicesAgain | Freedom Self Exorcism | SomethingElseLooksOut NotAloneInHere MyHandsAreNotMine | HeadTurnedAllTheWay NotMyselfToday
-Decimating Strike: Ruin Reckoning Tithe Blow Havoc | Decimator Executioner | OneInTen BigOpener | Mercy Whole | TheFirstBlowTakesMost ATitheOfFlesh | TookATenthOff OpenedWithEverything
-Final Strike: Finale Verdict Ending Blow Farewell | Executioner Finisher | LastOne EncorePlease | Beginning Opening | TheLastWordIsMine AfterThisSilence OneBlowLeft | OneMoreForLuck EncoreForTheCrowd
-Invocation: Chant Prayer Ritual Summons Rite | Summoner Priest Invoker | SaidTheMagicWords ReadItWrong | Silence Banishment | SpokenIntoBeing TheWordsWereEnough | MispronouncedTheSpell SaidItThreeTimes
-Overencumbered: Burden Weight Hoard Load Ballast | Porter Hoarder Mule | TooMuchLoot BadBack | Feather Haste Flight | CrushedByMyOwnHoard TheWeightOfEveryGrave | PickedUpEverything NeedsABiggerBag HoardedEveryScroll
-Faerie Fire: Wisp Glimmer Lantern Glow Will | Fae Trickster | FollowTheLight GlowsInTheDark | Dark Shadow | LitByNoLantern FollowTheWisps TheFaeSeeYou | GlowsInTheDarkNow FollowedTheWrongLight
-Travel Skill: Leap Dash Stride Journey Blink Sprint | Wayfarer Runner Leaper | ShortCut WrongWayAgain | Anchor Stillness Root | GoneBeforeTheBlow OneLeapFromRuin AlwaysSomewhereElse | BlinkedIntoAWall OvershotTheDoor WrongWayAgain
-Guard Skill: Bulwark Aegis Shelter Ward Steel Wall | Guardian Sentinel Warden | PressedItLate BubbleWrap | Exposure Wound Breach | OneMoreBlowThenRuin SteelBetweenUs TheBlowBrokeInstead | PressedItTooLate BubbleWrapBuild ForgotTheButton
-Implicit: Rune Whisper Essence Nature Hint | Scholar Artisan Seer | ReadBetweenLines SaysItAll | Outspoken Shout | WhatTheIronWhispers TheUnspokenPower BornWithinTheSteel | ReadBetweenTheLines ItWasImplied
-Explicit: Inscription Affix Verse Word Script | Scribe Scholar Artisan | ParentalAdvisory SaysSoRightThere | Whisper Hint | WrittenInTheSteel EveryWordAWeapon SaidWithoutMercy | ParentalAdvisory ItSaysSoRightThere
-Nearby: Proximity Radius Distance Reach Ring Closeness | Neighbour Bystander Lurker | VeryNearby KindOfNearby SomewhatNearby NearbyIsh OrbOfProximity HowNearby | Horizon Faraway Distance | CloserThanYouThink NearEnoughToBleed AlwaysWithinReach TheNearnessOfDeath NotFarNotNear | NeitherZeroNorInfinite HowNearbyIsNearby DefineNearbyPlease SlammedAnOrbOfProximity NearbyButNotThatNear AWholeScreenIsNearby TierOneNearby TwelveMetresIsNearby StandingNearbyish NearbyIsAFeeling
-Recently: Moment Second Heartbeat Instant Memory Echo | Newcomer Latecomer Survivor | FourSecondsAgo RecentlyIsh JustNow DiedRecently TooLongAgo | Eternity Forever History | OnlyAMomentAgo TheLastFourSeconds StillWarmFromTheKill NotLongDead | HaventKilledRecently FiveSecondsIsTooLate DefineRecentlyPlease KilledFourSecondsAgo HitRecentlyCriedLonger ShoweredRecently BeenHitRecently TouchedGrassRecently DiedAgainRecently RecentlyIsFourSeconds
-Rune: Sigil Glyph Inscription Mark Saga Stone | Runesmith Carver Scribe | CantReadIt RockWithWriting | Silence Blank | CarvedBeforeTheStorm TheStoneRemembersIt WrittenInOldIron | CantReadMyOwnRunes RockWithWritingOnIt
-Idol: Totem Carving Effigy Offering Figurine Shrine | Idolater Carver Worshipper | GrannysOrnament FakeIdol | Heresy Dust | KneelToCarvedWood TheIdolBlinkedFirst GodsMadeByHand | WorshipsAGardenGnome ItWinkedAtMe
-Augment: Graft Rune Enhancement Upgrade Socket | Augmenter Artificer | BoltedOn AfterMarket | Flaw Original | MoreThanIWasMade BetterThanFlesh | BoltedOnExtras AfterMarketExile
-Catalyst: Spark Reaction Ferment Reagent Powder | Alchemist Meddler | JustAddWater ShakeWell | Inertia Calm | TheSparkBeforeTheRuin OnePinchOfChange | ShookItTooHard NeedsTwentyMore
-Relic: Urn Seal Tapestry Heirloom Vessel Remains | Curator Pilgrim Keeper | OldJunk MuseumPiece | Novelty Dust | OlderThanTheSands HolierThanItsOwner WhatTheTrialLeft | BelongsInAMuseum FoundItInTheAttic
-Effigy: Straw Wicker Mask Husk Scarecrow Pyre | Carver Mourner Worshipper | StrawMan FiveBitsOfWood | Flesh Life | BuiltFromFiveHorrors TheStrawKingWaits HeadOfTheKing | AssembledItWrong MissingOneArm
-Medallion: Coin Seal Emblem Token Disc | Bearer Courier | ShinyCoaster FirstPrize | Rust | TheQueensOwnSeal ThePassageOfGold | ParticipationMedal UsedItAsACoaster
-Slam: Quake Hammer Tremor Crater Impact Thud | Pounder Crusher Breaker | HitTheFloor BigBonk | Feather Whisper | TheGroundRememberedMe OneBlowOneCrater TheEarthAnswered | HitTheFloorAgain BonkedTheGround
-Slow: Mire Molasses Crawl Drag Snail Burden | Straggler Laggard Tortoise | WaitForMe SundayDriver | Haste Rush Sprint | TheLongHourBetween DraggedThroughTheMire | OvertakenByASnail StillLoading
-Toughness: Hide Grit Callus Iron Bark Resolve | Veteran Bruiser Survivor | StillStanding WontDie | Frailty Softness | HarderThanTheRoad NoBladeWentDeep | WhyWontItDie SpongyMonster
-Enraged: Fury Wrath Snarl Roar Frenzy Temper | Berserker Brute Ravager | Triggered SeeingRed | Calm Patience Mercy | PastAllForgiving RedBehindTheEyes | SkippedMyLunch AngryAtTheBoss
-Intangibility: Ghost Phantom Vapour Mist Wisp Echo | Phantom Spectre | SlippedThrough NotReallyThere | Substance Touch Flesh | NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThroughMyHands LostItWhileCrafting
-Heat: Ember Furnace Barrel Smoke Steam Blaze | Gunner Stoker | TooHotToHandle BlowOnIt | Chill Frost | TheBarrelGlowsRed FeedItToTheFurnace | OverheatedAgain BlowOnItFirst
-Affinity: Bond Trinity Balance Prism Triad | Elementalist Adept | GoodChemistry JustClicked | Discord | ThreeStormsOneHand FlameKnowsMyName | GreatChemistry GetsAlongWithFire
-Divinity: Halo Throne Radiance Grace Miracle Heaven | Godling Seraph Idol | HolierThanThou GodComplex | Mortality Sin | GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | MildGodComplex HolierThanYourBuild
-Concentration: Focus Mind Will Thought Silence | Witchhunter Mentalist Scholar | OrangeJuice LostMyTrain | Distraction Doubt | TheMindBreaksFirst NoThoughtLeftToYou | ForgotWhatIWasDoing NeedsAQuietRoom
-Unravelling: Thread Seam Fray Ruin Tangle Loom | Unmaker Weaver | LooseThread PulledTheWrongOne | Weave Order | TheSeamsOfTheWorld OneThreadUndoesAll | PulledALooseThread NeedsRestitching
-Irradiated: Glow Fallout Beacon Glare Decay | Mutant Wanderer | GlowsAtNight ThirdArm | Shade Purity | TheLandStillGlows ALightThatRots | GrewASecondHead GlowsInTheShower
-Cleansed: Purity Flame Water Absolution Dawn | Purifier Penitent Pilgrim | FreshlyWashed SpringCleaning | Corruption Filth Sin | WashedOfTheVaal PureUntilTheNexus NoRotRemains | FinallyHadAShower ScrubbedTheNexus
-Biome: Forest Swamp Desert Grass Wilds Coast | Wanderer Ranger Cartographer | TouchedGrass MostlySwamp | Void | WhereTheForestEnds SandBeyondTheSwamp | TouchedGrassTwice MostlySwampAgain
-Supplies: Rations Crate Wagon Provisions Cart Barrel | Quartermaster Hauler Smuggler | OutOfBread SnackRun | Famine Hunger | BreadBeforeBanners TheWagonsNeverCame | AteAllTheRations SnacksForTheArmy
-Missions: March Siege Campaign Order Patrol Outpost | Captain Scout Commander | SideQuest NotMyJob | Retreat Rest | OrdersFromNoKing TheMarchBeforeDawn | SideQuestEnjoyer VarricMadeMeDoIt
-Red: Rose Ruby Poppy Cherry Garnet Cardinal Wine Robin Carnelian Ladybird | Redcap Redcoat | SeeingRed RedFlag RedMeansFaster | White Black | TheLastRedDawn RedBeforeMorning PaintedInRuby WhereThePoppiesGrow | SeeingRed RedFlagCollector
-Green: Moss Fern Ivy Clover Emerald Malachite Pine Olive Frog Lichen | Greenskin Greenfinger | NotEasyBeingGreen GreenWithEnvy Broccoli | Grey Brown | TheGreenTookItBack MossOverEverything WhereNothingWasGreen | GreenWithEnvy EatYourGreens
-Blue: Sapphire Cobalt Lapis Bluebell Kingfisher Cornflower Sky Azurite Jay | Bluecoat Bluebeard | FeelingBlue BlueScreen | Orange Golden | TheBlueHourCame BeneathTheBluest OutOfTheBlue | FeelingBlueToday BlueScreenOfDeath
-Orange: Pumpkin Tangerine Marigold Copper Apricot Carrot Tiger Fox Saffron Rust | Foxglove Tinker | OrangeText OrangePeel VitaminC | Teal Grey | TheOrangeDusk RustAndMarigold CopperAtSunset | OrangeYouGlad AllYellowsNoOrange
-Yellow: Lemon Sulphur Canary Daffodil Buttercup Mustard Topaz Sunflower Honey Wasp | Yellowbeard Beekeeper | RareIsYellow BananaPeel Custard | Purple Violet | TheYellowKing CanaryInTheDark SunflowersOnTheGrave | MellowYellow YellowItemEnjoyer
-Pink: Rose Blossom Flamingo Peony Salmon Coral Blush Petal Candy Sakura | Rosebud Florist | PrettyInPink Bubblegum ItsSalmonActually | Black Grey | BlossomOnTheBlade ThePinkDawn PetalsAfterWar | PrettyInPink TickledPink RealExilesWearPink
-Purple: Amethyst Lavender Plum Orchid Lilac Wisteria Grape Thistle Heather Iris | Violet Vintner | GrapeSoda PurpleRain | Yellow Orange | BornToThePurple TheLilacHour ThistleAndCrown | GrapeSodaExile PurpleDrankFlask
-Black: Raven Onyx Obsidian Soot Ebony Midnight Coal Pitch Ink Crow | Blackguard Blacksmith | BlackCoffee LightsOut WearsOnlyBlack | White Ivory | BlackerThanMidnight InkAndObsidian TheBlackestHour | WearsOnlyBlack BackInBlack
-White: Snow Ivory Pearl Alabaster Chalk Bone Swan Lily Milk Dove | Whitebeard Ghost | WearsWhiteItems BlankPage WhiteSocket | Black Soot | TheWhiteSilence PearlsBeforeWar AsWhiteAsBone | WearsWhiteItems StillNoWhiteSocket
-Grey: Ash Slate Pewter Steel Smoke Fog Gravel Heron Flint Pigeon | Greybeard Greycloak | FiftyShadesOfGrey GreyArea | Scarlet Gold | GreyIsTheMorning SlateAndSmoke TheGreyBetween | GreyIsMyColour IOnlySeeGrey
-Brown: Oak Bark Chestnut Umber Clay Leather Walnut Sparrow Mud Hazel | Tanner Potter | BrownNoser HotChocolate MuddyBoots | White Silver | OakAndUmber TheBrownRiver LeatherAndClay | HotChocolateExile MostlyMud
-Teal: Turquoise Lagoon Peacock Verdigris Aquamarine Mallard Cyan Reef Shallows | Diver Islander | TealDeal NotQuiteBlue | Orange Rust | TheTealShallows TurquoiseAndTide PeacockThrone | NotQuiteBlue NeitherBlueNorGreen
-Silver: Moon Mercury Platinum Mirror Moonlight Birch Chalice Mist | Silversmith Silverback | SilverSpoon SecondPlace | Gold Rust | SilverOnTheWater MoonAndMercury NoSilverForThem | AlwaysSecondPlace SilverSpoonExile
-Golden: Honey Amber Sunrise Crown Idol Wheat Halo Ingot Chalice | Goldsmith Midas | GoldenRetriever GoldRush | Silver Rust | TheGoldenHourEnds AllThatGlitters HoneyAndAmber | GoodAsGold GoldenRetriever
-Wish: Djinn Lamp Star Fountain Well Mirage Granting Coin Candle Dune | Djinn Dreamer Sekhema Wishmaker | OneOfThreeWishes WishedForRust | Curse Regret | TheThirdWish CarefulWhatYouWish EveryWishIsAChain TheDjinnRemembers GrantedAndRegretted | WishedForCurrency GotTheFrogs ThreeWishesNoDivs WishForBetterRng
-Jade: Greenstone Carving Tiki Pendant Heirloom Club | Carver Ancestor Warmaster | GreenIsMyColour ShinyGreenRock | Rust Glass Ash | TheStoneThatDrankUs WarriorsWornInGreen CarvedForTukohama GreenAsTheDeepWater | JadedByTheLeague OutOfJadeAgain ShinyGreenRock
-Jade Carver: Greenstone Chisel Carving Workshop Tiki | Carver Artisan Mason | HalfPriceArmy | Rust Rubble | EveryCutAnAncestor CarvedNotConquered | FortyPercentOffArmy SpareGreenRocks
+window.NOE_SAYINGS = `
+Fire: NeverGoesOut WhenTheFireDies TheLongBurning FedToTheFlames TheHearthWentCold BornOfFlame NothingLeftToBurn WhatTheFireSpared AshesRemember TheFirstSpark | FireHazard SmokeAlarm BurntToast Barbecue ThisIsFine Marshmallow HotSauce | JustAddWater ItsOnlyWarm NoOpenFlames StopDropAndRoll WhoLitThis EverythingIsFuel
+Cold: WinterNeverLeft TheLongWinter NoSpringAfterThis SnowOnTheGrave TheThawNeverCame ColderThanTheGrave WhereWinterSleeps LastWarmNight FrozenMidPrayer | BrainFreeze Popsicle ColdFeet Snowman WearAScarf FridgeDoor IceCream | ForgotMyJacket CloseTheDoor SomebodyShutAWindow ColdHandsColdLoot IceToMeetYou
+Lightning: CountTheSeconds BeforeTheThunder StruckTwice TheSkyKeepsScore ThunderComesAfter TheCalmNeverCame WrittenInLightning TheSkyAnswered | ForkInSocket PowerBill StaticSocks BlownFuse LooseWire UnpluggedIt | TurnItOffAndOn DontTouchThatWire GroundedByMum HairStandingUp FiveBarsNoSignal
+Chaos: NothingStaysWhole OrderWasALie TheCentreFell AllThingsUnravel OutOfOrder PeaceWasBrief TheUnmaking LawOfNoLaws | ChaosResWhen NegativeSixty OopsAllChaos ForgotChaosRes NoPlanAtAll | ThisWasThePlan ItGotOutOfHand OrganisedMess CappedTheWrongRes
+Physical: OnlySteelAnswers FleshAndIron BoneOnBone NoMagicOnlySteel WhatFistsAreFor TheWeightOfIron BruisedNotBroken | GymMembership LegDay PunchedIt Bonk ProteinShake | HitItHarder ViolenceSolvesIt SkippedLegDay ReadsWithFists
+Elemental: FlameFrostAndThunder ThreeStormsOneSky AllThreeAtOnce AshIceAndThunder EverySkyAtOnce | WeatherReport AllTheColours RainbowBuild FourSeasons | PickAnElement AllResAreRed WeatherAppBuild SeventyFiveIsPlenty
+Curse: HexedAndHaunted CursedToRemember NoBlessingLeft MyMothersCurse SpokenOnce BlessedByNoOne TheCurseHoldsStill | BadLuck JinxedIt CurseWords BrokenMirror | HexesMostlyExes CursedInstall MildlyHexed BlameTheHex
+Spell: WordsThatBurn TheUnspokenWord LastPageMissing SpokenInAsh TheSpellRemembers WrittenInMarrow | WizardHat FingerWiggle AbraCadaver HocusPocus BookClub | SpellingBee WrongIncantation ReadItBackwards CastedNotCast
+Projectile: ArrowsLikeRain TheLastArrow NeverSeenComing LooseTheVolley FarBeyondReach OneArrowLeft | PewPew MissedAgain Offscreened StormtrooperAim MoreArrows | ShootsFirst AimIsOptional NeedsMoreProj CantHitABarn
+Storm: EyeOfTheStorm TheStormBreaks NoHarbourLeft CalmBeforeMe TheStormHasAName AfterTheRain | BadWeather Umbrella WeatherMan WetSocks | ForgotMyUmbrella LightDrizzle RainCheck
+Death: DeathCanWait NotYetSaidDeath TheGraveIsPatient NoGraveForMe DeathKnewMyName DiedStandingUp LastBreathFirst TheReaperBlinked | RespawnTimer SkillIssue FreeFuneral BuyOneGraveGetOne | DiedToGround BackToTheShore DeathByLag GraveyardShift SixPortalsLater
+Blood: BloodRemembers PaidInBlood ThickerThanWater BloodForNoOne TheVeinRunsDry WrittenInBlood NoCleanHands | BandAid PaperCut Nosebleed BloodTest TypeO | DonatedTooMuch BloodTypeRed ItsNotMyBlood
+Bone: BoneRemembers DownToTheMarrow BonesDontLie TheThroneOfRibs WhatFleshForgot | Calcium MilkDrinker FunnyBone SpookyScary | DrinkYourMilk NoBonesDay BadToTheBone
+Holy: SaintOfNothing NoPrayerAnswered TheHaloSlipped GraceDeferred FaithOutlivedGod ThePewsAreEmpty | HolyCow HolyMoly SundaySchool ChoirPractice | OnlyOnSundays HolierThanLoot PrayToRNG AmenIGuess
+Heresy: SinWithoutShame NoSaintInMe ForgiveNothing TheSeventhSin VirtueWasBoring | GuiltyPleasure SorryNotSorry OopsAgain | SinBinned ItWasWorthIt ConfessedInGlobal
+Light: TheLastLantern LightAtNoTunnel LeaveTheLightOn WhereLightFails TheCandleHeldOut BlindedByDawn | TurnTheLightsOn FlashPhotography SunglassesOn | LightModeUser BulbNeedsChanging HundredLightRadius
+Darkness: TheDarkKnowsMe NoLanternLeft WhatTheDarkHides AfterTheLastLight SwallowedByNight TheDarkIsKind | WhoTurnedItOff DarkMode StubbedMyToe | DarkModeUser OutOfFlares CantSeeMyLoot
+Water: TheTideReturns DrownedTwice StillWatersRunRed TheRiverTookMe NoShoreInSight AllRiversEndHere | WetSocks PoolParty SurfsUp Hydrated | DrinkMoreWater NoLifeguard WaterIsWet
+Earth: TheMountainWaits StoneRemembers BuriedAlive TheGroundGaveWay RootsRunDeep | RockBottom PotholeMaker RockAndRoll | TouchedGrass DirtNap MudOnMyBoots FlatWraeclast
+Wind: TheWindKnows GoneWithTheGale WhereTheWindDies CarriedByNothing NoWindNoMercy | LeafBlower HairDryer DeskFan Breezy | BreakingWind BadHairDay SecondWind
+War: NoOneWonTheWar TheWarCameHome PeaceIsForTheDead AfterTheSiege TheLastBanner WarNeverSleeps | PillowFight SnackBreak WarOnDrops | WarCrimesPending SorryAboutTheMess PeaceWasNoLoot
+Madness: SanityWasOverrated TheVoicesAgree MadnessIsPatient ReasonLeftFirst TheWallsAnswered | TinfoilHat LostTheRemote TalksToChests | OneMoreMap TouchGrassPlease FineProbably FiveThousandHours
+Dream: NeverWakeMe TheDreamerDreamsMe WokeUpWrong StillAsleep DreamsDieAtDawn TheLongSleep | FiveMoreMinutes OverSlept AlarmClock Snooze | SleepIsForSC HitSnooze AltF4Dream
+Night: NightWithoutEnd TheMoonIsWatching DawnIsALie TheNightKeepsMe NoMorningComes | PastMyBedtime NightShift LateSnack | OneMoreMapThenBed UpUntilPatch SleepSchedule
+Sun: TheSunForgotUs LastSunrise SunOverRuins NoonHasNoShadow TheSunBleeds | Sunscreen SunBurnt PraiseIt Vitamins | TooMuchSun WhatIsTheSun FactorFifty
+Moon: TheMoonIsHungry DaughterOfTheMoon BloodOnTheMoon TheMoonLiedToMe | CheeseRock HowlingAgain FullMoonAgain | MadeOfCheese OverTheMoon HalfMoonHalfOff
+Void: TheVoidLooksBack NothingAnswered WhereNoStarBurns SilenceBetweenStars TheVoidRemembers | ShoutedAtNothing VoidWhereProhibited NullAndVoid | StaredBackAwkwardly VoidedMyWarranty NothingToSeeHere
+The Void: ReachedIntoTheVoid ClaimedByTheVoid ThePrizeWithin WhatTheVoidReturned TheVoidOwesAPrize | AnotherVaalOrb NotAMageblood FiveTurnInsLater | VoidPaidInVaalOrbs TheVoidKeptMyCard CouldBeAnything OneCardAnyPrize
+Star: TheStarsWentOut BornUnderNoStar CountingDeadStars TheStarThatStayed | OneStarReview StarStruck GoldStar | FiveStarUseless WouldNotRecommend
+Fate: FateLookedAway WrittenByNoOne NoFateNoMaster TheThreadSnapped FateOwesMe | FortuneCookie Horoscope BadRolls | ItWasRigged RNGesusSaves BlameTheRolls
+Luck: LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | BadLuckProtection FreeDivine ThirteenthTry | SkillNotIncluded SSFLuck NeverLucky HalfMyDivs
+Revenge: NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | StrongEmail OneStarReview MadAboutIt | ReportedForLoot PettyAsHell RageWhispered
+Treachery: EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | GuildStashThief AwkwardMeeting ScammedAgain | TookTheGuildStash KickedFromParty ItWasJustBusiness
+Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | TookOneForTheTeam NotTheGoat VolunteeredYou | SacrificedMyWeekend GoatNotIncluded TeamPlayer
+Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
+Greed: NeverEnough GreedAteTheKing TheHungryPurse OneCoinTooMany | FullStash JustOneMoreTab MineMineMine | StashTabSale PickedUpWisdoms LootsEverything
+Hunger: StillHungry TheFeastNeverEnds FedOnNothing TheMawRemembers LastSupperAlone | SnackTime SecondBreakfast MidnightKebab | SkippedLunch OrderedPizza HangryBuild
+Pain: PainIsATeacher WeWhoSuffer AgonyKnowsMe NoComfortHere TaughtByScars | Ouch StubbedToe WalkItOff | ItOnlyHurtsALot PainPeko TakeAnAspirin
+Silence: TheSilenceAnswered AfterTheLastWord HushSaidTheGrave NoSongLeft | MutedGlobal LibraryVoice ShhhLoot | MicWasMuted GlobalChatOff ReadTheRoom
+Downfall: AmongTheRuins RuinCameEarly NothingWorthSaving AllEmpiresEnd WhatRuinLeftMe | OopsBrokeIt SomeAssembly BrickedIt | RenovationNeeded BrickedMyBuild FixerUpper
+Hope: HopeDiesLast NoHopeNoFear TheLastGoodDawn HopeWasTheTrap StillStandingSomehow | CopiumDealer NextLeagueSurely TrustTheProcess | SurelyThisTime HopiumEnjoyer PatchWillFixIt
+Love: LovedAndLost BuriedMyHeart LoveOutlivesUs TheLastKiss HeartlessByChoice | LoveLetter FirstDate LeftOnRead | LoveIsAMimic SwipedLeft DivorcedByPoE
+Glory: DiedWithHonour HonourOutlivesUs NoShameInDying BoundByHonour TheLastHonestMan | HonourSystem NoHonourNoLoot GoodSport | FoughtFairLost HonourResZero OneMoreHonour
+Fury: FuryWithoutEnd WrathNeedsNoReason PatienceIsGone TheQuietBeforeMe | AngerIssues CapsLock RageQuit | BrokeMyKeyboard DeepBreaths LowOnPatience
+Nature: TheForestTakesBack RootsBeneathRuins TheWildsRemember ThornsForTheKing | HousePlant TouchGrass HayFever | AllergicToGrass Compostable WateredDaily
+Beast: TheBeastWasLonely FangsBeforeMercy NoLeashHolds WhatTheHunterFeared | GoodBoy PetTheBeast BadDog | WhoLetItOut BeastMode NeedsWalkies
+Undead: DiedAndStayedAnyway RestlessAndRotten TheGraveSaidNo NotDeadEnough | NeedsCoffee MondayMorning SmellsFunny | StillClockingIn DecomposingWell MyKneesHurt
+Ghost: StillHauntingYou NobodyBuriedMe TheEmptyChair IWasNeverHere | Ghosted BooScary SheetOnHead | GhostedByTrade NoReplyFromTrade BooHoo
+Speed: FasterThanDeath OutranTheGrave NoTimeToMourn GoneBeforeDawn | Zoomies GottaGoFast SpeedingTicket ZoomZoom | TooFastToLoot CantStopWontStop RanPastTheBoss BootsFirst
+Damage: OnlyRuinFollows ThisWillHurt HarmWithoutHate | BigNumbers TooltipWarrior PoBSaysYes | DamageIsDefence ZeroDefences TooltipLied
+Ice: TheIceRemembers BeneathTheIce TheIceIsThin WhenTheIceCracks NothingUnderTheIce FrozenBeforeDawn | IceCream IceCube ThinIce IceBath | SlippedOnIce ExtraIcePlease NoSaltOnTheRoad
+Winter: WinterNeverLeft TheLastWinter AfterTheSnow NoSpringForMe WinterKeepsItsDead | WoolSocks SnowDay Mittens Snowman | SnowedInAgain ScarfSeason HotCocoaBuild
+Thunder: ThunderAnswered BeforeTheThunder TheThunderKnows LastThunder WhenThunderSleeps | LoudNoises WokeTheBaby Woofer | JustThunderNoLoot CountedToThree
+Sea: TheSeaRemembers NoShoreInSight TheSeaTookThem SaltAndSorrow TheTideKnowsMyName | SeaSick FishAndChips MessageInABottle | LostMyAnchor SeagullStoleIt WrongBoat
+Stone: StoneRemembers WrittenInStone TheStoneWept CarvedTheirNames NoStoneUnbroken | RockSolid PetRock StonedAgain | PaperBeatsMe StubbedMyToe
+Metal: ForgedInWraeclast TheIronHolds SteelNeverSleeps RustTakesAll | HeavyMetal TinFoil ScrapPile | MetalButNotLoud RustyAgain
+Ash: AshesRemember AshOnMyTongue BornOfAsh WhereTheAshSettles OnlyAshRemains | BurntToast AshtrayBuild | WhoBurntDinner SweepingUp
+Smoke: SmokeOnTheMarsh NoFireOnlySmoke FollowTheSmoke AfterTheSmoke | SmokeBreak SmokeAlarm HolySmokes | SetOffTheAlarm WhereTheresSmoke
+Mist: TheMistRemembers LostInTheMist OutOfTheMist TheMistHasEyes | FogMachine WhoTurnedOutTheSun | CantSeeTheLoot LowVisibility
+Rain: AfterTheRain BeforeTheRain RainOnTheGrave TheRainWontWash | WetSocks ForgotUmbrella PuddleJumper | RainedOffAgain SoggyBoots
+Forest: TheForestWatches NoPathHome TheTreesRemember RootsRunDeep | TreeHugger LostInTheWoods SquirrelBuild | HuggedATree LeafMeAlone
+Desert: TheSandRemembers BeneathTheDunes ThirstBeforeDawn TheDunesHaveMoved | SandInMyBoots NoWaterHere BeachWithoutSea | SandEverywhere ForgotTheWater
+Mountain: TheMountainWaits BeneathTheMountain NoHigherPeak TheMountainFell | UphillBothWays MoleHill | TookTheStairs ShouldHaveTurnedBack
+Sky: TheSkyIsBurning BeneathNoSky TheSkyFellFirst UnderDeadSkies | SkyIsTheLimit CloudStorage | LookedUpAndDied PieInTheSky
+Dawn: DawnIsALie BeforeTheDawn TheLastDawn NoDawnForUs | FiveMoreMinutes CoffeeFirst | StillUpAtDawn DawnRaidMissed
+Dusk: DuskTakesAll AfterDusk TheLongDusk DuskWithoutDawn | AlmostBedtime | HomeByDusk LateAgain
+Life: StillBreathing OneLifeLeft LifeAfterWraeclast NotDeadYet OneHeartbeatLeft LifeWasBrief ClungToLife | GetALife TouchGrass HealthBar WorkLifeBalance HalfLife | NoLifeAllMaps LifeOnHit NoLifeNoWife OneHitPoint LifeIsAStat
+Soul: WhoseSoulIsThis SoulWithoutHome NoSoulLeft TheSoulRemembers | SoulFood SoldItForLoot | SoulForSale OneCarefulOwner
+Shadows: ShadowsRemember OnlyShadowsKnow AmongTheShadows TheShadowsMoved | ShadyDeal HideAndSeek | ShadowPuppets ScaredOfMyOwn
+Time: NoTimeLeft BorrowedTime TimeTakesAll TheHourIsLate BeforeOurTime | OutOfTime TickTock WasteOfTime | TimeForAnotherMap LostTrackOfTime
+Eternity: EternityIsTooLong AnEternityAgo ForeverAndADay | StillLoading QueueForever | EternityInTrade WaitingForPatch
+King: TheKingIsDead NoKingsHere LongLiveNobody ThroneOfNothing | BurgerCrown KingSizeBed | KingOfMyHideout HeavyIsTheHat
+Crown: CrownOfNothing TheCrownIsEmpty HeavyIsTheCrown NoHeadForIt | WrongHatSize PaperCrown | CrownTooBig FoundItInAStash
+Fear: FearTheDark NothingToFear FearKnowsMe LetThemFear FearKnowsMyName NothingLeftToFear TheDreadBelow | ScaredOfSpiders HidUnderTheBed ChecksUnderTheBed NightLight | ScreamedALittle NotScaredJustCold HidingInHideout RanFromAPack LoggedOutInTime
+Nightmare: NeverWokeUp TheNightmareWakes DreamtOfDying StillAsleep | BadDream TooMuchCheese | FiveMoreNightmares CheeseBeforeBed
+Rot: TheRotSpreads RotTakesAll SweetSmellOfRot AlreadyRotting | LeftoversBuild ExpiredMilk | PastItsBestBefore SmellsLikeLoot
+Plague: ThePlagueReturns BringOutYourDead NoCureForMe LastOneCoughing | CoughCough WashYourHands | CaughtItInTown StayHome
+Venom: OneDropIsEnough VenomRunsDeep TheFangRemembers | LickedAToad | DontLickIt AntidoteSoldOut
+Serpent: TheSerpentWaits CoiledInTheDark TheSerpentKnows | SnekBuild NopeRope DangerNoodle | SteppedOnASnake SsssSorry
+Demon: TheDemonKnows DealWithADemon NoDemonButMe HellIsEmpty | SpeedDemon InnerDemons | DemonOnWeekends BadBargain
+Dragon: HereBeDragons TheDragonSleeps LastOfTheDragons | DragonMyFeet HoardingProblem | TrainedMyDragon ItWasALizard
+Magic: MagicHasAPrice NoMagicLeft TheLastSpell | CardTrick RabbitInAHat MagicFind | PickACard BlueItemsOnly
+Crystal: EveryShardRemembers CrystalAndBone BeforeItShatters | CrystalClear HealingCrystals | FakeDiamond DroppedTheGlass
+Mirror: TheMirrorLied NotMyReflection WhoIsInTheMirror SevenYearsLeft | BadHairDay SevenYearsBadLuck | MirrorNeverDrops SmudgedIt
+Faith: FaithIsNotEnough LostMyFaith KneelNoMore FaithBeforeFlame | HaveALittleFaith | PrayingForDrops FaithInRNG
+Justice: NoJusticeHere JusticeIsBlind TheVerdictIsDeath | JuryDuty ParkingTicket | ObjectionOverruled SueMe
+Honour: HonourIsDead HonourBeforeGold NoHonourLeft DiedWithHonour | HonourAmongThieves | HonourableMention
+Secret: NobodyMustKnow KeepMySecret BuriedSecrets TheSecretIsOut | SecretRecipe DontTellMum | ToldEveryone SecretStash
+Knowledge: KnowledgeIsPain WhatThePagesHid IKnowTooMuch | ReadTheWiki OpenedGuide | DidNotReadIt SkippedTheDialogue
+Machine: TheMachineWakes GhostInTheMachine TheGearsTurn | TurnItOffAndOn OutOfWarranty | HaveYouTriedOilingIt WarrantyVoid
+Defence: TheWallHolds NoOnePasses LastWallStanding StillStandingHere | Turtle PillowFort Unkillable | GlassCannon WhatDefences DiedAnyway
+Ignite: StillBurning LitFromWithin BurnedToTheRoot OneSparkLeft KindledInGrief | BurntToast FireHazard SmokeAlarm Barbecue | GotALight FlammableFriend BurnBabyBurn
+Freeze: HeldInIce NeverThawed FrozenInRegret TheIceRemembers | BrainFreeze Popsicle ColdFeet IceCream | NobodyMove StuckInIce LetItGo
+Chill: SomethingWalkedOver AChillInTheBone | AbsoluteZero ColdFeet Relaxed | JustChilling TakeItEasy
+Shock: StruckTwice TheSkyAnswered HeartRestarted | ForkInSocket StaticSocks PowerBill | PikachuFace ShockedToLearn WhoTouchedIt
+Poison: ASlowGoodbye NoCureForMe OneMoreSip TheCupWasSweet VenomIsPatient | FoodPoisoning ExpiredMilk GasStationSushi | ToxicInGlobal AteTheMushroom DontDrinkThat
+Bleed: StillBleeding BledForNothing TheWoundRemembers OpenedOldWounds | PaperCut Nosebleed BandAid | JustAScratch NeedsStitches StopMovingThen
+Stun: ForgotMyOwnName TheBellRang DownForTheCount | SeeingStars Headache | StunLocked HelmetHair WhatDayIsIt
+Despair: NoDawnForMe HopeLeftFirst TheLongMourning | UninstalledAgain SadTrombone | StandardSoon BackToStandard
+Mana: TheWellRanDry MindOverMatter DrankTheSky | OutOfMana BlueJuice | BluePotionPlease ManaIsForMages
+Energy Shield: TheVeilHolds SkinOfLight BehindTheVeil | BubbleWrap BubbleBoy | PoppedMyBubble OneHPForever
+Armour: IronBeforeFlesh BuriedInArmour RustBeforeRest | TinCan HeavyMetal | CantScratchMyBack ClankClank
+Evasion: NeverWhereYouLook OnlyTheMistKnows TouchedByNothing | MissMe TooSlow NotToday | UntilOneHits CantTouchThis DodgedTheBill
+Minion: TheyDieForMe NeverTrulyAlone LordOfTheRestless TheHordeRemembers | DoesNothing UnpaidInterns MiddleManager | TheyDoTheWork UnionisedMinions AFKManager
+Tailwind: WindAtMyBack TheWindTookSides CarriedByTheGale NoWindLeftBehind | Zoomies DeskFan AlwaysDownwind | WindDidTheWork SneezedAndZoomed RanPastTheLoot
+Soul Eater: FedOnTheFallen EverySoulASupper TheFeastOfGhosts NoSoulLeftOver | SoulFood SecondHelping AteTheWholePack | SoulFoodCritic StillPeckish EatingForTwenty
+Overkill: KilledItTwice PastTheLastBreath DeadAndThenSome NothingLeftToBury | BitMuch DeadTwice WayTooDead | ItWasDeadAlready UsedTooMuchDamage KillingTheCorpse
+Taunt: StrikeMeInstead ScornIsMyShield LookOnlyAtMe TheInsultLanded | ComeAtMe YoMama HitMeInstead | YourMotherWasARhoa ComeSayItInTown LoudAndUnkillable
+Unnerve: TheyFeltItFirst NoNerveLeft WhisperedToTheBone | SpookedYou CreepyStare | GotTheJitters StaredTooLong BreathingOnYou
+Debilitate: StrengthLeftYou TheArmForgotItself TooWeakToKneel | NeedsANap LegsGoneAgain | SkippedBreakfast FeelingFragile CarryMeHome
+Intimidate: TheyKneltEarly OneLookWasEnough FearDidTheRest | BigScaryMan StareContest | FlexedOnThem ActuallyVeryNice LoudVoiceSmallBuild
+Alchemist's Genius: GeniusInAGlass TheFormulaHeld BrewedInMadness | ShakenNotStirred TrustTheChemist | DrankTheHomework OneMoreSipScience ChemistryDegree
+Sacrificial Zeal: ZealCutsBothWays BledForTheFaith TheKeenestKnife | TooKeen VolunteersFirst | OverlyDedicated BledForAttention
+Chaotic Might: MightWithoutReason PowerFromRuin OrderBrokeFirst | ChaosDidIt UnplannedPower | StrongButConfused FlexedInChaos
+Elusive: NeverQuiteThere GoneWhenYouLooked OnlySmokeRemained TheShadowMoved | CantFindMe LostMyself NotHereSorry | LastSeenInHideout HidingFromTrades GhostedTheBoss
+Archon: CrownedInPower NoThroneAboveMe MortalNoLonger TheHourOfArchons | MainCharacter FinalForm | FinalFormPending PoweredUpBriefly CrownKeepsSlipping
+Jolt: OneJoltTooMany TheHeartJumped WokenByThunder | MorningCoffee StaticSocks | LickedTheBattery TouchedTheSocket CoffeeButAngry
+Anaemia: NoBloodLeftToGive PaleAsTheGrave TheVeinsRanQuiet BledToAWhisper | NeedsIron PaleAgain BloodBankClosed | ForgotMySpinach IronDeficientExile NeedsMoreIron
+Neurotoxin: TheNumbHour StillAsTheStung VenomHoldsMe NothingObeysMe | CantFeelMyFace LegsGoneNumb | TongueWentNumb BrainOffline DentistSaidRelax
+Killstreak: NoneBetweenKills TheCountGoesOn ManyAndCounting TheTallyBleeds | OnARoll MultiKill DontStopNow | LostItToATree StreakEndedInTown LagEndedMyStreak
+Shadowcloak: WornByTheNight CloakedInDusk TheDarkFitsMe NightIsMyArmour | BoughtItInBlack CapeEnjoyer | CapesAreCool TrippedOnMyCloak OnlyWearsBlack
+Waking Nightmare: AwakeAndStillFalling TheDreamFollowedMe NoWakingFromThis EyesOpenStillThere | NeedCoffee AlarmClock | MondayAgain ForgotMyTrousers UpAllLeague
+Hobble: NoRunningNow TheLimpingHour AnkleBeforeThrone | RolledMyAnkle OldKnees | ArrowToTheAnkle LimpedToTown StubbedItAgain
+Dismember: LimbFromLimb OnePieceAtATime NothingLeftWhole TheButchersCount | SomeAssembly PartsMissing CostAnArm | CostAnArmAndALeg LentThemAHand DisarmedThem
+Petrify: HeldInStone TheStatueWept StoneBeforeSorrow TheGazeThatStays | StoneCold GardenStatue RockSolid | StoodStillInTown LawnDecoration GotStonedAgain
+Consecrated Ground: StandWhereSaintsFell HolyUnderfoot TheBlessedEarth | HolyFloor ShoesOffPlease | HolyFloorPolish NoShoesOnTheHoly StoodInTheGoodStuff
+Profane Ground: NoSaintWalksHere WhereSinTookRoot UnblessedEarth | CursedCarpet BadFloor | HexedTheCarpet StoodInTheBadStuff
+Desecrated Ground: TheEarthWentSour NothingRestsHere GraveBeneathGrave | GraveDirt BadFloor | StoodInTheGraveJuice WhoDugThisUp
+Caustic Ground: TheEarthHisses WhereVenomPools GreenAndPatient | AcidPuddle MindThePuddle | BootsAreMelting MopNeeded StoodInTheGreenStuff
+Burning Ground: WalkOnEmbers AshBeneathMyHeel TheEarthStillBurns | TheFloorIsLava HotFeet | FloorIsActuallyLava NeedNewBoots StoodInTheRedStuff
+Ignited Ground: WalkOnEmbers AshBeneathMyHeel TheEarthStillBurns | TheFloorIsLava HotFeet | FloorIsActuallyLava NeedNewBoots StoodInTheRedStuff
+Chilled Ground: WinterUnderfoot TheEarthSleepsCold FrostKeepsMySteps | SlippedAgain ColdFeet | IceSkatingBuild SlippedInTown StoodInTheBlueStuff
+Shocked Ground: ThunderUnderfoot TheEarthRemembersIt StormBeneathMe | StaticCarpet RubberBoots | RubbedTheCarpet RubberBootsBuild
+Blood Ground: TheEarthDrankDeep RedUnderfoot WhereWeBled | RedCarpet CleanThatUp | RolledOutTheRed SlippedInTheRed
+Presence: FeltBeforeSeen TheRoomWentQuiet StandNearMe WhereIStandTheyFall | TooCloseMate PersonalSpace | PersonalSpacePlease TeacherSaidPresent FourMetresPlease
+Surrounded: EverySideAnEnemy NoWayButThrough TheCircleCloses AloneAmongMany | TooManyFriends SendHelp | RightWhereIWantThem PopularInMaps SurroundedByIdiots
+Deflect: TurnedAsideAgain TheBladeSlidOff NeverStruckTrue | WasntMe NotMyProblem | ItBouncedOffMe DeflectsQuestions ReturnToSender
+Hazard: DangerSleepsHere EveryStepAGamble WhereYouShouldnt | WetFloor MindYourStep WatchOut | WetFloorSign HealthAndSafety SteppedInItAgain
+Volatile: OneSparkFromRuin NothingHoldsLong ItFollowedMeHome | ShakeWell HandleWithCare | ShakenTooHard ItsFollowingMe HandleWithCareMate
+Remnant: WhatTheFallenLeft LastOfTheLast StillGlowingAfter | Leftovers FinderKeeper | LeftoversForLunch PickedUpTheGlow FinishYourPlate
+Infusion: FilledWithStorms TheSparkWentIn BrimmingWithFlame | HerbalTea SteepedTooLong | CuppaBeforeBossing TeaBagBuild
+Perfect Timing: NotAMomentLate TheHeldBreath StrikeOnTheBeat WaitThenEndIt | WaitForIt NowOrNever | MissedByAFrame TooEarlyAgain LagRuinedIt
+Culling Strike: TheLastTenth MercyByTheAxe EndedBeforeTheEnd TheFinalCut | KillStealer FinishedForYou | StoleYourKill LastHitHero TookTheCredit
+Strongbox: TheLockRemembers WhatTheBoxGuards OpenedInHubris GuardiansOfTheCoffer | ClickedTheBox FrozenOnOpen BoxGoesBoom | OpenedItAtLowLife OneMoreBox BoxKilledMe
+Ambush: TheyNeverTurnedRound FromTheDarkEdge WaitedInTheGrass NoWarningGiven | SurpriseParty Boo BehindYou | SneezedInTheBush SurpriseItsMe WrongBush
+Thorns: TouchMeAndBleed TheRoseHitBack BloodOnTheBriar YourFistMyThorns | HugMe DontTouch PricklyMood | FreeHugsBuild PricklyBeforeCoffee StopHittingYourself
+Bear Form: TheBearRemembers WokenFromWinter ClawBeforeCounsel | HoneyFirst BearWithMe | BearWithMePlease HibernatingUntilPatch RanOutOfHoney
+Werewolf Form: TheMoonCalledMe FangUnderSkin HowlBeforeSunrise | NeedsAShave GoodBoy | NeedsAShaveAgain WhoIsAGoodBoy ShedOnTheSofa
+Wyvern Form: WingsBeforeWords TheSkyGrewTeeth ScalesUnderSkin | NotADragon ScalyBoy | TechnicallyNotADragon BudgetDragon
+Banner: TheBannerStillStands NoFlagButMine RallyToTheTorn | FlagPole CampingAgain | PlantedAFlagAndLeft CampedOnTheFlag
+Valour: ValourOutlivesUs StoodWhenTheyRan TheBravestGrave | ForGlory TryHard | BraveUntilBossing ValourResZero
+Mark: ISawYouFirst MarkedBeforeDawn TheQuarryKnows NoneMarkedReturn | XMarksTheSpot WrongTarget | MarkedAsRead OhHiMark
+Herald: IBringTheEnd TheOmenWalksAhead TidingsOfAsh | BreakingNews TownCrier | DeliveredBadNews NewsFromGlobal
+Brand: SealedByFire TheMarkStillGlows BurnedIntoLaw | OwnBrand NameBrand TempTattoo | OffBrandBuild BrandNewExile
+Link: BoundToYourFall OneThreadBetweenUs TheChainHolds | LinkInBio ClingyBuild | LinkInBioExile WrongLinkAgain ClingySupport
+Overcapped: PastTheBrim MoreThanEnoughWall NothingGetsIn | TooMuchRes PastSeventyFive | ResistsTheUrge CappedAndThenSome WastedAffixes
+Unlucky: TheDiceDespiseMe FortuneLookedAway BornUnderNoLuck | BlackCat BrokenMirror WorseOfTwo | RolledTheOtherOne WorseOfTwoRolls NeverDroppedADiv
+Channelling: DoNotLetGo TheRiverThroughMe HeldUntilTheEnd | HoldingRightClick FingerCramp | FingerCrampBuild HoldThePhone StuckKeyExile
+Trigger: ItNeededNoHand TheSparkBeforeRuin NothingWaitsLong | OopsFired HairPin | EasilyTriggered FiredByAccident ItCastsItself
+Cooldown: TheLongPause OneMoreMoment PatienceThenRuin | WaitingRoom NotYet AlmostReady | AlmostReadyMate TouchGrassMeanwhile StillOnCooldown
+Reservation: HalfMySoulIsPledged NothingLeftUnpledged | TableForOne FullyBooked | TableForSix FullyBookedMana NoManaTableForOne
+Shotgunning: EveryArrowAtOnce CloseEnoughToSee NoRoomToMiss | PointBlankPlease TooClose | CalledShotgun FrontSeatPlease
+Spirit of the Owl: TheOwlSawEverything SilentOnTheWing WisdomHasTalons | HootHoot UpAllNight HeadSpinner | OwlBeBack HootAndLoot
+Spirit of the Serpent: TheSerpentShedMyName CoiledAndPatient FangBeforeWarning | DangerNoodle HissyFit | DangerNoodleBuild HissHissExile NoLegsNoProblem
+Spirit of the Primate: TheOldApeRemembers FistsLikeFalling LordOfTheCanopy | MonkeyBusiness GoBananas | GoneBananas MonkeySeeMonkeyLoot
+Spirit of the Boar: TuskBeforeReason TheBoarNeverTurned BristleAndBlood | HogWild BaconBits | HogWildBuild BaconInDanger
+Spirit of the Ox: TheOxBowsToNoOne HornAgainstHeaven BearTheYoke | TooStrong BeefyBoy | BeefyBuild StubbornInMaps
+Spirit of the Stag: TheAntlerCrown KingOfTheQuietWood TheStagStoodStill | OhDeer HeadlightEyes | OhDeerExile StagNight
+Spirit of the Cat: NineLivesNoneLeft TheCatWalksAlone PurrBeforeTheClaw | NineLives KnockedItOver | KnockedItOffTheTable FedAtFiveAm
+Spirit of the Fox: TheFoxKnowsTheWay CunningOverClaw NoHoundHasMyScent | SlyDog WhatDoesItSay | StoleYourChicken OutfoxedAgain
+Regeneration: TheWoundForgetsMe GrownBackStronger ItNeverStaysBroken | WalkItOff BetterAlready | WalkedItOff JustNeedsAMinute GrewItBack
+Accuracy: NeverMissedTwice TheArrowKnewTheWay OneBreathOneArrow | MissedAgain LuckyShot | AimedForTheOther MissedTheBarnDoor
+Attack Speed: StruckBeforeTheThought NoTimeToBleed ThreeCutsOneBreath | ButtonMasher TooFastTooAngry | WristHurtsAgain MashedTheButton
+Cast Speed: SpokenBeforeThought NoBreathBetweenWords TheHurriedChant | SpeedReader MumblesFast | SkippedTheIncantation MumbledTheSpell
+Area of Effect: WhereverYouStand NoneOutsideTheRing EverywhereAtOnce | HitEverything SorryNeighbours | HitTheWholeStreet SorryAboutTheTable
+Resistance: NothingGetsIn TheWallHeld IOutlastYourStorm | CappedAtLast MissingTenPercent | ResistanceIsFutile ForgotToCapIt CannotResistLoot
+Fire Resistance: FlamesKnowMyName NoFireOwnsMe WalkedOutOfTheFire | HeatProof OvenGloves | NeedsMoreSunscreen FireproofTrousers
+Cold Resistance: WinterCannotKeepMe TheFrostLetGo WarmInTheWhite | WarmSocks ScarfWeather | ThickSocksBuild MumPackedAScarf
+Lightning Resistance: ThunderPassedMeBy TheStormBrokeOnMe LetTheSkyStrike | RubberBoots WellGrounded | RubberDuckBuild WellGroundedExile
+Chaos Resistance: OrderInMyBones VenomFindsNoHome RuinPassedOver | NegativeSixty IgnoredItAgain | StillNegativeSixty ForgotChaosResAgain
+Penetration: NoWallThickEnough ThroughShieldAndBone YourWardMeansNothing | StraightThrough PointyEnd | PokedThroughIt PointyEndFirst
+Explosion: TheFallenBurstToo NothingLeftButEcho OneBecameAThunder | KaBoom BigBadaBoom | WentBoomAgain PopLikePopcorn CoveredInRhoa
+Full Life: NotAScratchOnMe WholeBeforeTheWar NoWoundHasMyName | FeelingFine NotAScratch | NotAScratchYet FreshFromTown
+Ailment: EveryPlagueAtOnce ThereIsNoCure FeverInTheBlood | CalledInSick ManFlu | CalledInSickToday ItsJustManFlu
+Socket: ThreeRedNoLuck TheEmptySetting HollowForAGem | OffColour WrongColours | AllBlueAgain NeedsMoreGreen
+Gem: CutFromStarlight TheStoneSpeaks FacetsOfRuin | ShinyRock PrettyStone | AtItsShiniest VendoredAtTwenty ShinyRockEnjoyer
+Quality: WroughtWithoutFlaw NoFlawForgiven TheMastersHand | TwentyPercent GoodEnough | TwentyPercentBetter GoodEnoughForMaps
+Crafting Bench: WroughtByMyOwnHand TheAnvilRemembers ShapedNotFound | MeasuredOnce BenchWarmer | BrickedItOnTheBench MeasuredOnceCutTwice
+Vendor: SoldForAWisp EveryOathHasAPrice CoinBeforeKin | BuyOneGetNone NoRefunds | VendoredMyMirror NoRefundsHere SoldItForAScrap
+Chaos Recipe: GatheredPieceByPiece ACoinForEveryCorpse | OneRingShort MissingGloves | StillMissingARing NeedsOneMoreHelmet
+Pack Size: ManyMakeOneGrave LetThemAllCome TheHordeGrew | MoreTheMerrier BigFamily | TheMoreTheMerrier BroughtTheFamily
+Clear Speed: GoneBeforeTheyFell NothingLeftBehindMe TheScreenFellSilent | GottaGoFast BlinkedAndDone | NothingLeftOnScreen MissedTheLootAgain
+Crowd Control: NoneMayMove TheHordeStoodStill KeepThemWhereTheyKneel | NobodyMove StayThere | BouncerAtTheMaps EverybodyStayCalm
+Kiting: ForeverOneStepAhead ArrowsOverMyShoulder ChaseMeToTheGrave | CantCatchMe LapsAroundBoss | LapsAroundTheBoss TooScaredToMelee
+Helmet: CrownOfDentedIron NoCrownButThis | BucketHead HatEnjoyer | BucketOnMyHead HatsOffToYou NiceHatMate
+Gloves: IronOverKnuckle TheGripThatStays | GlovesOff MittensOnly | LostTheLeftOne MittensOfDoom
+Body Armour: PlateOverHeart IronAroundMyRibs | StillOnFourLinks TightFit | StillOnAFourLink DoesntFitAnymore
+Amulet: WornOverTheHeart ASaintAroundMyNeck | NeckCandy BlingBling | HeavyOnTheNeck BlingBeforeDefence
+Belt: ANotchForEveryGrave IronAtTheWaist | OneNotchTighter TrousersDown | OnlyThingHoldingOn OneNotchTooTight
+Shield: BehindIronAndOath TheShieldRemembers NoArrowPassed | HidingBehindIt BigPlate | HidingBehindTheBigOne UsedAsADinnerPlate
+Jewel: AStarInMySkull TheGleamWithin | ShinyShiny OneMoreSocket | StashFullOfThem WorthOneAlchemy
+Tincture: OneDropOfRuin StainedByTheDose | SipResponsibly BurnsGoingDown | TakeWithFood ReadTheLabelFirst
+Tablet: WrittenBeforeUs TheStoneStillSpeaks | TakeTwoDaily ScreenTime | TakeTwoDaily ForgotToPlaceIt
+Unarmed: TheseHandsAreEnough FistsBeforeFaith NothingButKnuckle | NoWeaponNoProblem HandsOnly | LostMySwordAgain SoldTheWeapon
+Dual Wielding: ABladeForEachGod TwoEdgesOneGrave NeitherHandIdle | TwoForOne BothHands | CantOpenDoors NoHandsForLoot
+Uncut Gem: NotYetWhatItWillBe TheStoneBeforeTheCut | StillInWrapper SomeAssembly | StashTabFullOfThem WrongLevelAgain
+Lineage Support: BloodRemembersBlood TheNamesBeforeMine | FamilyDiscount GrandpasGem | GrandpasOldGem CostsMoreThanMe
+Immobilise: RootedWhereYouStand NoStepFurther TheStillnessTakesYou | StuckAgain CantMove | StuckOnADoor GlueOnMyBoots
+Critical Weakness: IKnowWhereYouBreak TheFlawInYourArmour | RightThere SoftSpot | HitTheSoftBit ItsRightThere
+Stealth: HeardByNoOne ShadowBeforeSteel UnseenUntilTheEnd | TipToes DidYouHearThat | SteppedOnATwig WearsLoudBoots
+Isolated: NoOneHeardYou AloneWithTheBlade FarFromEveryFire | SoloQueue NoFriends | SoloSelfFoundMyself NoOneInGuildChat
+Possessed: SomethingElseLooksOut NotAloneInHere MyHandsAreNotMine | NotMyself VoicesAgain | HeadTurnedAllTheWay NotMyselfToday
+Decimating Strike: TheFirstBlowTakesMost ATitheOfFlesh | OneInTen BigOpener | TookATenthOff OpenedWithEverything
+Final Strike: TheLastWordIsMine AfterThisSilence OneBlowLeft | LastOne EncorePlease | OneMoreForLuck EncoreForTheCrowd
+Invocation: SpokenIntoBeing TheWordsWereEnough | SaidTheMagicWords ReadItWrong | MispronouncedTheSpell SaidItThreeTimes
+Overencumbered: CrushedByMyOwnHoard TheWeightOfEveryGrave | TooMuchLoot BadBack | PickedUpEverything NeedsABiggerBag HoardedEveryScroll
+Faerie Fire: LitByNoLantern FollowTheWisps TheFaeSeeYou | FollowTheLight GlowsInTheDark | GlowsInTheDarkNow FollowedTheWrongLight
+Travel Skill: GoneBeforeTheBlow OneLeapFromRuin AlwaysSomewhereElse | ShortCut WrongWayAgain | BlinkedIntoAWall OvershotTheDoor WrongWayAgain
+Guard Skill: OneMoreBlowThenRuin SteelBetweenUs TheBlowBrokeInstead | PressedItLate BubbleWrap | PressedItTooLate BubbleWrapBuild ForgotTheButton
+Implicit: WhatTheIronWhispers TheUnspokenPower BornWithinTheSteel | ReadBetweenLines SaysItAll | ReadBetweenTheLines ItWasImplied
+Explicit: WrittenInTheSteel EveryWordAWeapon SaidWithoutMercy | ParentalAdvisory SaysSoRightThere | ParentalAdvisory ItSaysSoRightThere
+Nearby: CloserThanYouThink NearEnoughToBleed AlwaysWithinReach TheNearnessOfDeath NotFarNotNear | VeryNearby KindOfNearby SomewhatNearby NearbyIsh OrbOfProximity HowNearby | NeitherZeroNorInfinite HowNearbyIsNearby DefineNearbyPlease SlammedAnOrbOfProximity NearbyButNotThatNear AWholeScreenIsNearby TierOneNearby TwelveMetresIsNearby StandingNearbyish NearbyIsAFeeling
+Recently: OnlyAMomentAgo TheLastFourSeconds StillWarmFromTheKill NotLongDead | FourSecondsAgo RecentlyIsh JustNow DiedRecently TooLongAgo | HaventKilledRecently FiveSecondsIsTooLate DefineRecentlyPlease KilledFourSecondsAgo HitRecentlyCriedLonger ShoweredRecently BeenHitRecently TouchedGrassRecently DiedAgainRecently RecentlyIsFourSeconds
+Rune: CarvedBeforeTheStorm TheStoneRemembersIt WrittenInOldIron | CantReadIt RockWithWriting | CantReadMyOwnRunes RockWithWritingOnIt
+Idol: KneelToCarvedWood TheIdolBlinkedFirst GodsMadeByHand | GrannysOrnament FakeIdol | WorshipsAGardenGnome ItWinkedAtMe
+Augment: MoreThanIWasMade BetterThanFlesh | BoltedOn AfterMarket | BoltedOnExtras AfterMarketExile
+Catalyst: TheSparkBeforeTheRuin OnePinchOfChange | JustAddWater ShakeWell | ShookItTooHard NeedsTwentyMore
+Relic: OlderThanTheSands HolierThanItsOwner WhatTheTrialLeft | OldJunk MuseumPiece | BelongsInAMuseum FoundItInTheAttic
+Effigy: BuiltFromFiveHorrors TheStrawKingWaits HeadOfTheKing | StrawMan FiveBitsOfWood | AssembledItWrong MissingOneArm
+Medallion: TheQueensOwnSeal ThePassageOfGold | ShinyCoaster FirstPrize | ParticipationMedal UsedItAsACoaster
+Slam: TheGroundRememberedMe OneBlowOneCrater TheEarthAnswered | HitTheFloor BigBonk | HitTheFloorAgain BonkedTheGround
+Slow: TheLongHourBetween DraggedThroughTheMire | WaitForMe SundayDriver | OvertakenByASnail StillLoading
+Toughness: HarderThanTheRoad NoBladeWentDeep | StillStanding WontDie | WhyWontItDie SpongyMonster
+Enraged: PastAllForgiving RedBehindTheEyes | Triggered SeeingRed | SkippedMyLunch AngryAtTheBoss
+Intangibility: NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThrough NotReallyThere | SlippedThroughMyHands LostItWhileCrafting
+Heat: TheBarrelGlowsRed FeedItToTheFurnace | TooHotToHandle BlowOnIt | OverheatedAgain BlowOnItFirst
+Affinity: ThreeStormsOneHand FlameKnowsMyName | GoodChemistry JustClicked | GreatChemistry GetsAlongWithFire
+Divinity: GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | HolierThanThou GodComplex | MildGodComplex HolierThanYourBuild
+Concentration: TheMindBreaksFirst NoThoughtLeftToYou | OrangeJuice LostMyTrain | ForgotWhatIWasDoing NeedsAQuietRoom
+Unravelling: TheSeamsOfTheWorld OneThreadUndoesAll | LooseThread PulledTheWrongOne | PulledALooseThread NeedsRestitching
+Irradiated: TheLandStillGlows ALightThatRots | GlowsAtNight ThirdArm | GrewASecondHead GlowsInTheShower
+Cleansed: WashedOfTheVaal PureUntilTheNexus NoRotRemains | FreshlyWashed SpringCleaning | FinallyHadAShower ScrubbedTheNexus
+Biome: WhereTheForestEnds SandBeyondTheSwamp | TouchedGrass MostlySwamp | TouchedGrassTwice MostlySwampAgain
+Supplies: BreadBeforeBanners TheWagonsNeverCame | OutOfBread SnackRun | AteAllTheRations SnacksForTheArmy
+Missions: OrdersFromNoKing TheMarchBeforeDawn | SideQuest NotMyJob | SideQuestEnjoyer VarricMadeMeDoIt
+Red: TheLastRedDawn RedBeforeMorning PaintedInRuby WhereThePoppiesGrow | SeeingRed RedFlag RedMeansFaster | SeeingRed RedFlagCollector
+Green: TheGreenTookItBack MossOverEverything WhereNothingWasGreen | NotEasyBeingGreen GreenWithEnvy Broccoli | GreenWithEnvy EatYourGreens
+Blue: TheBlueHourCame BeneathTheBluest OutOfTheBlue | FeelingBlue BlueScreen | FeelingBlueToday BlueScreenOfDeath
+Orange: TheOrangeDusk RustAndMarigold CopperAtSunset | OrangeText OrangePeel VitaminC | OrangeYouGlad AllYellowsNoOrange
+Yellow: TheYellowKing CanaryInTheDark SunflowersOnTheGrave | RareIsYellow BananaPeel Custard | MellowYellow YellowItemEnjoyer
+Pink: BlossomOnTheBlade ThePinkDawn PetalsAfterWar | PrettyInPink Bubblegum ItsSalmonActually | PrettyInPink TickledPink RealExilesWearPink
+Purple: BornToThePurple TheLilacHour ThistleAndCrown | GrapeSoda PurpleRain | GrapeSodaExile PurpleDrankFlask
+Black: BlackerThanMidnight InkAndObsidian TheBlackestHour | BlackCoffee LightsOut WearsOnlyBlack | WearsOnlyBlack BackInBlack
+White: TheWhiteSilence PearlsBeforeWar AsWhiteAsBone | WearsWhiteItems BlankPage WhiteSocket | WearsWhiteItems StillNoWhiteSocket
+Grey: GreyIsTheMorning SlateAndSmoke TheGreyBetween | FiftyShadesOfGrey GreyArea | GreyIsMyColour IOnlySeeGrey
+Brown: OakAndUmber TheBrownRiver LeatherAndClay | BrownNoser HotChocolate MuddyBoots | HotChocolateExile MostlyMud
+Teal: TheTealShallows TurquoiseAndTide PeacockThrone | TealDeal NotQuiteBlue | NotQuiteBlue NeitherBlueNorGreen
+Silver: SilverOnTheWater MoonAndMercury NoSilverForThem | SilverSpoon SecondPlace | AlwaysSecondPlace SilverSpoonExile
+Golden: TheGoldenHourEnds AllThatGlitters HoneyAndAmber | GoldenRetriever GoldRush | GoodAsGold GoldenRetriever
+Wish: TheThirdWish CarefulWhatYouWish EveryWishIsAChain TheDjinnRemembers GrantedAndRegretted | OneOfThreeWishes WishedForRust | WishedForCurrency GotTheFrogs ThreeWishesNoDivs WishForBetterRng
+Jade: TheStoneThatDrankUs WarriorsWornInGreen CarvedForTukohama GreenAsTheDeepWater | GreenIsMyColour ShinyGreenRock | JadedByTheLeague OutOfJadeAgain ShinyGreenRock
+Jade Carver: EveryCutAnAncestor CarvedNotConquered | HalfPriceArmy | FortyPercentOffArmy SpareGreenRocks
+`;
+window.NOE_COLOURS = `
+Red: Rose Ruby Poppy Cherry Garnet Cardinal Wine Robin Carnelian Ladybird | Redcap Redcoat | White Black
+Green: Moss Fern Ivy Clover Emerald Malachite Pine Olive Frog Lichen | Greenskin Greenfinger | Grey Brown
+Blue: Sapphire Cobalt Lapis Bluebell Kingfisher Cornflower Sky Azurite Jay | Bluecoat Bluebeard | Orange Golden
+Orange: Pumpkin Tangerine Marigold Copper Apricot Carrot Tiger Fox Saffron Rust | Foxglove Tinker | Teal Grey
+Yellow: Lemon Sulphur Canary Daffodil Buttercup Mustard Topaz Sunflower Honey Wasp | Yellowbeard Beekeeper | Purple Violet
+Pink: Rose Blossom Flamingo Peony Salmon Coral Blush Petal Candy Sakura | Rosebud Florist | Black Grey
+Purple: Amethyst Lavender Plum Orchid Lilac Wisteria Grape Thistle Heather Iris | Violet Vintner | Yellow Orange
+Black: Raven Onyx Obsidian Soot Ebony Midnight Coal Pitch Ink Crow | Blackguard Blacksmith | White Ivory
+White: Snow Ivory Pearl Alabaster Chalk Bone Swan Lily Milk Dove | Whitebeard Ghost | Black Soot
+Grey: Ash Slate Pewter Steel Smoke Fog Gravel Heron Flint Pigeon | Greybeard Greycloak | Scarlet Gold
+Brown: Oak Bark Chestnut Umber Clay Leather Walnut Sparrow Mud Hazel | Tanner Potter | White Silver
+Teal: Turquoise Lagoon Peacock Verdigris Aquamarine Mallard Cyan Reef Shallows | Diver Islander | Orange Rust
+Silver: Moon Mercury Platinum Mirror Moonlight Birch Chalice Mist | Silversmith Silverback | Gold Rust
+Golden: Honey Amber Sunrise Crown Idol Wheat Halo Ingot Chalice | Goldsmith Midas | Silver Rust
 `;
 /* Odd single words of the rules text, by theme: they turn up now and then beside anything of the same theme, until a word gets a row of its own above */
 window.NOE_ODD = "Corpserot=undead,poison=n;Bitterblood=blood=n;Lamentation=spirit,undead=n;Draugurflame=fire,undead=n;Deified=holy,ascension=a;Bloodwell=blood,sacrifice=n;Bloodstained=blood,war=a;Adaptation=nature,physical=n;Pacification=holy,oath=n;Satiated=blood,wealth=a;Ravenous=beast,blood=a;Feral=beast,azmeri=a;Gigantic=beast,minion=a;Packleader=beast,hunt=n;Haunted=undead,spirit=a;Snared=hunt,nature=a;Surprised=madness,night=a;Reckoning=war,fate=n;Ordnance=war,fire=n;Bombardier=war,fire=n;Targe=war,ezomyte=n;Parried=war,physical=a;Hasted=hunt,time=a;Invigorated=nature,sun=a;Siphoned=chaos,void=a;Overflow=sea,poison=n;Whirlwind=lightning,sea=n;Bejewelled=wealth,royal=a;Jewellery=wealth=n;Checkpoint=time,exile=n;Aligned=fate,sun=a;Unaffected=void,physical=a;Empowerment=royal,ascension=n;Efficiency=forge,kalguur=n;Energy=lightning=n;Difficulty=trial=n;Adjacent=mist,madness=a";

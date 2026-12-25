@@ -213,12 +213,9 @@
     // Broad ideas: Fire is also Embers and Pyres, Arsonists, and whatever puts it out
     const broadRows = new Map();
     yield;
-    for (const row of ((typeof window !== "undefined" && window.NOE_BROAD) || "").split("\n")) {
-      const i = row.indexOf(": ");
-      if (i < 0) continue;
-      const [things, who, jokes, foes, lines, jokeLines] = row.slice(i + 2).split("|").map(x => x.trim().split(" ").filter(Boolean));
-      broadRows.set(row.slice(0, i).toLowerCase(), { things, who, jokes, foes, lines, jokeLines });
-    }
+    const eachRow = (text, set) => { for (const row of (text || "").split("\n")) { const i = row.indexOf(": "); if (i > 0) set(row.slice(0, i).toLowerCase(), row.slice(i + 2).split("|").map(x => x.trim().split(" ").filter(Boolean))); } };
+    for (const text of [window.NOE_BROAD, window.NOE_COLOURS]) eachRow(text, (k, [things, who, foes]) => broadRows.set(k, { things, who, foes, lines: [], jokes: [], jokeLines: [] }));      // tools/broad-ideas.txt
+    eachRow(window.NOE_SAYINGS, (k, [lines, jokes, jokeLines]) => Object.assign(broadRows.get(k), { lines, jokes, jokeLines }));
     const activeRows = new Map((window.NOE_ACTIVE || "").split("\n").filter(r => r.includes(": ")).map(r => {
       const i = r.indexOf(": "), [ing, ed, base] = r.slice(i + 2).split("|").map(x => x.trim().split(" "));
       const forms = ed.map(x => x.split("/")), describes = new Set(forms.filter(f => f[1] === "").map(f => f[0]));

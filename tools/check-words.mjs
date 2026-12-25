@@ -44,7 +44,7 @@ const lists = [], take = (group, name, s) => { const l = [...new Set((Array.isAr
 for (const [k, v] of Object.entries(T.WORDS)) take("theme", k, v);
 for (const e of new Set(g.entries.flatMap(e => e.links || []))) { const x = T.conceptWords(e); if (x) take("idea", e, x.slice(0, 2).flat()); }
 for (const v of ["1", "2"]) for (const c of window.NOE_CLASSES[v]) for (const a of c.asc) { const n = a.replace(/@/g, ""), p = T.patronOf(n, v); if (p) take("ascendancy", v + " " + n, p.images.concat(p.titles)); }
-for (const row of window.NOE_BROAD.split("\n")) if (row.includes(": ")) take("concept", row.split(": ")[0], row.split(": ")[1].split("|").slice(0, 2).join(" "));
+for (const row of (window.NOE_BROAD + "\n" + window.NOE_COLOURS).split("\n")) if (row.includes(": ")) take("concept", row.split(": ")[0], row.split(": ")[1].split("|").slice(0, 2).join(" "));
 for (const row of window.NOE_ACTIVE.split("\n")) if (row.includes(": ")) take("verb forms", row.split(": ")[0], row.split(": ")[1].replace(/\/\w*/g, ""));
 for (const [i, row] of (window.NOE_PIECES + "|" + window.NOE_PIECES_A).split("|").entries()) take("synonym", row.split(" ")[0] || String(i), row.split(" ").slice(1));
 for (const row of window.NOE_SIGN_WORDS.split("|")) if (row.includes(": ")) take("unique trait", row.split(": ")[0].trim(), row.split(": ")[1].split("/").slice(0, 2).join(" "));
