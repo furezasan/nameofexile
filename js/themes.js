@@ -648,11 +648,11 @@
     "Bow Longbow > Arrow Quiver|Quiver > Arrow Bow Volley|Spear Lance Pike Javelin|Axe Hatchet Cleaver|Claw Talon Fang|Storm Tempest Gale Squall Maelstrom > Thunder|Lightning Thunder > Storm Spark|Spark Jolt Surge|" +
     "Fire Flame Blaze > Ember Inferno Pyre|Ember Cinder Spark|Pyre Inferno Furnace Blaze|Ash Cinder Soot Dust|Ice Frost Rime Hoarfrost > Winter|Winter Frost > Blizzard|Avalanche Blizzard Landslide|" +
     "Night Midnight Dusk Twilight > Nightfall|Dawn Daybreak Sunrise|Shadow Shade Gloom Umbra|Darkness Gloom Shadow Night|Death Demise Oblivion > Ruin|Doom Ruin Downfall Oblivion Calamity|Grave Tomb Crypt Barrow Sepulchre|" +
-    "Bone Skull Marrow|Corpse Carcass Cadaver Carrion Husk|Soul Spirit Ghost Wraith Phantom|Chaos Entropy Havoc Madness > Void|Void Oblivion Chasm Nothing|Oath Vow Pact Covenant Promise|Pact Covenant Bargain Oath|" +
+    "Bone Skull Marrow|Corpse Carcass Cadaver Carrion Husk|Soul Spirit Ghost Wraith Phantom|Chaos Entropy Havoc Madness > Void|Void Oblivion Chasm|Oath Vow Pact Covenant Promise|Pact Covenant Bargain Oath|" +
     "Crown Diadem Throne|Throne Crown Kingdom|King Emperor Tyrant Sovereign > Lord|Lord Baron Master > King|Queen Empress Matriarch|Knight Paladin Champion Sentinel|Guardian Keeper Sentinel Protector|Warden Keeper Watcher Sentinel|" +
     "Slayer Killer Reaper Executioner|Hunter Stalker Tracker Trapper|Keeper Warden Guardian Custodian|Watcher Sentinel Lookout|War Strife Conflict > Battle Conquest|Battle Skirmish Siege Clash|Conquest Crusade Campaign|March Procession Crusade|" +
     "Legion Army Horde Host Warband|Wolf Hound Lynx Bear Stag|Bear Boar Wolf|Serpent Viper Cobra Asp|Viper Serpent Cobra|Raven Crow Owl Vulture|Hawk Falcon Eagle|Goat Ram Stag|Beast Brute Monster Fiend|Monster Fiend Horror|" +
-    "Demon Devil Fiend Hellion|God Deity Idol|Saint Martyr Prophet Apostle|Pilgrim Wanderer Nomad Wayfarer|Zealot Fanatic Crusader|Heart Soul Spirit|Eye Gaze Stare|Hand Fist Grip Palm|Fist Palm Knuckle|Thorn Bramble Briar Nettle|" +
+    "Demon Devil Fiend Hellion|God Deity|Saint Martyr Prophet Apostle|Pilgrim Wanderer Nomad Wayfarer|Zealot Fanatic Crusader|Heart Soul Spirit|Eye Gaze Stare|Hand Fist Grip Palm|Fist Palm Knuckle|Thorn Bramble Briar Nettle|" +
     "Poison Venom Toxin|Venom Poison Toxin|Plague Blight Pestilence Contagion|Blight Plague Rot|Rot Decay Blight|Curse Hex Jinx Malediction|Hunger Thirst Craving Greed|Wrath Rage Fury Ire|Rage Fury Wrath Frenzy|Sorrow Grief Misery Woe|" +
     "Lament Dirge Elegy Requiem|Requiem Dirge Elegy Lament Hymn|Song Hymn Ballad Dirge|Gospel Hymn Psalm Scripture|Penance Atonement Contrition|Pain Agony Torment Suffering|Suffering Agony Torment Misery|Torment Agony Anguish|" +
     "Fear Dread Terror Horror|Hope Faith Mercy Grace|Mercy Grace Clemency|Faith Devotion Zeal Belief|Glory Honour Triumph Renown|Power Might Dominion|Fate Destiny Fortune|Luck Fortune Fate|Dream Vision Nightmare Omen|Vision Dream Omen Prophecy|" +
@@ -700,7 +700,18 @@
     "Vengeance Veng|Invisible Invis|Ultimate Ult|Weapon Wep|Weapons Weps|Enchanted Ench|Potions Pots|Aggression Aggro|Aggressive Aggro|Grenade Nade|Grenades Nades|Vulnerable Vuln|Vulnerability Vuln|Support Supp|Defence Def|" +
     "Necromancer Necro|Necromantic Necro|Necrotic Necro|Acrobatics Acro|Annihilation Anni|Execution Exec|Champion Champ|Artillery Arty|Artifact Arti|Mechanical Mech|Vampire Vamp|Vampiric Vamp|Vampirism Vamp|Crocodile Croc|Barbarian Barb|Sorcerer Sorc|Sorcery Sorc|" +
     "Alchemy Alch|Alchemist Alch|Apocalypse Apoc|Acceleration Accel|Tournament Tourney|Strategy Strat|Skeleton Skelly|Skeletons Skellies|Skeletal Skelly|Obsidian Obby|Amulet Ammy|Mushroom Shroom|Scimitar Scim|Crossbow Xbow|Halberd Hally|Teleportation Tele|" +
-    "Scavenger Scav|Berserker Zerker|Berserk Zerk|Mercenaries Mercs|Haemorrhage Hemo|Pyromancer Pyro|Pyromaniac Pyro|Cryomancer Cryo|Ammunition Ammo|Stamina Stam|Vitality Vit|Tactical Tac|Marauder Mara").split("|").map(x => x.split(" "));
+    "Scavenger Scav|Berserker Zerker|Berserk Zerk|Mercenaries Mercs|Haemorrhage Hemo|Pyromancer Pyro|Pyromaniac Pyro|Cryomancer Cryo|Ammunition Ammo|Stamina Stam|Vitality Vit|Tactical Tac|Marauder Mara|" +
+    "Talisman Tali|Perfect Perf|Gladiator Glad|Gladiators Glads|Champions Champs|Hierophant Hiero|Saboteur Sabo|Inquisitor Inquis|Juggernaut Jugg|Occultist Occy|Invoker Invo|Infernalist Infern|" +
+    "Amazon Zon|Catalyst Cata|Fragment Frag|Fragments Frags|Astrolabe Astro|Explosive Explo|Explosion Explo|Volatile Vola|Harbinger Harb|Ultimatum Ulti|Captain Cap|Sergeant Sarge|Professor Prof|" +
+    "Doctor Doc|Veteran Vet|Detonation Deto|Magnetic Mag|Automaton Auto|Automation Auto|Ethereal Eth|Crusader Sader|Javelin Jav|Gargoyle Garg|Gargantuan Garg|Tornado Nado|Armageddon Arma|" +
+    "Regenerative Regen|Recovery Recov|Amplify Amp|Amplification Amp|Amplified Amp|Obliteration Oblit|Devastation Devas|Devastator Devas|Fortify Fort|Fortress Fort|Reverberation Reverb|" +
+    "Scorpion Scorp|Chestplate Chest|Encampment Camp|Apothecary Apoth|Synthesis Synth|Synthesised Synth|Synthete Synth|Metamorph Morph|Metamorphosis Morph|Retaliation Retal|Malevolence Malev|" +
+    "Cremation Crem|Desecrate Desec|Consecrate Consec|Reanimated Reanim|Reanimator Reanim|Zombie Zomb|Conflagration Conflag|Combustion Combust|Pyroclast Pyro|Pyroclastic Pyro|Blizzard Blizz|" +
+    "Galvanic Galv|Permafrost Perma|Hypothermia Hypo|Exsanguinate Exsang|Exsanguination Exsang|Ambidexterity Ambi|Adrenaline Adren|Endurance Endu|Tranquility Tranq|Tranquillity Tranq|" +
+    "Sanctuary Sanc|Sanctified Sanc|Monstrosity Monstro|Electric Elec|Electrocute Elec|Electrocution Elec|Hydrosphere Hydro|Legionnaire Legio|Necropolis Necrop|Catacombs Cata|Suppression Suppress|" +
+    "Hallucination Halluc|Rampage Ramp|Sentinel Senti|Ballista Balli|Artificer Arti|Concentrated Conc|Transmutation Transmute|Augmentation Aug|Annulment Annul|Alteration Alt|Chromatic Chrome|" +
+    "Contagion Contag|Demolitionist Demo|Demolishing Demo|Thaumaturge Thaum|Thaumaturgist Thaum|Thaumaturgy Thaum|Geomancer Geo|Electromancer Electro|Necromancy Necro|Incantation Incant|" +
+    "Incantations Incants|Corrosive Corro|Corrosion Corro|Ricochet Rico|Doppelganger Doppel|Annihilating Anni|Annihilator Anni").split("|").map(x => x.split(" "));
   // The second half of a joined word: Cyclonekissed, Cyclonesworn
   const TAILS = "sworn bound forged kissed touched born|bane doom ruin|walker strider wanderer|caller bringer herald|mancer weaver binder|fang claw thorn|song dirge hymn|ward guard shield|heart soul blood|maw jaw gullet|lord king baron|fist grip hand|shade ghost wraith|spawn child|hewn carved wrought".split("|").map(g => g.split(" "));
 

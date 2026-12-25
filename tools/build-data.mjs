@@ -105,7 +105,7 @@ function add(kind, game, rawName, extra = {}) {
   (extra.classes || []).forEach(c => e.classes.add(c));
   (extra.themes || []).forEach(t => e.themes.add(t));
   // Concepts: what it does, by its name (counts most), tags and effect text
-  conceptsOfText(name).forEach(c => e.links.set(c, 3));
+  conceptsOfText(kind === "mechanic" ? name.replace(/ Bloodline$/, "") : name).forEach(c => e.links.set(c, 3));
   addEffects(e, extra.effects);
   // Stat text: keep up to three distinct parts across sources and tiers.
   for (const part of String(extra.desc || "").split(/\s*[·,]\s*/)) {
@@ -256,7 +256,7 @@ for (const game of [1, 2]) {
     const stats = values(n.stats).filter(s => typeof s === "string");
     let classes = [], blood = "";
     if (n.ascendancyName) {
-      const k = ascToClass[n.ascendancyName];
+      const k = !n.isBloodline && ascToClass[n.ascendancyName];      // Warden is the Ranger's, and the Maji's
       if (!k && !n.isBloodline) continue;
       if (k) {
         const own = ascNodes[`${game}|${ascTitle[n.ascendancyName]}`] ||= [];
@@ -367,6 +367,18 @@ for (const game of [1, 2]) {
     }
     for (const s of clausesOf(lines.filter(l => !/^\s*[-\u2013\u2014]/.test(l)))) add("quote", game, quoteText(s), { themes, desc: "From " + plain(decode(item.name)) });
   }
+}
+
+/* PoE1's bloodlines and the three ascendancies of the Wildwood: any class can take one on top of its own. Each by its name, with its motto and the smaller
+   passives that have a name (Toad's Price, Priest of Kamasa); its notables are in with the others */
+const BLOOD_OF = { Trialmaster: "The Trialmaster", KingInTheMists: "The King in the Mists", Delirious: "Delirium", Breachlord: "Breach", Abyssal: "Abyss" };
+// Parts of a motto that stand by themselves and that clausesOf can't tell
+const MOTTO_BITS = { Warden: ["walk the righteous path", "the righteous path"], Warlock: ["seeks mastery", "mastery over the darkness"], Primalist: ["answers to no one"], Delirious: ["Laughter echoes", "the darkest depths"], Breachlord: ["the chains of life itself", "forged with intent"], Trialmaster: ["Your entire existence", "merely a jest"], Oshabi: ["Lifeforce flows"], KingInTheMists: ["you seek the exquisite"], Aul: ["The Crystal King"], Lycia: ["was not your doing", "your burden to bear"], Olroth: ["a legacy of heroes"], Farrul: ["run wild and free", "brawling as you see fit"], Necromantic: ["the darkness within"], Brinerot: ["the drowned and damned"] };
+for (const tree of [await readLua("pob1-tree.lua")]) for (const a of values(tree.alternate_ascendancies)) {
+  const lines = String(a.flavourText).split("\n").map(s => s.trim()).filter(Boolean), text = lines.join(" "), own = values(tree.nodes).filter(n => n.isBloodline && n.ascendancyName === a.id), themes = themesOfText(a.name.replace(" Bloodline", "") + " " + text.replace(/ to bear\b/, "")), from = { themes, desc: "From " + a.name };
+  if (/ Bloodline$/.test(a.name)) add("mechanic", "1", a.name, { themes, effects: [[2, own.flatMap(n => values(n.stats)).join(" ")]], desc: "Bloodline, " + (BLOOD_OF[a.id] || a.name.replace(/ Bloodline$/, "")) });
+  for (const s of [...text.split(/(?<=[.!?])\s+/), ...clausesOf(lines), ...own.filter(n => /[.!?]$/.test(n.name)).map(n => n.name), ...(MOTTO_BITS[a.id] || [])]) { if (MOTTO_BITS[a.id]?.includes(s) && !text.replace(/\s+/g, " ").includes(s)) throw new Error("not in the motto: " + s); if (s.split(" ").length > 2 || (MOTTO_BITS[a.id] || []).includes(s)) add("quote", "1", quoteText(s), from); }
+  for (const n of own) if (!n.isNotable && /(?:'s (?!Bloodline)|^Priest of | Will$|^Boon of | Gaze of |^Choir of |^Black Mass$|^Creeping Lobotomy$)/.test(n.name)) add("notable", "1", n.name.trim(), { themes: themesOfText(n.name), effects: [[2, values(n.stats).join(" ")]], desc: a.name });
 }
 
 /* The PoE2 atlas passives (node tools/fetch-poedb.mjs atlas 2). Those of Delirium are things the voice says to you, so they are lines */

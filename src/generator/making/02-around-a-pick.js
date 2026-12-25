@@ -128,8 +128,14 @@
       for (const s of signsFor(e, game)) put("sign", s === "legacies" ? 16 : 5, signWords.get(s) && { ...signWords.get(s), sign: s });      // eight things at once: its legacies say it best
       if (e.name === "Low Life") put("sign", 8, signWords.get("lowlife"));
       else if (!NAMELESS.has(e.cat)) {
-        const ps = piecesOf(e.name), halves = ps.filter(p => !new RegExp("\\b" + p + "\\b").test(e.name));
+        const ps = piecesOf(e.name).filter(p => e.kind !== "Bloodline" || !/^(?:Blood|Line|Bloodline)$/i.test(p)), halves = ps.filter(p => !new RegExp("\\b" + p + "\\b").test(e.name));
         ps.forEach((p, i) => { const w = pieceWords(p); put("piece", i === ps.length - 1 || halves.length ? 4 : 3, { ...w, n: halves.includes(p) && !synAdj.has(p) ? w.n.concat(p, p) : w.n, at: i }); });
+      }
+      // A bloodline is what its passives and its motto say, not blood: the Chaos one has priests, a servant and a jest
+      if (e.kind === "Bloodline") {
+        const its = entries.filter(x => x.cat === "notable" && (x.desc || "").split(", ").includes(e.name)), ws = its.flatMap(x => x.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.line).map(t => t.w)), said = entries.filter(x => x.cat === "quote" && x.desc === "From " + e.name).flatMap(x => x.name.replace(/ to bear$/, "").split(" ").map(cap)).filter(w => THEMES.themesOfWord(w).length || THEMES.conceptsOfText(w).length);
+        const two = l => ({ n: [...new Set(l.filter(w => okWord(w) && !isAdjective(w) && !mixBad(w)))], a: [...new Set(l.filter(w => okWord(w) && isAdjective(w)))] });
+        put("passives", 12, two(ws)); put("motto", 6, two(said));
       }
       if (!MOODLESS.has(e.cat)) for (const idea of new Set([...traitsFor(e, game)].map(q => MOOD_OF[q]).filter(Boolean))) put("mood", Math.max(...[...traitsFor(e, game)].filter(q => MOOD_OF[q] === idea).map(q => MOOD_WEIGHT[q] || 1)), moodOf(idea) && { ...moodOf(idea), idea });
       // A thing with many mods is not about each of them: together they count for so much and no more

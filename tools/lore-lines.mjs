@@ -14,5 +14,7 @@ for (const g of ["1", "2"]) {
   for (const x of JSON.parse(raw(`repoe${g}-npc.json`))) spoken.push({ game: g, who: x.npcs || [], text: tidy(x.text) });
   for (const x of JSON.parse(raw(g === "1" ? "poedb1-voice.json" : "repoe2-voice.json"))) spoken.push({ game: g, who: x.characters || [], text: tidy(x.text), hero: true });
 }
+// The mottos of the bloodlines and the Wildwood ascendancies
+for (const a of JSON.parse(raw("ggg1-tree.json")).alternate_ascendancies) flavour.push({ game: "1", name: a.name, text: a.flavourText.split("\n").map(tidy).join("\n"), blood: true });
 // PoE2's files still carry lines of PoE1
 const first = new Set(); for (let i = 0; i < spoken.length; i++) { const k = spoken[i].text + "|" + spoken[i].who.join(); if (first.has(k)) spoken.splice(i--, 1); else first.add(k); }

@@ -169,7 +169,7 @@
   const LORE_NOUNS = ["Vaal", "Mirror", "Abyss", "Void", "Atlas", "Map", "Loot", "Totem", "Flame", "Pyre", "Wolf", "Storm", "Ash",
     "Blood", "Bone", "Crown", "Exile", "Maven", "Breach", "Ritual", "Delirium", "Stash", "Grave", "Tide", "Sun", "Moon", "Serpent"];
   const FLIP = { Never: "Always", Always: "Never", None: "All", Nothing: "Everything", Everything: "Nothing", Nobody: "Everybody",
-    Everybody: "Nobody", Everyone: "Nobody", Cannot: "Can", Cant: "Can", Wont: "Will", Forever: "Never", Nowhere: "Everywhere" };
+    Everybody: "Nobody", Everyone: "Nobody", Cannot: "Can", Cant: "Can", Wont: "Will", Nowhere: "Everywhere" };
   const IAM_ROLES = ["Bricked", "Broke", "Lagging", "Overleveled", "Underleveled", "Juiced", "Cooked", "Washed", "TheMeta", "Rich",
     "Poor", "Corrupted", "Mirrored", "Nerfed", "Buffed", "Afk", "Lost", "Late", "Inevitable", "Built", "Different", "TheLoot"];
   const GAME_VERBS = ["Vendor", "Slam", "Brick", "Vaal", "Annul", "Divine", "Scour", "Reroll", "Respec", "Salvage", "Chance", "Juice", "Mirror", "Sell", "Craft"];
@@ -186,7 +186,7 @@
     const opts = [], n = w.length, last = w[n - 1];
     const set = (i, v) => () => { const c = w.slice(); c[i] = v(); return c; };
     // who it's about (longer lines only: short ones change too much)
-    if (n >= 3) w.forEach((x, i) => { if (PERSON_SWAP[x] && !(x === "One" && w[i - 1] !== "No")) opts.push(set(i, () => pick(PERSON_SWAP[x]))); });   // NoOne -> NoWitch
+    if (n >= 3) w.forEach((x, i) => { if (PERSON_SWAP[x] && w[i + 1] !== "Tier" && !(x === "One" && w[i - 1] !== "No")) opts.push(set(i, () => pick(PERSON_SWAP[x]))); });   // NoOne -> NoWitch
     const ai = w.indexOf("Alone");
     if (ai >= 0) { opts.push(set(ai, () => "With" + pick(TWIST_WITH))); opts.push(set(ai, () => pick(ALONE_FOR))); }
     // 1. who it's aimed at: KillMe -> KillKaom; ChaosAidMe -> ChaosAidPiety
@@ -219,7 +219,8 @@
     });
     // 8. Too/So lines get a tail
     if ((w[0] === "Too" || w[0] === "So") && n <= 4) opts.push(() => w.concat(pick(TAILS)));
-    // 9. numbers move
+    // 9. numbers move, but not in OneTwoThreeFreeze
+    if (w.filter(x => NUM_SWAP[x]).length < 2)
     w.forEach((x, i) => {
       if (!NUM_SWAP[x]) return;
       if ((x === "Last" || x === "First" || x === "Second" || x === "Third") && !/^(The|My|Our|Your|His|Her|Their|A)$/.test(w[i - 1] || "")) return;

@@ -76,7 +76,7 @@ window.NOE_CATEGORIES = {
 
 /* What some of them are, where the list they are in says too little: Unholy Might is no debuff and a Breachlord no god.
    The names stay in their lists, so older links still find them. */
-window.NOE_KINDS = "ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal";
+window.NOE_KINDS = "ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal;mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline";
 
 window.NOE_DATA = `
 # skill
@@ -2333,6 +2333,8 @@ SRS=Summon Raging Spirit;AW=Animate Weapon;HoA=Herald of Agony;HoT=Herald of Thu
 BV=Blade Vortex;BF=Bladefall;~BF=Blade Flurry;EK=Ethereal Knives;KB=Kinetic Blast;KF=Kinetic Fusillade;PS=Power Siphon
 LC=Lightning Conduit;GC=Glacial Cascade;VF=Volcanic Fissure;~GS=Ground Slam;~SS=Static Strike;IB=Infernal Blow;FP=Freezing Pulse
 DI=Divine Ire;WO=Winter Orb;PConc=Poisonous Concoction;PBoD=Penance Brand of Dissipation;~PB=Penance Brand;HotG=Hammer of the Gods
+GMP=Greater Multiple Projectiles;HFT=Holy Flame Totem;HoP=Herald of Purity;WB=Whirling Blades;LW=Lightning Warp;OoS=Orb of Storms;EoW=Eye of Winter;BoR=The Bringer of Rain;RoA=Rain of Arrows;TotA=Trial of the Ancestors
+~CF=Corrupting Fever;~EH=Elemental Hit;~WoC=Wave of Conviction;~IC=Immortal Call;~VB=Void Battery;~KotF=Keepers of the Flame;~HoB=Herald of Blood;~FD=Flame Dash;~SB=Storm Brand;~VS=Viper Strike;~CP=Consecrated Path;~SA=Scourge Arrow
 TF=Tempest Flurry;~FS=Flicker Strike;CWDT=Cast when Damage Taken;CoC=Cast On Critical Strike;CoC=Cast on Critical
 CwC=Cast while Channelling;~CoD=Cast on Death;CoMD=Cast on Minion Death;HH=Headhunter;MB=Mageblood;HoWA=Hand of Wisdom and Action
 ES=Energy Shield;~Squire=The Squire;~Shavs=Shavronne's Wrappings;~Shako=Forbidden Shako

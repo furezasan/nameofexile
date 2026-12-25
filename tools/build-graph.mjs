@@ -249,7 +249,7 @@ for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for 
 
 // The Kalguur: what their old warriors, kings and orders left on items, who trades for which artefacts, and what leads to the four heroes
 const recipes = [];
-const USED = 19, PASSIVE = 21, RECIPE = 22;
+const USED = 19, PASSIVE = 21, RECIPE = 22, BLOOD_TIE = 23;
 {
   const get = (w, cats) => { const n = exact(w, cats); if (!n) throw new Error("no " + w); return n; }, own = ["faction", "boss", "place", "league", "mechitem", "currency"];
   const sea = get("Expedition", ["league"]), add = (name, cat) => { let n = exact(name, [cat]); if (!n) { const e = entries.find(e => e.name === name && e.cat === cat); if (!e) throw new Error("no " + name); nodes.push(n = { name, cat, game: e.game }); call(name, n); } return n; };
@@ -298,8 +298,11 @@ const USED = 19, PASSIVE = 21, RECIPE = 22;
   const BLOOD = { Catarina: "Catarina", Aul: "Aul", Lycia: "Lycia", Olroth: "Olroth", Farrul: "Farrul", Oshabi: "Oshabi", Saresh: "Saresh", Velka: "Velka", Chaos: "The Trialmaster", Nameless: "The King in the Mists", Delirious: "Delirium", Breachlord: "Breach", Abyssal: "Abyss" }, passive = name => add(name, "notable");
   for (const e of entries) if (e.cat === "notable" && e.game !== "2") {
     const m = /(?:^|, )(\w+) Bloodline\b/.exec(e.desc || ""), of = m ? BLOOD[m[1]] : (/(?:^|, )(Warden of the Maji|Warlock of the Mists|Wildwood Primalist)\b/.exec(e.desc || "") || [])[1]; if (!of) continue;
-    const to = who(of) || get(of, ["league"]); link(passive(e.name), to, PASSIVE, m ? "is a bloodline passive of" : "is a passive of", m ? "has the bloodline passive" : "has the passive", "1");
+    const to = who(of) || get(of, ["league"]), line = m && add(m[1] + " Bloodline", "mechanic"); link(passive(e.name), line || to, PASSIVE, "is a passive of", "has the passive", "1");
+    if (line) link(line, to, BLOOD_TIE, to.cat === "league" ? "is a bloodline from" : "is the bloodline of", "has the bloodline", "1");
   }
+  // What the voice in your head says: names no character could have, so the generator has them as lines
+  for (const n of Object.values(JSON.parse(readFileSync(new URL("raw/ggg1-tree.json", import.meta.url), "utf8")).nodes)) if (n.isBloodline && n.isNotable && /!$/.test(n.name)) { const p = { name: n.name, cat: "notable", game: "1", own: true }; nodes.push(p); call(p.name, p); const line = add("Delirious Bloodline", "mechanic"); link(p, line, PASSIVE, "is a passive of", "has the passive", "1"); link(line, get("Delirium", ["league"]), BLOOD_TIE, "is a bloodline from", "has the bloodline", "1"); }
   for (const [name, asc, to] of [["Bannerlord of the Kalguur", "Knight", "Kalguur"], ["Bannerlord of the Karui", "Knight"], ["Bannerlord of the Maraketh", "Knight", "Maraketh"], ["Bannerlord of the Vaal", "Knight"], ["Bannerlord of the Ezomyte", "Knight"], ["Crusade of Faith", "Knight"], ["Crusade of Justice", "Knight"], ["Blackguard Training", "Master at Arms"], ["Mutewind", "Master at Arms"], ["Redblade", "Master at Arms"], ["Brinerot", "Master at Arms"], ["Slumborn Cunning", "Master at Arms"], ["Pit Fighter", "Master at Arms"], ["Surrender to K'Tash", "Infernalist", "K'Tash"], ["Surrender to Ghorr", "Infernalist", "Ghorr"], ["Surrender to Beidat", "Infernalist", "Beidat"], ["Steward of Kulemak", "Abyssal Lich"], ["Izaro's Prototype", "Infiltrator"], ["Maligaro's Perfection", "Infiltrator"], ["Cadigan's Masterwork", "Infiltrator"]]) {
     link(passive(name), get(asc, ["class"]), PASSIVE, "is a passive of", "can take", "2"); const n = to && (exact(to, ["faction", "place"]) || who(to)); if (to && !n) throw new Error("no " + to); if (n) link(passive(name), n, 18, "is named after", "gave a name to", "2");
   }
@@ -456,7 +459,8 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== 
     for (const r of placesOf(g, "talk")) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
   }
   // An item's own text, where no tie shows it already
-  const quoted = new Set(links.filter(l => l.type === 1).map(l => l.a)), wrote = {}; for (const n of shown) if ((n.cat === "unique" || n.cat === "card") && !quoted.has(n)) { const l = [...new Map((textOf.get(plain(n.name)) || []).map(f => [f.text, [f.text, +f.game || 0]])).values()]; if (l.length) wrote[at.get(n)] = l; }
+  const mottos = new Set(flavour.filter(f => f.blood).map(f => f.name));
+  const quoted = new Set(links.filter(l => l.type === 1).map(l => l.a)), wrote = {}; for (const n of shown) if ((n.cat === "unique" || n.cat === "card" || mottos.has(n.name)) && !quoted.has(n)) { const l = [...new Map((textOf.get(plain(n.name)) || []).map(f => [f.text, [f.text, +f.game || 0]])).values()]; if (l.length) wrote[at.get(n)] = l; }
   console.log({ flavourTexts: Object.keys(wrote).length });
   writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });

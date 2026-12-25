@@ -84,6 +84,7 @@
     const said = themes || [], not = new Set(said.filter(t => t[0] === "-").map(t => t.slice(1)));
     entry.themes = [...new Set([...THEMES.circlesOf(cat === "quote" ? "" : name), ...said.filter(t => t[0] !== "-"), ...THEMES.themesOfText(name), ...entry.links.map(k => "#" + k)])].filter(t => !not.has(t));
     if (KINDS.has(cat + ":" + name)) entry.kind = KINDS.get(cat + ":" + name);
+    if (entry.kind === "Bloodline") { entry.themes = entry.themes.filter(t => t !== "blood" && t !== "#bleed"); entry.links = entry.links.filter(k => k !== "bleed" && k !== "blood"); }      // the word, not what it does
     entry.full = name.split(/\s+/).map(w => cap(lettersOnly(w.replace(/'s$/i, "s")))).join("");
     // Quotes ("Scatter before me") are used whole, never split into words.
     if (cat === "quote") return entry;

@@ -590,11 +590,11 @@
 
   // The chosen class's ascendancies. "Any" is the whole class.
   const ascName = a => a.replace(/[@+]/g, " ").trim().replace(/\s+/g, " ");
-  // Its picture behind the name. PoE1 has none of a class by itself, so one of its ascendancies stands for it; the Scion has none at all
+  // Its picture behind the name. PoE1 has none of a class by itself, so one of its ascendancies stands for it; the Scion's share one, without a portrait
   let artNow = null, standIn = {};
   function showArt(c) {
     const one = state.asc || (state.game === "2" ? c && c.name : c && (standIn[c.key] = standIn[c.key] || ascName(c.asc[Math.floor(Math.random() * c.asc.length)])));
-    const src = c && c.key !== "scion" ? "img/art/" + state.game + "-" + slug(one) + ".webp" : null;
+    const src = c ? "img/art/" + state.game + "-" + (c.key === "scion" ? "scion" : slug(one)) + ".webp" : null;
     if (src === artNow) return;
     artNow = src;
     const clear = () => { for (const old of el.art.children) { old.className = "out"; setTimeout(() => old.remove(), 380); } };

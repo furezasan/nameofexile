@@ -15,11 +15,15 @@
     }
     yield;
     for (const [full, a] of INITIALS) if (usedFor.get(a.toLowerCase()) > 1 && !/^(RF|CI|EB|RT|ED|LA|LS|TS|BV|DD|EQ|MOM)$/.test(a)) INITIALS.delete(full);
+    { const said = new Map((window.NOE_SHORTHAND || "").split(/[;\r\n]+/).filter(l => l.includes("=")).map(l => l.split("=")[0].replace("~", "")).map(w => [w.toUpperCase(), w])); for (const [full, a] of INITIALS) INITIALS.set(full, said.get(a) || a); }      // AoF, not AOF
     INITIALS.set("MindOverMatter", "MoM");
     // A shared or saved name comes without its sources: its class is read from the name
     const partsOf = r => (r.parts && r.parts.length ? r.parts : byCat.get("class").filter(e => r.name.includes(e.full) && inGameNow(e)).map(e => ({ word: e.full, source: { id: e.id, name: e.name, cat: e.cat } })));
     // "The malice is restoring him" is no Resto, and more than one Pally is Pallies
     const slangFits = (long, short, before, after) => !(/ing$/.test(long) && (/(?:Is|Are|Was|Were|Be|Am|Keep|Keeps)$/.test(before) || /^(?:The|Him|Her|Me|My|You|Your|It|Them|Us|His|Their|Our|A|An)(?![a-z])/.test(after))) && !(/y$/.test(short) && /^s(?![a-z])/.test(after));
+    // What a Mixed or Silly name may say short: the SLANG, the plainer ones of SHORTS (Critical, Mercenary), and a class by its nickname. Not Deli and Expo, which only go in front
+    const SAID_SHORT = new Map([...THEMES.SHORTS.filter(([w]) => /^(?:Strength|Dexterity|Intelligence|Evasion|Quarterstaff|Critical|Damage|Accuracy|Experience|Regeneration|Physical|Elemental|Projectile|Projectiles|Ascendancy|Specialist|Reservation|Penetration|Concentration|Concoction|Invulnerability|Invulnerable|Temporary|Executioner|Abomination|Mercenary|Sorceress|Warbringer|Chronomancer|Multiplier|Character|Divine|Kalandra|Hinekora|Mageblood|Headhunter)$/.test(w)), ...THEMES.SLANG]);
+    for (const e of byCat.get("class") || []) if (e.nick && e.nick.length > 3 && !SAID_SHORT.has(e.full)) SAID_SHORT.set(e.full, e.nick);
     const SLANG_USED = { mixed: 0.25, silly: 0.35 };
     // DruidRestoration, now and then, as players would say it: DruidResto. Your own words, locked words, real lines and blends stay as they are
     function slangy(r, opts) {
@@ -27,12 +31,13 @@
       if (!r || !r.parts || !(Math.random() < (size === "long" ? 0 : size === "short" ? usual * 3 : usual)) || /^(?:fore|fused|combo)/.test(r.template)) return r;
       const keep = ownsOf(opts.chips).map(e => e.name).concat((opts.locks || []).map(l => l.w));
       for (const p of r.parts) {
-        if (!p.source || !p.word || p.whole || p.source.cat === "quote" || p.source.cat === "own" || !wholeOk(p.word)) continue;
-        const row = THEMES.SLANG.find(x => x[0] === p.word), i = row ? r.name.indexOf(p.word) : -1;
+        if (!p.source || !p.word || p.whole || p.source.cat === "quote" || p.source.cat === "own" || !wholeOk(p.word) && !INITIALS.has(p.word)) continue;
+        const say = SAID_SHORT.get(p.word) || INITIALS.get(p.word), row = say && [p.word, say], i = row ? r.name.indexOf(p.word) : -1;
         if (i < 0 || r.name.indexOf(p.word, i + 1) >= 0 || keep.some(w => w.includes(p.word))) continue;
         const before = r.name.slice(0, i), after = r.name.slice(i + p.word.length), name = before + row[1] + after;
         if (!/^s?(?![a-z])/.test(after) || !slangFits(row[0], row[1], before, after) || name.length < MIN_LEN || name.includes(row[1] + row[1]) || BAD_ARTICLE.test(name) || blocked(name)) continue;
-        return { ...r, name, parts: r.parts.map(x => (x === p ? { ...p, word: row[1], whole: p.word } : x)), variants: (r.variants || []).map(v => v.split(p.word).join(row[1])).filter(v => v !== name) };
+        if (/[A-Z]$/.test(row[1]) && (/[A-Z]$/.test(before) || /^[A-Z]{2}/.test(after))) continue;      // two sets of initials side by side say nothing
+        return { ...r, name, parts: r.parts.map(x => (x === p ? { ...p, word: row[1], ...(wholeOk(p.word) ? { whole: p.word } : {}) } : x)), variants: (r.variants || []).map(v => v.split(p.word).join(row[1])).filter(v => v !== name) };
       }
       return r;
     }
@@ -53,13 +58,13 @@
         const i = name.indexOf(long);
         if (i < 0 || slangFits(long, short, name.slice(0, i), name.slice(i + long.length))) swap(long, short);
         const p = (r.parts || []).find(p => p.word === short && p.whole);      // Resto from Restoring goes back to Restoring
-        if (!back.has(short) && (p ? p.whole === long : !/^(?:Ret|Def|Vit|Regen)$/.test(short))) { back.add(short); swap(short, long); }
+        if (!back.has(short) && (p ? p.whole === long : !/^(?:Ret|Def|Vit|Regen|Cap|Camp|Chest|Fort|Auto|Alt|Suppress|Transmute|Chrome|Glad|Mag|Combust|Morph|Ramp|Geo)$/.test(short))) { back.add(short); swap(short, long); }
       }
       for (const [long, short] of INITIALS) swap(long, short);
       for (const p of partsOf(r)) { const e = p.source && p.source.cat === "class" && byId.get(p.source.id); if (e && e.nick && e.nick !== e.full) { swap(e.full, e.nick); swap(e.nick, e.full); } }
       return out;
     }
-    const SET_PAIR = /^(EnergyShield|PrivateLeague|PrivLeague|SkillIssue|LeagueStart|EternalOrb|EvilEye|SoulLink|FirstBlood|DivineOrb|ExaltedOrb|ChaosOrb|MirrorOf|PathOf|SkillGem|SkillTree|MarketPlace|TouchGrass|LifeFlask|GoodLuck|WorldFirst|ServerFirst|GodTier|GrindingGear|WorldRecord|PersonalBest|GoldSplit|SumOf|OfBest|TimeTrial|TimeAttack|AnyPercent|PercentRun|EnrageTimer|HardEnrage|LoginQueue|WeekOne|HourOne|HourTwo|DayOne)$/;
+    const SET_PAIR = /^(EnergyShield|PrivateLeague|PrivLeague|SkillIssue|LeagueStart|EternalOrb|EvilEye|SoulLink|FirstBlood|DivineOrb|ExaltedOrb|ChaosOrb|MirrorOf|PathOf|SkillGem|SkillTree|MarketPlace|TouchGrass|LifeFlask|GoodLuck|WorldFirst|ServerFirst|GodTier|TierMap|BreakRoom|TierList|GrindingGear|WorldRecord|PersonalBest|GoldSplit|SumOf|OfBest|TimeTrial|TimeAttack|AnyPercent|PercentRun|EnrageTimer|HardEnrage|LoginQueue|WeekOne|HourOne|HourTwo|DayOne)$/;
     const flat = x => x.replace(/_/g, "").replace(/^The(?=[A-Z])/, "").toLowerCase().replace(/(.)\1+/g, "$1");
     function swapsOf(r, opts) {
       const name = r.name, picks = new Set(opts.chips || []), keep = new Set((opts.locks || []).map(l => l.w));
@@ -88,7 +93,7 @@
         const part = (r.parts || []).find(p => p.source && p.word === w), e = part && byId.get(part.source.id);
         if (SYN.has(w)) return SYN.get(w).forEach(put);
         const one = /s$/.test(w) && w.slice(0, -1);    // Wolves stay out: only a plain s, which may also be "of the"
-        if (one && SYN.has(one) && !/(ed|en|less)$/.test(one)) return SYN.get(one).forEach(x => put(!THEMES.NAMES.has(x) ? plural(x) : /[sxz]$/.test(x) ? x : x + "s"));
+        if (one && SYN.has(one) && !isAdjective(one) && !/(ed|en|less)$/.test(one)) return SYN.get(one).forEach(x => put(!THEMES.NAMES.has(x) ? plural(x) : /[sxz]$/.test(x) ? x : x + "s"));
         if (!/^(Blackguard|Vanguard|Safeguard|Steward|Coward|Reward|Backward|Forward|Toward|Award|Overlord|Warlord|Landlord|Newborn|Stubborn)s?$|[^aeiou]king$|aking$/.test(w)) for (const [t, list] of TAIL) if (w.length > t.length + 2 && w.endsWith(t) && (w.length - t.length > 3 || SYN.has(w.slice(0, -t.length)))) {
           list.forEach(x => put(w.slice(0, -t.length) + x));
           (SYN.get(w.slice(0, -t.length)) || []).forEach(x => put(x + t));
@@ -125,7 +130,7 @@
     }
     // The same name told another way: FateBeforeRuin -> RuinAfterFate, TheLastCrown -> TheOtherLastCrown, ExiledByTheDead -> StillExiledByTheDead
     const TURNED = { Before: "After", After: "Before", Beneath: "Above", Above: "Beneath", And: "And", Or: "Or", Beyond: "Beyond", Against: "Against", Meets: "Meets", Versus: "Versus" };
-    function reshaped(name, tone, mine, spoken) {      // spoken: a real line, which nothing goes behind
+    function reshaped(name, tone, mine, spoken, pieces) {      // spoken: a real line, which nothing goes behind. pieces: things side by side, which can do with one less
       const ws = splitCamel(name), out = [], add = v => { if (v && v !== name && v.length <= MAX_LEN && v.length >= MIN_LEN && !out.includes(v) && mine.every(w => v.includes(w))) out.push(v); };
       const m = /^(The)?([A-Z][A-Za-z]*?)(Before|After|Beneath|Above|And|Or|Beyond|Against|Meets|Versus)(The)?([A-Z][A-Za-z]*)$/.exec(name);
       if (m && ws.includes(m[3]) && splitCamel(m[2]).length < 3 && splitCamel(m[5]).length < 3 && !/^(?:Neither|Between|Kin|Not|No|My|I|You|What|Of)/.test(m[2])) add((m[4] || "") + m[5] + TURNED[m[3]] + (m[1] || "") + m[2]);
@@ -135,23 +140,64 @@
       if (o) { add(ownerForm(o[4]) + o[2]); add(o[2] + "From" + (o[3] || "") + o[4]); add(o[2] + "Without" + (o[3] || "") + o[4]); }
       const act = ws.findIndex((w, i) => i && i < ws.length - 1 && PASTS.has(w));      // BloodWokeWinter -> WinterWokeBlood
       if (act > 0 && !/^(?:The|A|An|My|No|I|You|We|Who|What|Not|Neither|Once|When)$/.test(ws[0]) && !/^(?:The|My|A|No|In|To|By)$/.test(ws[act + 1])) add(ws.slice(act + 1).join("") + ws[act] + ws.slice(0, act).join(""));
-      const silly = tone === "silly", low = ws[0] || "", heads = [], tails = [];
+      const silly = tone === "silly", low = ws[0] || "", end = ws[ws.length - 1], heads = [], tails = [];
+      const does = ws.some((w, k) => VERBISH.has(w) || k && k < ws.length - 1 && DOES.test(w)), noun = !does && !ws.some(w => SMALL_WORD.test(w)), of = !does && /^[A-Z][a-z]+(?:And[A-Z][a-z]+)?Of(?:The)?[A-Z][a-z]+$/.test(name);
       if (spoken) heads.push(...(silly ? ["Lol", "Bro", "Sorry", "Ok"] : ["So", "Yet", "And"]));
-      else if (low === "The" && !/^(?:Last|First|Other|Only|One)$/.test(ws[1])) heads.push("Last", "Other", "First", "Only");      // put behind its The
+      else if (low === "The") { if (!/^(?:Last|First|Other|Only|One)$/.test(ws[1])) heads.push(...(silly ? ["Last", "Other", "Smol", "Discount"] : ["Last", "Other", "First", "Only"])); }      // put behind its The
       else if (/^(?:I|Im|Ive|Ill|You|Youre|We|He|She|It|They|This|That|Thats|My|Your|Who|What|How|Let|Dont|Not|Is|Are)$/.test(low)) heads.push(...(silly ? ["Sorry", "Lol", "Bro"] : ["And", "Yet", "For"]));
-      else if (/[a-z]{2}ed$/.test(low) && ws.length > 1) heads.push("Still", "Twice", "Once", "Never", "Almost");
-      else if (ws.length < 4 && !/^(?:A|An|No|Of|To|In|For|From|Before|Beneath|Neither|Between|Still|Old|Both|Beyond)$/.test(low) && !ws.some(w => VERBISH.has(w))) heads.push(...(silly ? ["Lil", "Big", "Sir", "NotThe", "Discount", "Smol"] : ["Old", "Lost", "TheLast", "Lone", "Elder", "Young", "Beloved"]));
-      else if (!/^(?:A|An|No|Still|When)$/.test(low)) heads.push(...(silly ? ["Lol", "Oops", "Then"] : ["When", "Until", "Then"]));
-      if (!spoken && ws.length < 4 && !/^(?:Neither|Still|No|I|Im|Who|What)$|[a-z]{2}ed$/.test(low)) tails.push("Returns", "Reborn", "Again", "Awaits", ...(silly ? ["Pls", "Maybe", "OrNot", "Moment"] : ["Unbound", "Undying"]));
-      const h = heads.sort(() => Math.random() - 0.5), t = tails.sort(() => Math.random() - 0.5);
-      for (let i = 0; i < 2; i++) { if (h[i]) add(low === "The" ? "The" + h[i] + name.slice(3) : h[i] + name); if (t[i] && !/(?:s|ed)$/.test(name) | /^(?:Reborn|Again|Unbound|Undying|Pls|Maybe|OrNot|Moment)$/.test(t[i])) add(name + t[i]); }
+      else if (/[a-z]{2}ed$/.test(low) && /^(?:By|In|To|With|At|For|From|On)$/.test(ws[1])) heads.push("Still", "Twice", "Once", "Never", "Almost");
+      else if (does && !/^(?:A|An|No|Still|When)$/.test(low)) heads.push(...(silly ? ["Lol", "Oops", "Then"] : ["When", "Until", "Then"]));
+      else if (noun && ws.length < 3 || of) heads.push(...(silly ? ["Lil", "Big", "Sir", "NotThe", "Discount", "Smol", "Certified", "Budget", "Mini", "OopsAll"] : ["Old", "Lost", "TheLast", "Lone", "Elder", "Young", "Beloved", "First", "Pale", "Hollow", "Exiled", "TheOther"]).filter(w => w !== low && !(of && /^(?:Sir|Elder|OopsAll|Hollow|Pale)$/.test(w))));
+      if (!spoken && noun && ws.length < 3 && !/(?:ed|ing|ly)$/.test(end)) tails.push("Returns", "Reborn", "Again", "Awaits", "Redux", ...(silly ? ["Pls", "Maybe", "OrNot", "Moment", "Andy", "Enjoyer", "Lite"] : ["Unbound", "Undying", "Ascendant", "Unchained", "Rising"]));
+      const fresh = l => l.sort(() => Math.random() - 0.5).sort((x, y) => added.lastIndexOf(x) - added.lastIndexOf(y)), h = fresh(heads), t = fresh(tails), both = [];      // those not seen for longest
+      for (let i = 0; i < 3; i++) { if (h[i]) both.push([low === "The" ? "The" + h[i] + name.slice(3) : h[i] + name, h[i]]); if (t[i] && !/(?:s|ed)$/.test(name) | /^(?:Reborn|Again|Unbound|Undying|Pls|Maybe|OrNot|Moment|Redux|Ascendant|Unchained|Andy|Enjoyer|Lite)$/.test(t[i])) both.push([name + t[i], t[i]]); }
+      if (Math.random() < 0.5) both.reverse();
+      out.extra = both.filter(([v]) => v.length <= MAX_LEN);
       if (low === "The" && ws.length > 2) add(name.slice(3));
       if (out.length < 3) {      // no room for more: with less
-        for (const [a, b] of [["The", ""], ["My", ""], ["My", "The"], ["My", "Your"], ["Your", "My"], ["The", "My"], ["A", "The"], ["Without", "No"], ["And", ""]]) { const i = ws.lastIndexOf(a); if (i > 0 && i < ws.length - 1) add(ws.map((w, j) => (j === i ? b : w)).join("")); }
-        if (ws.length === 3 && !ws.some(w => VERBISH.has(w) || w.length < 4)) { add(ws[0] + ws[2]); add(ws[1] + ws[2]); }
+        for (const [a, b] of [["The", ""], ["My", ""], ["My", "The"], ["My", "Your"], ["Your", "My"], ["The", "My"], ["A", "The"]]) { const i = ws.lastIndexOf(a); if (!(spoken && !b) && i > 0 && i < ws.length - 1) add(ws.map((w, j) => (j === i ? b : w)).join("")); }
+        if (pieces && ws.length === 3 && !ws.some(w => VERBISH.has(w) || w.length < 4)) { add(ws[0] + ws[2]); add(ws[1] + ws[2]); }
         if (act > 0 && !/^(?:The|A|I|You|We|Who)$/.test(ws[0])) { const y = ws.slice(act + 1).filter(w => !/^(?:My|The|A)$/.test(w)).join(""), x = ws.slice(0, act).join(""); add(x + "And" + y); add(x + "Against" + y); add(y + "Of" + x); }
       }
       return out;
+    }
+    const added = [];      // what went in front or behind lately
+    const DOES = /^(?:Keeps|Wants|Craves|Brings|Sent|Takes|Gives|Goes|Comes|Makes|Says|Saves|Hates|Loves|Stays|Ran|Runs|Broke|Knows|Wins|Eats|Sees|Drops|Hits|Did|Does|Do|Got|Gets|Let|Went|Came|Saw|Said|Found|Killed|Slew|Sang|Ended|Calls|Feeds|Fed|Hunts|Waits|Walks|Sleeps|Weeps|Burns)$/;
+    const SMALL_WORD = /^(?:The|A|An|And|Or|Of|In|On|At|To|For|From|By|With|Without|Against|Before|After|Under|Below|Beneath|Above|Among|Beyond|Between|Neither|Nor|Not|No|My|Your|Our|His|Her|Its|Their|I|Im|You|We|They|He|She|It|This|That|Too|But|So|As|Than|Me|Us|Them|All|If|When|While|Until|Who|What|How|Why|Where|Is|Are|Still|Per|Vs|Only|Just|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten)$/;
+    /* A blend by other blends of the same two: Scamanra, Scarabmanra, Jamanscar. Front pieces get another front. With picks only their own words */
+    function blendsAgain(r, opts) {
+      const ps = (r.parts || []).filter(p => p.word), flatWord = p => p.word.toLowerCase(), the = /^The[A-Z]/.test(r.name) ? "The" : "";
+      if (ps.length !== 2 || ps.some(p => p.source && /^(?:own|quote)$/.test(p.source.cat)) || r.name.slice(the.length).toLowerCase() !== flatWord(ps[0]) + flatWord(ps[1]) || splitCamel(r.name.slice(the.length)).length > 1) return [];
+      const picks = new Set(opts.chips || []), silly = opts.tone !== "epic", taken = r.name.slice(the.length).toLowerCase();
+      const words = p => {
+        const full = cap(p.whole || p.word), e = p.source && byId.get(p.source.id), l = new Set([full]);
+        if (e && e.cat !== "class") { for (const x of phraseOf(e)) l.add(x.w); for (const t of e.tokens) if (!t.loose && !t.meta && e.full.includes(t.w)) l.add(t.w); }
+        if (!(p.source && picks.has(p.source.id))) for (const x of SYN.get(full) || []) l.add(x);
+        return [...l].filter(w => /^[A-Z][a-z]{3,11}$/.test(w) && !mixBad(w) || w === full);
+      };
+      const out = [], put = (w, score) => { if (w && w.toLowerCase() !== taken && w.length >= MIN_LEN && the.length + w.length <= MAX_LEN && !RUDE.test(w) && !blocked(w) && !out.some(x => x[0] === the + w)) out.push([the + w, score + Math.random() * 0.8]); };
+      const [a, b] = ps, B = words(b);
+      if (!a.source) {
+        for (const f of (silly ? FORES.concat(FORES_TODAY) : FORES).filter(f => f !== a.word).sort(() => Math.random() - 0.5).slice(0, 40)) for (const w of B) { const m = blendWords(f, w, true); if (m) put(m.w, m.score + 0.6); else { const j = foreJoin(f, w); if (j && !BAD_JOIN.test((f.slice(-3) + w.slice(0, 3)).toLowerCase())) put(j, 2); } }
+      } else {
+        const A = words(a), swap = [[A, B], [B, A]];
+        for (const [x, y] of swap) for (const u of x) for (const v of y) if (!sameSaid(u, v) && !sameSaid(v, u)) { const m = blendWords(u, v); if (m) put(m.w, m.score); }
+        const full = p => cap(p.whole || p.word), u = full(a), v = full(b);
+        if (wholeOk(u) && wholeOk(v) && u !== v && Math.random() < 0.6) put(u + v, 2.4);      // the two as they are: ScarabJamanra
+      }
+      out.sort((x, y) => y[1] - x[1]);
+      const got = [], ends = new Map();      // not four that begin or end the same
+      for (const [w] of out) { const k = [w.slice(the.length, the.length + 4), w.slice(-4).toLowerCase()]; if (k.some(x => (ends.get(x) || 0) > 1)) continue; k.forEach(x => ends.set(x, (ends.get(x) || 0) + 1)); got.push(w); }
+      return got.slice(0, 5);
+    }
+    // Two words side by side with nothing to swap: GambitDomain, GambitsDomain, DomainOfGambit, or run into one
+    function pairAgain(r, opts, mine) {
+      const ws = splitCamel(r.name), out = [];
+      if (ws.length !== 2 || mine.length || !/^(?:told-fuse|told-mood|mod-head|mix-(?:letter|vowel|company)|remix|clip|proper-head)$/.test(r.template) || !ws.every(w => /^[A-Z][a-z]{3,}$/.test(w) && !SMALL_WORD.test(w) && !VERBISH.has(w) && !DOES.test(w)) || !(r.parts || []).some(p => p.source)) return out;
+      const [a, b] = ws, thing = w => !isAdjective(w) && !/^(?:Un[a-z]{4}|Open$|Lady$|Lord$|Sir$)|(?:ed|ing|ly|less|ful|ous|al|ic)$/.test(w), m = opts.size === "long" ? null : blendWords(a, b), n = opts.size === "long" ? null : blendWords(b, a);
+      if (m) out.push(m.w); else if (n) out.push(n.w);
+      if (thing(a) && thing(b)) { if (!/s$/.test(a)) out.push(ownerForm(a) + b); if (!/s$/.test(b) && !THEMES.NAMES.has(b)) out.push(b + "Of" + a); out.push(b + a); }
+      return out.filter(v => v.length >= MIN_LEN && v.length <= MAX_LEN && !RUDE.test(v) && !blocked(v)).sort(() => Math.random() - 0.5);
     }
     const PASTS = new Set("Knew Woke Taught Outlived Betrayed Became Swallowed Followed Answered Forgot Fed Awoke Dumped Ate Carried Ghosted Taxed Feared Haunts Rules Owes Blames Remembers".split(" "));
     const VERBISH = new Set("Is Are Was Were Has Have Had Will Must Can Cant Wont Isnt Knew Woke Taught Rules Fears Haunts Kneels Remembers Outlived Betrayed Became Swallowed Followed Answered Forgot Fed Awoke Guards Lost Died Owes Dumped Ate Stole Hid Blames Carried Ghosted Taxed Sat Led Awaits Returns Hungers Falls Rises Begets Kept Made Dropped Needs Took Broke Sold Told".split(" "));
@@ -177,14 +223,20 @@
       for (const [v] of left) add(v);
       far.forEach(add); said.forEach(add);
       for (const [v] of loose) add(v);
-      const ways = reshaped(r.name, opts && opts.tone, mine, /^(?:told-voice|told-open|told-state|told-rest|quote|told-line)$/.test(r.template)).filter(good), under = near.filter(v => /_/.test(v));
-      for (const v of ways) if (out.length < 4 && !out.includes(v)) out.push(v);
+      const again = blendsAgain(r, opts || {}).filter(good), ways = reshaped(r.name, opts && opts.tone, mine, /^(?:told-voice|told-open|told-state|told-rest|quote|told-line)$/.test(r.template), /^mix-stack$/.test(r.template));
+      const adds = (ways.extra || []).filter(([v]) => good(v)), put = (l, most) => { for (const v of l) if (out.length < most && good(v) && !out.includes(v)) out.push(v); };
+      if (again.length) out.splice(0, out.length, ...out.filter(v => !again.includes(v)).slice(0, 1));
+      put(again, 3); put(ways, 4); put(pairAgain(r, opts || {}, mine), adds.length ? 3 : 4);
+      const under = near.filter(v => /_/.test(v)), one = v => { const x = adds.find(a => a[0] === v); if (x) { added.push(x[1]); if (added.length > 40) added.shift(); } };
       if (under.length && Math.random() < 0.25) out.length = Math.min(3, out.length);      // now and then the underscores, which the game allows
-      const extra = [...new Set(under.concat(near.filter(v => !/_/.test(v) && !(v.length === r.name.length + 1 && flat(v).startsWith(base)))))].filter(v => !out.includes(v));      // a longer last letter only when nothing else fits
-      if (out.length + extra.length < 4) for (const [v] of short) if (!out.includes(v)) out.push(v);
-      if (out.length + extra.length < 4) extra.push(...tighter(r.name).filter(v => !out.includes(v) && !extra.includes(v) && mine.every(w => v.includes(w))));
+      const lead = adds.slice(0, 1).map(a => a[0]);      // one with a word in front or behind, more only when there is nothing else
+      put(again, lead.length ? 3 : 4);
+      const extra = [...new Set([...(under.length && Math.random() < 0.4 ? under : []), ...lead, ...under, ...again, ...short.map(([v]) => v), ...adds.slice(1).map(a => a[0]), ...near.filter(v => /^The[A-Z]/.test(v) && adds.length && splitCamel(r.name).length < 3 || base.startsWith(flat(v)) && flat(v) !== base)])].filter(v => !out.includes(v) && good(v));
+      // Misspelled only when there is hardly anything else
+      if (out.length + extra.length < 2) extra.push(...[...tighter(r.name), ...near].filter(v => !out.includes(v) && !extra.includes(v) && mine.every(w => v.includes(w))).slice(0, 2 - out.length - extra.length));
       const seen = new Set();      // capitals aside, the game takes a name once
       let all = out.concat(extra);
+      all.slice(0, 4).forEach(one);
       if (opts && opts.size === "short") {      // short ones to try instead as well
         const fits = v => sizeFits({ name: v.replace(/_/g, "") }, opts);
         all = [...new Set([...all, ...left.map(([v]) => v), ...loose.map(([v]) => v), ...ways])]; all = [...all.filter(fits), ...all.filter(v => !fits(v)).sort((a, b) => a.length - b.length)];
