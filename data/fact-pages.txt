@@ -1,0 +1,49 @@
+# Where a fact leads when no page is called just that: a One Hand Sword is a Sword, a Breachstone is Breach's. For the graph and the facts on its pages.
+#   fact | what it says, several with commas | the page
+sort | One Hand Sword, Two Hand Sword, Thrusting Sword | Sword
+sort | One Hand Axe, Two Hand Axe | Axe
+sort | One Hand Mace, Two Hand Mace | Mace
+sort | Rune Dagger | Dagger
+sort | Warstaff | Staff
+sort | Life Flask, Mana Flask, Hybrid Flask, Utility Flask | Flask
+sort | Abyss Jewel | Jewel
+sort | Fishing Rod | Fishing
+sort | Sanctum Relic | Relic
+sort | Map | Atlas
+sort | Watchstone, Map Fragment, Atlas Item, Atlas Currency, Atlas Relic | Atlas
+sort | Heist, Heist Gear, Heist Tool, Heist Target, Heist Brooch, Heist Cloak, Contract, Trinket | Heist
+sort | Synthesis, Memory | Synthesis
+sort | Azurite Mine, Fossil, Resonator | Delve
+sort | Breachstone, Wombgift | Breach
+sort | Incubator | Legion
+sort | Corpse Pack | Necropolis
+sort | Omen | Ritual
+sort | Delirium Orb | Delirium
+sort | Metamorph Sample | Metamorph
+sort | Oil | Blight
+sort | Logbook | Expedition
+sort | Menagerie, Net | Bestiary
+sort | Safehouse | Betrayal
+sort | Tattoo | Trial of the Ancestors
+sort | Reliquary Key | Ancient Reliquary
+sort | Labyrinth Enchant, Labyrinth Item | Labyrinth
+sort | Sanctum Floor | Sanctum
+sort | Essence | Essences
+sort | Tempest | Tempest
+sort | Bloodline | Bloodlines
+tree | Atlas Tree | Atlas
+goes on | Heist Gear | Heist
+goes on | Foci | Focus
+piece | Helmet Skin, Helmet Attachment | Helmet
+piece | Gloves Skin | Gloves
+piece | Armour Skin, Armour Attachment | Body Armour
+piece | Shield Skin | Shield
+piece | Ring Skin | Ring
+piece | Amulet Skin | Amulet
+piece | Belt Skin | Belt
+piece | Flask Skin | Flask
+# What a text calls someone by
+text | Crusader influence, Crusader Item, Crusader Guardian | Baran, the Crusader
+text | Hunter influence, Hunter Item | Al-Hezmin, the Hunter
+text | Redeemer influence, Redeemer Item | Veritania, the Redeemer
+text | Warlord influence, Warlord Item | Drox, the Warlord

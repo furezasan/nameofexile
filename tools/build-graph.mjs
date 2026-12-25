@@ -6,6 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
+import { factPages, factTies, loneTies } from "./fact-ties.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
 import { TIES as FISHING, QUEST_NAME } from "./fishing.mjs";
 import { writings } from "./writings.mjs";
@@ -325,9 +326,8 @@ const USED = 19, PASSIVE = 21, RECIPE = 22, BLOOD_TIE = 23;
 }
 
 // Things with someone's name in theirs: Kulemak's Invitation, Grip of Kulemak
-const NAMED = 18;
+const NAMED = 18, WORD = /^(The )?(Rose|Dawn|Dusk|Decay|Blacksmith|Tyrant|Goddess|Silk|Chaos|Beast|Prisoner|Weaver|Matriarch|Mastermind|Gorgon|Faun|Asphyxia|Harbinger|Tangle|Molten One)$/;      // more often the word than the one who goes by it
 {
-  const WORD = /^(The )?(Rose|Dawn|Dusk|Decay|Blacksmith|Tyrant|Goddess|Silk|Chaos|Beast|Prisoner|Weaver|Matriarch|Mastermind|Gorgon|Faun|Asphyxia|Harbinger|Tangle|Molten One)$/;      // more often the word than the one who goes by it
   const byName = new Map(); for (const n of nodes) if (isPerson(n)) for (const k of [n.name.split(", ")[0], n.short]) if (k && k.length > 2 && !WORD.test(k)) { byName.set(k, who(k) || n); byName.set(k.replace(/^The /, ""), who(k) || n); }
   const near = new Set(links.map(l => [nodes.indexOf(l.a), nodes.indexOf(l.b)].sort((x, y) => x - y).join()));
   for (const e of entries.filter(e => ["unique", "support", "currency", "mechitem", "skill", "notable", "keystone", "monster", "base", "place", "mechanic"].includes(e.cat))) {
@@ -563,6 +563,31 @@ const ABOUT = 28, STAT = 29;
   db.close(); console.log("about", made, missed.size ? "no page for " + [...missed].join(", ") : "");
 }
 
+/* What its facts lead to, for every name; and for those that nothing is joined to, what their own words name (tools/fact-ties.mjs) */
+const FACT = 32, newly = new Set();      // joined to something only here
+{
+  const low = s => s.toLowerCase(), here = (x, g) => x.game === g || x.game === "b", at = new Map(), keep = n => { const k = low(n.name); if (!at.has(k)) at.set(k, []); at.get(k).push(n); }; nodes.forEach(keep);
+  const lists = new Map(); for (const e of entries) if (!e.hidden && e.cat !== "quote") lists.set(low(e.name), [...(lists.get(low(e.name)) || []), e]);
+  const is = (n, cats) => cats.includes(n.cat) || cats.includes(n.was), first = (l, cats) => l.sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat))[0];
+  const get = (name, cats, g) => {
+    const k = low(name), had = first((at.get(k) || []).filter(n => is(n, cats) && here(n, g) && (joined.has(n) || !shares(n))), cats); if (had) return had;
+    const e = first((lists.get(k) || []).filter(e => cats.includes(e.cat) && here(e, g)), cats); if (!e || shares(e)) return null;
+    const same = (at.get(k) || []).find(n => is(n, [e.cat])); if (same) { same.game = "b"; return same; }
+    const n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); call(n.name, n); keep(n); return n;
+  };
+  const id = new Map(), num = n => { if (!id.has(n)) id.set(n, id.size); return id.get(n); }, key = (a, b) => num(a) + "|" + num(b), had = new Set(links.flatMap(l => [key(l.a, l.b), key(l.b, l.a)])), joined = new Set(links.flatMap(l => [l.a, l.b])), tied = (a, b) => had.has(key(a, b));
+  const tie = type => (a, b, ab, ba, g, plain) => { had.add(key(a, b)).add(key(b, a)); for (const n of [a, b]) if (!joined.has(n)) newly.add(n); link(a, b, plain ? KNOWN : type, ab, ba, g); };
+  // Those that share someone's page: Alva Valai is Alva, Light Radius the mechanic is the stat, and The Twilight Order is Twilight Order
+  const ownPage = [...joined], bareOf = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + low(n.name.replace(/^The /, "")), taken = new Set(ownPage.map(bareOf)), called = new Set(ownPage.filter(isPerson).flatMap(n => [n.short, n.also, n.name.split(", ")[0]]).filter(Boolean).map(w => low(w.replace(/^The /, "")))), loose = ["mechanic", "ailment", "mechitem", "socket", "viscera"], titles = new Set([...ownPage, ...entries.filter(e => !e.hidden && ![...loose, "quote", "concept", "meta", "build", "own"].includes(e.cat))].map(n => low(n.name.replace(/^The /, ""))));
+  const shares = e => { const k = low(e.name.replace(/^The /, "")); return STATS.get(e.name) === e.cat || taken.has(bareOf(e)) || (isPerson(e) || e.cat === "monster") && called.has(k) || loose.includes(e.cat) && titles.has(k); };
+  const LONE = ["mechanic", "base", "notable", "support", "suffix", "prefix", "mechitem", "place", "monster", "card", "boss", "currency", "skill", "socket", "keystone", "ailment", "mtx", "unique"];
+  const lone = [...nodes, ...entries.filter(e => !e.hidden)].filter(e => LONE.includes(e.cat) && !joined.has(e) && !(at.get(low(e.name)) || []).some(n => joined.has(n) && is(n, [e.cat])) && !shares(e)), once = new Map(lone.map(e => [e.cat + "|" + low(e.name), { name: e.name, cat: e.cat, game: String(e.game) }]));
+  // What a text can name: people, leagues, places and the like that have a page with something on it
+  const NAMES = ["god", "boss", "league", "faction", "ailment", "stat", "mechanic", "unique", "currency", "skill", "keystone", "term", "place", "mechitem", "class"], named = g => nodes.filter(n => joined.has(n) && here(n, g) && NAMES.includes(n.cat)).sort((a, b) => NAMES.indexOf(b.cat) - NAMES.indexOf(a.cat)).flatMap(n => { const short = n.name.split(", ")[0], bare = short.replace(/^The /, ""); return WORD.test(short) ? [[n.name, n]].filter(([w]) => w !== short) : [[n.name, n], [short, n], ...(bare === short || / /.test(bare) || /^(?:Shaper|Elder|Maven)$/.test(bare) ? [[bare, n]] : [])]; });      // the Decay is someone, decay is not
+  console.log("from a name's own words", loneTies({ lone: [...once.values()], get, tie: tie(ABOUT), tied, named }), "of", once.size);
+  console.log("from facts", factTies({ get, tie: tie(FACT), tied }));
+}
+
 /* The broad ideas (data/broad-ideas.txt): fire, luck, war. Those the lists have as a concept get a page as one, the others are on their ailment's, stat's or mechanic's page.
    An idea named in another's words is close to it, or stands against it; the words with no page of their own are shown as they are */
 const CLOSE = 30, AGAINST = 31, ideaWords = new Map();
@@ -596,7 +621,7 @@ const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divinati
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
 // First the names that are joined to something: those are on the page from the start. Then every other name in our data, so that nothing from the game is missing from the search
-const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].map(n => n.name.toLowerCase()));
+const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].filter(n => !newly.has(n)).map(n => n.name.toLowerCase()));
 const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOOSE = new Set(["mechanic", "ailment", "mechitem", "socket", "expansion", "viscera"]), others = new Map();
 // The memes among the players' own words have a page (data/memes.txt), as they are: no dot, and no ties but what the joke is on
 const memes = (() => { const db = openDb(), l = db.prepare("SELECT DISTINCT name, value FROM fact WHERE kind = 'meta' AND field = 'sort' AND value IN ('Meme', 'Player Habit')").all(), said = db.prepare("SELECT name, value FROM fact WHERE kind = 'meta' AND field = 'said'").all(); db.close(); return new Map(l.map(r => [r.name, { sort: r.value, said: (said.find(x => x.name === r.name) || {}).value }])); })(), noPage = n => OURS_NOT_GAME.has(n.cat) && !(n.cat === "meta" && memes.has(n.name)), pageAs = n => (n.cat === "meta" && memes.get(n.name).sort === "Player Habit" ? { ...n, cat: "habit", was: "meta" } : n);      // Stalling is no joke, but what players do
@@ -620,7 +645,7 @@ const words = shown.filter(n => ideaWords.has(n)).map(n => [at.get(n), ...ideaWo
 const data = { words: words.filter(([i]) => i < first.length), places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
-  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL, ABOUT, STAT, CLOSE, AGAINST]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL, ABOUT, STAT, FACT, CLOSE, AGAINST]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|");
   put(db, "page", shown.map((n, i) => ({ id: i, kind: n.cat, name: n.name, game: n.game, also: n.also || null, listed: i < first.length ? 1 : 0, called: call(n) })));
   // The whole speech each line is from: by the same speaker, or the item's text
@@ -661,7 +686,7 @@ const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
 // Nor does where an item of PoE1 comes from, which the wiki knows for a thousand of them: it ties half the leagues together
 const sources = new Set(links.flatMap((l, i) => (l.source === "wiki" && String(l.game) === "1" ? [data.links[i]] : [])));
-data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|scorns|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== FACT && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|scorns|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -704,7 +729,7 @@ data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !==
     if (rows.length) of[i] = rows.map(([g, f, v]) => [g, f, v.join(" ")].join(",")).join(";");
   });
   const versions = Object.fromEntries(["1", "2"].map(g => [g, Object.fromEntries(placesOf(g, "leagues").map(x => [x.version, x.name]))]));
-  writeFileSync(new URL("graph/facts.js", root), "// Made by tools/build-graph.mjs. Game data (c) Grinding Gear Games\nwindow.NOE_KNOWN = " + JSON.stringify({ fields: SHOWN, versions, values, of }).replace(/</g, "\\u003c").replace(/","/g, "\",\n\"") + ";\n");
+  writeFileSync(new URL("graph/facts.js", root), "// Made by tools/build-graph.mjs. Game data (c) Grinding Gear Games\nwindow.NOE_KNOWN = " + JSON.stringify({ fields: SHOWN, versions, values, pages: Object.fromEntries(factPages()), of }).replace(/</g, "\\u003c").replace(/","/g, "\",\n\"") + ";\n");
   console.log({ pagesWithFacts: Object.keys(of).length, of: shown.length });
 }
 // What players shorten, and what else the search box knows a name by: [where, short forms, old names]
@@ -718,12 +743,14 @@ const calledToo = [];
   console.log({ shortForms: calledToo.filter(x => x[1]).length, oldNames: calledToo.filter(x => x[2]).length, both: calledToo.filter(x => had.has(x[0])).length });
 }
 // Recipes go in short: [game, the oils, "passive:abc;..."]. The page spells them out
-// And so does what a name is about: [the idea, game, which wording, the names, each as how far it is from the one before]
+// And so does what a name is about and what its facts lead to: [the idea, game, which wording, the names, each as how far it is from the one before]
+const SHORT = [ABOUT, STAT, FACT];
 {
-  const m = new Map(); for (const l of data.links) if (l[2] === ABOUT || l[2] === STAT) { const k = [l[1], l[5], l[2] === STAT ? 2 : /atlas/.test(l[3]) ? 1 : 0].join(); if (!m.has(k)) m.set(k, []); m.get(k).push(l[0]); }
+  const m = new Map(), says = new Map(); for (const l of data.links) if (SHORT.includes(l[2])) { const w = JSON.stringify([l[2], l[3], l[4]]); if (!says.has(w)) says.set(w, says.size); const k = [l[1], l[5], says.get(w)].join(); if (!m.has(k)) m.set(k, []); m.get(k).push(l[0]); }
+  data.says = [...says.keys()].map(w => JSON.parse(w));
   data.about = [...m].map(([k, l]) => { let was = 0; return [...k.split(",").map(Number), l.map(i => { const d = i - was; was = i; return d.toString(36); }).join(" ")]; });
 }
-data.links = data.links.filter(l => l[2] !== RECIPE && l[2] !== ABOUT && l[2] !== STAT);
+data.links = data.links.filter(l => l[2] !== RECIPE && !SHORT.includes(l[2]));
 data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), parts = [...new Set(l.flatMap(r => r[1]))]; return [+g, parts.map(o => at.get(o)), l.map(([p, o]) => at.get(p) + ":" + o.map(x => String.fromCharCode(97 + parts.indexOf(x))).join("")).join(";")]; });
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 // The rest: a list of names for each kind and game, in the same order as here

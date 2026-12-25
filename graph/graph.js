@@ -3,9 +3,9 @@
   "use strict";
   const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16, BASE = 17, NAMED = 18, USED = 19, KNOWN = 20, PASSIVE = 21, RECIPE = 22, BLOOD = 23, WROTE = 24, TELLS = 25, GENERAL = 26, WORKS = 27, ABOUT = 28, STAT = 29, CLOSE = 30, AGAINST = 31;
+  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16, BASE = 17, NAMED = 18, USED = 19, KNOWN = 20, PASSIVE = 21, RECIPE = 22, BLOOD = 23, WROTE = 24, TELLS = 25, GENERAL = 26, WORKS = 27, ABOUT = 28, STAT = 29, CLOSE = 30, AGAINST = 31, FACT = 32;
   const GROUPS = [[AGAINST, "What Stands Against It"], [CLOSE, "Close Ideas"], [FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [WROTE, n => (n.kind === "Letter & Journal" ? "Written By" : "Letters And Journals")], [TELLS, n => (n.kind === "Letter & Journal" ? "Who And What It Names" : "Named In Letters And Journals")], [NEXT, "Nearby"], [IN, n => (n.kind === "League" ? "Who And Where" : n.kind === "Mechanic" ? "Where You Find It" : n.kind === "Place" && n.out.some(o => o.type === IN && o.to.kind === "Mechanic") ? "Leagues And Trades" : n.out.some(o => o.type === IN && o.to.kind !== "League") ? "Where Things Come From" : "Leagues")], [BLOOD, n => (n.kind === "Mechanic" ? "Whose Bloodline" : "Bloodline")], [PASSIVE, n => (n.kind === "Passive" ? "Whose Passive It Is" : "Passives")], [RECIPE, n => (n.kind === "Currency" ? "In The Recipe For" : "Anointed With")], [CAME, n => (n.kind === "League" ? "Uniques" : "League")], [AFTER, "Before And After"], [NAMED, n => (n.person ? "Carries The Name" : "Named After")], [BASE, n => (n.kind === "Unique" ? "Base Type" : "Uniques")], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [USED, n => (n.kind === "Currency" ? "What It's For" : n.kind === "Character" ? "Anoints With" : n.kind === "Place" ? (n.out.some(o => o.type === USED && o.to.kind === "Mechanic") ? "Trade" : "Instil Amulets With") : n.kind === "Mechanic" ? "How It Works" : "Made From And Used For")], [WORKS, "Works With"], [ABOUT, n => (n.out.some(o => o.type === ABOUT && o.first) ? "What It Is About" : "What Has To Do With It")], [STAT, n => (n.kind === "Stat" ? "What Changes It" : "Stats It Changes")], [GENERAL, n => (n.kind === "Concept" ? "What Has To Do With It" : "Concepts")], [KNOWN, n => (n.kind === "League" ? "More From This League" : n.kind === "Place" ? "Monsters" : n.kind === "Monster" ? "Where It Lives" : "More Connections")], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 5, 3, 3, 5, 1.6, 6, 1.6, 2, 2.5, 6, 5, 6, 8, 6, 8];      // how far a step takes you: ties between people read best
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 5, 3, 3, 5, 1.6, 6, 1.6, 2, 2.5, 6, 5, 6, 8, 6, 8, 9];      // how far a step takes you: ties between people read best
   // Oils and emotions are kept short, a letter each: which three a passive is anointed with
   for (const [game, parts, rows] of D.recipes) for (const row of rows.split(";")) {
     const [n, l] = row.split(":"), times = ["", "", " twice", " three times"];
@@ -13,10 +13,9 @@
   }
 
   // What a name is about, by the idea: the names one after another, each as how far it is from the last
-  const SAYS = [[ABOUT, "has to do with", "has to do with"], [ABOUT, "is an atlas passive about", "has the atlas passive"], [STAT, "changes", "is changed by"]];
-  for (const [to, game, how, l] of D.about) { let at = 0; for (const d of l.split(" ")) D.links.push([at += parseInt(d, 36), to, ...SAYS[how], game, -1]); }
+  for (const [to, game, how, l] of D.about) { let at = 0; for (const d of l.split(" ")) D.links.push([at += parseInt(d, 36), to, ...D.says[how], game, -1]); }
 
-  const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) { many[l[0]]++; many[l[1]]++; }
+  const slugs = new Map(), many = D.nodes.map(() => 0); for (const l of D.links) if (l[2] !== FACT) { many[l[0]]++; many[l[1]]++; }
   const N = D.nodes.map(([name, cat, game, pick]) => make(name, D.cats[cat], game, pick));
   function make(name, [kind, colour, alive, key], game, pick) {
     const [short, ...rest] = name.split(", ");
@@ -126,13 +125,14 @@
   const SAID = { sort: "Kind", origin: "Comes From", means: "The Story", about: "About", beside: "Goes With", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // The page a fact leads to, if there is one: which sorts of page it may be. The Templar people are not the class, and Temple the map is no kind of land
-  const LEADS = { about: /^(?!Meme|Player Habit)/, beside: /^(Meme|Player Habit)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
+  const LEADS = { about: /^(?!Meme|Player Habit)/, beside: /^(Meme|Player Habit)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/, piece: /^Mechanic$/ }, CALLED = /^(Mechanic|League|Place|Concept|Skill|Class)$/;
   let named = null, hasAll = false; const foundAs = new Map();
   const pagesOf = (f, v, g) => {
     if (!LEADS[f]) return []; const k = f + g + v; if (foundAs.has(k)) return foundAs.get(k);
     if (!named) { named = new Map(); for (const x of N) named.set(x.name, [...(named.get(x.name) || []), x]); }
-    const at = w => (named.get(w) || []).filter(x => LEADS[f].test(x.kind) && (!g || !x.game || x.game === g)).sort((a, b) => (a.kind === "League" ? 0 : 1) - (b.kind === "League" ? 0 : 1)).slice(0, 1);
-    let l = f === "act" ? (g ? [g] : [1, 2]).flatMap(i => at((/^\d/.test(v) ? "Act " : "") + v + ", Path of Exile" + (i === 2 ? " 2" : ""))) : f === "goes on" ? [...at(v), ...at(v.replace(/s$/, ""))].slice(0, 1) : at(v);
+    // A One Hand Sword is on the page of the Sword (data/fact-pages.txt)
+    const other = window.NOE_KNOWN.pages[f + "|" + v], at = w => (named.get(w) || []).filter(x => (other ? CALLED : LEADS[f]).test(x.kind) && (!g || !x.game || x.game === g)).sort((a, b) => (a.kind === "League" ? 0 : 1) - (b.kind === "League" ? 0 : 1)).slice(0, 1);
+    let l = f === "act" ? (g ? [g] : [1, 2]).flatMap(i => at((/^\d/.test(v) ? "Act " : "") + v + ", Path of Exile" + (i === 2 ? " 2" : ""))) : f === "goes on" ? [...at(other || v), ...at(v.replace(/s$/, ""))].slice(0, 1) : at(other || v);
     // The versions go by short: Settlers, Ambush and Invasion
     if (f === "since" && !l.length && v !== "Early Access") l = v.split(" and ").flatMap(w => { const exact = at(w), near = exact.length ? exact : N.filter(x => x.kind === "League" && x.name.split(" ").includes(w)); return near.length === 1 ? near : []; });
     foundAs.set(k, l); return l;
@@ -150,7 +150,7 @@
     }).catch(() => {});
   }
   // And the way back: on a page that facts lead to, everything they lead from. Those already tied to it are above; the versions of an item go without saying
-  const BACK = { about: "Memes", beside: "Goes With", people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
+  const BACK = { about: "Memes", beside: "Goes With", people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", piece: "Cosmetics For It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
   let backs = null;
   function back(n, K) {
     if (me !== n || !$("back")) return;
@@ -158,7 +158,7 @@
       backs = new Map(); const version = K.fields.indexOf("version");
       for (const [i, s] of Object.entries(K.of)) { if (s.split(";").some(r => +r.split(",")[1] === version)) continue; for (const [g, f, l] of known(K, s)) for (const v of l) for (const p of pagesOf(f, f === "since" ? since(K, g, v) : v, g || N[i].game)) { if (p === N[i]) continue; if (!backs.has(p)) backs.set(p, []); backs.get(p).push([f, N[i], g]); } }
     }
-    const tied = new Set(n.out.map(o => o.to)), l = (backs.get(n) || []).filter(([, x, g]) => !tied.has(x) && (!game || (!g || g === game) && (!x.game || x.game === game))), FEW = 12, lists = [];
+    const tied = new Set(n.out.filter(o => o.type !== FACT).map(o => o.to)), l = (backs.get(n) || []).filter(([, x, g]) => !tied.has(x) && (!game || (!g || g === game) && (!x.game || x.game === game))), FEW = 12, lists = [];
     $("back").innerHTML = Object.entries(BACK).map(([f, title]) => {
       const kinds = new Map(); for (const [, x] of l.filter(r => r[0] === f)) { if (f === "since" && l.some(r => r[0] === "league" && r[1] === x)) continue; if (!kinds.has(x.kind)) kinds.set(x.kind, new Set()); kinds.get(x.kind).add(x); } if (!kinds.size) return "";
       const names = l => l.map(x => link(x, x.name, n)).join("&#8288;, ");      // no line starts with a comma
@@ -176,7 +176,7 @@
   // Too many for the picture: some of every sort, the closest first
   function pickFew(list, fit) {
     if (list.length <= fit) return list;
-    const by = GROUPS.map(([t]) => list.filter(o => o.type === t)), out = [];
+    const by = [...GROUPS, [FACT]].map(([t]) => list.filter(o => o.type === t)), out = [];
     for (let i = 0; out.length < fit; i++) for (const g of by) if (g[i] && out.length < fit) out.push(g[i]);
     return list.filter(o => out.includes(o));
   }
