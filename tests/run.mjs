@@ -75,6 +75,7 @@ const TESTS = {
   slang: [1, t => /^ok /.test(t) && /\nok /.test(t) && !/bad/.test(t)],
   speed: [1, null]
 };
+const ALONE = ["loading", "speed"];      // they measure time
 const asked = process.argv.slice(2), twice = asked.includes("--twice"), share = (asked.find(a => /^\d+\/\d+$/.test(a)) || "").split("/").map(Number), want = asked.filter(a => TESTS[a]), jobs = [];
 const unknown = asked.filter(a => !TESTS[a] && a !== "--twice" && !/^\d+\/\d+$/.test(a));
 if (unknown.length) { console.log("No check called " + unknown.join(", ") + ". There are: " + Object.keys(TESTS).join(", ")); process.exit(1); }
@@ -84,7 +85,7 @@ if (share[1]) {      // the biggest first, each to the share with the least to d
   want.push(...(shares[share[0] - 1] || { names: [] }).names);
   if (!want.length) { console.log("No share " + share.join("/")); process.exit(1); }
 }
-for (const [name, [parts, , args]] of Object.entries(TESTS)) if (!want.length || want.includes(name)) for (let i = 0; i < parts; i++) if (name !== "speed") jobs.push({ name, args: args || (parts > 1 ? [String(i)] : []) });
+for (const [name, [parts, , args]] of Object.entries(TESTS)) if (!want.length || want.includes(name)) for (let i = 0; i < parts; i++) if (!ALONE.includes(name)) jobs.push({ name, args: args || (parts > 1 ? [String(i)] : []) });
 const out = {}, failed = new Set();
 const run = job => new Promise(done => {
   const p = spawn(process.execPath, [join(HERE, job.name + ".js"), ...job.args], { env: process.env }), timer = setTimeout(() => { failed.add(job.name + " (took over 4 minutes)"); p.kill(); }, 240000);
@@ -94,7 +95,7 @@ const run = job => new Promise(done => {
 });
 const t0 = Date.now(), queue = jobs.slice();
 await Promise.all(Array.from({ length: Math.max(2, Math.min(17, availableParallelism() - 2)) }, async () => { while (queue.length) await run(queue.shift()); }));
-if (!want.length || want.includes("speed")) await run({ name: "speed", args: [] });      // alone, so the others don't slow it down
+for (const name of ALONE) if (!want.length || want.includes(name)) await run({ name, args: [] });      // alone, so the others don't slow it down
 for (const [name, [, ok]] of Object.entries(TESTS)) {
   if (!out[name]) continue;
   if (ok && !ok(out[name])) { failed.add(name); console.log("FAILED " + name + "\n" + out[name].split("\n").filter(l => /bad|miss|lost:|leak|caught|didn't|Error/i.test(l)).slice(0, 12).map(l => "   " + l.slice(0, 200)).join("\n")); }

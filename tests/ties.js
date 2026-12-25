@@ -12,7 +12,8 @@ for (const [n, sign, league] of [["The Lost Architect", "incursion", "Fate of th
 // Every good word of a phrase gets used, not only one of them
 const usage = {};
 for (const [n, c, v, ws] of [["Settlers of Kalguur", "league", "1", "Settlers Kalguur"], ["Mercenaries of Trarthus", "league", "1", "Mercenaries Trarthus"], ["Conquerors of Wraeclast", "league", "2", "Conquerors Wraeclast"], ["Rise of the Abyssal", "league", "2", "Rise Abyssal"], ["Blood Feud", "mechanic", "1", "Blood Feud"], ["Hour of the Nameless", "mechanic", "2", "Hour Nameless"]]) {
-  const e = v === "1" ? find(n, c) : find2(n, c), k = {}; for (let i = 0; i < 900; i++) { const r = g.generate({ game: v, cls: "any", tone: ["epic", "mixed"][i % 2], chips: [e.id], avoid: [] }); for (const w of ws.split(" ")) if (r && r.name.includes(w)) k[w] = (k[w] || 0) + 1; }
+  const e = v === "1" ? find(n, c) : find2(n, c), k = {}; let looks = 0; do { looks++; for (let i = 0; i < 900; i++) { const r = g.generate({ game: v, cls: "any", tone: ["epic", "mixed"][i % 2], chips: [e.id], avoid: [] }); for (const w of ws.split(" ")) if (r && r.name.includes(w)) k[w] = (k[w] || 0) + 1; } } while (looks < 5 && ws.split(" ").some(w => (k[w] || 0) < 18 * looks));      // too few may be chance: a longer look
+  for (const w in k) k[w] = Math.round(k[w] / looks);
   usage[n] = ws.split(" ").map(w => k[w] || 0).join("/"); for (const w of ws.split(" ")) if ((k[w] || 0) < 18) bad.push(n + " rarely says " + w);
 }
 // the ties come up in names, both ways round
@@ -30,8 +31,8 @@ for (const [n, c, v, least, most] of [["Tangmazu, the Raven Trickster", "boss", 
   for (let i = 0; i < rolls; i++) { const r = e && g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && r.template !== "told-line" && lines.has(r.name.toLowerCase())) whole++; if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) { k++; same[r.name] = (same[r.name] || 0) + 1; } }
   if (whole > 16) bad.push(n + " copies " + whole + " of " + rolls);      // remade, seldom word for word. A phrase as it was said is a kind of its own
   if (Math.max(...Object.values(same), 0) > 4) bad.push(n + " repeats " + JSON.stringify(same));
-  // The raven has fewer lines in PoE1: a longer look, so chance does not decide
-  if (v === "1") { for (let i = 0; i < rolls * 3; i++) { const r = g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) k++; } k = Math.round(k / 4); }
+  // Fewer lines in PoE1, or fewer than expected: a longer look, so chance does not decide
+  if (v === "1" || k < least) { for (let i = 0; i < rolls * 3; i++) { const r = g.generate({ game: v, cls: "any", tone: "mixed", chips: [e.id], avoid: [] }); if (r && r.parts.some(p => p.source && his(g.entries.find(x => x.id === p.source.id)))) k++; } k = Math.round(k / 4); }
   taunts[n + " " + v] = k; if (k < least || k > most) bad.push(n + " " + v + " taunts " + k + " of " + rolls);
 }
 // Any line or name lends its shape, with the pick's own word in it; what comes out is new

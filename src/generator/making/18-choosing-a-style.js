@@ -133,7 +133,7 @@
       goal: { tries: 3, tune: c => fewer(c), make: goalTale },
       quest: { tries: 5, tune: c => (c.e && c.e.cat === "quest" ? 3 : 1), make: questTale },
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
-      flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 4 : 7) : tauntsFor(c.e, c.game).length < 9 ? 4 : 1.6) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
+      flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 5.5 : 11) : tauntsFor(c.e, c.game).length < 9 ? 6 : 2.5) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
       story: { tune: loud, make: c => storyName(c.game, c.recent, c.e) },
       classStory: { tune: loud, make: c => { const e = classEntry(curClass, c.game); return e && storyName(c.game, c.recent, e); } },
       tie: { tune: c => (c.e && !["boss", "god"].includes(c.e.cat) ? 0 : loud(c) * (c.tone === "epic" && !c.e ? 1.5 : 1)), make: c => tieName(c.game, c.recent, c.e) },
