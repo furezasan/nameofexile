@@ -1,0 +1,1067 @@
+# What the names lead to that no fact and no text of their own joined to anything. Each was looked up by hand on 25 Dec 2026, so don't look them up again:
+# in the game's files and lines, both wikis, and the Keywords pages of poedb and poe2db. tools/build-graph.mjs reads this and stops at a name it can't find.
+#   kind game | the names, with ; between them | what they lead to | how that reads | and from the other side | where it says so
+# Without words for how it reads, it is "has to do with" both ways. "kind:" before a page says which of two is meant.
+# The last part has those with nothing to find, and why.
+
+# --- Keywords of PoE2: what their own definition names
+mechanic 2 | Decimating Strike | Opening Blows | | | poe2db
+mechanic 2 | Opening Blows | stat:Life; Decimating Strike | | | poe2db
+mechanic 2 | Damage Types | term:Physical; term:Fire; term:Cold; term:Lightning; term:Chaos | includes | is one of the | poe2db
+mechanic 2 | Ignoring Resistances; Uncapped Resistance; Resisted by Other Value | stat:Resistance | | | poe2db
+mechanic 2 | Overcapped Resistance | Uncapped Resistance; Maximum Resistance | | | poe2db
+mechanic 2 | Non-Damaging Ailments | ailment:Chill; ailment:Freeze; ailment:Shock; ailment:Electrocute | includes | is one of the | poe2db
+mechanic 2 | Lightning Ailments | ailment:Shock; ailment:Electrocute | includes | is one of the | poe2db
+mechanic 2 | Smoke Clouds | ailment:Blind; term:Smoke | | | poe2db
+mechanic 2 | Unaffected; Effect Consumption; Payoff Skills | mechanic:Ailment | | | poe2db
+stat 2 | Deflect | Deflection Rating; Accuracy | | | poe2db
+stat 2 | Deflect Chance; Deflect Effect | Deflect | | | poe2db
+mechanic 2 | Empowered Skills | support:Empower | | | ours
+mechanic 2 | Monster Power | Rare Monsters | | | poe2db
+mechanic 2 | Primed for Pin; Immobilise | support:Pin | | | poe2db
+mechanic 2 | Hit Damage; Damage Contributing to Ailments | Damaging Ailments | | | poe2db
+mechanic 2 | Crushing Blows | Heavy Stun; Primed for Stun | | | poe2db
+mechanic 2 | Dark Whispers | term:Curse | | | poe2db
+mechanic 2 | Energy; Triggered Skills; Triggering Matching Skills | mechanic:Trigger | | | poe2db
+mechanic 2 | Ice Crystals | ailment:Freeze; term:Ice; term:Crystal | | | poe2db
+mechanic 2 | Missing Armour | Pledge of Absolution | is what you need for | asks for | game
+mechanic 2 | Missing Armour | stat:Armour; support:Armour Break | | | poe2db
+mechanic 2 | Remote Skills | mechanic:Totem; mechanic:Trap | includes | is one of the | poe2db
+mechanic 2 | Persistent Skills | stat:Reservation; stat:Spirit | | | poe2db
+mechanic 2 | Area of Effect Skills | stat:Area of Effect | | | poe2db
+mechanic 2 | Duration Skills | Skill Duration | | | poe2db
+mechanic 2 | Detonator Skills | Covered in Oil; Oil Ground | sets off | is set off by | poe2db
+mechanic 2 | Elemental Ground Surfaces | mechanic:Shocked Ground; mechanic:Chilled Ground; mechanic:Ignited Ground | includes | is one of the | poe2db
+mechanic 2 | Feral | Shapeshift | | | poe2db
+mechanic 2 | Martial Weapons | mechanic:Axe; mechanic:Bow; mechanic:Claw; mechanic:Crossbow; mechanic:Dagger; mechanic:Flail; mechanic:Mace; mechanic:Quarterstaff; mechanic:Spear; mechanic:Sword; mechanic:Talisman | includes | is one of the | poe2db
+mechanic 2 | Bladed Weapons | mechanic:Sword; mechanic:Axe; mechanic:Dagger | includes | is one of the | poe2db
+mechanic 2 | Death's Chords | Death's Harp | comes from | brings | game
+mechanic 2 | Life Recharge | stat:Life | | | poe2db
+mechanic 2 | Fear Incarnate; Fear Overwhelming | Horror's Flight | comes from | brings | game
+mechanic 2 | Fear Incarnate | mechanic:Culling Strike | | | poe2db
+mechanic 2 | Checkpoints in Maps; Checkpoint | place:Atlas | | | poe2db
+mechanic 2 | Sustained Skills | stat:Critical Hit | | | poe2db
+mechanic 2 | Low Infernal Flame; High Infernal Flame | class:Infernalist | | | game
+mechanic 2 | Damage Conversion | term:Elemental; Damage Gained as extra X | | | poe2db
+mechanic 2 | Added Skill Use Time | Added Attack Time; stat:Skill Speed | | | poe2db
+mechanic 2 | Added Attack Time; Base Skill Attack Time | stat:Attack Speed | | | poe2db
+mechanic 2 | Covered in Oil; Oil Ground | ailment:Exposure; ailment:Flammability; mechanic:Ignited Ground | | | poe2db
+mechanic 2 | Oil Ground | skill:Oil Barrage; skill:Oil Grenade | is left by | leaves | game
+mechanic 2 | Stat Totals | Adding to Stat Totals; Gaining Stats from other Stats | | | poe2db
+mechanic 2 | Gaining Stats from other Stats | stat:Armour; stat:Evasion | | | poe2db
+mechanic 2 | Redblade Ferocity | unique:Redblade Banner | comes from | brings | game
+mechanic 2 | Overloaded Ammunition | mechanic:Crossbow | | | poe2db
+mechanic 2 | Magic Barrier | Stalwart Ode | comes from | brings | game
+mechanic 2 | Difficulty; Empowerment | mechanic:Map Boss | | | poe2db
+mechanic 2 | Spreading Ailments | Necrotic Poison; mechanic:Ailment | | | poe2db
+mechanic 2 | Weapon Set Passive Skill Points; Weapon Sets | stat:Weapon Swap Speed | | | ours
+mechanic 2 | Weapon Sets | Weapon Set Passive Skill Points; Ready Stance | | | poe2db
+mechanic 2 | Runic Bindings; Unbound Potential | unique:The Unleashed | comes from | brings | game
+mechanic 2 | Unbound Potential | Shapeshift | | | poe2db
+mechanic 2 | Offering Skills | skill:Bone Offering; skill:Pain Offering; mechanic:Minion | | | poe2db
+mechanic 2 | Grenade Skills | term:Grenade; mechanic:Crossbow | | | poe2db
+mechanic 2 | Explosive Rhythm; Explosive Fervour | unique:Redemption | comes from | brings | game
+mechanic 2 | Explosive Rhythm; Explosive Fervour | term:Grenade | | | poe2db
+mechanic 2 | Binding Chains; Overencumbered | mechanic:Slow | | | poe2db
+mechanic 2 | Trial of the Sekhema Keys; Honour Resistance | Trial of the Sekhemas | | | poe2db
+mechanic 2 | Honour Resistance | mechanic:Honour | | | poe2db
+mechanic 2 | Irradiated | place:Atlas | | | poe2db
+mechanic 2 | Eaten Souls | mechanic:Soul Eater | | | poe2db
+mechanic 2 | Tempering in Soulflames | term:Smithing; term:Soul | | | poe2db
+mechanic 2 | Corrupted Items; Corrupted Monsters | mechanic:Corruption | | | poe2db
+mechanic 2 | Corrupted Items | currency:Vaal Orb | is made with | makes | poe2db
+mechanic 2 | Mirrored Items | currency:Mirror of Kalandra | is made with | makes | poe2db
+mechanic 2 | Ascendancy Points | Trial of the Sekhemas; The Trial of Chaos | comes from | brings | wiki
+mechanic 2 | Stage-Gaining Skills | mechanic:Channelling | | | ours
+mechanic 2 | Chaos Surge | skill:Elemental Surge | | | poe2db
+mechanic 2 | Bloodstained; Aggravating any Bleeding | ailment:Bleed | | | poe2db
+mechanic 2 | Hobble | stat:Evasion | lowers | is lowered by | poe2db
+mechanic 2 | Black Venom Impale | term:Impale; Necrotic Poison | | | poe2db
+mechanic 2 | Pre-mitigation Damage | stat:Armour; stat:Resistance; stat:Block | | | poe2db
+mechanic 2 | Spirit-Influenced | mechanic:Azmeri Spirit | | | poe2db
+mechanic 2 | Seeking Shrine; Enlightening Shrine; Greed Shrine | term:Shrines | is one of the | includes | poe2db
+mechanic 2 | Shrine Worship | term:Shrines | | | poe2db
+mechanic 2 | Seeking Shrine; Mounting Greed | stat:Item Rarity | | | poe2db
+mechanic 2 | Enlightening Shrine | stat:Experience | | | poe2db
+mechanic 2 | Greed Shrine | currency:Gold | | | poe2db
+mechanic 2 | Mounting Greed | term:Greed | | | ours
+mechanic 2 | Only Minimum or Maximum Damage; Surpassing Chance | term:Luck | | | ours
+mechanic 2 | Damage Absorption | skill:Sorcery Ward | includes | is one of | poe2db
+mechanic 2 | Everlasting Sacrifice | stat:Energy Shield; stat:Maximum Resistance | | | poe2db
+mechanic 2 | Corrupted Boss | Corrupted Nexus | guards the | is guarded by the | poe2db
+mechanic 2 | Retaliate against all Hits | stat:Thorns | | | poe2db
+mechanic 2 | Delirious Players | league:Delirium | | | poe2db
+mechanic 2 | Immured Fury | mechanic:Corruption | | | poe2db
+mechanic 2 | Additional Projectiles | term:Projectile | | | poe2db
+mechanic 2 | Breaks Armour | support:Armour Break | | | poe2db
+mechanic 2 | Chaos Resistant | stat:Chaos Resistance | | | poe2db
+mechanic 2 | Cold Resistant | stat:Cold Resistance | | | poe2db
+mechanic 2 | Fire Resistant | stat:Fire Resistance | | | poe2db
+mechanic 2 | Lightning Resistant | stat:Lightning Resistance | | | poe2db
+mechanic 2 | Extra Crits | stat:Critical Hit Chance | | | poe2db
+mechanic 2 | Crit Resistant | stat:Critical Damage Bonus | | | poe2db
+mechanic 2 | Conjures Flamewalls; Volatile Crag; Empowering Volatile Crag | term:Fire | | | poe2db
+mechanic 2 | Empowering Volatile Crag | Volatile Crag | is a stronger | has the stronger | poe2db
+mechanic 2 | Empowering Volatile Plants | Volatile Plants | is a stronger | has the stronger | poe2db
+mechanic 2 | Volatile Plants; Volatile Crystals | term:Chaos | | | poe2db
+mechanic 2 | Volatile | Volatile Plants; Volatile Crystals; Volatile Crag | | | poe2db
+mechanic 2 | Heals Allies and Suppresses Foe Recovery | stat:Life Regeneration; stat:Energy Shield | | | poe2db
+mechanic 2 | Increased Life | stat:Maximum Life | | | poe2db
+mechanic 2 | Regenerates Life | stat:Life Regeneration | | | poe2db
+mechanic 2 | Lightning Mirage When Hit; Lightning Mirages When Hit | term:Lightning | | | poe2db
+mechanic 2 | Trail of Lightning | mechanic:Shocked Ground | leaves | is left by | poe2db
+mechanic 2 | Repeating Skills | mechanic:Channelling; mechanic:Trigger | | | poe2db
+mechanic 2 | Guided Tempest Shrine | Guiding Palm of the Mind | comes from | brings | game
+mechanic 2 | Guided Freezing Shrine | Guiding Palm of the Eye | comes from | brings | game
+mechanic 2 | Guided Tempest Shrine; Guided Freezing Shrine | term:Shrines | is one of the | includes | poe2db
+mechanic 2 | Abyssal Wasting | base:Abyssal Signet | comes from | brings | game
+mechanic 2 | Abyssal Wasting; Abyssal Modifiers | league:Abyss | | | poe2db
+mechanic 2 | Equippable Armours | mechanic:Helmet; mechanic:Body Armour; mechanic:Gloves | includes | is one of the | poe2db
+mechanic 2 | Armour Movement Penalties | stat:Movement Speed; stat:Armour | | | poe2db
+mechanic 2 | Spectral Fire | Fairgraves' Curse | comes from | brings | game
+mechanic 2 | Sanctified Items | Omen of Sanctification | is made with | makes | poe2db
+mechanic 2 | Maximum Item Level | stat:Item Level | | | poe2db
+mechanic 2 | Desecrated Modifiers; Unstable Desecration | currency:Preserved Cranium | is made with | makes | poe2db
+mechanic 2 | Gruelling Madness | The Auspex; Sadist's Mercy | comes from | brings | game
+mechanic 2 | Runefather's Boast | Eyes of the Runefather | comes from | brings | game
+mechanic 2 | Thaumaturgical Dynamism | Thaumaturgic Generator | comes from | brings | game
+mechanic 2 | Thaumaturgical Dynamism | stat:Endurance Charge; stat:Frenzy Charge; stat:Power Charge | brings | comes from | poe2db
+mechanic 2 | Riven Armour | skill:High Velocity Rounds | comes from | leaves | game
+mechanic 2 | Broken Stance | skill:Vaulting Impact | comes from | leaves | game
+mechanic 2 | Broken Stance | ailment:Daze | | | poe2db
+mechanic 2 | Molten Fissures | mechanic:Slam; mechanic:Aftershock | | | poe2db
+mechanic 2 | Sands of Time | term:Time; stat:Skill Speed | | | poe2db
+mechanic 2 | Unravelling | term:Chaos; ailment:Freeze; ailment:Ignite; ailment:Shock | | | poe2db
+mechanic 2 | Divinity | stat:Mana; term:Holy | | | poe2db
+mechanic 2 | Umbral Souls | Umbral Well | comes from | brings | game
+mechanic 2 | Default Attack | Martial Weapons | | | poe2db
+mechanic 2 | Adaptation | stat:Elemental Damage | | | poe2db
+mechanic 2 | Plant Skills and Overgrowth | term:Nature | | | ours
+mechanic 2 | Monster Effectiveness | stat:Toughness; stat:Experience | | | poe2db
+mechanic 2 | Bloodwell | Cradle of Blood | comes from | brings | game
+mechanic 2 | Wind Skills | term:Wind | | | poe2db
+mechanic 2 | Bonded Modifiers | Wisdom of the Maji | needs | makes use of | poe2db
+mechanic 2 | Bonded Modifiers | mechanic:Rune; mechanic:Idol | is found on | can have | poe2db
+mechanic 2 | Wildwood Empowerment | unique:Pragmatism | comes from | brings | game
+mechanic 2 | Wildwood Empowerment; Wildwood Empowerment Bonus | mechanic:Charm | | | poe2db
+mechanic 2 | Wildwood Empowerment Bonus | Wildwood Empowerment | | | poe2db
+mechanic 2 | Maximum Quality; Exceptional Item | mechanic:Quality | | | poe2db
+mechanic 2 | Divine Strikes | Pledge of Absolution | comes from | brings | game
+mechanic 2 | Divine Strikes | term:Lightning | | | poe2db
+mechanic 2 | Temple Destabilisation; Restricted Room; Vaal Beacon; Room Upgrades; Temple Currency; Medallion | place:Atziri's Temple | is part of | is where you find | poe2db
+mechanic 2 | Restricted Room | Xipocado, Royal Architect | | | poe2db
+mechanic 2 | Vaal Beacon | Vaal Ruins | is found in | has the | poe2db
+mechanic 2 | Vaal Beacon | mechitem:Energised Crystal | charges | is charged by | poe2db
+mechanic 2 | Medallion | Rondel of Fragility | | | game
+mechanic 2 | Ailment Application | mechanic:Ailment | | | poe2db
+stat 2 | Ailment Magnitude; Magnitude | mechanic:Ailment | | | poe2db
+mechanic 2 | Debuff Magnitude; Debuff Effect | stat:Magnitude | | | ours
+mechanic 2 | Fragmented Mirror | base:Dusk Ring; base:Gloam Ring; base:Penumbra Ring; base:Tenebrous Ring; base:Dusk Amulet; base:Gloam Amulet; base:Penumbra Amulet; base:Tenebrous Amulet | offers the | is offered by the | poe2db
+mechanic 2 | Fracturing Mirror | league:Delirium | | | wiki
+mechanic 2 | Ready Stance | mechanic:Sword; mechanic:Channelling | | | poe2db
+mechanic 2 | Soaring Ground; Embrace of the Wild | Sacred Unity | comes from | brings | game
+mechanic 2 | Soaring Ground | ailment:Onslaught | brings | comes from | poe2db
+mechanic 2 | Embrace of the Wild | term:Bears | | | poe2db
+mechanic 2 | Abandoned City | term:Undead | | | poe2db
+mechanic 2 | Abandoned City; Invaded City; Landmark Area; Precursor Terraformer | place:Atlas | is part of | is where you find | poe2db
+mechanic 2 | Crafted Modifiers | mechanic:Crafting | | | poe2db
+mechanic 2 | Mountain's Teachings | Way of the Mountain | comes from | brings | game
+mechanic 2 | Foretold Proliferation | Rite of the Nameless | is part of the | has the | poe2db
+mechanic 2 | Base Type | Martial Weapons; Equippable Armours; mechanic:Flask | | | poe2db
+mechanic 2 | Mage's Legacy | unique:Mageblood | comes from | brings | game
+mechanic 2 | Legacy of Amethyst; Legacy of Basalt; Legacy of Bismuth; Legacy of Diamond; Legacy of Gold; Legacy of Granite; Legacy of Quicksilver; Legacy of Ruby; Legacy of Sapphire; Legacy of Silver; Legacy of Stibnite; Legacy of Sulphur; Legacy of Topaz | Mage's Legacy | is a | can be the | poe2db
+mechanic 2 | Legacy of Amethyst | stat:Chaos Resistance | raises | is raised by | poe2db
+mechanic 2 | Legacy of Basalt | stat:Armour | raises | is raised by | poe2db
+mechanic 2 | Broken Boss Faces | mechanic:Map Boss | | | poe2db
+mechanic 2 | Ancient Modifiers | Precursor Fortress | is found in the | is where you find | poe2db
+mechanic 2 | Congealed Mist | term:Mist | | | poe2db
+mechanic 2 | Great Beast | Hilda; Hilda's Favour; term:Map Bosses | | | poe2db
+mechanic 2 | Leviathan Scales | unique:The Leviathan | comes from | brings | game
+mechanic 2 | Leviathan Scales | stat:Armour | | | poe2db
+mechanic 2 | Escalating Threats; Pure Emotions; Otherworldly Nemesis | mechanic:Simulacrum | is part of the | has | poe2db
+mechanic 2 | Otherworldly Nemesis | Ailith | is made by | makes the | poe2db
+mechanic 2 | Molten Gold | ailment:Hinder; term:Metal | | | ours
+mechanic 2 | Fire Rune; Cold Rune; Lightning Rune; Tempest Rune; Momentum Rune; Bloodletting Rune; Adaptive Rune; Arcane Rune; Toxic Rune; Electrocuting Rune; Protective Rune; Cyclonic Rune; Prismatic Rune; Gasp Rune; Opulent Rune; Wisdom Rune; Sky Rune; Earth Rune; Bond Rune; Soul Rune; Death Rune; Oath Rune | mechanic:Remnant | can be on a | can have the | poe2db
+mechanic 2 | Bonus Reward | mechanic:Remnant | | | poe2db
+mechanic 2 | Bonus Reward | league:Runes of Aldur | comes from | is where you find | poe2db
+mechanic 2 | Fire Rune; Gasp Rune | term:Fire | | | poe2db
+mechanic 2 | Cold Rune | term:Cold | | | poe2db
+mechanic 2 | Lightning Rune | term:Lightning | | | poe2db
+mechanic 2 | Tempest Rune | ailment:Shock; ailment:Chill | | | poe2db
+mechanic 2 | Momentum Rune | stat:Movement Speed | | | poe2db
+mechanic 2 | Bloodletting Rune | stat:Life Leech; ailment:Corrupted Blood | | | poe2db
+mechanic 2 | Adaptive Rune | mechanic:Adaptation | | | poe2db
+mechanic 2 | Arcane Rune | stat:Energy Shield | | | poe2db
+mechanic 2 | Toxic Rune | ailment:Poison | | | poe2db
+mechanic 2 | Electrocuting Rune | ailment:Electrocute | | | poe2db
+mechanic 2 | Protective Rune | currency:Verisium | | | poe2db
+mechanic 2 | Cyclonic Rune | ailment:Exposure; ailment:Withered | | | poe2db
+mechanic 2 | Prismatic Rune | stat:Elemental Resistance | | | poe2db
+mechanic 2 | Opulent Rune | Rare Monsters | | | poe2db
+mechanic 2 | Wisdom Rune | stat:Experience | | | poe2db
+mechanic 2 | Sky Rune | term:Sky | | | poe2db
+mechanic 2 | Earth Rune | term:Earth | | | poe2db
+mechanic 2 | Soul Rune | term:Soul | | | poe2db
+mechanic 2 | Death Rune | term:Death | | | poe2db
+mechanic 2 | Fragile Regrowth | Dustbloom | comes from | brings | game
+mechanic 2 | Bone Skills | Osteomancy; term:Bone | | | poe2db
+mechanic 2 | Bejewelled | mechanic:Jewel | | | poe2db
+mechanic 2 | Vampirically Boosted | Vial of Tainted Blood | comes from | brings | game
+mechanic 2 | Vampirically Boosted | stat:Leech; term:Vampires | | | poe2db
+mechanic 2 | Lunaris Boosted | base:Moon Dagger; base:Crescent Dagger | comes from | brings | game
+mechanic 2 | Lunaris Boosted | god:Lunaris, Eternal Moon | is named after | gave a name to | ours
+mechanic 2 | Holyflame Boosted | base:Lumen Mace | comes from | brings | game
+mechanic 2 | Holyflame Boosted | mechanic:Consecrated Ground | leaves | is left by | poe2db
+mechanic 2 | Surprised | stat:Critical Hit | | | poe2db
+mechanic 2 | Rain Skills | term:Rain; term:Projectile | | | poe2db
+mechanic 2 | Reckoning | unique:Nebuloch | comes from | brings | game
+mechanic 2 | Packleader | term:Companion; term:Wolves | | | poe2db
+mechanic 2 | Ravenous | Veruso's Ambition | comes from | brings | wiki
+mechanic 2 | Ravenous | stat:Life Leech | | | poe2db
+mechanic 2 | Flame Training | Shared Teachings | comes from | brings | game
+mechanic 2 | Missions; Troop Recruitment; Endgame Missions; Supply Chest | Varric | | | poe2db
+mechanic 2 | Missions; Troop Recruitment; Endgame Missions; Supply Chest; Adjacent; Aligned; Invigorated; Siphoned; Bloodbound Feeder | league:Conquerors of Wraeclast | is part of | is where you find | poe2db
+mechanic 2 | Trarthan Rebellion Technique | keystone:Trarthan Ingenuity; term:Grenade; mechanic:Flask | | | poe2db
+mechanic 2 | Player Hideout | mechanic:Hideout | is a kind of | includes | poe2db
+mechanic 2 | Corrupted Precursor Beacon | Player Hideout | is found in a | has a | poe2db
+mechanic 2 | Sulphite Intoxication | skill:Sulphite Grenade | comes from | brings | game
+mechanic 2 | Satiated | Vampiric Embrace; Sanguine Rite | comes from | brings | game
+mechanic 2 | Haunted | Whispers from the Dark | comes from | brings | game
+mechanic 2 | Haunted | mechanic:Stealth | | | poe2db
+mechanic 2 | Killstreak | Soul Collector | comes from | brings | game
+mechanic 2 | Echoing Skills; Spectral Shade | Spectral Shade; term:Shadows | | | poe2db
+mechanic 2 | Fragments of Precursor Power | place:Citadel | | | poe2db
+mechanic 2 | Aimed Shot | base:Dedalian Crossbow | comes from | brings | game
+mechanic 2 | Danced with Death | keystone:Dance with Death | comes from | brings | poe2db
+mechanic 2 | Bloodbound Feeder | mechanic:Azmeri Spirit; term:Bats | is one of the | includes | poe2db
+mechanic 2 | Dodge Roll | keystone:Bulwark | | | game
+mechanic 2 | Dodge Roll | mechanic:Sprint | | | wiki
+mechanic 2 | Trial of Madness | mechanic:Simulacrum; league:Delirium | | | wiki
+mechanic 2 | Runic Inscription | term:Curse | is left by a | leaves a | wiki
+mechanic 2 | Osteomancy; Virulence; Liturgy; Bewitchment; Adjuration | unique:Pale Sovereign's Demand | comes from | brings | game
+mechanic 2 | Sands of Ruin | term:Desert | | | ours
+mechanic 2 | Death in the Ranges | term:Mountain | | | ours
+mechanic 2 | Forgotten Bounty | term:Wealth | | | ours
+
+# --- Keywords of PoE1
+mechanic 1 | Enshrouded Item | Variant Rarity; league:Legion | | | poedb
+mechanic 1 | Basic Currency; Limited Currency | mechanic:Crafting | | | poedb
+mechanic 1 | Limited Currency | mechanic:Nightmare Map | | | poedb
+mechanic 1 | Abyssal Crystal; Abyssal Consort; Abyssal Souls | league:Abyss | is part of | is where you find | poedb
+mechanic 1 | Spirit Infusion | Unhallowed Rite | comes from | brings | game
+mechanic 1 | Empowered Spells | term:Spell | | | poedb
+mechanic 1 | Golden Lanterns | stat:Item Rarity | | | poedb
+mechanic 1 | Monster Fracturing | Rare Monsters | | | poedb
+mechanic 1 | Direct Flight | term:Projectile | | | poedb
+mechanic 1 | Draugurflame | The Draugur's Lantern | comes from | brings | game
+mechanic 1 | Miraged Area | league:Mirage; faction:Afarud | | | poedb
+mechanic 1 | Deified | term:Map Bosses | | | poedb
+mechanic 1 | Tormented Area; Tormented Embezzler; Tormented Heretic; Tormented Procurator; Tormented Shrines | mechanic:Tormented Spirit | | | poedb
+mechanic 1 | Tormented Spirit | league:Torment | comes from | brought | wiki
+mechanic 1 | Tormented Shrines; Evolving Shrine; Terror Shrines; Gloom Shrine; Acceleration Shrine; Covetous Shrine | term:Shrines | is one of the | includes | poedb
+mechanic 1 | Gloom Shrine; Acceleration Shrine | Screams of the Desiccated | comes from | brings | game
+mechanic 1 | Transfiguration of Body; Transfiguration of Mind; Transfiguration of Soul | Tranquility | | | game
+mechanic 1 | Transfiguration of Body | stat:Maximum Life | | | poedb
+mechanic 1 | Transfiguration of Mind | stat:Maximum Mana | | | poedb
+mechanic 1 | Transfiguration of Mind | unique:Crown of the Inward Eye | | | game
+mechanic 1 | Transfiguration of Soul | stat:Energy Shield | | | poedb
+mechanic 1 | Redeemer's Power; Crusader's Power; Conqueror's Power | Sirus, Awakener of Worlds | | | poedb
+mechanic 1 | Redeemer's Power | Veritania, The Redeemer | | | poedb
+mechanic 1 | Crusader's Power | Baran, The Crusader | | | poedb
+mechanic 1 | Conqueror's Power | term:Conquerors of the Atlas | | | poedb
+mechanic 1 | Corpserot | term:Corpses; stat:Life Regeneration | | | poedb
+mechanic 1 | Faster Ailment Damage; Slower Ailment Damage | stat:Damaging Ailment | | | poedb
+mechanic 1 | Oversoul Rounds | Vaal Oversoul | | | poedb
+mechanic 1 | Empowered Shaped Region | place:Atlas | is part of | is where you find | poedb
+mechanic 1 | Bitterblood; Lamentation | Veil of Flesh | comes from | brings | game
+mechanic 1 | Lamentation | Bitterblood | comes from | brings | poedb
+mechanic 1 | Shared Suffering | Elemental Ailments | | | poedb
+mechanic b | Elemental Ailments | ailment:Ignite; ailment:Chill; ailment:Freeze; ailment:Shock | includes | is one of the | poedb
+mechanic 1 | Elemental Ailments | ailment:Scorch; ailment:Brittle; ailment:Sap | includes | is one of the | poedb
+mechanic 1 | Hallowing Flame | notable:Holy Word | comes from | brings | game
+mechanic 1 | Unnerve | Grattus Signet | comes from | brings | game
+mechanic 1 | Unnerve | stat:Spell Damage | | | wiki
+mechanic 1 | Sacrificial Zeal | Hand of the Fervent | comes from | brings | game
+mechanic 1 | Chaotic Might | Extractor Mentis | comes from | brings | game
+mechanic 1 | Chaotic Might | ailment:Unholy Might | | | wiki
+mechanic 1 | Synthesised Stability | league:Synthesis | | | wiki
+mechanic 1 | Restless Ground; Stalking Ruin; Razor Dance; Choking Miasma; Raging Dead; Blistering Cold | league:Ultimatum; The Trialmaster | is part of | is where you find | wiki
+mechanic 1 | Trials of Chaos | The Trialmaster | | | game
+mechanic 1 | Up the Stakes | The Maven | is a skill of | has the skill | wiki
+mechanic 1 | Up the Stakes | mechanic:Destructive Play | | | wiki
+mechanic 1 | Vaal Skill | place:Vaal; mechanic:Corruption | | | wiki
+mechanic 1 | Voidstone | place:Atlas; expansion:Siege of the Atlas | is part of | has the | wiki
+mechanic 1 | Viscera; Wickerman | league:Covens of Umbra | is part of | is where you find | wiki
+mechanic 1 | Viscera | The Wickerman | is put on | is built with | wiki
+mechanic 1 | Fall of the Ezomytes | Grigor | is told of by | tells of the | game
+mechanic 1 | Fall of the Ezomytes | place:Ezomyte | | | game
+mechanic 1 | Sovereign of Slaughter | boss:Kaom | is a name for | is called the | game
+mechanic 1 | Crowkeeper; Dryad; Deathbringer; Torchbearer; Black Frost; Conjurer; Stormcaller; The Arkhon; The Malignance; The Unraveller; The Collector; The Awakened; The Emissary; The Iridescent; The Fearsome; The Neglectful; The Dreadful | Mora | is spoken of by | speaks of | game
+mechanic 1 | Rotted; Murderous | league:Covens of Umbra | is part of | is where you find | poedb
+mechanic 1 | Allflame Ember | mechitem:Allflame; league:Necropolis | | | wiki
+mechanic 1 | Shotgunning | term:Projectile | | | wiki
+mechanic 1 | Six Link | mechanic:Socket | | | ours
+mechanic 1 | Hostile Territory; One Small Step | place:Atlas | | | wiki
+mechanic 1 | Hostile Territory | currency:Vaal Orb | | | wiki
+
+# --- What both games' players and menus have a word for
+mechanic b | Glass Cannon; Tank | stat:Effective Hit Pool | | | ours
+mechanic b | Clear Speed; Speed Clear | stat:Movement Speed; stat:Area of Effect | | | ours
+mechanic b | Bossing; Boss Rush; Pinnacle | term:Map Bosses | | | ours
+mechanic b | One Shot | stat:Max Hit Taken | | | ours
+mechanic b | Weapon Swap | mechanic:Dual Wielding | | | ours
+mechanic b | Fracture | mechanic:Crafting | | | wiki
+mechanic b | Crafting Bench | mechanic:Crafting; mechanic:Hideout | | | game
+mechanic b | Crafting | term:Smithing | | | ours
+mechanic b | Explicit | mechanic:Crafting | | | wiki
+mechanic b | Vendor; Stash | term:Trade | | | wiki
+mechanic b | Waypoint | term:Exploration | | | ours
+mechanic b | Socket | mechanic:Jewel; mechanic:Rune | | | wiki
+mechanic b | Quality | term:Smithing; currency:Armourer's Scrap | | | game
+mechanic b | Pack Size | place:Atlas | | | wiki
+mechanic b | Crowd Control | mechanic:Slow; ailment:Stun; ailment:Freeze | | | ours
+mechanic b | Kiting | mechanic:Slow; stat:Movement Speed | | | ours
+mechanic b | Aftershock | mechanic:Slam | is made by a | can make an | poe2db
+mechanic b | Overcapped | stat:Maximum Resistance | | | ours
+mechanic b | Cooldown | stat:Cooldown Recovery Rate | | | wiki
+mechanic b | Purity Rebellion | Voll, Emperor of Purity | was led by | led the | game
+mechanic b | Tala Moana | place:Karui | is told of by the | tell of | game
+mechanic b | Mother of Death | god:Hinekora | is a name for | is called the | game
+
+# --- Stats
+stat 1 | Spell Block | stat:Block; stat:Block Chance | | | game
+stat 1 | Action Speed | stat:Movement Speed; stat:Attack Speed; stat:Cast Speed | | | wiki
+stat 1 | Utility Flask | mechanic:Flask | is a kind of | includes the | game
+stat b | Mana Flask | mechanic:Flask | is a kind of | includes the | game
+stat 1 | Omniscience | stat:All Attributes | | | wiki
+stat 1 | Devotion | unique:Militant Faith | comes from | brings | wiki
+stat b | Resistance | stat:Elemental Resistance; stat:Chaos Resistance | includes | is a kind of | wiki
+stat b | Evade Chance; Hit Chance | stat:Evasion; stat:Accuracy | | | wiki
+stat b | Damage Reduction | stat:Armour; stat:Endurance Charge | | | wiki
+stat b | Damage Multiplier; Average Hit; DPS | stat:Attack Damage; stat:Spell Damage | | | ours
+stat b | Rage Effect | stat:Rage | | | game
+stat b | Non-Damaging Ailment | ailment:Chill; ailment:Freeze; ailment:Shock | includes | is one of the | poe2db
+stat b | Degen | stat:Damage over Time | is short for | is called | ours
+stat b | Overcapped | stat:Maximum Resistance | | | ours
+stat b | Effective Hit Pool; Hits Before Death; Max Hit Taken | stat:Maximum Life; stat:Energy Shield | | | ours
+stat b | Item Level | mechanic:Crafting | | | wiki
+ailment 2 | Hypothermia | stat:Cold Resistance | lowers | is lowered by | game
+ailment 2 | Hypothermia | term:Curse | is one of the | includes | game
+
+# --- Whom and what the people of Wraeclast speak of
+mechanic 2 | Winter of the World | Zarka | is told of by | tells of the | game
+mechanic 2 | Winter of the World | term:Winter | | | ours
+mechanic 2 | Doom of the Desert | Zarka; Jamanra, The Great | is told of by | tells of the | game
+mechanic 2 | Doom of the Desert | Testament of Defiance | is named in the | names the | game
+mechanic 2 | Blood Fever | Makoru | | | game
+mechanic 2 | Jingakh | faction:Maraketh | is a word of the | say | game
+mechanic 2 | Kaivana; Rathin | faction:Azmeri | is a word of the | say | game
+mechanic 2 | The Sanguar; The Bloodbound | Laukoto, Warlord of Morukoa; Varric | is spoken of by | speaks of | game
+mechanic 2 | The Sanguar; The Bloodbound | league:Conquerors of Wraeclast | appears in | is where you meet | wiki
+mechanic 2 | The Twilight Order | faction:Twilight Order | is the | is | wiki
+monster 2 | The Blackblooded | Kulemak | are led by | leads | game
+monster 2 | Keepers of the Flame | Ailith | has among them | is one of the | game
+monster 2 | Knights of the Sun | faction:Knights of the Sun | are the | are the | game
+monster 2 | Druids of the Broken Circle | faction:Druids of the Broken Circle | are the | are the | game
+monster 2 | Order of the Chalice | faction:Order of the Chalice | are the | are the | game
+monster 2 | Black Scythe Mercenaries | faction:Black Scythe Mercenaries | are the | are the | game
+monster 2 | Faridun | faction:Faridun | are the | are the | wiki
+monster 1 | The Covenites | faction:The Covenites | are the | are the | game
+boss 1 | Order of the Djinn | faction:Order of the Djinn | is the | is the | wiki
+place b | Maraketh | faction:Maraketh | is the land of the | live in | wiki
+term b | Projectile | stat:Projectile Damage; stat:Projectile Speed | | | game
+term b | Speed | stat:Movement Speed; stat:Attack Speed; stat:Cast Speed; stat:Skill Speed | | | game
+term b | Wealth | term:Greed; term:Trade; currency:Gold | | | ours
+term b | Pain | term:Death; term:Fear | | | ours
+term b | Love | quest:Lost in Love; quest:Love is Dead | | | game
+term b | Knowledge | term:Scholarship; term:Secret | | | ours
+league b | Hardcore | league:Standard | leads after death to | is where you go after dying in | wiki
+league b | Ruthless | mechitem:Uncarved Gemstone | has the | comes from | wiki
+
+# --- Bosses and other people
+boss 1 | Tagg | place:The Viridian Wildwood; league:Affliction | | | game
+boss 1 | Breaker of Oaths | The Warden of Eaves; Primal Huntress | is spoken of by | speaks of the | game
+boss 1 | The Feared | The Maven | is a call of | calls | wiki
+boss 1 | Blightraise; Necribrae | Haku, Warmaster | is fought for | sends you after | wiki
+boss 1 | Mutated Watcher | Tora, the Culler | is hunted for | sends you after the | wiki
+boss 1 | Congealing Blood | league:Bloodlines | comes from | is where you meet | wiki
+boss 1 | Gloomgut | place:The Sewers | lived in | was home to | wiki
+boss 1 | Lora, The Contender | league:Prophecy | appears in | is where you meet | wiki
+boss 1 | Planus, Hollow Soul | Voll, Emperor of Purity | is modelled on | is the model for | wiki
+boss 1 | Planus, Hollow Soul | place:Desert Spring | was the boss of | had the boss | wiki
+boss 1 | Aurelianus | place:The Battlefront | is found in | is where you meet | poedb
+boss 1 | Mortimus the Other One | place:Glacier | is a boss of | has the boss | wiki
+boss 1 | Winterbite | place:Caer Blaidd, Wolfpack's Den | is a boss of | has the boss | wiki
+boss 1 | Winterbite | term:Wolves | | | wiki
+boss 1 | Ipaatiki | place:Forgotten Shrine | waits in the | is where you meet | wiki
+boss 1 | Ipaatiki | place:Vaal; mechanic:Corruption | | | wiki
+boss 2 | Anatolia, the Dawn Artist | place:Gardens of Cecilia | is found in the | is where you meet | wiki
+boss 2 | Anatolia, the Dawn Artist | Dominus, High Templar | painted | was painted by | wiki
+boss 2 | Cassius, the Wounded | place:The Grand Arena | is found in | is where you meet | wiki
+boss 2 | Constance, Disgraced Nun | place:Slums of Theopolis | is found in the | is where you meet | wiki
+boss 2 | Constance, Disgraced Nun | Innocence, God-Emperor of Eternity | speaks of | is spoken of by | game
+boss 2 | Forael, the Soulkeeper; Veron, Eternal Vivisector | place:Abandoned Prison | is found in the | is where you meet | wiki
+boss 2 | Veron, Eternal Vivisector | Vivisector's Log | keeps the | is kept by | wiki
+boss 2 | Gorbek, the Frail; Tek Bor Gug, the Bonemancer | league:Conquerors of Wraeclast | appears in | is where you meet | poe2db
+boss 2 | Og, The Mangler | place:Mastodon Badlands | is found in the | is where you meet | wiki
+boss 2 | Sicarius, Hand of Truth | place:The Procession Hall | is found in | is where you meet | wiki
+boss 2 | Sicarius, Hand of Truth; Vel Anxa, of the Order; Herius, of the Order; Cnaeus, of the Order | faction:Twilight Order | is one of the | has among them | wiki
+boss 2 | Vel Anxa, of the Order; Herius, of the Order; Cnaeus, of the Order | Torvian, Hand of the Saviour | serves under | is served by | wiki
+boss 2 | Xilozoma, the Maw-Beast | place:Chimeral Wetlands | is found in the | is where you meet | poe2db
+boss 2 | The Blood Lord | term:Vampires; league:Conquerors of Wraeclast | | | ours
+boss 2 | Althea, Justiciar of Dawn | league:Conquerors of Wraeclast | is a commander in | has the commander | wiki
+boss 2 | Lailuma | place:Deshar | | | game
+boss 2 | Lailuma | Shambrin | is spoken of by | speaks of | game
+boss 2 | Mimok, the Enslaved | place:Isle of Kin | is found on the | is where you meet | wiki
+boss 2 | Huitzil | place:Atziri's Temple | waits in | is where you meet | wiki
+boss 2 | Huitzil; Jikatzi; Ixlitzi; Xolotl | place:Vaal | is one of the | has | wiki
+boss 2 | Jikatzi | Ixlitzi | speaks to | is spoken to by | game
+boss 2 | Kulka | mechanic:Corruption | calls an art | is called an art by | game
+boss 2 | Kaho | god:Kitava | fights for | is served by | game
+boss 2 | Atazek | Atalui | is the brother of | is the sister of | game
+boss 2 | Petra, Grand Bombardier | Lumerius, the Saviour | answers to | is served by | game
+boss 2 | Jacob, the Town Crier | place:Kingsmarch | cries the news in | hears the news from | game
+boss b | Treasurer | term:Wealth | speaks of | is spoken of by the | game
+boss 2 | The Swordmaster | mechanic:Sword | seeks and sells | is sought by | game
+boss b | Fleabag Finnegan; Man In The Box; Davin, The Boss Head; The Master's Servant | term:Trade | lives by | is the life of | game
+boss b | Razel | term:Time | speaks of | is spoken of by | game
+boss b | Mysterious Voice | term:Void; term:Death | speaks of | is spoken of by the | game
+boss b | Veruso | mechitem:Ankh of Eternity; unique:Veruso's Battering Rams | | | wiki
+
+# --- Monsters
+monster 1 | Tawatawa, Who Devours the Land; Ngoiro, Who Slithers Beneath; Koura, The Iron Claw | term:Fishing | is a hint about | is hinted at by | wiki
+monster 1 | Darktongue Broodwitch; Darktongue Familiar; Darktongue Matron; Darktongue Sire; Darktongue Sister; Dread Crone; Dread Underling; Winged Monstrosity | Doedre, Darksoul | serves | is served by the | poedb
+monster 1 | Baranite Inquisitor; Baranite Sister; Baranite Thaumaturge | Baran, The Crusader | serves | is served by the | wiki
+monster 1 | Arena Master; Arena Champion | Drox, The Warlord | serves | is served by the | wiki
+monster 1 | Redemption Sentry | Veritania, The Redeemer | serves | is served by the | wiki
+monster 1 | Elite Mercenary; Mage Mercenary | Vorici, Silent Brother | was a guard in the missions of | had among the guards of the missions the | wiki
+monster 1 | Blackguard Chaplain; Blackguard Stormmage; Corrupted Blackguard | General Gravicius | is of the guard once led by | led the guard with the | game
+monster 1 | Foreseen Spawn | league:Prophecy | comes from | is where you meet | wiki
+monster 1 | Voidspawn | league:Beyond; league:Bloodlines | | | wiki
+monster 1 | Fungal Shaman | league:Necropolis | comes from | is where you meet | wiki
+monster 1 | Static Eye; Unbound Razormaw | league:Talisman | comes from | is where you meet | wiki
+monster 1 | Martyr's Devoted | mechanic:Tormented Spirit; term:Martyrdom | | | wiki
+monster 1 | Voltaic Guardian | term:Lightning | | | wiki
+monster 1 | Corrupted Experimenter; Corrupted Guard; Corrupted Miscreation; Corrupted Spawn; Corrupted Thug | mechanic:Corruption | | | poedb
+monster 1 | Vaal Advocate; Vaal Fanatic; Vaal Zealot; Vaal Wardog | place:Vaal | is one of the | has among them the | poedb
+monster 1 | Snowcaller | term:Winter | | | ours
+monster 1 | Cannibal's Devoted | term:Hunger | | | ours
+monster 1 | Avian Clot | term:Birds; term:Blood | | | ours
+monster 2 | Blackblood Remnant; Fleshling Gazer | league:Abyss | comes from | is where you meet | poe2db
+monster 2 | Blackblood Remnant | Kulemak | | | game
+monster 2 | Bleating Crusher; Bleating Gladiator | place:The Grand Arena; term:Goats | | | poe2db
+monster 2 | Emal; Tanim | place:Sandswept Marsh | stands guard in the | is guarded by | wiki
+monster 2 | Emal; Tanim | faction:Maraketh | is one of the | has among them | wiki
+monster 2 | Execratus Twilight Thug; Restless Rook; Twilight Spellblade | faction:Twilight Order | is one of the | has among them the | poe2db
+monster 2 | Hallucination; Matron of Pain; The Receptacle | place:Kalguur | | | poe2db
+monster 2 | Locustmaster of Lelag Leng | place:The Spires of Deshar | is found in | is where you meet the | wiki
+monster 2 | Locustmaster of Lelag Leng | term:Insects | | | ours
+monster 2 | Moltenmettle | place:The Khari Crossing | is found at | is where you meet | wiki
+monster 2 | Moltenmettle | mechitem:Molten One's Gift | drops | is dropped by | wiki
+monster 2 | Ylth Eater; Ylth Spewer | mechitem:Verisium Remnant | comes from the | can wake the | wiki
+monster 2 | Cultist | god:Kitava | serves | is served by the | wiki
+monster 2 | Stalking Pustule | term:Corpses; term:Chaos | | | wiki
+monster 2 | Ancestral Guide; Ezomyte Champion; Ezomyte Sharpshooter; Ezomyte Longbowman; Ezomyte Cleaver; Iron Pyromancer; Seraph of Blind Devotion; Cultist Soothsayer; Blood Horde; Blood Army; Bloodbound Axewielder; Bloodbound Officer; Bloodbound Retinue | Varric | can be hired from | hires out the | poe2db
+monster 2 | Ancestral Guide; Ezomyte Champion; Ezomyte Sharpshooter; Ezomyte Longbowman; Ezomyte Cleaver; Iron Pyromancer; Seraph of Blind Devotion; Cultist Soothsayer; Blood Horde; Blood Army; Bloodbound Axewielder; Bloodbound Officer; Bloodbound Retinue | league:Conquerors of Wraeclast | is a troop in | has the troop | poe2db
+monster 2 | Ezomyte Champion; Ezomyte Sharpshooter; Ezomyte Longbowman; Ezomyte Cleaver | place:Ezomyte | is one of the | has among them the | poe2db
+monster 2 | Blood Horde; Blood Army; Bloodbound Axewielder; Bloodbound Officer; Bloodbound Retinue | The Bloodbound | is one of | has among them the | poe2db
+monster 2 | Starmad Caller | term:Star; term:Madness | | | ours
+monster 2 | Rootmaw Sire | term:Treants | | | ours
+
+# --- Places
+place 1 | Ageless Arena; Austere Arena; Hallowed Arena; Ruined Arena; Webbed Arena; Blood Pit; Rugged Pit; Sewage Pit | Vagan, Victory's Herald | was a mission area of | had a mission in the | wiki
+place 1 | Dank Den; Defiled Den; Reeking Den; Rotting Den; Desecrated Lair; Infested Lair; Putrid Lair; Rancid Lair; Ruined Lair; Suffocating Lair | Tora, the Culler | was a mission area of | had a mission in the | wiki
+place 1 | Forgotten Wood | Haku, Warmaster | was a mission area of | had a mission in the | wiki
+place 1 | Gallery of Wisdom; Hallowed Shrine; Sacred Shrine; Solemn Halls; Solitary Chamber | Elreon, Light's Judge | was a mission area of | had a mission in the | wiki
+place 1 | Banquet Hall; Hall of Lords; House of the Others; Omnitect Reactor Plant | place:The Temple of Atzoatl | is a room of | has the room | wiki
+place 1 | House of the Others | league:Breach | | | wiki
+place 1 | Omnitect Reactor Plant | The Vaal Omnitect | feeds | is fed by the | wiki
+place 1 | The Chamber of Greed | term:Greed | | | ours
+place 1 | The Croaking Halls | term:Frogs | | | ours
+place 1 | The Freezing Chamber | base:Avian Slippers | is the only home of | come only from | wiki
+place 1 | The Frozen Cave | term:Ice | | | ours
+place 1 | The Simian Cave | term:Apes | | | ours
+place 1 | Vaal Reliquary | mechitem:Vaal Reliquary Key | is opened by the | opens the | wiki
+place 1 | Vaal Reliquary | place:Vaal | | | wiki
+place 1 | Timeworn Reliquary | mechitem:Timeworn Reliquary Key | is opened by the | opens the | wiki
+place 1 | Voidborn Reliquary | mechitem:Voidborn Reliquary Key | is opened by the | opens the | wiki
+place 1 | Beacon of Corruption | mtx:Archon of Corruption | comes with the | brings the | wiki
+place 1 | Beacon of Corruption | place:Atlas; mechanic:Corruption | | | wiki
+place 1 | Trial of Ordeals | The Trialmaster | is where you fight | is fought in the | wiki
+place 1 | Trial of Ordeals | league:Ultimatum | is part of | is where you find the | wiki
+place 1 | Crucible of Spirit | league:Crucible | | | ours
+place 1 | The Brig | Jun | is spoken of by | speaks of | game
+place 1 | Silenus Bluffs | place:Lioneye's Watch | | | wiki
+place 2 | Mount Kriar | Hilda; Lythara | is the home of | is from | wiki
+place 2 | Desert Rampart; Island Stronghold | The Last Bastion | is a form of | can be the | wiki
+place 2 | Desert Rampart | faction:Maraketh | belongs to the | can hold the | wiki
+place 2 | Island Stronghold | place:Karui | belongs to the | can hold the | wiki
+place 2 | Enigma Chamber | Precursor Fortress | is part of the | has the | wiki
+place 2 | Enigma Chamber | Count Geonor; Doryani | is guarded by a copy of | has a copy in the | wiki
+place 2 | Precursor Fortress | The Burning Monolith | stands before | stands behind the | wiki
+place 2 | Precursor Vault | Precursor Fortress | | | ours
+place 2 | Chamber of Souls; Bronzeworks; Steelflesh Quarters; Commander's Chamber; Thaumaturge's Laboratory; Apex of Oblation; Synthflesh Lab; Spymaster; Ancient Reliquary Vault; Extraction Chamber | place:Atziri's Temple | is a room of | has the room | wiki
+place 2 | Vaal Outskirts; Vaal Factory | place:Vaal | | | ours
+place 2 | The Cradle | place:Cradle of the Nine | | | ours
+place 2 | Bastion | Varric | is spoken of by | speaks of the | game
+place 2 | The Glade | term:Forest | | | ours
+place 2 | The Glade; Refuge | Interlude | is part of the | has | wiki
+place 2 | Lira Vaal | Zarka; Alva | is spoken of by | speaks of | game
+place 2 | Lira Vaal | Orbala; place:Vaal | | | game
+place 2 | Silent Hall | place:Eye of Hinekora | is part of | has the | wiki
+place 2 | Silent Hall | Navali | is the resting place of | rests in the | wiki
+place 2 | Church of the Fractured | Oriana, the Fractured | | | ours
+place 2 | Phaaryl Megaliths | place:The Ezomyte Megaliths | | | ours
+place 2 | The Edge of Nothingness | term:Void | | | ours
+place 2 | Crag; Precipice; Perch | term:Mountain | | | ours
+place 2 | Bloodbowl | place:The Grand Arena; term:Blood | | | ours
+place 2 | Vault of Reverence | term:Faith | | | ours
+place 2 | Qimar | term:Desert | | | ours
+
+# --- Quest items
+mechitem 1 | Sign of Purity | quest:The Ravenous God | is needed for | needs the | wiki
+mechitem 1 | Sign of Purity | place:The Ossuary | lies in | hides the | wiki
+mechitem 1 | Sign of Purity | Innocence, God-Emperor of Eternity | | | wiki
+mechitem 1 | The Dark Ember | god:Sin | is asked for by | asks for | game
+mechitem 1 | Trarthan Powder | place:The Refinery | is found in | is where you find | wiki
+mechitem 1 | Trarthan Powder | General Adus | is guarded by | guards the | wiki
+mechitem 1 | Trarthan Powder | god:Sin | is asked for by | asks for | game
+mechitem 1 | Storm Blade; Bottled Storm | quest:The Storm Blade | is part of | has the | wiki
+mechitem 1 | Storm Blade | place:The Vastiri Desert | lies in | hides the | wiki
+mechitem 1 | Bottled Storm | Petarus and Vanja | is made by | make the | wiki
+mechitem 1 | Bottled Storm | place:The Oasis | opens the way to | is opened by the | wiki
+mechitem 1 | Sekhema Feather | quest:The Ruler of Highgate | is needed for | needs the | wiki
+mechitem 1 | Sekhema Feather | Garukhan, Queen of the Winds | is taken from | drops the | wiki
+mechitem 1 | Wings of Vastiri | quest:The Wings of Vastiri | is needed for | needs the | wiki
+mechitem 1 | Ribbon Spool | quest:The Ribbon Spool | is needed for | needs the | wiki
+mechitem 1 | Ribbon Spool | place:The Battlefront | is found in | is where you find the | wiki
+mechitem 1 | Thaumetic Sulphite; Infernal Talc | quest:Fiery Dust | is needed for | needs the | wiki
+mechitem 1 | Thaumetic Sulphite; Infernal Talc | Lady Dialla | | | wiki
+mechitem 1 | Infernal Talc | place:The Sewers | opens the way in | is opened with | wiki
+mechitem 1 | The Black Crest; The Black Flag | Weylam Roth | | | wiki
+mechitem 1 | The Black Flag | quest:The Brine King | is needed for | needs | wiki
+mechitem 1 | The Black Flag | place:The Beacon | | | wiki
+mechitem 1 | Haliotis Glyph; Ammonite Glyph; Roseus Glyph | quest:Breaking Some Eggs | is needed for | needs the | wiki
+mechitem 1 | Haliotis Glyph; Ammonite Glyph; Roseus Glyph | place:The Mud Flats; term:Rhoas | is found with | has the | wiki
+mechitem 1 | The Apex | Vaal Oversoul | wakes the | is woken by | wiki
+mechitem 1 | The Apex | Alira Darktongue; Kraityn, Scarbearer; Oak, Skullbreaker | is made from the amulets of | has an amulet that makes | wiki
+mechitem 1 | The Apex | Eramir | is given by | can give you | wiki
+mechitem 1 | Golden Hand | quest:Through Sacred Ground | is needed for | needs the | wiki
+mechitem 1 | Golden Hand | Archbishop Geofri the Abashed | is guarded by | guards the | wiki
+mechitem 1 | Tower Key | quest:Piety's Pets | is part of | has the | wiki
+mechitem 1 | Tower Key | place:The Sceptre of God | opens | is opened by the | wiki
+mechitem 1 | Tower Key | Piety, the Abomination | is taken from | drops the | wiki
+mechitem 1 | Sewer Keys | Clarissa | is given by | gives you the | wiki
+mechitem 1 | Sewer Keys | quest:Lost in Love | comes from | gives you the | wiki
+mechitem 1 | Sewer Keys | place:The Sewers | opens | is opened by the | wiki
+mechitem 1 | Bust of Marceus Lioneye | quest:Victario's Secrets | is needed for | needs the | wiki
+mechitem 1 | Bust of Marceus Lioneye | Victario | was stolen by | stole the | wiki
+mechitem 1 | Golden Page | quest:A Fixture of Fate | is needed for | needs the | wiki
+mechitem 1 | Golden Page | place:The Archives | is found in | is where you find the | wiki
+mechitem 1 | Golden Page | Siosa | is asked for by | asks for the | wiki
+mechitem 1 | Decanter Spiritus | quest:A Swig of Hope | is needed for | needs the | wiki
+mechitem 1 | Decanter Spiritus | place:The Marketplace | is found in | is where you find the | wiki
+mechitem 1 | Decanter Spiritus | Captain Fairgraves | is asked for by | asks for the | wiki
+mechitem 1 | Thaumetic Emblem | quest:The Way Forward | is needed for | needs the | wiki
+mechitem 1 | Thaumetic Emblem | boss:Captain Arteri | is taken from | drops the | wiki
+mechitem 1 | The Eye of Fury | quest:The King of Fury | is needed for | needs | wiki
+mechitem 1 | The Eye of Fury | boss:Kaom | is taken from | drops | wiki
+mechitem 1 | The Eye of Desire | quest:The King of Desire | is needed for | needs | wiki
+mechitem 1 | The Eye of Desire | place:The Grand Arena | is found in | is where you find | wiki
+mechitem 1 | Miasmeter | quest:In Service to Science | is needed for | needs the | wiki
+mechitem 1 | Miasmeter | Vilenta | is asked for by | asks for the | wiki
+mechitem 1 | Miasmeter | place:The Control Blocks | is found in | is where you find the | wiki
+mechitem 1 | Eyes of Zeal | quest:Death to Purity | is needed for | needs the | wiki
+mechitem 1 | Eyes of Zeal | place:The Templar Courts | opens | is opened by the | wiki
+mechitem 1 | Eye of Conquest | quest:The Father of War | is needed for | needs the | wiki
+mechitem 1 | Obsidian Key; Black Venom | quest:Web of Secrets | is part of | has the | wiki
+mechitem 1 | Obsidian Key | place:The Den | opens the way to | is opened by the | wiki
+mechitem 1 | Black Venom | Silk | is asked for by | asks for the | wiki
+mechitem 1 | Black Venom | Maligaro, the Artist | is taken from | drops the | wiki
+mechitem 1 | Silver Locket | quest:The Silver Locket | is needed for | needs the | wiki
+mechitem 1 | Silver Locket | Weylam Roth | belongs to | lost the | wiki
+mechitem 1 | Silver Locket | place:The Broken Bridge | is found on | is where you find the | wiki
+mechitem 1 | Firefly | quest:Lighting the Way | is needed for | needs the | wiki
+mechitem 1 | Ankh of Eternity | quest:Love is Dead | is needed for | needs the | wiki
+mechitem 1 | Ankh of Eternity | Clarissa; Tolman | | | wiki
+mechitem 1 | Ankh of Eternity | place:The Quay | is found on | is where you find the | wiki
+mechitem 1 | Calendar of Fortune | quest:Fastis Fortuna | is needed for | needs the | wiki
+mechitem 1 | Calendar of Fortune | Boulderback | is taken from | drops the | wiki
+mechitem 1 | Calendar of Fortune | Petarus and Vanja | is asked for by | ask for the | wiki
+mechitem 1 | The Teardrop | quest:Map to Tsoatha | is needed for | needs | wiki
+mechitem 1 | The Teardrop | Lilly Roth | is asked for by | asks for | game
+mechitem 1 | Key of Devotion | place:The Reliquary | opens the vault in | has a vault for the | wiki
+mechitem 1 | Vault Key | place:Vaal Reliquary; place:Timeworn Reliquary; place:Voidborn Reliquary | opens | is opened by a | wiki
+mechitem 1 | Poisoned Lockpick; Census Records; Blackguard Personnel Files; Fumarole Tar; The Thought Extractor; Viridi's Finger; Fleet Orders | league:Heist | is stolen in | is where you steal the | wiki
+mechitem 1 | Fumarole Tar | Vinderi | is stolen for | has you steal | wiki
+mechitem 1 | The Thought Extractor; Viridi's Finger | Niles | is stolen for | has you steal | wiki
+mechitem 1 | Fleet Orders | Faustus | is stolen for | has you steal the | game
+mechitem 1 | Viridi's Finger | unique:Viridi's Veil | | | wiki
+mechitem 1 | Sulphur Purifier | Vesper | is brought to | asks for the | wiki
+mechitem 1 | Sulphur Purifier | place:The Sovereign; currency:Dead Man's Sulphur | | | wiki
+mechitem 1 | The Blood Idol | term:Blood | | | ours
+mechitem 2 | Energised Crystal | place:Atziri's Temple | opens the way to | is opened with the | wiki
+mechitem 2 | Dead Man's Chest | place:Kedge Bay | is found in | is where you find the | wiki
+mechitem 2 | Venom Draught | term:Venom | | | wiki
+mechitem 2 | Bloodmarks | mechitem:Bloodvial of Eldra; mechitem:Bloodvial of Rithva; mechitem:Bloodvial of Sevira | is changed by the | changes | wiki
+mechitem 2 | Djinn Barya | Trial of the Sekhemas | opens the | is opened by the | wiki
+mechitem 2 | Molten One's Gift | The Khari Crossing | is found at | is where you find the | wiki
+mechitem 2 | Molten One's Gift | stat:Maximum Life | raises | is raised by the | game
+mechitem 2 | Bust of Speratus; Bust of Gallio | place:Estate of the High Templar | is found in the | is where you find the | wiki
+mechitem 2 | Bust of Speratus; Bust of Gallio | Siro, the Tortured Beast | opens the way to | is reached with the | wiki
+
+# --- Currency, scarabs and the like
+mechitem 1 | Blackfire; Bonfire | term:Fire | | | ours
+mechitem 1 | Boiling Blood | term:Blood | | | wiki
+mechitem 1 | Allflame Ember of Breachlords | league:Breach | | | wiki
+mechitem 1 | Allflame Ember of Kalguurans | place:Kalguur | | | wiki
+mechitem 1 | Allflame Ember of the Vaal | place:Vaal | | | wiki
+mechitem 1 | Allflame Ember of Breachlords; Allflame Ember of Kalguurans; Allflame Ember of the Vaal | league:Necropolis | comes from | is where you find the | wiki
+mechitem 1 | Augmentation Implant; Exalted Implant; Regal Implant; Unstable Implant | league:Keepers of the Flame | comes from | is where you find the | wiki
+mechitem 1 | Augmentation Implant; Exalted Implant; Regal Implant; Unstable Implant | base:Battering Uulgraft | is used on a graft such as the | is worked with the | game
+mechitem 1 | Unstable Implant | mechanic:Corruption | | | game
+mechitem 1 | Awakened Sextant; Elevated Sextant; Prime Sextant; Simple Sextant | mechanic:Voidstone | is used on a | is worked with the | game
+mechitem 1 | Eldritch Ember | The Searing Exarch | gives an item a mod of | gives the mods of an | wiki
+mechitem 1 | Horned Scarab of Preservation; Horned Scarab of Tradition; Influencing Scarab of Hordes; Scarab of Evolution; Scarab of Monstrous Lineage; Scarab of Radiant Storms; Scarab of Stability; Scarab of Wisps; Scarab of the Dextral; Scarab of the Sinistral; Titanic Scarab of Legend; Reliquary Scarab; Veiled Scarab | place:Atlas | is used in the maps of the | is where you use the | game
+mechitem 1 | Scarab of Wisps | league:Affliction | | | game
+mechitem 1 | Scarab of Radiant Storms | league:Tempest | | | game
+mechitem 1 | Veiled Scarab | league:Betrayal | | | ours
+mechitem 1 | Journey Tattoo of Makanui | card:The Journey | can come from | can bring the | wiki
+mechitem 1 | Journey Tattoo of Makanui | league:Ancestor | comes from | is where you find the | wiki
+socket 1 | Honoured Tattoo of the Makanga; Honoured Tattoo of the Oak; Honoured Tattoo of the Pa; Honoured Tattoo of the Tuatara | league:Ancestor; place:Karui | comes from | has the | wiki
+socket 1 | Honoured Tattoo of the Makanga | stat:Maximum Resistance | raises | is raised by the | game
+socket 1 | Honoured Tattoo of the Oak | stat:Maximum Life | raises | is raised by the | game
+socket 1 | Honoured Tattoo of the Pa | support:Fortify | | | game
+socket 1 | Honoured Tattoo of the Tuatara | stat:All Attributes | raises | is raised by the | game
+mechitem 1 | Orb of Binding | mechanic:Socket; mechanic:Crafting | | | game
+mechitem 1 | Prime Regrading Lens; Secondary Regrading Lens | mechanic:Quality; term:Gemcutting | changes the | is changed by the | game
+mechitem 1 | Prime Regrading Lens; Secondary Regrading Lens | league:Heist | comes from | is where you find the | wiki
+mechitem 1 | Red Packet | term:Luck | | | ours
+mechitem 1 | Uncarved Gemstone | Siosa | is traded to | takes the | wiki
+currency 1 | Awakener's Orb | Sirus, Awakener of Worlds | is dropped by | drops the | wiki
+currency 1 | Blessed Orb; Sacred Orb | mechanic:Crafting | is used for | has the | game
+currency 1 | Sacred Orb | stat:Global Defences | | | game
+currency 1 | Enkindling Orb; Instilling Orb | stat:Utility Flask | is used on a | is worked with the | game
+currency 1 | Orb of Intention; Orb of Unravelling | term:Atlas Memories | | | game
+currency 1 | Portal Scroll | skill:Portal | opens a | is opened by the | game
+currency 1 | Scroll Fragment | currency:Scroll of Wisdom | makes up a | is made of | wiki
+currency 2 | Coalesced Essence | unique:Echo of Kalandra | | | wiki
+currency 2 | Gold | term:Wealth; term:Trade | | | game
+currency b | Armourer's Scrap | mechanic:Quality; stat:Armour | | | game
+
+# --- Divination cards: what they give, and what they are called after
+card 1 | Arrogance of the Vaal | place:Vaal; mechanic:Corruption | | | game
+card 1 | The Hook; Desecrated Virtue; Dialla's Subjugation; Volatile Power | mechanic:Corruption | gives something changed by | is behind the prize of | game
+card 1 | Dialla's Subjugation | Lady Dialla | is named after | gave a name to | game
+card 1 | Volatile Power | place:Vaal | | | game
+card 1 | Desecrated Virtue; Dying Anguish; Home; The Fox; The Hook; The Miracle; Dialla's Subjugation; Volatile Power | term:Gemcutting | gives a gem, so it has to do with | has to do with the gem from | game
+card 1 | Costly Curio; Further Invention; The Aspirant; The Awakened | term:Conquerors of the Atlas | gives an item with the influence of the | have their influence on the prize of | game
+card 1 | Harmony of Souls; The Cacophony; Three Voices | league:Essence | gives something of | is what you get from | game
+card 1 | Matryoshka | league:Legion | | | game
+card 1 | Jack in the Box; The Cache; The Wretched; The Lover; Struck by Lightning; One Last Score; Buried Treasure | term:Wealth | | | ours
+card 1 | The Wretched | mechanic:Belt | gives a | can come from | game
+card 1 | The Lover | term:Love; Merveil, the Siren | | | ours
+card 1 | Struck by Lightning | term:Lightning | | | game
+card 1 | Merciless Armament; The Tyrant | stat:Physical Damage | gives a weapon with | is on the weapon from | game
+card 1 | The Road to Power; The Web | mechanic:Crafting | | | game
+card 1 | The Road to Power | stat:Spell Damage | gives a weapon with | is on the weapon from | game
+card 1 | The Inoculated | mechanic:Body Armour | gives a | can come from | game
+card 1 | The Sigil | mechanic:Amulet; stat:Energy Shield | | | game
+card 1 | The Web | term:Spiders | | | ours
+card 1 | One Last Score | league:Heist | gives something of | is what you get from | game
+card 1 | Runic Luck | league:Expedition | gives something of | is what you get from | game
+card 1 | Runic Luck | currency:Astragali; currency:Exotic Coinage | can give | can come from | game
+card 1 | Temperance | league:Sanctum | gives something of | is what you get from | game
+card 1 | The Calling | league:Beyond | gives something of | is what you get from | game
+card 1 | The Messenger | league:Harbinger | gives something of | is what you get from | game
+card 1 | The Forward Gaze | league:Heist | gives something of | is what you get from | game
+card 1 | The Journalist | league:Betrayal | gives something of | is what you get from | game
+card 1 | The Journey | league:Ancestor | gives something of | is what you get from | game
+card 1 | The Tinkerer's Table | league:Delve | gives something of | is what you get from | game
+card 1 | The Tireless Extractor | league:Blight | gives something of | is what you get from | game
+card 1 | The Everlasting; The Side Quest | Zana, the Originator | | | game
+card 1 | The Side Quest | mechitem:Echo of Loneliness; mechitem:Echo of Reverence; mechitem:Echo of Trauma | can give | can come from | game
+card 1 | The Forbidden Fruit; Last Hope | term:Map Bosses | gives a way to the | are reached with the prize of | game
+card 1 | Time-Lost Relic | term:Time | | | ours
+card 1 | The Void; The Emptiness | term:Void | | | ours
+card 1 | The Void | term:Divination Cards | | | wiki
+card 1 | Magnum Opus | term:Alchemy | | | ours
+card 1 | Broken Promises | term:Treachery | | | ours
+card 1 | Cameria's Cut | Cameria the Coldblooded | is named after | gave a name to | ours
+card 1 | More is Never Enough | term:Greed | | | ours
+card 1 | Parasitic Passengers | term:Worms | | | ours
+card 1 | Soul Quenched | term:Soul | | | ours
+card 1 | The Bargain; The Deal | term:Trade | | | ours
+card 1 | The Card Sharp; The Cheater | term:Gambling | | | ours
+card 1 | The Obscured; The Puzzle | term:Secret | | | ours
+card 1 | The Rabbit's Foot | term:Luck | | | ours
+card 1 | The Sustenance | term:Hunger | | | ours
+card 1 | The Landing | term:Sailing | | | ours
+card 1 | The Valley of Steel Boxes | mechanic:Strongbox | | | ours
+
+# --- Gems, passives and bases
+support 1 | Penance | term:Impale | | | game
+support 1 | Constriction; Encumbrance; Lethargy | mechanic:Slow | | | ours
+support 1 | Destitution; Poverty; Taxation | term:Wealth | | | ours
+support 1 | Diminishment; Disempower; Impotence; Mediocrity | support:Empower | | | ours
+support 1 | Nullification | term:Magic | | | ours
+support 2 | Arms Length | support:Knockback | | | game
+support 2 | Branching Fissures I; Branching Fissures II | Molten Fissures; mechanic:Slam | | | game
+support 2 | Dauntless | stat:Critical Hit | | | ours
+support 2 | Excise | stat:Critical Hit Chance | raises | is raised by | game
+support 2 | Execrate | mechanic:Ailment | | | game
+support 2 | Lasting Ground | mechanic:Shocked Ground; mechanic:Chilled Ground; mechanic:Ignited Ground | makes longer | is made longer by | game
+support 2 | Lockdown | support:Pin | | | game
+support 2 | Premeditation | Empowered Skills | | | game
+support 2 | Soulbreaker | term:Soul | | | ours
+notable 1 | Aggressive Defence | support:Fortify | | | game
+notable 1 | Arcane Heroism | support:Arcane Surge | | | game
+notable 1 | Brutal Infamy | stat:Melee Damage | | | game
+notable 1 | Damage Over Time Mastery | stat:Damage over Time | | | game
+notable 1 | Duration Mastery | stat:Skill Duration | | | game
+notable 1 | Follow-Through | stat:Projectile Damage | raises | is raised by | game
+notable 1 | Ephemeral Bolts | stat:Projectile Speed | raises | is raised by | wiki
+notable 1 | From Below | league:Abyss | | | game
+notable 1 | Future Anguish; Future Regret | skill:Herald of Ash | | | wiki
+notable 1 | Future Fear | skill:Herald of Ice | | | wiki
+notable 1 | Future Guilt | skill:Herald of Purity | | | wiki
+notable 1 | Future Nostalgia | skill:Herald of Agony | | | wiki
+notable 1 | Future Anguish; Future Fear; Future Guilt; Future Nostalgia; Future Regret | event:Herald | is a passive of | has the passive | wiki
+notable 1 | Heads; Tails | event:Gambler | is a passive of | has the passive | wiki
+notable 1 | Heads | unique:Saffell's Frame | works with | works with | wiki
+notable 1 | Heads; Tails | term:Luck | | | wiki
+notable 1 | Mycelial Growth | term:Nature | | | ours
+notable 1 | Retaliation Mastery | notable:Retaliation | | | game
+notable 1 | Sanguine Bargain | stat:Attack Damage; term:Blood | | | wiki
+notable 1 | Spiteful Allies | unique:Reclaimed Malevolence | comes from | brings | wiki
+notable 1 | Spiteful Allies | term:Impale; mechanic:Minion | | | wiki
+notable 1 | Seal Mender | support:Unleash | | | game
+notable 1 | Unleashed Potential | class:Scion | is a passive of | has the passive | wiki
+notable 1 | Unleashed Potential | unique:Forbidden Flesh; unique:Forbidden Flame | can come from | can bring | wiki
+notable 2 | Unravelling | mechanic:Unravelling | brings | comes from | game
+notable 2 | Exposed Wounds | support:Armour Break; mechanic:Ailment | | | game
+notable 2 | Vile Wounds | mechanic:Ailment | | | game
+notable 2 | Point Blank | stat:Projectile Damage | raises | is raised by | game
+notable 2 | Rattling Ball; Spiked Whip | mechanic:Flail | | | game
+notable 2 | The Cunning Fox | mechanic:Quality | raises | is raised by | wiki
+keystone 1 | Arsenal of Vengeance | notable:Retaliation | | | game
+keystone 1 | Mortal Conviction | mechanic:Aura | | | wiki
+keystone 1 | Pitfighter | stat:Fishing Line Strength | raises | is raised by | game
+keystone 1 | Vaal Carnage; Vaal Dominion | place:Vaal | | | ours
+keystone 2 | Heartstopper | stat:Damage over Time; stat:Damage Taken | lowers | is lowered by | game
+keystone 2 | Wildsurge Incantation | term:Storm | | | game
+skill 1 | Dark Pact | term:Chaos; term:Skeletons | | | wiki
+skill 1 | Goreblossom | unique:Corpse Rose | comes from | brings | wiki
+skill 1 | Ancestral Protector | mechanic:Totem | is one of the | includes | wiki
+skill 2 | Flail Strike; Bolstered Bulwark | mechanic:Flail | | | game
+skill 2 | Galvanic Shards | Galvanic Rounds; Shockburst Shards | | | wiki
+skill 2 | Shockburst Rounds | Shockburst Shards; mechanic:Crossbow | | | wiki
+skill 2 | Rapid Reposition | stat:Movement Speed | | | ours
+base 1 | Sanctified Relic | mechanic:Relic; league:Sanctum | is part of | has the | game
+base 1 | Corvine Charm; Lupine Charm; Ursine Charm | league:Affliction | comes from | is where you find the | wiki
+base 1 | Corvine Charm | term:Birds | | | ours
+base 1 | Lupine Charm | term:Wolves | | | ours
+base 1 | Ursine Charm | term:Bears | | | ours
+base 1 | Spiking Uulgraft | Uul-Netol, Unburdened Flesh | is named after | gave a name to the | ours
+base 1 | Stoking Xophgraft | Xoph, Dark Embers | is named after | gave a name to the | ours
+base 1 | Spiking Uulgraft; Stoking Xophgraft | league:Keepers of the Flame | comes from | is where you find the | wiki
+base 2 | Calm Leg; Caster Arm; Combat Arm; Commanding Arm; Decrepifying Arm; Deflective Arm; Evasive Leg; Guarding Arm; Restorative Leg; Sprinters Leg; Sturdy Leg; Surefooted Leg | place:Atziri's Temple; place:Vaal | comes from | has the | wiki
+base 2 | Golden Greaves | term:Metal | | | ours
+base b | Energy Blade One Handed; Energy Blade Two Handed | skill:Energy Blade | comes from | makes the | wiki
+
+# --- Mods: the class, the league or the word they are called after
+prefix 1 | Ascendant's | class:Ascendant | is named after the | gave a name to | ours
+prefix 1 | Assassin's | class:Assassin | is named after the | gave a name to | ours
+prefix 1 | Berserker's | class:Berserker | is named after the | gave a name to | ours
+prefix 1 | Deadeye's | class:Deadeye | is named after the | gave a name to | ours
+prefix 1 | Elementalist's | class:Elementalist | is named after the | gave a name to | ours
+prefix 1 | Hierophant's | class:Hierophant | is named after the | gave a name to | ours
+prefix 1 | Juggernaut's | class:Juggernaut | is named after the | gave a name to | ours
+prefix 1 | Pathfinder's | class:Pathfinder | is named after the | gave a name to | ours
+prefix 1 | Raider's | class:Ranger | was named after a class of the | had a class behind the name | ours
+prefix 1 | Slayer's | class:Slayer | is named after the | gave a name to | ours
+suffix 1 | of the Chieftain | class:Chieftain | is named after the | gave a name to | ours
+suffix 1 | of the Elementalist | class:Elementalist | is named after the | gave a name to | ours
+suffix 1 | of the Hierophant | class:Hierophant | is named after the | gave a name to | ours
+suffix 1 | of the Juggernaut | class:Juggernaut | is named after the | gave a name to | ours
+suffix 1 | of the Occultist | class:Occultist | is named after the | gave a name to | ours
+suffix 1 | of the Pathfinder | class:Pathfinder | is named after the | gave a name to | ours
+suffix 1 | of the Saboteur | class:Saboteur | is named after the | gave a name to | ours
+suffix 1 | of the Trickster | class:Trickster | is named after the | gave a name to | ours
+suffix 1 | of Ascendancy | expansion:Ascendancy | | | ours
+prefix 1 | Blighted | league:Blight | | | ours
+prefix 1 | Conquered | term:Conquerors of the Atlas | | | ours
+suffix 1 | of the Conqueror | term:Conquerors of the Atlas | | | ours
+prefix 1 | Domination | league:Domination | | | ours
+suffix 1 | of Domination | league:Domination | | | ours
+prefix 1 | Essence | league:Essence | | | ours
+suffix 1 | of Essences | league:Essence | | | ours
+prefix 1 | Exiled | mechanic:Rogue Exile | | | ours
+suffix 1 | of Exiles | mechanic:Rogue Exile | | | ours
+suffix 1 | of Beasts | league:Bestiary | | | ours
+suffix 1 | of Ambush | league:Ambush | | | ours
+suffix 1 | of the Scourge | league:Scourge | | | ours
+prefix 1 | Prospector's; Skittering | league:Delve | | | ours
+suffix 1 | of Prospecting; of Skittering | league:Delve | | | ours
+prefix 1 | Ritualistic | league:Ritual | | | ours
+prefix 1 | Smuggler's | league:Heist | | | ours
+suffix 1 | of Smuggling | league:Heist | | | ours
+prefix 1 | Syndicate's; Spy's | faction:Immortal Syndicate | | | ours
+prefix 1 | Synthesised | league:Synthesis | | | ours
+suffix 1 | of Memories | league:Synthesis; term:Atlas Memories | | | ours
+prefix 1 | Tormented | league:Torment | | | ours
+suffix 1 | of Ghosts; of Phantasms | term:Ghosts | | | ours
+prefix 1 | Trapped | mechanic:Trap | | | ours
+prefix 1 | Trialmaster's | The Trialmaster | is named after | gave a name to | ours
+suffix 1 | of the Eater | The Eater of Worlds | is named after | gave a name to | ours
+suffix 1 | of the Exarch | The Searing Exarch | is named after | gave a name to | ours
+prefix 1 | Cartographer's | term:Cartography | | | ours
+prefix 1 | Combusting | support:Combustion | has the gem | is on the mod | game
+prefix 1 | Corrupting | mechanic:Corruption | | | ours
+prefix 1 | Delinquent's; Sinner's | stat:Flask Charges | brings | comes from | game
+prefix 1 | Demonic | term:Demons | | | ours
+prefix 1 | Explosive | term:Fire | | | ours
+prefix 1 | Herculean | stat:Strength | | | ours
+prefix 1 | Lithe | stat:Dexterity | | | ours
+prefix 1 | Mental | stat:Intelligence | | | ours
+prefix 1 | Lucky | term:Luck | | | ours
+prefix 1 | Revealing | term:Secret | | | ours
+prefix 1 | Dismantling | term:Machines | | | ours
+prefix 1 | Leo's | term:Star | | | ours
+suffix 1 | of Conflagrating | ailment:Ignite; stat:Fire Damage | | | game
+suffix 1 | of Unerring | stat:Accuracy | | | game
+suffix 1 | of Superstition | term:Luck | | | ours
+suffix 1 | of the Bold | term:Fury | | | ours
+suffix 1 | of Vitality; of Youthfulness | stat:Life Regeneration | raises | is raised by | game
+prefix 2 | Agitative; Coercive; Instigative; Persuasive; Provocative | stat:Presence | works on allies in your | is behind the mod | game
+prefix 2 | Breachlord's | league:Breach | is named after the lords of | gave a name to | ours
+prefix 2 | Breachlord's | mechanic:Quality | raises | is raised by | game
+prefix 2 | Eager; Enthusiastic | support:Arcane Surge | | | game
+prefix 2 | Flailing | mechanic:Flail | | | game
+prefix 2 | Greater; Deepening | mechanic:Jewel | | | game
+prefix b | Delirious | league:Delirium | | | ours
+prefix 2 | Incise | support:Incision | | | game
+prefix 2 | Thrud's | term:Thunder | | | ours
+prefix b | Alluring | term:Fishing; term:Rhoas | | | game
+suffix 2 | of Bursting; of Shelling | mechanic:Crossbow | loads more bolts on a | can have the mod | game
+suffix 2 | of Ceremony; of Liturgy; of Observance; of the Rite; of Tradition | Offering Skills | makes longer | are made longer by | game
+suffix 2 | of Cracking; of Shattering | support:Armour Break | | | game
+suffix 2 | of Dusk; of the Eclipse | term:Darkness | | | game
+suffix 2 | of Dusk | term:Dusk | | | ours
+suffix 2 | of Earthshattering | Molten Fissures | | | game
+suffix 2 | of Expectation | Seals and Sealed Skills | | | game
+suffix 2 | of Imbuing | mechanic:Ailment; stat:Ailment Magnitude | | | game
+suffix 2 | of Manipulation | stat:Presence | | | ours
+suffix 2 | of Nightfall | Spectral Shade; term:Night | | | game
+suffix 2 | of Supremacy | mechanic:Jewel | | | game
+suffix 2 | of the Arena | term:Glory | brings | comes from | game
+suffix 2 | of the Master | class:Master at Arms | | | ours
+suffix 2 | of Vastness | mechanic:Invocation | | | game
+suffix 2 | of Volatility | support:Volatility | | | game
+
+# --- Quests
+quest 1 | A Glimpse Beyond | place:Lioneye's Watch | | | game
+quest 1 | Safe and Sound | Helena | is given by | gives | game
+quest 1 | Safe and Sound | mechanic:Hideout | | | game
+quest 1 | Unearthing the Past | place:Lioneye's Watch; term:Exploration | | | game
+quest 1 | Into the Breach | league:Breach; league:Keepers of the Flame | | | game
+quest 1 | Altered Flesh | term:Machines | | | game
+quest 2 | The Trial of Time | place:Trial of the Sekhemas; term:Time | | | game
+quest 2 | Follow Tavakai | Tavakai, the Ngakuramakoi | has you follow | leads the way in | game
+
+# --- Writings: where they are found, and whom they name
+writing 1 | Ancient Graffiti | Chitus | mocks | is mocked in the | wiki
+writing 1 | Ancient Graffiti | place:The Slums; place:The Battlefront; place:The Docks; place:The Ebony Barracks | is found in | has the | wiki
+writing 1 | Bronze Monograph | Izaro | was written by | wrote the | wiki
+writing 1 | Bronze Monograph | place:Labyrinth | | | wiki
+writing 1 | Letter Fragment | place:The Beacon | is found in | has the | wiki
+writing 1 | Letter Fragment | god:Brine King | names the | is named in the | game
+writing 1 | The Redblade Caldera; An Unlikely Alliance | The Molten One | was written by | wrote | wiki
+writing 1 | The Redblade Caldera | place:Forge of the Titans | is found in the | has | wiki
+writing 1 | The Redblade Caldera | unique:The Redblade | | | game
+writing 2 | Mysterious Orders | Count Geonor | | | game
+writing 2 | Notice of Criminality | place:Clearfell | is found in | has the | wiki
+writing 2 | Notice of Criminality | Count Geonor | was written by | wrote the | wiki
+writing 2 | The Way Out | mechanic:Rune | | | game
+writing 2 | Testament of Defiance | place:The Spires of Deshar | is found in | has the | wiki
+writing 2 | Testament of Defiance | term:Desert | | | game
+writing 2 | Desperate Message | term:Mining | | | game
+writing 2 | Ivory Curio | beast:Mastodon; term:Bone | | | game
+writing 2 | Ancient Carving; Old Carving; Recent Carving | place:Apex of Filth | is found in | has the | wiki
+writing 2 | Scattered Scratchings | place:Isle of Kin | is found on the | has the | wiki
+writing 2 | Adrapheme's Bidding | god:Brine King; term:Sirens | | | game
+writing 2 | Aloana's Demise | Adrapheme's Bidding | is the same text as | is the same text as | game
+writing 2 | Aloana's Demise | god:Brine King | names the | is named in | game
+writing 2 | Grieving Epitaph; Sorrowful Memoriam | place:Cemetery of the Eternals | is found in the | has the | wiki
+writing 2 | Sorrowful Memoriam | term:Revenge | | | game
+writing 2 | Ancient Monument | place:Ashen Forest | is found in the | has the | wiki
+writing 2 | Ancient Monument | term:Snakes | | | wiki
+writing 2 | Tattered Diary | place:Abandoned Prison | is found in the | has the | wiki
+writing 2 | Crumbling Plaque | place:Atziri's Temple | is found in | has the | wiki
+writing 2 | Crumbling Plaque | Atziri, the Red Queen | | | wiki
+writing 2 | Boundless Potential; Trinkets of Gold; Crimson Clouds | mechanic:Rune; place:Kalguur | | | game
+writing 2 | Trinkets of Gold | King Cadigan the Third | names a king like | has a name found in | game
+writing 2 | Crimson Clouds | place:Mystic Refuge | is found in | has | wiki
+writing 2 | The Rite of Flame | quest:A Crown of Stone | is part of | has | wiki
+writing 2 | The Usurper; The Twin Blades; Southern Stranger; The Paragon; Master of Beasts | place:Plaza of Patrons | is found in | has the plaque | wiki
+writing 2 | The Usurper; The Twin Blades; Southern Stranger; The Paragon; Master of Beasts; Aurelius the Gilded; Ferox the Tamer; Vira the Slayer; Gideon the Indecent | place:The Grand Arena | tells of someone in | has the story of | wiki
+writing 2 | Aurelius the Gilded; Ferox the Tamer; Vira the Slayer; Gideon the Indecent | Ursea, Matron of the Slumborn | was written by the people of | leads the writers of | ours
+writing 2 | Enticing Bottle | term:Brewing | | | game
+writing 2 | Groundskeeper's Notes | place:Cemetery of the Eternals; term:Burial | | | game
+writing 2 | Origin of Twilight | place:Cradle of the Nine | is found in the | has the | wiki
+writing 2 | Origin of Twilight | faction:Twilight Order; quest:Utopia | | | game
+writing 2 | Faded Note | place:Slums of Theopolis | is found in the | has the | wiki
+writing 2 | Faded Note | Vira the Slayer | names | is named in the | game
+writing 2 | Last Words | place:Fallen Estates | is found in the | has the | wiki
+writing 2 | Vivisector's Log; Thaumaturgist's Note | place:Abandoned Prison | is found in the | has the | wiki
+writing 2 | Vivisector's Log | Chitus | names | is named in the | game
+writing 2 | Thaumaturgist's Note | Maligaro, the Artist; Izaro | names | is named in the | game
+writing 2 | Isle of Bone | term:Bone; term:Sea | | | game
+writing 2 | Rebuilding Tomorrow | quest:Utopia; faction:Twilight Order | | | game
+
+# --- Cosmetics: the class, the people or the league they go with
+mtx 1 | Zodiac Dragon Duelist | class:Duelist | is made for the | can wear the | ours
+mtx 1 | Zodiac Dragon Scion | class:Scion | is made for the | can wear the | ours
+mtx 2 | Zodiac Dragon Druid | class:Druid | is made for the | can wear the | ours
+mtx 2 | Zodiac Dragon Huntress | class:Huntress | is made for the | can wear the | ours
+mtx 2 | Zodiac Dragon Sorceress | class:Sorceress | is made for the | can wear the | ours
+mtx b | Zodiac Dragon Marauder | class:Marauder | is made for the | can wear the | ours
+mtx b | Zodiac Dragon Ranger | class:Ranger | is made for the | can wear the | ours
+mtx b | Zodiac Dragon Shadow | class:Shadow | is made for the | can wear the | ours
+mtx b | Zodiac Dragon Templar | class:Templar | is made for the | can wear the | ours
+mtx b | Zodiac Dragon Witch | class:Witch | is made for the | can wear the | ours
+mtx 1 | Zodiac Dragon Duelist; Zodiac Dragon Scion | term:Dragons | | | ours
+mtx 2 | Zodiac Dragon Druid; Zodiac Dragon Huntress; Zodiac Dragon Sorceress | term:Dragons | | | ours
+mtx b | Zodiac Dragon Marauder; Zodiac Dragon Ranger; Zodiac Dragon Shadow; Zodiac Dragon Templar; Zodiac Dragon Witch | term:Dragons | | | ours
+mtx b | Fractured Dreamer; Fractured Nightmare; Goblin Shaman; Goblin Witchdoctor | mtx:The Third Edict Mystery Box | can come from | can have the | poedb
+mtx 2 | The Third Edict Mystery Box | expansion:The Third Edict | came out with | brought | poedb
+mtx b | Breachlord's Crusader; Breachlord's Knight; Ghoulhunter | league:Dawn of the Hunt | came out with | brought | poedb
+mtx b | Breachlord's Crusader; Breachlord's Knight | league:Breach | | | ours
+mtx b | Elite Bloodreaver; Knight of Divinity | mtx:Return of the Ancients Mystery Box | can come from | can have the | poedb
+mtx b | Apostle of Justice; Cruel Trarthan Executioner | league:Rise of the Abyssal | came out with | brought | poedb
+mtx b | Elite Iron Incarcerator; Grand Curator of Wisdom; Orb Regalia | league:Mirage | came out with | brought | poedb
+mtx 2 | Red Orb Regalia | mtx:Orb Regalia | is the red | also comes as | ours
+mtx b | Grand Verdant Magus | league:Keepers of the Flame | came out with | brought | poedb
+mtx b | Hallowed Cryptkeeper; Phrecian Grand Magistrate | league:Mercenaries of Trarthus | came out with | brought | poedb
+mtx b | Awakened Precursor; Kalguuran Seafarer | mtx:The Last of the Druids Mystery Box | can come from | can have the | poedb
+mtx 2 | The Last of the Druids Mystery Box | expansion:The Last of the Druids | came out with | brought | poedb
+mtx b | Kalguuran Seafarer | place:Kalguur | | | ours
+mtx b | Plaguebearer; Remidus Knight | mtx:Curse of the Allflame Mystery Box | can come from | can have the | poedb
+mtx 2 | Curse of the Allflame Mystery Box | league:Curse of the Allflame | came out with | brought | poedb
+mtx b | Archon of Ash; Archon of Corruption; Archon of Destruction; Archon of Divinity; Archon of Rebirth | mechanic:Supporter Pack | is a | includes the | poedb
+mtx b | Archon of Corruption | mechanic:Corruption | | | ours
+mtx b | Liberator of Wraeclast | mechanic:Supporter Pack | is a | includes the | poedb
+mtx b | Blackwater Regent | league:Covens of Umbra | came out with | brought | poedb
+mtx b | Abyssal Fleshwarden | league:Abyss | | | ours
+mtx b | Blightborn | league:Blight | | | ours
+mtx b | Knight of Aldur | league:Runes of Aldur | | | ours
+mtx b | Warlord of the Karui | place:Karui | | | ours
+mtx b | Thaumaturge of the Vaal | place:Vaal | | | ours
+mtx 2 | Vaal Chrono Seer | place:Vaal | | | ours
+mtx b | Djinn | faction:Order of the Djinn; term:Desert | | | ours
+mtx b | Sin | god:Sin | is the look of | gave a look to | wiki
+mtx b | Witchhunter | class:Witchhunter | shares a name with the | shares a name with the cosmetic | ours
+mtx b | Molten Forgemaster | term:Smithing | | | ours
+mtx b | Nocturne Watchmen | term:Night | | | ours
+mtx b | Scarlet Watchmen | term:Blood | | | ours
+mtx b | Crocolisk | term:Reptiles | | | ours
+mtx b | Elven Knight | term:Forest | | | ours
+mtx b | Gold Avian Knight; Silver Avian Knight | term:Birds | | | ours
+mtx b | Corrupted Wendigo; Feathered Wendigo | term:Hunger; term:Winter | | | ours
+mtx b | Fleshveil Marionette; Porcelain Marionette | term:Theatre | | | ours
+mtx b | Chaotic Stormborne; Frigid Stormborne; Infernal Stormborne; Thunderous Stormborne | term:Storm | | | ours
+mtx b | Chaotic Stormborne | term:Chaos | | | ours
+mtx b | Frigid Stormborne | term:Cold | | | ours
+mtx b | Infernal Stormborne | term:Fire | | | ours
+mtx b | Thunderous Stormborne | term:Thunder | | | ours
+mtx b | Flesh Warden | mtx:Abyssal Fleshwarden | | | ours
+mtx b | Hallowed Keeper | mtx:Hallowed Cryptkeeper | | | ours
+mtx b | Jingwei | term:Birds; term:Sea | | | ours
+mtx b | Wuzhiqi | term:Apes; term:Water | | | ours
+mtx 1 | Can be used with a Wuzhiqi | mtx:Wuzhiqi | goes with | goes with what | poedb
+mtx 1 | Angels and Demons | term:Demons; term:Holy | | | ours
+mtx 1 | Arachnid | term:Spiders | | | ours
+mtx 1 | God of Thunder; Blue God of Thunder | term:Thunder | | | ours
+mtx 1 | Chiyou; Golden Chiyou | term:War | | | ours
+mtx 1 | Golden Chiyou | mtx:Chiyou | is the golden | also comes as | ours
+mtx 1 | Crystal | term:Crystal | | | ours
+mtx 1 | Ethercraft | term:Magic | | | ours
+mtx 1 | Frontier | term:Exploration | | | ours
+mtx 1 | Goddess | term:Faith | | | ours
+mtx 1 | Green Lich | term:Undead | | | ours
+mtx 1 | Halloween | term:Ghosts | | | ours
+mtx 1 | Ice | term:Ice | | | ours
+mtx 1 | Jinli | term:Fish | | | ours
+mtx 1 | Madman | term:Madness | | | ours
+mtx 1 | Paladin | event:Paladin | shares a name with the | shares a name with the cosmetic | wiki
+mtx 1 | Pirate | term:Piracy | | | ours
+mtx 1 | Polaris | term:Star | | | ours
+mtx 1 | Sawblade; Steam-Powered | term:Machines | | | ours
+mtx 1 | Carnival | term:Theatre | | | ours
+mtx 2 | Albino Toad King Portal Effect; Cane Toad King Portal Effect; River Toad King Portal Effect | term:Frogs | | | ours
+mtx 2 | Apollyon Footprints Effect | term:Demons | | | ours
+mtx 2 | Arcane Footprints Effect | term:Magic | | | ours
+mtx 2 | Arctic Footprints Effect; Ice Footprints Effect | term:Ice | | | ours
+mtx 2 | Atlantis Footprints Effect; Atlantis Portal Effect | term:Sea | | | ours
+mtx 2 | Bloodsoaked Character Effect; Gore Footprints Effect | term:Blood | | | ours
+mtx 2 | Brimstone Character Effect; Fire Footprints Effect; Infernal Footprints Effect; Flowing Fire Plume; Incinerator Apparition Portal Effect | term:Fire | | | ours
+mtx 2 | Incinerator Apparition Portal Effect | mtx:Incinerator | is of the set | has the | ours
+mtx 2 | Nullifier Apparition Portal Effect | mtx:Nullifier | is of the set | has the | ours
+mtx 2 | Chang'e; White Chang'e | term:Moon | | | ours
+mtx 2 | White Chang'e | mtx:Chang'e | is the white | also comes as | ours
+mtx 2 | Darkshard Footprints Effect; Ebony Footprints Effect | term:Darkness | | | ours
+mtx 2 | Deepwater Character Effect; Deepwater Footprints Effect; Deepwater Portal Effect; Deepwater Weapon Effect | mtx:Deepwater | is of the set | has the | ours
+mtx 2 | Demonic Ghoul Character Effect | mtx:Demonic; mtx:Ghoul Character Effect | | | ours
+mtx 2 | Despair Footprints Effect | ailment:Despair | | | ours
+mtx 2 | Misery Footprints Effect | term:Pain | | | ours
+mtx 2 | Divergence Character Effect; Divergence Footprints Effect; Divergence Portal Effect; Divergence Weapon; Divergence Weapon Effect | mtx:Divergence Cloak; mtx:Divergence Wings | goes with the | goes with the | ours
+mtx 2 | Dragon Hunter Footprints Effect | mtx:Dragon Hunter | is of the set | has the | ours
+mtx 2 | Dreamkeeper | term:Dreaming | | | ours
+mtx 2 | Electroswarm Character Effect; Siren Electroswarm Character Effect; Project Electroswarm Character Effect; Void Emperor Electroswarm Character Effect | term:Lightning; term:Sea | | | game
+mtx 2 | Siren Electroswarm Character Effect; Siren Character Effect; Siren Footprints Effect; Siren Portal Effect; Siren Weapon; Siren Weapon Effect | mtx:Siren | is of the set | has the | ours
+mtx 2 | Void Emperor Electroswarm Character Effect | term:Void | | | ours
+mtx 2 | Erlang Shen; Golden Erlang Shen | term:Holy | | | ours
+mtx 2 | Golden Erlang Shen | mtx:Erlang Shen | is the golden | also comes as | ours
+mtx 2 | Monkey King; Fire Monkey King; Sun Fire Monkey King | term:Apes | | | ours
+mtx 2 | Fire Monkey King; Sun Fire Monkey King | mtx:Monkey King | is another | also comes as the | ours
+mtx 2 | Sun Fire Monkey King; Sun Clan Raider | term:Sun | | | ours
+mtx 2 | Ghostflame Footprints Effect; Ghostflame Ghoul Character Effect | mtx:Ghostflame Swarm Pet; term:Ghosts | | | ours
+mtx 2 | Ghoul Character Effect; Stygian Ghoul Character Effect | term:Undead | | | ours
+mtx 2 | Gilded Minotaur; Viridian Minotaur | term:Bulls | | | ours
+mtx 2 | Gilded Myrmidon; Honour Guard | term:Soldiery | | | ours
+mtx 2 | Harmonious Weapon; Harmonious Weapon Effect | mtx:Harmonious | is of the set | has the | ours
+mtx 2 | Harmony Footprints Effect; Harmony Portal Effect; Harmony Weapon Effect; Scarlet Harmony | term:Music | | | ours
+mtx 2 | Heritage Portal Effect; Heritage Weapon Effect | mtx:Heritage Weapon | goes with the | goes with the | ours
+mtx 2 | Huntsman Footprints Effect; Scavenger Footprints Effect | term:Hunting | | | ours
+mtx 2 | Illusionist Character Effect | term:Magic | | | ours
+mtx 2 | Lightning Footprints Effect | term:Lightning | | | ours
+mtx 2 | Madcap Footprints Effect | term:Madness | | | ours
+mtx 2 | Medusa | term:Snakes; term:Stone | | | ours
+mtx 2 | Viperess | term:Snakes | | | ours
+mtx 2 | Midnight Pact Footprints Effect | term:Night | | | ours
+mtx 2 | Necrotic Footprints Effect | term:Rot | | | ours
+mtx 2 | Overseer Footprints Effect | mtx:Overseer | is of the set | has the | ours
+mtx 2 | Primordial Dread Apparition Portal Effect | term:Fear | | | ours
+mtx 2 | Pure Light Footprints Effect; Radiant Footprints Effect | term:Light | | | ours
+mtx 2 | Sacred Wisps Portal Effect | term:Ghosts | | | ours
+mtx 2 | Seer of the Maji | faction:Azmeri | | | ours
+mtx 2 | Spirit Warden | term:Ghosts | | | ours
+mtx 2 | Temporal Lord's Portal Effect | term:Time | | | ours
+mtx 2 | The Stonefist | term:Stone | | | ours
+mtx 2 | Wild Footprints Effect; Wild Gold Footprints Effect | term:Nature | | | ours
+mtx 2 | Wrangler Footprints Effect; Silver Wrangler Footprints Effect | term:Beast | | | ours
+mtx 2 | Year Beast | term:Beast; term:Luck | | | ours
+
+# --- Nothing found: looked for in the same places, and why nothing is joined to them
+none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)
+none | habit: Stalling | A word for how somebody plays, not a thing of the game
+none | mechanic: Logout; Back to Basics; Loot Filter; Respec; League Start; Mule; Tink; Nearby; Orb Skills; Nova Skills; Revealing Weaknesses; Skin; Armour Set | A word for players or menus; nothing in the game goes by it
+none | boss: Borboss the Bruiser; Gareth; Isi Thavarra; Bertrand; Tiberius; Magma Twins; Ivory Allegiance; Jade Legacy; Gerung, the Brambleghast; Sphinx Mystic; Hasina; Skadi; Royale Announcer | A name in the files, with no line and no place that says who it is
+none | monster: DrTestopus; EleReflectopus; PhysReflectopus | The developers' test monsters
+none | monster: Ravager; Sanctified; Grotesque Maw; Guard Stalwart; Hired Ruffian; Hired Thug; Orphaned Adjudicator; Orphaned Guardian; Orphaned Ward; Orphaned Zealot; Fettered Monstrosity; Flesh Rider; Primal Familiar; Wretch | A monster in the files, with nothing on where it is met
+none | place: The Black Current; Abandoned Citadel; BrambleFall; Path of Exile Royale; Primeval City; Boulevard; Dry Passage; Gothic City | An area in the files, with nothing in it that is known
+none | base: Runeforged Elegant Focus; Runeforged Magus Focus; Runemastered Verisium Cuffs | Versions of a base; their facts lead on where the base has a page
+none | card: The Master; The Silly Boy | Never given out, and the name fits nothing
+none | mtx: Blue Watchers Wrath; Can be used with a Lunar; Tribal; Skin Transfer; Vanishing Dye | Goes on anything, or nothing says what it goes with
+none | notable: Austerity Measures | Its page has no effect
+none | unique: Tears of Entropy | A name in the files with no item behind it

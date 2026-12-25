@@ -51,6 +51,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/traits.txt`, `data/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `data/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |
 | `data/lore-ties.tsv`, `data/ties-rejected.tsv` | Who is what to whom, with the game's line and a mark for what was checked, and the ties that turned out not to be so. `tools/check-ties.mjs` marks new ones and lists only those that need a look |
+| `data/found-ties.txt` | What the names lead to that no fact and no text joined to anything, each looked up by hand, with where it says so; and those with nothing to find, and why |
 | `data/town-folk.tsv`, `data/league-things.tsv` | Who is in which town and what belongs to which league, with a mark for what was checked. `tools/check-lists.mjs` marks new ones and lists the rest |
 | `data/stats.txt` | Which stat a modifier changes, so an item, passive or modifier is linked to the others that change the same one |
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |

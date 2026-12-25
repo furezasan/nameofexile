@@ -635,6 +635,36 @@ const CLOSE = 30, AGAINST = 31, ideaWords = new Map();
 }
 function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
+/* What nothing said anything about, looked up by hand (data/found-ties.txt). After the ideas, which many of these lead to */
+{
+  const ANY = ["god", "boss", "faction", "league", "expansion", "class", "event", "mechanic", "stat", "ailment", "term", "place", "quest", "unique", "base", "currency", "mechitem", "skill", "support", "keystone", "notable", "monster", "beast", "card", "socket", "writing", "mtx"];
+  const low = s => s.toLowerCase(), here = (x, g) => g === "b" || String(x.game) === g || x.game === "b", at = new Map(), listed = new Map(), put = (m, x) => { const k = low(x.name); if (!m.has(k)) m.set(k, []); m.get(k).push(x); };
+  nodes.forEach(n => { put(at, n); if (n.short && low(n.short) !== low(n.name)) put(at, { name: n.short, node: n, cat: n.cat, game: n.game }); }); entries.forEach(e => { if (!e.hidden) put(listed, e); });
+  // A god you fight is still a boss here
+  const joined = new Set(links.flatMap(l => [l.a, l.b])), rank = (x, cats) => { const i = cats.indexOf(x.cat), j = x.cat === "boss" ? cats.indexOf("god") : -1; return i >= 0 ? i : j; }, pick = (l, cats, g) => (l || []).filter(x => rank(x, cats) >= 0 && here(x, g)).sort((a, b) => rank(a, cats) - rank(b, cats) || joined.has(b.node || b) - joined.has(a.node || a))[0];
+  const find = (name, cats, g) => {
+    const had = pick(at.get(low(name)), cats, g); if (had) return had.node || had;
+    const e = pick(listed.get(low(name)), cats, g); if (!e) return null;
+    const n = { name: e.name, cat: e.cat, game: String(e.game) }; nodes.push(n); call(n.name, n); put(at, n); return n;
+  };
+  const num = new Map(nodes.map((n, i) => [n, i])), key = (a, b) => { for (const n of [a, b]) if (!num.has(n)) num.set(n, num.size); return num.get(a) + "|" + num.get(b); }, had = new Set(links.flatMap(l => [key(l.a, l.b), key(l.b, l.a)])), missing = new Set(), alone = new Set(); let made = 0;
+  for (const row of readFileSync(new URL("../data/found-ties.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+    if (!row || row[0] === "#") continue;
+    const p = row.split("|").map(s => s.trim()); if (p[0] === "none") continue;
+    const [head, names, to, ab, ba, from] = p, [cat, game] = head.split(" "); if (!["game", "wiki", "poedb", "poe2db", "ours"].includes(from)) throw new Error("no source in data/found-ties.txt: " + row);
+    source = from === "game" || from === "ours" ? from : "wiki";
+    for (const name of names.split("; ")) for (const w of to.split("; ")) {
+      const [, only, page] = /^(?:([a-z]+):)?(.*)$/.exec(w), cats = only ? [only] : ANY, n = find(name, [cat], game), here = find(page, cats, game), t = here || find(page, cats, "b");
+      if (!n) missing.add(cat + " " + name); if (!t) missing.add(w); if (!n || !t || n === t || had.has(key(n, t))) continue;
+      if (!here && ["god", "boss"].includes(t.cat)) t.game = "b";      // filed under the other game only, but this one speaks of them too
+      had.add(key(n, t)).add(key(t, n)); for (const x of [n, t]) if (!joined.has(x)) { newly.add(x); joined.add(x); }
+      link(n, t, ABOUT, ab || "has to do with", ba || "has to do with", game); made++;
+    }
+  }
+  if (missing.size) throw new Error("data/found-ties.txt names what is not there: " + [...missing].join("; "));
+  source = "game"; console.log("looked up by hand", made);
+}
+
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
 const LABEL = { event: "Event Ascendancy", faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "Concept", meta: "Meme", habit: "Player Habit" };      // the rest as the generator says it
