@@ -486,6 +486,7 @@ b Hardcore
 1 Invasion
 1 Lake of @Kalandra
 1 Legacy
+1 Legacy of @Phrecia
 1 Legion
 1 Mercenaries of @Trarthus
 1 Metamorph

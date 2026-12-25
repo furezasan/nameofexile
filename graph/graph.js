@@ -21,7 +21,7 @@
     const [short, ...rest] = name.split(", ");
     const n = { name, short, title: rest.join(", "), kind, colour, alive: !!alive, game, out: [], tells: [], heard: [] };
     // "The Witch slew ...", but Kaom is just Kaom
-    n.said = kind === "Class" || kind === "Ascendancy" ? "the " + short : /^(Maraketh|Azmeri|Faridun|Ardura|Azak|Orok|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
+    n.said = (kind === "Class" || /Ascendancy$/.test(kind)) ? "the " + short : /^(Maraketh|Azmeri|Faridun|Ardura|Azak|Orok|Immortal|Citizen|Order|Druids|Knights|Black Scythe|Brotherhood)/.test(short) && kind === "Group" ? "the " + short : short;
     n.key = key + ":" + name.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     n.pick = pick === undefined ? n.key : pick;      // as the generator's links write it
     return n;
@@ -125,7 +125,7 @@
   const SAID = { sort: "Kind", origin: "Comes From", means: "The Story", about: "About", beside: "Goes With", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // The page a fact leads to, if there is one: which sorts of page it may be. The Templar people are not the class, and Temple the map is no kind of land
-  const LEADS = { about: /^(?!Meme|Player Habit)/, beside: /^(Meme|Player Habit)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/, piece: /^Mechanic$/ }, CALLED = /^(Mechanic|League|Place|Concept|Skill|Class)$/;
+  const LEADS = { about: /^(?!Meme|Player Habit)/, beside: /^(Meme|Player Habit)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy|Event Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/, piece: /^Mechanic$/ }, CALLED = /^(Mechanic|League|Place|Concept|Skill|Class)$/;
   let named = null, hasAll = false; const foundAs = new Map();
   const pagesOf = (f, v, g) => {
     if (!LEADS[f]) return []; const k = f + g + v; if (foundAs.has(k)) return foundAs.get(k);
@@ -208,7 +208,7 @@
     return null;
   }
   // A class knows everyone: a dull way round. What came out together, or is in the same act, has nothing to do with the world: only when there is no other way
-  const DULL = { Class: 2.5, League: 30, Expansion: 30, Act: 30, "Concept": 30 }, outside = steps => steps.slice(0, -1).some(o => DULL[o.to.kind] === 30);
+  const DULL = { Class: 2.5, "Event Ascendancy": 2.5, League: 30, Expansion: 30, Act: 30, "Concept": 30 }, outside = steps => steps.slice(0, -1).some(o => DULL[o.to.kind] === 30);
   // The best path, and up to two more that go by other names and are not much longer
   function ways(a, b) {
     const best = way(a, b); if (!best) return [];

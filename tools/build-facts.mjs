@@ -1,5 +1,6 @@
 // What is known of every name, one fact a row, in the database's fact table: what sort of thing it is, its level, whose make, which creature, what a mod goes on, when it came.
 // The game's own files go first (source game); a wiki only fills what they leave open (source wiki). Run after tools/build-data.mjs, which does so itself: node tools/build-facts.mjs
+import { EVENTS } from "./event-trees.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { openDb, put } from "./db.mjs";
@@ -83,7 +84,10 @@ export function buildFacts() {
     // Passives: whose tree they stand on
     const PASSIVE = new Set(["notable", "keystone"]), ATLAS = new Set(["mechanic", "notable", "keystone"]), trees = [[json(`ggg${g}-tree.json`), PASSIVE, "Passive Tree"], [json(g === "1" ? "ggg1-atlastree.json" : "poedb2-atlastree.json"), ATLAS, "Atlas Tree"]], asc = new Map();
     for (const c of trees[0][0].classes || []) for (const a of c.ascendancies || c.Ascendancies || []) asc.set(a.id, a.name);
-    for (const [t, kinds, where] of trees) for (const x of Object.values(t.nodes || t || {})) if (x && x.name && (x.isNotable || x.isKeystone || x.isMastery || x.notable || x.keystone)) for (const n of find(g, x.name, kinds)) { const a = x.ascendancyName || asc.get(x.ascendancyId); fact(n, "tree", a && a !== "None" ? a : where); if (x.isKeystone) only(n, "sort", "Keystone"); else if (x.isMastery) only(n, "sort", "Mastery"); }
+    // Two go by Warden there: the Ranger's, whose id is still Raider, and the Maji's, whose id is Warden
+    const elsewhere = new Map((trees[0][0].alternate_ascendancies || []).map(a => [a.id, a.name]));
+    for (const ev of EVENTS) if (ev.game === g) { for (const n of find(g, ev.name, new Set(["league"]))) for (const d of ev.days) fact(n, "began", d); for (const a of ev.ascendancies) for (const x of a.passives) for (const n of find(g, x.name, PASSIVE)) fact(n, "tree", a.name); }
+    for (const [t, kinds, where] of trees) for (const x of Object.values(t.nodes || t || {})) if (x && x.name && (x.isNotable || x.isKeystone || x.isMastery || x.notable || x.keystone)) for (const n of find(g, x.name, kinds)) { const id = x.ascendancyName || x.ascendancyId, a = x.isBloodline && elsewhere.get(id) || asc.get(id) || x.ascendancyName; fact(n, "tree", a && a !== "None" ? a : where); if (x.isKeystone) only(n, "sort", "Keystone"); else if (x.isMastery) only(n, "sort", "Mastery"); }
 
     // Leagues: the version they came with
     for (const l of json(`poedb${g}-leagues.json`)) { for (const n of find(g, l.name, new Set(["league"]))) { fact(n, "since", l.version); fact(n, "began", l.from); } for (const n of l.with ? find(g, l.with, new Set(["expansion"])) : []) { fact(n, "since", l.version); fact(n, "began", l.from); } }

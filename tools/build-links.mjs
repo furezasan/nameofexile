@@ -12,6 +12,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readTree2 } from "./ggg-tree.mjs";
+import { EVENTS } from "./event-trees.mjs";
 import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { factsForNames } from "./build-facts.mjs";
 import { createRequire } from "node:module";
@@ -157,6 +158,7 @@ for (const g of ["1", "2"]) {
     const p = at(n);
     if (p && !n.ascendancyName && starts.length) list[num.get(n.name)].side = starts.map(([q, s]) => [Math.hypot(q[0] - p[0], q[1] - p[1]), s]).sort((a, b) => a[0] - b[0])[0][1];
   }
+  for (const ev of EVENTS) if (ev.game === g) for (const n of ev.ascendancies.flatMap(a => a.passives)) if (has("notable", g, n.name)) give("notable", g, n.name, n.stats.flatMap(s => s.split("\n")));
   for (const [id, n] of big) {      // walk outwards, seven steps at most, and keep the first four met
     let edge = [id]; const met = new Set(edge), mine = list[num.get(n.name)];
     for (let d = 0; d < 7 && mine.near.size < 4; d++) {

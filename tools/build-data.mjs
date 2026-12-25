@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { buildHand, sections as handRows } from "./build-hand.mjs";
 import { readTree2 } from "./ggg-tree.mjs";
+import { EVENTS } from "./event-trees.mjs";
 import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { writings } from "./writings.mjs";
 import { lineOf, openDb, put, rowOf } from "./db.mjs";
@@ -473,6 +474,12 @@ for (const e of entries.values()) if (e.links.has("talisman")) { const k = talis
 const seenIn = {};
 for (const e of entries.values()) if (!["card", "socket", "mechitem", "base"].includes(e.cat)) for (const c of e.links.keys()) seenIn[c] = (seenIn[c] || 0) + 1;
 const telling = e => [...e.links].sort((a, b) => b[1] - a[1] || seenIn[a[0]] - seenIn[b[0]]).slice(0, 4).map(([c]) => c);
+// The passives of an event's own ascendancies: they are their class's. After the wikis, which only fill in names that no other kind has: Damnation is a card too
+for (const ev of EVENTS) for (const a of ev.ascendancies) for (const n of a.passives) {
+  for (const l of n.stats) for (const line of l.split("\n")) modLines.push(["notable", n.name, +ev.game, plainEffect(line)]);
+  add("notable", +ev.game, n.name, { classes: [a.of.toLowerCase()], themes: themesOfText(n.name + " " + n.stats.join(" ")), effects: [[2, n.stats.join(" ")]], desc: [a.name, statSummary(n.stats)].filter(Boolean).join(", ") });
+}
+
 const clean = s => s.replace(/[|[\]{}<>`$\\]/g, "").trim();
 const sections = new Map();
 for (const cat of ORDER) {
@@ -629,6 +636,7 @@ for (const game of [1, 2]) {
   const rows = new Map(), mine = new Set(db.prepare("SELECT name FROM name WHERE game IN (?, 'b')").all(String(game)).map(r => r.name)), tell = (name, sort, text, source) => { const n = plain(decode(String(name))), t = cleanPage(String(text)).replace(/\r/g, "").trim(); if (t && mine.has(n) && !TALK.test(t) && !/NO LONGER USED|[<>]\{/.test(t) && !rows.has(n + "\n" + t)) rows.set(n + "\n" + t, { game, name: n, sort, text: t, source }); };
   for (const x of Object.values(await readJson(`repoe${game}-items.json`))) if (x.properties && x.properties.description && x.item_class !== "DivinationCard") tell(x.name, "effect", x.properties.description, "game");
   for (const f of game === 1 ? ["ggg1-tree.json", "ggg1-atlastree.json"] : ["ggg2-tree.json", "poedb2-atlastree.json"]) if (has(f)) (function walk(o) { if (!o || typeof o !== "object") return; if (o.name && Array.isArray(o.stats)) tell(o.name, "passive", [...o.stats, ...[].concat(o.flavourText || [])].join("\n"), "game"); for (const v of Object.values(o)) walk(v); })(await readJson(f));
+  for (const ev of EVENTS) if (+ev.game === game) for (const n of ev.ascendancies.flatMap(a => a.passives)) tell(n.name, "passive", n.stats.join("\n"), "game");
   for (const q of await readJson(`poedb${game}-quests.json`)) tell(q.name, "quest", q.says || "", "game");
   for (const r of db.prepare("SELECT name, line FROM mod WHERE game = ? AND kind IN ('unique', 'base', 'prefix', 'suffix')").all(game)) tell(r.name, "mod", r.line, "game");
   for (const [name, field, t] of fromPages(game, Object.keys(TOLD_SORT))) if (!/ (?:to this character|Back Attachment|Portrait Frame)/.test(t)) tell(name, TOLD_SORT[field], t, "wiki");

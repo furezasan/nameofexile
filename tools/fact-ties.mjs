@@ -10,7 +10,7 @@ export const factPages = () => new Map(readFileSync(new URL("../data/fact-pages.
 // Which kinds of page a fact may lead to, and how it reads from either side
 const LEADS = {
   attribute: [["stat"], "asks for", "is asked for by"], people: [["faction", "place"], "is one of the", "has among them"], creature: [["term"], "is one of the", "includes"],
-  tree: [["class", "place"], "is a passive of", "has the passive"], league: [["league"], "is part of", "is where you find"], tag: [["term", "mechanic"], "is tagged with", "is a tag of"],
+  tree: [["class", "event", "place"], "is a passive of", "has the passive"], league: [["league"], "is part of", "is where you find"], tag: [["term", "mechanic"], "is tagged with", "is a tag of"],
   sort: [["mechanic", "base", "stat", "place", "league", "term"], "is a kind of", "includes"], "goes on": [["mechanic", "base", "league"], "is a mod found on", "can have the mod"], piece: [["mechanic", "base", "skill"], "changes the look of", "can look like"]
 };
 const KINDS = ["base", "unique", "skill", "support", "socket", "currency", "mechitem", "card", "place", "mechanic", "monster", "boss", "beast", "god", "notable", "keystone", "prefix", "suffix", "mtx", "ailment"], VERSION = /^(?:Runeforged|Runemastered|Synthesised|Foulborn) /;

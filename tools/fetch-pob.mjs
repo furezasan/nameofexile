@@ -1,4 +1,4 @@
-// Downloads from Path of Building (PoE1 and PoE2) into tools/raw/: PoE1's passive tree (GGG's own are in fetch-ggg.mjs),
+// Downloads from Path of Building (PoE1 and PoE2) into tools/raw/: PoE1's passive tree (GGG's own are in fetch-ggg.mjs) and the one of Legacy of Phrecia,
 // the gem list (skills and supports), the item / flask / jewel / charm mod lists and unique flavour text.
 // With "effects": only the uniques' effect text and the skills' descriptions (tools/raw/effects/).
 // Usage: node tools/fetch-pob.mjs [effects]     then: node tools/build-data.mjs
@@ -56,5 +56,8 @@ for (const [game, { repo, branch, file, data }] of Object.entries(REPOS)) {
   const ext = file.split(".").pop();
   await writeFile(join(OUT, `pob${game}-tree.${ext}`), text);
   await writeFile(join(OUT, `pob${game}-tree.version`), latest);
+  // The newest tree with an event's own ascendancies (data/events.txt), e.g. 3_28_alternate
+  const other = dirs.filter(d => /^\d+_\d+_alternate$/.test(d.name)).map(d => d.name).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).pop();
+  if (other) { await writeFile(join(OUT, `pob${game}-tree-phrecia.${ext}`), await get(`https://raw.githubusercontent.com/${repo}/${branch}/src/TreeData/${other}/${file}`)); console.log(`poe${game} tree ${other}`); }
   console.log(`poe${game} tree ${latest}: ${(text.length / 1e6).toFixed(1)} MB`);
 }

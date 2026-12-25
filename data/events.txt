@@ -1,0 +1,3 @@
+# Events with ascendancies of their own, in place of the usual ones. Path of Building has a tree for each; tools/event-trees.mjs reads it.
+#   the event | game | the days it began | its tree in tools/raw
+Legacy of Phrecia | 1 | 2025-02-20, 2026-01-29 | pob1-tree-phrecia.lua
