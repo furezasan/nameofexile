@@ -206,13 +206,15 @@ const GENERAL = new Set(["corrupt", "mapboss", "rare", "quantity", "packs", "gam
   console.log("atlas", names.length, "passives,", rows.filter(r => r.signs.some(k => !GENERAL.has(k))).length, "with a league or mechanic,", rows.filter(r => !r.signs.length).length, "about nothing we know");
 }
 {
+  for (const g of ["1", "2"]) {
   const at = new Map();
-  for (const row of (await read("pob1-spectres.lua")).split(/\nminions\[/).slice(1)) {
-    const name = (/\n\s*name = "([^"]+)"/.exec(row) || [])[1]; if (!name || /[;:,]/.test(name) || !["monster", "beast"].some(c => has(c, "1", name))) continue;
-    for (const [, p] of ((/spawnLocation = \{([\s\S]*?)\}/.exec(row) || [, ""])[1]).matchAll(/"([^"]+)"/g)) { const spot = p.replace(/ \(.*/, "").replace(/ Map$/, ""); if (has("place", "1", spot) && !/[;:,]/.test(spot)) into(at, spot, name); }
+  for (const row of (await read(`pob${g}-spectres.lua`)).split(/\nminions\[/).slice(1)) {
+    const name = (/\n\s*name = "([^"]+)"/.exec(row) || [])[1]; if (!name || /[;:,]/.test(name) || !["monster", "beast", "boss"].some(c => has(c, g, name))) continue;
+    for (const [, p] of ((/spawnLocation = \{([\s\S]*?)\}/.exec(row) || [, ""])[1]).matchAll(/"([^"]+)"/g)) { const spot = p.replace(/ \(.*/, "").replace(/ Map$/, ""); if (has("place", g, spot) && !/[;:,]/.test(spot)) into(at, spot, name); }
   }
-  for (const [p, l] of at) homes.push(p + ":" + [...l].join(","));
-  console.log("homes", at.size, "places", [...at.values()].reduce((a, l) => a + l.size, 0), "monsters");
+  for (const [p, l] of at) homes.push(g + p + ":" + [...l].join(","));
+  console.log("homes", g, at.size, "places", [...at.values()].reduce((a, l) => a + l.size, 0), "monsters");
+  }
 }
 /* The PoE2 atlas: its sub-trees say what they are about, the rest is read from the mods */
 const ATLAS2_TREE = { Ritual: "ritual", Breach: "breach", Delirium: "delirium", Expedition: "expedition", Abyss: "abyss", Incursion: "incursion", Jado: "jado", Doryani: "doryani", Hilda: "hilda" };

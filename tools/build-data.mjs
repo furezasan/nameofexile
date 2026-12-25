@@ -5,7 +5,7 @@
 //   repoe*.json            class and NPC voice lines   (fetch-repoe.mjs)
 // Output lines use the js/data.js format:  <game> <name> [classes] {themes} | stat text
 // Usage: node tools/build-data.mjs
-import { signed, wordSorts } from "./cut-phrases.mjs";
+import { cutsOf, signed, wholeSign, wordSorts } from "./cut-phrases.mjs";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -578,6 +578,9 @@ console.log("classes", Object.fromEntries(Object.entries(gameClasses).map(([g, l
 
 /* Every line into the database, whole, and out of it again with where its phrases are (tools/cut-phrases.mjs): js/lines1.game.js and js/lines2.game.js. src/generator/making/17-whole-lines.js
    and 17-said-as-it-is.js make names of them. Who says it on the first line, then what they say, then an empty line */
+const wikiHas = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'wiki_fact'").get();
+const cleanPage = t => decode(decode(t)).replace(/<br\s*\/?>/gi, "\n").replace(/\{\{[^{}]*\|([^{}|]*)\}\}/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]*>/g, "");
+const fromPages = (game, fields) => (wikiHas ? db.prepare(`SELECT p.name, f.field, f.value FROM wiki_fact f JOIN wiki_page p ON p.id = f.page WHERE p.game = ? AND f.field IN (${fields.map(() => "?").join(",")}) ORDER BY p.id`).all(game, ...fields).map(r => [r.name, r.field, cleanPage(r.value)]) : []);
 const spoken = new Map();
 for (const game of [1, 2]) {
   const said = new Map(), signs = new Map(), fromWiki = new Set(), say = (who, text, sign, wiki) => {
@@ -593,15 +596,36 @@ for (const game of [1, 2]) {
   if (has(`pob${game}-FlavourText.lua`)) for (const item of values(await readLua(`pob${game}-FlavourText.lua`))) if (item.name) say(["From " + plain(decode(item.name))], values(item.text).map(String).filter(l => !/^\s*[-\u2013\u2014]/.test(l)).join(" "), values(item.text).map(String).filter(l => /^\s*[-\u2013\u2014]/.test(l)).map(l => decode(l).replace(/^[\s\u2013\u2014-]+/, "").trim()).join(", "));
   for (const v of await copied(game, "npcs")) say(v.npcs, v.text, "", true);
   for (const v of await copied(game, "characters")) say(v.characters, v.text, "", true);
+  for (const [name, , t] of fromPages(game, ["flavour_text"])) { const l = t.split("\n"), by = l.filter(x => /^\s*[-\u2013\u2014~]/.test(x)); if (!said.has("From " + name)) say(["From " + plain(name)], l.filter(x => !by.includes(x)).join(" "), by.map(x => x.replace(/^[\s~\u2013\u2014-]+/, "").trim()).join(", "), true); }
   put(db, "line", [...said].map(([text, who]) => ({ game, who: [...who].sort().join("|"), text, long: isLong(text) ? 1 : 0, signed: signs.get(text) || null, source: fromWiki.has(text) ? "wiki" : "game" })));
   const rows = new Map(); for (const r of db.prepare("SELECT who, text FROM line WHERE game = ? ORDER BY id").all(game)) rows.set(r.who, [...(rows.get(r.who) || []), r.text]);
   if (rows.size < 100) throw new Error("hardly any lines for game " + game);
   spoken.set(game, rows);
   console.log("lines", game, said.size, "speakers", rows.size);
 }
+/* What the game says things do, for those nobody speaks of: into the database whole, and the phrases of it into the lines files as "Text <name>". One that is on
+   more than 25 things ("increased damage") is about none of them */
+const TOLD_SORT = { gem_description: "gem", description: "effect", stat_text: "mod", buff_stat_text: "mod", prediction_text: "prophecy", objective: "quest" }, toldBy = new Map();
+for (const game of [1, 2]) {
+  const rows = new Map(), mine = new Set(db.prepare("SELECT name FROM name WHERE game IN (?, 'b')").all(String(game)).map(r => r.name)), tell = (name, sort, text, source) => { const n = plain(decode(String(name))), t = cleanPage(String(text)).replace(/\r/g, "").trim(); if (t && mine.has(n) && !TALK.test(t) && !/NO LONGER USED|[<>]\{/.test(t) && !rows.has(n + "\n" + t)) rows.set(n + "\n" + t, { game, name: n, sort, text: t, source }); };
+  for (const x of Object.values(await readJson(`repoe${game}-items.json`))) if (x.properties && x.properties.description && x.item_class !== "DivinationCard") tell(x.name, "effect", x.properties.description, "game");
+  for (const f of game === 1 ? ["ggg1-tree.json", "ggg1-atlastree.json"] : ["ggg2-tree.json", "poedb2-atlastree.json"]) if (has(f)) (function walk(o) { if (!o || typeof o !== "object") return; if (o.name && Array.isArray(o.stats)) tell(o.name, "passive", [...o.stats, ...[].concat(o.flavourText || [])].join("\n"), "game"); for (const v of Object.values(o)) walk(v); })(await readJson(f));
+  for (const q of await readJson(`poedb${game}-quests.json`)) tell(q.name, "quest", q.says || "", "game");
+  for (const r of db.prepare("SELECT name, line FROM mod WHERE game = ? AND kind IN ('unique', 'base', 'prefix', 'suffix')").all(game)) tell(r.name, "mod", r.line, "game");
+  for (const [name, field, t] of fromPages(game, Object.keys(TOLD_SORT))) if (!/ (?:to this character|Back Attachment|Portrait Frame)/.test(t)) tell(name, TOLD_SORT[field], t, "wiki");
+  put(db, "told", [...rows.values()]); toldBy.set(game, rows);
+}
 const sorts = wordSorts([...new Set([...spoken.values()].flatMap(rows => [...rows.values()].flat()))]);      // from both games: a word is what it is in either
 for (const [game, rows] of spoken) {
-  await writeFile(join(ROOT, "js", `lines${game}.game.js`), `/* GENERATED by tools/build-data.mjs. Dialogue and item text (c) Grinding Gear Games */\n(window.NOE_LINES = window.NOE_LINES || {})[${game}] = ${JSON.stringify([...rows].map(([k, l]) => k + "\n" + l.map(x => signed(x, sorts)).join("\n")).join("\n\n")).replace(/</g, "\\u003c")};\n`);
+  const cut = new Map(), on = new Map();
+  for (const { name, text } of toldBy.get(game).values()) for (const l of text.replace(/\([^)]*\)/g, m => (/\d/.test(m) ? "0" : " ")).split(/\n+/)) for (const [i, n, sort] of cutsOf(l.replace(/\s+/g, " ").trim(), sorts)) {
+    const p = l.replace(/\s+/g, " ").trim().split(" ").slice(i, i + n).join(" ").replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, ""), k = p.toLowerCase(), of = cut.get(name) || new Map();
+    if (k !== name.toLowerCase() && !of.has(k)) { of.set(k, wholeSign(n, sort) + "\t" + p); on.set(k, (on.get(k) || 0) + 1); }
+    cut.set(name, of);
+  }
+  const texts = [...cut].map(([name, l]) => ["Text " + name, [...l].filter(([k]) => on.get(k) <= 25).map(([, s]) => s)]).filter(([, l]) => l.length);
+  console.log("told", game, toldBy.get(game).size, "things", texts.length, "phrases", texts.reduce((n, [, l]) => n + l.length, 0));
+  await writeFile(join(ROOT, "js", `lines${game}.game.js`), `/* GENERATED by tools/build-data.mjs. Dialogue and item text (c) Grinding Gear Games */\n(window.NOE_LINES = window.NOE_LINES || {})[${game}] = ${JSON.stringify([...rows].map(([k, l]) => k + "\n" + l.map(x => signed(x, sorts)).join("\n")).concat(texts.map(([k, l]) => k + "\n" + l.join("\n"))).join("\n\n")).replace(/</g, "\\u003c")};\n`);
 }
 
 db.close();

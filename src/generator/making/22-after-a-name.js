@@ -216,6 +216,7 @@
       // StrAmongTheMarches. Epic spells things out, so there it only fills a gap
       const short = shortForms(r, opts || {}).filter(([v]) => good(v));
       if (!opts || opts.tone !== "epic") left.splice(Math.floor(Math.random() * 3), 0, ...mix(short).slice(0, 1));
+      const others = r.instead ? r.instead().filter(v => good(v) && (!opts || opts.size !== "short" || sizeFits({ name: v }, opts))) : []; delete r.instead;
       const cut = r.name.indexOf("Of"), far = cut > 0 ? said.filter(v => v.startsWith(r.name.slice(0, cut + 2)) || v.endsWith(r.name.slice(cut))) : [];
       const out = said.filter(v => !far.includes(v)).slice(0, left.length ? 1 + Math.round(Math.random()) : 2);
       const add = v => { if (out.length < 3 && !out.includes(v)) out.push(v); };
@@ -235,7 +236,7 @@
       // Misspelled only when there is hardly anything else
       if (out.length + extra.length < 2) extra.push(...[...tighter(r.name), ...near].filter(v => !out.includes(v) && !extra.includes(v) && mine.every(w => v.includes(w))).slice(0, 2 - out.length - extra.length));
       const seen = new Set();      // capitals aside, the game takes a name once
-      let all = out.concat(extra);
+      let all = [...others.slice(0, 2), ...out.concat(extra).filter(v => !others.includes(v))];
       all.slice(0, 4).forEach(one);
       if (opts && opts.size === "short") {      // short ones to try instead as well
         const fits = v => sizeFits({ name: v.replace(/_/g, "") }, opts);

@@ -5,7 +5,7 @@
       //            ascendancy  class  neither  more     ascendancy  class  neither
       fuse:       [  33,    36,     0,     26,       0,       0,     0],     // CrimsonTusk: a word of the capsule and one of the pick
       capsule:    [  31,    25,     7,      6,      28,      25,     9],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
-      said:       [  70,    70,   110,      0,      20,      20,    25],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
+      said:       [  70,    70,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
       ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
       company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
       voice:      [  20,    23,    23,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it

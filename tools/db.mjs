@@ -27,7 +27,10 @@ const TABLES = {
     -- Everything said or written in the game, whole. who is parted by |; long is 1 when it can't be a name by itself. signed: the name under an item's text.
     -- source: game, or wiki for dialogue that only a wiki has a copy of
     CREATE TABLE line (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, who TEXT NOT NULL, text TEXT NOT NULL, long INTEGER NOT NULL, signed TEXT, source TEXT NOT NULL);
-    CREATE INDEX line_who ON line (who);`,
+    CREATE INDEX line_who ON line (who);
+    -- What the game says a thing does: gems, items, passives, quests. sort: gem, effect, mod, passive, quest or prophecy. source: game, or wiki for what only a wiki has a copy of
+    CREATE TABLE told (id INTEGER PRIMARY KEY, game INTEGER NOT NULL, name TEXT NOT NULL, sort TEXT NOT NULL, text TEXT NOT NULL, source TEXT NOT NULL);
+    CREATE INDEX told_name ON told (name);`,
   words: `
     CREATE TABLE stand_in (word TEXT NOT NULL, describes INTEGER NOT NULL, other TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (word, describes, other));
     -- list: names, words or slang. place 1 is what most players mean by it. used 0: for the search box only

@@ -10,7 +10,7 @@
       for (const block of String(text || "").split("\n\n")) {
         const lines = block.split("\n"), who = lines.shift().split("|"), at = lines.map(l => l.indexOf("\t")), said = lines.map((l, i) => l.slice(at[i] + 1)), row = { game: String(game), who, said, cuts: lines.map((l, i) => l.slice(0, Math.max(0, at[i]))) };
         if (!said.length) continue;
-        wholeAll[game].push(row);
+        if (!/^Text /.test(who[0])) wholeAll[game].push(row);      // what a gem or passive does is for that one alone
         for (const w of who) keepIn(wholeBy, game + "|" + w.toLowerCase(), row);
       }
       heardOf.clear();
@@ -41,7 +41,7 @@
       return e;
     }
     const VOICED = new Set(entries.filter(e => e.cat === "class").map(e => e.name.toLowerCase()));
-    const saidIn = row => row.who.map(w => (/^From /.test(w) ? w : w + " line")).slice(0, 3).join(", ");
+    const saidIn = row => row.who.map(w => (/^From /.test(w) ? w : w.replace(/^Text /, "From ") !== w ? w.replace(/^Text /, "From ") : w + " line")).slice(0, 3).join(", ");
     function hearLines(rows, about) {      // rows: [line, who said it]
       slotsOf(gameNow);
       for (const [text, row, cuts] of rows) for (const p of new Set([...phrasesOf(text), ...cutsIn(text, cuts).map(x => x.text)])) {

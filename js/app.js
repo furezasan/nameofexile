@@ -531,6 +531,8 @@
     };
     const traced = p => {
       if (picked.has(p.source.id) || p.source.cat === "class" || p.source.cat === "own") return "";
+      if (p.source.people && picks.length) return `, ${esc(p.source.people)} like ${graphLink(gen.byId.get(picks[0]), gen.byId.get(picks[0]).name)}`;
+      if (p.source.by !== undefined && picks.length) { const x = gen.byId.get(p.source.by), t = gen.trace(x.id, picks, gameNow()); return t && !t.theme && !t.shared ? tieSaid(t, x) : wayOf({ source: { id: x.id } }); }      // the line of somebody the pick is tied to
       let t = gen.trace(p.source.id, picks, gameNow());
       if (p.source.cat === "quote" && (!t || t.say === "spoken by")) return "";      // the line says whose it is
       const way = !t || t.theme || t.shared ? wayOf(p) : ""; if (way) return way;

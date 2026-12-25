@@ -57,7 +57,7 @@
       const atlas = atlasTied(o, game, true).filter(([x]) => here(x));
       add("inIt", atlas.filter(([, w]) => w >= 2).map(([x]) => x), "content"); add("near", atlas.filter(([, w]) => w < 2).map(([x]) => x), "content");      // a passive about every strongbox is not as close as one that names it
       add("lives", (bossAt.get(o.id) || []).filter(here), o.cat === "place" ? "boss" : "area");
-      if (game === "1") add("lives", (homeOf().get(o.id) || []).filter(here), o.cat === "place" ? "lives" : "home");
+      add("lives", (homeOf(game).get(o.id) || []).filter(here), o.cat === "place" ? "lives" : "home");
       if (o.cat === "unique") { add("base", (wornOn.get(game + "|" + o.name) || []).map(n => find(n, ["base"])).filter(Boolean), "worn"); add("mention", loreOf(o).map(t => t.P && whoIsHere(t.P, game)).filter(Boolean), "folk"); }
       if (o.cat === "base") add("base", (madeOn.get(game + "|" + o.name) || []).map(n => find(n, ["unique"])).filter(Boolean), "made");
       if (o.cat === "notable" || o.cat === "keystone") add("near", (nextTo.get(game + "|" + o.name) || []).map(n => find(n, ["notable", "keystone"])).filter(Boolean), "near");
@@ -276,7 +276,7 @@
         const maker = madeSaid(e, p); if (maker) put(18.5, p, maker, { say: maker });
         const bond = bondSaid(e, p); if (bond) put(19, p, bond, { say: bond });
         if ((bossAt.get(e.id) || []).includes(p)) put(17.5, p, "its boss", { say: e.cat === "place" ? "home of" : "fought in" });
-        else if (game === "1" && (homeOf().get(e.id) || []).includes(p)) put(17, p, "its home", { say: e.cat === "place" ? "home of" : "lives in" });
+        else if ((homeOf(game).get(e.id) || []).includes(p)) put(17, p, "its home", { say: e.cat === "place" ? "home of" : "lives in" });
         if (e.cat === "support" && p.cat === "skill" && gemFits(p, e) || p.cat === "support" && e.cat === "skill" && gemFits(e, p)) put(5, p, "support gems", { say: e.cat === "support" ? "supports" : "supported by" });
         for (const [x, kind, say] of tiesOf(e, game, p)) if (x === p) put(kind === "ours" ? 3 : 15.5 - FAR[kind], p, ([e, p].find(l => l.cat === "league") || { name: "tie" }).name, { say: say.replace(/^(?:is|are|was|were) /, "").replace(/^(?:an?|the) /, "") });
         if (atlasTied(e, game).some(([x]) => x === p) || atlasTied(p, game).some(([x]) => x === e)) put(13, p, "the atlas");

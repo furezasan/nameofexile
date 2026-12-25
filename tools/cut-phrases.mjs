@@ -73,8 +73,11 @@ export function cutsOf(line, sorts, most = 23) {
       if (isOnlyThing(w) && /^(?:and|or)$/.test(n) && isOnlyThing(after(k + 2)) && !PLAIN.has(w) && !PLAIN.has(L[k + 2]) && !isLook(L[k - 1] || "") && !isThing(L[k - 1] || "") && free(k + 3)) keep(k, 3, "both");
     }
   }
-  return [...out].map(([k, sort]) => [...k.split(",").map(Number), sort]);
+  // CatchTheFish and TheFloodgatesOpen: there is a thing in it that could be another
+  return [...out].map(([k, sort]) => { const [i, n] = k.split(",").map(Number), l = L.slice(i, i + n), thing = j => isOnlyThing(l[j]) && !PLAIN.has(l[j]); return [i, n, n > 2 && sort === "act" && DET.has(l[n - 2]) && thing(n - 1) ? "take" : n > 2 && /^(?:sentence|clause|part)$/.test(sort) && /^(?:the|my|your|our|his|her)$/.test(l[0]) && thing(1) && !name(i + 1) && (/^(?:is|was|has|will|must|can|never|shall)$/.test(l[2]) || isAct(l[2].replace(/s$/, "")) && !isThing(l[2])) ? "is" : sort]; });
 }
 /* Three signs a phrase: two for its first word and one for its sort and length. They stand before the line, with a tab between. src/generator/making/17-said-as-it-is.js reads them */
-const SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", SORTS = ["sentence", "clause", "part", "act", "look", "of", "where", "both"];
+const SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", SORTS = ["sentence", "clause", "part", "act", "look", "of", "where", "both", "take", "is"];
 export const signed = (line, sorts) => cutsOf(line, sorts).filter(([i]) => i < 3844).map(([i, n, sort]) => SIGNS[Math.floor(i / 62)] + SIGNS[i % 62] + SIGNS[SORTS.indexOf(sort) * 5 + n - 2]).join("") + "\t" + line;
+// The same for a phrase that stands alone
+export const wholeSign = (n, sort) => "00" + SIGNS[SORTS.indexOf(sort) * 5 + n - 2];

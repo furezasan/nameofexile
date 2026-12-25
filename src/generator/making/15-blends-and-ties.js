@@ -409,13 +409,13 @@
       }
       return l;
     }
-    let homeSeen = null, contentSeen = null;
-    function homeOf() {      // which monsters live where, both ways round
-      if (homeSeen) return homeSeen;
-      homeSeen = new Map();
-      const at = (n, cats) => entries.find(x => x.name === n && x.game !== "2" && cats.includes(x.cat)), foes = new Map(entries.filter(x => ["monster", "beast"].includes(x.cat) && x.game !== "2").map(x => [x.name, x])), spots = new Map(entries.filter(x => x.cat === "place" && x.game !== "2").map(x => [x.name, x]));
-      for (const row of ((typeof window !== "undefined" && window.NOE_HOMES) || "").split(";").filter(Boolean)) { const i = row.indexOf(":"), p = spots.get(row.slice(0, i)); if (p) for (const n of row.slice(i + 1).split(",")) { const m = foes.get(n); if (m) { keepIn(homeSeen, p.id, m); keepIn(homeSeen, m.id, p); } } }
-      return homeSeen;
+    let contentSeen = null; const homeSeen = {};
+    function homeOf(game) {      // which monsters live where, both ways round
+      if (homeSeen[game]) return homeSeen[game];
+      const homes = homeSeen[game] = new Map(), other = game === "1" ? "2" : "1";
+      const foes = new Map(entries.filter(x => ["boss", "monster", "beast"].includes(x.cat) && x.game !== other).map(x => [x.name, x])), spots = new Map(entries.filter(x => x.cat === "place" && x.game !== other).map(x => [x.name, x]));
+      for (const row of ((typeof window !== "undefined" && window.NOE_HOMES) || "").split(";").filter(Boolean)) { const i = row.indexOf(":"), p = row[0] === game && spots.get(row.slice(1, i)); if (p) for (const n of row.slice(i + 1).split(",")) { const m = foes.get(n); if (m) { keepIn(homes, p.id, m); keepIn(homes, m.id, p); } } }
+      return homes;
     }
     function atlasTied(e, v, all) {
       if (!contentSeen) contentSeen = new Map();
