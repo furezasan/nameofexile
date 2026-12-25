@@ -669,6 +669,23 @@ function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-
   source = "game"; console.log("looked up by hand", made);
 }
 
+/* Loot: what a boss drops, what a quest hands out, and the currency that falls. Not what only a vendor, a recipe or a bench gives */
+{
+  const db = openDb(), all = (s, ...x) => db.prepare(s).all(...x), loot = nodes.find(n => n.name === "Loot" && n.cat === "term"); if (!loot) throw new Error("no page for Loot");
+  const at = new Map(), key = (cat, name) => cat + "|" + name.toLowerCase(), put = n => at.set(key(n.cat, n.name), [...(at.get(key(n.cat, n.name)) || []), n]); nodes.forEach(put);
+  const had = new Set(links.flatMap(l => l.b === loot ? [l.a] : l.a === loot ? [l.b] : [])), made = { dropped: 0, given: 0, falls: 0 };
+  const take = (n, how, ab, ba, g, from) => { if (!n || had.has(n) || /^(?:Runeforged|Runemastered|Synthesised|Foulborn) /.test(n.name)) return; had.add(n); source = from; link(n, loot, FACT, ab, ba, g); made[how]++; };
+  for (const l of links.slice()) if (l.type === 3 && l.ab === "drops") take(l.b, "dropped", "is dropped as", "includes the drop", l.game, "game");
+  const CATS = ["unique", "currency", "mechitem", "skill", "support", "socket", "base", "card"], find = (name, g, cats) => { for (const c of cats) { const n = (at.get(key(c, name)) || []).find(n => n.game === "b" || String(n.game) === g); if (n) return n; const e = entries.find(e => e.cat === c && !e.hidden && e.name.toLowerCase() === name.toLowerCase() && (e.game === "b" || String(e.game) === g)); if (e) { const n = { name: e.name, cat: e.cat, game: String(e.game) }; nodes.push(n); call(n.name, n); put(n); return n; } } return null; };
+  for (const r of all("SELECT DISTINCT w.name, w.game FROM wiki_page w JOIN wiki_fact f ON f.page = w.id WHERE w.kind = 'item' AND f.field LIKE 'quest_reward%_type' AND f.value = 'quest'")) take(find(r.name, String(r.game), CATS), "given", "can be handed out as", "includes the reward", String(r.game), "wiki");
+  const fact = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field = ?"), said = (p, f) => fact.get(p, f)?.value || "";
+  for (const p of all("SELECT id, name, game FROM wiki_page WHERE kind = 'item' AND sort = 'StackableCurrency' AND gone = 0 ORDER BY id")) {
+    const how = said(p.id, "drop_text"); if (said(p.id, "drop_enabled") === "false" || said(p.id, "is_drop_restricted") === "true" && !/\b(?:drops?|dropped|chests?|monsters?|boss(?:es)?|encounters?)\b/i.test(how)) continue;
+    take(find(p.name, String(p.game), ["currency"]), "falls", "drops as", "includes the currency", String(p.game), "wiki");
+  }
+  db.close(); source = "game"; console.log("loot", made);
+}
+
 /* The passives next to each other on the tree. The generator has these from the tree itself */
 const BESIDE = 33;
 {

@@ -973,6 +973,7 @@ b Treachery {night}
 b Martyrdom {sacrifice}
 b Wealth {wealth}
 b Greed {wealth}
+b Loot {wealth} | Drops, items
 b Hunger {blood}
 b Pain {blood}
 b Silence {night}
@@ -1995,7 +1996,6 @@ b thing: Tier List = TierLists | Rankings
 b thing: Passive Tree = PassiveTrees, SkillTrees | Skill tree, passives
 b thing: Skill Points = SkillPoints | Passive points
 b thing: Stash Tabs = StashTabs, QuadTabs, PremiumTabs | Quad tab, premium tab
-b thing: Loot = Loot, Drops | Drops, items
 b thing: RNG = RNG, GoodRolls | Luck, random
 b thing: DPS = DPS, Damage | Damage per second
 b thing: Economy = Economy | Market, prices

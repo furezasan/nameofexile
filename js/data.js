@@ -959,6 +959,7 @@ b Treachery {night}
 b Martyrdom {sacrifice}
 b Wealth {wealth}
 b Greed {wealth}
+b Loot {wealth} | Drops, items
 b Hunger {blood}
 b Pain {blood}
 b Silence {night}
@@ -1981,7 +1982,6 @@ b thing: Tier List = TierLists | Rankings
 b thing: Passive Tree = PassiveTrees, SkillTrees | Skill tree, passives
 b thing: Skill Points = SkillPoints | Passive points
 b thing: Stash Tabs = StashTabs, QuadTabs, PremiumTabs | Quad tab, premium tab
-b thing: Loot = Loot, Drops | Drops, items
 b thing: RNG = RNG, GoodRolls | Luck, random
 b thing: DPS = DPS, Damage | Damage per second
 b thing: Economy = Economy | Market, prices
@@ -2511,6 +2511,7 @@ Revenge: Avenging Hunting Reckoning Stalking | Avenged Wronged Betrayed Punished
 Treachery: Betraying Scheming Lying Plotting | Betrayed Deceived Backstabbed Framed Exiled | Betray Scheme Deceive
 Martyrdom: Suffering Sacrificing Kneeling Offering | Sacrificed Martyred Offered Condemned | Suffer Kneel Sacrifice
 Wealth: Hoarding Trading Plundering Counting | Plundered Gilded Hoarded Robbed Ransomed | Hoard Plunder Trade
+Loot: Looting Plundering Scavenging Dropping Gathering | Looted Plundered Pillaged Dropped Claimed | Loot Plunder Gather
 Greed: Hoarding Craving Grasping Coveting | Hoarded Robbed Coveted Swindled Devoured | Hoard Crave Covet
 Hunger: Starving Devouring Feasting Gnawing | Devoured Starved Consumed Famished/ | Feast Starve Devour Hunger
 Pain: Suffering Aching Screaming Stinging | Tortured Tormented Lashed Wounded Punished | Suffer Ache Scream Endure
@@ -2620,6 +2621,7 @@ Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun The
 Mote of the Martyr's Power: MoteOfPower MoteOfTheMartyr TheMartyrsMote ClaimTheMote PowerOfTheMartyr OneMoteRemains | MoteTaxCollector FreePassivePoint SmallMoteBigPower | ThanksForThePoint SomeoneElseDied MoteEnjoyer
 Martyr of the First Edict: TheFirstEdict ByTheFirstEdict MartyrOfTheEdict ChosenByTheEdict HundredLevelsGiven | LevelHundredRegret TookTheEdictForYou | YouGotAPointForThis WasLevelHundred
 Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
+Loot: TheSpoilsAreMine ToTheVictorTheSpoils WhatTheDeadLeave TheFallenProvide PriceOfTheKill NothingLeftBehind | OneMoreDrop LootFirstAskLater InventoryIsFull DibsOnThat | FilterHidMyMirror LootedAllFoundNothing PickedUpEveryBow TooStrictForThis
 Greed: NeverEnough GreedAteTheKing TheHungryPurse OneCoinTooMany | FullStash JustOneMoreTab MineMineMine | StashTabSale PickedUpWisdoms LootsEverything
 Hunger: StillHungry TheFeastNeverEnds FedOnNothing TheMawRemembers LastSupperAlone | SnackTime SecondBreakfast MidnightKebab | SkippedLunch OrderedPizza HangryBuild
 Pain: PainIsATeacher WeWhoSuffer AgonyKnowsMe NoComfortHere TaughtByScars | Ouch StubbedToe WalkItOff | ItOnlyHurtsALot PainPeko TakeAnAspirin

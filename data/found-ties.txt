@@ -1189,6 +1189,71 @@ mechanic 2 | Mote of the Martyr's Power | place:Site of the Chosen | appears at 
 mechanic 2 | Mote of the Martyr's Power | mechanic:Skill Tree | gives a point for the | gets a point from the | wiki
 place 2 | Site of the Chosen | term:Martyrdom | | | wiki
 
+# --- Chains: from an idea through what happens in the story to something you use, one true step at a time. War, The Father of War, Book of Skill, Skill Tree.
+# Each step was read on 25 Dec 2026 in the quest's own text or on its wiki page. The other way in is what an idea's own words find (data/concepts.txt, data/broad-ideas.txt)
+quest 1 | An End to Hunger; An Indomitable Spirit; In Service to Science; Kishara's Star; Kitava's Torments; Love is Dead; Piety's Pets; Queen of Despair; Queen of the Sands; Reflection of Terror; The Cloven One; The Dweller of the Deep; The Father of War; The Gemling Legion; The Marooned Mariner; The Master of a Million Faces; The Puppet Mistress; The Ruler of Highgate; The Way Forward; Victario's Secrets; Vilenta's Vengeance; Web of Secrets | mechitem:Book of Skill | is repaid with a | is what you get for | wiki
+mechitem 1 | Book of Skill | mechanic:Skill Tree | gives a point for the | gets points from the | game
+mechitem 1 | Atlas Book of Skill | mechanic:Atlas Tree | gives points for the | gets points from the | game
+mechitem 2 | Deranging Book of Knowledge; Otherworldly Book of Knowledge; Ritualistic Book of Knowledge; Runic Book of Knowledge | mechanic:Atlas Tree | gives points for the | gets points from the | game
+mechitem 2 | Book of Specialisation; Mist-shrouded Tome; Tattoo of Hinekora; Warden's Ledger | mechanic:Skill Tree | gives points for the | gets points from the | game
+mechitem 1 | Book of Skill | term:Knowledge | | | ours
+mechitem 2 | Deranging Book of Knowledge; Otherworldly Book of Knowledge; Ritualistic Book of Knowledge; Runic Book of Knowledge | term:Knowledge | | | game
+quest 1 | The Father of War | term:War | | | wiki
+mechanic b | Father of War | term:War | | | game
+mechanic b | Father of War | god:Tukohama, Karui God of War | is a name for | is also called the | game
+mechanic b | Father of War | quest:The Father of War | is met in | is about the | wiki
+quest 1 | Kitava's Torments | term:Pain | | | game
+quest 1 | An End to Hunger | term:Hunger | | | game
+quest 1 | Love is Dead | term:Love; term:Death | | | game
+mechitem 1 | Ankh of Eternity | term:Eternity | | | game
+mechitem 1 | Ankh of Eternity | quest:Love is Dead; boss:Tolman, the Exhumer | brings Tolman back in | needs the | wiki
+quest 1 | Reflection of Terror | term:Fear; term:Mirror | | | game
+quest 1 | Queen of Despair | term:Hope | stands against | is what is lost to the | game
+quest 1 | Vilenta's Vengeance | term:Revenge | | | game
+quest 1 | Web of Secrets; Victario's Secrets | term:Secret | | | game
+quest 1 | Queen of the Sands | term:Desert | | | game
+quest 1 | Kishara's Star | term:Star | | | game
+quest 1 | An Indomitable Spirit | term:Soul | | | game
+quest 1 | Deal with the Bandits | mechitem:The Apex | is about the pieces of | is put together in | wiki
+quest 1 | Deal with the Bandits | mechanic:Skill Tree | can give a point for the | can get a point from | wiki
+mechanic 1 | Nightmare Map | term:Nightmare | | | game
+mechanic 1 | Nightmare Map | mechanic:Atlas Tree | gives a point for the | gets a point from each | wiki
+boss b | Izaro | term:Crown; term:King | sought someone worthy of the | is what was sought by | wiki
+place 1 | Trial of Lingering Pain | term:Pain | | | game
+place 1 | Trial of Swirling Fear | term:Fear | | | game
+place 1 | Trial of Burning Rage | term:Fury | | | game
+place 1 | Trial of Lingering Pain; Trial of Swirling Fear; Trial of Burning Rage; Trial of Crippling Grief; Trial of Piercing Truth; Trial of Stinging Doubt | place:The Lord's Labyrinth | opens the way to | is reached by the | wiki
+place b | The Lord's Labyrinth | mechanic:Ascendancy Class | is where you earn your | is earned in | wiki
+boss 1 | The Goddess | boss:Izaro | is made after the one on the back of | carries the likeness of | wiki
+boss 1 | The Goddess | term:Justice | | | wiki
+boss 2 | Goddess of Justice | term:Justice | | | game
+boss 2 | Goddess of Justice | mechanic:Flask | gives you more from every | gives more thanks to the | wiki
+mechitem 1 | Moon Orb | term:Moon | | | game
+mechitem 1 | Sun Orb | term:Sun | | | game
+quest 1 | Lunar Eclipse | mechitem:Moon Orb; term:Moon | is about the | is wanted in | wiki
+quest 1 | Lunar Eclipse | god:Lunaris, Eternal Moon; god:Solaris, Eternal Sun | ends with | is met in | wiki
+mechitem 1 | Mortal Hope | term:Hope | | | game
+mechitem 1 | Mortal Hope | place:The Alluring Abyss | helped open | was opened with | wiki
+mechitem 1 | Sacrifice at Dawn | term:Dawn; term:Martyrdom | | | game
+mechitem 1 | Sacrifice at Dawn | place:The Apex of Sacrifice | helped open | was opened with | wiki
+boss b | The King in the Mists | term:King | | | game
+mechitem 2 | Gembloom Skull; Gemrot Skull; Gemcrust Skull | stat:Spirit | gives you more | grows with the | wiki
+mechitem 2 | Gemrot Skull | term:Rot | | | game
+boss 2 | Zarokh, the Temporal | place:Trial of the Sekhemas | is at the end of the | ends with | wiki
+boss 2 | Zarokh, the Temporal | term:Time | | | game
+place 2 | Trial of the Sekhemas | mechanic:Ascendancy Class; mechanic:Ascendancy Points | is where you earn your | is earned in the | wiki
+term b | Darkness | place:Azurite Mine | fills the | is filled with | wiki
+term b | Light | place:Azurite Mine | is what keeps you alive in the | is deadly without | wiki
+boss b | Navali | term:Fate | weighs you on the scales of | is weighed by | game
+boss 2 | Arbiter of Ash | term:Ash | | | game
+boss 2 | Arbiter of Ash | place:The Burning Monolith | waits behind | hides the | wiki
+quest 1 | Fallen from Grace | term:Downfall | | | game
+# Loot itself takes in what bosses drop, what quests hand out and the currency that falls (tools/build-graph.mjs)
+mechanic b | Loot Filter | term:Loot | sorts out your | is sorted out by your | game
+mechanic b | Vendor | term:Loot | buys the rest of your | ends up at the | ours
+mechanic 1 | Loot and Pillage | term:Loot | | | game
+stat b | Item Rarity | term:Loot | makes for better | is better with more | ours
+
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
 none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)
 none | habit: Stalling; Twink | A word for how somebody plays, not a thing of the game

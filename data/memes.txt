@@ -36,6 +36,9 @@ Slot Machine | about: Ritual | means: Rerolling the favours in Ritual once more,
 Streamer Client | about: Ultimatum | means: When Ultimatum launched in 2021, players waited hours to log in while streamers were let in first. The developers called it a mistake, but the joke stuck: streamers must play on a client of their own, with better drops.
 Fishing Secrets | about: Fishing Rod; Krillson, Master Fisherman | means: The developers keep hinting that you can fish. Nobody has ever shown it, and players say that anyone who tells the secret gets banned. | knowyourmeme: subcultures/path-of-exile
 
+[Meme | Every Game With Loot]
+Loot Goblin | about: Loot; Loot Filter | means: Whoever stops for every drop, fight or no fight. Any game where monsters leave things behind has a few.
+
 [Meme | Stream Chat]
 Le Toucan | means: A toucan drawn in text, with the words that it has arrived. It gets posted in global chat, and everyone answers with praise. It came from Twitch chat. | knowyourmeme: le-toucan
 Pog | means: Said when something great happens, like a rare drop. It comes from PogChamp, a Twitch emote of an amazed face from 2012. | knowyourmeme: pogchamp

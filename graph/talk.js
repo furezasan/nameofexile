@@ -2223,4 +2223,4 @@ window.NOE_FLAVOUR = {"0":[["When you have slain all of your enemies,\nwhat is l
 "23603":[["30% increased Effect of Cruelty",1],["+10% to Damage over Time Multiplier if you've Killed Recently",1],["15% increased Duration of Ailments on Enemies\n15% increased Skill Effect Duration",1],["10% less Damage Taken from Damage over Time",1]],
 "23605":[["80% increased Duration of Ailments inflicted by Retaliation Skills",1],["Retaliation Skills Debilitate Enemies for 3 seconds on Hit",1],["20% increased Armour for each different Retaliation Skill you've used in the past 10 seconds",1],["10% chance when you use a Retaliation Skill for a different Retaliation Skill to become Usable",1],["100% increased Cost Efficiency of Retaliation Skills",1]],
 "23617":[["10% more Skill Effect Duration",1],["10% less Skill Effect Duration",1],["Debuffs on you expire 15% faster",1],["20% reduced Elemental Ailment Duration on you",1]],
-"24751":[["Into darkness, horror, madness...\nSo goes the descent.",1]]};
+"24753":[["Into darkness, horror, madness...\nSo goes the descent.",1]]};

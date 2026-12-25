@@ -38,6 +38,7 @@ Revenge = Vengeance Retribution Reckoning Vendetta Grudge Wrath Spite Justice Pa
 Treachery = Betrayal Treason Deceit Backstab Lie Perfidy Knife Mask Bargain | Traitor Judas Turncoat Deceiver Informant | Loyalty Trust Oath Honour Faith
 Martyrdom = Offering Sacrifice Tribute Altar Ritual Martyrdom Tithe Libation Knife Pyre | Martyr Supplicant Priest Victim Chosen | Greed Mercy Salvation Survival
 Wealth = Gold Treasure Hoard Coin Fortune Riches Vault Plunder Jewel Bounty | Merchant Hoarder Magnate Banker Miser | Poverty Rags Debt Dust Famine
+Loot = Drops Spoils Plunder Treasure Haul Bounty Hoard Windfall Trophy Reward Prize Coin | Looter Goblin Plunderer Scavenger Hoarder Collector | Poverty Vendor Dust Rags
 Greed = Avarice Hunger Hoard Gluttony Coin Vault Gold Want | Hoarder Miser Glutton Collector | Charity Mercy Enough Generosity
 Hunger = Famine Feast Appetite Starvation Thirst Maw Gluttony Craving | Devourer Glutton Cannibal Starveling | Feast Plenty Fullness Harvest
 Pain = Agony Torment Anguish Suffering Misery Ache Torture Sting Lash | Tormentor Torturer Sufferer Masochist | Joy Comfort Mercy Bliss Relief
