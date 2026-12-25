@@ -1,489 +1,491 @@
-# How the people of Wraeclast are tied: A, what A is to B, B, the game (1, 2 or b), then the game's own line that says so: its game, who speaks (* an item's flavour text), the line.
-# Every tie here has been read against its line. No line, no tie.
-Kaom	slayer	Akoya	1	1	Akoya	Kaom took it, and my head, when he slew me in his bid to unite the tribes.
-Solaris	sister	Lunaris	b	1	Maramoa	Lunaris, Eternal goddess of the Moon and her sister, Solaris of the Sun, have risen to reclaim what was once their own.
-Arohongui	daughter	Lani	b	1	Maata	At night, we hunted by the light given by Lani Hua, and then Arohongui, her daughter.
-Ramako	lover	Lani	b	1	Ikiaho	That is because Ramako has long loved Lani Hua, Arohongui's mother, in secret.
-Kira	sister	Tasuni	b	1	Tasuni	My sister, Kira has grown obsessed with the Vulture of the Wastes, our goddess Garukhan.
-Tasuni	brother	Kira	b	1	Irasha	Whether Kira works alone or in pact with her brother Tasuni, I know not.
-Zana	daughter	Valdo	b	1	Helena	Twenty years ago, a man named Valdo Caeserius, Zana's father, was trapped in the Atlas by the actions of High Templar Venarius.
-Venarius	jailer	Valdo	b	1	Helena	Twenty years ago, a man named Valdo Caeserius, Zana's father, was trapped in the Atlas by the actions of High Templar Venarius.
-Annest	daughter	Medved	b	1	Dannig	Annest, daughter of Medved and Vorana, was sent back to the homeland to be raised in safety.
-Annest	daughter	Vorana	b	1	Dannig	Annest, daughter of Medved and Vorana, was sent back to the homeland to be raised in safety.
-Brutus	creation	Shavronne	b	1	Tarkleigh	Shavronne of Umbra, the very witch that made Brutus the man he was.
-Dialla	consort	Malachai	b	1	The Purity Chronicles	Malachai, Thaumaturge Laureate, and his gemling consort, Lady Dialla, were captured by Victario Nevalius' citizen revolutionaries shortly thereafter.
-Amarissa	daughter	Daresso	b	1	Sailor's Skin	Come, Daresso, Ambrosia and Amarissa must meet their father.
-Tukohama	punisher	Kitava	b	1	Kitava's Hunger I	When Tukohama arrived home in his mighty canoe, Arohongui asked him to punish Kitava for his selfish gluttony. Tukohama, our Father of War, agreed and pulled the sharpest tooth from his own mouth.
-Valako	punisher	Kitava	b	1	Kitava's Hunger II	Valako used his own jawbone as a hook, impaled Kitava on it, and cast both into the sea.
-Draven	husband	Asinia	b	2	Asinia	Beloved Draven, aid me!
-Victario	jailer	Malachai	b	1	The Purity Chronicles	Malachai, Thaumaturge Laureate, and his gemling consort, Lady Dialla, were captured by Victario Nevalius' citizen revolutionaries shortly thereafter.
-Lumerius	son	Oriana	b	2	Warrior	Oriana is searching for her son... for Lumerius.
-Oriana	raiser	Jamanra	b	2	Risu	She left for Ezomyte lands, vowing to return with something that would resurrect our greatest hero, Jamanra.
-Garukhan	beloved	Sin	b	1	Sin	In truth, it was for Garukhan that I sowed the Dark Ember within the depths of Highgate. When love cannot be slain, it must be laid down to sleep.
-Shakari	daughter	Garukhan	b	1	Sin	Once a beauty who held captive the hearts of men and women alike, Shakari's splendour decayed into lust... for the power possessed by her skyborn mother.
-Kaom	slayer	Marceus	b	1	The Purity Chronicles	Kaom honoured his bravery by wearing Marceus' bejewelled head upon his belt from that day on. Having secured a safe harbour for landing reinforcements, Kaom continued his conquest of the coast, slaughtering the Eternal citizens and clearing the way for the first ever settlement of Karui upon the Wraeclastian mainland.
-Ondar	slayer	Chitus	b	1	The Purity Chronicles	During the celebration of the Night of a Thousand Ribbons, Ondar struck Chitus down with blades tainted with the most virulent of poisons.
-Voll	usurper	Chitus	b	1	Hargan	I'm no history scholar, but I know that Emperor Chitus was overthrown by Voll of Thebrus in the so-called 'Purity Rebellion'. But Voll had the shortest reign of any Eternal Emperor.
-Avarius	vessel	Innocence	b	1	Utula	It's High Templar Avarius I'm talking about, although he's so filled to the eyeballs with Innocence that it's hard to tell where the man ends and the god begins these days. That's good news for us.
-Trialmaster	servant	Chaos	b	1	The Trialmaster	Chaos aid me!
-Varashta	foe	Saresh	b	1	Saresh, The Weeping Black	Varashta? Do you believe her unbiased and truthful?
-Jun	foe	Catarina	b	1	Jun	No more games, Catarina. I'm going to kill you.
-Cassia	foe	The Blight	1	1	Cassia	Before we strike at the heart of the Blight, please make sure you're ready for what awaits us. This would be a very inconvenient time for you to die.
-Einhar	hunter	Farrul	b	1	Einhar	It is also how I learned that Farrul's secrets lie in the blood of hounds, cats, and others of warm blood. Go, find many, and we will find Farrul.
-Einhar	hunter	Fenumus	b	1	Einhar	The path to Fenumus is in the blood of bugs. Spiders.
-Einhar	hunter	Saqawal	b	1	Einhar	She reminds Einhar of the great, feathered Saqawal. I like to sneak up behind her as if she was Saqawal and I were Einhar, and I try to pounce like Einhar would pounce.
-Einhar	hunter	Craiceann	b	1	Einhar	Einhar knows the secret of Craiceann. It lies in the bellies of the sea creatures.
-Tujen	kin	Scythe	b	1	Tujen	They were called the Black Scythe Mercenaries. Their founder, a particularly heroic warrior by the name of Vorana, shares ties to my bloodline.
-Rog	seeker	Chalice	b	1	Rog	I am bound by honour to discover the fate of Uhtred and the Order of the Chalice. I'll trade you for any relics that you find with their marks and runes.
-Gwennen	seeker	Circle	b	1	Gwennen	I am honour-bound to discover the fate of Medved and the Druids of the Broken Circle. They believed they could see into the future by peering into the past.
-Dannig	seeker	Knights	b	1	Dannig	My quest is to investigate the Knights of the Sun and acquire their relics. I'm willing to trade other less important relics for theirs.
-Sin	brother	Innocence	b	1	Innocence	Sin: Brother! You have seen better days, I am sure, but for now, you must rouse yourself.
-Sin	father	Shakari	b	1	Sin	We parted ways, yet not before my young Queen of the Sands was born into this world of filth and horror. Now you see how I must suffer for the sake of humanity, to lay mine own daughter upon the sacrificial altar.
-Arakaali	jailer	Sin	b	1	Sin	For years I lay trapped in her webbed sheets.
-Piety	vassal	Dominus	1	1	Grigor	You've cut the strings but the master remains: Dominus.
-Gravicius	vassal	Dominus	1	1	Hargan	Gravicius is the mailed and bloodied right hand of Dominus. And I thought the Templar were meant to be spiritual men of deepest humanity.
-Bannon	vassal	Dominus	1	1	Bannon	I went where Dominus ordered me to go.
-Bannon	vessel	Innocence	1	1	Bannon	In truth, I'm honoured to have been chosen to be Innocence's vessel.
-Maxarius	servant	Innocence	1	1	Vilenta	Apparently it was a gift from Innocence to the first High Templar, Maxarius. Dominus couldn't even bear to touch the thing so he had it locked up in the Ossuary.
-Dominus	successor	Venarius	1	1	Kirac	Dominus was the next High Templar, and thus the one who declared his predecessor's pursuits heretical and had them sealed as blasphemous.
-Avarius	successor	Dominus	1	1	Utula	With Dominus away in Wraeclast, someone had to keep the wheels of oppression turning. Avarius was only too happy to take the job.
-Dominus	exiler	Cassia	1	1	Cassia	Unfortunately, as you know, little slips past Dominus. I was exiled as a matter of secrecy.
-Clarissa	lover	Tolman	1	1	Hargan	We're missing some doe-eyed lovers, Clarissa and Tolman.
-Piety	slayer	Tolman	1	1	Maramoa	Tolman's dead then. Another victim of Piety's cruelty.
-Grigor	creation	Piety	1	1	Grigor	When Piety was... experimenting on me, my consciousness was mercifully fleeting.
-Cameria	disciple	Gravicius	1	1	Kirac	That bastard Gravicius and his psychotic disciple Cameria... but I suppose I shouldn't blame Helena for that.
-Hargan	guardian	Clarissa	1	1	Hargan	I was Clarissa's guardian angel back in Oriath.
-Vilenta	assistant	Piety	1	1	Vilenta	Piety and I have devoted ourselves to the betterment of the human condition. As for our methods, Piety had a saying that summed it up nicely.
-Vilenta	betrayer	Bannon	1	1	Lani	She lowered a secret ladder and led Kitava's cultists right to our very beds.
-Vilenta	devotee	Kitava	1	1	Lani	Vilenta thought that if she gave us up to Kitava, the Ravenous One would look kindly upon her. Well, look upon her, he did, but what he saw and what she became is the thing of nightmares - her nightmares perhaps?
-Utula	devotee	Kitava	b	1	Utula	Yet blessed Kitava has answered my prayers and sent us just the pair of eyes we need.
-Shavronne	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.
-Doedre	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.
-Maligaro	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.
-Malachai	betrayer	Dialla	b	1	Dialla	Today, I remind Malachai of his betrayal.
-Dialla	betrayer	Victario	b	1	Dialla	Victario Nevalius, the People's Poet of Sarn. He was my friend... and I betrayed him.
-Voll	jailer	Malachai	b	1	The Purity Chronicles	Voll condemned Malachai to the Crematorium for 'living conflagration', but it seems that Malachai's promises have saved him from the pyre. "An end to thaumaturgy," he claims.
-Lazhwar	victim	Malachai	b	1	Cadiro	Indeed, many of his ideas were stolen by Malachai and used to construct the Eternal Laboratory. It's a shame that Malachai had a hand in his downfall.
-Fidelitas	creation	Maligaro	1	1	Helena	In honour of his sacrifice to Maligaro's work, the Inquisitor gave Raulo a new name.
-Cadiro	uncle	Chitus	b	1	Cadiro	Chitus was shaping up to be the greatest leader since Veruso. My nephew's gemling thaumatocracy would have made the Empire truly eternal, would have raised mankind up from the fragile muck of flesh and blood.
-Janus	great-grandson	Chitus	1	1	Cadiro	Takes me back to the days when Janus Perandus, Chitus' great-grandson, joined the Order of the Djinn. Somehow, most of the Order ended up being dispatched, which allowed Catarina to pilfer the Horns of Kulemak from the Forbidden Vault.
-Cadiro	servant	Prospero	1	1	Cadiro	Prospero is a much better master.
-Veruso	husband	Chiara	b	1	Clarissa	Yet his heart of stone contained one precious seam, his love for his wife, Chiara.
-Veruso	founder	Sarn	b	1	The Ancients	Veruso built his capital upon the bones of Azala Vaal and baptised it Sarn. From there, Veruso formed the first Legions and proceeded to conquer the lands beneath the Mantle, clearing it of the mindless constructs and fierce abominations left in the wake of The Fall.
-Izaro	founder	Labyrinth	b	1	Bronze Plaque	The Lord's Labyrinth, opened by Emperor Izaro Phrecius on the second Galvano of Azmeri, 1317 IC.
-Deshret	slayer	Titucius	b	1	Kira	Deshret said that to her dekhara on the day she killed Titucius, Scourge of the Maraketh.
-Titucius	slayer	Asenath	b	1	Hargan	History books say the Wings were last worn by Sekhema Asenath, the Golden Sekhema... the one who went and got herself murdered by Hector Titucius.
-Rigwald	foe	Sentari	b	1	The Purity Chronicles	Stirred by Victario's impassioned words, Rigwald mustered his blood-bound clans, and on the 3rd Fiero of Dirivi 1333 IC, took to the fields of Glarryn in open rebellion against Governor Gaius Sentari.
-Daresso	lover	Merveil	b	1	Cadiro	Daresso gave that necklace to Merveil as a token of his love, and her voice became melodic and pleasing to the ear.
-Merveil	slayer	Weylam	1	1	Bestel	Seems that Weylam Roth might have had his last meal with Lady Merveil.
-Lilly	granddaughter	Weylam	1	1	Lilly	Actually, he kinda reminds me of me Grandfather, Weylam Roth. A poet and scoundrel extraordinaire, he be.
-Weylam	husband	Meredith	1	1	Weylam	The box has a silver locket in it, holds the portrait of me late wife, Meredith.
-Lussi	sister	Weylam	1	1	Weylam	Me baby sister, Lussi! The "Rotmother" they call her now.
-Lussi	betrayer	Weylam	1	1	Weylam	Old Lussi were me first mate for years, but she got a whiff of the power that being Captain could gain her, and mutineered me! Me own sister!
-Lilly	old bunkmate	Tarkleigh	1	1	Lilly	He's got no time for his old bunkmate these days though.
-Tarkleigh	admirer	Nessa	1	1	Lilly	He's got no time for his old bunkmate these days though. Too gaga-eyed over his lost cause of a fishwife, Nessa.
-Helena	lover	Greust	1	1	Helena	Though I loved him, I know Greust was lost to me the very moment he touched that Vaal abomination.
-Silk	suitor	Arakaali	1	1	Eramir	If Silk intends unholy congress with this Arakaali, that is the most likely place we would seek it.
-Silk	foe	Greust	1	1	Greust	Silk is no hunter. Silk scares children with stories at fire time.
-Tetzlapokal	devotee	Arakaali	b	1	Eramir	She was a devotee of Arakaali and according to the literature, had a deep fascination with mortality and the inert human form.
-Oak	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Oak has been unfortunate enough to become Ralakesh's manifest avatar in this world. At least his recent appearance and behaviour would suggest as much.
-Kraityn	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Kraityn has earned his comeuppance in the form of divine possession by Ralakesh.
-Alira	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Alira has found herself rather consumed by Ralakesh's divine ego. At least her recent appearance and behaviour would suggest as much.
-Greust	vessel	Ralakesh	1	1	Eramir	Our poor friend, Greust, has likely become Ralakesh's avatar in this world. At least his recent behaviour would indicate as much.
-Kishara	foe	Atziri	1	1	Weylam	Legend has it, Kishara got herself in some hot water with a certain Queen Atziri. Details are vague as to exactly how, but by all accounts, Atziri weren't the most understanding of lasses.
-Gruthkul	foe	Arakaali	b	1	Shrine to Arakaali	Feigning injury and defeat, Arakaali lured Gruthkul into the heart of a great cavern. There she entwined her enemy in unyielding silk and then, with prodigious bravery and strength, brought the very stones tumbling down upon Gruthkul's antlered head.
-Tukohama	foe	Ryslatha	b	1	Sin	Then Tukohama's fire swept across her sacred land and her children were butchered by the madness of war.
-Tangmazu	foe	Solaris	b	1	Sin	It was a peaceful partnership, until the trickster, Tangmazu, happened upon their domain. In turning sister against sister he saw to the massacre of thousands whilst concealing the source of their futile feud beyond all reckoning.
-Tangmazu	foe	Lunaris	b	1	Sin	It was a peaceful partnership, until the trickster, Tangmazu, happened upon their domain. In turning sister against sister he saw to the massacre of thousands whilst concealing the source of their futile feud beyond all reckoning.
-Oyun	leader	Maraketh	1	1	Tasuni	I had planned to lead my people into a brighter, better future with the passing of our dear Oyun, but fate uses you to torment me.
-Tasuni	follower	Oyun	1	1	Tasuni	I had planned to lead my people into a brighter, better future with the passing of our dear Oyun, but fate uses you to torment me.
-Kira	slayer	Oyun	1	1	Irasha	By accepting Kira's slaughter of Oyun as a sacrifice of worth, the goddess has played her part in forsaking our most sacred tenet.
-Huck	friend	Enoch	1	1	Huck	Man named Enoch. Not easy making friends at my age, but active duty has a way of forging near-unbreakable bonds.
-Azmeri	exiler	Oshabi	1	1	Oshabi	The Azmeri exiled me. My name to be spoken no more.
-Navali	devotee	Hinekora	b	1	Navali	Hinekora, my Mother of Death, is not the only god, exile.
-Zana	daughter	Shaper	1	1	Zana	This map is identical to one they conquered on their journey to face my father, the Shaper.
-Elder	foe	Shaper	1	1	Veritania's Journal I	When the Elder and the Shaper fought for dominion, their territories made a certain violent sense.
-Sirus	jailer	Elder	1	1	Helena	Before they all went mad, he sacrificed himself to help seal The Elder, and they thought him dead...
-Elder	servant	Decay	1	1	Book of Memories	Parents will mourn, darkness will descend, and then birthed from that carnage, the Decay will arrive, finding its physical form in our dimension – for that is the Elder's true master! The fungal monstrosity will manifest and spread forth its mighty tendrils.
-Kirac	brother	Baran	1	1	Kirac	My younger brother, Baran, fell in with a radical by the name of Zana Caeserius some time ago.
-Sirus	foe	Kirac	1	1	Zana	Sirus attempted to kill me, and were it not for Kirac's quick thinking and selflessness, he would have succeeded.
-Kirac	officer	Vanguard	1	1	Helena	Kirac was a lesser officer in the Vanguard then, and had to work with exiles and radicals in strange exotic realms to try to control the situation...
-Baran	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.
-Veritania	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.
-Drox	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.
-AlHezmin	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.
-Sirus	destroyer	Oriath	1	1	Kirac	After the domination of the Templar, then the crackdown under Innocence, then the slaughter at Kitava's hands, and finally the ruination by Sirus, it's clear our little island is no place for men to live.
-Kitava	destroyer	Oriath	1	1	Lani	The Tribe of Kitava is feeding upon the Tribe of Oriath, and the feast won't end until two tribes become one.
-Envoy	servant	Maven	1	1	Kirac	He serves and guards a being called The Maven, and she is the true reason I've asked you to work with us.
-Exarch	champion	CleansingFire	1	1	Kirac	The Cleansing Fire's champion will be ready for you.
-Eater	champion	Tangle	1	1	Kirac	That key is an invitation to face The Tangle's primary champion in some far-off realm.
-Catarina	leader	Syndicate	1	1	Jun	Thanks to our continued, fastidious work, we now know Catarina leads the Immortal Syndicate.
-Braom	creation	Lycia	1	1	Divinia	Braom and Uzar were Lycia's creations.
-Uzar	creation	Lycia	1	1	Divinia	Braom and Uzar were Lycia's creations.
-Varakath	servant	Lycia	1	1	Lycia	Varakath, slay them!
-Lycia	devotee	Beidat	1	1	Divinia	Lycia transforming and calling out the name Beidat confirms my worst fears. In my research of her occult activities, I found mention of a ravenous horde of horrific demons that exist in some other form of reality, constantly trying to reach us to consume us.
-Divinia	foe	Lycia	1	1	Divinia	I implore you to keep exploring the Sanctum, and killing Lycia too, if you have the fortitude to.
-Ailith	devotee	Dreamer	1	1	Ailith	The Keepers serve, and are served by, the Benevolent Dreamer.
-Ailith	foe	Esh	1	1	Ailith	Such power... the remains of Esh and Tul glimmer with the energies of the Breachlords themselves... consuming these, the Genesis Tree will surge with newfound strength.
-Ailith	foe	Tul	1	1	Ailith	Such power... the remains of Esh and Tul glimmer with the energies of the Breachlords themselves... consuming these, the Genesis Tree will surge with newfound strength.
-Faustus	heir	Darnaw	1	1	Faustus	Then you should be addressing me more formally! For I, Faustus, am the new Admiral!
-Valerie	captain	Sovereign	1	1	Val	This ship... what mess Vesper's stuck in... when I borrowed the Sovereign from its builders, it was topped up on Dead Man's Sulphur.
-Vesper	prisoner	Sovereign	1	1	Val	You're still tied to the Sovereign?
-Valerie	friend	Vesper	1	1	Val	Vesper never ceases to amaze.
-Velka	foe	Valerie	1	1	Val	We won't let Velka get away with this.
-Vesper	foe	Velka	1	1	Val	Vesper never ceases to amaze. Let's see Velka stop you now.
-Dannig	leader	Kingsmarch	b	2	Dannig	I am Dannig, and this is Kingsmarch.
-Doryani	vassal	Atziri	b	1	The Ancients	Atziri's orders are quoted in a number of different texts. Doryani was "to make any effort within the realms of possibility, and to act without fear of question or consequence".
-Jamanra	leader	Faridun	2	2	Jamanra, the Risen King	I will lead the Faridun to glory!
-Asala	leader	Ardura	2	2	Shambrin	We Ardura have put all of our faith in Asala, and though we do not number enough to spark Divinity in her, we have still thrived under her leadership.
-Asala	slayer	Jamanra	2	2	Asala	Jamanra! I return you to the embrace of death!
-Zarka	mentor	Risu	2	2	Zarka	I must use what time I have left to teach my tales to Risu.
-Risu	defector	Faridun	2	2	Risu, Faridun Defector	I am of the Faridun. You know us, tale-woman.
-Nasima	foundling	Faridun	2	2	Zarka	Born with eyes the colour of blood, she was left to die among the dunes for being blind, but the Faridun found her and raised her.
-Ekbab	steed	Orbala	2	2	Zarka	Her trusty war-steed, the great mastodon Ekbab, gave its tusks for the carving and the channelling of lightning.
-Solerai	sister	Lundara	2	2	Zarka	In the darkest depths of that era, when hope was but a memory, the twin sister Sekhemas Solerai and Lundara arose to unite our scattered peoples for the first time.
-Geonor	betrayer	Ogham	2	2	Renly	One stark truth is clear: Count Geonor, tasked by birthright with stewardship of Ogham, has betrayed us.
-Ignagduk	leader	Azak	2	2	Servi	But the Azak are beyond cruel. Their queen-witch, Ignagduk, she takes a child every blood moon night...
-Tavakai	father	Makoru	2	2	Tavakai	So, Makoru... have you considered returning home?
-Rhodri	mentor	Makoru	2	2	Makoru	Rhodri has been my mentor in the Trade Guild for many years now.
-Kanu	betrayer	Makoru	2	2	Makoru	Kanu! How could you?!
-Servi	grandmother	Apus	2	2	Servi	Apus is my grandson. Can you believe that?
-Eagon	claimed brother	Zana	1	1	Eagon	If she is not my sister, then Valdo is not my father. Yet...
-Eagon	claimed son	Valdo	1	1	Eagon	Had I known I was the bastard son of the magnificent Valdo Caeserius, perhaps I would have felt differently. Everyone has some sort of confusing path to navigate and this was mine.
-Valdo	became	Shaper	1	1	Helena	Zana's father learned some measure of power over the Atlas, and became what we call The Shaper.
-Zana	foe	Elder	1	1	Eagon	Zana was the only person intelligent enough to stop him and complete his mission of banishing the Elder.
-Elder	foe	Valdo	1	1	Helena	He waged war against The Elder for as long as he could, until his daughter led the Elderslayers to a final triumphant victory.
-Zana	recruiter	Sirus	1	1	Zana	Sirus was the leader of the group of exiles I recruited.
-Tane	slayer	Lucan	1	1	Tane	I killed my master. I do not regret that he is dead, only that it was by my hand.
-Lucan	master	Tane	1	1	Tane	In Oriath I served a man named Lucan Octavius; a wealthy alchemist of high-status. I call him my master, for I was both his apprentice and his slave.
-Tujen	cousin	Gwennen	b	2	Tujen	So you ran into Gwennen? She's a distant cousin of mine, so I do what I can to protect her and Rog's little ones while she's out scratchin' up the ground in search of artefacts.
-Hinekora	jailer	Kitava	b	1	*Kitava's Feast	Hinekora bound Kitava to a rock that Kitava could not lift with all his might.
-Nenet	friend	Isla	1	1	Isla	Oh, Nenet, there you are. I had a minor breakthrough on that humanoid golem you asked for.
-Kaom	slayer	Rakiata	b	1	*Tasalio's Sign	Kaom took Rakiata's head and hand so that his warriors' axes might rise and fall like the waves.
-Kaom	slayer	Kiloava	b	1	Utula	Your bloodline was ended by Kaom, Kiloava!
-Kaom	foe	Maata	b	1	Maata	Kaom mocks my peacemaking ways, but what did his warmongering earn him?
-Kaom	rival	Kahuturoa	b	1	Kahuturoa	Kaom will not take his loss well.
-Ikiaho	spurner	Kaom	1	1	Kahuturoa	Surely, the great Kaom could thaw this frozen heart! No. She turned him down in front of everyone during meal time.
-Ikiaho	spurner	Kahuturoa	1	1	Kahuturoa	She turns down everyone, even me, and quite publicly.
-Ikiaho	friend	Rakiata	1	1	Ikiaho	I died long before Rakiata, so we never met in life, but here in the Halls of the Dead, they're my closest friend.
-Kahuturoa	rival	Maata	1	1	Kahuturoa	I don't understand Maata, but I do like it when he gets a beating.
-Maata	foe	Utula	1	1	Maata	Utula believes in everything I have fought against my entire life...
-Akoya	foe	Utula	1	1	Akoya	Now Utula has been accepted here, and his fiery words make me wary.
-Kiloava	follower	Valako	1	1	Navali	The oncoming storm, the first Herald of War, Kiloava of the Valako Tribe!
-Rakiata	follower	Tasalio	1	1	Rakiata	True followers of Tasalio do not trouble themselves with thoughts of such a far-flung future.
-Ikiaho	follower	Arohongui	1	1	Ikiaho	We follow Arohongui with utmost loyalty, but my tribe certainly noticed that she never expressed any divine abilities having to do with light or warmth.
-Ahuana	follower	Ramako	1	1	Navali	Fiery like the sun, and just as deadly, Ahuana of the Ramako Tribe!
-Kahuturoa	follower	Rongokurai	1	1	Navali	The Crusher, the Night Mauler, Kahuturoa of the Rongokurai Tribe!
-Maata	follower	Tawhoa	1	1	Navali	Mighty like an ancient tree, strong as the oak, Maata of the Tawhoa Tribe!
-Akoya	follower	Tukohama	1	1	Navali	Step forward, then, Akoya of the Tukohama Tribe! Show this newcomer the might of the Karui!
-Tawhanuku	follower	Hinekora	1	1	Navali	The Champion of Death, the Bringer of Silence, Tawhanuku of the Hinekora Tribe!
-Kaom	follower	Ngamahu	b	1	Navali	Kaom of the Ngamahu Tribe!
-Haku	member	Syndicate	1	1	Tora	Haku's too trusting to be in the Syndicate. Allow me to betray him softly before someone else does far worse.
-Haku	foe	Gravicius	1	1	Haku	You will answer to the Ancestors, Gravicius - with screams.
-Haku	foe	Aisling	1	1	Haku	Aisling is a monster hidden in a pleasing form. You must hear me.
-Haku	rival	Tora	1	1	Haku	Tora, I'd no sooner taunt a wolf than give you an order. Just remember: I'm the alpha.
-Tora	foe	Vagan	1	1	Tora	I've half a mind to turn against Vagan.
-Tora	foe	Vorici	1	1	Tora	Vorici unsettles me. His inclinations fall far outside the natural order.
-Tora	foe	Cameria	1	1	Tora	Cameria is more violent, more base than any beast I've come across. He does not kill for survival, he kills for pleasure.
-Vagan	old mate	Leo	1	1	Leo	Hate to double-cross an old mate, but Vagan's man enough to deal with it.
-Vagan	foe	Vorici	1	1	Vagan	Let's see if you can earn an honourable kill, Vorici.
-Vorici	foe	Gravicius	1	1	Vorici	I've half a mind to slay you myself, Gravicius - but not today.
-Vorici	foe	Janus	1	1	Vorici	I don't think I need remind you what young Janus here has done. I think you'll find a fitting punishment.
-Vorici	foe	Elreon	1	1	Elreon	You've earned a special place in God's heart, Vorici. Let me send you there.
-Vorici	member	Brotherhood	1	1	Vorici	Consider this the Brotherhood collecting on an old debt, Perandus.
-Dominus	exiler	Elreon	1	1	Elreon	Dominus exiled me too, you know. Thought I were too soft for Templar leadership, and that my radical ideas might turn others against him.
-Elreon	foe	Janus	1	1	Elreon	About time your family fought in a war, rather than just fund them, Janus.
-Elreon	friend	Vagan	1	1	Elreon	I'm here to save your sorry arse, Vagan.
-Riker	rival	Korell	1	1	Korell	I always expected you to betray me, Riker.
-Korell	foe	Aisling	1	1	Aisling	Is that sweat I smell, Korell? Can you not handle your own heat?
-Korell	rival	Thane	1	1	Korell	Put our typical relations aside, Thane, and do as I say.
-Rin	rival	Riker	1	1	Riker	We'll match wits, Rin, but don't be surprised at the outcome.
-Rin	foe	Thane	1	1	Rin	First, you, then the rest of your filthy little clan, Thane.
-Cameria	rival	Riker	1	1	Cameria	Riker, when I catch you, expect your suffering to be legendary.
-Aisling	foe	Cameria	1	1	Aisling	You had your chance to impress me, Cameria. You didn't.
-Riker	foe	Aisling	1	1	Riker	Aisling... no words can encapsulate the terrible things she is capable of.
-Gravicius	rival	Janus	1	1	Janus	Gravicius, let me remind you just what the Perandus name means.
-Janus	rival	Guff	1	1	Guff	Oi Janus, guess what? I'm the baaawss!
-Thane	foe	Guff	1	1	Guff	Ogham ain't gonna miss ya, Thane, and neither will I.
-Catarina	thief	Kulemak	1	1	Cadiro	Somehow, most of the Order ended up being dispatched, which allowed Catarina to pilfer the Horns of Kulemak from the Forbidden Vault.
-Nashta	sister	Adiyah	1	1	Adiyah	It concerns my sister, Nashta, and a Spear.
-Huck	creditor	Karst	1	1	Kurai	Karst, have you paid Huck back yet?
-Tibbs	friend	Huck	1	1	Tibbs	No, Huck. You're strong.
-Karst	admirer	Nenet	1	1	Karst	See that, Nenet? See what you're missin' out on?
-Vinderi	suitor	Gianna	1	1	Gianna	We met when Vinderi was hired to do the pyrotechnics for a production. He set the curtains on fire, but no one died.
-Niles	foe	Tullina	1	1	Kurai	Tullina, no more threatening Niles. Niles, stop making everyone uncomfortable.
-Karst	hire	Kurai	1	1	Kurai	Karst is not as tough as he believes, but the Boss has never seen another Lockpick as talented.
-Tibbs	hire	Kurai	1	1	Kurai	The Boss is always happy to have you involved, Tibbs. How are your nerves?
-Faustus	contractor	Johan	1	1	Johan	We have contracted Captain Faustus, of the Fair Marylene, for ties to the markets of Wraeclast. Speak to him next.
-Faustus	foe	Kirac	1	1	Faustus	Of course, the Oriathan Navy no longer officially exists... damn that Kirac!... so I'll have to make my own.
-Finn	friend	Renly	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs. Hope is the only thing we have now, but it's in short supply.
-Geonor	betrayer	Renly	2	2	Renly	One stark truth is clear: Count Geonor, tasked by birthright with stewardship of Ogham, has betrayed us.
-Leitis	foe	Geonor	2	2	Leitis	Count Geonor must die. He ordered the guard to round up everyone in the village, and when we resisted, they burned it to the ground.
-Finn	foe	Geonor	2	2	Finn	Never had any love for ol' Count Geonor. Give him a stab or two for me.
-Cedrus	betrayer	Oriana	2	2	The Countess	Cedrus! Does your betrayal have no limit?
-Odyg	vassal	Oriana	2	2	Odyg, Watch Sergeant	In Oriana's name!
-Urion	vassal	Lumerius	2	2	Lumerius	Teach them how to die, Urion!
-Leona	vassal	Lumerius	2	2	Lumerius	Now, Leona! Fire!
-Zolin	vassal	Doryani	2	2	Zolin	I will assist you in any way I can, for Doryani has ordered me to do so.
-Zolin	foe	Xesht	2	2	Zolin	This new Breach Lord, Xesht... you've shown it that Wraeclast will not be so easily trifled with.
-Zelina	friend	Zolin	2	2	Zolin, Blood Priest	Stay strong, Zelina!
-Kulemak	raiser	Kurgal	2	2	Kulemak	Wrath of Kurgal...
-Kulemak	raiser	Ulaman	2	2	Kulemak	Ulaman... rejoin me...
-Kulemak	raiser	Amanamu	2	2	Kulemak	Legion of Amanamu...
-Sin	became	HoodedOne	2	2	The Hooded One	I am Sin. And I have failed once again.
-Varric	leader	Vandros	2	2	Varric	Follow me, Vandros.
-Varric	leader	Castrian	2	2	Varric	Onwards, Castrian.
-Ridan	devotee	Saresh	b	1	Ridan, Afarud Commander	Saresh sees your soul!
-Benedictus	leader	Kanu	2	2	Benedictus	Come, Kanu.
-Hyrri	follower	Tukohama	1	1	Hyrri Ngamaku	For Tukohama!
-Innocence	foe	Kitava	1	1	Bannon	And this Kitava, from what fragments I can piece together from Innocence... he's not of the benevolent kind.
-BrineKing	suitor	Nessa	1	1	Tarkleigh	If it meant Nessa might be spared the attentions of that wretched Brine King, I'd even be inclined to slit a mutineering throat or two myself.
-Tarkleigh	savior	Bestel	1	1	Nessa	Tarkleigh pulled Bestel from some hideaway in the wreckage... the ship's only survivor.
-Petarus	lover	Vanja	1	1	Petarus and Vanja	Vanja: You can gripe all you want lover, we can't stay here.
-Baran	friend	Zana	1	1	Kirac	My younger brother, Baran, fell in with a radical by the name of Zana Caeserius some time ago.
-Cressie	pet	Velka	1	1	Velka, the Tide Witch	Cressie! Get 'em!
-The Coven Queen	leader	Covenites	1	1	Coven's Cauldron	I speak to you from the everdark fens of Umbra... a land now ravaged by the curse of the Queen of the First Coven. Her wicked covenites gather across Wraeclast to bring her curse to these lands!
-Orbala	became	Garukhan	b	1	Varashta	Orbala was crowned Garukhan for uniting the akharas and defeating him.
-Orbala	foe	Saresh	b	1	Saresh, The Weeping Black	The Afarud stole me away after Orbala gave me a warrior's death.
-Mora	is	The Coven Queen	1	1	Mora, The Coven Queen	You look upon the Coven Queen!
-Isla	admirer	Dannig	1	1	Isla	When that handsome Dannig spins his tales about the years to come, I can see it as clearly as I see my inventions in my head.
-Isabel	beloved	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...
-Calum	son	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...
-Torcall	son	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...
-Draven	foe	Lachlann	2	2	Lachlann	Praetor Draven is a coward, and without honour.
-Asinia	foe	Lachlann	2	2	Lachlann	Oh, Asinia! Curse the foul witch. She mired our lands with hexes upon our graves, so the dead may not die.
-Vorana	leader	Scythe	b	1	Dannig	The woman then lifted her hood and revealed herself as Vorana, leader of the Black Scythe.
-Uhtred	leader	Chalice	b	2	Dannig	Long ago, the Order of the Chalice, under the guidance of Uhtred, began drinking small quantities of Verisium.
-Vorana	foe	Uhtred	b	1	Dannig	It was to that shrine that Uhtred fled to escape Vorana's wrath.
-Uhtred	foe	Olroth	b	1	Dannig	"Why do you suppose your priests assaulted Olroth?"
-Asala	ally	HoodedOne	2	2	The Hooded One	Asala has agreed to aid us, exactly as I expected.
-HoodedOne	spark	Tukohama	2	2	The Hooded One	I worked with a powerful Exile who defeated Tukohama, and I took his divine spark.
-Oriana	queen	Faridun	2	2	Risu	Jamanra has declared her our Queen.
-Balbala	betrayer	Maraketh	2	2	Shambrin	Long ago, when Keth was the shining jewel of the Vastiri and our trade routes were the envy of the known world, a weak-willed Sekhema named Balbala betrayed her akhara for a promise of welakath, a mythical elixir said to bestow great power.
-Zarokh	betrayer	Varashta	2	2	Etchings of Varashta	And I am betrayed. I see what he is. I see what a fool I have been. He is more than just some deceitful soothsayer though.... Zarokh... He manipulates time itself.
-Zarokh	helper	Azmadi	2	2	Azmadi	Zarokh, keeper of the ages, showed me the path through the Trial of the Sekhemas - and lent me the strength to walk it.
-Azmadi	member	Faridun	2	2	Azmadi's Ambition	- Azmadi, the Faridun Prince
-Sevira	vassal	Silas	2	2	Sanguar Codex	I need more. Lord Silas needs more. Bring the willing. Bleed the unwilling. When I arise, we must act apace. Then, our Lord shall finally return.
-Rithva	follower	Sevira	2	2	Rithva	I have been chosen by Sevira herself!
-Laukoto	follower	Sevira	2	2	Laukoto	So here you stand... to challenge Sevira's Way... our Way... of Blood!
-Laukoto	foe	Hinekora	2	2	Laukoto	The Karui will see eternity free of Hinekora's grasp!
-Piety	tester	Kyros	2	2	Piety's Dilemma	I extracted his gem, placed it in boiling blood and thaumetic sulphite, and stirred it thrice with the sceptre. If you are reading this, stirring once will suffice. The others survived my adjustments unmarred. Kyros was simply... the unlucky first.
-Paulius	guardian	Essie	2	2	Headmaster's Records	she has the ear of Paulius. Paulius is charged to protect all of the nine... and yet he keeps her in his sight at all times.
-Marcus	admirer	Essie	2	2	Headmaster's Records	Marcus only cares for Essie.
-Phanos	devotee	Auria	2	2	Phanos	I will not let Auria's influence diminish!
-Ailith	devotee	Dreamer	2	2	The Raven	Quite a violent request from Ailith's "Benevolent Dreamer."
-Jiquani	jailer	Ichlotl	2	2	Jiquani's Rumination	We imprisoned Ichlotl the Blackjaw in a Soul Core, alone, for his crimes.
-Xipocado	rival	Doryani	2	2	Xipocado	Once again, Doryani and I argued over the consequences of the Red Communion.
-Xipocado	vassal	Atziri	2	2	Xipocado	Atziri's will... is my calling.
-Atalui	vassal	Atziri	2	2	Atalui	Who dares defy the will of Atziri?
-Xalapa	vassal	Atziri	2	2	Xalapa	We are Atziri's eyes, ears and claws!
-Uromoti	vassal	Atziri	2	2	Uromoti's Task	All this, for the glory of Atziri - Uromoti, Architect of Expansion
-Jiquani	vassal	Doryani	2	2	Jiquani's Frustration	We have put our lives on the line because Doryani asked us to do so.
-Guatelitzi	mentor	Pakteni	2	2	Pakteni	Guatelitzi taught me well!
-Tavakai	devotee	Tukohama	2	2	Tavakai	Lend me your strength, Tukohama!
-Tavakai	foe	Kanu	2	2	Tavakai	Kanu and his lot have twisted your mind...
-Raok	devotee	Kitava	2	2	Raok	This victory is in your name, Kitava!
-Yama	devotee	Hinekora	2	2	Yama	Old Yama see if worthy of Hinekora!
-Mektul	devotee	Kamasa	2	2	Mektul	The heat of Kamasa fills my soul...
-Tecrod	devotee	Kulemak	2	2	Tecrod	Kulemak shall yet know the light of this world!
-Odyg	foe	Cedrus	2	2	Odyg	Well, Cedrus... now you die.
-Una	ally	Renly	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs.
-Una	ally	Finn	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs.
-Geonor	ally	Oriana	2	2	Geonor's Journal	Oriana assures me, we can right some of the wrongs of the past.
-Servi	ally	Alva	2	2	Alva	Servi has been a fantastic ally to us here.
-Servi	ally	Oswald	2	2	Oswald	Servi has been crucial to our survival here.
-Alva	ally	Oswald	2	2	Oswald	I don't have a clue what to do with it, but I'm sure Alva will have some ideas.
-Servi	foe	Ignagduk	2	2	Servi	Their queen-witch, Ignagduk... she must die.
-Einhar	mentor	Helena	1	1	Helena	And with me in that vortex, above, was the shouting, screaming, clawing, and cawing web of life as taught to me by Einhar.
-Zana	doubter	Helena	1	1	Zana	I wish I could say I trust Helena, but I've seen one too many of Dominus's blackguards suddenly snap.
-Zana	admirer	Alva	1	1	Zana	As a fellow explorer, I must admit admiration for Alva.
-Zana	ally	Kirac	1	1	Kirac	Not long after, I worked with Zana and a powerful exile to defeat the mad Elderslayers, who by then fancied themselves Conquerors.
-Dannig	leader	Rog	b	2	Rog	Two decades ago, our glorious leader, Dannig, led us on an expedition across the stormy and dangerous oceans to look for an artefact called the Triskelion Flame.
-Dannig	ally	Tujen	b	2	Dannig	Rog, Tujen, Gwennen... we are the intrepid four that boldly sailed across the sea to undertake this grand quest!
-Dannig	ally	Gwennen	b	2	Dannig	Rog, Tujen, Gwennen... we are the intrepid four that boldly sailed across the sea to undertake this grand quest!
-Baran	son	Galhad	1	1	Baran's Journal I	I, Baran, son of Galhad, being of full age and sound mind and memory, do make, publish and declare this to be my Last Will and Testament.
-Baran	friend	Veritania	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.
-Baran	friend	Drox	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.
-Baran	friend	AlHezmin	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.
-Azarian	resident	Faridun	2	2	Azarian	I did die, after thirty years living among the Faridun.
-Shambrin	admirer	Asala	2	2	Shambrin	Asala did this intentionally and I admire her for it.
-Shambrin	member	Ardura	2	2	Shambrin	We Ardura have put all of our faith in Asala, and though we do not number enough to spark Divinity in her, we have still thrived under her leadership.
-Zarka	member	Ardura	2	2	Shambrin	Zarka holds all the wisdom and knowledge of the Ardura, and the stories of many other akharas as well.
-Risu	foe	Jamanra	2	2	Risu	I can show you where it is, if you will use it to stop Jamanra before it is too late.
-Hyrri	ally	Kaom	b	2	*Ancestral Arbalest	"Hyrri's arrows broke tavukai, but also sealed Kaom's victory.
-Azak	foe	Orok	2	2	Servi	The Azak and the Orok tribes been fightin' almost as long as the Vaal been gone.
-Dreamer	is	Chayula, Who Dreamt	2	2	The Dreamer	The Keepers know me as the Benevolent Dreamer. The enemy knows me as the One Who Dreamt.
-Acolyte of Chayula	servant	Dreamer	2	2	The Dreamer	Before you leave, Acolyte – a simple question... Do you accept the path before you? Do you embrace all that I have given you?
-Acolyte of Chayula	risen	Archon of Chayula	2	2	The Dreamer	Rise, Archon... wage war against the enemy.
-Monk	claimed as a son	Dreamer	2	2	The Dreamer	Rise, my son.
-Dreamer	foe	Xesht	2	2	The Dreamer	Depose their hivemind. Kill... Xesht.
-Ailith	doubter	Dreamer	2	2	Ailith	The Dreamer is not truthful. At least... not wholly.
-Dreamer	brother	Xoph	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Xoph	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Dreamer	brother	Esh	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Esh	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Dreamer	brother	Tul	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Tul	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Dreamer	brother	Uul-Netol	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Uul-Netol	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.
-Archon of Chayula	servant	Dreamer	2	2	The Dreamer	My archon... has succeeded.
-Kulemak	claimant	Lich	2	2	Kulemak	Claim her... this lich is already mine...
-Lich	ascends	Abyssal Lich	2	2	Kulemak	You enter... my Well of Souls... Lich-born woman... prove to me... you are worthy of Darkness...
-Abyssal Lich	servant	Kulemak	2	2	Abyssal Lich passive	Steward of Kulemak
-Vessel of Kulemak	vessel	Kulemak	2	2	Kulemak	My vessel... bring me their soul...
-Vandroth, Blackblooded Enslaver	servant	Kulemak	2	2	Kulemak	Defile them... Blackblooded swine...
-Tecrod	member	Abyssals	2	2	Doryani	An Abyssal!
-Kulemak	leader	Abyssals	b	1	Varashta	Kulemak himself once gazed directly at me, but led his army past.
-Varashta	foe	Kulemak	1	1	Varashta	I would have given my life to leap out and slit his rotting throat... but he'd have just risen from another body.
-Solerai	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.
-Lundara	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.
-Maraketh	foe	Abyssals	2	2	Sorceress	It was against the Abyssals that our culture was forged.
-Toryal	foe	Abyssals	1	1	*Khatal's Weeping	We fought the Abyssals, too. That's the part they leave out.
-Amanamu	tempter	Saresh, of the Weeping Black	1	1	Saresh, The Weeping Black	I should have taken Amanamu's offer...
-Heart of the Blight	heart	The Blight	2	2	Monk	There stands the beating heart of all this blight!
-Dominus, High Templar	jailer	Heart of the Blight	2	2	Elwynian	I read an account of Dominus' involvement with this stuff. Had an infected Templar locked away. Said he'd 'contained the problem'...
-Elwynian	reader	The Blight	2	2	Elwynian	Creatures afflicted by blight seek out others to infect. Like the blight was some kind of puppet master.
-Derian, Plagued Groundskeeper	infected	The Blight	2	2	Groundskeeper's Notes	New blooms. Pulled out to the root. Back the next day. Twice as many. Glowing spores. They turned my hands black.
-Elwynian	friend	Cedrus	2	2	Elwynian	But... Cedrus was kind.
-Cassia	old friend	Dominus, High Templar	1	1	Cassia	I knew Dominus well. We worked together. Ate together. There was a time when I would have called him my friend.
-Cassia	rival	Piety, the Abomination	1	1	Cassia	I've seen some of her work. Unimpressive, considering the resources she has available to her. Not that I'm envious. I'm not.
-Cassia	devotee	Innocence	1	1	Cassia	The Innocence you slew was not the God I know. My God is selfless. Humble.
-Baran, The Crusader	benefactor	Cassia	1	1	Baran's Journal I	To my brothers and sisters of the Templar faith in exile, Herules, Gomin, Cassia, and Landren, I bequeath to you my home in Oriath
-Zana	ally	Cassia	1	1	Zana	Sister Cassia is already there, and setting up her equipment. I need you to help her exterminate the Blight before it can spread
-Huntress	speaks of	Heart of the Blight	2	2	Huntress	This thing must be the heart o' the blight!
-Monk	speaks of	Heart of the Blight	2	2	Monk	There stands the beating heart of all this blight!
-Duelist	speaks of	Heart of the Blight	2	2	Duelist	This is it – the source of the blight!
-Sorceress	speaks of	Heart of the Blight	2	2	Sorceress	The source of the blight... it is enormous.
-Warrior	speaks of	Heart of the Blight	2	2	Warrior	This... the source of the blight!
-Witch	speaks of	Heart of the Blight	2	2	Witch	Is this thing the blight's source?
-Ranger	speaks of	Heart of the Blight	2	2	Ranger	That must be the root of this blight.
-Druid	speaks of	Heart of the Blight	2	2	Druid	This blight... now comes to an end.
-Shadow	speaks of	Heart of the Blight	2	2	Shadow	Looks like the blight is dying. Good.
-The Maven	raiser	Baran, The Crusader	1	1	Kirac	The Maven 'collected' Baran and keeps resurrecting him for her sick games.
-Kirac	foe	The Maven	1	1	Kirac	Don't let her make you part of her collection.
-The Maven	foe	The Tangle	1	1	The Maven	The Atlas is mine now. The Tangle cannot be allowed to infest it!
-The Maven	foe	The Cleansing Fire	1	1	The Maven	The Atlas is mine. The Cleansing Fire cannot have it!
-The Maven	foe	The Black Star	1	1	The Maven	Destroy The Black Star!
-Tangmazu	brother	Ralakesh	1	1	Strange Voice	Ralakesh... My brother has been busy, hasn't he...
-Tangmazu	speaks of	Gruthkul	1	1	Strange Voice	Gruthkul got a lot less fun after, you know, all her children died. Not my fault.
-Tangmazu	speaks of	Tukohama	1	1	Strange Voice	Tukohama is expecting you... Don't keep him waiting.
-Tangmazu	speaks of	Sin	1	1	Strange Voice	It was Sin's creation that brought about Wraeclast's ruin. We are simply here to restore it.
-Tangmazu	speaks of	Dreamer	2	2	The Raven	What a twist! Your Dreamer was a hiveborn. You don't seem very surprised. Did you already know?
-The Warden of Eaves	speaks of	Tangmazu	1	1	The Warden of Eaves	The Raven Trickster has few worshippers in the Wildwood. Give them no heed. He was long ago... taken care of.
-Kalandra	speaks of	Tangmazu	1	1	Kalandra	The Trickster believes himself a master of mirrors. Fah!
-HoodedOne	speaks of	Tangmazu	2	2	The Hooded One	There was a being I once knew in the ancient days, a trickster who would have appreciated someone to laugh at his ill-conceived humour.
-Alva	speaks of	Tangmazu	2	2	Alva	Now we know where we might find our unwelcome guest. Let's hit the trickster where he lives, in his so-called 'Simulacrum.'
-Doryani	speaks of	Tangmazu	2	2	Doryani	Yes, that strange voice torments me in my sleep... so I more or less avoid sleeping.
-Freya Hartlin	disguise	Tangmazu	2	2	Freya Hartlin	Hahaha... thank you kindly... I am finally free!
-Freya Hartlin	mother	Captain Hartlin	2	2	Freya Hartlin	It was my son's idea, as captain of our family's vessel, to come here.
-Tujen	acquaintance	Freya Hartlin	2	2	Tujen	We thought you made it to Kalguur with your shipment.
-Tangmazu	fooler	Tujen	2	2	Tujen	Ugh, we've been played, 'aven't we? I'm out of here!
-Captain Hartlin	warner	Tangmazu	2	2	Captain Hartlin	Do not... believe his lies...
-Olroth	leader	Knights	b	1	Dannig	Olroth took the Knights of the Sun through the cold forests and hills to seek them.
-Medved	leader	Circle	b	1	Dannig	Thereafter, his order became known as the Druids of the Broken Circle.
-Medved	beloved	Vorana	b	1	Dannig	When Vorana faced this abomination, she understood it was her beloved Medved, but could not believe it.
-Owen	son	Uhtred	b	1	Dannig	Uhtred made many devious plans, during which he sent his son Owen to the homeland to avoid retribution.
-Tujen	descendant	Annest	b	1	Tujen	I'm a descendant of Annest, the daughter she sent to the homeland before the end.
-Gwennen	descendant	Annest	b	1	Gwennen	I am descended from Annest, the daughter that Medved sent away before the end, so his actions mark the honour of my lineage.
-Rog	descendant	Owen	b	1	Rog	I am descended from Owen, the son Uhtred sent back for safety, so it lifts my heart to know one of my ancestors is not out in the darkness continuing to suffer.
-Rog	husband	Gwennen	2	2	Tujen	She's a distant cousin of mine, so I do what I can to protect her and Rog's little ones while she's out scratchin' up the ground in search of artefacts.
-Olroth	slayer	The Empty-Eyed Fiend	b	1	Dannig	This time, I returned with the head of the Fiend, still grinning in final death, but now conquered.
-Olroth	guardian	Triskelion Flame	2	2	Olroth	You dare threaten the flame!
-Dannig	seeker	Triskelion Flame	b	2	Dannig	It has become my life's work: the search for the Triskelion Flame!
-King Cadigan the Third	sender	Triskelion Flame	b	1	Dannig	Something wondrous and terrible had happened, so King Cadigan the Third commissioned an expedition toward that horizon, led by our greatest warriors and carrying the Triskelion Flame for protection.
-King Cadigan the Third	charterer	Vorana	b	1	Tujen	Eventually, he realised that she couldn't be controlled, and he gave her a Mercenary Charter instead.
-King Cadigan the Third	ruler	Kalguur	b	1	*Cadigan's Crown	Cadigan the Third ruled dispassionately through the iron might of artifice.
-King Cadigan the Fourth	ruler	Kalguur	b	1	Dannig	By the time King Cadigan the Fourth came to power in the homeland, we numbered too many villages to fully count.
-King Cadigan the Fourth	son	King Cadigan the Third	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.
-Knights	vassal	King Cadigan the Fourth	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.
-Cadigan the First	conqueror	Middengard	b	1	*Cadigan's Authority	Over the course of a lifetime, Cadigan the First conquered every city-state on Middengard one by one, continually leveraging the power of each against the next.
-Aldur	first king	Kalguur	2	2	Farrow	'After a prosperous reign, Aldur, the first King of Kalguur, joined the eternal hearth.'
-Styrn	praiser	Aldur	2	2	Styrn, Knight of Aldur	Hrósa Aldur!
-Farrow	speaks of	Triskelion Flame	2	2	Farrow	'To repair their broken unity, the Runefathers forged the Triskelion Flame.
-Farrow	speaks of	Aldur	2	2	Farrow	'Within the warm embrace of Aldur's teachings, he, the first Runefather, carved a future for Middengard, to liberate it from the biting frost.'
-Dannig	explainer	Farrow	2	2	Dannig	Runes were exposed to your people in their infancy. It is no surprise they became part of your culture.
-Johan	native	Kalguur	1	1	Johan	I am from Kalguur, on the continent of Middengard.
-Dannig	native	Kalguur	b	1	Dannig	We are of the Kalguur.
-Rhodri	native	Kalguur	2	2	Rhodri	We Kalguurans can be a bit hard-headed when it comes to foreigners.
-Rog	native	Kalguur	b	2	Rog	It's what we Kalguurans call this little port town of ours, and also the region around it.
-Kalguur	on	Middengard	b	1	Johan	I am from Kalguur, on the continent of Middengard.
-Rog	member	Meridian Free Traders	b	1	Rog	I'm in the Meridian Free Traders, the trade guild that executes the King's charter for Kingsmarch.
-Raulf	member	Meridian Free Traders	1	1	Raulf	The Meridian Free Traders, my guild, sent me here to assist in executing the charter.
-Rhodri	member	Meridian Free Traders	2	2	Rhodri	We all operate under the Meridian Free Traders.
-Meridian Free Traders	charter	Kingsmarch	b	2	Rog	I'm in the Meridian Free Traders, that's the trade guild that owns the charter for Kingsmarch.
-Gwennen	scarrer	Johan	1	1	Gwennen	I gave him that scar.
-Dannig	suitor	Isla	1	1	Dannig	My dearest engineer, by the lamplight on your dirty face, by the stars—D'oh, where are my words when it comes to this woman?!
-Raulf	headhunter	The Black Knight	1	1	Raulf	Pulling off that kind of hire would certainly be a Bounty Rune on my family mantle!
-Raulf	headhunter	Sasan	1	1	Raulf	He could be getting far richer by working here, for us!
-Faustus	doubter	Admiral Valerius	1	1	Raulf	Faustus insists I not hire Admiral Valerius.
-Sasan	foe	Kalguur	1	1	Sasan	The Kalguurans... Must be stopped...
-Uhtred	drinker	Verisium	2	2	Uhtred	Verisium flows through me!
-Dannig	speaks of	Verisium	b	1	Dannig	It's the most effective of all runesmithing metals.
-Freya Hartlin	speaks of	Verisium	2	2	Freya Hartlin	We call it Verisium, or 'truth metal,' because what is runed becomes reality...
-The Hooded One	speaks of	Middengard	2	2	The Hooded One	I know nothing of the Kalguurans, but I remember their continent, Middengard.
-Sonja	speaks of	Middengard	1	1	Sonja	Middengard is mostly comprised of volcanoes, but none like this.
-Sonja	speaks of	Oshabi	1	1	Sonja	This Oshabi you met... this Lifeforce she spoke of... it confirms something I have come to suspect.
-Dannig	speaks of	Utzaal	2	2	Dannig	All I can say is, we purposely came back to this city, Utzaal, before our own ancestors arrived on Wraeclast.
-Oswald	speaks of	Kingsmarch	2	2	Oswald	Ah, Kingsmarch, so called by the Kalguurans.
-Tangmazu	speaks of	Olroth	2	2	The Raven	Olroth's hubris was more dangerous than anything on Wraeclast.
-Tangmazu	speaks of	Uhtred	2	2	The Raven	Poor Uhtred. Labelled a traitor. Hated. Then forgotten.
-Rog	speaks of	Makoru	2	2	Rog	The only captain available is new to the job, but I know her. Her name's Makoru.
-Tujen	speaks of	Makoru	2	2	Tujen	She's Karui, but helming a Kalguuran galleon.
-Isla	speaks of	Kalguur	1	1	Isla	We should definitely correspond about the strange effect Kalguuran runes have on portals.
-Varashta	member	Maraketh	b	1	Varashta	I am Varashta, once a Sekhema of the Maraketh.
-Varashta	foe	Zarokh	b	1	Varashta	Zarokh, the Grand Djinn of Time, is siphoning these djinn to project his power into the world.
-Varashta	mother	Rashi	b	1	Varashta	My daughter, Rashi, was the first... though I have not seen her since she founded the sel khari...
-Varashta	punisher	Navira	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.
-Varashta	punisher	Ruzhan	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.
-Varashta	punisher	Kelari	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.
-Varashta	admirer	Khatal	b	1	Varashta	He was an ugly man, Khatal, with a face only a nasimac warrior could have loved, but I have never known a more willful soul.
-Varashta	foe	Afarud	1	1	Varashta	I hold no ill will toward the Faridun, but the Afarud disgust me.
-Khatal	member	Faridun	b	1	Varashta	Khatal was Faridun.
-Rashi	keeper	The Desecrated Chalice	1	1	Varashta	This was the personal chalice of my daughter, Rashi.
-The Sacred Chalice	creation	Rashi	1	1	Varashta	You carry the Sacred Chalice of the sel khari! My daughter crafted this, in days long past...
-Saresh	leader	Afarud	1	1	Varashta	Ah, so the Afarud's secret leader is Saresh, the Necromancer of Weeping Black!
-Saresh	freer	Zarokh	b	1	Saresh, The Weeping Black	You must stop interfering! We need to release Zarokh.
-Saresh	foe	Maraketh	b	2	Zarka	The Necromancer of Weeping Black, Saresh, once waged war upon the Maraketh out of the nascent desert regions of that era.
-Faridun	outcaster	Saresh	b	1	Varashta	He was a Walker of the White Sands, rejected even by the Faridun, though I know not why.
-Faridun	outcaster	Afarud	1	1	Varashta	They are the pariahs of the outcasts. The rejected of the rejected.
-Maraketh	foe	Afarud	1	1	Scrawl	For generations, we have endured the hatred of the Maraketh, and the contempt of the Faridun. Saresh is all that we have.
-Saqawal	avatar	First Ones	b	1	Einhar	An avatar of the First Ones. A test. Saqawal, First of the Sky.
-Farrul	avatar	First Ones	b	1	Einhar	Farrul, First of the Plains, an Avatar of the First Ones.
-Craiceann	avatar	First Ones	b	1	Einhar	It was Craiceann, an Avatar of the First ones.
-Fenumus	avatar	First Ones	b	1	Einhar	Fenumus... An Avatar of the First Ones.
-Einhar	devotee	First Ones	b	1	Einhar	They were the first survivors. The First Ones showed my people that to win, you must outlast.
-Una	devotee	First Ones	b	2	Una	I can only assume your presence here is a sign that the First Ones have taken notice of our dire plight.
-Tukohama	foe	First Ones	b	1	Kitava's Hunger I	Arohongui, Daughter of the Moon, was preparing for a feast to celebrate Tukohama's return from his war on the First Ones of the Ezomytes.
-Einhar	friend	Niko	1	1	Einhar	Ohhhh... Niko... I love Niko!
-Recombinator	creation	Isla	1	1	Isla	Stage two of the Recombinator—I'm calling it the Recombinator now!—can disassemble and reassemble armour.
-Tujen	harbourmaster	Kingsmarch	1	1	Tujen	Figured you'd eventually find your way to Kingsmarch. I'm the harbourmaster 'round 'ere now.
-Johan	treasurer	Kingsmarch	1	1	Johan	As the King's Hand, I serve as Treasurer of Kingsmarch.
-Raulf	recruits	Kingsmarch	1	1	Raulf	Here's a list of workers who are interested in a new life in Kingsmarch!
-Raulf	runs	Recruitment	1	1	Raulf	I connect labourers and specialists with those who have available jobs and capital.
-Faustus	runs	Currency Exchange	1	1	Faustus	You've got currency, they've got currency, and thus I shall be your most esteemed facilitator.
-Faustus	captain	The Fair Marylene	1	1	Faustus	I am Faustus, the Captain of the Fair Marylene.
-Rog	runs	Disenchanting	1	1	Rog	I know a thing or two about disenchantment.
-Rog	maker	Thaumaturgic Dust	1	1	Rog	This one'll make great dust.
-Dannig	runs	Smelting	1	1	Dannig	Here, I can smelt any ores you find into useful materials.
-Dannig	runs	Runesmithing	1	1	Dannig	I'm the only runesmith this side of the sea
-Tujen	runs	Shipping	1	1	Tujen	If you care to assist, this is where we can crew ships and send out goods for trade.
-Sonja	runs	Farming	1	1	Sonja	Name's Sonja, and I'm here to help manage the farming.
-Sonja	speaks of	Orgourd	1	1	Sonja	Orgourd comes from the sea. It should take to the sandy soil.
-Sonja	speaks of	Blue Zanthimum	1	1	Sonja	Blue Zanthimum is very fickle.
-Sonja	speaks of	Pumpkin	1	1	Sonja	Pumpkins aren't my favourite, but the people love 'em.
-Tujen	foe	Admiral Valerius	1	1	Tujen	Some of our men have been taken prisoner by an 'Admiral Valerius'. I don't take kindly to those who threaten our own.
-Ngakanu	devotee	Tukohama	b	1	Tujen	Don't know much about the tribe at Ngakanu. Think they worship some war god, something like 'Tukohama.'
-Dannig	speaks of	Te Onui	1	1	Dannig	I really must visit Te Onui again...
-Dannig	speaks of	Bismuth Ore	1	1	Dannig	Bismuth will be no match for our strength!
-Faustus	foe	Darnaw	1	1	Faustus	Let me tell you; Darnaw is a fool. A bumpkin. A cretin!
-Amarissa	daughter	Merveil	1	1	Sailor's Skin	Come, Daresso, Ambrosia and Amarissa must meet their father. Come, my love. Return to your family.
-Gravicius	jailer	Grigor	1	1	Grigor	A rapist from Oriath I had the displeasure of sharing a pen with in Gravicius' stockade.
-Vruun	vassal	Xesht	1	1	Vruun, Marshal of Xesht	Countless vessels... with one will!
-Kiloava	suitor	Ikiaho	1	1	Kiloava	You humbled Ikiaho! While she's feeling down, perhaps I'll once again ask her to go through the traditions with me.
-Haku	doubter	Elreon	1	1	Haku	There is a fine line between belief and madness. I believe Elreon is long past it.
-Huck	hire	Kurai	1	1	Huck	Been dealing mostly with lady Kurai. Bit like the old days, really. Orders come down the chain and stop when they hit the right pair of ears.
-Ahuana	daughter	Hyrri	1	1	Kaom	Fight with honour, daughter of Hyrri!
-Cavas	became	Venarius	1	1	Zana	I don't think Venarius even knew who he was, how could you? But he knows now, and it seems he may remember many other things as well.
-Ixchel	became	Trialmaster	b	1	The Trialmaster	How do you know that name? You mock me with remnants of a life long since turned to dust, with freedom and hope that can never be more than scraps of memory.
-Mercenary	member	House Azadi	2	2	Mercenary	For House Azadi!
-Marauder	speaks of	Hinekora	2	2	Marauder	By Hinekora, I swear I will seek vengeance upon my captors.
+# How the people of Wraeclast are tied: A, what A is to B, B, the game (1, 2 or b), then the game's own line that says so: its game, who speaks (* an item's flavour text), the line, and what was checked: game, wiki, implied or read (see tools/check-ties.mjs).
+# Every tie here has been read against its line. No line, no tie. A marked one needs no second look; what was turned down is in tools/ties-rejected.tsv.
+Kaom	slayer	Akoya	1	1	Akoya	Kaom took it, and my head, when he slew me in his bid to unite the tribes.	game
+Solaris	sister	Lunaris	b	1	Maramoa	Lunaris, Eternal goddess of the Moon and her sister, Solaris of the Sun, have risen to reclaim what was once their own.	game
+Arohongui	daughter	Lani	b	1	Maata	At night, we hunted by the light given by Lani Hua, and then Arohongui, her daughter.	game
+Ramako	lover	Lani	b	1	Ikiaho	That is because Ramako has long loved Lani Hua, Arohongui's mother, in secret.	game
+Kira	sister	Tasuni	b	1	Tasuni	My sister, Kira has grown obsessed with the Vulture of the Wastes, our goddess Garukhan.	game
+Tasuni	brother	Kira	b	1	Irasha	Whether Kira works alone or in pact with her brother Tasuni, I know not.	game
+Zana	daughter	Valdo	b	1	Helena	Twenty years ago, a man named Valdo Caeserius, Zana's father, was trapped in the Atlas by the actions of High Templar Venarius.	game
+Venarius	jailer	Valdo	b	1	Helena	Twenty years ago, a man named Valdo Caeserius, Zana's father, was trapped in the Atlas by the actions of High Templar Venarius.	game
+Annest	daughter	Medved	b	1	Dannig	Annest, daughter of Medved and Vorana, was sent back to the homeland to be raised in safety.	game
+Annest	daughter	Vorana	b	1	Dannig	Annest, daughter of Medved and Vorana, was sent back to the homeland to be raised in safety.	game
+Brutus	creation	Shavronne	b	1	Tarkleigh	Shavronne of Umbra, the very witch that made Brutus the man he was.	game
+Dialla	consort	Malachai	b	1	The Purity Chronicles	Malachai, Thaumaturge Laureate, and his gemling consort, Lady Dialla, were captured by Victario Nevalius' citizen revolutionaries shortly thereafter.	game
+Amarissa	daughter	Daresso	b	1	Sailor's Skin	Come, Daresso, Ambrosia and Amarissa must meet their father.	game
+Tukohama	punisher	Kitava	b	1	Kitava's Hunger I	When Tukohama arrived home in his mighty canoe, Arohongui asked him to punish Kitava for his selfish gluttony. Tukohama, our Father of War, agreed and pulled the sharpest tooth from his own mouth.	game
+Valako	punisher	Kitava	b	1	Kitava's Hunger II	Valako used his own jawbone as a hook, impaled Kitava on it, and cast both into the sea.	game
+Draven	husband	Asinia	b	2	Asinia	Beloved Draven, aid me!	game
+Victario	jailer	Malachai	b	1	The Purity Chronicles	Malachai, Thaumaturge Laureate, and his gemling consort, Lady Dialla, were captured by Victario Nevalius' citizen revolutionaries shortly thereafter.	game
+Lumerius	son	Oriana	b	2	Warrior	Oriana is searching for her son... for Lumerius.	game
+Oriana	raiser	Jamanra	b	2	Risu	She left for Ezomyte lands, vowing to return with something that would resurrect our greatest hero, Jamanra.	game
+Garukhan	beloved	Sin	b	1	Sin	In truth, it was for Garukhan that I sowed the Dark Ember within the depths of Highgate. When love cannot be slain, it must be laid down to sleep.	game
+Shakari	daughter	Garukhan	b	1	Sin	Once a beauty who held captive the hearts of men and women alike, Shakari's splendour decayed into lust... for the power possessed by her skyborn mother.	game
+Kaom	slayer	Marceus	b	1	The Purity Chronicles	Kaom honoured his bravery by wearing Marceus' bejewelled head upon his belt from that day on. Having secured a safe harbour for landing reinforcements, Kaom continued his conquest of the coast, slaughtering the Eternal citizens and clearing the way for the first ever settlement of Karui upon the Wraeclastian mainland.	game
+Ondar	slayer	Chitus	b	1	The Purity Chronicles	During the celebration of the Night of a Thousand Ribbons, Ondar struck Chitus down with blades tainted with the most virulent of poisons.	game
+Voll	usurper	Chitus	b	1	Hargan	I'm no history scholar, but I know that Emperor Chitus was overthrown by Voll of Thebrus in the so-called 'Purity Rebellion'. But Voll had the shortest reign of any Eternal Emperor.	game
+Avarius	vessel	Innocence	b	1	Utula	It's High Templar Avarius I'm talking about, although he's so filled to the eyeballs with Innocence that it's hard to tell where the man ends and the god begins these days. That's good news for us.	game
+Trialmaster	servant	Chaos	b	1	The Trialmaster	Chaos aid me!	game
+Varashta	foe	Saresh	b	1	Saresh, The Weeping Black	Varashta? Do you believe her unbiased and truthful?	game
+Jun	foe	Catarina	b	1	Jun	No more games, Catarina. I'm going to kill you.	game
+Cassia	foe	The Blight	1	1	Cassia	Before we strike at the heart of the Blight, please make sure you're ready for what awaits us. This would be a very inconvenient time for you to die.	game
+Einhar	hunter	Farrul	b	1	Einhar	It is also how I learned that Farrul's secrets lie in the blood of hounds, cats, and others of warm blood. Go, find many, and we will find Farrul.	game
+Einhar	hunter	Fenumus	b	1	Einhar	The path to Fenumus is in the blood of bugs. Spiders.	game
+Einhar	hunter	Saqawal	b	1	Einhar	She reminds Einhar of the great, feathered Saqawal. I like to sneak up behind her as if she was Saqawal and I were Einhar, and I try to pounce like Einhar would pounce.	game
+Einhar	hunter	Craiceann	b	1	Einhar	Einhar knows the secret of Craiceann. It lies in the bellies of the sea creatures.	game
+Tujen	kin	Scythe	b	1	Tujen	They were called the Black Scythe Mercenaries. Their founder, a particularly heroic warrior by the name of Vorana, shares ties to my bloodline.	game
+Rog	seeker	Chalice	b	1	Rog	I am bound by honour to discover the fate of Uhtred and the Order of the Chalice. I'll trade you for any relics that you find with their marks and runes.	game
+Gwennen	seeker	Circle	b	1	Gwennen	I am honour-bound to discover the fate of Medved and the Druids of the Broken Circle. They believed they could see into the future by peering into the past.	game
+Dannig	seeker	Knights	b	1	Dannig	My quest is to investigate the Knights of the Sun and acquire their relics. I'm willing to trade other less important relics for theirs.	game
+Sin	brother	Innocence	b	1	Innocence	Sin: Brother! You have seen better days, I am sure, but for now, you must rouse yourself.	game
+Sin	father	Shakari	b	1	Sin	We parted ways, yet not before my young Queen of the Sands was born into this world of filth and horror. Now you see how I must suffer for the sake of humanity, to lay mine own daughter upon the sacrificial altar.	game
+Arakaali	jailer	Sin	b	1	Sin	For years I lay trapped in her webbed sheets.	game
+Piety	vassal	Dominus	1	1	Grigor	You've cut the strings but the master remains: Dominus.	game
+Gravicius	vassal	Dominus	1	1	Hargan	Gravicius is the mailed and bloodied right hand of Dominus. And I thought the Templar were meant to be spiritual men of deepest humanity.	game
+Bannon	vassal	Dominus	1	1	Bannon	I went where Dominus ordered me to go.	game
+Bannon	vessel	Innocence	1	1	Bannon	In truth, I'm honoured to have been chosen to be Innocence's vessel.	game
+Maxarius	servant	Innocence	1	1	Vilenta	Apparently it was a gift from Innocence to the first High Templar, Maxarius. Dominus couldn't even bear to touch the thing so he had it locked up in the Ossuary.	game
+Dominus	successor	Venarius	1	1	Kirac	Dominus was the next High Templar, and thus the one who declared his predecessor's pursuits heretical and had them sealed as blasphemous.	game
+Avarius	successor	Dominus	1	1	Utula	With Dominus away in Wraeclast, someone had to keep the wheels of oppression turning. Avarius was only too happy to take the job.	game
+Dominus	exiler	Cassia	1	1	Cassia	Unfortunately, as you know, little slips past Dominus. I was exiled as a matter of secrecy.	game
+Clarissa	lover	Tolman	1	1	Hargan	We're missing some doe-eyed lovers, Clarissa and Tolman.	game
+Piety	slayer	Tolman	1	1	Maramoa	Tolman's dead then. Another victim of Piety's cruelty.	game
+Grigor	creation	Piety	1	1	Grigor	When Piety was... experimenting on me, my consciousness was mercifully fleeting.	game
+Cameria	disciple	Gravicius	1	1	Kirac	That bastard Gravicius and his psychotic disciple Cameria... but I suppose I shouldn't blame Helena for that.	game
+Hargan	guardian	Clarissa	1	1	Hargan	I was Clarissa's guardian angel back in Oriath.	game
+Vilenta	assistant	Piety	1	1	Vilenta	Piety and I have devoted ourselves to the betterment of the human condition. As for our methods, Piety had a saying that summed it up nicely.	game
+Vilenta	betrayer	Bannon	1	1	Lani	She lowered a secret ladder and led Kitava's cultists right to our very beds.	game
+Vilenta	devotee	Kitava	1	1	Lani	Vilenta thought that if she gave us up to Kitava, the Ravenous One would look kindly upon her. Well, look upon her, he did, but what he saw and what she became is the thing of nightmares - her nightmares perhaps?	game
+Utula	devotee	Kitava	b	1	Utula	Yet blessed Kitava has answered my prayers and sent us just the pair of eyes we need.	game
+Shavronne	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.	game
+Doedre	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.	game
+Maligaro	apprentice	Malachai	b	1	Tasuni	Malachai's apprentices. Shavronne of Umbra, Doedre Darktongue and Inquisitor Maligaro.	game
+Malachai	betrayer	Dialla	b	1	Dialla	Today, I remind Malachai of his betrayal.	game
+Dialla	betrayer	Victario	b	1	Dialla	Victario Nevalius, the People's Poet of Sarn. He was my friend... and I betrayed him.	game
+Voll	jailer	Malachai	b	1	The Purity Chronicles	Voll condemned Malachai to the Crematorium for 'living conflagration', but it seems that Malachai's promises have saved him from the pyre. "An end to thaumaturgy," he claims.	game
+Lazhwar	victim	Malachai	b	1	Cadiro	Indeed, many of his ideas were stolen by Malachai and used to construct the Eternal Laboratory. It's a shame that Malachai had a hand in his downfall.	game
+Fidelitas	creation	Maligaro	1	1	Helena	In honour of his sacrifice to Maligaro's work, the Inquisitor gave Raulo a new name.	game
+Cadiro	uncle	Chitus	b	1	Cadiro	Chitus was shaping up to be the greatest leader since Veruso. My nephew's gemling thaumatocracy would have made the Empire truly eternal, would have raised mankind up from the fragile muck of flesh and blood.	game
+Janus	great-grandson	Chitus	1	1	Cadiro	Takes me back to the days when Janus Perandus, Chitus' great-grandson, joined the Order of the Djinn. Somehow, most of the Order ended up being dispatched, which allowed Catarina to pilfer the Horns of Kulemak from the Forbidden Vault.	game
+Cadiro	servant	Prospero	1	1	Cadiro	Prospero is a much better master.	game
+Veruso	husband	Chiara	b	1	Clarissa	Yet his heart of stone contained one precious seam, his love for his wife, Chiara.	game
+Veruso	founder	Sarn	b	1	The Ancients	Veruso built his capital upon the bones of Azala Vaal and baptised it Sarn. From there, Veruso formed the first Legions and proceeded to conquer the lands beneath the Mantle, clearing it of the mindless constructs and fierce abominations left in the wake of The Fall.	game
+Izaro	founder	Labyrinth	b	1	Bronze Plaque	The Lord's Labyrinth, opened by Emperor Izaro Phrecius on the second Galvano of Azmeri, 1317 IC.	game
+Deshret	slayer	Titucius	b	1	Kira	Deshret said that to her dekhara on the day she killed Titucius, Scourge of the Maraketh.	game
+Titucius	slayer	Asenath	b	1	Hargan	History books say the Wings were last worn by Sekhema Asenath, the Golden Sekhema... the one who went and got herself murdered by Hector Titucius.	game
+Rigwald	foe	Sentari	b	1	The Purity Chronicles	Stirred by Victario's impassioned words, Rigwald mustered his blood-bound clans, and on the 3rd Fiero of Dirivi 1333 IC, took to the fields of Glarryn in open rebellion against Governor Gaius Sentari.	game
+Daresso	lover	Merveil	b	1	Cadiro	Daresso gave that necklace to Merveil as a token of his love, and her voice became melodic and pleasing to the ear.	game
+Merveil	slayer	Weylam	1	1	Bestel	Seems that Weylam Roth might have had his last meal with Lady Merveil.	game
+Lilly	granddaughter	Weylam	1	1	Lilly	Actually, he kinda reminds me of me Grandfather, Weylam Roth. A poet and scoundrel extraordinaire, he be.	game
+Weylam	husband	Meredith	1	1	Weylam	The box has a silver locket in it, holds the portrait of me late wife, Meredith.	game
+Lussi	sister	Weylam	1	1	Weylam	Me baby sister, Lussi! The "Rotmother" they call her now.	game
+Lussi	betrayer	Weylam	1	1	Weylam	Old Lussi were me first mate for years, but she got a whiff of the power that being Captain could gain her, and mutineered me! Me own sister!	game
+Lilly	old bunkmate	Tarkleigh	1	1	Lilly	He's got no time for his old bunkmate these days though.	game
+Tarkleigh	admirer	Nessa	1	1	Lilly	He's got no time for his old bunkmate these days though. Too gaga-eyed over his lost cause of a fishwife, Nessa.	game
+Helena	lover	Greust	1	1	Helena	Though I loved him, I know Greust was lost to me the very moment he touched that Vaal abomination.	game
+Silk	suitor	Arakaali	1	1	Eramir	If Silk intends unholy congress with this Arakaali, that is the most likely place we would seek it.	game
+Silk	foe	Greust	1	1	Greust	Silk is no hunter. Silk scares children with stories at fire time.	game
+Tetzlapokal	devotee	Arakaali	b	1	Eramir	She was a devotee of Arakaali and according to the literature, had a deep fascination with mortality and the inert human form.	game
+Oak	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Oak has been unfortunate enough to become Ralakesh's manifest avatar in this world. At least his recent appearance and behaviour would suggest as much.	game
+Kraityn	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Kraityn has earned his comeuppance in the form of divine possession by Ralakesh.	game
+Alira	vessel	Ralakesh	1	1	Eramir	Now, it would seem that Alira has found herself rather consumed by Ralakesh's divine ego. At least her recent appearance and behaviour would suggest as much.	game
+Greust	vessel	Ralakesh	1	1	Eramir	Our poor friend, Greust, has likely become Ralakesh's avatar in this world. At least his recent behaviour would indicate as much.	game
+Kishara	foe	Atziri	1	1	Weylam	Legend has it, Kishara got herself in some hot water with a certain Queen Atziri. Details are vague as to exactly how, but by all accounts, Atziri weren't the most understanding of lasses.	game
+Gruthkul	foe	Arakaali	b	1	Shrine to Arakaali	Feigning injury and defeat, Arakaali lured Gruthkul into the heart of a great cavern. There she entwined her enemy in unyielding silk and then, with prodigious bravery and strength, brought the very stones tumbling down upon Gruthkul's antlered head.	game
+Tukohama	foe	Ryslatha	b	1	Sin	Then Tukohama's fire swept across her sacred land and her children were butchered by the madness of war.	game
+Tangmazu	foe	Solaris	b	1	Sin	It was a peaceful partnership, until the trickster, Tangmazu, happened upon their domain. In turning sister against sister he saw to the massacre of thousands whilst concealing the source of their futile feud beyond all reckoning.	game
+Tangmazu	foe	Lunaris	b	1	Sin	It was a peaceful partnership, until the trickster, Tangmazu, happened upon their domain. In turning sister against sister he saw to the massacre of thousands whilst concealing the source of their futile feud beyond all reckoning.	game
+Oyun	leader	Maraketh	1	1	Tasuni	I had planned to lead my people into a brighter, better future with the passing of our dear Oyun, but fate uses you to torment me.	game
+Tasuni	follower	Oyun	1	1	Tasuni	I had planned to lead my people into a brighter, better future with the passing of our dear Oyun, but fate uses you to torment me.	game
+Kira	slayer	Oyun	1	1	Irasha	By accepting Kira's slaughter of Oyun as a sacrifice of worth, the goddess has played her part in forsaking our most sacred tenet.	game
+Huck	friend	Enoch	1	1	Huck	Man named Enoch. Not easy making friends at my age, but active duty has a way of forging near-unbreakable bonds.	game
+Azmeri	exiler	Oshabi	1	1	Oshabi	The Azmeri exiled me. My name to be spoken no more.	game
+Navali	devotee	Hinekora	b	1	Navali	Hinekora, my Mother of Death, is not the only god, exile.	game
+Zana	daughter	Shaper	1	1	Zana	This map is identical to one they conquered on their journey to face my father, the Shaper.	game
+Elder	foe	Shaper	1	1	Veritania's Journal I	When the Elder and the Shaper fought for dominion, their territories made a certain violent sense.	game
+Sirus	jailer	Elder	1	1	Helena	Before they all went mad, he sacrificed himself to help seal The Elder, and they thought him dead...	game
+Elder	servant	Decay	1	1	Book of Memories	Parents will mourn, darkness will descend, and then birthed from that carnage, the Decay will arrive, finding its physical form in our dimension – for that is the Elder's true master! The fungal monstrosity will manifest and spread forth its mighty tendrils.	game
+Kirac	brother	Baran	1	1	Kirac	My younger brother, Baran, fell in with a radical by the name of Zana Caeserius some time ago.	game
+Sirus	foe	Kirac	1	1	Zana	Sirus attempted to kill me, and were it not for Kirac's quick thinking and selflessness, he would have succeeded.	game
+Kirac	officer	Vanguard	1	1	Helena	Kirac was a lesser officer in the Vanguard then, and had to work with exiles and radicals in strange exotic realms to try to control the situation...	game
+Baran	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.	game
+Veritania	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.	game
+Drox	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.	game
+AlHezmin	ally	Sirus	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail. May you use it to seal the great evil that haunts these lands.	game
+Sirus	destroyer	Oriath	1	1	Kirac	After the domination of the Templar, then the crackdown under Innocence, then the slaughter at Kitava's hands, and finally the ruination by Sirus, it's clear our little island is no place for men to live.	game
+Kitava	destroyer	Oriath	1	1	Lani	The Tribe of Kitava is feeding upon the Tribe of Oriath, and the feast won't end until two tribes become one.	game
+Envoy	servant	Maven	1	1	Kirac	He serves and guards a being called The Maven, and she is the true reason I've asked you to work with us.	game
+Exarch	champion	CleansingFire	1	1	Kirac	The Cleansing Fire's champion will be ready for you.	game
+Eater	champion	Tangle	1	1	Kirac	That key is an invitation to face The Tangle's primary champion in some far-off realm.	game
+Catarina	leader	Syndicate	1	1	Jun	Thanks to our continued, fastidious work, we now know Catarina leads the Immortal Syndicate.	game
+Braom	creation	Lycia	1	1	Divinia	Braom and Uzar were Lycia's creations.	game
+Uzar	creation	Lycia	1	1	Divinia	Braom and Uzar were Lycia's creations.	game
+Varakath	servant	Lycia	1	1	Lycia	Varakath, slay them!	game
+Lycia	devotee	Beidat	1	1	Divinia	Lycia transforming and calling out the name Beidat confirms my worst fears. In my research of her occult activities, I found mention of a ravenous horde of horrific demons that exist in some other form of reality, constantly trying to reach us to consume us.	game
+Divinia	foe	Lycia	1	1	Divinia	I implore you to keep exploring the Sanctum, and killing Lycia too, if you have the fortitude to.	game
+Ailith	devotee	Dreamer	1	1	Ailith	The Keepers serve, and are served by, the Benevolent Dreamer.	game
+Ailith	foe	Esh	1	1	Ailith	Such power... the remains of Esh and Tul glimmer with the energies of the Breachlords themselves... consuming these, the Genesis Tree will surge with newfound strength.	game
+Ailith	foe	Tul	1	1	Ailith	Such power... the remains of Esh and Tul glimmer with the energies of the Breachlords themselves... consuming these, the Genesis Tree will surge with newfound strength.	game
+Faustus	heir	Darnaw	1	1	Faustus	Then you should be addressing me more formally! For I, Faustus, am the new Admiral!	game
+Valerie	captain	Sovereign	1	1	Val	This ship... what mess Vesper's stuck in... when I borrowed the Sovereign from its builders, it was topped up on Dead Man's Sulphur.	game
+Vesper	prisoner	Sovereign	1	1	Val	You're still tied to the Sovereign?	game
+Valerie	friend	Vesper	1	1	Val	Vesper never ceases to amaze.	game
+Velka	foe	Valerie	1	1	Val	We won't let Velka get away with this.	game
+Vesper	foe	Velka	1	1	Val	Vesper never ceases to amaze. Let's see Velka stop you now.	game
+Dannig	leader	Kingsmarch	b	2	Dannig	I am Dannig, and this is Kingsmarch.	game
+Doryani	vassal	Atziri	b	1	The Ancients	Atziri's orders are quoted in a number of different texts. Doryani was "to make any effort within the realms of possibility, and to act without fear of question or consequence".	game
+Jamanra	leader	Faridun	2	2	Jamanra, the Risen King	I will lead the Faridun to glory!	game
+Asala	leader	Ardura	2	2	Shambrin	We Ardura have put all of our faith in Asala, and though we do not number enough to spark Divinity in her, we have still thrived under her leadership.	game
+Asala	slayer	Jamanra	2	2	Asala	Jamanra! I return you to the embrace of death!	game
+Zarka	mentor	Risu	2	2	Zarka	I must use what time I have left to teach my tales to Risu.	game
+Risu	defector	Faridun	2	2	Risu, Faridun Defector	I am of the Faridun. You know us, tale-woman.	game
+Nasima	foundling	Faridun	2	2	Zarka	Born with eyes the colour of blood, she was left to die among the dunes for being blind, but the Faridun found her and raised her.	game
+Ekbab	steed	Orbala	2	2	Zarka	Her trusty war-steed, the great mastodon Ekbab, gave its tusks for the carving and the channelling of lightning.	game
+Solerai	sister	Lundara	2	2	Zarka	In the darkest depths of that era, when hope was but a memory, the twin sister Sekhemas Solerai and Lundara arose to unite our scattered peoples for the first time.	game
+Geonor	betrayer	Ogham	2	2	Renly	One stark truth is clear: Count Geonor, tasked by birthright with stewardship of Ogham, has betrayed us.	game
+Ignagduk	leader	Azak	2	2	Servi	But the Azak are beyond cruel. Their queen-witch, Ignagduk, she takes a child every blood moon night...	game
+Tavakai	father	Makoru	2	2	Tavakai	So, Makoru... have you considered returning home?	game
+Rhodri	mentor	Makoru	2	2	Makoru	Rhodri has been my mentor in the Trade Guild for many years now.	game
+Kanu	betrayer	Makoru	2	2	Makoru	Kanu! How could you?!	game
+Servi	grandmother	Apus	2	2	Servi	Apus is my grandson. Can you believe that?	game
+Eagon	claimed brother	Zana	1	1	Eagon	If she is not my sister, then Valdo is not my father. Yet...	game
+Eagon	claimed son	Valdo	1	1	Eagon	Had I known I was the bastard son of the magnificent Valdo Caeserius, perhaps I would have felt differently. Everyone has some sort of confusing path to navigate and this was mine.	game
+Valdo	became	Shaper	1	1	Helena	Zana's father learned some measure of power over the Atlas, and became what we call The Shaper.	game
+Zana	foe	Elder	1	1	Eagon	Zana was the only person intelligent enough to stop him and complete his mission of banishing the Elder.	game
+Elder	foe	Valdo	1	1	Helena	He waged war against The Elder for as long as he could, until his daughter led the Elderslayers to a final triumphant victory.	game
+Zana	recruiter	Sirus	1	1	Zana	Sirus was the leader of the group of exiles I recruited.	game
+Tane	slayer	Lucan	1	1	Tane	I killed my master. I do not regret that he is dead, only that it was by my hand.	game
+Lucan	master	Tane	1	1	Tane	In Oriath I served a man named Lucan Octavius; a wealthy alchemist of high-status. I call him my master, for I was both his apprentice and his slave.	game
+Tujen	cousin	Gwennen	b	2	Tujen	So you ran into Gwennen? She's a distant cousin of mine, so I do what I can to protect her and Rog's little ones while she's out scratchin' up the ground in search of artefacts.	game
+Hinekora	jailer	Kitava	b	1	*Kitava's Feast	Hinekora bound Kitava to a rock that Kitava could not lift with all his might.	game
+Nenet	friend	Isla	1	1	Isla	Oh, Nenet, there you are. I had a minor breakthrough on that humanoid golem you asked for.	game
+Kaom	slayer	Rakiata	b	1	*Tasalio's Sign	Kaom took Rakiata's head and hand so that his warriors' axes might rise and fall like the waves.	game
+Kaom	slayer	Kiloava	b	1	Utula	Your bloodline was ended by Kaom, Kiloava!	game
+Kaom	foe	Maata	b	1	Maata	Kaom mocks my peacemaking ways, but what did his warmongering earn him?	game
+Kaom	rival	Kahuturoa	b	1	Kahuturoa	Kaom will not take his loss well.	game
+Ikiaho	spurner	Kaom	1	1	Kahuturoa	Surely, the great Kaom could thaw this frozen heart! No. She turned him down in front of everyone during meal time.	game
+Ikiaho	spurner	Kahuturoa	1	1	Kahuturoa	She turns down everyone, even me, and quite publicly.	game
+Ikiaho	friend	Rakiata	1	1	Ikiaho	I died long before Rakiata, so we never met in life, but here in the Halls of the Dead, they're my closest friend.	game
+Kahuturoa	rival	Maata	1	1	Kahuturoa	I don't understand Maata, but I do like it when he gets a beating.	game
+Maata	foe	Utula	1	1	Maata	Utula believes in everything I have fought against my entire life...	game
+Akoya	foe	Utula	1	1	Akoya	Now Utula has been accepted here, and his fiery words make me wary.	game
+Kiloava	follower	Valako	1	1	Navali	The oncoming storm, the first Herald of War, Kiloava of the Valako Tribe!	game
+Rakiata	follower	Tasalio	1	1	Rakiata	True followers of Tasalio do not trouble themselves with thoughts of such a far-flung future.	game
+Ikiaho	follower	Arohongui	1	1	Ikiaho	We follow Arohongui with utmost loyalty, but my tribe certainly noticed that she never expressed any divine abilities having to do with light or warmth.	game
+Ahuana	follower	Ramako	1	1	Navali	Fiery like the sun, and just as deadly, Ahuana of the Ramako Tribe!	game
+Kahuturoa	follower	Rongokurai	1	1	Navali	The Crusher, the Night Mauler, Kahuturoa of the Rongokurai Tribe!	game
+Maata	follower	Tawhoa	1	1	Navali	Mighty like an ancient tree, strong as the oak, Maata of the Tawhoa Tribe!	game
+Akoya	follower	Tukohama	1	1	Navali	Step forward, then, Akoya of the Tukohama Tribe! Show this newcomer the might of the Karui!	game
+Tawhanuku	follower	Hinekora	1	1	Navali	The Champion of Death, the Bringer of Silence, Tawhanuku of the Hinekora Tribe!	game
+Kaom	follower	Ngamahu	b	1	Navali	Kaom of the Ngamahu Tribe!	game
+Haku	member	Syndicate	1	1	Tora	Haku's too trusting to be in the Syndicate. Allow me to betray him softly before someone else does far worse.	game
+Haku	foe	Gravicius	1	1	Haku	You will answer to the Ancestors, Gravicius - with screams.	game
+Haku	foe	Aisling	1	1	Haku	Aisling is a monster hidden in a pleasing form. You must hear me.	game
+Haku	rival	Tora	1	1	Haku	Tora, I'd no sooner taunt a wolf than give you an order. Just remember: I'm the alpha.	game
+Tora	foe	Vagan	1	1	Tora	I've half a mind to turn against Vagan.	game
+Tora	foe	Vorici	1	1	Tora	Vorici unsettles me. His inclinations fall far outside the natural order.	game
+Tora	foe	Cameria	1	1	Tora	Cameria is more violent, more base than any beast I've come across. He does not kill for survival, he kills for pleasure.	game
+Vagan	old mate	Leo	1	1	Leo	Hate to double-cross an old mate, but Vagan's man enough to deal with it.	game
+Vagan	foe	Vorici	1	1	Vagan	Let's see if you can earn an honourable kill, Vorici.	game
+Vorici	foe	Gravicius	1	1	Vorici	I've half a mind to slay you myself, Gravicius - but not today.	game
+Vorici	foe	Janus	1	1	Vorici	I don't think I need remind you what young Janus here has done. I think you'll find a fitting punishment.	game
+Vorici	foe	Elreon	1	1	Elreon	You've earned a special place in God's heart, Vorici. Let me send you there.	game
+Vorici	member	Brotherhood	1	1	Vorici	Consider this the Brotherhood collecting on an old debt, Perandus.	game
+Dominus	exiler	Elreon	1	1	Elreon	Dominus exiled me too, you know. Thought I were too soft for Templar leadership, and that my radical ideas might turn others against him.	game
+Elreon	foe	Janus	1	1	Elreon	About time your family fought in a war, rather than just fund them, Janus.	game
+Elreon	friend	Vagan	1	1	Elreon	I'm here to save your sorry arse, Vagan.	game
+Riker	rival	Korell	1	1	Korell	I always expected you to betray me, Riker.	game
+Korell	foe	Aisling	1	1	Aisling	Is that sweat I smell, Korell? Can you not handle your own heat?	game
+Korell	rival	Thane	1	1	Korell	Put our typical relations aside, Thane, and do as I say.	game
+Rin	rival	Riker	1	1	Riker	We'll match wits, Rin, but don't be surprised at the outcome.	game
+Rin	foe	Thane	1	1	Rin	First, you, then the rest of your filthy little clan, Thane.	game
+Cameria	rival	Riker	1	1	Cameria	Riker, when I catch you, expect your suffering to be legendary.	game
+Aisling	foe	Cameria	1	1	Aisling	You had your chance to impress me, Cameria. You didn't.	game
+Riker	foe	Aisling	1	1	Riker	Aisling... no words can encapsulate the terrible things she is capable of.	game
+Gravicius	rival	Janus	1	1	Janus	Gravicius, let me remind you just what the Perandus name means.	game
+Janus	rival	Guff	1	1	Guff	Oi Janus, guess what? I'm the baaawss!	game
+Thane	foe	Guff	1	1	Guff	Ogham ain't gonna miss ya, Thane, and neither will I.	game
+Catarina	thief	Kulemak	1	1	Cadiro	Somehow, most of the Order ended up being dispatched, which allowed Catarina to pilfer the Horns of Kulemak from the Forbidden Vault.	game
+Nashta	sister	Adiyah	1	1	Adiyah	It concerns my sister, Nashta, and a Spear.	game
+Huck	creditor	Karst	1	1	Kurai	Karst, have you paid Huck back yet?	game
+Tibbs	friend	Huck	1	1	Tibbs	No, Huck. You're strong.	game
+Karst	admirer	Nenet	1	1	Karst	See that, Nenet? See what you're missin' out on?	game
+Vinderi	suitor	Gianna	1	1	Gianna	We met when Vinderi was hired to do the pyrotechnics for a production. He set the curtains on fire, but no one died.	game
+Niles	foe	Tullina	1	1	Kurai	Tullina, no more threatening Niles. Niles, stop making everyone uncomfortable.	game
+Karst	hire	Kurai	1	1	Kurai	Karst is not as tough as he believes, but the Boss has never seen another Lockpick as talented.	game
+Tibbs	hire	Kurai	1	1	Kurai	The Boss is always happy to have you involved, Tibbs. How are your nerves?	game
+Faustus	contractor	Johan	1	1	Johan	We have contracted Captain Faustus, of the Fair Marylene, for ties to the markets of Wraeclast. Speak to him next.	game
+Faustus	foe	Kirac	1	1	Faustus	Of course, the Oriathan Navy no longer officially exists... damn that Kirac!... so I'll have to make my own.	game
+Finn	friend	Renly	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs. Hope is the only thing we have now, but it's in short supply.	game
+Geonor	betrayer	Renly	2	2	Renly	One stark truth is clear: Count Geonor, tasked by birthright with stewardship of Ogham, has betrayed us.	game
+Leitis	foe	Geonor	2	2	Leitis	Count Geonor must die. He ordered the guard to round up everyone in the village, and when we resisted, they burned it to the ground.	game
+Finn	foe	Geonor	2	2	Finn	Never had any love for ol' Count Geonor. Give him a stab or two for me.	game
+Cedrus	betrayer	Oriana	2	2	The Countess	Cedrus! Does your betrayal have no limit?	game
+Odyg	vassal	Oriana	2	2	Odyg, Watch Sergeant	In Oriana's name!	game
+Urion	vassal	Lumerius	2	2	Lumerius	Teach them how to die, Urion!	game
+Leona	vassal	Lumerius	2	2	Lumerius	Now, Leona! Fire!	game
+Zolin	vassal	Doryani	2	2	Zolin	I will assist you in any way I can, for Doryani has ordered me to do so.	game
+Zolin	foe	Xesht	2	2	Zolin	This new Breach Lord, Xesht... you've shown it that Wraeclast will not be so easily trifled with.	game
+Zelina	friend	Zolin	2	2	Zolin, Blood Priest	Stay strong, Zelina!	game
+Kulemak	raiser	Kurgal	2	2	Kulemak	Wrath of Kurgal...	game
+Kulemak	raiser	Ulaman	2	2	Kulemak	Ulaman... rejoin me...	game
+Kulemak	raiser	Amanamu	2	2	Kulemak	Legion of Amanamu...	game
+Sin	became	HoodedOne	2	2	The Hooded One	I am Sin. And I have failed once again.	game
+Varric	leader	Vandros	2	2	Varric	Follow me, Vandros.	game
+Varric	leader	Castrian	2	2	Varric	Onwards, Castrian.	game
+Ridan	devotee	Saresh	b	1	Ridan, Afarud Commander	Saresh sees your soul!	game
+Benedictus	leader	Kanu	2	2	Benedictus	Come, Kanu.	game
+Hyrri	follower	Tukohama	1	1	Hyrri Ngamaku	For Tukohama!	game
+Innocence	foe	Kitava	1	1	Bannon	And this Kitava, from what fragments I can piece together from Innocence... he's not of the benevolent kind.	game
+BrineKing	suitor	Nessa	1	1	Tarkleigh	If it meant Nessa might be spared the attentions of that wretched Brine King, I'd even be inclined to slit a mutineering throat or two myself.	game
+Tarkleigh	savior	Bestel	1	1	Nessa	Tarkleigh pulled Bestel from some hideaway in the wreckage... the ship's only survivor.	game
+Petarus	lover	Vanja	1	1	Petarus and Vanja	Vanja: You can gripe all you want lover, we can't stay here.	game
+Baran	friend	Zana	1	1	Kirac	My younger brother, Baran, fell in with a radical by the name of Zana Caeserius some time ago.	game
+Cressie	pet	Velka	1	1	Velka, the Tide Witch	Cressie! Get 'em!	game
+The Coven Queen	leader	Covenites	1	1	Coven's Cauldron	I speak to you from the everdark fens of Umbra... a land now ravaged by the curse of the Queen of the First Coven. Her wicked covenites gather across Wraeclast to bring her curse to these lands!	game
+Orbala	became	Garukhan	b	1	Varashta	Orbala was crowned Garukhan for uniting the akharas and defeating him.	game
+Orbala	foe	Saresh	b	1	Saresh, The Weeping Black	The Afarud stole me away after Orbala gave me a warrior's death.	game
+Mora	is	The Coven Queen	1	1	Mora, The Coven Queen	You look upon the Coven Queen!	game
+Isla	admirer	Dannig	1	1	Isla	When that handsome Dannig spins his tales about the years to come, I can see it as clearly as I see my inventions in my head.	game
+Isabel	beloved	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...	game
+Calum	son	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...	game
+Torcall	son	Lachlann	2	2	Lachlann	All I can think about is seeing my beloved Isabel again, and holding my two boys in my arms... Torcall... Calum...	game
+Draven	foe	Lachlann	2	2	Lachlann	Praetor Draven is a coward, and without honour.	game
+Asinia	foe	Lachlann	2	2	Lachlann	Oh, Asinia! Curse the foul witch. She mired our lands with hexes upon our graves, so the dead may not die.	game
+Vorana	leader	Scythe	b	1	Dannig	The woman then lifted her hood and revealed herself as Vorana, leader of the Black Scythe.	game
+Uhtred	leader	Chalice	b	2	Dannig	Long ago, the Order of the Chalice, under the guidance of Uhtred, began drinking small quantities of Verisium.	game
+Vorana	foe	Uhtred	b	1	Dannig	It was to that shrine that Uhtred fled to escape Vorana's wrath.	game
+Uhtred	foe	Olroth	b	1	Dannig	"Why do you suppose your priests assaulted Olroth?"	game
+Asala	ally	HoodedOne	2	2	The Hooded One	Asala has agreed to aid us, exactly as I expected.	game
+HoodedOne	spark	Tukohama	2	2	The Hooded One	I worked with a powerful Exile who defeated Tukohama, and I took his divine spark.	game
+Oriana	queen	Faridun	2	2	Risu	Jamanra has declared her our Queen.	game
+Balbala	betrayer	Maraketh	2	2	Shambrin	Long ago, when Keth was the shining jewel of the Vastiri and our trade routes were the envy of the known world, a weak-willed Sekhema named Balbala betrayed her akhara for a promise of welakath, a mythical elixir said to bestow great power.	game
+Zarokh	betrayer	Varashta	2	2	Etchings of Varashta	And I am betrayed. I see what he is. I see what a fool I have been. He is more than just some deceitful soothsayer though.... Zarokh... He manipulates time itself.	game
+Zarokh	helper	Azmadi	2	2	Azmadi	Zarokh, keeper of the ages, showed me the path through the Trial of the Sekhemas - and lent me the strength to walk it.	game
+Azmadi	member	Faridun	2	2	Azmadi's Ambition	- Azmadi, the Faridun Prince	game
+Sevira	vassal	Silas	2	2	Sanguar Codex	I need more. Lord Silas needs more. Bring the willing. Bleed the unwilling. When I arise, we must act apace. Then, our Lord shall finally return.	game
+Rithva	follower	Sevira	2	2	Rithva	I have been chosen by Sevira herself!	game
+Laukoto	follower	Sevira	2	2	Laukoto	So here you stand... to challenge Sevira's Way... our Way... of Blood!	game
+Laukoto	foe	Hinekora	2	2	Laukoto	The Karui will see eternity free of Hinekora's grasp!	game
+Piety	tester	Kyros	2	2	Piety's Dilemma	I extracted his gem, placed it in boiling blood and thaumetic sulphite, and stirred it thrice with the sceptre. If you are reading this, stirring once will suffice. The others survived my adjustments unmarred. Kyros was simply... the unlucky first.	game
+Paulius	guardian	Essie	2	2	Headmaster's Records	she has the ear of Paulius. Paulius is charged to protect all of the nine... and yet he keeps her in his sight at all times.	game
+Marcus	admirer	Essie	2	2	Headmaster's Records	Marcus only cares for Essie.	game
+Phanos	devotee	Auria	2	2	Phanos	I will not let Auria's influence diminish!	game
+Ailith	devotee	Dreamer	2	2	The Raven	Quite a violent request from Ailith's "Benevolent Dreamer."	game
+Jiquani	jailer	Ichlotl	2	2	Jiquani's Rumination	We imprisoned Ichlotl the Blackjaw in a Soul Core, alone, for his crimes.	game
+Xipocado	rival	Doryani	2	2	Xipocado	Once again, Doryani and I argued over the consequences of the Red Communion.	game
+Xipocado	vassal	Atziri	2	2	Xipocado	Atziri's will... is my calling.	game
+Atalui	vassal	Atziri	2	2	Atalui	Who dares defy the will of Atziri?	game
+Xalapa	vassal	Atziri	2	2	Xalapa	We are Atziri's eyes, ears and claws!	game
+Uromoti	vassal	Atziri	2	2	Uromoti's Task	All this, for the glory of Atziri - Uromoti, Architect of Expansion	game
+Jiquani	vassal	Doryani	2	2	Jiquani's Frustration	We have put our lives on the line because Doryani asked us to do so.	game
+Guatelitzi	mentor	Pakteni	2	2	Pakteni	Guatelitzi taught me well!	game
+Tavakai	devotee	Tukohama	2	2	Tavakai	Lend me your strength, Tukohama!	game
+Tavakai	foe	Kanu	2	2	Tavakai	Kanu and his lot have twisted your mind...	game
+Raok	devotee	Kitava	2	2	Raok	This victory is in your name, Kitava!	game
+Yama	devotee	Hinekora	2	2	Yama	Old Yama see if worthy of Hinekora!	game
+Mektul	devotee	Kamasa	2	2	Mektul	The heat of Kamasa fills my soul...	game
+Tecrod	devotee	Kulemak	2	2	Tecrod	Kulemak shall yet know the light of this world!	game
+Odyg	foe	Cedrus	2	2	Odyg	Well, Cedrus... now you die.	game
+Una	ally	Renly	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs.	game
+Una	ally	Finn	2	2	Una	Renly brings the strength, Finn brings the wit, and I'm doing my best to keep spirits raised with my songs.	game
+Geonor	ally	Oriana	2	2	Geonor's Journal	Oriana assures me, we can right some of the wrongs of the past.	game
+Servi	ally	Alva	2	2	Alva	Servi has been a fantastic ally to us here.	game
+Servi	ally	Oswald	2	2	Oswald	Servi has been crucial to our survival here.	game
+Alva	ally	Oswald	2	2	Oswald	I don't have a clue what to do with it, but I'm sure Alva will have some ideas.	game
+Servi	foe	Ignagduk	2	2	Servi	Their queen-witch, Ignagduk... she must die.	game
+Einhar	mentor	Helena	1	1	Helena	And with me in that vortex, above, was the shouting, screaming, clawing, and cawing web of life as taught to me by Einhar.	game
+Zana	doubter	Helena	1	1	Zana	I wish I could say I trust Helena, but I've seen one too many of Dominus's blackguards suddenly snap.	game
+Zana	admirer	Alva	1	1	Zana	As a fellow explorer, I must admit admiration for Alva.	game
+Zana	ally	Kirac	1	1	Kirac	Not long after, I worked with Zana and a powerful exile to defeat the mad Elderslayers, who by then fancied themselves Conquerors.	game
+Dannig	leader	Rog	b	2	Rog	Two decades ago, our glorious leader, Dannig, led us on an expedition across the stormy and dangerous oceans to look for an artefact called the Triskelion Flame.	game
+Dannig	ally	Tujen	b	2	Dannig	Rog, Tujen, Gwennen... we are the intrepid four that boldly sailed across the sea to undertake this grand quest!	game
+Dannig	ally	Gwennen	b	2	Dannig	Rog, Tujen, Gwennen... we are the intrepid four that boldly sailed across the sea to undertake this grand quest!	game
+Baran	son	Galhad	1	1	Baran's Journal I	I, Baran, son of Galhad, being of full age and sound mind and memory, do make, publish and declare this to be my Last Will and Testament.	game
+Baran	friend	Veritania	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.	game
+Baran	friend	Drox	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.	game
+Baran	friend	AlHezmin	1	1	Baran's Journal I	To my good friends and allies, Veritania, Sirus, Drox, and Al-Hezmin, I bequeath to you my staff and platemail.	game
+Azarian	resident	Faridun	2	2	Azarian	I did die, after thirty years living among the Faridun.	game
+Shambrin	admirer	Asala	2	2	Shambrin	Asala did this intentionally and I admire her for it.	game
+Shambrin	member	Ardura	2	2	Shambrin	We Ardura have put all of our faith in Asala, and though we do not number enough to spark Divinity in her, we have still thrived under her leadership.	game
+Zarka	member	Ardura	2	2	Shambrin	Zarka holds all the wisdom and knowledge of the Ardura, and the stories of many other akharas as well.	game
+Risu	foe	Jamanra	2	2	Risu	I can show you where it is, if you will use it to stop Jamanra before it is too late.	game
+Hyrri	ally	Kaom	b	2	*Ancestral Arbalest	"Hyrri's arrows broke tavukai, but also sealed Kaom's victory.	game
+Azak	foe	Orok	2	2	Servi	The Azak and the Orok tribes been fightin' almost as long as the Vaal been gone.	game
+Dreamer	is	Chayula, Who Dreamt	2	2	The Dreamer	The Keepers know me as the Benevolent Dreamer. The enemy knows me as the One Who Dreamt.	game
+Acolyte of Chayula	servant	Dreamer	2	2	The Dreamer	Before you leave, Acolyte – a simple question... Do you accept the path before you? Do you embrace all that I have given you?	read
+Acolyte of Chayula	risen	Archon of Chayula	2	2	The Dreamer	Rise, Archon... wage war against the enemy.	game
+Monk	claimed as a son	Dreamer	2	2	The Dreamer	Rise, my son.	game
+Dreamer	foe	Xesht	2	2	The Dreamer	Depose their hivemind. Kill... Xesht.	game
+Ailith	doubter	Dreamer	2	2	Ailith	The Dreamer is not truthful. At least... not wholly.	read
+Dreamer	brother	Xoph	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Xoph	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Dreamer	brother	Esh	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Esh	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Dreamer	brother	Tul	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Tul	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Dreamer	brother	Uul-Netol	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Uul-Netol	became	Xesht	2	2	The Dreamer	Xoph, Esh, Tul and Uul-Netol.... Our melding failed. I was torn asunder. Cast into the void between worlds. But they... became Xesht. Vile Lords. Once my brethren, now a monstrous fiend.	read
+Archon of Chayula	servant	Dreamer	2	2	The Dreamer	My archon... has succeeded.	game
+Kulemak	claimant	Lich	2	2	Kulemak	Claim her... this lich is already mine...	game
+Lich	ascends	Abyssal Lich	2	2	Kulemak	You enter... my Well of Souls... Lich-born woman... prove to me... you are worthy of Darkness...	game
+Abyssal Lich	servant	Kulemak	2	2	Abyssal Lich passive	Steward of Kulemak	read
+Vessel of Kulemak	vessel	Kulemak	2	2	Kulemak	My vessel... bring me their soul...	game
+Vandroth, Blackblooded Enslaver	servant	Kulemak	2	2	Kulemak	Defile them... Blackblooded swine...	game
+Tecrod	member	Abyssals	2	2	Doryani	An Abyssal!	game
+Kulemak	leader	Abyssals	b	1	Varashta	Kulemak himself once gazed directly at me, but led his army past.	game
+Varashta	foe	Kulemak	1	1	Varashta	I would have given my life to leap out and slit his rotting throat... but he'd have just risen from another body.	game
+Solerai	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.	game
+Lundara	foe	Kulemak	1	1	*Skysunder	To the Children of Winter, the Sun was but a myth. While Lundara held Kulemak impaled, Solerai struck - not at him, but upwards.	game
+Maraketh	foe	Abyssals	2	2	Sorceress	It was against the Abyssals that our culture was forged.	game
+Toryal	foe	Abyssals	1	1	*Khatal's Weeping	We fought the Abyssals, too. That's the part they leave out.	game
+Amanamu	tempter	Saresh, of the Weeping Black	1	1	Saresh, The Weeping Black	I should have taken Amanamu's offer...	game
+Heart of the Blight	heart	The Blight	2	2	Monk	There stands the beating heart of all this blight!	game
+Dominus, High Templar	jailer	Heart of the Blight	2	2	Elwynian	I read an account of Dominus' involvement with this stuff. Had an infected Templar locked away. Said he'd 'contained the problem'...	read
+Elwynian	reader	The Blight	2	2	Elwynian	Creatures afflicted by blight seek out others to infect. Like the blight was some kind of puppet master.	read
+Derian, Plagued Groundskeeper	infected	The Blight	2	2	Groundskeeper's Notes	New blooms. Pulled out to the root. Back the next day. Twice as many. Glowing spores. They turned my hands black.	game
+Elwynian	friend	Cedrus	2	2	Elwynian	But... Cedrus was kind.	read
+Cassia	old friend	Dominus, High Templar	1	1	Cassia	I knew Dominus well. We worked together. Ate together. There was a time when I would have called him my friend.	game
+Cassia	rival	Piety, the Abomination	1	1	Cassia	I've seen some of her work. Unimpressive, considering the resources she has available to her. Not that I'm envious. I'm not.	game
+Cassia	devotee	Innocence	1	1	Cassia	The Innocence you slew was not the God I know. My God is selfless. Humble.	game
+Baran, The Crusader	benefactor	Cassia	1	1	Baran's Journal I	To my brothers and sisters of the Templar faith in exile, Herules, Gomin, Cassia, and Landren, I bequeath to you my home in Oriath	game
+Zana	ally	Cassia	1	1	Zana	Sister Cassia is already there, and setting up her equipment. I need you to help her exterminate the Blight before it can spread	game
+Huntress	speaks of	Heart of the Blight	2	2	Huntress	This thing must be the heart o' the blight!	game
+Monk	speaks of	Heart of the Blight	2	2	Monk	There stands the beating heart of all this blight!	game
+Duelist	speaks of	Heart of the Blight	2	2	Duelist	This is it – the source of the blight!	game
+Sorceress	speaks of	Heart of the Blight	2	2	Sorceress	The source of the blight... it is enormous.	game
+Warrior	speaks of	Heart of the Blight	2	2	Warrior	This... the source of the blight!	game
+Witch	speaks of	Heart of the Blight	2	2	Witch	Is this thing the blight's source?	game
+Ranger	speaks of	Heart of the Blight	2	2	Ranger	That must be the root of this blight.	game
+Druid	speaks of	Heart of the Blight	2	2	Druid	This blight... now comes to an end.	game
+Shadow	speaks of	Heart of the Blight	2	2	Shadow	Looks like the blight is dying. Good.	game
+The Maven	raiser	Baran, The Crusader	1	1	Kirac	The Maven 'collected' Baran and keeps resurrecting him for her sick games.	game
+Kirac	foe	The Maven	1	1	Kirac	Don't let her make you part of her collection.	game
+The Maven	foe	The Tangle	1	1	The Maven	The Atlas is mine now. The Tangle cannot be allowed to infest it!	game
+The Maven	foe	The Cleansing Fire	1	1	The Maven	The Atlas is mine. The Cleansing Fire cannot have it!	game
+The Maven	foe	The Black Star	1	1	The Maven	Destroy The Black Star!	game
+Tangmazu	brother	Ralakesh	1	1	Strange Voice	Ralakesh... My brother has been busy, hasn't he...	game
+Tangmazu	speaks of	Gruthkul	1	1	Strange Voice	Gruthkul got a lot less fun after, you know, all her children died. Not my fault.	game
+Tangmazu	speaks of	Tukohama	1	1	Strange Voice	Tukohama is expecting you... Don't keep him waiting.	game
+Tangmazu	speaks of	Sin	1	1	Strange Voice	It was Sin's creation that brought about Wraeclast's ruin. We are simply here to restore it.	game
+Tangmazu	speaks of	Dreamer	2	2	The Raven	What a twist! Your Dreamer was a hiveborn. You don't seem very surprised. Did you already know?	game
+The Warden of Eaves	speaks of	Tangmazu	1	1	The Warden of Eaves	The Raven Trickster has few worshippers in the Wildwood. Give them no heed. He was long ago... taken care of.	game
+Kalandra	speaks of	Tangmazu	1	1	Kalandra	The Trickster believes himself a master of mirrors. Fah!	game
+HoodedOne	speaks of	Tangmazu	2	2	The Hooded One	There was a being I once knew in the ancient days, a trickster who would have appreciated someone to laugh at his ill-conceived humour.	game
+Alva	speaks of	Tangmazu	2	2	Alva	Now we know where we might find our unwelcome guest. Let's hit the trickster where he lives, in his so-called 'Simulacrum.'	game
+Doryani	speaks of	Tangmazu	2	2	Doryani	Yes, that strange voice torments me in my sleep... so I more or less avoid sleeping.	game
+Freya Hartlin	disguise	Tangmazu	2	2	Freya Hartlin	Hahaha... thank you kindly... I am finally free!	game
+Freya Hartlin	mother	Captain Hartlin	2	2	Freya Hartlin	It was my son's idea, as captain of our family's vessel, to come here.	game
+Tujen	acquaintance	Freya Hartlin	2	2	Tujen	We thought you made it to Kalguur with your shipment.	game
+Tangmazu	fooler	Tujen	2	2	Tujen	Ugh, we've been played, 'aven't we? I'm out of here!	game
+Captain Hartlin	warner	Tangmazu	2	2	Captain Hartlin	Do not... believe his lies...	game
+Olroth	leader	Knights	b	1	Dannig	Olroth took the Knights of the Sun through the cold forests and hills to seek them.	game
+Medved	leader	Circle	b	1	Dannig	Thereafter, his order became known as the Druids of the Broken Circle.	game
+Medved	beloved	Vorana	b	1	Dannig	When Vorana faced this abomination, she understood it was her beloved Medved, but could not believe it.	game
+Owen	son	Uhtred	b	1	Dannig	Uhtred made many devious plans, during which he sent his son Owen to the homeland to avoid retribution.	game
+Tujen	descendant	Annest	b	1	Tujen	I'm a descendant of Annest, the daughter she sent to the homeland before the end.	game
+Gwennen	descendant	Annest	b	1	Gwennen	I am descended from Annest, the daughter that Medved sent away before the end, so his actions mark the honour of my lineage.	game
+Rog	descendant	Owen	b	1	Rog	I am descended from Owen, the son Uhtred sent back for safety, so it lifts my heart to know one of my ancestors is not out in the darkness continuing to suffer.	game
+Rog	husband	Gwennen	2	2	Tujen	She's a distant cousin of mine, so I do what I can to protect her and Rog's little ones while she's out scratchin' up the ground in search of artefacts.	game
+Olroth	slayer	The Empty-Eyed Fiend	b	1	Dannig	This time, I returned with the head of the Fiend, still grinning in final death, but now conquered.	game
+Olroth	guardian	Triskelion Flame	2	2	Olroth	You dare threaten the flame!	game
+Dannig	seeker	Triskelion Flame	b	2	Dannig	It has become my life's work: the search for the Triskelion Flame!	game
+King Cadigan the Third	sender	Triskelion Flame	b	1	Dannig	Something wondrous and terrible had happened, so King Cadigan the Third commissioned an expedition toward that horizon, led by our greatest warriors and carrying the Triskelion Flame for protection.	game
+King Cadigan the Third	charterer	Vorana	b	1	Tujen	Eventually, he realised that she couldn't be controlled, and he gave her a Mercenary Charter instead.	game
+King Cadigan the Third	ruler	Kalguur	b	1	*Cadigan's Crown	Cadigan the Third ruled dispassionately through the iron might of artifice.	game
+King Cadigan the Fourth	ruler	Kalguur	b	1	Dannig	By the time King Cadigan the Fourth came to power in the homeland, we numbered too many villages to fully count.	game
+King Cadigan the Fourth	son	King Cadigan the Third	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.	game
+Knights	vassal	King Cadigan the Fourth	2	2	*Cadigan the Wise	While the new King has not decried his father's ban, his new orders to my Knights were clear: seek out all artefacts of power on this forsaken continent... and bring them home.	game
+Cadigan the First	conqueror	Middengard	b	1	*Cadigan's Authority	Over the course of a lifetime, Cadigan the First conquered every city-state on Middengard one by one, continually leveraging the power of each against the next.	game
+Aldur	first king	Kalguur	2	2	Farrow	'After a prosperous reign, Aldur, the first King of Kalguur, joined the eternal hearth.'	game
+Styrn	praiser	Aldur	2	2	Styrn, Knight of Aldur	Hrósa Aldur!	game
+Farrow	speaks of	Triskelion Flame	2	2	Farrow	'To repair their broken unity, the Runefathers forged the Triskelion Flame.	game
+Farrow	speaks of	Aldur	2	2	Farrow	'Within the warm embrace of Aldur's teachings, he, the first Runefather, carved a future for Middengard, to liberate it from the biting frost.'	game
+Dannig	explainer	Farrow	2	2	Dannig	Runes were exposed to your people in their infancy. It is no surprise they became part of your culture.	game
+Johan	native	Kalguur	1	1	Johan	I am from Kalguur, on the continent of Middengard.	game
+Dannig	native	Kalguur	b	1	Dannig	We are of the Kalguur.	game
+Rhodri	native	Kalguur	2	2	Rhodri	We Kalguurans can be a bit hard-headed when it comes to foreigners.	game
+Rog	native	Kalguur	b	2	Rog	It's what we Kalguurans call this little port town of ours, and also the region around it.	game
+Kalguur	on	Middengard	b	1	Johan	I am from Kalguur, on the continent of Middengard.	game
+Rog	member	Meridian Free Traders	b	1	Rog	I'm in the Meridian Free Traders, the trade guild that executes the King's charter for Kingsmarch.	game
+Raulf	member	Meridian Free Traders	1	1	Raulf	The Meridian Free Traders, my guild, sent me here to assist in executing the charter.	game
+Rhodri	member	Meridian Free Traders	2	2	Rhodri	We all operate under the Meridian Free Traders.	game
+Meridian Free Traders	charter	Kingsmarch	b	2	Rog	I'm in the Meridian Free Traders, that's the trade guild that owns the charter for Kingsmarch.	game
+Gwennen	scarrer	Johan	1	1	Gwennen	I gave him that scar.	game
+Dannig	suitor	Isla	1	1	Dannig	My dearest engineer, by the lamplight on your dirty face, by the stars—D'oh, where are my words when it comes to this woman?!	game
+Raulf	headhunter	The Black Knight	1	1	Raulf	Pulling off that kind of hire would certainly be a Bounty Rune on my family mantle!	game
+Raulf	headhunter	Sasan	1	1	Raulf	He could be getting far richer by working here, for us!	game
+Faustus	doubter	Admiral Valerius	1	1	Raulf	Faustus insists I not hire Admiral Valerius.	game
+Sasan	foe	Kalguur	1	1	Sasan	The Kalguurans... Must be stopped...	game
+Uhtred	drinker	Verisium	2	2	Uhtred	Verisium flows through me!	game
+Dannig	speaks of	Verisium	b	1	Dannig	It's the most effective of all runesmithing metals.	game
+Freya Hartlin	speaks of	Verisium	2	2	Freya Hartlin	We call it Verisium, or 'truth metal,' because what is runed becomes reality...	game
+The Hooded One	speaks of	Middengard	2	2	The Hooded One	I know nothing of the Kalguurans, but I remember their continent, Middengard.	game
+Sonja	speaks of	Middengard	1	1	Sonja	Middengard is mostly comprised of volcanoes, but none like this.	game
+Sonja	speaks of	Oshabi	1	1	Sonja	This Oshabi you met... this Lifeforce she spoke of... it confirms something I have come to suspect.	game
+Dannig	speaks of	Utzaal	2	2	Dannig	All I can say is, we purposely came back to this city, Utzaal, before our own ancestors arrived on Wraeclast.	game
+Oswald	speaks of	Kingsmarch	2	2	Oswald	Ah, Kingsmarch, so called by the Kalguurans.	game
+Tangmazu	speaks of	Olroth	2	2	The Raven	Olroth's hubris was more dangerous than anything on Wraeclast.	game
+Tangmazu	speaks of	Uhtred	2	2	The Raven	Poor Uhtred. Labelled a traitor. Hated. Then forgotten.	game
+Rog	speaks of	Makoru	2	2	Rog	The only captain available is new to the job, but I know her. Her name's Makoru.	game
+Tujen	speaks of	Makoru	2	2	Tujen	She's Karui, but helming a Kalguuran galleon.	game
+Isla	speaks of	Kalguur	1	1	Isla	We should definitely correspond about the strange effect Kalguuran runes have on portals.	game
+Varashta	member	Maraketh	b	1	Varashta	I am Varashta, once a Sekhema of the Maraketh.	game
+Varashta	foe	Zarokh	b	1	Varashta	Zarokh, the Grand Djinn of Time, is siphoning these djinn to project his power into the world.	game
+Varashta	mother	Rashi	b	1	Varashta	My daughter, Rashi, was the first... though I have not seen her since she founded the sel khari...	game
+Varashta	punisher	Navira	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.	game
+Varashta	punisher	Ruzhan	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.	game
+Varashta	punisher	Kelari	b	1	Varashta	It was I who first sentenced criminals... traitors and fools in my own akhara. Navira, Ruzhan, Kelari... I regret ever walking that path.	game
+Varashta	admirer	Khatal	b	1	Varashta	He was an ugly man, Khatal, with a face only a nasimac warrior could have loved, but I have never known a more willful soul.	game
+Varashta	foe	Afarud	1	1	Varashta	I hold no ill will toward the Faridun, but the Afarud disgust me.	game
+Khatal	member	Faridun	b	1	Varashta	Khatal was Faridun.	game
+Rashi	keeper	The Desecrated Chalice	1	1	Varashta	This was the personal chalice of my daughter, Rashi.	game
+The Sacred Chalice	creation	Rashi	1	1	Varashta	You carry the Sacred Chalice of the sel khari! My daughter crafted this, in days long past...	game
+Saresh	leader	Afarud	1	1	Varashta	Ah, so the Afarud's secret leader is Saresh, the Necromancer of Weeping Black!	game
+Saresh	freer	Zarokh	b	1	Saresh, The Weeping Black	You must stop interfering! We need to release Zarokh.	game
+Saresh	foe	Maraketh	b	2	Zarka	The Necromancer of Weeping Black, Saresh, once waged war upon the Maraketh out of the nascent desert regions of that era.	game
+Faridun	outcaster	Saresh	b	1	Varashta	He was a Walker of the White Sands, rejected even by the Faridun, though I know not why.	game
+Faridun	outcaster	Afarud	1	1	Varashta	They are the pariahs of the outcasts. The rejected of the rejected.	game
+Maraketh	foe	Afarud	1	1	Scrawl	For generations, we have endured the hatred of the Maraketh, and the contempt of the Faridun. Saresh is all that we have.	game
+Saqawal	avatar	First Ones	b	1	Einhar	An avatar of the First Ones. A test. Saqawal, First of the Sky.	game
+Farrul	avatar	First Ones	b	1	Einhar	Farrul, First of the Plains, an Avatar of the First Ones.	game
+Craiceann	avatar	First Ones	b	1	Einhar	It was Craiceann, an Avatar of the First ones.	game
+Fenumus	avatar	First Ones	b	1	Einhar	Fenumus... An Avatar of the First Ones.	game
+Einhar	devotee	First Ones	b	1	Einhar	They were the first survivors. The First Ones showed my people that to win, you must outlast.	game
+Una	devotee	First Ones	b	2	Una	I can only assume your presence here is a sign that the First Ones have taken notice of our dire plight.	game
+Tukohama	foe	First Ones	b	1	Kitava's Hunger I	Arohongui, Daughter of the Moon, was preparing for a feast to celebrate Tukohama's return from his war on the First Ones of the Ezomytes.	game
+Einhar	friend	Niko	1	1	Einhar	Ohhhh... Niko... I love Niko!	game
+Recombinator	creation	Isla	1	1	Isla	Stage two of the Recombinator—I'm calling it the Recombinator now!—can disassemble and reassemble armour.	game
+Tujen	harbourmaster	Kingsmarch	1	1	Tujen	Figured you'd eventually find your way to Kingsmarch. I'm the harbourmaster 'round 'ere now.	game
+Johan	treasurer	Kingsmarch	1	1	Johan	As the King's Hand, I serve as Treasurer of Kingsmarch.	game
+Raulf	recruits	Kingsmarch	1	1	Raulf	Here's a list of workers who are interested in a new life in Kingsmarch!	game
+Raulf	runs	Recruitment	1	1	Raulf	I connect labourers and specialists with those who have available jobs and capital.	game
+Faustus	runs	Currency Exchange	1	1	Faustus	You've got currency, they've got currency, and thus I shall be your most esteemed facilitator.	game
+Faustus	captain	The Fair Marylene	1	1	Faustus	I am Faustus, the Captain of the Fair Marylene.	game
+Rog	runs	Disenchanting	1	1	Rog	I know a thing or two about disenchantment.	game
+Rog	maker	Thaumaturgic Dust	1	1	Rog	This one'll make great dust.	game
+Dannig	runs	Smelting	1	1	Dannig	Here, I can smelt any ores you find into useful materials.	game
+Dannig	runs	Runesmithing	1	1	Dannig	I'm the only runesmith this side of the sea	game
+Tujen	runs	Shipping	1	1	Tujen	If you care to assist, this is where we can crew ships and send out goods for trade.	game
+Sonja	runs	Farming	1	1	Sonja	Name's Sonja, and I'm here to help manage the farming.	game
+Sonja	speaks of	Orgourd	1	1	Sonja	Orgourd comes from the sea. It should take to the sandy soil.	game
+Sonja	speaks of	Blue Zanthimum	1	1	Sonja	Blue Zanthimum is very fickle.	game
+Sonja	speaks of	Pumpkin	1	1	Sonja	Pumpkins aren't my favourite, but the people love 'em.	game
+Tujen	foe	Admiral Valerius	1	1	Tujen	Some of our men have been taken prisoner by an 'Admiral Valerius'. I don't take kindly to those who threaten our own.	game
+Ngakanu	devotee	Tukohama	b	1	Tujen	Don't know much about the tribe at Ngakanu. Think they worship some war god, something like 'Tukohama.'	game
+Dannig	speaks of	Te Onui	1	1	Dannig	I really must visit Te Onui again...	game
+Dannig	speaks of	Bismuth Ore	1	1	Dannig	Bismuth will be no match for our strength!	game
+Faustus	foe	Darnaw	1	1	Faustus	Let me tell you; Darnaw is a fool. A bumpkin. A cretin!	game
+Amarissa	daughter	Merveil	1	1	Sailor's Skin	Come, Daresso, Ambrosia and Amarissa must meet their father. Come, my love. Return to your family.	game
+Gravicius	jailer	Grigor	1	1	Grigor	A rapist from Oriath I had the displeasure of sharing a pen with in Gravicius' stockade.	game
+Vruun	vassal	Xesht	1	1	Vruun, Marshal of Xesht	Countless vessels... with one will!	game
+Kiloava	suitor	Ikiaho	1	1	Kiloava	You humbled Ikiaho! While she's feeling down, perhaps I'll once again ask her to go through the traditions with me.	game
+Haku	doubter	Elreon	1	1	Haku	There is a fine line between belief and madness. I believe Elreon is long past it.	game
+Huck	hire	Kurai	1	1	Huck	Been dealing mostly with lady Kurai. Bit like the old days, really. Orders come down the chain and stop when they hit the right pair of ears.	game
+Ahuana	daughter	Hyrri	1	1	Kaom	Fight with honour, daughter of Hyrri!	game
+Cavas	became	Venarius	1	1	Zana	I don't think Venarius even knew who he was, how could you? But he knows now, and it seems he may remember many other things as well.	implied
+Ixchel	became	Trialmaster	b	1	The Trialmaster	How do you know that name? You mock me with remnants of a life long since turned to dust, with freedom and hope that can never be more than scraps of memory.	wiki
+Mercenary	member	House Azadi	2	2	Mercenary	For House Azadi!	game
+Marauder	speaks of	Hinekora	2	2	Marauder	By Hinekora, I swear I will seek vengeance upon my captors.	game
+Zana	friend	Sirus	1	1	Zana	We... grew close. I was distraught when he vanished with the Elder.	game
+Victario	father	Ahuana	1	1	Ahuana	She said he spoke with a poet's grace and made myriad boastful promises, but his heart truly belonged to a dead woman. He remained in Sarn when she took our people home, so he must have died in the Cataclysm.	implied

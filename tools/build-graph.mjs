@@ -97,10 +97,12 @@ const READS = {
 };
 for (const row of readFileSync(new URL("lore-ties.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
-  const [a, how, b, game, , by, text] = row.split("\t"), r = how === "speaks of" ? ["speaks of", "is spoken of by"] : SAME[how] ? [SAME[how], SAME[how]] : READS[how];
+  const [a, how, b, game, , by, text, mark] = row.split("\t"), r = how === "speaks of" ? ["speaks of", "is spoken of by"] : SAME[how] ? [SAME[how], SAME[how]] : READS[how];
   if (!r) throw new Error("No wording for: " + how);
+  source = mark === "wiki" ? "wiki" : "game";
   link(person(a, game), person(b, game), how === "speaks of" ? 2 : 0, r[0], r[1], game, line(text, by.replace(/^\*/, "")));
 }
+source = "game";
 
 // Flavour text: the person named in it, or who speaks it
 const textOf = new Map(); for (const f of flavour) { const k = plain(f.name); if (!textOf.has(k)) textOf.set(k, []); textOf.get(k).push(f); }

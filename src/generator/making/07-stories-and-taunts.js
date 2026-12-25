@@ -62,9 +62,10 @@
       { game: "1", names: ["Mora", "Coven"], of: /^(?:Mora(?![a-z])|The Coven Queen$)/, tales: "MoraLiedToMe MoraUsedMe NeverTrustMora MoraWasTheQueen CrownedByMora ITrustedMora MoraWearsTheCrown MorasFavouriteFool PawnOfMora BoundByMorasLie MoraUntethered MorasFleshRestored MoraFooledUsAll TheLieMoraTold MoraPlayedMe IFreedTheCovenQueen ILetTheCovenQueenIn CovenQueensPawn HelpedTheCovenQueen FooledByTheCovenQueen TheCovenQueenThanksMe CovenQueensErrandBoy TheCovenQueenLied".split(" ") },
     ];
     // Who is whose, from the characters' own words and the developers' lore posts: "a relation b", then the game if only one tells it. Either one picked can bring up the other.
-    const BONDS = TOLD_TIES.split(";").map(t => t.split(" ")).filter(([, rel]) => /^(?:foe|friend|rival|slayer|betrayer|jailer|vassal|servant|devotee|leader|founder|exiler|destroyer|mentor|raiser|vessel|creation|lover|cousin|hunter|champion|admirer|suitor|spurner|brother|sister|son|daughter|granddaughter|grandmother|uncle|father|husband|wife|bride|widow|usurper|member|became|heir|herald|savior|pet|claimant|foundling|captain|ghost|guardian|steed)$/.test(rel));      // tools/lore-ties.tsv
-    const BOND_AS = { AlHezmin: "Al-Hezmin", CleansingFire: "Cleansing Fire", HoodedOne: "The Hooded One", BrineKing: "Brine King" };
+    const BONDS = TOLD_TIES.split(";").map(t => t.split(" ")).filter(([, rel]) => /^(?:foe|friend|rival|slayer|betrayer|jailer|vassal|servant|devotee|leader|founder|exiler|destroyer|mentor|raiser|vessel|creation|lover|cousin|hunter|champion|admirer|suitor|spurner|brother|sister|son|daughter|granddaughter|grandmother|uncle|father|husband|wife|bride|widow|usurper|member|became|heir|herald|savior|pet|claimant|foundling|captain|ghost|guardian|steed|creditor|seeker)$/.test(rel));      // tools/lore-ties.tsv
+    const BOND_AS = { AlHezmin: "Al-Hezmin", HoodedOne: "The Hooded One" }, said = n => BOND_AS[n] || n.replace(/([a-z])(?=[A-Z])/g, "$1 ");
     const BOND_TALES = {
+      seeker: ["{a}Seeks{b}", "{a}LooksFor{b}", "StillSeeking{b}"], creditor: ["{b}Owes{a}", "{b}StillOwes{a}", "{a}Billed{b}", "{b}sDebtTo{a}"], father: ["{b}sFather", "FatherOf{b}", "{a}NeverMet{b}"],
       rival: ["{a}Versus{b}", "{a}Outdid{b}", "{b}sRival", "{a}LaughedAt{b}", "TheAlphaOver{b}", "{b}Envies{a}"], spurner: ["{a}TurnedDown{b}", "{b}Asked{a}Again", "{a}SaidNoAgain", "{b}StillLoves{a}", "SpurnedBy{a}"],
       admirer: ["{a}Adores{b}", "OdeTo{b}", "{a}sPoemFor{b}", "{b}sSecretPoet", "AReasonToSee{b}", "{a}CrumpledThePoem"], herald: ["HeraldOf{b}", "{b}Chose{a}", "{b}sHerald", "{a}Serves{b}"], savior: ["{a}Saved{b}", "{b}Owes{a}", "SavedBy{a}"], pet: ["{b}sPet", "{b}Loosed{a}", "FedTo{a}", "{a}Chomps", "GoodGirl{a}"],
       claimant: ["{a}Seeks{b}", "{b}Denies{a}", "{b}DisownedMe", "{b}sSupposedBrother", "{a}AfterThe{b}Tears", "{b}LeftNoWordFor{a}"], foundling: ["{b}sSupposedSon", "{b}sLostSon", "{a}SeeksHisFather", "HeirOf{b}Allegedly", "{b}NeverNamed{a}"],
@@ -76,7 +77,7 @@
     yield;
     for (const [a, rel, b, only] of BONDS) {
       const R = cap(rel), tales = (BOND_TALES[rel] || [R + "Of{b}", "{b}s" + R, "{a}And{b}", "{a}" + R + "Of{b}", "{a}Mourns{b}"]).map(t => t.replace("{a}", a).replace("{b}", b).replace(/ss(?=[A-Z])/, "s")).filter(t => t.length <= MAX_LEN);
-      STORIES.push({ game: only, names: [a, b], of: new RegExp("^(?:The |Count |Queen |King |Sister |Lady |Lord |Captain |Commander |Admiral |General |Emperor |High Templar |Searing )?(?:" + (BOND_AS[a] || a) + (/^(servant|member)$/.test(rel) || /^(Blight|Decay|Labyrinth)$/.test(b) ? "" : "|" + (BOND_AS[b] || b)) + ")(?![a-z'’])"), tales });
+      STORIES.push({ game: only, names: [a, b], of: new RegExp("^(?:The |Count |Queen |King |Sister |Lady |Lord |Captain |Commander |Admiral |General |Emperor |High Templar |Searing )?(?:" + said(a) + (/^(servant|member)$/.test(rel) || /^(Blight|Decay|Labyrinth)$/.test(b) ? "" : "|" + said(b)) + ")(?![a-z'’])"), tales });
     }
     const NAMESAKES = /^(?:Ahuana, Architect|Nashta, The Usurper|Elder Madox|Elder Devourer|Eater of Souls)/;      // Someone else with the same first name
     function storyName(game, recent, pick0) {
@@ -85,7 +86,7 @@
       if (!st) return null;
       const word = pick0 && (st.names ? st.names.find(n => pick0.name.includes(n)) : pick0.name.replace(/^(?:of the|The|Ah) /, "")), ok = st.tales.filter(t => !recent.has(t.toLowerCase()) && !(curTone === "epic" && /Dad|MapNow|MappedThe|DontDrink/.test(t)) && (!word || t.includes(word)));
       if (!ok.length || (pick0 && Math.random() * 12 > ok.length + known.reduce((n, x) => n + (x === st ? 0 : x.tales.length), 0))) return null;      // a pick with four stories tells them less often than one with twelve
-      const name = pick(ok), w = word || (st.names && st.names.find(n => name.includes(n))) || (name.match(/Godslayer|Exile|Innocence|Sin|Beast|Corruption/) || [name])[0], e = pick0 || byFull.get(w.toLowerCase()) || byFull.get("the " + w.toLowerCase()) || tieSource(w);
+      const name = pick(ok), w = word || (st.names && st.names.find(n => name.includes(n))) || (name.match(/Godslayer|Exile|Innocence|Sin|Beast|Corruption/) || [name])[0], e = pick0 || byFull.get(w.toLowerCase()) || byFull.get("the " + w.toLowerCase()) || tieSource(said(w));
       return { name, template: "told-story", pattern: null, parts: [{ word: w, source: e ? { id: e.id, name: e.name, cat: e.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
     const tieSources = new Map();
