@@ -90,7 +90,7 @@ export function buildFacts() {
   }
   // A broad tag gives way to a name that says it more closely: a Treant is wood before it is a construct, a Demon Harpy has wings, a Cultist Archer an archer's eye.
   // Not so for chimerals and rhexes: the game calls them reptiles, whatever they sound like
-  const toldBy = name => { const b = T.bodyOf(name, "monster"); return b && (b.kind === "own" ? b.like : b.kind); }, closer = (name, body) => { if (/Chimeral|Rhex/.test(name)) return false; const t = /^(?:human|demon|corpse|reptile|machine|stone)$/.test(body) && toldBy(name); return t && t !== body && (body === "human" || !OF_BODY.Humanoid.split(" ").includes(t)); };
+  const toldBy = name => { const b = T.bodyOf(name, "monster"); return b && (b.kind === "own" ? b.like : b.kind); }, closer = (name, body) => { if (/Chimeral|Rhex/.test(name)) return false; if (/^(?:spider|insect)$/.test(body) && toldBy(name) === "scorpion") return true; const t = /^(?:human|demon|corpse|reptile|machine|stone)$/.test(body) && toldBy(name); return t && t !== body && (body === "human" || !OF_BODY.Humanoid.split(" ").includes(t)); };
   // Monsters, with the tags the game gives them
   const family = new Map(), bodyBy = (tags, f) => (BODY_TAGS.find(([, t]) => (typeof t === "string" ? tags.includes('"' + t + '"') : t.test(f))) || [])[0], WHO = [["karui", "Karui"], ["templar", "Templar"], ["bandit", "Bandits"], ["cultist", "Cultists"], ["gladiator", "Gladiators"], ["vaal", "Vaal"]];
   for (const g of ["1", "2"]) for (const row of text(`pob${g}-spectres.lua`).split(/\nminions\[/).slice(1)) {
@@ -98,6 +98,14 @@ export function buildFacts() {
     if (!family.has(g + f)) family.set(g + f, []); family.get(g + f).push([sort, body]);
     if (name) for (const n of find(g, name, CREATURES)) { only(n, "creature", sort); if (body && !/[,:|]/.test(name) && !closer(name, body)) only(n, "body", body); for (const [t, w] of WHO) if (tags.includes('"' + t + '"')) fact(n, "people", w); }
   }
+  // Those the files leave out, by their own page on poedb or poe2db, which has the game's tags as well (tools/fetch-creatures.mjs). One name can be several creatures: then only what they all are.
+  // The type goes by the first of these among the tags: true of all 1,857 monsters that the first game's file gives a type
+  const FIRST = ["Eldritch", "Demon", "Construct", "Undead", "Beast", "Humanoid"], agree = l => (l.length && l.every(x => x && x === l[0]) ? l[0] : "");
+  for (const g of ["1", "2"]) { const file = new URL(`raw/poedb${g}-creatures.json`, import.meta.url); if (existsSync(file)) for (const r of JSON.parse(readFileSync(file, "utf8"))) {
+    if (!r.is) continue; const l = r.tags.filter(t => t.length), sort = r.is.length === 1 ? CATEGORY.find(c => r.is[0].startsWith(c)) : agree(l.map(t => FIRST.find(c => t.includes(c.toLowerCase())))), quoted = l.map(t => t.map(x => '"' + x + '"').join(" ")), fams = r.ids.map(i => i.split("/")[2]);
+    const body = agree((quoted.length ? quoted : fams.map(() => "")).map((t, i) => (g === "2" && (FAMILY2.find(([, re]) => re.test(fams[i] || fams[0] || "")) || [])[0]) || bodyBy(t, fams[i] || fams[0] || "")));
+    for (const n of find(g, r.name, CREATURES)) { only(n, "creature", sort); if (body && !/[,:|]/.test(r.name) && !closer(r.name, body)) only(n, "body", body); for (const [t, w] of WHO) if (l.length && l.every(x => x.includes(t))) fact(n, "people", w); }
+  } }
   const same = (f, i) => { const l = (family.get(f) || []).map(x => x[i]); return l.length && l.every(x => x && x === l[0]) ? l[0] : null; };
 
   /* The wikis, for what is still open. A fact of theirs is a plain one: a version, a number, a sort; never their words */
@@ -160,7 +168,7 @@ export function buildFacts() {
     let sort = "", from = ""; for (const l of readFileSync(new URL("memes.txt", import.meta.url), "utf8").split(/\r?\n/)) {
       if (!l || l[0] === "#") continue; if (l[0] === "[") { [sort, from] = l.slice(1, -1).split(" | "); continue; }
       const [name, ...more] = l.split(" | "), said = k => (more.find(x => x.startsWith(k + ": ")) || "").slice(k.length + 2), seen = said("knowyourmeme"), source = from === "The Game" ? "game" : seen ? "knowyourmeme" : "players"; if (!terms.has(name)) throw new Error(`memes.txt: no player term is called ${name}`);
-      for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); only(n, "about", said("about"), "players"); }
+      for (const n of terms.get(name)) { only(n, "sort", sort, "players"); only(n, "origin", from, source); for (const w of said("about").split("; ")) fact(n, "about", w, "players"); only(n, "means", said("means"), "players"); }
     }
     for (const n of names) if (n.kind === "meta") only(n, "sort", "Player Term", "players"); else if (n.kind === "build") { only(n, "sort", "Player Build", "players"); }
   }

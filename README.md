@@ -38,6 +38,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `js/data.js` |
 | `tools/people.txt`, `tools/class-lore.txt`, `tools/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
 | `tools/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
+| `tools/fetch-creatures.mjs` | Looks up creatures the game files leave without a type, each once, for `tools/build-facts.mjs` |
 | `tools/memes.txt` | Which of the players' own words are memes, and where they come from |
 | `tools/traits.txt`, `tools/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |
 | `tools/ideas.txt` | What an item, skill or passive's own text has to say to be about something: low life, minions, curses. `tools/build-data.mjs` reads the texts, the graph shows them |

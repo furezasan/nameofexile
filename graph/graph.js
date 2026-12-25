@@ -113,10 +113,10 @@
     for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
   }, () => { all = null; });
   // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
-  const SAID = { sort: "Kind", origin: "Comes From", about: "About", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
+  const SAID = { sort: "Kind", origin: "Comes From", means: "The Joke", about: "About", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", began: "Began" };
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // The page a fact leads to, if there is one: which sorts of page it may be. The Templar people are not the class, and Temple the map is no kind of land
-  const LEADS = { about: /^(League|Class|Place)$/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
+  const LEADS = { about: /^(?!Meme)/, people: /^(Group|Place)$/, tree: /^(Class|Ascendancy)$/, league: /^League$/, since: /^League$/, act: /^Act$/, creature: /^Concept$/, land: /^Concept$/, attribute: /^Stat$/, tag: /^(Concept|Mechanic)$/, sort: /^Mechanic$/, "goes on": /^Mechanic$/ };
   let named = null, hasAll = false; const foundAs = new Map();
   const pagesOf = (f, v, g) => {
     if (!LEADS[f]) return []; const k = f + g + v; if (foundAs.has(k)) return foundAs.get(k);
@@ -133,7 +133,7 @@
       const K = window.NOE_KNOWN, l = known(K, K.of[N.indexOf(n)]).filter(([g]) => !g || g === (game || n.game || g)); if (me !== n || !$("facts")) return;
       const to = (f, v, g) => { const p = pagesOf(f, v, g || n.game).filter(x => x !== n); return p.length > 1 && f === "since" ? p.map(x => link(x, x.name, n)).join(", ") : link(p[0], v, n); };
       const one = (f, v, g) => (f === "since" ? esc(v) + (since(K, g, v) && since(K, g, v) !== n.name ? " " + to(f, since(K, g, v), g) : "") : f === "began" ? day(v) : to(f, v, g)), rows = new Map();
-      for (const [g, f, v] of l) rows.set(f, [...(rows.get(f) || []), v.map(x => one(f, x, g)).join(", ") + (g && !game && !n.game ? " (" + GAMES[g] + ")" : "")]);
+      for (const [g, f, v] of l) rows.set(f, [...(rows.get(f) || []), v.map(x => one(f, x, g)).join("&#8288;, ") + (g && !game && !n.game ? " (" + GAMES[g] + ")" : "")]);
       if (l.length) { $("facts").innerHTML = [...rows].map(([f, v]) => `<div><dt>${SAID[f]}</dt><dd>${v.join("<br>")}</dd></div>`).join(""); $("facts").hidden = false; if ($("alone") && l.some(([, f]) => f === "about")) $("alone").remove(); }
       // Karui has a page, but among the other names
       return others().then(() => { if (hasAll) return back(n, K); hasAll = true; named = null; foundAs.clear(); facts(n); });

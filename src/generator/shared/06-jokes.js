@@ -151,7 +151,7 @@
     monkey: "SlamTrauma <FlattenedBy RolledTooEarly DelayedSlam <PointOne",
     atziri: "ForgotHerPhase InTheDMVLine TakeANumber PhaseBugged <WaitingFor PleaseHold <InLineFor MissedHerCue",
     temple: "IsCircus LockedMeIn <PathOf HotfixedAgain <EmptyChest HotfixTwenty DoubleBaited <LockedIn",
-    holten: "Files FilesWhen FilesRedacted Resetter WaypointCamper Truther <NeverHeardOf <IWasNeverAt Whistleblower <NotOnThe Witness",
+    holten: "Files FilesWhen FilesRedacted Resetter WaypointCamper CrystalRefill SixtyOfSixty Truther <NeverHeardOf <IWasNeverAt Whistleblower <NotOnThe Witness",
     huntress: "OnlineAgain NinetyPercent <OopsAll ThrowsOneSpear <AnotherSpear <NinetyPercent ForgotToParry",
     parry: "AnimationUnused <NobodyUses <SkippedThe WasMeaningful IsJustDecor",
     druid: "TribalWar <BearOrWolf BearIsAWall WolfEatsCorpses <FloorSlamming PicksASide",

@@ -690,9 +690,9 @@ data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !==
 }
 // What is known of each name, from the fact table: a file of its own as well. values once, then for each page [game, or 0 for both, which fact, its values]
 {
-  const db = openDb(), SHOWN = ["sort", "origin", "about", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
+  const db = openDb(), SHOWN = ["sort", "origin", "means", "about", "version", "part", "creature", "rarity", "people", "attribute", "level", "tag", "goes on", "piece", "set", "tree", "land", "act", "league", "since", "began"], byName = new Map(), values = [], valueAt = new Map(), of = {};
   const num = v => { if (!valueAt.has(v)) valueAt.set(v, values.push(v) - 1); return valueAt.get(v); };
-  for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); if (r.field === "about" && !shown.some(n => n.name === r.value && ["league", "class", "place"].includes(n.cat))) throw new Error(`memes.txt: no league, class or place is called ${r.value}`); }
+  for (const r of db.prepare("SELECT * FROM fact ORDER BY rowid").all()) if (SHOWN.includes(r.field)) { const k = r.kind + "|" + r.name; byName.set(k, [...(byName.get(k) || []), r]); if (r.field === "about" && !shown.some(n => n.name === r.value && n.cat !== "meta")) throw new Error(`memes.txt: no page is called ${r.value}`); }
   db.close();
   shown.forEach((n, i) => {
     const l = byName.get(n.cat + "|" + n.name), rows = []; if (!l) return;

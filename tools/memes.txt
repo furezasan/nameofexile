@@ -1,6 +1,6 @@
 # Memes, and the other words players have for things. They were made up in chat, on forums and on social media, so no game file and no wiki tells where they come from.
 # These facts have the source "players". With "| knowyourmeme: page" the origin was looked up there on 25 Dec 2026: don't look it up again.
-# "| about:" names what in the game the joke is on: a page of the graph. Memes have pages there, with no dot on the map.
+# "| about:" names what in the game the joke is on: pages of the graph, with ; between them. "| means:" tells the joke to somebody who missed it. Memes have pages there, with no dot on the map.
 # Each section: [what it is | where it comes from]. A name is one of the "meta" list in js/data.js. What is in no section is a plain Player Term.
 
 [Meme | Path of Exile Players]
@@ -11,8 +11,8 @@ Boots
 Minesweeper
 Private League
 The Vision
-Holten Files | about: Holten
-Path of Temple | about: Fate of the Vaal
+Holten Files | about: Holten; Fate of the Vaal; Atziri's Temple; Energised Crystal; Waypoint | means: The temple crystals in Holten always came back, right by a waypoint you could reload to. Players filled up to 60 of 60 there and ran temples far faster than the developers intended.
+Path of Temple | about: Fate of the Vaal; Atziri's Temple
 Meaningful Combat | about: Dawn of the Hunt
 Magic Gear
 Tornado Bird | about: The Trial of Chaos
