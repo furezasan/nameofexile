@@ -152,7 +152,9 @@ blockquote button:focus-visible { outline: 2px solid var(--gold); outline-offset
   .stage.whole { height: 62vh; min-height: 360px; }
 }
 @media (max-width: 640px) {
+  .me.long { padding-top: 60px; }      /* Letter & Journal, Divination Card: too wide to stand beside Back To Map */
   .ask { grid-template-columns: minmax(0, 1fr); }
   .more .btn { flex: 1; }
   .graph .tabs button { padding-inline: 11px; }
 }
+@media (max-width: 370px) { .graph .tabs button { padding-inline: 8px; font-size: 13px; white-space: nowrap; } .graph .top .tabs { gap: 6px; } }      /* the three on one line on the smallest phones */

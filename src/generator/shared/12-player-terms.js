@@ -220,7 +220,7 @@
   }
 
   // Pieces of a longer name that work as they are: "The Well of Souls" gives OfSouls and WellOfSouls
-  const PHRASE_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "quest", "place", "monster", "notable", "keystone", "skill", "god", "league", "expansion"]);
+  const PHRASE_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "quest", "writing", "place", "monster", "notable", "keystone", "skill", "god", "league", "expansion"]);
   const PREPOSITION = /^(of|in|from|beyond|beneath|under|among)$/i;
   function phraseTokens(e, weight) {
     if (!PHRASE_CATS.has(e.cat)) return [];

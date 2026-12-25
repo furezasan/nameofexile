@@ -71,7 +71,8 @@ window.NOE_CATEGORIES = {
   mtx: "MTX Set",
   quote: "Quote",
   support: "Support Gem",
-  notable: "Passive Notable"
+  notable: "Passive",
+  writing: "Letter & Journal"
 };
 
 /* What some of them are, where the list they are in says too little: Unholy Might is no debuff and a Breachlord no god.

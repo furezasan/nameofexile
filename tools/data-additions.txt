@@ -1231,6 +1231,11 @@ b Large Strongbox | Strongbox
 2 -His Grave Command {undead} <minion> | Minion, Companion, Duration
 2 Untether {physical} | Spell, AoE, Physical
 
+1 Gluttony of Elements {fire,cold,lightning} | Given by a unique
+1 Blinding Aura | Given by a unique
+1 Death Aura {chaos,death} | Given by a unique
+1 Blood Offering {blood} | Given by a unique
+
 # support
 2 Ailith's Chimes [huntress,ranger] <charge> | Lineage
 2 Einhar's Beastrite [warrior] <minion> | Lineage, Attack, Melee
@@ -1517,6 +1522,21 @@ b Shaper of Storms [sorceress,witch] {lightning,void} <storm,shock> | Hits alway
 2 Unmoving Craiceann [duelist,mercenary] {azmeri,physical} | Armour stationary, Life Regeneration Rate stationary
 2 Waking Dream [monk] {madness,void} | Skill Into Breach
 1 Will Shaper {void} <mana> | Maximum Mana as Extra Maximum Energy
+
+2 Warband: Training [duelist] | Ascendancy passive
+2 Warband: Mastery [duelist] | Ascendancy passive
+2 Warband: Fighting [duelist] | Ascendancy passive
+2 Warband: Introduction [duelist] | Ascendancy passive
+2 Weapon Mastery: Malice [duelist] | Ascendancy passive
+2 Weapon Mastery: Conviction [duelist] | Ascendancy passive
+2 Weapon Mastery: Consideration [duelist] | Ascendancy passive
+2 Weapon Mastery: Bombardment [duelist] | Ascendancy passive
+2 Weapon Mastery: Ruin [duelist] | Ascendancy passive
+2 Weapon Mastery: Determination [duelist] | Ascendancy passive
+2 Weapon Mastery: Pinpoint [duelist] | Ascendancy passive
+2 Target: Cadigan's Forge [shadow] | Ascendancy passive
+2 Target: Maligaro's Workshop [shadow] | Ascendancy passive
+2 Target: The Lord's Labyrinth [shadow] | Ascendancy passive
 
 # keystone
 
@@ -3308,6 +3328,28 @@ b Omen of Resurgence
 2 Uncut Skill Gem | Uncut gem
 2 Uncut Support Gem | Uncut gem
 2 Uncut Spirit Gem | Uncut gem
+
+1 Captured Soul of Merveil, the Returned {spirit} | Pantheon upgrade
+1 Captured Soul of Belcer, the Pirate Lord {spirit} | Pantheon upgrade
+1 Captured Soul of Nassar, Lion of the Seas {spirit} | Pantheon upgrade
+1 Captured Soul of Thraxia {spirit} | Pantheon upgrade
+1 Captured Soul of Enticer of Rot {spirit} | Pantheon upgrade
+1 Captured Soul of Armala, the Widow {spirit} | Pantheon upgrade
+1 Captured Soul of Forest of Flames {spirit} | Pantheon upgrade
+1 Captured Soul of The Infernal King {spirit} | Pantheon upgrade
+1 Captured Soul of Jorus, Sky's Edge {spirit} | Pantheon upgrade
+1 Captured Soul of Mutewind Leader {spirit} | Pantheon upgrade
+1 Captured Soul of Shock and Horror {spirit} | Pantheon upgrade
+1 Captured Soul of Sebbert, Crescent's Point {spirit} | Pantheon upgrade
+1 Captured Soul of Mephod, the Earth Scorcher {spirit} | Pantheon upgrade
+1 Captured Soul of Erebix, Light's Bane {spirit} | Pantheon upgrade
+1 Captured Soul of Varhesh, Shimmering Aberration {spirit} | Pantheon upgrade
+1 Captured Soul of Terror of the Infinite Drifts {spirit} | Pantheon upgrade
+1 Captured Soul of Tahsin, Warmaker {spirit} | Pantheon upgrade
+1 Captured Soul of Drek, Apex Hunter {spirit} | Pantheon upgrade
+1 Captured Soul of Stalker of the Endless Dunes {spirit} | Pantheon upgrade
+1 Captured Soul of Gorulis, Will-Thief {spirit} | Pantheon upgrade
+1 Sentinel Controller | Sentinel league
 
 # card
 1 Hope
@@ -5902,6 +5944,8 @@ b Colossal Mana Flask <flask>
 2 Transcendent Mana Flask <flask>
 2 Ultimate Mana Flask <flask>
 2 Anemic Flask <flask>
+
+1 Avian Slippers {beast} | Boots
 
 # socket
 1 Ancestral Tattoo of Bloodlines

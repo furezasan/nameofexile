@@ -1,0 +1,253 @@
+// What you can read in the game: letters, journals, carvings, plaques. The text comes from the game files (tools/raw/repoe*-npc.json), which list them like
+// speakers, so this says which names are writings. "Kitava's Hunger I" to "III" are one, without the number. After "|" is who wrote it, where the text says so, and
+// after another "|" the league it came with.
+1 Damp Diary | Merveil
+1 Sailor's Skin
+1 Shavronne's Journal | Shavronne
+1 Arteri's Letter | Piety
+1 Letters of Exile | Dominus
+1 Weathered Carving
+1 Ancient Graffiti
+1 Ancient Notebook
+1 Reverie Device | Malachai
+1 Letter of Instruction | Malachai
+1 Ancient Reverie Device | Malachai
+1 Transmutia Device | Malachai
+1 Official Orders | Malachai
+1 Journal Entry | Malachai
+1 Malachai's Journal | Malachai
+1 Letter to Chitus | Malachai
+1 The Purity Chronicles | Garivaldi
+1 Victario's Writings | Victario
+1 The Ancients | Trinian
+1 Plaque
+1 Lioneye's Standard
+1 Vaal Letter
+1 Etchings on Wood
+1 Note | Piety
+1 Proclamation | Voll
+1 Malachai's Notebook | Malachai
+1 Malachai's Dedication | Malachai
+1 Voll's Confession | Voll
+1 Bronze Plaque
+1 Bronze Inscription | Izaro
+1 Bronze Monograph
+1 Poem
+1 Inscription | Rigwald
+1 Dark Tome | Inya
+1 Resonator Instructions | Dominus
+1 Love Letter
+1 Order of Protection | Dominus
+1 Maligaro's Manifesto | Maligaro
+1 Ode to Ralakesh
+1 Shrine to Arakaali
+1 Kitava's Hunger
+1 Shavronne's Manifesto | Shavronne
+1 Primitive Carving
+1 Worn Carving
+1 Karui Carving
+1 Message in a Bottle
+1 Leatherbound Logbook
+1 Letter Fragment
+1 Templar Report
+1 Shrine to the Brine King
+1 Doedre's Manifesto | Doedre
+1 Solaris Statue
+1 Lunaris Statue
+1 Research Journal
+1 Triumph of Innocence | Avarius
+1 Stained Glass Window
+1 Cultist Tract | Utula
+1 Book of Memories | Valdo
+1 Lifegiver's Manifesto
+1 Drox's Journal | Drox
+1 Al-Hezmin's Journal | Al-Hezmin
+1 Veritania's Journal | Veritania
+1 Baran's Journal | Baran
+1 Sirus' Journal | Sirus
+1 Crumpled Note
+1 Ancient Etchings |  | Lake of Kalandra
+1 Remembrance | Lycia | Sanctum
+1 The Templars | Lycia | Sanctum
+1 Creations | Lycia | Sanctum
+1 Capture | Lycia | Sanctum
+1 Sustenance | Lycia | Sanctum
+1 Immortality | Lycia | Sanctum
+1 Isolation | Lycia | Sanctum
+1 Forbidden Knowledge | Lycia | Sanctum
+1 The Redblade Caldera
+1 An Unlikely Alliance
+1 Lost Etching |  | Affliction
+1 Aided Etching |  | Affliction
+1 Compelling Etching |  | Affliction
+1 Whispering Etching |  | Affliction
+1 Deafened Etching |  | Affliction
+1 The Porcelain Queen |  | Affliction
+1 Experimental Harvest |  | Affliction
+1 Wildwood Greeting |  | Affliction
+1 Maji Proclamation |  | Affliction
+1 The Exquisite Light of Meaning |  | Affliction
+1 Determination |  | Affliction
+1 Statue of the Goddess |  | Affliction
+1 Worn Statue |  | Affliction
+1 The Warring Sisters |  | Affliction
+1 Letter
+1 Statue of Hillock
+1 Statue of the Vaal Oversoul
+1 Statue of Dominus
+1 Statue of Malachai
+1 Statue of Kitava
+1 The Word of the Dreamer |  | Keepers of the Flame
+1 Scrawl
+1 Pirate's Orders | Velka
+1 Pirate's Journal | Velka
+1 Coven's Cauldron | Mora | Covens of Umbra
+1 Mora's Cauldron |  | Covens of Umbra
+2 Mysterious Orders
+2 Count's Decree | Geonor
+2 Notice of Criminality
+2 Brutal Orders | Geonor
+2 Count's Sentencing | Geonor
+2 Notice of Amnesty | Geonor
+2 Count's Orders | Geonor
+2 Geonor's Journal | Geonor
+2 Grave of Count Lachlann
+2 Lachlann's Letter
+2 The Way Out
+2 Testament of Keth
+2 Wayfarer's Stone
+2 Decree of Imprisonment
+2 Testament of Defiance
+2 Desperate Message
+2 Final Testament
+2 Ivory Curio
+2 Count's Journal | Geonor
+2 Torture Log
+2 Jiquani's Rumination | Jiquani
+2 Expedition Logbook
+2 Stone Tablet | Zalatl
+2 Jiquani's Frustration | Jiquani
+2 Rejoice
+2 Captain's Log
+2 Tavakai's Plea | Tavakai
+2 Tavakai's Warning | Tavakai
+2 The Lady of Justice
+2 Tome of Judgement
+2 Ancient Carving
+2 Old Carving
+2 Recent Carving
+2 Karui Carvings
+2 Scattered Scratchings
+2 Adrapheme's Bidding | Adrapheme
+2 Aloana's Demise
+2 Oswald's Death Journal
+2 Letter to Oriana | Nero
+2 Psalm of Madness
+2 Savvy Letter
+2 Draven's Dictum | Draven
+2 Grieving Epitaph
+2 Sorrowful Memoriam
+2 Asinia's Proclamation | Asinia
+2 Mysterious Obelisk
+2 Etchings of Varashta | Varashta
+2 Book of Jamanra
+2 Reprimanding Letter | Oriana
+2 Feverish Writings | Niko
+2 Psalm of Blood
+2 Ancient Monument
+2 Tattered Diary
+2 Kaom's Declaration | Kaom
+2 Maata's Declaration | Maata
+2 Rakiata's Declaration | Rakiata
+2 Word of Akoya | Akoya
+2 Broken Canister
+2 Azmadi's Ambition | Azmadi
+2 Follow the Unlight
+2 His Message | Wulfric
+2 Her Message | Elswyth
+2 Order of the Red Thane | Wulfric
+2 Red Thane's Decree | Wulfric
+2 Elswyth's Letter | Elswyth
+2 Solstice Celebration | Madox
+2 Elder's Concern
+2 Uromoti's Task | Uromoti
+2 The Cuachic Purpose
+2 The Cuachic Legacy
+2 Emperor's Warning | Chitus
+2 Tavakai's Proclamation | Tavakai
+2 The Test of Might | Tavakai
+2 Uromoti's Truth | Uromoti
+2 Letter to Dominus | Piety
+2 Dominus' Journal | Dominus
+2 Desperate Letter | Faustus
+2 Disloyalty
+2 The Perfect Design
+2 The Forever Queen
+2 Atziri's Glory | Atziri
+2 Crumbling Plaque
+2 Lost Temple Logbook
+2 The Forge
+2 Boundless Potential
+2 Trinkets of Gold
+2 Crimson Clouds
+2 Legacy
+2 Starlit Sacrament
+2 Cadigan the Wise
+2 Terrible Fate
+2 The Rite of Flame
+2 Ogham Village
+2 Grand Arena of Theopolis
+2 The Usurper
+2 The Twin Blades
+2 The First Champion
+2 The Farmhand
+2 Master of Beasts
+2 Southern Stranger
+2 The Sword King
+2 Butcher of Men
+2 The Paragon
+2 Aurelius the Gilded
+2 Ferox the Tamer
+2 Vira the Slayer
+2 Gideon the Indecent
+2 Enticing Bottle
+2 Dedication
+2 Valora's Diary | Valora
+2 The Gilded Lie
+2 Headmaster's Records
+2 Madam's Ledger
+2 Groundskeeper's Notes
+2 The Fallen Knight
+2 Origin of Twilight
+2 Paintress' Journal
+2 Weathered Scripture
+2 Will and Testament
+2 The Map Device
+2 Shepherds of Twilight
+2 Faded Note
+2 Last Words
+2 The Book of Sin
+2 Esteemed Faithful
+2 Vivisector's Log
+2 Thaumaturgist's Note | Sabine
+2 Epitaph
+2 Tormund's Report | Tormund
+2 Yseld's Valediction | Yseld
+2 Contract of Service | Geonor
+2 Life at Dawn
+2 Death at Dusk
+2 A Final Warning | Geonor
+2 Sanguar Codex
+2 Rise to War | Drakkan
+2 Mining Ledger | Drakkan
+2 Azmadi's Offer | Azmadi
+2 Call to Lelag Leng
+2 Touch of the King | Lythara
+2 Sailor's Lament
+2 Isle of Bone
+2 The Amalgam | Pruvius
+2 Rebuilding Tomorrow
+2 Piety's Dilemma | Piety
+2 Eldra's Pledge | Eldra
+2 Laukoto's Pledge | Laukoto
+2 Rithva's Promise | Rithva

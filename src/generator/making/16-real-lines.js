@@ -97,7 +97,7 @@
       return null;
     }
     /* The same for real names: King in the Mists, Atziri's Splendour and Shattered Peaks lend their shape, KingInTheFlames, AtzirisCyclone, ShatteredCyclone */
-    const NAME_CATS = new Set(["unique", "boss", "god", "place", "card", "quest", "notable", "keystone", "mechitem", "monster", "viscera", "league", "expansion", "mechanic", "skill", "beast"]), NAME_THIN = /^(?:Orb|Scarab|Essence|Map|Fragment|Splinter|Shard|Level|Support|Tier|Lesser|Greater|Perfect|Minor|Major|Maximum|Increased|Small|Large|Medium|Item|Gem|Tablet|Idol|Catalyst|Mastery|One|Two|Three|First|Second|Third)s?$/;
+    const NAME_CATS = new Set(["unique", "boss", "god", "place", "card", "quest", "writing", "notable", "keystone", "mechitem", "monster", "viscera", "league", "expansion", "mechanic", "skill", "beast"]), NAME_THIN = /^(?:Orb|Scarab|Essence|Map|Fragment|Splinter|Shard|Level|Support|Tier|Lesser|Greater|Perfect|Minor|Major|Maximum|Increased|Small|Large|Medium|Item|Gem|Tablet|Idol|Catalyst|Mastery|One|Two|Three|First|Second|Third)s?$/;
     let shapes = null;
     function shapesOf() {
       if (shapes) return shapes;

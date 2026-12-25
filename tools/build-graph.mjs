@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
+import { writings } from "./writings.mjs";
 import { AREAS, FOLK, FULL as LONG } from "./league-names.mjs";
 import { buildGenerator } from "./build-generator.mjs";
 
@@ -326,6 +327,8 @@ const NAMED = 18;
   }
 }
 
+for (const e of entries) { const m = /^Captured Soul of (.+)$/.exec(e.name); if (!m) continue; let n = exact(e.name, ["mechitem"]); const p = exact(m[1], ["boss", "god", "monster"]) || entries.find(x => ["boss", "monster"].includes(x.cat) && x.name === m[1]); if (!p) { console.log("whose soul: " + m[1]); continue; } for (const x of [n || (n = { name: e.name, cat: e.cat, game: e.game }), p]) if (!nodes.includes(x)) { nodes.push(x); call(x.name, x); } link(n, p, NAMED, "holds the soul of", "has its soul kept in", "1"); }
+
 // What a thing turns into, comes in two forms of, or gives: cards and their prizes, shards and their orbs, a gem and its Vaal or Awakened one, a unique and the skill or keystone on it
 {
   const add = (name, cats, g) => { const n = exact(name, cats); if (n) return n; const e = cats.map(c => entries.find(e => e.name === name && e.cat === c && (e.game === "b" || e.game === g))).find(Boolean); if (!e) return null; const m = { name, cat: e.cat, game: e.game }; nodes.push(m); call(name, m); return m; };
@@ -378,9 +381,15 @@ for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat
   link(sim, exact("Delirium", ["league"]), IN, "comes from", "is where you find", "1"); sim.game = "b"; const t = exact("Tangmazu, the Raven Trickster"); t.game = "b"; says.set(t, [["Also called " + TRICKSTER.slice(0, -1).join(", ").replace("The S", "the S") + " and " + TRICKSTER[2], "", "b"]]);
 }
 
-// Who and what a quest's line names, in its own game. Of two entries for one person, the one you meet in that act
+// Who and what a quest's line or a letter names, in its own game. Of two entries for one person, the one you meet in that act
+const WROTE = 24, TELLS = 25, sayWhat = new Map();
 {
   const COMMON = /^(The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Captain|Brother|Sister|Black|Great|Father|Mother|Elder|Sun|Moon|Beast|Knight|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Spirit|Count|Master|Hand|Heart|Order|Vaal|Eternal|Labyrinth|Temple|Oriath|Chaos|Forest|Mountain|River|Ruins|Bridge|Prison|Library|Rose|Thorn|Tyrant|Dawn|Dusk|Oak|Thane|Exile|Hideout|Goddess|God|Banner|Blade|Core|Desert|Emperor|Feast|Fields|Fury|Gardens|Gemling|Graveyard|Purity|Seal|Siren|Star|Storm|Terror|Warden|Mistress)$/i;
+  const BIG = /^(Sarn|Theopolis|Oriath|Highgate|Keth|Utzaal|Ogham|Ezomyr|Kriar|Phaaryl)$/, letters = [], unknown = [];      // towns and lands of one word; a mausoleum is not the map of that name
+  // In a letter a word is somebody only if the game never writes it small, or it is all of their name: "Fear not" is no Incarnation of Fear. And it is what they
+  // are called first, or a name after it that nobody else goes by
+  const small = new Set(spoken.concat(flavour).flatMap(s => s.text.match(/(?<![A-Za-z'-])[a-z]{3,}/g) || [])), TITLE = /^(?:(?:The|Lady|Lord|General|High|Templar|Captain|Count|King|Queen|Emperor|Archbishop|Mayor|Sekhema|Thane|Inquisitor|Grandmaster|Admiral|Elder|Sister|Brother|Commander|Provost|Praetor) )+/, SURNAME = /^(Lioneye|Darktongue|Veruso|Sentari|Titucius|Madox)$/, NOT_WHOM = /^(Marceus|Caeserius|Perandus|Umbra|Redeemer|Blood Priest|God's|Spinner|Wildwood|Bringer|First Mate|The High Templar|Jacob|Petra|Cadigan)$/;
+  const isWhom = (m, p) => { const own = p.name.split(", ")[0]; if (/^(First Mate|The High Templar|Petra|Jacob)$/.test(m)) return false; if (own === m || p.short === m) return true; if (NOT_WHOM.test(m)) return false; if (/ /.test(m)) return own === "The " + m || own.replace(TITLE, "") === m; return !small.has(m.toLowerCase()) && (own.replace(TITLE, "").split(" ")[0] === m || SURNAME.test(m)); };
   const near = new Map(); for (const l of links) if (l.type === MEET || l.type === ACT) { if (!near.has(l.a)) near.set(l.a, new Set()); near.get(l.a).add(l.b); }
   const degree = new Map(); for (const l of links) for (const n of [l.a, l.b]) degree.set(n, (degree.get(n) || 0) + 1);
   for (const g of ["1", "2"]) {
@@ -398,7 +407,21 @@ for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat
         link(q, n, QUEST, "names", "is part of", g); if (process.argv.includes("--quests")) console.log(q.name + " | " + m + " -> " + n.name + (here(n) ? "" : "  ?") + " | " + text);
       }
     }
+    // Letters, journals and carvings (Lachlann's Letter is a servant's, not the Count's): who wrote them, the league they came with, and everyone and everywhere they name, with the line that does
+    for (const w of writings) if (w.game === g) {
+      const item = exact(w.name, ["mechitem"]) || entries.find(e => e.cat === "mechitem" && e.name === w.name), n = item ? (nodes.includes(item) ? item : { name: item.name, cat: "mechitem", game: item.game }) : { name: w.name, cat: "writing", game: g };
+      if (!nodes.includes(n)) { nodes.push(n); letters.push(n); } sayWhat.set(n, [...(sayWhat.get(n) || []), ...w.texts.map(t => [t, +g])]);
+      const by = w.by && who(w.by); if (w.by && !by) unknown.push(w.by); if (by) link(n, by, WROTE, "was written by", "wrote", g);
+      if (w.league) { const l = exact(w.league, ["league"]); if (!l) throw new Error("no league " + w.league); link(n, l, IN, "came with", "is where you find", g); }
+      const nameless = m => (/'s$/.test(m) && keys.has(m.slice(0, -2)) ? m.slice(0, -2) : m), title = w.name === "Lachlann's Letter" ? [] : [...w.name.matchAll(rx)].map(m => nameless(m[0])), seen = new Set([by]);
+      for (const [text, m] of [...title.map(m => ["", m]), ...w.texts.flatMap(t => sentences(t).flatMap(s => [...s.matchAll(rx)].map(m => [s, nameless(m[0])])))]) {
+        const all = [...keys.get(m)].filter(p => !isPerson(p) || isWhom(m, p)), main = who(m), p = main && isPerson(main) && all.includes(main) ? main : all.sort((a, b) => (degree.get(b) || 0) - (degree.get(a) || 0))[0]; if (!p || seen.has(p) || p.cat === "place" && !/ /.test(m) && !BIG.test(m)) continue;
+        const s = text || w.texts.flatMap(sentences).find(s => new RegExp("\\b" + m + "\\b").test(s)) || ""; seen.add(p); link(n, p, TELLS, "names", "is named in", g, s ? line(s, w.name) : undefined); if (process.argv.includes("--letters")) console.log(w.name + " | " + m + " -> " + p.name + " (" + p.cat + ") | " + s.slice(0, 110));
+      }
+    }
   }
+  for (const n of letters) call(n.name, n);
+  console.log({ letters: letters.length, writersWithoutAPage: [...new Set(unknown)].join(", ") });
 }
 
 // What the generator knows and nothing above says: atlas passives and the league or boss they are about, where old monsters live, whose body parts are kept
@@ -420,7 +443,7 @@ const KNOWN = 20;
 
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest" };
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest" };      // the rest as the generator says it
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
@@ -454,7 +477,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 {
   const many = first.map(() => 0), byWord = new Map(), whole = new Map(); for (const l of data.links) { many[l[0]]++; many[l[1]]++; }
   const best = (map, k, i) => { const j = map.get(k); if (j === undefined || many[i] > many[j]) map.set(k, i); };
-  const TITLES = /^(Third|Fourth|Fiend|Flame|Royal|The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
+  const TITLES = /^(Third|Fourth|Fiend|Flame|Royal|The|Of|And|Lady|Lord|King|Queen|High|Templar|General|Admiral|Captain|Brother|Sister|Inquisitor|Black|Great|Uber|Doctor|Father|Mother|Daughter|Son|Book|Prime|Forest|Wildwood|Core|Many|Chimeral|Archbishop|Elder|Sun|Moon|Beast|Knight|Warlord|Old|Lost|First|Last|Blood|Champion|Guardian|Nightmare|Incarnation|Spirit|Avatar|Arbiter|Vessel|Count|Legion|Master|Hand|Heart|Immortal|Order|Citizen|Unbreakable|Titan|Druids?|Knights|Broken|Circle|Vaal|Caeserius|Purity|Scourge|Divinity|Fire|Coven|Sword|Blind|Grove|Miller|Rust|Demon|Depraved|Gemling|.*'s)$/;
   const PLACES = /^(Lioneye's Watch|The Twilight Strand|Highgate|Overseer's Tower|Kingsmarch|Oriath|Sarn|Theopolis|Ogham|Keth|Axiom Prison|The Halani Gates|Arastas|The Grelwood|Prisoner's Gate|The Rogue Harbour|Utzaal|Aggorat|The Sceptre of God)$/;
   first.forEach((n, i) => {
     if (n.cat === "place" && PLACES.test(n.name)) { best(whole, n.name, i); if (/^The /.test(n.name)) best(whole, "the" + n.name.slice(3), i); }
@@ -472,7 +495,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -489,6 +512,10 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== 
   // An item's own text, where no tie shows it already
   const mottos = new Set(flavour.filter(f => f.blood).map(f => f.name));
   const quoted = new Set(links.filter(l => l.type === 1).map(l => l.a)), wrote = {}; for (const n of shown) if ((n.cat === "unique" || n.cat === "card" || mottos.has(n.name)) && !quoted.has(n)) { const l = [...new Map((textOf.get(plain(n.name)) || []).map(f => [f.text, [f.text, +f.game || 0]])).values()]; if (l.length) wrote[at.get(n)] = l; }
+  for (const [n, l] of sayWhat) wrote[at.get(n)] = l;
+  // What a mastery lets you choose from
+  const choices = new Map(Object.values(JSON.parse(readFileSync(new URL("raw/ggg1-tree.json", import.meta.url), "utf8")).nodes).filter(n => n.isMastery && (n.masteryEffects || []).length).map(n => [n.name, n.masteryEffects.map(m => [m.stats.join("\n"), 1])]));
+  for (const n of shown) if (n.cat === "notable" && choices.has(n.name)) wrote[at.get(n)] = choices.get(n.name);
   console.log({ flavourTexts: Object.keys(wrote).length });
   writeFileSync(new URL("graph/talk.js", root), "// Made by tools/build-graph.mjs. Dialogue (c) Grinding Gear Games\nwindow.NOE_TALK = " + JSON.stringify(talk).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\nwindow.NOE_FLAVOUR = " + JSON.stringify(wrote).replace(/</g, "\\u003c").replace(/\]\],/g, "]],\n") + ";\n");
   console.log({ quests: quests.size, talkedOf: Object.keys(talk).length, talkLines: n });
@@ -519,4 +546,4 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   }
   writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
 }
-console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
+console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });

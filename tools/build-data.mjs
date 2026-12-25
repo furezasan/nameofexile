@@ -12,12 +12,13 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { readTree2 } from "./ggg-tree.mjs";
 import { parseLuaTable } from "./lua-table.mjs";
+import { writings } from "./writings.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RAW = join(ROOT, "tools", "raw");
 const { themesOfText, conceptsOfText, talismanIs, FACTIONS, NAMES } = createRequire(import.meta.url)("../js/themes.js");
 
-const ORDER = ["skill", "support", "unique", "currency", "notable", "keystone", "mechanic", "boss", "monster", "place",
+const ORDER = ["skill", "support", "unique", "currency", "notable", "keystone", "mechanic", "boss", "monster", "place", "writing",
   "prefix", "suffix", "mtx", "quote"];
 
 const decode = s => s
@@ -72,7 +73,7 @@ function keep(kind, name) {
   if (!SAFE.test(name)) return false;
   if (kind === "skill" && name === "Vaal Split Arrow") return false;      // never in the game
   if (kind === "keystone" && /Womb$/.test(name) || kind === "keystone" && /^[A-Z ]+$/.test(name)) return false;
-  if (kind === "place" && (/(Showcase|Test|Hideout|Debug)/i.test(name) || NO_PLACE.test(name))) return false;
+  if (kind === "place" && (/(Showcase|Test|Debug)|^Your .*Hideout$/i.test(name) || NO_PLACE.test(name))) return false;
   return true;
 }
 
@@ -369,6 +370,16 @@ for (const game of [1, 2]) {
   }
 }
 
+/* The masteries of PoE1's tree, those you can choose something from. PoE2's tree only has their pictures */
+for (const n of values((await readJson("ggg1-tree.json")).nodes)) if (n.isMastery && (n.masteryEffects || []).length && / Mastery$/.test(n.name)) {
+  const stats = n.masteryEffects.flatMap(m => m.stats);
+  add("notable", 1, n.name, { themes: themesOfText(n.name), effects: [[2, n.name], [1, stats.join(" ")]], desc: "Passive mastery" });
+}
+
+/* Letters, journals, carvings. One that is an item as well (Book of Memories) stays that */
+const ITEM_TOO = /^(?:Message in a Bottle|Book of Memories|Expedition Logbook)$/;
+for (const w of writings) if (!ITEM_TOO.test(w.name)) add("writing", w.game, w.name, { themes: [...new Set([...themesOfText(w.name), ...themesOfText(w.texts.join(" ")).slice(0, 3)])], desc: [w.by && "By " + w.by, w.league].filter(Boolean).join(", ") });
+
 /* PoE1's bloodlines and the three ascendancies of the Wildwood: any class can take one on top of its own. Each by its name, with its motto and the smaller
    passives that have a name (Toad's Price, Priest of Kamasa); its notables are in with the others */
 const BLOOD_OF = { Trialmaster: "The Trialmaster", KingInTheMists: "The King in the Mists", Delirious: "Delirium", Breachlord: "Breach", Abyssal: "Abyss" };
@@ -384,7 +395,6 @@ for (const tree of [await readLua("pob1-tree.lua")]) for (const a of values(tree
 /* The PoE2 atlas passives (node tools/fetch-poedb.mjs atlas 2). Those of Delirium are things the voice says to you, so they are lines */
 const ATLAS_HOME = { Delirium: "delirium", Breach: "dream", Abyss: "abyss", Incursion: "vaal" };
 for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "utf8"))) {
-  if (/ (?:Chance|Quantity)$|^(?:Increased Tribute|Reduced Destabilization)$/.test(r.name)) continue;
   const themes = [...new Set([...themesOfText(r.name), ...(ATLAS_HOME[r.tree] ? ["@" + ATLAS_HOME[r.tree]] : [])])];
   if (r.tree === "Delirium" && /[.!?]/.test(r.name)) { if (quoteText(r.name).replace(/[^A-Za-z]/g, "").length <= 23) add("quote", "2", quoteText(r.name), { themes, desc: "From the Delirium atlas passives" }); }
   else add("mechanic", "2", r.name.replace(/[.!?]+$/, ""), { themes, desc: "Atlas passive" });
