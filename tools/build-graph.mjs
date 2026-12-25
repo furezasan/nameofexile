@@ -487,11 +487,14 @@ const WORKS = 27;
   for (const n of nodes) { keep(low(n.name), n); if (n.short) keep(low(n.short), n); for (const w of (n.also || "").split(" / ").filter(Boolean)) keep(low(w), n); }
   const lists = new Map(); for (const e of entries) if (!e.hidden && e.cat !== "quote") { const k = low(e.name); lists.set(k, [...(lists.get(k) || []), e]); }
   const find = (name, cats, g) => {
-    const k = low(name), fits = (at.get(k) || []).filter(n => (cats.includes(n.cat) || cats.includes(n.was)) && here(n, g)); if (fits.length) return fits.sort((a, b) => (b.name === name) - (a.name === name) || cats.indexOf(a.cat) - cats.indexOf(b.cat))[0];
+    const k = low(name), fits = (at.get(k) || []).filter(n => (cats.includes(n.cat) || cats.includes(n.was)) && here(n, g)); 
+    const whole = cats.includes("boss") && !fits.some(n => joined.has(n)) ? nodes.filter(n => joined.has(n) && isPerson(n) && here(n, g) && n.name.includes(", ") && low(n.name.split(", ")[0]) === k) : []; if (whole.length === 1) return whole[0];      // Thena Moga is Thena Moga, the Crimson Storm
+    if (fits.length) return fits.sort((a, b) => joined.has(b) - joined.has(a) || (b.name === name) - (a.name === name) || cats.indexOf(a.cat) - cats.indexOf(b.cat))[0];
     const e = (lists.get(k) || []).filter(e => cats.includes(e.cat) && here(e, g)).sort((a, b) => cats.indexOf(a.cat) - cats.indexOf(b.cat))[0]; if (!e) return null;
     const n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); call(n.name, n); keep(k, n); return n;
   };
-  const tied = (a, b) => pairs.has(a.name + "|" + b.name), join = (a, b, ...x) => { pairs.add(a.name + "|" + b.name); pairs.add(b.name + "|" + a.name); link(a, b, ...x); };
+  const joined = new Set(links.flatMap(l => [l.a, l.b]));      // The Eater of Worlds has a page: Eater of Worlds is no second one
+  const tied = (a, b) => pairs.has(a.name + "|" + b.name), join = (a, b, ...x) => { joined.add(a).add(b); pairs.add(a.name + "|" + b.name); pairs.add(b.name + "|" + a.name); link(a, b, ...x); };
   source = "wiki"; console.log("from the wikis", wikiTies({ find, link: join, tied, KNOWN, IN, DROP: 3, USED, WORKS })); source = "game";
 }
 
@@ -653,7 +656,9 @@ const data = { words: words.filter(([i]) => i < first.length), places: places.fi
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+// Nor does where an item of PoE1 comes from, which the wiki knows for a thousand of them: it ties half the leagues together
+const sources = new Set(links.flatMap((l, i) => (l.source === "wiki" && String(l.game) === "1" ? [data.links[i]] : [])));
+data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;

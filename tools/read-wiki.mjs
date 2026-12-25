@@ -53,15 +53,19 @@ for (const game of [1, 2]) {
   const state = JSON.parse(readFileSync(dir + ".state.json", "utf8")); if (!state.done) { console.log(`poe${game} is still downloading: left out`); continue; }
   // The file has the title without the marks Windows doesn't allow, and a hash of the whole title
   const files = new Map(readdirSync(dir).map(f => [/__([0-9a-f]{10})\.wiki$/.exec(f)?.[1], f]).filter(x => x[0])), lost = [];
+  const read = new Map(), people = new Set("Marauder Ranger Witch Duelist Templar Shadow Scion Warrior Sorceress Huntress Mercenary Monk Druid".split(" "));
   for (const title of state.completed_titles) {
     const f = ["sha1", "md5", "sha256"].map(h => files.get(createHash(h).update(title).digest("hex").slice(0, 10))).find(Boolean); if (!f) { lost.push(title); continue; }
     const t = readFileSync(dir + f, "utf8").replace(/<!--[\s\S]*?-->/g, ""), to = /^\s*#redirect\s*:?\s*\[\[([^\]|]+)/i.exec(t);
+    read.set(title, [t, to]); if (/\{\{\s*(?:NPC|Monsterbox)\b/i.test(t)) { const name = title.replace(/ \([^()]*\)$/, ""); people.add(name); if (name.includes(", ")) people.add(name.split(", ")[0]); }
+  }
+  for (const [title, [t, to]] of read) {
     if (to) { const [page, part] = to[1].split("#"); if (!NOT_A_PAGE.test(page)) others.push({ game, other: title, title: titled(page), part: part ? part.replace(/_/g, " ") : null }); continue; }
     const id = pages.length, all = templates(t), box = all.find(x => BOXES[x.name.toLowerCase()]), kind = box ? BOXES[box.name.toLowerCase()] : "other", had = {}, group = new Set(), linked = new Set();
     if (box) for (const a of box.args) { const i = a.indexOf("="); if (i < 1) continue; const k = a.slice(0, i).trim(), v = words(a.slice(i + 1)); if (!v || /^(?:level\d|static_|quality_|t\d_\d|size_|inventory_icon|image|icon|portrait|stack_size|help_text)/.test(k)) continue; had[k] = v; facts.push({ page: id, field: k, value: v }); for (const l of linksOf(a.slice(i + 1))) linked.add(l + "\n" + k); }
     for (const x of all) if (/^navbox /i.test(x.name)) group.add(titled(x.name.slice(7)) + "\n1");
     for (const m of t.matchAll(/\[\[Category:\s*([^\]|]+)/gi)) group.add(titled(m[1]) + "\n0");
-    for (const s of speechOf(t, title, kind, templates)) heard.push(s);
+    for (const s of speechOf(t, title, kind, templates, people)) heard.push(s);
     const body = box ? t.slice(0, box.from) + t.slice(box.to) : t; let part = "";
     for (const bit of body.split(/^(?==+[^=].*=+\s*$)/m)) {
       const h = /^=+\s*(.*?)\s*=+\s*$/m.exec(bit); if (h && bit.startsWith("=")) part = words(h[1]);
@@ -79,7 +83,10 @@ for (const game of [1, 2]) {
   const bare = s => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), runs = s => { const w = s.split(" "), l = []; for (let i = 0; i + 4 <= w.length; i++) l.push(w.slice(i, i + 4).join(" ")); return l; }, known = new Set(), short = new Set(), fresh = [];
   const learn = s => { const b = bare(s); for (const r of runs(b)) known.add(r); for (const x of [b, ...s.split(/(?<=[.!?\u2026])["\u201d]?\s+/).map(bare)]) if (x.split(" ").length < 7) short.add(x); };
   for (const f of [`repoe${game}-npc.json`, game === 1 ? "poedb1-voice.json" : "repoe2-voice.json"]) { const at = new URL("raw/" + f, import.meta.url); if (existsSync(at)) for (const x of JSON.parse(readFileSync(at, "utf8"))) learn(String(x.text).replace(/<continue>/g, " ").replace(/<[a-z]+>\{([^}]*)\}/gi, "$1").replace(/<[^>]*>|[{}]/g, "")); }
-  for (const s of heard) { const b = bare(s.text), r = runs(b); if (r.length > 2 ? r.filter(x => known.has(x)).length / r.length > 0.5 : short.has(b)) continue; learn(s.text); fresh.push(s); }
+  for (const { field, value } of facts) if (field === "flavour_text") learn(value);      // an item's text is not what the page's person says
+  // Another page may only have the start of what someone says: the whole one counts
+  const byWho = new Map(); for (const s of heard) byWho.set(s.who, [...(byWho.get(s.who) || []), bare(s.text)]);
+  for (const s of heard) { if (byWho.get(s.who).some(x => x.length > bare(s.text).length && x.startsWith(bare(s.text) + " "))) continue; const b = bare(s.text), r = runs(b); if (r.length > 2 ? r.filter(x => known.has(x)).length / r.length > 0.5 : short.has(b)) continue; learn(s.text); fresh.push(s); }
   const HERO = /^(?:Marauder|Ranger|Witch|Duelist|Templar|Shadow|Scion|Warrior|Sorceress|Huntress|Mercenary|Monk|Druid)$/;
   writeFileSync(new URL(`raw/wiki${game}-speech.json`, import.meta.url), JSON.stringify(fresh.map(s => HERO.test(s.who) ? { characters: [s.who], events: ["wiki"], topic: s.part, text: s.text } : { npcs: [s.who], topic: s.part, text: s.text }), null, 1));
   console.log("game", game, "speeches", heard.length, "new to us", fresh.length);

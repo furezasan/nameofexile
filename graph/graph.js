@@ -28,9 +28,9 @@
     return n;
   }
   // The address: the short name, for the one with the most ties if several share it
-  // An idea comes last: #chaos is the god's page
+  // A class comes first, and an idea last: #chaos is the god's page
   const idea = new Set(D.words.map(x => x[0]).filter(i => D.nodes[i][1] === D.cats.findIndex(c => c[0] === "Concept") && !D.links.some(l => l[2] === GENERAL && (l[0] === i || l[1] === i))));
-  for (const [n] of N.map((n, i) => [n, many[i], idea.has(i)]).sort((a, b) => a[2] - b[2] || b[1] - a[1])) address(n);
+  for (const [n] of N.map((n, i) => [n, many[i], idea.has(i) - (n.kind === "Class")]).sort((a, b) => a[2] - b[2] || b[1] - a[1])) address(n);
   function address(n) {
     const { short, name, kind } = n;
     let s = short.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

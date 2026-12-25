@@ -3,7 +3,7 @@
 import { openDb } from "./db.mjs";
 
 const WHO = ["boss", "god", "monster"], ITEM = ["unique", "mechitem", "currency", "socket", "viscera", "base", "card"], GEM = ["skill", "support"], IDEA = ["ailment", "mechanic", "stat", "keystone"];
-const OURS = { monster: ["monster", "boss", "god", "beast"], npc: ["boss", "god"], area: ["place"], passive: ["notable", "keystone", "mechanic"] };
+const OURS = { monster: ["monster", "boss", "god", "beast"], npc: ["boss", "god"], area: ["place", "unique"], passive: ["notable", "keystone", "mechanic"] };
 // So common that it says nothing, or said of the kind and not of the thing
 const DULL = /^(?:Attack|Spell|Hit|Damage|Skill|Support|Minion|Modifier|Gem|Item|Life|Mana|Buff|Debuff|Monster|Equipment|Weapon|Armour|Attribute|Quality|Level|Duration|Area of Effect|Projectile|Melee|Ascendancy|Unique|Map|Waypoint|Checkpoint|Empowered|Effect|Speed|Rarity|Magic|Rare|Normal|Shapeshift|Crafting|Socket|Rune|Corruption|Desecration|Accuracy|Physical|Elemental|Resistance|Cooldown|Defences?|Skill Speed|Magnitude|Trigger|Damage Conversion|Effect Consumption|Recently|Surpassing Chance|Elemental Damage|Damage Gained as extra X|Ailment|Martial Weapons|Energy|Jewellery)$/i;
 const low = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, "");
@@ -22,17 +22,19 @@ export function wikiTies({ find, link, tied, KNOWN, IN, DROP, USED, WORKS }) {
       if (p.kind === "monster" || p.kind === "npc") {
         const n = find(p.name, OURS[p.kind], g); if (!n) continue;
         for (const t of of("location", "area1", "area2", "area3")) {
-          const at = find(t, ["place"], g); if (at) { join(n, at, KNOWN, p.kind === "npc" ? "is found in" : "lives in", p.kind === "npc" ? "is home to" : "is where you fight", "lives"); continue; }
+          const at = find(t, OURS.area, g); if (at) { join(n, at, KNOWN, p.kind === "npc" ? "is found in" : "lives in", p.kind === "npc" ? "is home to" : "is where you fight", "lives"); continue; }
           const l = find(t, ["league"], g); if (l) join(n, l, IN, "appears in", "is where you meet", "in a league");
         }
       } else if (p.kind === "area") {
-        const at = find(p.name, ["place"], g); if (at) for (const t of of("Monsters", "Bosses", "Boss", "Unique monsters")) join(find(t, WHO, g), at, KNOWN, "lives in", "is where you fight", "lives");
+        const at = find(p.name, OURS.area, g); if (at) for (const t of of("Monsters", "Bosses", "Boss", "Unique monsters")) join(find(t, WHO, g), at, KNOWN, "lives in", "is where you fight", "lives");
       } else if (p.kind === "item") {
         const gem = /Skill Gem$/.test(p.sort || ""), n = find(p.name, gem ? (/^Support/.test(p.sort) ? ["support"] : ["skill"]) : p.sort === "SoulCore" ? ["socket"] : ITEM, g); if (!n) continue;
         // "Drops from Sevira", "Can be obtained by completing a Verisium Remnant". Not what a bug or a trade gives
         const from = facts.drop_text || "";
         if (from && !/\bbug\b|other players|no longer|unobtainable/i.test(from)) for (const t of of("drop_text")) {
-          const b = find(t, WHO, g); if (b && /\bdrop/i.test(from)) { join(b, n, DROP, "drops", "is dropped by", "drops"); continue; }
+          const lead = find(t, ["league"], g), b = lead && lead.name === t || from.includes(t + " Map") ? null : find(t, WHO, g);
+          if (b && new RegExp("(?:purchased|bought|sold) (?:from|by) (?:the )?" + t.split(", ")[0].replace(/[^\w' ]/g, "."), "i").test(from)) { join(b, n, USED, "sells", "is sold by", "sells"); continue; }
+          if (b && /\bdrop/i.test(from)) { join(b, n, DROP, "drops", "is dropped by", "drops"); continue; }
           const giver = find(t, ["notable", "keystone", "unique"], g); if (giver && /grant|allocat/i.test(from) && !/ while .* allocated/i.test(from)) { join(giver, n, USED, "grants", "is granted by", "grants"); continue; }
           const at = find(t, gem ? ["league", "place", "mechitem", "quest"] : ["league", "place", "mechitem", "mechanic", "quest"], g); if (at && !DULL.test(at.name)) join(n, at, IN, "comes from", "is where you find", "comes from");
         }
@@ -40,6 +42,7 @@ export function wikiTies({ find, link, tied, KNOWN, IN, DROP, USED, WORKS }) {
       }
       // The box of links at the foot of a page: what belongs to Breach, to Ritual
       if (["item", "monster", "npc", "area", "keyword"].includes(p.kind) && !/Gem$/.test(p.sort || "")) for (const { name } of boxesOf.all(p.id)) {
+        if (name === "Bestiary" && p.kind === "monster") continue;      // that box has every monster there is
         const l = find(name, ["league"], g), n = l && find(p.name, p.kind === "item" ? ITEM : OURS[p.kind] || ["mechanic"], g); if (n) join(n, l, IN, "is part of", "is where you find", "part of a league");
       }
     }
