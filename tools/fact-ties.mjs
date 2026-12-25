@@ -10,7 +10,7 @@ export const factPages = () => new Map(readFileSync(new URL("../data/fact-pages.
 // Which kinds of page a fact may lead to, and how it reads from either side
 const LEADS = {
   attribute: [["stat"], "asks for", "is asked for by"], people: [["faction", "place"], "is one of the", "has among them"], creature: [["term"], "is one of the", "includes"],
-  tree: [["class", "event", "place"], "is a passive of", "has the passive"], league: [["league"], "is part of", "is where you find"], tag: [["term", "mechanic"], "is tagged with", "is a tag of"],
+  tree: [["class", "event", "place", "mechanic"], "is a passive of", "has the passive"], league: [["league"], "is part of", "is where you find"], tag: [["term", "mechanic"], "is tagged with", "is a tag of"],
   sort: [["mechanic", "base", "stat", "place", "league", "term"], "is a kind of", "includes"], "goes on": [["mechanic", "base", "league"], "is a mod found on", "can have the mod"], piece: [["mechanic", "base", "skill"], "changes the look of", "can look like"]
 };
 const KINDS = ["base", "unique", "skill", "support", "socket", "currency", "mechitem", "card", "place", "mechanic", "monster", "boss", "beast", "god", "notable", "keystone", "prefix", "suffix", "mtx", "ailment"], VERSION = /^(?:Runeforged|Runemastered|Synthesised|Foulborn) /;
@@ -21,7 +21,7 @@ export function factTies({ get, tie, tied }) {
     const lead = LEADS[r.field]; if (!lead || !KINDS.includes(r.kind) || VERSION.test(r.name)) continue;
     const g = String(r.game), of = pages.get(r.field + "|" + r.value), w = of || r.value, cats = r.kind === "base" && !of ? lead[0].filter(c => c !== "league") : lead[0], to = get(w, cats, g) || r.field === "goes on" && get(w.replace(/s$/, ""), lead[0], g); if (!to) continue;
     const n = get(r.name, [r.kind], g); if (!n || n === to || tied(n, to)) continue;
-const [ab, ba] = of && ["place", "league"].includes(to.cat) ? ["belongs to", "is where you find"] : r.field === "people" && r.kind === "base" ? ["is made by the", "made"] : lead.slice(1);
+    const [ab, ba] = r.field === "tree" && to.cat === "mechanic" ? ["is a passive on the", "has the passive"] : of && ["place", "league"].includes(to.cat) ? ["belongs to", "is where you find"] : r.field === "people" && r.kind === "base" ? ["is made by the", "made"] : lead.slice(1);
     tie(n, to, ab, ba, g); made[r.field] = (made[r.field] || 0) + 1;
   }
   // What each class starts with most of, by the game's own passive tree

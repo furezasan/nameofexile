@@ -50,6 +50,7 @@ Big L | means: L is for loss. It comes from the way sports results are written. 
 
 # No meme, but it has a page all the same
 [Player Habit | Path of Exile Players]
+Twink | about: Character; Mule | means: A new character in hand me downs. Your main found the gear, so the twink flies through the campaign in items nobody finds that early.
 Stalling | said: Stalling Content, Teaser Season | means: What everybody does in the weeks before a league. There is nothing left to play and no patch notes to read, so streamers react to whatever they can find, while the developers space out their teasers and videos to build the hype.
 
 [Player Term | Speedrunning]

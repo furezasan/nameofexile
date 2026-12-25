@@ -31,7 +31,6 @@ sort | Sanctum Floor | Sanctum
 sort | Essence | Essences
 sort | Tempest | Tempest
 sort | Bloodline | Bloodlines
-tree | Atlas Tree | Atlas
 goes on | Heist Gear | Heist
 goes on | Foci | Focus
 piece | Helmet Skin, Helmet Attachment | Helmet
@@ -47,3 +46,6 @@ text | Crusader influence, Crusader Item, Crusader Guardian | Baran, the Crusade
 text | Hunter influence, Hunter Item | Al-Hezmin, the Hunter
 text | Redeemer influence, Redeemer Item | Veritania, the Redeemer
 text | Warlord influence, Warlord Item | Drox, the Warlord
+# The passives of the character and of the atlas, each on the page of its tree
+tree | Passive Tree | Skill Tree
+tree | Atlas Tree | Atlas Tree

@@ -1052,16 +1052,85 @@ mtx 2 | Wild Footprints Effect; Wild Gold Footprints Effect | term:Nature | | | 
 mtx 2 | Wrangler Footprints Effect; Silver Wrangler Footprints Effect | term:Beast | | | ours
 mtx 2 | Year Beast | term:Beast; term:Luck | | | ours
 
+# --- Where player and game meet: the skill tree, the character, the atlas and the map device, as players and menus speak of them. The passives themselves come by their fact (Passive Tree, Atlas Tree)
+mechanic 1 | Skill Tree | class:Marauder; class:Duelist; class:Shadow; class:Templar; class:Scion | is where you start as a | starts on the | wiki
+mechanic b | Skill Tree | class:Ranger; class:Witch | is where you start as a | starts on the | wiki
+mechanic 2 | Skill Tree | class:Warrior; class:Sorceress; class:Huntress; class:Mercenary; class:Monk; class:Druid | is where you start as a | starts on the | wiki
+mechanic b | Skill Tree | mechanic:Jewel | has sockets for a | goes into the | wiki
+mechanic 1 | Skill Tree | mechitem:Cluster Jewel | grows with a | adds to the | wiki
+mechanic b | Skill Tree | mechanic:Keystone | has the | stands on the | wiki
+mechanic 1 | Skill Tree | mechanic:Mastery | has the | is on the | wiki
+mechanic 1 | Mastery | league:Scourge | came out with | brought | wiki
+mechanic b | Respec | mechanic:Skill Tree | takes back points on the | can be changed with a | wiki
+mechanic 1 | Respec | currency:Orb of Regret; mechitem:Gold | is paid for with | pays for a | wiki
+mechanic 1 | Respec | boss:Faustus | is done by | gives you a | wiki
+mechanic 2 | Respec | currency:Gold | is paid for with | pays for a | wiki
+mechanic 2 | Respec | boss:The Hooded One | is done by | gives you a | wiki
+mechanic 1 | Atlas Tree | currency:Orb of Unmaking | is changed with an | takes back points on the | game
+mechanic b | Atlas Tree | place:Atlas | changes the | is changed by the | wiki
+mechanic b | Atlas Tree | mechanic:Keystone | has the | stands on the | wiki
+mechanic b | Atlas Tree | mechanic:Skill Tree | works like the | works like the | ours
+mechanic b | Atlas Tree | mechanic:Map Juicing | is needed for | starts with the | ours
+mechanic 1 | Atlas Tree | expansion:Echoes of the Atlas | came out with | brought the first | wiki
+mechanic 1 | Atlas Tree | expansion:Siege of the Atlas | became one big tree in | made one big tree of the | wiki
+mechanic 1 | Back to Basics | mechanic:Atlas Tree | was a keystone on the | had the keystone | wiki
+mechanic 1 | Character | class:Marauder; class:Duelist; class:Shadow; class:Templar; class:Scion | can be a | is a class for your | wiki
+mechanic b | Character | class:Ranger; class:Witch | can be a | is a class for your | wiki
+mechanic 2 | Character | class:Warrior; class:Sorceress; class:Huntress; class:Mercenary; class:Monk; class:Druid | can be a | is a class for your | wiki
+mechanic b | Character | mechanic:Ascendancy Class | chooses an | is chosen by your | wiki
+mechanic b | Character | mechanic:Skill Tree | spends points on the | shapes your | wiki
+mechanic b | Character | stat:Experience | levels up with | levels up your | wiki
+mechanic b | Character | league:Standard; league:Hardcore; league:Ruthless | can be made in | is where you can make a | wiki
+mechanic b | Character | mechanic:Stash | shares the | is shared by every | ours
+mechanic 1 | Ascendancy Class | class:Ascendant; class:Reliquarian; class:Luminary; class:Juggernaut; class:Berserker; class:Chieftain; class:Warden; class:Occultist; class:Elementalist; class:Necromancer; class:Slayer; class:Gladiator; class:Champion; class:Inquisitor; class:Hierophant; class:Guardian; class:Assassin; class:Trickster; class:Saboteur | includes the | is an | wiki
+mechanic b | Ascendancy Class | class:Deadeye; class:Pathfinder | includes the | is an | wiki
+mechanic 2 | Ascendancy Class | class:Infernalist; class:Blood Mage; class:Lich; class:Abyssal Lich; class:Master at Arms; class:Knight; class:Infiltrator; class:Titan; class:Warbringer; class:Smith of Kitava; class:Stormweaver; class:Chronomancer; class:Disciple of Varashta; class:Amazon; class:Spirit Walker; class:Ritualist; class:Tactician; class:Witchhunter; class:Gemling Legionnaire; class:Martial Artist; class:Invoker; class:Acolyte of Chayula; class:Oracle; class:Shaman | includes the | is an | wiki
+mechanic 1 | Ascendancy Class | event:Scavenger; event:Ancestral Commander; event:Behemoth; event:Antiquarian; event:Wildspeaker; event:Whisperer; event:Daughter of Oshabi; event:Harbinger; event:Herald; event:Bog Shaman; event:Aristocrat; event:Gambler; event:Paladin; event:Architect of Chaos; event:Puppeteer; event:Polytheist; event:Servant of Arakaali; event:Blind Prophet; event:Surfcaster | includes the | is an | game
+mechanic 1 | Ascendancy Class | expansion:Ascendancy | came out with | brought the | wiki
+mechanic 1 | Ascendancy Class | place:Labyrinth | is earned in the | is where you earn an | wiki
+mechanic 2 | Ascendancy Class | place:Trial of the Sekhemas; place:The Trial of Chaos | is earned in the | is where you earn an | wiki
+mechanic b | Mule | mechanic:Character | is a | can be a | ours
+mechanic b | Mule | mechanic:Stash | carries what won't fit in the | sends the rest to a | ours
+mechanic b | League Start | mechanic:Character; mechanic:Speed Clear; term:Trade | | | ours
+mechanic 1 | Logout | league:Hardcore | saves you in | is where you need the | ours
+mechanic b | Loot Filter | mechanic:Map Juicing; mechanic:Speed Clear | | | ours
+mechanic b | Tink | mechanic:Loot Filter | is a sound from your | plays the | ours
+mechanic b | Skin; Armour Set | mechanic:Character | changes the look of your | can wear the | ours
+mechanic b | Armour Set | mechanic:Supporter Pack | comes in the | can bring an | ours
+mtx 2 | Skin Transfer; Vanishing Dye | mechanic:Skin | | | game
+mechitem b | Map Device | place:Atlas | opens the | is opened with the | wiki
+# How the map device changed, patch by patch: 1.2, 3.0, 3.9, 3.17, 3.25, 3.26, 3.28 and 3.30
+mechitem 1 | Map Device | expansion:Forsaken Masters | came to hideouts in | gave hideouts a | wiki
+mechitem 1 | Map Device | expansion:The Fall of Oriath | moved to the Templar Laboratory in | gave the Templar Laboratory a | wiki
+mechitem 1 | Map Device | expansion:Conquerors of the Atlas | blew up and was rebuilt in | had you rebuild the | wiki
+mechitem 1 | Map Device | expansion:Siege of the Atlas | moved to the Karui Shores in | gave the Karui Shores a | wiki
+mechitem 1 | Map Device | league:Settlers of Kalguur | got a sixth slot in | added a sixth slot to the | wiki
+mechitem 1 | Map Device | league:Mercenaries of Trarthus | got a rucksack in | added a rucksack to the | wiki
+mechitem 1 | Map Device | league:Mirage | opens the whole Atlas since | made the whole Atlas open from the | wiki
+mechitem 1 | Map Device | league:Covens of Umbra | takes threads since | brought threads for the | wiki
+# Who built and used one, where they stand, and what goes in
+mechitem 1 | Map Device | boss:Malachai, The Nightmare; boss:Valdo; boss:Isla | was built by | built a | wiki
+mechitem 1 | Map Device | boss:Zana, the Originator | came to your hideout with | gave you a | wiki
+mechitem 1 | Map Device | boss:Kirac; boss:Venarius | was used by | used a | wiki
+mechitem 1 | Map Device | writing:Reverie Device | is also called the | is a | wiki
+mechitem 1 | Map Device | place:The Chamber of Sins; place:The Eternal Laboratory; place:The Shaper's Realm; place:Karui Shores | is found in | has a | wiki
+mechitem 1 | Map Device | place:The Templar Laboratory | was used in | once had the | wiki
+mechitem 2 | Map Device | place:Ziggurat Refuge | is found in the | has a | wiki
+mechitem 1 | Map Device | base:Map | takes a | goes into the | wiki
+mechitem 2 | Map Device | place:Waystone; place:Precursor Tablet | takes a | goes into the | wiki
+mechitem 1 | Map Device | mechitem:Breachstone; mechitem:Inscribed Ultimatum; mechitem:Chronicle of Atzoatl; mechitem:Maligaro's Map; mechitem:Flesh Compass; mechitem:Luminous Astrolabe; mechitem:The Maven's Beacon | works with the | works with the | wiki
+mechitem 1 | Map Device | mechitem:Abyss Thread; mechitem:Bestiary Thread; mechitem:Betrayal Thread; mechitem:Blight Thread; mechitem:Breach Thread; mechitem:Expedition Thread; mechitem:Incursion Thread; mechitem:Legion Thread; mechitem:Ritual Thread; mechitem:Ultimatum Thread | takes the | goes into the | wiki
+
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
 none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)
-none | habit: Stalling | A word for how somebody plays, not a thing of the game
-none | mechanic: Logout; Back to Basics; Loot Filter; Respec; League Start; Mule; Tink; Nearby; Orb Skills; Nova Skills; Revealing Weaknesses; Skin; Armour Set | A word for players or menus; nothing in the game goes by it
+none | habit: Stalling; Twink | A word for how somebody plays, not a thing of the game
+none | mechanic: Nearby; Orb Skills; Nova Skills; Revealing Weaknesses | A word for players or menus; nothing in the game goes by it
 none | boss: Borboss the Bruiser; Gareth; Isi Thavarra; Bertrand; Tiberius; Magma Twins; Ivory Allegiance; Jade Legacy; Gerung, the Brambleghast; Sphinx Mystic; Hasina; Skadi; Royale Announcer | A name in the files, with no line and no place that says who it is
 none | monster: DrTestopus; EleReflectopus; PhysReflectopus | The developers' test monsters
 none | monster: Ravager; Sanctified; Grotesque Maw; Guard Stalwart; Hired Ruffian; Hired Thug; Orphaned Adjudicator; Orphaned Guardian; Orphaned Ward; Orphaned Zealot; Fettered Monstrosity; Flesh Rider; Primal Familiar; Wretch | A monster in the files, with nothing on where it is met
 none | place: The Black Current; Abandoned Citadel; BrambleFall; Path of Exile Royale; Primeval City; Boulevard; Dry Passage; Gothic City | An area in the files, with nothing in it that is known
 none | base: Runeforged Elegant Focus; Runeforged Magus Focus; Runemastered Verisium Cuffs | Versions of a base; their facts lead on where the base has a page
 none | card: The Master; The Silly Boy | Never given out, and the name fits nothing
-none | mtx: Blue Watchers Wrath; Can be used with a Lunar; Tribal; Skin Transfer; Vanishing Dye | Goes on anything, or nothing says what it goes with
+none | mtx: Blue Watchers Wrath; Can be used with a Lunar; Tribal | Goes on anything, or nothing says what it goes with
 none | notable: Austerity Measures | Its page has no effect
 none | unique: Tears of Entropy | A name in the files with no item behind it

@@ -521,7 +521,7 @@ b Standard
 1 War for the Atlas
 
 # mechitem
-1 Map Device {void} | Atlas
+b Map Device {void} | Atlas
 1 Sign of Purity {holy} | Act 9, Innocence
 1 The Dark Ember {undead} | Act 9, the Beast's core
 1 Trarthan Powder {fire} | Act 9 quest
@@ -1410,6 +1410,12 @@ b @Wraeclast
 # mechanic
 b Loot Filter | Player term
 b Respec | Player term
+b Skill+Tree | Passive Skill Tree, passive tree, passives
+b Atlas+Tree | Atlas Passive Skill Tree, atlas passives
+b Keystone | A passive that changes how you play
+1 Mastery | Passive mastery
+b Character | Player term, char
+b Ascendancy+Class | Ascendancy, subclass
 b Glass+Cannon | Player term
 b Stun+Lock | Player term
 b Map+Juicing | Player term
