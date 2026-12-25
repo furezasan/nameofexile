@@ -651,7 +651,9 @@ function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-
     const e = pick(listed.get(low(name)), cats, g); if (!e) return null;
     const n = { name: e.name, cat: e.cat, game: String(e.game) }; nodes.push(n); call(n.name, n); put(at, n); return n;
   };
-  const num = new Map(nodes.map((n, i) => [n, i])), key = (a, b) => { for (const n of [a, b]) if (!num.has(n)) num.set(n, num.size); return num.get(a) + "|" + num.get(b); }, had = new Set(links.flatMap(l => [key(l.a, l.b), key(l.b, l.a)])), missing = new Set(), alone = new Set(); let made = 0;
+  const num = new Map(nodes.map((n, i) => [n, i])), key = (a, b) => { for (const n of [a, b]) if (!num.has(n)) num.set(n, num.size); return num.get(a) + "|" + num.get(b); }, had = new Set(links.flatMap(l => [key(l.a, l.b), key(l.b, l.a)])), missing = new Set(), alone = new Set(); let made = 0, better = 0;
+  // What was looked up says more than that one is named after the other or has to do with it: Balbala drops her Barya. Anything else that ties them stays as it is
+  const WEAK = /^(?:is named after|gave a name to|has to do with)$/, between = new Map(); for (const l of links) for (const k of [key(l.a, l.b), key(l.b, l.a)]) { if (!between.has(k)) between.set(k, []); between.get(k).push(l); }
   for (const row of readFileSync(new URL("../data/found-ties.txt", import.meta.url), "utf8").split(/\r?\n/)) {
     if (!row || row[0] === "#") continue;
     const p = row.split("|").map(s => s.trim()); if (p[0] === "none") continue;
@@ -659,14 +661,19 @@ function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-
     source = from === "game" || from === "ours" ? from : "wiki";
     for (const name of names.split("; ")) for (const w of to.split("; ")) {
       const [, only, page] = /^(?:([a-z]+):)?(.*)$/.exec(w), cats = only ? [only] : ANY, n = find(name, [cat], game), here = find(page, cats, game), t = here || find(page, cats, "b");
-      if (!n) missing.add(cat + " " + name); if (!t) missing.add(w); if (!n || !t || n === t || had.has(key(n, t))) continue;
+      if (!n) missing.add(cat + " " + name); if (!t) missing.add(w); if (!n || !t || n === t) continue;
+      if (had.has(key(n, t))) {
+        const old = between.get(key(n, t)); if (!old || WEAK.test(ab || "has to do with") || !old.every(l => WEAK.test(l.ab) && WEAK.test(l.ba))) continue;
+        for (const l of old) if (l.ab === "has to do with") links.splice(links.indexOf(l), 1);
+        between.delete(key(n, t)); between.delete(key(t, n)); better++; if (process.argv.includes("--named")) console.log("better", n.name, "|", ab, "|", t.name);
+      }
       if (!here && ["god", "boss"].includes(t.cat)) t.game = "b";      // filed under the other game only, but this one speaks of them too
       had.add(key(n, t)).add(key(t, n)); for (const x of [n, t]) if (!joined.has(x)) { newly.add(x); joined.add(x); }
       link(n, t, ABOUT, ab || "has to do with", ba || "has to do with", game); made++;
     }
   }
   if (missing.size) throw new Error("data/found-ties.txt names what is not there: " + [...missing].join("; "));
-  source = "game"; console.log("looked up by hand", made);
+  source = "game"; console.log("looked up by hand", made, "of them in place of less", better);
 }
 
 /* Loot: what a boss drops, what a quest hands out, and the currency that falls. Not what only a vendor, a recipe or a bench gives */

@@ -54,6 +54,7 @@ const TESTS = {
   images: [1, t => /^ok /.test(t)],
   explained: [1, t => /^ok /.test(t)],
   kept: [1, t => / bad 0 /.test(t)],
+  said: [1, t => /^ok /m.test(t)],
   rest: [1, t => / bad 0 /.test(t)],
   endings: [1, t => / bad 0 /.test(t)],
   cards: [1, t => /^ok /.test(t)],

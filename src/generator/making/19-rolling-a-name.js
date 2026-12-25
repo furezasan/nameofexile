@@ -49,19 +49,23 @@
     // Half the time and more a league is told by what is in it and what that is tied to (TangmazuRush, SimulacrumFarmer): see 09-relatives.js
     // So is a mechanic, a place, a quest or an idea with much on its page, a little less, the more it has the more often: Skill Tree by its passives, Scarab by the scarabs, Fire by what burns. Beside another pick it is there by its own word
     const LEAGUE_KIN = 0.65, HELD_KIN = 0.5;
-    // Somebody or something with a name of its own: about a third of the time with whom or what it is tied to, and then mostly by its own name as well (Kitava and Utula). A skill less, or its supports would crowd out what is said of it. Not with what it merely is, such as a Belt
+    // Somebody or something with a name of its own: about a third of the time with whom or what it is tied to, and then mostly by its own name as well (Kitava and Utula). A skill less, or its supports would crowd out what is said of it. Not with what it merely is, such as a Belt. An item with a turn (02-around-a-pick.js) mostly on that of its name, so its mods and its text keep theirs
     let kinTurn = 1;      // settled once for a name, not for each go at it: the better of two goes would be one with a neighbour too often
     const NAMED_KIN = 0.36, SKILL_KIN = 0.25, NAMED_STAYS = 0.8, NAMED = new Set(["god", "boss", "monster", "beast", "faction", "unique", "skill", "support", "base", "currency", "mechitem", "card", "socket", "viscera", "keystone", "notable", "writing"]), BLAND = new Set(["theme", "general", "ours", "tagged", "listed", "mod", "changes", "looks", "carry", "same"]);
+    // How many of those say what the tie is: see 17-saying-the-tie.js. LOOSE_KIN: of what is only tied to ideas and the like. Two picks that are tied to each other say so too, and now and then a name with nothing picked
+    const TIE_SAID = 0.55, LOOSE_KIN = 0.15, PAIR_SAID = 0.3, FREE_SAID = 0.06;
     const WAY_ONLY = new Set(["class", "mtx", "meta", "build", "expansion"]);
     function byItsKin(opts) {
       const leagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && (e.cat === "league" || (e.cat === "mechanic" || e.cat === "concept" || e.cat === "place" || e.cat === "quest" || e.cat === "meta" || NAMED.has(e.cat)) && opts.chips.length < 2)), e = leagues.length && pick(leagues); if (!e || (opts.locks || []).length || opts.frame) return null;
       const game = opts.game === "2" ? "2" : "1";
       if (NAMED.has(e.cat)) {
-        const heaps = heapsOf(e, game).filter(({ l: [b] }) => b.d <= 3 && !BLAND.has(b.kind) && !(b.kind === "isOf" && b.x.cat !== "concept") && b.x.cat !== "quote" && !WAY_ONLY.has(b.x.cat)); if (kinTurn > Math.min(e.cat === "skill" || e.cat === "support" ? SKILL_KIN : NAMED_KIN, heaps.reduce((n, h) => n + h.l.length * 0.12, 0))) return null;
-        for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps, Math.random() < NAMED_STAYS); if (r) return r; }
+        const heaps = heapsOf(e, game).filter(({ l: [b] }) => b.d <= 3 && !BLAND.has(b.kind) && !(b.kind === "isOf" && b.x.cat !== "concept") && b.x.cat !== "quote" && !WAY_ONLY.has(b.x.cat)); if (kinTurn > Math.min(e.cat === "skill" || e.cat === "support" ? SKILL_KIN : itemTurn ? NAMED_KIN * (itemTurn.cell === "name" ? 1.6 : 0.3) : NAMED_KIN, Math.max(heaps.reduce((n, h) => n + h.l.length * 0.12, 0), LOOSE_KIN * Math.min(1, sayingsOf(e, game).groups.length)))) return null;
+        if (Math.random() < TIE_SAID) { const r = sayTheTie(opts, e, game); if (r) return r; }
+        for (let k = 0; k < 4 && heaps.length; k++) { const r = kinRoll(opts, e, heaps, Math.random() < NAMED_STAYS); if (r) return r; }
         return null;
       }
       const near = e.cat === "league" ? 3 : e.cat === "concept" ? 3.5 : 2.5, heaps = heapsOf(e, game).filter(h => e.cat === "league" || (h.l[0].d < near || e.cat === "concept" && h.l[0].kind !== "theme" && h.l[0].kind !== "general") && h.l[0].x.cat !== "quote" && !WAY_ONLY.has(h.l[0].x.cat)); if (Math.random() > Math.min(e.cat === "league" ? LEAGUE_KIN : HELD_KIN, heaps.reduce((n, h) => n + (h.l[0].d < 3 || e.cat === "concept" ? h.l.length * (e.cat === "league" ? 0.15 : e.cat === "concept" ? 0.06 : h.l[0].kind === "about" ? (e.cat === "meta" ? 0.2 : 0.08) : 0.025) : h.l[0].kind === "cameWith" ? Math.min(0.2, h.l.length * 0.02) : 0), 0))) return null;
+      if (e.cat !== "meta" && opts.chips.length < 2 && !heaps.some(h => h.l[0].kind === "holds" && h.l.length > 40) && Math.random() < TIE_SAID * (e.cat === "league" ? 0.4 : 1)) { const r = sayTheTie(opts, e, game); if (r) return r; }
       for (let k = 0; k < 4; k++) { const r = kinRoll(opts, e, heaps); if (r) return r; }
       return null;
     }
@@ -72,8 +76,13 @@
       const via = e.cat === "meta" || stays ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = rollOnce(mine);
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, tells: e.id, via: way.map(y => y.id) } : null;
     }
+    function tiedNames(opts) {
+      const chips = opts.chips || [], game = opts.game === "2" ? "2" : "1"; if ((opts.locks || []).length || opts.frame) return null;
+      if (chips.length === 2 && kinTurn < PAIR_SAID) { const [a, b] = chips.map(id => byId.get(id)); return a && b && a.cat !== "own" && b.cat !== "own" && sayingsOf(a, game).groups.some(g => g.l.includes(b)) ? sayTheTie(opts, a, game, b) : null; }
+      return !chips.length && (!opts.cls || opts.cls === "any") && kinTurn < FREE_SAID ? sayTheTie(opts, anyTied(game), game, null, true) : null;
+    }
     function generateOnce(opts) {
-      let r = byItsKin(opts); if (r && sizeFits(r, opts) && !madeLately(r, opts)) return r;
+      let r = byItsKin(opts) || tiedNames(opts); if (r && sizeFits(r, opts) && !madeLately(r, opts)) return r;
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
         if (!r || reads(r, opts) && (k > 5 || sizeFits(r, opts) && !madeLately(r, opts))) return r;

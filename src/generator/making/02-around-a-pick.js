@@ -87,7 +87,7 @@
     /* One item picked: its name, its mods and its flavour text take turns, a third of the names each. The turn holds while one name is made,
        and all that asks for a word of the item (mixNoun, thingWord, standIn, the word groups) gets one from there */
     let itemTurn = null;
-    const ITEM_TURNS = { name: 0.8, mods: 0.95, flavour: 1.35 }, TURN_NAMED = 0.3, turnUsed = new Map();      // TURN_NAMED: how often the name may come along on the turn of the others
+    const ITEM_TURNS = { name: 0.8, mods: 0.95, flavour: 1.5 }, TURN_NAMED = 0.3, turnUsed = new Map();      // TURN_NAMED: how often the name may come along on the turn of the others
     function takeTurn(opts, game) {
       itemTurn = null;
       const e = (opts.chips || []).length === 1 && !(opts.locks || []).length && byId.get(opts.chips[0]);
