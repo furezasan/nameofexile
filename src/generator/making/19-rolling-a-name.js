@@ -318,15 +318,17 @@
       const q = query.trim().toLowerCase();
       if (!q) return [];
       const meant = THEMES.SLANG.filter(x => x[1].toLowerCase() === q).map(x => x[0].toLowerCase());        // "pally": Paladin
-      const gem = /^(?:vaal|awakened) (.{3,})$/.exec(q);        // "vaal fireball": the gem itself, there is no entry of its own
+      const bare = s => s.replace(/[^a-z]/g, ""), said = bare(q);        // "You're the crazy one!"
+      const [, short, sort] = /^(.+) (support|map)$/.exec(q) || [], SORT = { support: "support", map: "place" };        // "Dunes Map", as the game writes it
       const scored = [];
       for (const e of entries) {
         const n = e.name.toLowerCase();
         let score = -1;
         const alias = e.alias || (isTerm(e.cat) ? e.desc.toLowerCase().split(", ") : []);
         if (n === q) score = e.cat === "quote" ? 118 : 200;             // the thing itself before a line someone says
+        else if (short && n === short && e.cat === SORT[sort]) score = 195;
+        else if (n[0] === q[0] && said.length > 3 && bare(n) === said) score = 117;
         else if (n === "the " + q) score = 120;                                  // "void": The Void too
-        else if (gem && (e.cat === "skill" || e.cat === "support") && n.startsWith(gem[1])) score = (n === gem[1] ? 104 : 103) - n.length / 100;
         else if ((e.cat === "boss" || e.cat === "god") && n.replace(/^the |^[^,]+, the /, "") === q) score = 108;       // "maven", "originator": who, before what they drop
         else if ((q.length >= 2 || /^[wl]$/.test(q)) && alias.includes(q)) score = 110;                                              // "pl", "mtx"
         else if (e.cat === "league" && q.length >= 4 && n.split(" ").some(w => w.startsWith(q))) score = 105;   // "umbra": the league comes first
@@ -342,6 +344,8 @@
         if (!(game === "any" || e.game === "b" || e.game === game)) score -= 30;   // other game: still listed, lower down
         scored.push([score, e]);
       }
+      const plain = !scored.length && /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q);        // "Lesser Storm Rune": listed once, as Storm Rune
+      if (plain) return search(plain[1], game, limit);
       scored.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
       return scored.slice(0, limit || 12).map(s => s[1]);
     }

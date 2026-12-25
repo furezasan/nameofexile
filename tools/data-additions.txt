@@ -1209,6 +1209,27 @@ b Large Strongbox | Strongbox
 2 Powered by Verisium | Spell, Repeatable
 2 Sulphite Grenade [duelist,mercenary] {lightning} <grenade,crossbow,shock,explode> | Projectile, AoE, Grenade
 2 Verisium Manifestations {minion} <minion> | Buff, Minion, Persistent
+1 Vaal Ancestral Warchief {vaal,physical} <totem> | Vaal, Attack, Totem
+1 Ancestral Protector {physical} <totem> | Attack, Totem, Melee
+1 Seize -the Flesh {physical} | Graft of Uul-Netol, Breach
+1 Violent Desire {physical} | Graft of Uul-Netol, Breach
+1 Tender Embrace {physical} | Graft of Uul-Netol, Breach
+1 -His Burning Message {fire} | Graft of Xoph, Breach
+1 Call -the Pyre {fire} | Graft of Xoph, Breach
+1 -The Grey Wind Howls {fire} | Graft of Xoph, Breach
+1 Glowing Silhouette {lightning} | Graft of Esh, Breach
+1 Enervating Grasp {lightning} | Graft of Esh, Breach
+1 Overcharged Sinews {lightning} | Graft of Esh, Breach
+1 Dance -in -the White {cold} | Graft of Tul, Breach
+1 Falling Crystals {cold} | Graft of Tul, Breach
+1 -The Great Avalanche {cold} | Graft of Tul, Breach
+1 Preserving Stillness {cold} | Graft of Tul, Breach
+2 Cast -on Shock {lightning} <shock> | Meta, Trigger, Lightning
+2 Cast -on Freeze {cold} <freeze> | Meta, Trigger, Cold
+2 Cast -on Ignite {fire} <ignite> | Meta, Trigger, Fire
+2 Queen's Procession {physical} | Buff, Persistent, AoE
+2 -His Grave Command {undead} <minion> | Minion, Companion, Duration
+2 Untether {physical} | Spell, AoE, Physical
 
 # support
 2 Ailith's Chimes [huntress,ranger] <charge> | Lineage
@@ -1230,6 +1251,26 @@ b Large Strongbox | Strongbox
 2 Uhtred's Rite | Lineage, Duration
 2 Vorana's Siege | Lineage, AoE
 2 Xoph's Pyre [warrior] {chaos,fire} <ignite> | Lineage, Fire, Chaos
+2 Break Endurance [warrior] | Support
+2 Font -of Rage [warrior] | Support
+2 Rally [warrior] | Support
+2 Unabating [warrior] | Support
+2 Unsteady Tempo [warrior] | Support
+2 See Red [warrior] | Support
+2 Desperation [warrior] | Support
+2 Premeditation [warrior] | Support
+2 Dazing Cry [warrior] | Support
+2 Break Posture [huntress,ranger] | Support
+2 Outmaneuver [huntress,ranger] | Support
+2 Tumult [huntress,ranger] | Support
+2 Leverage [huntress,ranger] | Support
+2 Flow [huntress,ranger] | Support
+2 Dazzle [huntress,ranger] | Support
+2 Excoriate [huntress,ranger] | Support
+2 Energy Barrier [sorceress,witch] | Support
+2 Potential [sorceress,witch] | Support
+2 Rime [sorceress,witch] | Support
+2 Soulbreaker [sorceress,witch] | Support
 
 # unique
 1 Allelopathy {void} <gloves>
@@ -1338,6 +1379,28 @@ b Xoph's Blood <bleed,amulet,aura>
 1 Xoph's Inception <bone,bow,ignite>
 1 Xoph's Nurture <bow,ignite>
 1 Zana's Ingenuity <ring,leech,shock,charge>
+1 Singular Focus | Idol
+1 Shadow Shaping | Idol
+1 Crop Rotation | Idol
+1 Unending Nightmare | Idol
+1 Immutable Dogma | Idol
+1 Meticulous Appraiser | Idol
+1 Lucid Dreams | Idol
+1 Bold Undertakings | Idol
+1 Crystallised Power | Idol
+1 Well Supplied | Idol
+1 Perceived Greatness | Idol
+1 Twisted Wish | Idol
+1 Refiner's Bargain | Idol
+1 Replica Cortex | Map
+1 Replica Pillars -of Arun | Map
+1 Replica Poorjoy's Asylum | Map
+1 Breaking -the Unbreakable | Heist contract
+1 Death -to Darnaw | Heist contract
+1 Heart -of Glory | Heist contract
+1 -The Slaver King | Heist contract
+2 Goldshaper {wealth,vaal} <mace,slam> | Mace
+2 Anoint -in Blood {blood} | Tablet
 
 # currency
 2 Exotic Coinage {kalguur} | Expedition
@@ -1353,6 +1416,82 @@ b Xoph's Blood <bleed,amulet,aura>
 2 Petition Splinter
 2 Runic Splinter
 2 Preserved Vertebrae
+1 Splinter -of Xoph <breach> | Breach
+1 Splinter -of Tul <breach> | Breach
+1 Splinter -of Esh <breach> | Breach
+1 Splinter -of Uul-Netol <breach> | Breach
+1 Splinter -of Chayula <breach> | Breach
+1 Annulment Shard | Harbinger
+1 Binding Shard | Harbinger
+1 Horizon Shard | Harbinger
+1 Harbinger's Shard | Harbinger
+1 Engineer's Shard | Harbinger
+1 Ancient Shard | Harbinger
+1 Chaos Shard | Harbinger
+1 Exalted Shard | Harbinger
+1 Apprentice Cartographer's Seal
+1 Journeyman Cartographer's Seal
+1 Master Cartographer's Seal
+1 Singular Scouting Report
+1 Otherworldly Scouting Report
+1 Comprehensive Scouting Report
+1 Vaal Scouting Report
+1 Delirious Scouting Report
+1 Operative's Scouting Report
+1 Blighted Scouting Report
+1 Influenced Scouting Report
+1 Explorer's Scouting Report
+1 Lycia's Invocation -of Minion Instability | Sanctum
+1 Lycia's Invocation -of Resolute Technique | Sanctum
+1 Lycia's Invocation -of Blood Magic | Sanctum
+1 Lycia's Invocation -of Pain Attunement | Sanctum
+1 Lycia's Invocation -of Elemental Equilibrium | Sanctum
+1 Lycia's Invocation -of Iron Grip | Sanctum
+1 Lycia's Invocation -of Point Blank | Sanctum
+1 Lycia's Invocation -of Acrobatics | Sanctum
+1 Lycia's Invocation -of Ghost Reaver | Sanctum
+1 Lycia's Invocation -of Vaal Pact | Sanctum
+1 Lycia's Invocation -of Elemental Overload | Sanctum
+1 Lycia's Invocation -of Avatar -of Fire | Sanctum
+1 Lycia's Invocation -of Eldritch Battery | Sanctum
+1 Lycia's Invocation -of Ancestral Bond | Sanctum
+1 Lycia's Invocation -of Crimson Dance | Sanctum
+1 Lycia's Invocation -of Perfect Agony | Sanctum
+1 Lycia's Invocation -of Runebinder | Sanctum
+1 Lycia's Invocation -of Glancing Blows | Sanctum
+1 Lycia's Invocation -of Call -to Arms | Sanctum
+1 Lycia's Invocation -of -the Agnostic | Sanctum
+1 Lycia's Invocation -of Supreme Ego | Sanctum
+1 Lycia's Invocation -of -the Impaler | Sanctum
+1 Lycia's Invocation -of Hex Master | Sanctum
+1 Lycia's Invocation -of Lethe Shade | Sanctum
+1 Lycia's Invocation -of Ghost Dance | Sanctum
+1 Lycia's Invocation -of Versatile Combatant | Sanctum
+1 Lycia's Invocation -of Magebane | Sanctum
+1 Lycia's Invocation -of Solipsism | Sanctum
+1 Lycia's Invocation -of Divine Shield | Sanctum
+1 Lycia's Invocation -of Iron Will | Sanctum
+1 Lycia's Invocation -of Wicked Ward | Sanctum
+1 Lycia's Invocation -of Wind Dancer | Sanctum
+1 Lycia's Invocation -of Conduit | Sanctum
+1 Lycia's Invocation -of Arrow Dancing | Sanctum
+1 Lycia's Invocation -of Precise Technique | Sanctum
+1 Lycia's Invocation -of Iron Reflexes | Sanctum
+1 Lycia's Invocation -of Unwavering Stance | Sanctum
+1 Lycia's Invocation -of Imbalanced Guard | Sanctum
+1 Lycia's Invocation -of Eternal Youth | Sanctum
+1 Lycia's Invocation -of Mind over Matter | Sanctum
+1 Lycia's Invocation -of Zealot's Oath | Sanctum
+1 Primitive Alchemical Resonator <delve> | Delve
+1 Potent Alchemical Resonator <delve> | Delve
+1 Powerful Alchemical Resonator <delve> | Delve
+1 Prime Alchemical Resonator <delve> | Delve
+1 Primitive Chaotic Resonator <delve> | Delve
+1 Potent Chaotic Resonator <delve> | Delve
+1 Powerful Chaotic Resonator <delve> | Delve
+1 Prime Chaotic Resonator <delve> | Delve
+2 Thaumaturgic Flux
+2 Coalesced Essence
 
 # notable
 2 Archon of Chayula [monk] {void} | Skill Archon Chayula
@@ -1884,6 +2023,128 @@ b The King in the Mists
 1 Vickas Giantbone | Anarchy
 1 Xandro Blooddrinker | Anarchy
 1 Zacharie Desmarais | Anarchy
+1 @It That Fled | Immortal Syndicate, Betrayal
+1 @Gareth
+1 @Isi Thavarra
+1 @Ipaatiki
+1 -The Molten One
+1 @Darbel LePage | Map boss
+1 @Sanctum Guardian | Map boss
+1 @Julius Farrow | Heist
+b @Salar, Merchant Djinn
+b @Davin, -The Boss Head
+b @Fleabag Finnegan
+b @Devora
+b @Razel
+b @Saint Cecilia
+b -The Master's Servant
+b @Man -In -The Box
+b @Mysterious Voice
+b @Chaos Entity
+b @Sphinx Mystic
+b @Nameless Seer
+b @Hasina
+b @Skadi
+b @First Mate
+b @Treasurer
+b @Royale Announcer
+2 -The Swordmaster
+2 @Missionary Lorandis
+2 @Balbala, -the Advisor
+2 @Sebastian Carroway
+2 @Gwendolyn Albright
+2 @Servitor Marius
+2 @Mortimer
+2 @Tiberius
+2 @Ruhaki
+2 @Armando, -the Depraved
+2 @Cualli, Fallen Smith
+2 @Xolotl
+2 @Elzarah
+2 -The Mhacha
+2 @Kulka
+2 @Tek Bor Gug, -the Bonemancer
+2 @Valen, -the Dread Carnifex
+2 @Styrn, Knight -of Aldur
+2 @Thane Wulfric
+2 @Lady Elswyth
+2 @Huitzil
+2 @Siora, Blade -of -the Mists
+2 @Kaho
+2 -The Catha
+2 @Jikatzi
+2 @Torbik
+2 @Pruvius
+2 @Ixlitzi
+2 @Vel Anxa, -of -the Order
+2 @Veron, Eternal Vivisector
+2 @Leona, Master -of Ordinance
+2 @Rastinis, Artillery Captain
+2 @Soul -of -the Ferryman
+2 @Xalapa
+2 @Drakkan, Faridun Dekhari
+2 @Ayon, Gemling Commander
+2 @Cnaeus, -of -the Order
+2 @Urion, High Invoker
+2 @Petra, Grand Bombardier
+2 @Yseld, -the Raging Pyre
+2 -The Water Goddess
+2 @Jacob, -the Town Crier
+2 @Bortol
+2 @Atalui
+2 @Atazek
+2 @Herius, -of -the Order
+2 @Derian, Plagued Groundskeeper
+2 @Tormund, Vanguard Officer
+2 @Bertrand
+2 @Ichlotl
+2 @Freya Hartlin
+b @Annest
+b @Tarcus Veruso
+b -The Benevolent Dreamer
+1 @Galhad
+b @Owen
+b -The Empty-Eyed Fiend
+b @King Cadigan -the Third
+b @King Cadigan -the Fourth
+b @Cadigan -the First
+2 @Lord Silas
+2 @Marcus
+2 @King Aldur
+b @Ange
+2 @Geonor, -the Putrid Wolf | Map boss
+2 @Doryani's Triumph | Map boss
+2 @Manoki, -the Fevered | Map boss
+2 @Manoki, -the Defiled | Map boss
+2 @Precursor Separator | Map boss
+2 @Precursor Refiner | Map boss
+2 @Elvara, -the Savage Flame | Map boss
+2 @Rael, -the Frost Hand | Map boss
+2 @Micata, -the Remade | Map boss
+2 @Sigbert -of -the Sullied Oath | Map boss
+2 @Godwin -of -the Shattered Creed | Map boss
+2 @Meslar, -the Time Sworn | Map boss
+2 @Ihemod, -the Rattling King | Map boss
+2 @Ryaldon, -the Flaming Tyrant | Map boss
+2 @Amatili, -the Blood Boiler | Map boss
+2 @Apokito, -the Skin Flayer | Map boss
+2 @Crizar, -the Glacial Screech | Map boss
+2 @Vasya, -the Mistbound | Map boss
+2 @Rek Tak Por, -the Vile Tongued | Map boss
+2 @Avalius, -the Faithless | Map boss
+2 @Bodom, -the Scorned Axe | Map boss
+2 @Paron, -the Suffering | Map boss
+2 -The Rabid King | Map boss
+2 @Remius, Auria's Chosen Son | Map boss
+2 @Core -of -the Blight | Map boss
+2 @Margot, -the Castrator | Map boss
+2 @Valentino, -the Bohemian | Map boss
+2 @Ultor, Reckoning's Hammer | Map boss
+2 @Trividon, -the One-Eyed | Map boss
+2 @Acheron, Priest -of -the Damned | Map boss
+2 -The Heinous Violation | Map boss
+2 @Ravaging Blightfiend | Map boss
+2 @Raynor, -the Subjugator | Map boss
 
 # mechitem
 1 The Original Scripture {holy} | Sanctum
@@ -2663,6 +2924,390 @@ b Omen of Resurgence
 2 Runic Book of Knowledge | Expedition
 2 Sacred Bloom | Forbidden Rites
 2 The Triskelion Reforged | Runes of Aldur
+1 Xoph's Charged Breachstone <breach> | Breach
+1 Xoph's Enriched Breachstone <breach> | Breach
+1 Xoph's Pure Breachstone <breach> | Breach
+1 Xoph's Flawless Breachstone <breach> | Breach
+1 Tul's Charged Breachstone <breach> | Breach
+1 Tul's Enriched Breachstone <breach> | Breach
+1 Tul's Pure Breachstone <breach> | Breach
+1 Tul's Flawless Breachstone <breach> | Breach
+1 Esh's Charged Breachstone <breach> | Breach
+1 Esh's Enriched Breachstone <breach> | Breach
+1 Esh's Pure Breachstone <breach> | Breach
+1 Esh's Flawless Breachstone <breach> | Breach
+1 Uul-Netol's Charged Breachstone <breach> | Breach
+1 Uul-Netol's Enriched Breachstone <breach> | Breach
+1 Uul-Netol's Pure Breachstone <breach> | Breach
+1 Uul-Netol's Flawless Breachstone <breach> | Breach
+1 Chayula's Charged Breachstone <breach> | Breach
+1 Chayula's Enriched Breachstone <breach> | Breach
+1 Chayula's Pure Breachstone <breach> | Breach
+1 Chayula's Flawless Breachstone <breach> | Breach
+1 Ceremonial Voidstone {void} | Atlas upgrade
+1 Decayed Voidstone {void} | Atlas upgrade
+1 Eldritch Voidstone {void} | Atlas upgrade
+1 Originator Voidstone {void} | Atlas upgrade
+1 Grasping Voidstone {void} | Atlas upgrade
+1 Omniscient Voidstone {void} | Atlas upgrade
+1 Ivory Watchstone | Atlas upgrade
+1 Crimson Watchstone | Atlas upgrade
+1 Cobalt Watchstone | Atlas upgrade
+1 Viridian Watchstone | Atlas upgrade
+1 Golden Watchstone | Atlas upgrade
+1 -The Maven's Invitation
+1 -The Formed | Maven's Invitation
+1 -The Twisted | Maven's Invitation
+1 -The Forgotten | Maven's Invitation
+1 -The Hidden | Maven's Invitation
+1 -The Feared | Maven's Invitation
+1 -The Elderslayers | Maven's Invitation
+1 -The Remembered | Maven's Invitation
+1 Kirac's Memory | Atlas memory
+1 Alva's Memory | Atlas memory
+1 Niko's Memory | Atlas memory
+1 Einhar's Memory | Atlas memory
+1 Shaper's Orb {void} | Atlas item
+1 Elder's Orb {void} | Atlas item
+1 -The Shaper's Key {void} | Atlas item
+1 Memory Fragment {void} | Atlas item
+1 Blighted Map <blight> | Blight
+1 Blight-ravaged Map <blight> | Blight
+1 Engraved Ultimatum <ultimatum> | Ultimatum
+1 Lockpicking Contract <heist> | Heist
+1 Brute Force Contract <heist> | Heist
+1 Perception Contract <heist> | Heist
+1 Demolition Contract <heist> | Heist
+1 Counter-Thaumaturgy Contract <heist> | Heist
+1 Trap Disarmament Contract <heist> | Heist
+1 Agility Contract <heist> | Heist
+1 Deception Contract <heist> | Heist
+1 Engineering Contract <heist> | Heist
+1 Forbidden Contract <heist> | Heist
+1 Preventative Contract <heist> | Heist
+1 Familial Contract <heist> | Heist
+1 Vigilante Contract <heist> | Heist
+1 Naval Contract <heist> | Heist
+1 Vengeful Contract <heist> | Heist
+1 Blueprint <heist> | Heist
+1 Thief's Trinket <heist> | Heist
+1 Simple Lockpick <heist> | Heist gear
+1 Standard Lockpick <heist> | Heist gear
+1 Fine Lockpick <heist> | Heist gear
+1 Master Lockpick <heist> | Heist gear
+1 Leather Bracers <heist> | Heist gear
+1 Studded Bracers <heist> | Heist gear
+1 Runed Bracers <heist> | Heist gear
+1 Steel Bracers <heist> | Heist gear
+1 Crude Sensing Charm <heist> | Heist gear
+1 Fine Sensing Charm <heist> | Heist gear
+1 Polished Sensing Charm <heist> | Heist gear
+1 Thaumaturgical Sensing Charm <heist> | Heist gear
+1 Voltaxic Flashpowder <heist> | Heist gear
+1 Trarthan Flashpowder <heist> | Heist gear
+1 Azurite Flashpowder <heist> | Heist gear
+1 Thaumetic Flashpowder <heist> | Heist gear
+1 Crude Ward <heist> | Heist gear
+1 Lustrous Ward <heist> | Heist gear
+1 Shining Ward <heist> | Heist gear
+1 Thaumaturgical Ward <heist> | Heist gear
+1 Essential Keyring <heist> | Heist gear
+1 Versatile Keyring <heist> | Heist gear
+1 Skeleton Keyring <heist> | Heist gear
+1 Grandmaster Keyring <heist> | Heist gear
+1 Eelskin Sole <heist> | Heist gear
+1 Foxhide Sole <heist> | Heist gear
+1 Winged Sole <heist> | Heist gear
+1 Silkweave Sole <heist> | Heist gear
+1 Basic Disguise Kit <heist> | Heist gear
+1 Theatre Disguise Kit <heist> | Heist gear
+1 Espionage Disguise Kit <heist> | Heist gear
+1 Regicide Disguise Kit <heist> | Heist gear
+1 Steel Drill <heist> | Heist gear
+1 Flanged Drill <heist> | Heist gear
+1 Sulphur Blowtorch <heist> | Heist gear
+1 Thaumetic Blowtorch <heist> | Heist gear
+1 Rough Sharpening Stone <heist> | Heist gear
+1 Standard Sharpening Stone <heist> | Heist gear
+1 Fine Sharpening Stone <heist> | Heist gear
+1 Obsidian Sharpening Stone <heist> | Heist gear
+1 Flanged Arrowhead <heist> | Heist gear
+1 Fragmenting Arrowhead <heist> | Heist gear
+1 Hollowpoint Arrowhead <heist> | Heist gear
+1 Precise Arrowhead <heist> | Heist gear
+1 Focal Stone <heist> | Heist gear
+1 Conduit Line <heist> | Heist gear
+1 Aggregator Charm <heist> | Heist gear
+1 Burst Band <heist> | Heist gear
+1 Sanctum Archives Research | Sanctum
+1 Sanctum Vaults Research | Sanctum
+1 Sanctum Cathedral Research | Sanctum
+1 Sanctum Necropolis Research | Sanctum
+1 Silver Key <labyrinth> | Labyrinth
+1 Golden Key <labyrinth> | Labyrinth
+1 Treasure Key <labyrinth> | Labyrinth
+1 Growing Wombgift | Breach
+1 Fleshgraft | Breach
+1 Book -of Skill | Quest item
+1 Book -of Regrets | Quest item
+1 Book -of Reform | Quest item
+1 Book -of Regression | Quest item
+1 Atlas Book -of Skill | Quest item
+1 Haliotis Glyph | Quest item
+1 Ammonite Glyph | Quest item
+1 Roseus Glyph | Quest item
+1 Medicine Chest | Quest item
+1 Alira's Amulet | Quest item
+1 Kraityn's Amulet | Quest item
+1 Oak's Amulet | Quest item
+1 -The Apex | Quest item
+1 Maligaro's Spike | Quest item
+1 Golden Hand | Quest item
+1 Tolman's Bracelet | Quest item
+1 Tower Key | Quest item
+1 Sewer Keys | Quest item
+1 Bust -of Hector Titucius | Quest item
+1 Bust -of Gaius Sentari | Quest item
+1 Bust -of Marceus Lioneye | Quest item
+1 Golden Page | Quest item
+1 Decanter Spiritus | Quest item
+1 Chitus' Plum | Quest item
+1 Thaumetic Emblem | Quest item
+1 Deshret's Banner | Quest item
+1 -The Eye -of Fury | Quest item
+1 -The Eye -of Desire | Quest item
+1 Malachai's Lungs | Quest item
+1 Malachai's Heart | Quest item
+1 Malachai's Entrails | Quest item
+1 Miasmeter | Quest item
+1 Eyes -of Zeal | Quest item
+1 Tukohama's Tooth | Quest item
+1 Hinekora's Hair | Quest item
+1 Valako's Jaw | Quest item
+1 Eye -of Conquest | Quest item
+1 Bestel's Manuscript | Quest item
+1 -The Black Flag | Quest item
+1 Maligaro's Map | Quest item
+1 Obsidian Key | Quest item
+1 Kishara's Star | Quest item
+1 Silver Locket | Quest item
+1 Greust's Necklace | Quest item
+1 Black Venom | Quest item
+1 Firefly | Quest item
+1 Sun Orb | Quest item
+1 Moon Orb | Quest item
+1 Ankh -of Eternity | Quest item
+1 Calendar -of Fortune | Quest item
+1 Elixir -of Allure | Quest item
+1 -The Teardrop | Quest item
+1 -The Staff -of Purity | Quest item
+1 Vault Key | Quest item
+1 Key -of Devotion | Quest item
+1 Key -of Strength | Quest item
+1 Horned Skull | Quest item
+1 Clasped Skull | Quest item
+1 Handmouth | Quest item
+1 Claw Bramble | Quest item
+1 Severed Limb | Quest item
+1 Strange Limb | Quest item
+1 Foul Hand | Quest item
+1 -The Head -of Vruun | Quest item
+1 Breachlord Limbs | Quest item
+1 Spiked Limb | Quest item
+1 Karst's Lockpicks | Quest item
+1 Poisoned Lockpick | Quest item
+1 Census Records | Quest item
+1 Tibbs' Wealth | Quest item
+1 Blackguard Personnel Files | Quest item
+1 Enoch's Tags | Quest item
+1 Alchemical Supplies | Quest item
+1 Fumarole Tar | Quest item
+1 Templar Uniforms | Quest item
+1 Merveil's Wedding Dress | Quest item
+1 Tullina's Engagement Ring | Quest item
+1 -The Thought Extractor | Quest item
+1 Viridi's Finger | Quest item
+1 -The Book -of Jamanra | Quest item
+1 Pile -of Inexplicable Junk | Quest item
+1 Baffling Blueprints | Quest item
+1 Solerai's Spear | Quest item
+1 Nashta's War Journal | Quest item
+1 Hapihapi's Charm | Quest item
+1 Slaver's Records | Quest item
+1 -The Blood Idol | Quest item
+1 Admiral Darnaw's Papers | Quest item
+1 Fleet Orders | Quest item
+1 -The Maven's Beacon | Quest item
+1 Flesh Compass | Quest item
+1 Luminous Astrolabe | Quest item
+1 -The Mortinomicon Exitio Immortalis | Quest item
+1 Deadcaller Bellows | Quest item
+1 Sulphur Purifier | Quest item
+1 Spectral Infuser | Quest item
+1 Alchemical Exchange | Quest item
+1 Forbidden Scripture | Quest item
+1 Allflame {sea} | Quest item, Curse of the Allflame
+1 Velka's Allflame {sea} | Quest item, Curse of the Allflame
+1 Trial Run <heist> | Heist contract
+1 Stolen Lockpicks <heist> | Heist contract
+1 Karst's Revenge <heist> | Heist contract
+1 Credit Where Credit's Due <heist> | Heist contract
+1 Finding Opal <heist> | Heist contract
+1 Opal's Jewels <heist> | Heist contract
+1 Enoch's Whereabouts <heist> | Heist contract
+1 Enoch's Remains <heist> | Heist contract
+1 Grocery List <heist> | Heist contract
+1 -The Vinderi Bomb <heist> | Heist contract
+1 -The Nameless Play <heist> | Heist contract
+1 -The Finest Costumes <heist> | Heist contract
+1 -The Wedding Dress <heist> | Heist contract
+1 Disengagement <heist> | Heist contract
+1 Rational Tools <heist> | Heist contract
+1 -A Mundane Sample <heist> | Heist contract
+1 Isla's Prototypes <heist> | Heist contract
+1 Isla's Designs <heist> | Heist contract
+1 -A Matter -of Honour <heist> | Heist contract
+1 Flying False Colours <heist> | Heist contract
+1 Slaver's Revenge <heist> | Heist contract
+1 Follow -the Paper Trail <heist> | Heist contract
+1 -The Admiral's Records <heist> | Heist contract
+1 Findings for Fidium <heist> | Heist contract
+1 Hyrri's Gift <heist> | Heist contract
+1 -The Negotiation <heist> | Heist contract
+1 -The Rescue <heist> | Heist contract
+2 Blank Rune | Quest item
+2 Blank Greater Rune | Quest item
+2 Head -of -the Winter Wolf | Quest item
+2 Candlemass' Essence | Quest item
+2 Vagrant's Brew | Quest item
+2 Runed Girdle | Quest item
+2 Runed Guard | Quest item
+2 Runed Skull Cap | Quest item
+2 Asinia's Memorial Key Piece | Quest item
+2 Draven's Memorial Key Piece | Quest item
+2 Count Lachlann's Ring | Quest item
+2 Ancestral Steel | Quest item
+2 Book -of Specialisation | Quest item
+2 Gembloom Skull | Quest item
+2 Smithing Tools | Quest item
+2 Knight's Sword | Quest item
+2 -The Horn -of -the Vastiri | Quest item
+2 Mastodon Tusks | Quest item
+2 -The Flame Ruby | Quest item
+2 -The Essence -of Water | Quest item
+2 Sigil -of -the Third Pact | Quest item
+2 Maggot Husk | Quest item
+2 Stitched Bladder | Quest item
+2 Gas Filled Bladder | Quest item
+2 Burning Heart | Quest item
+2 Empty Decanter Djinnus | Quest item
+2 Full Decanter Djinnus | Quest item
+2 Venom Draught -of Stone | Quest item
+2 Venom Draught -of -the Veil | Quest item
+2 Venom Draught -of Clarity | Quest item
+2 Venom Draught -of -the Lost | Quest item
+2 Venom Draught -of -the Sky | Quest item
+2 Venom Draught -of -the Marshes | Quest item
+2 Corpse-snake Venom | Quest item
+2 Large Soul Core | Quest item
+2 -The Flame Core | Quest item
+2 Temple Door Idol | Quest item
+2 -The Hammer -of Kamasa | Quest item
+2 Golden Idol | Quest item
+2 Grand Idol | Quest item
+2 Glorious Idol | Quest item
+2 Exquisite Idol | Quest item
+2 Elegant Idol | Quest item
+2 Exceptional Idol | Quest item
+2 Golden Emblem | Quest item
+2 Boat Charter | Quest item
+2 Mist-shrouded Tome | Quest item
+2 Half-Digested Sulphite | Quest item
+2 Sulphite Potion | Quest item
+2 Humming Pearl | Quest item
+2 Severed Talon | Quest item
+2 Plucked Eyeballs | Quest item
+2 Ever-healing Liver | Quest item
+2 -The Siren's Vocal Cords | Quest item
+2 Krutog's Lip Plate | Quest item
+2 -The Siren's Head | Quest item
+2 Verisium Ingots | Quest item
+2 Verisium Spikes | Quest item
+2 Blank Tattoo -of Tawhoa | Quest item
+2 Blank Tattoo -of Tasalio | Quest item
+2 Blank Tattoo -of Ngamahu | Quest item
+2 Dexterity Tattoo -of Tawhoa | Quest item
+2 Intelligence Tattoo -of Tasalio | Quest item
+2 Strength Tattoo -of Ngamahu | Quest item
+2 Lightning Tattoo -of Tawhoa | Quest item
+2 Cold Tattoo -of Tasalio | Quest item
+2 Fire Tattoo -of Ngamahu | Quest item
+2 Tattoo -of Hinekora | Quest item
+2 Kaom's Lesson | Quest item
+2 Rakiata's Lesson | Quest item
+2 Vial -of Sacred Water | Quest item
+2 Yoon's Barya | Quest item
+2 Rangeen's Barya | Quest item
+2 Icy Tusks | Quest item
+2 Red Mushroom | Quest item
+2 Green Mushroom | Quest item
+2 Blue Mushroom | Quest item
+2 Tangled Torso | Quest item
+2 Mossy Arm | Quest item
+2 Frayed Cloth | Quest item
+2 Brittle Arm | Quest item
+2 Ragged Cloth | Quest item
+2 Chimeral Inscribed Ultimatum | Quest item
+2 Warden's Ledger | Quest item
+2 Molten One's Gift | Quest item
+2 Shattered Triskelion | Quest item
+2 Journey -to -the East | Quest item
+2 Depleted Mana Rune | Quest item
+2 Infused Mana Rune | Quest item
+2 Olroth's Boon | Quest item
+2 Vorana's Boon | Quest item
+2 Uhtred's Boon | Quest item
+2 Medved's Boon | Quest item
+2 Reforging Hammer | Quest item
+2 Frost Core | Quest item
+2 Chapel Key | Quest item
+2 Seafarer's Key | Quest item
+2 Bust -of Voll | Quest item
+2 Bust -of Maxarius | Quest item
+2 Bust -of Speratus | Quest item
+2 Bust -of Gallio | Quest item
+2 Outpost Key | Quest item
+2 Treasury Key | Quest item
+2 Sanguar Vault Key | Quest item
+2 Lazarin Vault Key | Quest item
+2 Morukoa Vault Key | Quest item
+2 Rathmire Vault Key | Quest item
+2 Hutch Key | Quest item
+2 Bandit Key | Quest item
+2 Gate Key | Quest item
+2 Reservoir Key | Quest item
+2 Serpent Key | Quest item
+2 Azak Key | Quest item
+2 Ritual Key | Quest item
+2 Cultist's Key | Quest item
+2 Kinfolk Key | Quest item
+2 Karui Key | Quest item
+2 Lost Men Key | Quest item
+2 Crypt Key | Quest item
+2 Estate Key | Quest item
+2 Watchtower Key | Quest item
+2 Temple Key | Quest item
+2 Quarry Key | Quest item
+2 Zarokh's Reliquary Key | Reliquary key
+2 Azmeri Reliquary Key | Reliquary key
+2 Deadly Fate | Trial of Chaos
+2 Test -of Strength Barya {maraketh} | Trial of the Sekhemas
+2 Test -of Will Barya {maraketh} | Trial of the Sekhemas
+2 Test -of Cunning Barya {maraketh} | Trial of the Sekhemas
+2 Test -of Time Barya {maraketh} | Trial of the Sekhemas
+2 Uncut Skill Gem | Uncut gem
+2 Uncut Support Gem | Uncut gem
+2 Uncut Spirit Gem | Uncut gem
 
 # card
 1 Hope
@@ -3936,7 +4581,7 @@ b Gold Amulet
 2 Gold Gloves
 b Gold Ring
 2 Goldcast Cuffs
-2 Golden Blade
+b Golden Blade
 b Golden Bracers
 1 Golden Buckler
 b Golden Caligae
@@ -3952,7 +4597,7 @@ b Golden Obi
 b Golden Plate
 2 Golden Shield
 2 Golden Targe
-2 Golden Visage
+b Golden Visage
 b Golden Wreath
 2 Goldwork Sabatons
 2 Goldworked Tower Shield
@@ -5210,6 +5855,53 @@ b Vaal Greaves
 1 Zealot Helmet
 2 Zenith Vestments
 1 Zodiac Leather
+1 Small Life Flask <flask>
+b Medium Life Flask <flask>
+1 Large Life Flask <flask>
+b Greater Life Flask <flask>
+b Grand Life Flask <flask>
+b Giant Life Flask <flask>
+b Colossal Life Flask <flask>
+1 Sacred Life Flask <flask>
+1 Hallowed Life Flask <flask>
+1 Sanctified Life Flask <flask>
+1 Divine Life Flask <flask>
+1 Eternal Life Flask <flask>
+1 Small Mana Flask <flask>
+b Medium Mana Flask <flask>
+1 Large Mana Flask <flask>
+b Greater Mana Flask <flask>
+b Grand Mana Flask <flask>
+b Giant Mana Flask <flask>
+b Colossal Mana Flask <flask>
+1 Sacred Mana Flask <flask>
+1 Hallowed Mana Flask <flask>
+1 Sanctified Mana Flask <flask>
+1 Divine Mana Flask <flask>
+1 Eternal Mana Flask <flask>
+1 Small Hybrid Flask <flask>
+1 Medium Hybrid Flask <flask>
+1 Large Hybrid Flask <flask>
+1 Colossal Hybrid Flask <flask>
+1 Sacred Hybrid Flask <flask>
+1 Hallowed Hybrid Flask <flask>
+1 Two-Toned Boots
+1 Censer Relic | Sanctum
+1 Processional Relic | Sanctum
+1 Candlestick Relic | Sanctum
+1 Urn Relic | Sanctum
+1 Coffer Relic | Sanctum
+1 Tome Relic | Sanctum
+1 Papyrus Relic | Sanctum
+2 Lesser Life Flask <flask>
+2 Gargantuan Life Flask <flask>
+2 Transcendent Life Flask <flask>
+2 Ultimate Life Flask <flask>
+2 Lesser Mana Flask <flask>
+2 Gargantuan Mana Flask <flask>
+2 Transcendent Mana Flask <flask>
+2 Ultimate Mana Flask <flask>
+2 Anemic Flask <flask>
 
 # socket
 1 Ancestral Tattoo of Bloodlines
@@ -5605,6 +6297,10 @@ b Vaal Greaves
 2 Zalatl's Soul Core of Insulation
 2 Bat Idol
 2 Idol of Estazunti
+2 Greater Rune -of Leadership {kalguur}
+2 Greater Rune -of Tithing {kalguur}
+2 Greater Rune -of Alacrity {kalguur}
+2 Greater Rune -of Nobility {kalguur}
 
 # monster
 1 Earthshaker | Hireable mercenary
@@ -5787,6 +6483,158 @@ b Vaal Greaves
 1 Redblade Flamelord | Warbands
 1 Redblade Skullbreaker | Warbands
 1 Redblade Warmonger | Warbands
+1 Temple Justicar
+1 Depraved Justicar
+1 Corrupted Extractor
+1 Captive Agent
+1 Bleached Coconut Crab
+1 Graceful Kelp Crab
+1 Bleached Kelp Crab
+1 Nimble Spray Crab
+1 Bleached Spray Crab
+1 Bleached Spider Crab
+1 Grizzled Bear
+1 Carrion Raider
+1 Scum Crawler
+1 Rabid Minion
+1 Spectral Soldier
+1 Ethereal Soldier
+1 Spectral Warrior
+1 Kitava Zealot
+1 Maddened Fanatic
+1 Feast Attendant
+1 Azurite Ant
+1 Stoneskin Warrior
+1 Broodspawn Parasite
+1 Plated Parasite
+1 Primordial Creation
+1 Protoguard
+1 Hill Shard
+1 Hill Fragment
+1 Hill Remnant
+1 Arctic Wolf
+1 Adolescent Wolf
+1 Snow Cub
+1 Black Scorpion
+1 Sulphuric Scorpion
+1 Sand Scorpion
+1 Rattling Recruit
+1 Charred Skeleton
+1 Cinder Claimant
+1 Burnt Claimant
+1 Frost Claimant
+1 Rime Claimant
+1 Thundrous Claimant
+1 Storm Claimant
+1 Maze Crusher
+1 Bone Archer
+1 Brittle Cleric
+1 Vault Guardian
+1 Brittle Gladiator
+1 Restless Skeletal Colossal
+1 Awoken Giant
+1 Frost Guardian
+1 Frost Champion
+1 Frost Relicguard
+1 Flame Guardian
+1 Flame Champion
+1 Flame Relicguard
+1 Pirate Lord's Crewman
+1 Bone Warden
+1 Sparking Bones
+1 Thunder Guardian
+1 Thunder Relicguard
+1 Shavronne's Admirer
+1 Cinder Bones
+1 Icy Bones
+1 Crackling Bones
+1 Restless Labourer
+1 Scorched Guard
+1 Bleak Aspirant
+1 Crackling Acolyte
+1 Corrupted Elite
+1 Primeval Watcher
+1 Desecrated Thrall
+1 Molten Skeleton
+1 Unearthly Skeleton
+1 Plagued Arachnid
+1 Arakaali's Acolyte
+1 Hybrid Arachnid
+1 Plated Arachnid
+1 Fencer Statue
+1 Brittle Fencer
+1 Brittle Maul Statue
+1 Figment -of Swords
+1 Aurate Warrior
+1 Auric Colossus
+1 Martial Statue
+1 Majestic Statue
+1 Auric Lion
+1 Frightened Citizen
+1 Depraved Enforcer
+1 Orphaned Zealot
+1 Karui Rebel
+1 Indoctrinated Slave
+1 Deformed Slave
+1 Doedre's Suffering
+1 Wild Rhex
+1 Maternal Rhex
+1 Adolescent Rhex
+1 Escaped Rhex
+1 Rhexback Spearman
+1 Night Horror
+1 Student -of Pain
+1 Dune Warrior
+1 Vaal Wardog
+1 Mountain Lynx
+1 Sulphurspawn
+1 Harbinger's Panthera
+1 Hungry Corpse
+1 Alira's Dearest
+1 Unstable Aberration
+1 Darktongue Thrall
+1 Darktongue Servant
+1 Darktongue Slave
+1 Wrapped Nobleman
+1 Dessicated Maraketh
+1 Chaos Golem <minion> | Minion
+1 Flame Golem <minion> | Minion
+1 Ice Golem <minion> | Minion
+1 Lightning Golem <minion> | Minion
+1 Stone Golem <minion> | Minion
+1 Essence Spirit <minion> | Minion
+1 Spectral Wolf Companion <minion> | Minion
+1 Spectral Tiger Companion <minion> | Minion
+1 Summoned Skeleton <minion> | Minion
+1 Summoned Skeleton Caster <minion> | Minion
+1 Summoned Skeleton Soldier <minion> | Minion
+1 Summoned Skeleton Archer <minion> | Minion
+1 Spider Minion <minion> | Minion
+1 Animated Guardian <minion> | Minion
+1 Grave Spirit <minion> | Minion
+1 Summoned Phantasm <minion> | Minion
+1 Agony Crawler <minion> | Minion
+1 Sentinel -of Purity <minion> | Minion
+1 Holy Relic <minion> | Minion
+1 Sentinel -of Dominance <minion> | Minion
+1 Ascended Sentinel -of Dominance <minion> | Minion
+1 Sentinel -of Absolution <minion> | Minion
+1 Ascended Sentinel -of Absolution <minion> | Minion
+1 Summoned Rhoa <minion> | Minion
+1 Summoned Cobra <minion> | Minion
+1 Summoned Ursa <minion> | Minion
+1 Carrion Golem <minion> | Minion
+1 Chilling Skitterbot <minion> | Minion
+1 Shocking Skitterbot <minion> | Minion
+1 Scorching Skitterbot <minion> | Minion
+1 Bone Feeder <minion> | Minion
+1 Summoned Arbalist <minion> | Minion
+1 Sentinel -of Radiance <minion> | Minion
+1 Fire Relic <minion> | Minion
+1 Cold Relic <minion> | Minion
+1 Lightning Relic <minion> | Minion
+1 Shackled Phantasm <minion> | Minion
+1 Holy Armament <minion> | Minion
 
 # place
 1 Riben Fell {sea}
@@ -5923,6 +6771,10 @@ b @Kalguur {kalguur,sea} | Home of the Kalguurans
 2 Corrupted Nexus
 2 Phaaryl Megaliths
 1 The Lake of @Kalandra
+1 Darbel's Promise
+2 Colony
+2 Crossing
+2 Fetid
 
 # prefix
 1 ^Alva's
@@ -5955,6 +6807,7 @@ b ^Tul's {cold,physical} <charge> | Cold Damage, Cold Damage Spells Power Charge
 2 ^Vorana's {holy,physical} <warcry,rage> | Maximum Rage, Damage Warcries, total Power counted Warcries
 1 ^Vorici's <leech> | total Recovery second Life Leech
 1 ^Xoph's {fire,physical} | Fire Damage, Armour Overcapped Fire Resistance, Cover Enemies in Ash when they Hit
+2 ^Deepening
 
 # suffix
 1 of Betrayal
@@ -5977,6 +6830,10 @@ b of the Elder {blood,chaos,cold,fire,lightning,madness,minion,physical,poison,s
 1 of Tul {cold,physical} <charge,freeze,mana> | Power Charge Killing Frozen Enemy, Blind Chilled Enemies Hit, Chill Enemy second when Hit reducing
 1 of Ultimatum
 b of Xoph {fire} <ignite,crit> | Life each Ignited Enemy hit Attacks, Fire Spell Critical Hit
+1 -of -the Brine King | Beastcraft
+1 -of Lunaris | Beastcraft
+1 -of Solaris | Beastcraft
+1 -of Arakaali | Beastcraft
 
 # mtx
 

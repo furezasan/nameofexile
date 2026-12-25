@@ -70,7 +70,7 @@ function keep(kind, name) {
     return /^[A-Za-z][A-Za-z' ]+$/.test(name) && n >= 3 && n <= 23;
   }
   if (!SAFE.test(name)) return false;
-  if ((kind === "skill" || kind === "support") && /^(Vaal|Awakened) /.test(name)) return false;
+  if (kind === "skill" && name === "Vaal Split Arrow") return false;      // never in the game
   if (kind === "keystone" && /Womb$/.test(name) || kind === "keystone" && /^[A-Z ]+$/.test(name)) return false;
   if (kind === "place" && (/(Showcase|Test|Hideout|Debug)/i.test(name) || NO_PLACE.test(name))) return false;
   return true;

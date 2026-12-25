@@ -1586,6 +1586,39 @@ b @Wraeclast
 2 Grim Portents | Act 1 quest
 2 Grave Tidings | Act 1 quest
 2 Blood in the Water | Act 4 quest
+1 Shattered Past | Synthesis quest
+1 Into -The Nexus | Synthesis quest
+1 Figments Reforged | Synthesis quest
+1 Paying Tribute | Ritual quest
+1 Thirst -for Blood | Scourge quest
+1 Dying -for -a Fight | Ancestor quest
+1 -The Trarthan Code | Mercenaries of Trarthus quest
+1 Maiden Voyage | Curse of the Allflame quest
+1 @Einhar's Hunt | Bestiary quest
+1 @Einhar's Menagerie | Bestiary quest
+1 Strange Growths | Blight quest
+1 @Niko's Fuel | Delve quest
+1 @Niko's Mine | Delve quest
+1 @Niko's Explosives | Delve quest
+1 -The Lost Expedition | Expedition quest
+1 Explosive Archaeology | Expedition quest
+1 -No Time -like -the Present | Incursion quest
+1 -In Search -of -the Sanctum | Sanctum quest
+1 Sanctum Temptations | Sanctum quest
+1 Aiding -an Archivist | Sanctum quest
+1 Pound -of Flesh | Metamorph quest
+1 -A Choice -of Futures | Ultimatum quest
+1 Exploring Kingsmarch | Settlers of Kalguur quest
+1 Kingsmarch Prospecting | Settlers of Kalguur quest
+1 -A Glimpse Beyond | Side quest
+1 Safe -and Sound | Hideout quest
+1 Unearthing -the Past | Side quest
+1 Twisted Dreams | Side quest
+1 Into -the Breach | Side quest
+1 Altered Flesh | Side quest
+2 -The Trials -of Chaos | Act 3 quest
+2 -The Trial -of Time | Act 2 quest
+2 -Follow Tavakai | Act 4 quest
 
 # mechanic
 b Loot Filter | Player term
@@ -2983,7 +3016,7 @@ window.NOE_ATLAS_TIES2 = "abyss:Abyss,Rise of the Abyssal:Kulemak Kurgal,_the_Bl
 /* Who somebody is in the game's files, and what the lines said under that name belong to */
 window.NOE_VOICES = "The Raven,Strange Voice=Tangmazu, the Raven Trickster|Delirium|Delirium Fog|Simulacrum|Mirror of Delirium|Delirium Tablet|Delirium Orb|Simulacrum Splinter|Simulacrum of Delusion|Halls of Delirium|Tangmazu's Thurible";
 /* Other names somebody goes by, for the search box */
-window.NOE_ALIASES = "Red=crimson|scarlet|vermilion;Green=emerald|viridian;Blue=azure|cobalt;Orange=copper|tangerine;Yellow=lemon;Pink=magenta|rose|coral;Purple=violet|indigo|lilac|lavender;Black=ebony;White=ivory|alabaster;Grey=gray|ash grey;Brown=umber;Teal=cyan|turquoise|aquamarine;Golden=gold colour;Jade=greenstone|encased in jade;Packleader=pack;Targe=targes;Checkpoint=checkpoints;Whirlwind=whirlwinds;Enraged=periodically enrages|enrage|enrages;Stun=light stun;Tank=invincible|unkillable;Experience=level 100|max level;Meta=off meta|off-meta;Reservation=mana reservation;Tangmazu, the Raven Trickster=the raven|raven|the raven trickster|raven trickster|the trickster|trickster|strange voice|the strange voice|delirium boss;Frenzy=frenzy charge|frenzy charges;Endurance=endurance charge|endurance charges;Crit=crit chance|crit multi|crit multiplier|critical strike chance|critical strike multiplier|critical damage bonus;Spell Suppression=suppression|suppress|suppressed;Block=spell block|chance to block;Life Leech=leech;Regeneration=regen|life regen;Area of Effect=aoe|area damage;Resistance=resists|max res|elemental resistance;Fire Resistance=fire res;Cold Resistance=cold res;Lightning Resistance=lightning res;Chaos Resistance=chaos res;Explosion=explode|explodes|corpse explosion;Ailment=ailments|ailment threshold;Socket=white socket|white sockets;Six Link=6 link|6l|five link|5 link;Gem=support gem|skill gem|meta gem|spirit gem|gemcutting|awakened gem;Hideout=alpine hideout|arboreal hideout|backstreet hideout|baleful hideout|brutal hideout|coastal hideout|coral hideout|desert hideout|divided hideout|enlightened hideout|excavated hideout|glacial hideout|haunted hideout|immaculate hideout|lush hideout|luxurious hideout|nocturnal hideout|overgrown hideout|primeval hideout|sanguine hideout|skeletal hideout|stately hideout|sunken hideout|syndicate hideout|undercity hideout|unearthed hideout|canal hideout|farmlands hideout|felled hideout|limestone hideout|prison hideout|shoreline hideout|shrine hideout;Pinnacle=pinnacle boss|uber boss|uber bosses|deadly map boss;Vendor=vendor recipe|sold to vendor;Clear Speed=screen clear;Helmet=helm;Gloves=gauntlets;Body Armour=chest|chestplate;Travel Skill=movement skill|movement skills;Jewel=abyss jewel|abyssal jewel;Autobomber=auto bomber;One Shot=oneshot|one-shot;Kiting=kite|kited;Corruption=double corrupt|corrupted;Orb of Chance=chance orb;Orb of Annulment=annul;Shapeshift=shapeshifting;Archon=ice archon|flame archon|lightning archon|elemental archon;Fire=fire damage;Cold=cold damage;Lightning=lightning damage;Chaos=chaos damage;Physical=physical damage;Immobilise=immobilised;Armour Break=break armour;Critical Weakness=crit weakness;Expedition Logbook=logbook;Totem=totems;Taunt=taunted|aggro;Volatile=volatiles;Channelling=channel|channeling;Overcapped=overcap;Lineage Support=lineage gem;Shotgunning=shotgun;Cooldown=cooldown recovery";
+window.NOE_ALIASES = "Brine King=soul of the brine king;Arakaali=soul of arakaali;Solaris=soul of solaris;Lunaris=soul of lunaris;Abberath=soul of abberath;Gruthkul=soul of gruthkul;Yugul=soul of yugul;Shakari=soul of shakari;Tukohama=soul of tukohama;Ralakesh=soul of ralakesh;Garukhan=soul of garukhan;Ryslatha=soul of ryslatha;Risu=risu, faridun defector;Zolin=zolin, blood priest;Zelina=zelina, blood priestess;Lythara=lythara, the wayward spear;Rafe=rafe, the pleasant|rafe, the madman;Red=crimson|scarlet|vermilion;Green=emerald|viridian;Blue=azure|cobalt;Orange=copper|tangerine;Yellow=lemon;Pink=magenta|rose|coral;Purple=violet|indigo|lilac|lavender;Black=ebony;White=ivory|alabaster;Grey=gray|ash grey;Brown=umber;Teal=cyan|turquoise|aquamarine;Golden=gold colour;Jade=greenstone|encased in jade;Packleader=pack;Targe=targes;Checkpoint=checkpoints;Whirlwind=whirlwinds;Enraged=periodically enrages|enrage|enrages;Stun=light stun;Tank=invincible|unkillable;Experience=level 100|max level;Meta=off meta|off-meta;Reservation=mana reservation;Tangmazu, the Raven Trickster=the raven|raven|the raven trickster|raven trickster|the trickster|trickster|strange voice|the strange voice|delirium boss;Frenzy=frenzy charge|frenzy charges;Endurance=endurance charge|endurance charges;Crit=crit chance|crit multi|crit multiplier|critical strike chance|critical strike multiplier|critical damage bonus;Spell Suppression=suppression|suppress|suppressed;Block=spell block|chance to block;Life Leech=leech;Regeneration=regen|life regen;Area of Effect=aoe|area damage;Resistance=resists|max res|elemental resistance;Fire Resistance=fire res;Cold Resistance=cold res;Lightning Resistance=lightning res;Chaos Resistance=chaos res;Explosion=explode|explodes|corpse explosion;Ailment=ailments|ailment threshold;Socket=white socket|white sockets;Six Link=6 link|6l|five link|5 link;Gem=support gem|skill gem|meta gem|spirit gem|gemcutting|awakened gem;Hideout=alpine hideout|arboreal hideout|backstreet hideout|baleful hideout|brutal hideout|coastal hideout|coral hideout|desert hideout|divided hideout|enlightened hideout|excavated hideout|glacial hideout|haunted hideout|immaculate hideout|lush hideout|luxurious hideout|nocturnal hideout|overgrown hideout|primeval hideout|sanguine hideout|skeletal hideout|stately hideout|sunken hideout|syndicate hideout|undercity hideout|unearthed hideout|canal hideout|farmlands hideout|felled hideout|limestone hideout|prison hideout|shoreline hideout|shrine hideout;Pinnacle=pinnacle boss|uber boss|uber bosses|deadly map boss;Vendor=vendor recipe|sold to vendor;Clear Speed=screen clear;Helmet=helm;Gloves=gauntlets;Body Armour=chest|chestplate;Travel Skill=movement skill|movement skills;Jewel=abyss jewel|abyssal jewel;Autobomber=auto bomber;One Shot=oneshot|one-shot;Kiting=kite|kited;Corruption=double corrupt|corrupted;Orb of Chance=chance orb;Orb of Annulment=annul;Shapeshift=shapeshifting;Archon=ice archon|flame archon|lightning archon|elemental archon;Fire=fire damage;Cold=cold damage;Lightning=lightning damage;Chaos=chaos damage;Physical=physical damage;Immobilise=immobilised;Armour Break=break armour;Critical Weakness=crit weakness;Expedition Logbook=logbook;Totem=totems;Taunt=taunted|aggro;Volatile=volatiles;Channelling=channel|channeling;Overcapped=overcap;Lineage Support=lineage gem;Shotgunning=shotgun;Cooldown=cooldown recovery";
 /* What he taunts you about, by the word it is said with: his lines and those of your own class */
 window.NOE_TAUNTS = "Mana=mana|you're drained;Flask=flask;Fear=fear;Madness=mad|madness|insan(?:e|ity)|sanity|out of your mind|paranoia;Luck=luck|lucky|fortune;Greed=greed|pockets|crave|valuable|treasure|trinket;Illusion=illusion|not real|cannot be real;Dream=dream;Despair=despair";
 /* Taunts about one thing, taken further: {a} is the pick, {x} something else he says you run out of */

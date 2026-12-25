@@ -37,6 +37,7 @@ const TESTS = {
   triples: [1, t => /^ok /.test(t)],
   sounds: [1, t => /^ok /.test(t)],
   bodies: [1, t => /^ok /.test(t)],
+  complete: [1, t => /^ok /.test(t)],
   ties: [1, t => /^ok /.test(t)],
   picked: [1, t => /^ok /.test(t)],
   mechs: [1, t => /^ok /.test(t)],

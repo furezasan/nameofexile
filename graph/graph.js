@@ -387,6 +387,8 @@
   /* ---------- search ---------- */
   function find(q) {
     q = q.toLowerCase().trim(); if (!q) return [];
+    const tier = /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q); if (tier && !N.some(n => n.name.toLowerCase().includes(q))) q = tier[1];      // "Lesser Storm Rune": listed once, as Storm Rune
+    if (/ (support|map)$/.test(q) && !N.some(n => n.name.toLowerCase().includes(q))) q = q.replace(/ \w+$/, "");      // "Dunes Map", as the game writes it
     return N.map(n => { const t = (n.name + (n.also ? " / " + n.also : "")).toLowerCase(), i = t.indexOf(q); return [n, i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
       .filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 7).map(x => x[0]);
   }

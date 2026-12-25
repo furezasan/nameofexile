@@ -39,7 +39,7 @@ for (const [keep, short] of [["Alira Darktongue", "Alira"], ["Hector Titucius", 
 // Known by a second name, which finds them too
 const TRICKSTER = ["Tekaru", "The Strange Voice", "The Raven"];      // to the Karui, in the first game, in the second
 byKey.get("boss|Tangmazu, the Raven Trickster").also = ["The Raven Trickster", ...TRICKSTER].join(" / ");
-for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
+for (const [keep, other] of [["Alva", "Alva Valai"], ["Jun", "Jun Ortoi"], ["Einhar, Exilehunter", "Einhar Frey"], ["Kirac", "Commander Kirac"], ["Risu", "Risu, Faridun Defector"], ["Zolin", "Zolin, Blood Priest"], ["Zelina", "Zelina, Blood Priestess"]]) { const n = byKey.get("boss|" + keep); if (!n) throw new Error("no " + keep); n.also = other; byKey.delete("boss|" + other); }
 const PEOPLES = /^(Black Scythe Mercenaries|Order of the Chalice|Druids of the Broken Circle|Knights of the Sun|Maraketh|Azmeri|Citizen Vanguard|Immortal Syndicate|Faridun|Brotherhood of Silence|The Covenites|House (Keita|Cyaxan|Azadi|Bardiya))$/;
 for (const n of byKey.values()) if (PEOPLES.test(n.name)) { n.was = n.cat; n.cat = "faction"; }
 // Peoples the generator knows only by where they live: the Ardura have their caravan, the Azak their bog
@@ -50,7 +50,7 @@ for (const n of nodes) { call(n.name, n); if (n.short) call(n.short, n); }
 const best = l => l.slice().sort((a, b) => KEEP.indexOf(a.cat) - KEEP.indexOf(b.cat))[0] || null;
 const exact = (name, cats) => best((named.get(name.toLowerCase()) || []).filter(n => !cats || cats.includes(n.cat)));
 const people = nodes.filter(n => isPerson(n) || n.cat === "place");
-const FULL = { Aldur: "King Aldur", Silas: "Lord Silas", "Benevolent Dreamer": "The Benevolent Dreamer", AlHezmin: "Al-Hezmin", CleansingFire: "The Cleansing Fire", Exarch: "The Searing Exarch", Eater: "The Eater of Worlds", BrineKing: "Tsoagoth, The Brine King", Chaos: "Chaos", HoodedOne: "The Hooded One", Knights: "Knights of the Sun", Circle: "Druids of the Broken Circle", Scythe: "Black Scythe Mercenaries", Chalice: "Order of the Chalice", Syndicate: "Immortal Syndicate", Vanguard: "Citizen Vanguard", Labyrinth: "The Lord's Labyrinth", Thane: "Jorgin", Sovereign: "The Sovereign", Dreamer: "The Benevolent Dreamer", Tangle: "The Tangle", Decay: "The Decay", Titucius: "Hector Titucius", Sentari: "Gaius Sentari", Veruso: "Tarcus Veruso", Covenites: "The Covenites", Brotherhood: "Brotherhood of Silence" };
+const FULL = { Geonor: "Count Geonor", Aldur: "King Aldur", Silas: "Lord Silas", "Benevolent Dreamer": "The Benevolent Dreamer", AlHezmin: "Al-Hezmin", CleansingFire: "The Cleansing Fire", Exarch: "The Searing Exarch", Eater: "The Eater of Worlds", BrineKing: "Tsoagoth, The Brine King", Chaos: "Chaos", HoodedOne: "The Hooded One", Knights: "Knights of the Sun", Circle: "Druids of the Broken Circle", Scythe: "Black Scythe Mercenaries", Chalice: "Order of the Chalice", Syndicate: "Immortal Syndicate", Vanguard: "Citizen Vanguard", Labyrinth: "The Lord's Labyrinth", Thane: "Jorgin", Sovereign: "The Sovereign", Dreamer: "The Benevolent Dreamer", Tangle: "The Tangle", Decay: "The Decay", Titucius: "Hector Titucius", Sentari: "Gaius Sentari", Veruso: "Tarcus Veruso", Covenites: "The Covenites", Brotherhood: "Brotherhood of Silence" };
 const who = w0 => { const w = FULL[w0] || w0;
   return exact(w, ["faction", "god", "boss", "place", "league"]) || exact("The " + w, ["boss", "god", "place"]) || exact(w) || (w === w0 ? best(people.filter(n => n.name.replace(/^The /, "").split(/[ ,]/)[0] === w)) || best(people.filter(n => new RegExp("\\b" + w + "\\b").test(n.name))) : null); };
 const missing = [];
@@ -218,7 +218,7 @@ for (const g of ["1", "2"]) {
 }
 for (const row of readFileSync(new URL("league-things.tsv", import.meta.url), "utf8").split(/\r?\n/)) {
   if (!row || row[0] === "#") continue;
-  const [name, g, listed, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster", "beast", "class"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place", "base", "viscera", "skill"], to = exact(name, ["league"]);
+  const [name, g, listed, ab, ba] = row.split("\t"), FOLK_CATS = ["god", "boss", "faction", "monster", "beast", "class"], THING_CATS = ["unique", "mechitem", "currency", "socket", "mechanic", "place", "base", "viscera", "skill", "quest"], to = exact(name, ["league"]);
   if (!to) throw new Error("no league " + name);
   for (const w0 of listed.split("; ")) {
     // Of this league's own game first: PoE2 has a rune called Amanamu's Gaze and PoE1 a unique. "mechanic:" says which of two is meant
@@ -237,7 +237,7 @@ for (const row of readFileSync(new URL("league-things.tsv", import.meta.url), "u
 const BASE = 17, baseless = [];
 const plainer = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), made = (u, on, g) => {
   const name = plainer(on).replace(/ \(Tier \d+\)$/, ""); let b = exact(name, ["base"]);
-  if (!b) { const e = entries.find(e => e.cat === "base" && e.name === name); nodes.push(b = { name, cat: "base", game: g, own: !e }); call(name, b); if (!e) baseless.push(name); } else if (b.game !== g) b.game = "b";
+  if (!b) { const e = entries.find(e => e.cat === "base" && e.name === name); nodes.push(b = { name, cat: "base", game: e && (e.game === "b" || e.game === g) ? e.game : e ? "b" : g, own: !e }); call(name, b); if (!e) baseless.push(name); } else if (b.game !== g) b.game = "b";
   link(u, b, BASE, "has the base type", "is the base type of", g);
 };
 for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for (const u of row.slice(i + 1).split(",")) made(exact(u.replace(/\u00b8/g, ","), ["unique"]), row.slice(2, i), row[0]); }
@@ -314,7 +314,7 @@ const USED = 19, PASSIVE = 21, RECIPE = 22, BLOOD_TIE = 23;
 // Things with someone's name in theirs: Kulemak's Invitation, Grip of Kulemak
 const NAMED = 18;
 {
-  const WORD = /^(The )?(Rose|Dawn|Dusk|Decay|Blacksmith|Tyrant|Goddess|Silk|Chaos|Beast|Prisoner|Weaver|Matriarch|Mastermind|Gorgon|Faun|Asphyxia|Harbinger|Tangle)$/;      // more often the word than the one who goes by it
+  const WORD = /^(The )?(Rose|Dawn|Dusk|Decay|Blacksmith|Tyrant|Goddess|Silk|Chaos|Beast|Prisoner|Weaver|Matriarch|Mastermind|Gorgon|Faun|Asphyxia|Harbinger|Tangle|Molten One)$/;      // more often the word than the one who goes by it
   const byName = new Map(); for (const n of nodes) if (isPerson(n)) for (const k of [n.name.split(", ")[0], n.short]) if (k && k.length > 2 && !WORD.test(k)) { byName.set(k, who(k) || n); byName.set(k.replace(/^The /, ""), who(k) || n); }
   const near = new Set(links.map(l => [nodes.indexOf(l.a), nodes.indexOf(l.b)].sort((x, y) => x - y).join()));
   for (const e of entries.filter(e => ["unique", "support", "currency", "mechitem", "skill", "notable", "keystone", "monster", "base", "place", "mechanic"].includes(e.cat))) {
@@ -326,6 +326,32 @@ const NAMED = 18;
   }
 }
 
+// What a thing turns into, comes in two forms of, or gives: cards and their prizes, shards and their orbs, a gem and its Vaal or Awakened one, a unique and the skill or keystone on it
+{
+  const add = (name, cats, g) => { const n = exact(name, cats); if (n) return n; const e = cats.map(c => entries.find(e => e.name === name && e.cat === c && (e.game === "b" || e.game === g))).find(Boolean); if (!e) return null; const m = { name, cat: e.cat, game: e.game }; nodes.push(m); call(name, m); return m; };
+  const plainName = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), PRIZES = ["unique", "currency", "mechitem", "socket", "base", "skill", "support"];
+  for (const [card, [, prize]] of JSON.parse(readFileSync(new URL("raw/poedb1-cards.json", import.meta.url), "utf8"))) {
+    const w = plainName(prize).replace(/^\d+x /, ""), to = add(w, PRIZES, "1") || add(w.replace(/^(?:Six-Link|Level \d+) /, ""), PRIZES, "1"), from = to && add(plainName(card), ["card"], "1");
+    if (from && to) link(from, to, 4, "turns into", "can be won with", "1");
+  }
+  for (const e of entries) if (e.cat === "skill" || e.cat === "support") { const m = /^(Vaal|Awakened) (.+)$/.exec(e.name), a = m && add(m[2], [e.cat], e.game), b = a && add(e.name, [e.cat], e.game); if (b) link(b, a, USED, "is the " + m[1] + " form of", "has the " + m[1] + " form", e.game); }
+  for (const e of entries) if (e.cat === "currency" && / Shard$/.test(e.name)) { const w = e.name.replace(/ Shard$/, ""), to = ["Orb of " + w, w + " Orb", "Orb of " + w + "s", w + " of Kalandra"].map(n => add(n, ["currency"], e.game)).find(Boolean); if (to) link(add(e.name, ["currency"], e.game), to, USED, "combines into", "is made from", e.game); }
+  for (const w of ["Xoph", "Tul", "Esh", "Uul-Netol", "Chayula"]) link(add("Splinter of " + w, ["currency"], "1"), add(w + "'s Breachstone", ["mechitem"], "1"), USED, "combines into", "is made from", "1");
+  // By what each voidstone says it does, and who hands out the invitations
+  for (const [thing, how, back, ...l] of [["Ceremonial Voidstone", "is linked to", "is linked to", "The Maven"], ["Decayed Voidstone", "is linked to", "is linked to", "The Shaper", "The Elder"], ["Eldritch Voidstone", "is linked to", "is linked to", "The Searing Exarch", "The Eater of Worlds"], ...["Formed", "Twisted", "Forgotten", "Hidden", "Feared", "Elderslayers", "Remembered"].map(w => ["The " + w, "is an invitation from", "sends the invitation", "The Maven"])]) for (const w of l) { const who = exact(w, ["boss", "god"]), a = add(thing, ["mechitem"], "1"); if (!who || !a) throw new Error("no " + thing + " / " + w); link(a, who, USED, how, back, "1"); }
+  // Path of Building's uniques: only what is on them now, not in an older version
+  const { readdirSync } = await import("node:fs"), dir = new URL("raw/effects/", import.meta.url), n = { grants: 0, keystones: 0 };
+  for (const f of readdirSync(dir)) { const g = (/^pob([12])-uniques-/.exec(f) || [])[1]; if (g) for (const [, block] of readFileSync(new URL(f, dir), "utf8").replace(/\r/g, "").matchAll(/\[\[\n([\s\S]*?)\]\]/g)) {
+    const rows = block.split("\n").map(l => l.trim()).filter(Boolean), last = rows.filter(l => /^Variant:/.test(l)).length, u = exact(plainName(rows[0]), ["unique"]); if (!u) continue;
+    for (const row of rows.slice(2)) {
+      const v = (/\{variant:([\d,]+)\}/.exec(row) || [])[1]; if (v && !v.split(",").includes(String(last))) continue;
+      const s = row.replace(/\{[^}]*\}/g, "").trim(), skill = (/^Grants (?:Skill: )?Level (?:\(\d+-\d+\)|\d+) (.+?)(?: Skill)?$/.exec(s) || [])[1], to = skill ? add(skill, ["skill"], g) : /^[A-Z][A-Za-z' ]+$/.test(s) ? add(s, ["keystone"], g) : null;
+      if (to) { link(u, to, USED, skill ? "grants" : "has", skill ? "is granted by" : "is on", g); n[skill ? "grants" : "keystones"]++; }
+    }
+  } }
+  console.log(n);
+}
+
 // The Blight: what has it in its name, and the items whose text speaks of it. Blightwell, Duskblight and the spell are older and something else
 {
   const blight = exact("The Blight", ["boss"]);
@@ -334,8 +360,8 @@ const NAMED = 18;
 }
 // What a league brought besides its uniques: Blight's oils and scarabs, Breach's splinters
 const EMOTION = /^(Ancient )?((Diluted |Concentrated |Potent )?Liquid (?!Verisium)[A-Z][a-z]+)$/;
-for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat)) for (const g of ["1", "2"]) if (e.game === g || e.game === "b") {
-  const l = / Delirium Orb$/.test(e.name) || g === "2" && EMOTION.test(e.name) || /^(Simulacrum( Splinter)?|Simulacrum of Delusion|Mirror of Delirium)$/.test(e.name) ? exact("Delirium", ["league"]) : nodes.find(n => n.cat === "league" && (n.game === g || n.game === "b") && !/^(Domination|Beyond|Torment|Anarchy|Onslaught|Invasion|Mirage|Tempest|Descent|Rampage)$/.test(n.name) && (e.name.startsWith(n.name + " ") || e.name.startsWith("Blighted ") && n.name === "Blight")) || (g === "1" && /^\w+ Oil$|^Oil Extractor$/.test(e.name) ? exact("Blight", ["league"]) : g === "1" && /\bEssence of /.test(e.name) ? exact("Essence", ["league"]) : null); if (!l) continue;
+for (const e of entries) if (["mechitem", "currency", "mechanic"].includes(e.cat) && e.name !== "Ritual Key") for (const g of ["1", "2"]) if (e.game === g || e.game === "b") {
+  const l = / Delirium Orb$/.test(e.name) || g === "2" && EMOTION.test(e.name) || /^(Simulacrum( Splinter)?|Simulacrum of Delusion|Mirror of Delirium)$/.test(e.name) ? exact("Delirium", ["league"]) : nodes.find(n => n.cat === "league" && (n.game === g || n.game === "b") && !/^(Domination|Beyond|Torment|Anarchy|Onslaught|Invasion|Mirage|Tempest|Descent|Rampage|Standard|Hardcore|Ruthless)$/.test(n.name) && (e.name.startsWith(n.name + " ") || e.name.startsWith("Blighted ") && n.name === "Blight")) || (g === "1" && /^\w+ Oil$|^Oil Extractor$/.test(e.name) ? exact("Blight", ["league"]) : g === "1" && /\bEssence of /.test(e.name) ? exact("Essence", ["league"]) : null); if (!l) continue;
   let n = exact(e.name, [e.cat]); if (!n) { if (exact(e.name)) continue; nodes.push(n = { name: e.name, cat: e.cat, game: e.game }); call(n.name, n); }
   link(n, l, IN, /Emotions$/.test(e.name) ? "come from" : "comes from", "is where you find", g); if (process.argv.includes("--from")) console.log("from", e.cat, g, "|", e.name, "->", l.name);
 }
@@ -387,7 +413,7 @@ const KNOWN = 20;
   let more = 0;
   for (const e of entries) if (!e.hidden && ["mechanic", "mechitem", "monster", "viscera", "currency", "place"].includes(e.cat)) for (const g of e.game === "b" ? ["1", "2"] : [e.game]) for (const h of heaps(e.id, g)) {
     const w = WAYS[h.kind], how = !w ? null : h.kind === "inIt" ? w[h.cat] || (["boss", "god", "place"].includes(h.cat) && e.cat === "mechanic" ? w[""] : null) : h.kind === "lives" ? (e.cat === "monster" && h.cat === "place" ? w : null) : e.cat === "viscera" && isPerson({ cat: h.cat }) ? w : null; if (!how || h.d > 1.5) continue;
-    for (const name of h.names.slice(0, h.kind === "lives" ? 12 : 40)) { if (how === w[""] && (!named(e, name, g) || h.cat === "place" && (!/ /.test(name) || name === "Mirror of Delirium"))) continue; const a = node(e.name, e.cat, e.game), b = node(name, h.cat, g); if (!a || !b || a === b) continue; const k = [nodes.indexOf(a), nodes.indexOf(b)].sort((x, y) => x - y).join(); if (both.has(k)) continue; both.add(k); link(a, b, KNOWN, how[0], how[1], g); more++; }
+    for (const name of h.names.slice(0, h.kind === "lives" ? 30 : 40)) { if (how === w[""] && (!named(e, name, g) || h.cat === "place" && (!/ /.test(name) || name === "Mirror of Delirium"))) continue; const a = node(e.name, e.cat, e.game), b = node(name, h.cat, g); if (!a || !b || a === b) continue; const k = [nodes.indexOf(a), nodes.indexOf(b)].sort((x, y) => x - y).join(); if (both.has(k)) continue; both.add(k); link(a, b, KNOWN, how[0], how[1], g); more++; }
   }
   console.log({ fromTheGenerator: more });
 }
@@ -401,6 +427,8 @@ for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "bos
 // First the names that are joined to something: those are on the page from the start. Then every other name in our data, so that nothing from the game is missing from the search
 const tied = new Set(links.flatMap(l => [l.a, l.b])), bare = n => (isPerson(n) || n.cat === "monster" || n.cat === "beast" ? "who" : n.cat) + n.name.replace(/^The /, "").toLowerCase(), there = new Set([...tied].map(bare)), known = new Set([...tied, ...nodes].filter(isPerson).flatMap(n => [n.short, n.also, n.name.includes(", ") ? n.name.split(", ")[0] : ""]).filter(Boolean).map(w => w.replace(/^The /, "").toLowerCase())), names = new Set([...tied].map(n => n.name.toLowerCase()));
 const OURS_NOT_GAME = new Set(["quote", "concept", "meta", "build", "own"]), LOOSE = new Set(["mechanic", "ailment", "mechitem", "socket", "expansion", "viscera"]), others = new Map();
+const tiedAs = new Map([...tied].map(n => [n.cat + "|" + n.name, n]));      // Momentum is a gem of both games, though only one of them ties it to something
+for (const e of entries) { const n = tiedAs.get(e.cat + "|" + e.name); if (n && n.game !== e.game) n.game = "b"; }
 for (const n of [...nodes, ...entries]) {
   if (tied.has(n) || OURS_NOT_GAME.has(n.cat) || n.cat === "faction" || there.has(bare(n)) || isPerson(n) && known.has(n.name.replace(/^The /, "").toLowerCase()) || LOOSE.has(n.cat) && names.has(n.name.toLowerCase())) continue;      // Breach the mechanic is Breach the league's page
   const k = bare(n), had = others.get(k); if (!had) others.set(k, n.links && !nodes.includes(n) ? { name: n.name, cat: n.cat, game: n.game } : n); else if (had.game !== n.game) had.game = "b";

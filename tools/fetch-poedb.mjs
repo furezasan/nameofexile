@@ -1,6 +1,6 @@
 // Downloads item affix names and monster names from poedb.tw (PoE1) and poe2db.tw (PoE2)
 // into tools/raw/. Polite: one request at a time with a pause.
-// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas|maps|quests|talk|leagues] [1|2]     then: node tools/build-data.mjs
+// Usage: node tools/fetch-poedb.mjs [mods|monsters|mtx|atlas|areas|maps|quests|talk|leagues|cards] [1|2]     then: node tools/build-data.mjs
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
@@ -48,6 +48,14 @@ for (const game of games) {
     }
     await writeFile(join(OUT, `poedb${game}-areas.json`), JSON.stringify(rows, null, 1));
     console.log(`poe${game} areas: ${rows.length}, with a boss ${rows.filter(r => r.bosses.length).length}, with a line ${rows.filter(r => r.says).length}`);
+    if (only) continue;
+  }
+  if (game === 1 && (!only || only === "cards")) {
+    // What each divination card turns into, by the first line of its reward: "10x Exalted Orb". A card that no longer drops says Disabled
+    const cards = new Map(), html = await get(base + "Divination_Cards");
+    for (const m of html.matchAll(/<a class="divination DivinationCard"[^>]*>([^<]+)<\/a>((?:(?!DivinationCard")[\s\S])*?)<div class="explicitMod">(?:<span class="(\w+)">([^<]+)<\/span>|([^<]+))/g)) if (!cards.has(plain(m[1]))) cards.set(plain(m[1]), [m[3] || "", plain(m[4] || m[5])]);
+    await writeFile(join(OUT, "poedb1-cards.json"), JSON.stringify([...cards], null, 1));
+    console.log(`poe1 cards: ${cards.size}`);
     if (only) continue;
   }
   if (!only || only === "leagues") {
