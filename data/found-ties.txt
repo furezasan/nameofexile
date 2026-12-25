@@ -499,7 +499,7 @@ place 2 | Desert Rampart | faction:Maraketh | belongs to the | can hold the | wi
 place 2 | Island Stronghold | place:Karui | belongs to the | can hold the | wiki
 place 2 | Enigma Chamber | Precursor Fortress | is part of the | has the | wiki
 place 2 | Enigma Chamber | Count Geonor; Doryani | is guarded by a copy of | has a copy in the | wiki
-place 2 | Precursor Fortress | The Burning Monolith | stands before | stands behind the | wiki
+place 2 | The Burning Monolith | Precursor Fortress | is part of the | has | wiki
 place 2 | Precursor Vault | Precursor Fortress | | | ours
 place 2 | Chamber of Souls; Bronzeworks; Steelflesh Quarters; Commander's Chamber; Thaumaturge's Laboratory; Apex of Oblation; Synthflesh Lab; Spymaster; Ancient Reliquary Vault; Extraction Chamber | place:Atziri's Temple | is a room of | has the room | wiki
 place 2 | Vaal Outskirts; Vaal Factory | place:Vaal | | | ours
@@ -1253,6 +1253,41 @@ mechanic b | Loot Filter | term:Loot | sorts out your | is sorted out by your | 
 mechanic b | Vendor | term:Loot | buys the rest of your | ends up at the | ours
 mechanic 1 | Loot and Pillage | term:Loot | | | game
 stat b | Item Rarity | term:Loot | makes for better | is better with more | ours
+# The road through the Precursor Fortress, each step from the wiki's page of the place or the quest's own lines (read 25 Dec 2026)
+place 2 | The Origin Tower | place:The Burning Monolith | stands behind | stands before | wiki
+place 2 | The Origin Tower; The Patriarch Halls; The Matriarch Halls; Site of the Chosen | place:Precursor Fortress | is part of the | has | wiki
+place 2 | Site of the Chosen | place:The Origin Tower | lies behind | stands before the | wiki
+place 2 | The Origin Tower | place:Precursor Forge | has a | is found again in | wiki
+place 2 | Precursor Reactor | place:The Origin Tower | is inside | holds the | wiki
+mechitem 2 | Origin Core | place:Precursor Reactor; place:Precursor Forge | is made in the | makes the | wiki
+mechitem 2 | Origin Core | boss:Arbiter of Divinity | opens the way to the | is reached with the | wiki
+place 2 | Precursor Forge | place:The Excavation | is in | has the | wiki
+place 2 | Precursor Forge | quest:The Search | is what you look for in | leads to the | game
+boss 2 | Benedictus, First Herald of Utopia | place:Precursor Forge | is fought at the | is where you fight | wiki
+quest 2 | Legacy of the Precursors | place:Precursor Fortress; place:Precursor Tower; place:The Burning Monolith; place:The Origin Tower | leads through the | is part of | wiki
+quest 2 | Legacy of the Precursors | boss:Arbiter of Divinity; boss:Arbiter of Ash | leads to the | is met in | wiki
+quest 2 | Legacy of the Precursors | mechanic:Atlas Tree | gives points for the | gets points from | wiki
+quest 2 | Legacy of the Precursors | mechanic:The First Edict | ends the threat of | is stopped in | wiki
+mechanic 2 | Martyr of the First Edict | mechanic:The First Edict | bears the name of | gave its name to the | game
+mechanic 2 | The First Edict; The Second Edict; The Fourth Edict | term:Precursors | was made by the | made | wiki
+expansion 2 | The Third Edict | term:Precursors | is named after a law of the | made | wiki
+mechanic 2 | The Second Edict | boss:The Beast | made | was made under | wiki
+expansion 2 | The Third Edict | boss:The Beast | is about the Weapon made to destroy | is what the Weapon is for in | game
+mechanic 2 | The Fourth Edict | term:Fire | was to cleanse Wraeclast with | was the tool of | wiki
+boss 2 | Arbiter of Ash | term:Precursors | was made by the | made the | wiki
+boss 2 | The Hooded One | term:Precursors | may descend from the | may live on in | wiki
+
+# --- Who buys and sells. From the wiki's two Vendor pages, act by act, and what each NPC's page says they do (read 25 Dec 2026). The masters go by the names they have here
+boss b | Alva; Cadiro Perandus; Dannig; Faustus; Gwennen; Nameless Seer; Navali; Rog; Tujen; Zana, the Originator; Ange; Doryani | mechanic:Vendor | trades as a | can be | wiki
+boss 1 | Bannon; Bestel; Catarina, Master of Undeath; Clarissa; Kirac; Divinia; Einhar, Exilehunter; Elreon, Light's Judge; Greust, Lord of the Forest; Haku, Warmaster; Hargan; Helena; Ipaatiki; Irasha; Isla; Jun; Kira; Lani; Leo, Wolf of the Pits; Lilly Roth; Maramoa; Nessa; Niko; Petarus and Vanja; Silk; Siosa; Tarkleigh; Tasuni; The Last to Die; Tora, the Culler; Undertaker Arimor; Utula, Stone and Steel; Vagan, Victory's Herald; Vilenta; Vorici, Silent Brother; Weylam Roth; Whakano; Yeena | mechanic:Vendor | trades as a | can be | wiki
+boss 2 | Cauldron Keeper; Cedrus; Elwynian; Farrow; Finn; Gwendolyn Albright; Oswald; Renly; Risu; Ruhaki; Sebastian Carroway; Sekhema Asala; Servi; Servitor Marius; Shambrin; Soul of the Ferryman; Tavakai, the Ngakuramakoi; The Hooded One; Torbik; Una; Zarka; Zelina; Zolin | mechanic:Vendor | trades as a | can be | wiki
+boss 1 | Clarissa; Lilly Roth; Siosa; Petarus and Vanja; Lani; Nessa; Yeena | mechanic:Gem | can sell you a | is sold by | wiki
+boss 1 | Bestel; Silk; Maramoa; Tasuni; Vilenta | mechanic:Respec | can give you a | is done by | wiki
+boss b | Faustus; Doryani | mechanic:Respec | can give you a | is done by | wiki
+boss 2 | The Hooded One | mechanic:Respec | can give you a | is done by | wiki
+boss 1 | Bestel; Silk; Maramoa; Tasuni; Vilenta | term:Gambling | takes your gold for | is run by | wiki
+boss b | Faustus; Alva; Tujen; Ange | term:Gambling | takes your gold for | is run by | wiki
+boss 2 | Finn; Risu; The Hooded One; Sekhema Asala | term:Gambling | takes your gold for | is run by | wiki
 
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
 none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)

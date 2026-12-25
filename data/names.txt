@@ -1026,6 +1026,7 @@ b Honour {war,oath}
 b Secret {night}
 b Knowledge {fate}
 b Machine {forge}
+b Precursors {forge} | The people before all others
 b Speed
 b Damage
 b Defence
@@ -1130,6 +1131,8 @@ b @Skothe {ezomyte} | Ezomyte isles
 2 Island Stronghold
 2 Enigma Chamber
 2 Precursor Fortress
+2 Precursor Forge {forge} | In the Excavation, where the Weapon is made again
+2 Precursor Reactor {forge} | In The Origin Tower
 2 Chamber of Souls
 2 Bronzeworks
 2 Spymaster's Study
@@ -1355,6 +1358,7 @@ b @Wraeclast
 2 Leading the Lost | Act 3 quest
 2 Blood -Among the Filth | Act 3 quest
 2 The Search | Act 4 quest
+2 Legacy of the Precursors | Endgame quest
 2 Land of the Kin | Act 4 quest
 2 Utopia | Act 4 quest
 2 Tribal Medicine | Act 4 quest
@@ -1423,6 +1427,9 @@ b @Wraeclast
 2 -Follow Tavakai | Act 4 quest
 
 # mechanic
+2 The -First Edict | Of the Precursors
+2 The -Second Edict | Of the Precursors
+2 The -Fourth Edict {fire} | Of the Precursors
 2 Martyr of the First Edict {sacrifice} | The player who gives up a level 100 character, once per league
 2 Mote of the -Martyr's Power {sacrifice} | One more passive point for everyone else in the league
 b Loot Filter | Player term

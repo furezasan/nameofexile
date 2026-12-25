@@ -144,6 +144,9 @@ Luck: LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | BadLuc
 Revenge: NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | StrongEmail OneStarReview MadAboutIt | ReportedForLoot PettyAsHell RageWhispered
 Treachery: EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | GuildStashThief AwkwardMeeting ScammedAgain | TookTheGuildStash KickedFromParty ItWasJustBusiness
 Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | TookOneForTheTeam NotTheGoat VolunteeredYou | SacrificedMyWeekend GoatNotIncluded TeamPlayer
+Precursor Forge: ForgeOfThePrecursors TheForgeBeforeAll YouMustFinishIt TheForgeWakesAgain ReforgeTheWeapon AshOfTheFirstForge | ForgeNotIncluded AncientHammerTime | ForgedAtFivePercent ReforgedMyPatience
+The Origin Tower: WhereItAllBegan SparkMeetsCradle ClimbToTheOrigin TheTowerRemembers CradleOfTheArbiter | TakeTheElevator | TowerWithoutStairs ElevatorBoss
+The First Edict: BeforeTheFirstEdict TheEdictStands NoneDefyTheEdict FirstOfTheEdicts | EdictInTheMail TermsAndEdicts | DidNotReadTheEdict
 Mote of the Martyr's Power: MoteOfPower MoteOfTheMartyr TheMartyrsMote ClaimTheMote PowerOfTheMartyr OneMoteRemains | MoteTaxCollector FreePassivePoint SmallMoteBigPower | ThanksForThePoint SomeoneElseDied MoteEnjoyer
 Martyr of the First Edict: TheFirstEdict ByTheFirstEdict MartyrOfTheEdict ChosenByTheEdict HundredLevelsGiven | LevelHundredRegret TookTheEdictForYou | YouGotAPointForThis WasLevelHundred
 Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
@@ -350,6 +353,7 @@ Enraged: PastAllForgiving RedBehindTheEyes | Triggered SeeingRed | SkippedMyLunc
 Intangibility: NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThrough NotReallyThere | SlippedThroughMyHands LostItWhileCrafting
 Heat: TheBarrelGlowsRed FeedItToTheFurnace | TooHotToHandle BlowOnIt | OverheatedAgain BlowOnItFirst
 Affinity: ThreeStormsOneHand FlameKnowsMyName | GoodChemistry JustClicked | GreatChemistry GetsAlongWithFire
+Precursors: OlderThanTheOldest BeforeTheVaal YouMustForgeIt TheForgeRemembers WhatTheyBuiltRemains LegacyOfTheFirst | AncientAliensDidIt ReadTheManual WhoBuiltThis | TowerStillUnderWarranty SkippedThePrecursorLore
 Divinity: GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | HolierThanThou GodComplex | MildGodComplex HolierThanYourBuild
 Concentration: TheMindBreaksFirst NoThoughtLeftToYou | OrangeJuice LostMyTrain | ForgotWhatIWasDoing NeedsAQuietRoom
 Unravelling: TheSeamsOfTheWorld OneThreadUndoesAll | LooseThread PulledTheWrongOne | PulledALooseThread NeedsRestitching

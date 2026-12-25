@@ -1012,6 +1012,7 @@ b Honour {war,oath}
 b Secret {night}
 b Knowledge {fate}
 b Machine {forge}
+b Precursors {forge} | The people before all others
 b Speed
 b Damage
 b Defence
@@ -1116,6 +1117,8 @@ b @Skothe {ezomyte} | Ezomyte isles
 2 Island Stronghold
 2 Enigma Chamber
 2 Precursor Fortress
+2 Precursor Forge {forge} | In the Excavation, where the Weapon is made again
+2 Precursor Reactor {forge} | In The Origin Tower
 2 Chamber of Souls
 2 Bronzeworks
 2 Spymaster's Study
@@ -1341,6 +1344,7 @@ b @Wraeclast
 2 Leading the Lost | Act 3 quest
 2 Blood -Among the Filth | Act 3 quest
 2 The Search | Act 4 quest
+2 Legacy of the Precursors | Endgame quest
 2 Land of the Kin | Act 4 quest
 2 Utopia | Act 4 quest
 2 Tribal Medicine | Act 4 quest
@@ -1409,6 +1413,9 @@ b @Wraeclast
 2 -Follow Tavakai | Act 4 quest
 
 # mechanic
+2 The -First Edict | Of the Precursors
+2 The -Second Edict | Of the Precursors
+2 The -Fourth Edict {fire} | Of the Precursors
 2 Martyr of the First Edict {sacrifice} | The player who gives up a level 100 character, once per league
 2 Mote of the -Martyr's Power {sacrifice} | One more passive point for everyone else in the league
 b Loot Filter | Player term
@@ -2618,6 +2625,9 @@ Luck: LuckRanOut FortunesOrphan TheDiceLied OneLastGamble LuckIsATyrant | BadLuc
 Revenge: NoForgiveness IRememberYourFace TheDebtComesDue ServedCold TwoGravesDug MercyWasYesterday | StrongEmail OneStarReview MadAboutIt | ReportedForLoot PettyAsHell RageWhispered
 Treachery: EtTuDoryani TheKnifeSmiled TrustedOnce BrothersNoMore LoyalToALie MyFriendsKnife | GuildStashThief AwkwardMeeting ScammedAgain | TookTheGuildStash KickedFromParty ItWasJustBusiness
 Martyrdom: TheAltarIsHungry NothingLeftToGive IWasTheOffering BloodForTheSun TheKnifeWasMine | TookOneForTheTeam NotTheGoat VolunteeredYou | SacrificedMyWeekend GoatNotIncluded TeamPlayer
+Precursor Forge: ForgeOfThePrecursors TheForgeBeforeAll YouMustFinishIt TheForgeWakesAgain ReforgeTheWeapon AshOfTheFirstForge | ForgeNotIncluded AncientHammerTime | ForgedAtFivePercent ReforgedMyPatience
+The Origin Tower: WhereItAllBegan SparkMeetsCradle ClimbToTheOrigin TheTowerRemembers CradleOfTheArbiter | TakeTheElevator | TowerWithoutStairs ElevatorBoss
+The First Edict: BeforeTheFirstEdict TheEdictStands NoneDefyTheEdict FirstOfTheEdicts | EdictInTheMail TermsAndEdicts | DidNotReadTheEdict
 Mote of the Martyr's Power: MoteOfPower MoteOfTheMartyr TheMartyrsMote ClaimTheMote PowerOfTheMartyr OneMoteRemains | MoteTaxCollector FreePassivePoint SmallMoteBigPower | ThanksForThePoint SomeoneElseDied MoteEnjoyer
 Martyr of the First Edict: TheFirstEdict ByTheFirstEdict MartyrOfTheEdict ChosenByTheEdict HundredLevelsGiven | LevelHundredRegret TookTheEdictForYou | YouGotAPointForThis WasLevelHundred
 Wealth: GoldDoesntBleed ACrownOfCoins RichInGraves TheVaultWasEmpty BoughtMyOwnGrave | TaxSeason ThreeHundredTabs PriceFixed | StillPoor OneChaosOffer NetWorthZero
@@ -2824,6 +2834,7 @@ Enraged: PastAllForgiving RedBehindTheEyes | Triggered SeeingRed | SkippedMyLunc
 Intangibility: NothingLeftToHold FadingFromTheHand AlmostStillReal | SlippedThrough NotReallyThere | SlippedThroughMyHands LostItWhileCrafting
 Heat: TheBarrelGlowsRed FeedItToTheFurnace | TooHotToHandle BlowOnIt | OverheatedAgain BlowOnItFirst
 Affinity: ThreeStormsOneHand FlameKnowsMyName | GoodChemistry JustClicked | GreatChemistry GetsAlongWithFire
+Precursors: OlderThanTheOldest BeforeTheVaal YouMustForgeIt TheForgeRemembers WhatTheyBuiltRemains LegacyOfTheFirst | AncientAliensDidIt ReadTheManual WhoBuiltThis | TowerStillUnderWarranty SkippedThePrecursorLore
 Divinity: GraceWithoutMercy MadeInNoGodsImage TheLightDemandsMore | HolierThanThou GodComplex | MildGodComplex HolierThanYourBuild
 Concentration: TheMindBreaksFirst NoThoughtLeftToYou | OrangeJuice LostMyTrain | ForgotWhatIWasDoing NeedsAQuietRoom
 Unravelling: TheSeamsOfTheWorld OneThreadUndoesAll | LooseThread PulledTheWrongOne | PulledALooseThread NeedsRestitching

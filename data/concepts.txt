@@ -81,6 +81,7 @@ Undead | undead lich liches necromancer* necromanc* reanimat* | undead lich necr
 Vampires = vampire | vampire* vampiric bloodsucker*
 Treants = tree | treant* spriggan* sapling*
 Golems = stone < Constructs | golem* gargoyle* colossus colossi
+Precursors | precursor precursors | precursor precursors | Edict Forge Reactor Origin Beacon Leyline Monolith Tower Relic Ruin Machine
 Machines = machine < Engineering, Constructs | automaton* cogwork*
 Constructs | construct constructs automaton* | construct constructs automaton* | Construct Automaton Golem Sentinel Cog Gear Statue Colossus
 Demons = demon | demon demons demonic fiend fiends devil* imp imps
