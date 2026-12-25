@@ -363,7 +363,7 @@
     // a faint light under each region
     for (const r of regions) {
       let reach = 0, x = 0; for (const d of r.dots) { x += d.x; reach = Math.max(reach, Math.hypot(d.x - r.x, d.y - r.y)); }
-      r.top = r.dots.map(d => d.y).sort((a, b) => a - b)[Math.floor(r.dots.length / 9)]; r.cx = x / r.dots.length; r.reach = reach;
+      const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length; r.reach = reach;
       const X = px(r), Y = py(r), R = (reach + 26) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
       const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
       g.globalAlpha = light * (near ? 0.5 : 1); g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
@@ -400,7 +400,7 @@
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
     if (chosen) { name(chosen, 20, 1); [...near].sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
     const wide = k / view.least;
-    if (wide < 3.2) for (const r of regions) if (r.text) { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2; put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99), g.font, ink.gold, near ? 0.35 : 1, px0); }
+    if (wide < 3.2) for (const r of regions) if (r.text) { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near ? 0.35 : 1, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); }      // over its dots, or under them if another region's name is there and the screen has room
     if (!chosen) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
   }
