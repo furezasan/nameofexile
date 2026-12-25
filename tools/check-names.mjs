@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url)), SITES = { 1: "https://poedb.tw/us/", 2: "https://poe2db.tw/us/" }, UA = "Mozilla/5.0 (compatible; NameOfExile-datafetch/0.1)";
-const LIST = join(HERE, "names-to-check.tsv"), OUT = join(HERE, "raw/names-checked.json"), done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
+const LIST = join(HERE, "raw/names-to-check.tsv"), OUT = join(HERE, "raw/names-checked.json"), done = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
 const todo = readFileSync(LIST, "utf8").split("\n").filter(Boolean).map(l => l.split("\t")).filter(([v, n]) => !((v + " " + n) in done));
 const ask = async (v, n) => { for (const s of [encodeURIComponent(n.replace(/ /g, "_")), encodeURIComponent(n.split(",")[0].replace(/ /g, "_"))]) { const r = await fetch(SITES[v] + s, { method: "HEAD", headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) }); if (r.status === 429 || r.status === 403) throw new Error("asked to stop: " + r.status); if (r.ok) return true; if (!n.includes(",")) break; } return false; };
 let stop = "";

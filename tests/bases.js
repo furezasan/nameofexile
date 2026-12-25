@@ -1,7 +1,9 @@
-// Are base items filed under the right game, and does every unique have its own base in each game? Reads the raw game files in tools/raw. "bad 0" passes
-import { readFile, readdir } from "node:fs/promises";
-import { createRequire } from "node:module";
-const g = createRequire(import.meta.url)("../tests/load.js"), RAW = new URL("./raw/", import.meta.url), bad = [], lost = [];
+// Are base items filed under the right game, and does every unique have its own base in each game? Reads the raw game files in tools/raw, where there are any
+const { readFile, readdir } = require("node:fs/promises"), { existsSync } = require("node:fs"), { join } = require("node:path"), { pathToFileURL } = require("node:url");
+const HERE = pathToFileURL(join(__dirname, "x"));
+(async () => {
+if (!existsSync(new URL("../tools/raw/bases/", HERE))) { console.log("ok, skipped: the raw game files are not here"); return; }
+const g = require("./load.js"), RAW = new URL("../tools/raw/", HERE), /* for winning a race in PoE1, which its file leaves out */ PRIZES = new Set(["Golden Blade", "Golden Visage"]), bad = [], lost = [];
 const real = { 1: new Map(), 2: new Map() }, worn = { 1: new Map(), 2: new Map() };
 for (const f of await readdir(new URL("bases/", RAW))) {
   const v = (/^pob([12])-/.exec(f) || [])[1]; if (!v) continue;
@@ -21,7 +23,7 @@ const byName = new Set(g.entries.filter(e => e.cat === "base").map(e => e.name))
 const bases = g.entries.filter(e => e.cat === "base");
 for (const e of bases) {
   const in1 = real[1].has(e.name), in2 = real[2].has(e.name), is = in1 && in2 ? "b" : in1 ? "1" : in2 ? "2" : "?";
-  if (is === "?") lost.push(e.game + " " + e.name); else if (is !== e.game) bad.push(e.name + " filed " + e.game + ", is " + is);
+  if (is === "?") lost.push(e.game + " " + e.name); else if (is !== e.game && !PRIZES.has(e.name)) bad.push(e.name + " filed " + e.game + ", is " + is);
 }
 let pairs = 0;
 for (const v of ["1", "2"]) for (const [n, list] of worn[v]) {
@@ -32,5 +34,6 @@ for (const v of ["1", "2"]) for (const [n, list] of worn[v]) {
   if (!f.size && [...list].some(b => byName.has(b))) bad.push("PoE" + v + " " + n + ": no base filed, is " + [...list].join("/"));
 }
 for (const v of ["1", "2"]) for (const n of filed[v].keys()) if (!worn[v].has(n)) bad.push("PoE" + v + " " + n + " is not a unique of this game");
-console.log("bases " + bases.length + ", uniques with a base " + pairs + ", bad " + bad.length + ", not in the raw files " + lost.length);
+console.log((bad.length ? "bad, " : "ok, ") + "bases " + bases.length + ", uniques with a base " + pairs + ", wrong " + bad.length + ", not in the raw files " + lost.length);
 console.log(bad.slice(0, 40).join("\n")); if (lost.length) console.log("not found: " + lost.slice(0, 40).join("; "));
+})();

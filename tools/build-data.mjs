@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { buildHand } from "./build-hand.mjs";
+import { buildHand, sections as handRows } from "./build-hand.mjs";
 import { readTree2 } from "./ggg-tree.mjs";
 import { nowOnly, parseLuaTable } from "./lua-table.mjs";
 import { writings } from "./writings.mjs";
@@ -23,7 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RAW = join(ROOT, "tools", "raw");
 const { themesOfText, conceptsOfText, talismanIs, FACTIONS, NAMES } = createRequire(import.meta.url)("../js/themes.js");
 
-const ORDER = ["skill", "support", "unique", "currency", "notable", "keystone", "mechanic", "boss", "monster", "place", "writing",
+const ORDER = ["skill", "support", "unique", "currency", "card", "socket", "mechitem", "base", "notable", "keystone", "mechanic", "boss", "monster", "place", "writing",
   "prefix", "suffix", "mtx", "quote"];
 
 const decode = s => s
@@ -433,7 +433,7 @@ for (const r of JSON.parse(await readFile(join(RAW, "poedb2-atlastree.json"), "u
   for (const l of (window.NOE_DATA + "\n" + await readFile(join(ROOT, "data", "data-additions.txt"), "utf8")).split(/\r?\n/)) if (/^(?:- )?[12b] /.test(l)) { const r = rowOf(l.replace(/^- /, "").trim(), /^[12b] \w+: .+ = /.test(l) ? "meta" : "", true); hold(r.game === "b" ? ["1", "2"] : [r.game], r.name); if (/^(?:- )?[12b] @/.test(l)) folk.add(low(r.name)); }      // one we left out on purpose stays out
   for (const l of (await readFile(join(ROOT, "data", "other-names.txt"), "utf8")).split(/\r?\n/)) if (l && l[0] !== "#") for (const n of l.split(" = ").pop().split(" / ")) hold([1, 2], n);
   const fact = db.prepare("SELECT value FROM wiki_fact WHERE page = ? AND field = ?"), said = (p, ...f) => f.map(k => fact.get(p.id, k)?.value).filter(Boolean).join(" ");
-  const KIND = { SoulCore: "socket", StackableCurrency: "currency", Omen: "currency", Microtransaction: "mtx", "Active Skill Gem": "skill", "Meta Skill Gem": "skill", "Support Skill Gem": "support", QuestItem: "mechitem", MapFragment: "mechitem", VaultKey: "mechitem", PinnacleKeyStackable: "mechitem", TowerAugmentation: "mechitem", BrequelFruit: "mechitem" };
+  const KIND = { DivinationCard: "card", SoulCore: "socket", StackableCurrency: "currency", Omen: "currency", Microtransaction: "mtx", "Active Skill Gem": "skill", "Meta Skill Gem": "skill", "Support Skill Gem": "support", QuestItem: "mechitem", MapFragment: "mechitem", VaultKey: "mechitem", PinnacleKeyStackable: "mechitem", TowerAugmentation: "mechitem", BrequelFruit: "mechitem" };
   // Another picture for an item we have, the pieces of an armour set, and passives that only say a number goes up
   const NOT_A_NAME = { mtx: /^Alternate Art |(?: |^)(?:Body Armour|Boots|Gloves|Helmet|Hood)$/, notable: /(?: Socket| found|Selector|Chance|Quantity|Quality|Effect|Size|Requirements|Packs|Threshold|Attributes|Minion Life)$/, mechanic: /(?:Selector|Chance|Quantity|Quality|Effect|Size|Packs)$/ };
   // Axe Damage, Mana and Mana Regeneration: the small steps between the notables
@@ -471,12 +471,12 @@ const onlyIn = (e, c) => (MINOR[e.name + " " + c] ? ":" + MINOR[e.name + " " + c
 for (const e of entries.values()) if (e.links.has("talisman")) { const k = talismanIs([...e.games].map(String).includes("1") ? "1" : "2"); e.links.set(k, Math.max(e.links.get(k) || 0, e.links.get("talisman") - 0.5)); }
 // The rarer a concept, the more it says about a thing: keep its four most telling
 const seenIn = {};
-for (const e of entries.values()) for (const c of e.links.keys()) seenIn[c] = (seenIn[c] || 0) + 1;
+for (const e of entries.values()) if (!["card", "socket", "mechitem", "base"].includes(e.cat)) for (const c of e.links.keys()) seenIn[c] = (seenIn[c] || 0) + 1;
 const telling = e => [...e.links].sort((a, b) => b[1] - a[1] || seenIn[a[0]] - seenIn[b[0]]).slice(0, 4).map(([c]) => c);
 const clean = s => s.replace(/[|[\]{}<>`$\\]/g, "").trim();
 const sections = new Map();
 for (const cat of ORDER) {
-  const list = [...entries.values()].filter(e => e.cat === cat).sort((a, b) => a.name.localeCompare(b.name));
+  const list = [...entries.values()].filter(e => e.cat === cat && !(cat === "socket" && entries.has("socket|" + e.name.toLowerCase().replace(/^(?:lesser|greater|perfect) /, "")) && /^(?:Lesser|Greater|Perfect) /.test(e.name))).sort((a, b) => a.name.localeCompare(b.name));      // the tiers of a rune are one name
   if (!list.length) continue;
   const lines = [];
   sections.set(cat, lines);
@@ -520,7 +520,7 @@ for (const l of (await readFile(join(ROOT, "data", "data-additions.txt"), "utf8"
 for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { lines, extra: [] });
 // Tattoos and runegrafts are currency to the game files and go with what is socketed here: one name, one entry
 {
-  const set = new Set([...ordered.get("socket").lines.filter(Boolean), ...ordered.get("socket").extra].map(keyOf)), c = ordered.get("currency"), twin = l => l && set.has(keyOf(l));
+  const set = new Set(["socket", "mechitem"].flatMap(k => [...ordered.get(k).lines.filter(Boolean), ...ordered.get(k).extra]).map(keyOf)), c = ordered.get("currency"), twin = l => l && set.has(keyOf(l));
   c.lines = c.lines.filter(l => l && !twin(l)); c.extra = c.extra.filter(l => !twin(l));
 }
 /* Every name into the database, those of data/names.txt as well, and the site's list out of it again */
@@ -557,6 +557,19 @@ const otherNames = new Map();
   }
   console.log("other names from the wikis", [...otherNames.values()].reduce((n, l) => n + l.size, 0));
 }
+const cleanPage = t => decode(decode(t)).replace(/<br\s*\/?>/gi, "\n").replace(/\{\{[^{}]*\|([^{}|]*)\}\}/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]*>/g, "");
+// What a divination card turns into and how many it takes, where that is something by name: 5x Chaos Orb and Level 21 Vaal Cold Snap are, an Item or a Six-Link Staff is not
+const cards = new Map(handRows("cards.txt")[""].map(l => l.split("=")));
+{
+  const ours = kinds => new Map(db.prepare(`SELECT name FROM name WHERE game IN ('1', 'b') AND kind IN (${kinds.map(() => "?").join(",")})`).all(...kinds).map(r => [plain(r.name).toLowerCase(), r.name])), listed = ours(["card"]), prizes = ours(["unique", "base", "currency", "mechitem", "socket", "skill", "support", "card"]);
+  prizes.set("map", "Map");      // a base that only unique maps are made of
+  const facts = db.prepare("SELECT p.name, w.value AS wins, n.value AS n FROM wiki_page p JOIN wiki_fact w ON w.page = p.id AND w.field = 'description' JOIN wiki_fact n ON n.page = p.id AND n.field = 'stack_size' WHERE p.sort = 'DivinationCard' AND p.gone = 0 ORDER BY p.name").all();
+  for (const { name, wins, n } of facts) {
+    const first = plain(cleanPage(wins).split("\n")[0]).replace(/^[\d,]+x /, ""), card = listed.get(plain(name).toLowerCase());
+    const prize = [first, first.replace(/^(?:(?:Six|Five)-Link(?:ed)?|Level \d+) /, "")].map(w => prizes.get(w.toLowerCase())).find(Boolean); if (card && prize && !cards.has(card)) cards.set(card, prize + "*" + n);
+  }
+  console.log("cards", facts.length, "with what they turn into", cards.size); if (cards.size < 234 && !process.argv.includes("--force")) throw new Error("fewer cards than before");
+}
 const lines = [], counts = {};
 for (const r of db.prepare("SELECT * FROM name WHERE by_hand = 0 ORDER BY id").all()) {
   if (!counts[r.kind]) { counts[r.kind] = 0; lines.push("", `# ${r.kind}`); }
@@ -570,6 +583,7 @@ await writeFile(join(ROOT, "js", "data.game.js"), `/* GENERATED by tools/build-d
  * Do not edit by hand: add or fix entries in data/names.txt, which wins over this file, or in data/data-additions.txt. */
 window.NOE_GAME_DATA = \`${lines.join("\n")}
 \`;
+window.NOE_CARDS = ${JSON.stringify([...cards].map(c => c.join("=")).join(";"))};
 window.NOE_DROPS = ${JSON.stringify(drops)};
 window.NOE_DROPS_IN = ${JSON.stringify(dropsIn)};
 window.NOE_OLD_NAMES = ${JSON.stringify([...otherNames].map(([n, l]) => n + "=" + [...l].join("|")).join(";"))};
@@ -585,7 +599,6 @@ console.log("classes", Object.fromEntries(Object.entries(gameClasses).map(([g, l
 /* Every line into the database, whole, and out of it again with where its phrases are (tools/cut-phrases.mjs): js/lines1.game.js and js/lines2.game.js. src/generator/making/17-whole-lines.js
    and 17-said-as-it-is.js make names of them. Who says it on the first line, then what they say, then an empty line */
 const wikiHas = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'wiki_fact'").get();
-const cleanPage = t => decode(decode(t)).replace(/<br\s*\/?>/gi, "\n").replace(/\{\{[^{}]*\|([^{}|]*)\}\}/g, "$1").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[(?:[^\]|]*\|)?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]*>/g, "");
 const fromPages = (game, fields) => (wikiHas ? db.prepare(`SELECT p.name, f.field, f.value FROM wiki_fact f JOIN wiki_page p ON p.id = f.page WHERE p.game = ? AND f.field IN (${fields.map(() => "?").join(",")}) ORDER BY p.id`).all(game, ...fields).map(r => [r.name, r.field, cleanPage(r.value)]) : []);
 const spoken = new Map();
 for (const game of [1, 2]) {

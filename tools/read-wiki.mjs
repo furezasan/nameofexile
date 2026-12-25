@@ -62,7 +62,7 @@ for (const game of [1, 2]) {
   for (const [title, [t, to]] of read) {
     if (to) { const [page, part] = to[1].split("#"); if (!NOT_A_PAGE.test(page)) others.push({ game, other: title, title: titled(page), part: part ? part.replace(/_/g, " ") : null }); continue; }
     const id = pages.length, all = templates(t), box = all.find(x => BOXES[x.name.toLowerCase()]), kind = box ? BOXES[box.name.toLowerCase()] : "other", had = {}, group = new Set(), linked = new Set();
-    if (box) for (const a of box.args) { const i = a.indexOf("="); if (i < 1) continue; const k = a.slice(0, i).trim(), v = words(a.slice(i + 1)); if (!v || /^(?:level\d|static_|quality_|t\d_\d|size_|inventory_icon|image|icon|portrait|stack_size|help_text)/.test(k)) continue; had[k] = v; facts.push({ page: id, field: k, value: v }); for (const l of linksOf(a.slice(i + 1))) linked.add(l + "\n" + k); }
+    if (box) for (const a of box.args) { const i = a.indexOf("="); if (i < 1) continue; const k = a.slice(0, i).trim(), v = words(a.slice(i + 1)); if (!v || /^(?:level\d|static_|quality_|t\d_\d|size_|inventory_icon|image|icon|portrait|stack_size_|help_text)/.test(k)) continue; had[k] = v; facts.push({ page: id, field: k, value: v }); for (const l of linksOf(a.slice(i + 1))) linked.add(l + "\n" + k); }
     for (const x of all) if (/^navbox /i.test(x.name)) group.add(titled(x.name.slice(7)) + "\n1");
     for (const m of t.matchAll(/\[\[Category:\s*([^\]|]+)/gi)) group.add(titled(m[1]) + "\n0");
     for (const s of speechOf(t, title, kind, templates, people)) heard.push(s);

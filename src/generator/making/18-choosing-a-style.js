@@ -8,7 +8,7 @@
       said:       [  22,    22,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
       ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
       company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
-      voice:      [  20,    23,    23,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
+      voice:      [  25,    29,    29,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
       reuse:      [   4,     4,    12,     12,       8,       8,    10],     // YourFogRunsOut, KingInTheFlames: the shape of any line or name, with words of the pick
       remix:      [   3,     3,     4,    7.2,     7.7,     8.1,  10.3],     // KingInTheAshes: a real name with a word changed
       mood:       [  20,    14,    22,      0,       0,       0,     0],     // DrunkenElixir: what the pick is about, without its name

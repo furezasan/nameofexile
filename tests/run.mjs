@@ -33,6 +33,7 @@ const TESTS = {
   quests: [1, t => /^ok /.test(t)],
   "league-kin": [1, t => /^ok /.test(t)],
   uniques: [1, t => /^ok /.test(t)],
+  bases: [1, t => /^ok,/.test(t)],
   phrases: [1, t => /^ok /.test(t)],
   triples: [1, t => /^ok /.test(t)],
   sounds: [1, t => /^ok /.test(t)],

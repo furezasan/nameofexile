@@ -217,91 +217,57 @@ b Tornado Shot [ranger]
 # unique
 1 @Abyssus [marauder]
 1 Aegis Aurora [templar]
-1 Alpha's Howl
 1 @Andvarius
-1 Asenath's Gentle Touch
-1 Ashes of the Stars
 2 @Astramentis
-1 Atziri's Acuity
 1 Atziri's Disfavour [duelist]
-2 Atziri's Step
 1 Badge of the Brotherhood [shadow]
 1 Belly of the Beast [marauder]
 1 Bino's Kitchen Knife [shadow]
-1 Bisco's Collar
 1 Bloodseeker [ranger]
 2 Bones of @Ullr [ranger]
 1 Bottled Faith [templar]
 1 The Brass Dome [marauder]
-1 Carcass Jack
-1 Cherrubim's Maleficence
 2 Choir of the Storm [sorceress]
-1 Cloak of Defiance
 1 Cospri's Malice [shadow]
 1 Crown of Eyes [witch]
-1 Cyclopean Coil
-2 Darkness Enthroned
 b Death's Harp [ranger]
-1 Devoto's Devotion
 1 Doomfletch [ranger]
-1 Doryani's Catalyst
 1 Dying Sun [ranger]
 1 Emperor's Vigilance [templar]
-1 Forbidden Flame
-1 Forbidden Flesh
 2 Ghostwrithe [witch]
-b Goldrim
 2 Hand of Wisdom and Action [monk]
 b Headhunter [ranger,duelist,huntress]
-1 Hrimnor's Resolve
 1 @Hrimsorrow
 1 Hyrri's Ire [ranger]
 1 @Indigon [witch]
 1 Inpulsa's Broken Heart [witch]
-2 Kalandra's Touch
 b Kaom's Heart [marauder,warrior]
 1 @Kintsugi
-1 Kitava's Thirst
 1 Kongor's Undying Rage [marauder]
 1 Le @Heup of All
 1 Lifesprig [witch]
-1 Lightning Coil
 b Lioneye's Glare [ranger]
-1 Mageblood
 1 @Marohi @Erqi [marauder]
-1 Mind of the Council
-2 Ming's Heart
-b Mirror of Kalandra
 1 @Mjolner [templar]
 2 Morior Invictus [warrior]
 1 Ngamahu's Flame [marauder]
 1 @Nimis
-1 Original Sin
-1 Pillar of the Caged God
-1 Pyre
 1 Queen of the Forest [ranger]
 b Quill Rain [ranger]
 2 Rakiata's Flow [huntress]
 1 Rat's Nest [ranger]
 1 Reach of the Council [ranger]
 2 Sacred Flame [sorceress]
-1 Shaper's Touch
 1 Shavronne's Wrappings [witch,templar]
 1 Shroud of the Lightless [witch]
-1 Sire of Shards
 1 @Skyforth
 1 Soul Taker [duelist]
 1 Starforge [duelist]
-b Tabula Rasa
-1 Taste of Hate
 1 The Covenant [witch]
 1 The Squire [templar]
-1 Thread of Hope
 1 Void Battery [witch]
 1 Voidforge [duelist]
 1 Voltaxic Rift [ranger]
-b Wanderlust
-1 Watcher's Eye
 2 Widowhail [ranger]
 1 Windripper [ranger]
 
@@ -471,47 +437,11 @@ b Wanderlust
 1 Witch's Head
 1 Wraith Claws
 # currency
-1 Ancient Orb
-2 Arcanist's Etcher
-b Armourer's Scrap
-2 Artificer's Orb
-1 Awakener's Orb
-b Blacksmith's Whetstone
-1 Blessed Orb
-b Chaos Orb
-1 Chromatic Orb
-b Divine Orb
 1 Eternal Orb
-b Exalted Orb
-b Fracturing Orb
-b Gemcutter's Prism
-b Glassblower's Bauble
-2 Greater Jeweller's Orb
 1 Harbinger's Orb
-b Hinekora's Lock
-1 Jeweller's Orb
 2 Omen of Light
-b Orb of Alchemy
-1 Orb of Alteration
-b Orb of Annulment
-b Orb of Augmentation
-b Orb of Chance
-1 Orb of Dominance
-1 Orb of Fusing
 1 Orb of Horizons
-1 Orb of Regret
-1 Orb of Scouring
-b Orb of Transmutation
-2 Perfect Exalted Orb
-1 Portal Scroll
-b Regal Orb
-1 Sacred Orb
-b Scroll of Wisdom
 2 Simulacrum Splinter
-1 Stacked Deck
-1 Tainted Chaos Orb
-b Vaal Orb
-1 Veiled Chaos Orb
 
 # league
 b Abyss
@@ -920,10 +850,7 @@ b @Kalandra
 1 @Sirus
 1 @Tane @Octavius
 2 The Bloated Miller
-1 The Elder
 1 The Feared
-1 The Maven
-1 The Shaper
 2 The Trialmaster
 1 Uber Elder
 1 @Ulaman
@@ -960,21 +887,17 @@ b @Zana
 1 Abomination
 1 Bandit
 2 Bramble
-1 Carrion Queen
 2 Cultist
 b Devourer
-2 Drowned
 2 Faridun
 b Ghoul
 b Goatman
 1 Harbinger
 b Harpy
 1 Monkey
-1 Necromancer
 1 Ravager
 b Revenant
 b Rhoa
-2 Rotting Hulk
 1 Sanctified
 1 Sea Witch
 b Skeleton
@@ -1129,49 +1052,6 @@ b Withered
 
 # keystone
 b Acrobatics
-b Ancestral Bond
-b Avatar of Fire
-b Blood Magic
-2 Bulwark
-1 Call to Arms
-b Chaos Inoculation
-2 Conduit
-1 Corrupted Soul
-1 Crimson Dance
-1 Divine Shield
-b Eldritch Battery
-2 Elemental Equilibrium
-1 Elemental Overload
-1 Eternal Youth
-1 Ghost Dance
-1 Ghost Reaver
-2 Giant's Blood
-1 Glancing Blows
-2 Heartstopper
-1 Hex Master
-1 Imbalanced Guard
-1 Iron Grip
-b Iron Reflexes
-1 Iron Will
-1 Lethe Shade
-1 Magebane
-b Mind Over Matter
-1 Necromantic Aegis
-2 Oasis
-b Pain Attunement
-1 Perfect Agony
-1 Point Blank
-1 Precise Technique
-b Resolute Technique
-1 Runebinder
-1 Solipsism
-1 Supreme Ego
-1 The Agnostic
-b Unwavering Stance
-b Vaal Pact
-2 Whispers of Doom
-1 Wicked Ward
-b Zealot's Oath
 
 # god
 1 @Abberath
@@ -1243,7 +1123,6 @@ b @Skothe {ezomyte} | Ezomyte isles
 2 Surgeon's Ward
 2 The Cradle
 2 Keth Forge
-2 Abyssal Trove
 b Corruption Chamber
 2 Thaumaturge's Laboratory
 b Hall of Offerings
@@ -1327,10 +1206,8 @@ b Sacrificial Chamber
 1 Locus of Corruption
 1 Catalyst of Corruption
 b Atlas
-1 Burial Chambers
 2 Citadel
 2 @Clearfell
-1 Crimson Temple
 b @Ezomyr
 b @Ezomyte
 2 @Freythorn
@@ -1581,33 +1458,11 @@ b Father of War {karui,war} | Tukohama's title
 1 Fate Cards
 1 Cauldron
 2 Rite of the Nameless
-2 Spreading Darkness
-2 Mysterious Rites
-2 Between Two Worlds
-2 Reborn in Shadow
-2 Bring Forth the Unseen
-2 Magnanimous Offerings
 2 Xesht's Fervour
-2 Tear Open the Rift
-2 Shape the Chains
-2 Swelling Hives
-2 Provoke the Swarm
-2 Sole Purpose
-2 Reality Wound
-2 Moment of Risk
 2 Trial of Madness
-2 Recurring Nightmares
 2 Fracturing Mirror
 2 Verisium Remnant
 2 Runic Inscription
-2 Lord of the Pit
-2 Stir the Swarm
-2 Armaments of Evil
-2 Stolen Authority
-2 Power Relays
-2 Transcendent Progress
-2 Royal Prerogative
-2 Bloodrite Vestments
 2 Shadow Over Ogham
 2 Sands of Ruin
 2 Death in the Ranges
@@ -2432,7 +2287,6 @@ Blight=Blite,Bligh;Abyss=Abiss,Abyssmal;Betrayal=Betrayl,Betraywhal;Delve=Delf,D
 Energy Shield=EnergySheeld,EnergyYield;Armour=Armoor,Armer,NotEnoughArmour;Evasion=Evashun,Invasion,TaxEvasion;Flask=Flassk,Flusk,Phlask;Rhoa=Rowa,Rhoarhoa,Chimken;Goatman=Gotman,Goatmang;Wraeclast=Raycast,Wraecless,Wreckless;Oriath=Oreo,Oriaff,Oryath;Waystone=Weighstone,Waystoned;Karui=Karooey,Curry
 `;
 window.NOE_KEYS = {"The Shaper":["Fragment of the Hydra","Fragment of the Chimera","Fragment of the Minotaur","Fragment of the Phoenix","Key to the Crucible","Cosmic Fragment"],"The Elder":["Fragment of Purification","Fragment of Constriction","Fragment of Eradication","Fragment of Enslavement","Key to Decay"],"Uber Elder":["Fragment of Knowledge","Fragment of Shape","Fragment of Emptiness","Fragment of Terror","Maddening Object","Decaying Fragment"],"Sirus, Awakener of Worlds":["Al-Hezmin's Crest","Baran's Crest","Drox's Crest","Veritania's Crest","Crest of the Elderslayers","Awakening Fragment"],"Zorath, Vile Assembled":["Zorath's Eye of Malevolence","Zorath's Eye of Authority","Zorath's Eye of the Inevitable","Zorath's Eye of the Endless"],"The Maven":["The Maven's Writ","Reality Fragment"],"The Eater of Worlds":["Devouring Fragment"],"The Searing Exarch":["Blazing Fragment"],"Venarius":["Synthesising Fragment"],"Incarnation of Neglect":["Echo of Loneliness","Lonely Fragment"],"Incarnation of Fear":["Echo of Trauma","Traumatic Fragment"],"Incarnation of Dread":["Echo of Reverence","Reverent Fragment"],"The King in the Mists":["An Audience With The King"],"Oshabi":["Sacred Blossom"],"Catarina, Master of Undeath":["Syndicate Medallion"],"Saresh, of the Weeping Black":["The Black Barya"],"The Coven Queen":["Cursed Poppet"],"It That Was Esh":["Hivebrain Gland"],"It That Was Tul":["Hivebrain Gland"],"General Marceus Lioneye":["Timeless Eternal Emblem"],"Hyrri Ngamaku":["Timeless Karui Emblem"],"Aukuna, the Black Sekhema":["Timeless Maraketh Emblem"],"Cardinal Sanctus Vox":["Timeless Templar Emblem"],"Viper Napuatzi":["Timeless Vaal Emblem"]};
-window.NOE_CARDS = "Hope=Prismatic Ring*5;Death=Mon'tregul's Grasp*4;Loyalty=Orb of Fusing*5;The Traitor=Corrupted Wand*4;The Stormcaller=Agnerod Staff*4;Rebirth=Charan's Sword*27;Forbidden Power=Balefire*4;The Fathomless Depths=Lightpoacher*8;Perfection=Shaper Jewellery*5;The Awakened=Influenced Jewellery*6;Winter's Embrace=Circle of Fear*2;Duality=Body Armour*2;The Leviathan=Maven Item*7;Last Stand=The Surrender*3;Apocalypse=Eyes of the Greatwolf*2;Divine Shard=Divine Vessel*2;Three Faces in the Dark=Chaos Orb*7;The Doctor=Headhunter*8;The Hermit=Lifesprig*9;The Scholar=Scroll of Wisdom*3;The Brittle Emperor=Voll's Devotion*8;The Poet=Blood of Corruption*9;The Fiend=Headhunter*11;Vinia's Token=Orb of Regret*5;The Hunger=Taste of Hate*9;The Hoarder=Exalted Orb*12;The Drunken Aristocrat=Divination Distillate*8;The Sun=Rise of the Phoenix*7;The Scarred Meadow=Wake of Destruction*9;The Gemcutter=Gemcutter's Prism*3;Chaotic Disposition=Chaos Orb;Lucky Connections=Orb of Fusing*7;The Feast=Romira's Banquet*5;Rain of Chaos=Chaos Orb*8;The Watcher=Crown of Eyes*12;The Incantation=The Whispering Ice*4;Coveted Possession=Regal Orb*9;The King's Heart=Kaom's Heart*8;Abandoned Wealth=Exalted Orb*5;The Wind=Windripper*7;The Pact=Pledge of Hands*9;The Inventor=Vaal Orb*6;The Pack Leader=Alpha's Howl*6;The Union=Gemcutter's Prism*7;The Queen=Atziri's Acuity*16;Humility=Tabula Rasa*9;The Betrayal=Maligaro's Virtuosity*9;The Siren=The Whispering Ice*7;The One With All=Le Heup of All*6;The Last One Standing=Atziri's Disfavour*10;Doedre's Madness=Doedre*9;The Wrath=Chaos Orb*8;House of Mirrors=Mirror of Kalandra*9;The Catalyst=Vaal Orb*3;The Vast=Song of the Sirens*7;The Survivalist=Orb of Alchemy*3;Pride Before the Fall=Kaom's Heart*8;Audacity=Doryani's Fist*5;Scholar of the Seas=Mao Kun*7;The Conduit=Doryani's Fist*9;Anarchy's Price=Voltaxic Rift*13;The Lich=Midnight Bargain*12;The Thaumaturgist=Shavronne's Revelation*8;The Aesthete=Shavronne*8;Hunter's Reward=The Taming*3;The Fletcher=Drillneck*5;The Demoness=Death's Hand*5;The Offering=Shavronne's Wrappings*8;A Mother's Parting Gift=Fertile Mind*6;Turn the Other Cheek=Pacifism*3;The Soul=Soul Taker*9;The Dragon=Coruscating Elixir*4;Rats=Rat's Nest*8;The Risk=Ventor's Gamble*3;Tranquillity=Voltaxic Rift*7;Treasure Hunter=Vaults of Atziri*7;The Wolf's Shadow=Hyaon's Fury*3;The Sephirot=Divine Orb*11;The Visionary=Lioneye's Vision*6;Thunderous Skies=Storm Cloud*5;The Throne=Kaom's Roots*2;The Devastator=Atziri's Disfavour*8;The Harvester=The Harvest*11;The Lunaris Priestess=Sire of Shards*5;The Cursed King=Rigwald's Curse*8;Lucky Deck=Stacked Deck*9;The Wolf=Rigwald*5;The Formless Sea=Varunastra*7;The Oath=Death's Oath*6;The Scavenger=Carcass Jack*8;Mawr Blaidd=Eyes of the Greatwolf*16;The Coming Storm=Lightning Coil*8;The Polymath=Astramentis*3;The Wolven King's Bite=Rigwald's Quills*8;The Forsaken=Umbilicus Immortalis*7;The Spark and the Flame=Berek's Respite*2;The Saint's Treasure=Exalted Orb*10;Might is Right=Trypanon*9;The Ruthless Ceinture=Meginord's Girdle*7;No Traces=Orb of Scouring*9;The Blazing Fire=Chin Sol*6;The Insatiable=The Harvest*3;The Rusted Bard=Tainted Mythic Orb*9;The Dreamer=Chayula*6;The World Eater=Starforge*8;The Deceiver=Belt of the Deceiver*4;The Witch=Kiara's Determination*8;The Darkest Dream=Severed in Sleep*6;The Admirer=Atziri*9;The Sword King's Salute=Daresso's Salute*7;The Army of Blood=Bloodbond*6;The Dreamland=Poorjoy's Asylum*8;The Samurai's Eye=Watcher's Eye*3;The Mayor=The Light of Meaning*5;The Professor=The Putrid Cloister*4;The Beast=Belly of the Beast*6;The Innocent=Orb of Regret*10;The Endless Darkness=Voidforge*9;Beauty Through Death=Atziri's Reflection*5;The Twilight Moon=The Twilight Temple*6;A Dab of Ink=The Poet's Pen*9;The Life Thief=Zerphi's Heart*6;The Seeker=Orb of Annulment*9;Boon of Justice=Offering to the Goddess*6;Seven Years Bad Luck=Mirror Shard*13;Monochrome=Valdo's Puzzle Box*3;Dark Temptation=Obliteration*5;Vanity=Tabula Rasa*9;Burning Blood=Xoph's Blood*6;Echoes of Love=Fidelitas' Spike*3;Thirst for Knowledge=Gluttony*5;Alluring Bounty=Exalted Orb*7;The Fool=Orb of Chance*4;Pride of the First Ones=Farrul's Fur*7;The Deep Ones=Tidebreaker*5;Demigod's Wager=Orb of Annulment*7;The Price of Loyalty=Skin of the Loyal*4;The Heroic Shot=Chromatic Orb;Remembrance=Precursor's Emblem*8;Vile Power=Doomfletch*5;The Eye of Terror=Mageblood*8;The Demon=Headhunter*10;The Damned=Soul Ripper*6;The Wolf's Legacy=Vaults of Atziri*4;Succor of the Sinless=Bottled Faith*6;Underground Forest=Grand Eldritch Ichor*4;The Escape=Seven-League Step*5;The Chosen=Skin of the Lords*5;Divine Justice=Grand Spectrum;The Fishmonger=Albino Rhoa Feather*4;Friendship=Aul's Uprising*3;The Craving=Unending Hunger*4;Etched in Blood=Rigwald's Quills*9;Squandered Prosperity=The Light of Meaning*5;The Strategist=Inspired Learning*6;The Progeny of Lunaris=Dying Sun*2;The Hive of Knowledge=Machina Mitts*6;Gift of Asenath=Asenath's Gentle Touch*5;A Note in the Wind=Asenath's Mark*4;The Greatest Intentions=The Saviour*10;The Gulf=Thread of Hope*5;Unrequited Love=Mirror Shard*16;The Academic=Inspired Learning*8;Brother's Stash=Exalted Orb;Unchained=Facebreaker*4;Cursed Words=Maw of Mischief*13;Acclimatisation=Orb of Alteration*2;The Whiteout=Cospri's Malice*8;Society's Remorse=Orb of Alteration;The Astromancer=The Eternity Shroud*7;Reckless Ambition=Omeyocan*6;Love Through Ice=Unnatural Instinct*4;The Long Watch=The Fourth Vow*3;Brotherhood in Exile=One With Nothing*5;Sambodhi's Wisdom=Tabula Rasa*3;The Enthusiasts=Victario's Influence*3;The Adventuring Spirit=Victario's Influence*6;A Modest Request=Megalomaniac*3;Luminous Trove=Voices*7;The Last Supper=Bino's Kitchen Knife*6;A Sea of Blue=Orb of Alteration*3;The Offspring=Ryslatha's Coil*9;The Mind's Eyes=Astral Projector*7;Dementophobia=Delirium Orb*11;Ambitious Obsession=Threaded Delirium Orb*4;Desperate Crusade=Prism Guardian*3;The Prince of Darkness=Elegant Hubris*6;Disdain=Delirium Orb*5;The Scout=Exalted Orb*8;The Fox in the Brambles=Bramblejack*7;Judging Voices=Forbidden Shako*9;Bijoux=Cluster Jewel*3;Silence and Frost=The Pandemonius*7;Misery in Darkness=Shroud of the Lightless*6;The One That Got Away=Replica Bated Breath*7;The Transformation=Tainted Mythic Orb*5;Imperfect Memories=Astrolabe*5;A Fate Worse Than Death=Cortex*4;The Destination=Watcher's Eye*9;The Apothecary=Mageblood*5;From Bone to Ashes=Ngamahu's Flame*8;Darker Half=Eldritch Chaos Orb*3;Broken Truce=Cold Iron Point*5;Endless Night=Maloney's Mechanism*7;The Shieldbearer=The Squire*8;Choking Guilt=Stranglegasp*6;Checkmate=Simulacrum Splinter*8;Lethean Temptation=Nebulis*6;Alivia's Grace=Queen of the Forest*6;Divine Beauty=Divine Orb*12;The Wedding Gift=Arakaali's Fang*2;The Insane Cat=Mageblood*9;Ever-Changing=Orb of Unmaking*3;The Return of the Rat=Tavukai*3;The Finishing Touch=Fertile Catalyst*2;Brother's Gift=Divine Orb;Poisoned Faith=Arakaali's Fang*8;The Fortunate=Divine Orb*12;Fire Of Unknown Origin=Nimis*7;Father's Love=Sublime Vision*2;Assassin's Gift=Divinarius*9;I See Brothers=Fracturing Orb*2;Lonely Warrior=Defiance of Destiny*10;Toxic Tidings=Dendrobate*5;Damnation=The Original Scripture*16;History=Hinekora's Lock*5;The Last Laugh=Replica Dragonfang's Flight*5;The Lake=Reflecting Mist*8;Outfoxed=Veiled Exalted Orb*2;Lucky Bastion=Svalinn*6;The Slumbering Beast=Hinekora's Lock*5;Reflection of the Heart=Kalandra's Touch*2;Pearls Before Swine=Progenesis*3;Energy Sword=Ephemeral Edge*3";
 window.NOE_LORE = "Kaom's Cache=Kaom;Perandus Bank=Cadiro;Oba's Prized Cache=Oba;Oba's Riches=Oba;Oba's Glittering Stash=Oba;Oba's Cursed Trove=Oba;Deshret's Storm=Deshret;Weylam's War Chest=Weylam;The Plaguemaw's Offering=Eber;Atziri's Vessel=Atziri;Ixchel's Torment=Ixchel,Trialmaster;Ixchel's Temptation=Ixchel,Trialmaster;Ogham's Legacy=Ogham;Ventor's Contraption=Ventor;Ventor's Gamble=Ventor;Mutewind Cache=Mutewind;Redblade Cache=Redblade;Brinerot Cache=Brinerot;Legacy of the Order=TwilightOrder;Wish for Foes=Kelari;Wish for Troves=Kelari;Wish for Wealth=Kelari;Wish for Treasures=Kelari;Wish for Jewels=Kelari;Wish for Rust=Kelari;Wish for Knowledge=Kelari;Wish for Elements=Kelari;Wish for Betrayal=Kelari;Wish for Skittering=Kelari;Wish for Strange Horizons=Kelari;Wish for Foreknowledge=Navira;Wish for Horizons=Navira;Wish for Hordes=Navira;Wish for Titans=Navira;Wish for Meddling=Navira;Wish for Prosperity=Navira;Wish for Hindrance=Navira;Wish for Oases=Navira;Wish for Providence=Navira;Wish for Reflection=Navira;Wish for Godhood=Navira;Wish for Wisps=Navira;Wish for Phantoms=Navira;Wish for Augury=Navira;Wish for Craftsmanship=Navira;Wish for Glittering=Ruzhan;Wish for Scarabs=Ruzhan;Wish for Gold=Ruzhan;Wish for Risk=Ruzhan;Wish for Pursuit=Ruzhan;Wish for Power=Ruzhan;Wish for Momentum=Ruzhan;Wish for Souls=Ruzhan;Wish for Glyphs=Ruzhan;Wish for Trinkets=Ruzhan;Wish for Avarice=Ruzhan;Wish for Fortune=Ruzhan;Wish for Distant Horizons=Ruzhan;Wish=Kelari,Navira,Ruzhan,Varashta;Astral Chain=Kelari,Navira,Ruzhan;Sigil of Kelari=Kelari;Sigil of Navira=Navira;Sigil of Ruzhan=Ruzhan;The Black Barya=Ridan,Saresh;Djinn's Cache=Varashta;Jade=Kaom,Tukohama,Tawhoa,Manoki;Jade Carver=Tukohama,Tawhoa;Great Beast=Hilda;Hilda's Favour=Hilda;Raven-Touched=Tangmazu;Grand Mirror=Tangmazu;Dreamer's Sight=Tangmazu;Missions=Varric;Supplies=Varric;Recruitment Opportunity=Varric;Effigy=Bodach;Medallion=Atziri;Immured Fury=Doryani;Oversoul Rounds=Atziri;Shavronne's Revelation=Brutus,Kadavrus;Star of Wraeclast=Daresso;Dusktoe=Maligaro;Duskblight=Maligaro;Doedre's Tenure=Maligaro;Marylene's Fallacy=Victario;Tear of Purity=Victario;Blood of Corruption=Doryani;Tavukai=Hyrri,Kaom;Doedre's Tongue=Maligaro;Tainted Pact=Beidat;Bloodsoaked Medallion=Atziri,Guatelitzi;Soulthirst=Zerphi;Perseverance=Daresso;Meginord's Girdle=Kaom;Ceinture of Benevolence=Maxarius;Nevalius Inheritance=Victario;Headhunter=Kaom;Carcass Jack=Maligaro;Utula's Hunger=Kitava;Lioneye's Vision=Marceus;Lightning Coil=Malachai,Tawhoa,Valako;Rigwald's Hunt=Gaius;Doryani's Prototype=Dominus;Crystal Vault=Solaris;Shavronne's Gambit=Brutus;Rainbowstride=Gaius;Lioneye's Glare=Marceus;Roth's Reach=Weylam;Silverbough=Hyrri;Widowhail=Ahuana;The Flame of Hope=Varashta;Quill Rain=Rigwald;Darkscorn=Asenath;Vaal Sentencing=Atziri;Chill of Corruption=Atziri;The Writhing Jar=Voll;Blood of the Karui=Kaom;Starlight Chalice=Uhtred;Stormblood=Tasalio,Valako;Lavianga's Spirit=Kaom;Snakebite=Deshret;Demon Stitcher=Xibaqua;Doedre's Malevolence=Maligaro;Allelopathy=Cadiro;Empire's Grasp=Chitus;Winds of Change=Izaro;Vaal Caress=Doryani;Fractal Thoughts=Tangmazu;The Gull=Kaom;The Three Dragons=Victario;The Vertex=Atziri;Maw of Conquest=Napuatzi;The Dark Monarch=Saresh,Orbala;Scold's Bridle=Shavronne;Honourhome=Malachai;Mask of the Stitched Demon=Xibaqua;The Hallowed Monarch=Saresh,Orbala,Garukhan,Voll;Kitava's Thirst=Tukohama,Tawhoa;Ring of Blades=Daresso;Inevitability=Izaro,Chitus,Voll;Violent Dead=Kadavrus;Combat Focus=Kaom,Daresso,Voll,Chitus;Divine Inferno=Solerai;Eldritch Knowledge=Shavronne;Brawn=Barkhul;Careful Planning=Deshret;Static Electricity=Maligaro;Weight of the Empire=Ondar,Chitus;Pitch Darkness=Marceus,Kaom;Growing Agony=Maligaro;The Vigil=Voll;Winter's Bounty=Rigwald;Rapid Expansion=Chitus;The Red Dream=Chayula;The Green Dream=Chayula;The Blue Dream=Chayula;Collateral Damage=Malachai;Sudden Ignition=Victario;First Snow=Cadiro,Chitus;Omen on the Winds=Malachai;Wildfire=Kaom;Might and Influence=Chitus;Advancing Fortress=Deshret;Brightbeak=Voll;The Monastery Bell=Ailith;Lavianga's Wisdom=Kaom;Fate of the Vaal=Doryani;Prismatic Eclipse=Solaris,Lunaris;Fidelitas' Spike=Maligaro;Skirmish=Kaom;Timetwist=Doryani;Valako's Sign=Kiloava,Kaom;Tasalio's Sign=Rakiata,Kaom;Ngamahu's Sign=Akoya,Kaom;Essence Worm=Malachai;The Warden's Brand=Brutus;Dream Fragments=Doryani;Original Sin=Innocence;Prospero's Protection=Chitus,Ondar;The Bandit Lord's Band=Sasan;Pearl of Tsoatha=Velka;Death's Hand=Hinekora;Spine of the First Claimant=Izaro;The Sands of Time=Zarokh;Glitterdisc=Izaro;The Draugur's Lantern=Velka;Lioneye's Remorse=Marceus;Magna Eclipsis=Lunaris,Solaris;Dawnbreaker=Maxarius;Emperor's Vigilance=Chitus;Femurs of the Saints=Kadavrus;Xirgil's Crank=Izaro;Cane of Unravelling=Doryani;Night's Hold=Solaris;Kitava's Feast=Hinekora;Ngamahu's Flame=Fairgraves;Panquetzaliztli=Doryani;Fleshrender=Kulemak;Skysunder=Lundara,Kulemak,Solerai;Corona Solaris=Lunaris;Ashcaller=Ngamahu,Hinekora,Kaom;Mystic Refractor=Trinian;Void Battery=Maligaro;The Leviathan=Valako;Ashrend=Lachlann;Sands of Silk=Varashta;Quatl's Molt=Atziri;Necromantle=Saresh;Belly of the Beast=Malachai;Daresso's Defiance=Barkhul;Icetomb=Solaris;Waveshaper=Rakiata,Tasalio;The Unleashed=Farrow;Vow of Naoma=Zarokh;Redflare Conduit=Jiquani;Blood Price=Rongokurai;Constricting Command=Napuatzi;Nightscale=Diamora;The Prisoner's Manacles=Maligaro;Torchoak Step=Tawhanuku,Hinekora;Nightwalker=Prospero;Dionadair=Draven;Eyes of the Runefather=Dannig;Dunkelhalt=Draven;Silverthorne=Daresso;Stalwart Ode=Baran;Sunsplinter=Lundara,Solerai;Spinehail=Asinia;The Everlasting Gaze=Lunaris;Nighthowl=Rigwald;Dreadroar=Farrul;Fellflight=Saqawal,Varric;Beacon of Azis=Solerai;Serpent's Egg=Kabala;Eventide Petals=Dannig;Perandus Seal=Prospero;Midnight Braid=Gaius,Rigwald;Keelhaul=Kishara;Siegebreaker=Gaius;Bijouborne=Kabala;Darkness Enthroned=Kulemak;Blood of the Warrior=Tukohama;Lavianga's Spirits=Kaom;Redbeak=Saqawal,Lachlann;Bluetongue=Varric;Greentusk=Rigwald;Elysium=Zarokh;Requiem=Zarokh;Agnar=Varric;Makoto=Aukuna;Edge of Confluence=Orbala,Garukhan;Quecholli=Doryani;Marohi Erqi=Tukohama;Tangletongue=Orbala;Spire of Ire=Voll,Maligaro;Winter's Bite=Beira;Viper's Pledge=Napuatzi;The Sentry=Draven;Ako's Answer=Atziri;Duality=Dannig;Grasp of Undeath=Saresh;Shattered Moon=Arohongui;Graveturn Bell=Arimor;The Unborn Lich=Kulemak;The Whispering Ice=Weylam;The Watcher in the Dark=Kulemak;Screamcatcher=Chitus,Maligaro;Gatecrasher=Gaius;Ancestral Arbalest=Hyrri,Kaom,Ngamahu;Hand of Weeping Black=Saresh;Fury of the King=Gruthkul;Ngamahu's Chosen=Kaom;Zerphi's Genesis=Atziri;The Gnashing Sash=Ghorr;Bursting Decay=Beidat;Transcendent Limb=Guatelitzi";
 window.NOE_MODS = `
 b Headhunter: SixtySecondsOfGlory StoleTheRaresMods SixtySecondsLeft WhatDidThatRareHave MyBuffsRanOut RaresAreMyBuffs NeedAnotherRare YourModsAreMineNow | SixtyStolenSeconds WearerOfStolenPower PowerTakenFromTheRare EveryKillABorrowing
@@ -3003,4 +2857,4 @@ window.NOE_STATS = "meta:Movement Speed,Light Radius,Stun Threshold,Recoup,Degen
 window.NOE_TAUNTS = "Mana=mana|you're drained;Flask=flask;Fear=fear;Madness=mad|madness|insan(?:e|ity)|sanity|out of your mind|paranoia;Luck=luck|lucky|fortune;Greed=greed|pockets|crave|valuable|treasure|trinket;Illusion=illusion|not real|cannot be real;Dream=dream;Despair=despair";
 window.NOE_TAUNT_FRAMES = "Mana=OutOf{a}And{x} OutOf{a}OutOf{x} {x}Spent{a}Gone NotEnough{a}For{x} No{a}No{x} {a}SpentOn{x} {x}Costs{a} Drained{a}Drained{x}|Flask=Empty{a}Empty{x} EmptyAsMy{a} {x}InAnEmpty{a} The{a}RanDry My{a}IsOutOf{x} No{a}Fixes{x} NoRefillsFor{x}";
 window.NOE_TAUNT_LOSSES = "Luck Time Power Rage Fear Hope Mind Breath Fortune Despair Madness Pain";
-window.NOE_WELL_KNOWN = "The Eater of Worlds;The Searing Exarch;The Black Flag;The Burning Monolith;The Copper Citadel;The Forbidden Sanctum;The Iron Citadel;The Matriarch Halls;The Patriarch Halls;The Stone Citadel;The Temple of Atzoatl;The Trial of Chaos;The Twilight Strand;The Utzaal Arena;The Well of Souls";
+window.NOE_WELL_KNOWN = "The Eater of Worlds;The Searing Exarch;The Black Flag;The Burning Monolith;The Copper Citadel;The Forbidden Sanctum;The Iron Citadel;The Matriarch Halls;The Patriarch Halls;The Stone Citadel;The Temple of Atzoatl;The Trial of Chaos;The Twilight Strand;The Utzaal Arena;The Well of Souls;Alpha's Howl;Asenath's Gentle Touch;Ashes of the Stars;Atziri's Acuity;Atziri's Step;Bisco's Collar;Carcass Jack;Cherrubim's Maleficence;Cloak of Defiance;Cyclopean Coil;Darkness Enthroned;Devoto's Devotion;Doryani's Catalyst;Forbidden Flame;Forbidden Flesh;Goldrim;Hrimnor's Resolve;Kalandra's Touch;Kitava's Thirst;Lightning Coil;Mageblood;Mind of the Council;Ming's Heart;Mirror of Kalandra;Original Sin;Pillar of the Caged God;Pyre;Shaper's Touch;Sire of Shards;Tabula Rasa;Taste of Hate;Thread of Hope;Wanderlust;Watcher's Eye;Ancient Orb;Arcanist's Etcher;Armourer's Scrap;Artificer's Orb;Awakener's Orb;Blacksmith's Whetstone;Blessed Orb;Chaos Orb;Chromatic Orb;Divine Orb;Exalted Orb;Fracturing Orb;Gemcutter's Prism;Glassblower's Bauble;Greater Jeweller's Orb;Hinekora's Lock;Jeweller's Orb;Orb of Alchemy;Orb of Alteration;Orb of Annulment;Orb of Augmentation;Orb of Chance;Orb of Dominance;Orb of Fusing;Orb of Regret;Orb of Scouring;Orb of Transmutation;Perfect Exalted Orb;Portal Scroll;Regal Orb;Sacred Orb;Scroll of Wisdom;Stacked Deck;Tainted Chaos Orb;Vaal Orb;Veiled Chaos Orb;The Elder;The Maven;The Shaper;Carrion Queen;Drowned;Necromancer;Rotting Hulk;Ancestral Bond;Avatar of Fire;Blood Magic;Bulwark;Call to Arms;Chaos Inoculation;Conduit;Corrupted Soul;Crimson Dance;Divine Shield;Eldritch Battery;Elemental Equilibrium;Elemental Overload;Eternal Youth;Ghost Dance;Ghost Reaver;Giant's Blood;Glancing Blows;Heartstopper;Hex Master;Imbalanced Guard;Iron Grip;Iron Reflexes;Iron Will;Lethe Shade;Magebane;Mind Over Matter;Necromantic Aegis;Oasis;Pain Attunement;Perfect Agony;Point Blank;Precise Technique;Resolute Technique;Runebinder;Solipsism;Supreme Ego;The Agnostic;Unwavering Stance;Vaal Pact;Whispers of Doom;Wicked Ward;Zealot's Oath;Abyssal Trove;Burial Chambers;Crimson Temple;Spreading Darkness;Mysterious Rites;Between Two Worlds;Reborn in Shadow;Bring Forth the Unseen;Magnanimous Offerings;Tear Open the Rift;Shape the Chains;Swelling Hives;Provoke the Swarm;Sole Purpose;Reality Wound;Moment of Risk;Recurring Nightmares;Lord of the Pit;Stir the Swarm;Armaments of Evil;Stolen Authority;Power Relays;Transcendent Progress;Royal Prerogative;Bloodrite Vestments";

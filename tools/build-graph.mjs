@@ -179,7 +179,6 @@ for (const row of readFileSync(new URL("../data/town-folk.tsv", import.meta.url)
   if (!row || row[0] === "#") continue;
   const [town, g, folk] = row.split("\t"); for (const w of folk.split(", ")) link(person(w, "b"), area(town, g), MEET, "is found in", "is where you meet", g);
 }
-for (const row of window.NOE_CARDS.split(";")) { const m = /^(.+)=([^*]+)/.exec(row); if (m) link(exact(m[1], ["card"]), exact(m[2], ["unique"]), 4, "turns into", "can be won with", "1"); }
 for (const [boss, keys] of Object.entries(window.NOE_KEYS)) for (const k of keys) { const it = exact(k, ["mechitem"]), b = who(boss); if (it && b) link(it, b, 5, "opens the way to", "is reached with", it.game); }
 for (const g of ["1", "2"]) for (const c of window.NOE_GAME_CLASSES[g]) {
   const base = exact(c.name, ["class"]);
@@ -321,7 +320,7 @@ const USED = 19, PASSIVE = 21, RECIPE = 22, BLOOD_TIE = 23;
     link(passive(name), get(asc, ["class"]), PASSIVE, "is a passive of", "can take", "2"); const n = to && (exact(to, ["faction", "place"]) || who(to)); if (to && !n) throw new Error("no " + to); if (n) link(passive(name), n, 18, "is named after", "gave a name to", "2");
   }
   made(["The Living Blade", "unique"], "is dropped in", "is where you find", "Settlers of Kalguur", IN);
-  link(add("Shattered Triskelion", "currency"), get("Triskelion Flame"), IN, "is what is left of", "ended up as", "2");
+  link(add("Shattered Triskelion", "mechitem"), get("Triskelion Flame"), IN, "is what is left of", "ended up as", "2");
   for (const e of [...nodes]) if (isPerson(e) || e.cat === "monster") { const to = /of the Broken Circle$/.test(e.name) ? "Druids of the Broken Circle" : /^Priest of the Chalice$/.test(e.name) ? "Order of the Chalice" : e.name === "Knight of the Sun" ? "Knights of the Sun" : /^Black Scythe (Arbalest|Arbalist|Mercenary)$/.test(e.name) ? "Black Scythe Mercenaries" : /\bAfarud\b/.test(e.name) ? "Afarud" : null; if (to) link(e, get(to, ["faction"]), IN, "is one of", "counts among its own", e.game); }
 }
 
@@ -346,9 +345,9 @@ for (const e of entries) { const m = /^Captured Soul of (.+)$/.exec(e.name); if 
 {
   const called = new Map(); for (const e of entries) called.set(e.name, [...(called.get(e.name) || []), e]);
   const add = (name, cats, g) => { const n = exact(name, cats); if (n) return n; const e = cats.map(c => (called.get(name) || []).find(e => e.cat === c && (e.game === "b" || e.game === g))).find(Boolean); if (!e) return null; const m = { name, cat: e.cat, game: e.game }; nodes.push(m); call(name, m); return m; };
-  const plainName = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), PRIZES = ["unique", "currency", "mechitem", "socket", "base", "skill", "support"];
-  for (const [card, [, prize]] of JSON.parse(readFileSync(new URL("raw/poedb1-cards.json", import.meta.url), "utf8"))) {
-    const w = plainName(prize).replace(/^\d+x /, ""), to = add(w, PRIZES, "1") || add(w.replace(/^(?:Six-Link|Level \d+) /, ""), PRIZES, "1"), from = to && add(plainName(card), ["card"], "1");
+  const plainName = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), PRIZES = ["unique", "currency", "mechitem", "socket", "base", "skill", "support", "card"];
+  for (const row of window.NOE_CARDS.split(";")) {
+    const [card, w] = row.replace(/\*\d+$/, "").split("="), to = add(w, PRIZES, "1") || add(w, ["mechanic"], "1"), from = to && add(card, ["card"], "1");
     if (from && to) link(from, to, 4, "turns into", "can be won with", "1");
   }
   for (const e of entries) if (e.cat === "skill" || e.cat === "support") { const m = /^(Vaal|Awakened) (.+)$/.exec(e.name), a = m && add(m[2], [e.cat], e.game), b = a && add(e.name, [e.cat], e.game); if (b) link(b, a, USED, "is the " + m[1] + " form of", "has the " + m[1] + " form", e.game); }

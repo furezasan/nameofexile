@@ -89,7 +89,6 @@
   }, true);
   // Ties a name is not part of: the ones they tell of, and the ones whose line names them
   const aside = (n, title, list) => (list.length ? `<h2 class="label">${title}</h2><ul>${list.map(o => `<li${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.from.slug}"><b>${esc(o.from.short)}</b> <span>${esc(o.does)} ${esc(o.to.said)}</span></button>${twist(o) ? COVER : ""}${quote(o, n)}</li>`).join("")}</ul>` : "");
-  const cap = s => s[0].toUpperCase() + s.slice(1);
 
   /* ---------- one name ---------- */
   function showName(n) {

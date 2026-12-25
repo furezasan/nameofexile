@@ -231,91 +231,57 @@ b Tornado Shot [ranger]
 # unique
 1 @Abyssus [marauder]
 1 Aegis Aurora [templar]
-1 Alpha's Howl
 1 @Andvarius
-1 Asenath's Gentle Touch
-1 Ashes of the Stars
 2 @Astramentis
-1 Atziri's Acuity
 1 Atziri's Disfavour [duelist]
-2 Atziri's Step
 1 Badge of the Brotherhood [shadow]
 1 Belly of the Beast [marauder]
 1 Bino's Kitchen Knife [shadow]
-1 Bisco's Collar
 1 Bloodseeker [ranger]
 2 Bones of @Ullr [ranger]
 1 Bottled Faith [templar]
 1 The Brass Dome [marauder]
-1 Carcass Jack
-1 Cherrubim's Maleficence
 2 Choir of the Storm [sorceress]
-1 Cloak of Defiance
 1 Cospri's Malice [shadow]
 1 Crown of Eyes [witch]
-1 Cyclopean Coil
-2 Darkness Enthroned
 b Death's Harp [ranger]
-1 Devoto's Devotion
 1 Doomfletch [ranger]
-1 Doryani's Catalyst
 1 Dying Sun [ranger]
 1 Emperor's Vigilance [templar]
-1 Forbidden Flame
-1 Forbidden Flesh
 2 Ghostwrithe [witch]
-b Goldrim
 2 Hand of Wisdom and Action [monk]
 b Headhunter [ranger,duelist,huntress]
-1 Hrimnor's Resolve
 1 @Hrimsorrow
 1 Hyrri's Ire [ranger]
 1 @Indigon [witch]
 1 Inpulsa's Broken Heart [witch]
-2 Kalandra's Touch
 b Kaom's Heart [marauder,warrior]
 1 @Kintsugi
-1 Kitava's Thirst
 1 Kongor's Undying Rage [marauder]
 1 Le @Heup of All
 1 Lifesprig [witch]
-1 Lightning Coil
 b Lioneye's Glare [ranger]
-1 Mageblood
 1 @Marohi @Erqi [marauder]
-1 Mind of the Council
-2 Ming's Heart
-b Mirror of Kalandra
 1 @Mjolner [templar]
 2 Morior Invictus [warrior]
 1 Ngamahu's Flame [marauder]
 1 @Nimis
-1 Original Sin
-1 Pillar of the Caged God
-1 Pyre
 1 Queen of the Forest [ranger]
 b Quill Rain [ranger]
 2 Rakiata's Flow [huntress]
 1 Rat's Nest [ranger]
 1 Reach of the Council [ranger]
 2 Sacred Flame [sorceress]
-1 Shaper's Touch
 1 Shavronne's Wrappings [witch,templar]
 1 Shroud of the Lightless [witch]
-1 Sire of Shards
 1 @Skyforth
 1 Soul Taker [duelist]
 1 Starforge [duelist]
-b Tabula Rasa
-1 Taste of Hate
 1 The Covenant [witch]
 1 The Squire [templar]
-1 Thread of Hope
 1 Void Battery [witch]
 1 Voidforge [duelist]
 1 Voltaxic Rift [ranger]
-b Wanderlust
-1 Watcher's Eye
 2 Widowhail [ranger]
 1 Windripper [ranger]
 
@@ -485,47 +451,11 @@ b Wanderlust
 1 Witch's Head
 1 Wraith Claws
 # currency
-1 Ancient Orb
-2 Arcanist's Etcher
-b Armourer's Scrap
-2 Artificer's Orb
-1 Awakener's Orb
-b Blacksmith's Whetstone
-1 Blessed Orb
-b Chaos Orb
-1 Chromatic Orb
-b Divine Orb
 1 Eternal Orb
-b Exalted Orb
-b Fracturing Orb
-b Gemcutter's Prism
-b Glassblower's Bauble
-2 Greater Jeweller's Orb
 1 Harbinger's Orb
-b Hinekora's Lock
-1 Jeweller's Orb
 2 Omen of Light
-b Orb of Alchemy
-1 Orb of Alteration
-b Orb of Annulment
-b Orb of Augmentation
-b Orb of Chance
-1 Orb of Dominance
-1 Orb of Fusing
 1 Orb of Horizons
-1 Orb of Regret
-1 Orb of Scouring
-b Orb of Transmutation
-2 Perfect Exalted Orb
-1 Portal Scroll
-b Regal Orb
-1 Sacred Orb
-b Scroll of Wisdom
 2 Simulacrum Splinter
-1 Stacked Deck
-1 Tainted Chaos Orb
-b Vaal Orb
-1 Veiled Chaos Orb
 
 # league
 b Abyss
@@ -934,10 +864,7 @@ b @Kalandra
 1 @Sirus
 1 @Tane @Octavius
 2 The Bloated Miller
-1 The Elder
 1 The Feared
-1 The Maven
-1 The Shaper
 2 The Trialmaster
 1 Uber Elder
 1 @Ulaman
@@ -974,21 +901,17 @@ b @Zana
 1 Abomination
 1 Bandit
 2 Bramble
-1 Carrion Queen
 2 Cultist
 b Devourer
-2 Drowned
 2 Faridun
 b Ghoul
 b Goatman
 1 Harbinger
 b Harpy
 1 Monkey
-1 Necromancer
 1 Ravager
 b Revenant
 b Rhoa
-2 Rotting Hulk
 1 Sanctified
 1 Sea Witch
 b Skeleton
@@ -1143,49 +1066,6 @@ b Withered
 
 # keystone
 b Acrobatics
-b Ancestral Bond
-b Avatar of Fire
-b Blood Magic
-2 Bulwark
-1 Call to Arms
-b Chaos Inoculation
-2 Conduit
-1 Corrupted Soul
-1 Crimson Dance
-1 Divine Shield
-b Eldritch Battery
-2 Elemental Equilibrium
-1 Elemental Overload
-1 Eternal Youth
-1 Ghost Dance
-1 Ghost Reaver
-2 Giant's Blood
-1 Glancing Blows
-2 Heartstopper
-1 Hex Master
-1 Imbalanced Guard
-1 Iron Grip
-b Iron Reflexes
-1 Iron Will
-1 Lethe Shade
-1 Magebane
-b Mind Over Matter
-1 Necromantic Aegis
-2 Oasis
-b Pain Attunement
-1 Perfect Agony
-1 Point Blank
-1 Precise Technique
-b Resolute Technique
-1 Runebinder
-1 Solipsism
-1 Supreme Ego
-1 The Agnostic
-b Unwavering Stance
-b Vaal Pact
-2 Whispers of Doom
-1 Wicked Ward
-b Zealot's Oath
 
 # god
 1 @Abberath
@@ -1257,7 +1137,6 @@ b @Skothe {ezomyte} | Ezomyte isles
 2 Surgeon's Ward
 2 The Cradle
 2 Keth Forge
-2 Abyssal Trove
 b Corruption Chamber
 2 Thaumaturge's Laboratory
 b Hall of Offerings
@@ -1341,10 +1220,8 @@ b Sacrificial Chamber
 1 Locus of Corruption
 1 Catalyst of Corruption
 b Atlas
-1 Burial Chambers
 2 Citadel
 2 @Clearfell
-1 Crimson Temple
 b @Ezomyr
 b @Ezomyte
 2 @Freythorn
@@ -1595,33 +1472,11 @@ b Father of War {karui,war} | Tukohama's title
 1 Fate Cards
 1 Cauldron
 2 Rite of the Nameless
-2 Spreading Darkness
-2 Mysterious Rites
-2 Between Two Worlds
-2 Reborn in Shadow
-2 Bring Forth the Unseen
-2 Magnanimous Offerings
 2 Xesht's Fervour
-2 Tear Open the Rift
-2 Shape the Chains
-2 Swelling Hives
-2 Provoke the Swarm
-2 Sole Purpose
-2 Reality Wound
-2 Moment of Risk
 2 Trial of Madness
-2 Recurring Nightmares
 2 Fracturing Mirror
 2 Verisium Remnant
 2 Runic Inscription
-2 Lord of the Pit
-2 Stir the Swarm
-2 Armaments of Evil
-2 Stolen Authority
-2 Power Relays
-2 Transcendent Progress
-2 Royal Prerogative
-2 Bloodrite Vestments
 2 Shadow Over Ogham
 2 Sands of Ruin
 2 Death in the Ranges

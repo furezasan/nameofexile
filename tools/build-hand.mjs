@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const DATA = new URL("../data/", import.meta.url), OUT = new URL("../js/data.js", import.meta.url);
 const read = f => readFileSync(new URL(f, DATA), "utf8").replace(/\r\n/g, "\n");
 // { section: its lines }, "" for a file without sections. Lines that start with // are notes
-function sections(file) {
+export function sections(file) {
   const out = {}; let at = "";
   for (const l of read(file).split("\n")) { const m = /^\[([a-z ]+)\]$/.exec(l); if (m) at = m[1]; else if (l && !l.startsWith("//")) (out[at] ||= []).push(l); }
   return out;
@@ -17,7 +17,7 @@ export function handData() {
   return {
     NOE_CLASSES: classes, NOE_CATEGORIES: categories, NOE_KINDS: row(kinds.kinds), NOE_DATA: "\n" + names + "\n", NOE_JOKES: block(jokes.spellings),
     NOE_KEYS: Object.fromEntries(sections("boss-keys.txt")[""].map(l => { const [boss, keys] = l.split(" = "); return [boss, keys.split("; ")]; })),
-    NOE_CARDS: row(sections("cards.txt")[""]), NOE_LORE: row(sections("item-people.txt")[""]), NOE_MODS: block(jokes.uniques), NOE_REACTS: block(sections("class-reactions.txt")[""]),
+    NOE_LORE: row(sections("item-people.txt")[""]), NOE_MODS: block(jokes.uniques), NOE_REACTS: block(sections("class-reactions.txt")[""]),
     NOE_ACTIVE: says.active.join("\n"), NOE_SAYINGS: block(says.sayings), NOE_COLOURS: block(says.colours), NOE_ODD: row(kinds.odd), NOE_VOICES: row(taunts.voices), NOE_STATS: row(kinds.stats),
     NOE_TAUNTS: row(taunts.taunts), NOE_TAUNT_FRAMES: taunts.frames.join("|"), NOE_TAUNT_LOSSES: taunts.losses.join(" "), NOE_WELL_KNOWN: row(kinds["well known"])
   };

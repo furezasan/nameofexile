@@ -1,5 +1,5 @@
 // Data quality: which words are the game's and which are ours, whether entries written by hand really exist, and where words run thin.
-//   node tools/check-words.mjs            the summary, with every word of our lists in tools/word-origins.tsv and every unproven name in tools/names-to-check.tsv
+//   node tools/check-words.mjs            the summary, with every word of our lists in tools/word-origins.tsv and every unproven name in tools/raw/names-to-check.tsv
 // A word is "name" when the game names something with it, "text" when only its voice lines, flavour text or mods say it, and "ours" when neither does.
 // Reads tools/raw (see the fetch-*.mjs files), so it checks against the downloaded game files and not against our own lists.
 import { readFileSync, readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
@@ -32,7 +32,7 @@ for (const f of files(RAW)) {
 const proof = new Set(readFileSync(join(ROOT, "tools/names-confirmed.tsv"), "utf8").split(/\r?\n/).map(l => l.split("\t").slice(0, 2).join(" ")));      // looked up by hand or on poedb
 for (const x of byHand) if (proof.has(x.game + " " + x.name)) wanted.set(key(x.name), true);
 const lost = byHand.filter(x => x.name && wanted.get(key(x.name)) === false);
-writeFileSync(join(ROOT, "tools/names-to-check.tsv"), [...new Set(lost.map(x => x.game + "\t" + x.name + "\t" + x.cat + "\t" + x.from))].join("\n") + "\n");      // for check-names.mjs, and then for a person
+writeFileSync(join(ROOT, "tools/raw/names-to-check.tsv"), [...new Set(lost.map(x => x.game + "\t" + x.name + "\t" + x.cat + "\t" + x.from))].join("\n") + "\n");      // for check-names.mjs, and then for a person
 
 // 2. Every word of ours: where it stands, and whether the game has it
 const inNames = new Map();

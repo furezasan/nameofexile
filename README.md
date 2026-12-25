@@ -37,6 +37,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/item-people.txt`, `data/class-reactions.txt` | Who an item's text is about, and what each class says of a boss |
 | `data/jokes.txt`, `data/sayings.txt`, `data/taunts.txt` | Jokes made for one name, how broad ideas talk, and what the Raven taunts you about |
 | `data/name-kinds.txt`, `data/boss-keys.txt`, `data/classes.json` | What a name is where its list says too little, what opens the way to a boss, and the classes |
+| `data/cards.txt`, `data/data-additions.txt` | The few divination cards and names the downloads don't have or have wrong. All the rest comes by itself |
 | `js/data.js` | Made from those by `tools/build-hand.mjs`, so don't edit it by hand |
 | `js/themes.js` | Themes, related words and creatures |
 | `data/stand-ins.txt`, `data/short-forms.txt`, `data/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
@@ -61,7 +62,6 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole, with where its phrases begin and end (`tools/cut-phrases.mjs`). Loaded after the first names. Made by `tools/build-data.mjs` |
 | `data/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |
-| `lists/` | Ready-made names for other tools, 1,000 for each game and tone: `https://nameofexile.com/lists/poe1-epic.txt`. `lists/index.json` says what there is. Made by `tools/build-lists.mjs` |
 | `js/ties.js` | The same connections for the names, made along with the graph |
 | `tests/` | The checks. `tests/run.mjs` runs them |
 | `tools/` | Scripts that download game data and build the site |

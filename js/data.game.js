@@ -9,12 +9,17 @@ window.NOE_GAME_DATA = `
 1 Adaptive Reaction | Atlas passive
 2 Adversary's Hoard {wealth} | Atlas passive
 1 All That Glitters | Atlas passive
+1 Amber Infusion | Atlas passive
+1 Amplified Artefacts | Atlas passive
+1 Amplified Energies | Atlas passive
 1 An Honest Job | Atlas passive
 2 Ancient Activations | Atlas passive
 1 Ancient Decay {chaos} | Atlas passive
 2 Ancient Enmities | Atlas passive
 2 Ancient Inscriptions | Atlas passive
+1 Ancient Writings | Atlas passive
 1 Answered Appeals | Atlas passive
+1 Arbitrary Tenets | Atlas passive
 2 Archaic Corruption {chaos,vaal} | Atlas passive
 2 Armaments of Evil {@abyss} | Atlas passive
 2 Atziri's Assets {@vaal,vaal} | Atlas passive
@@ -25,6 +30,7 @@ window.NOE_GAME_DATA = `
 2 Between Two Worlds | Atlas passive
 2 Beyond Reality | Atlas passive
 1 Big Game | Atlas passive
+1 Bismuth Infusion | Atlas passive
 1 Black Thumb | Atlas passive
 2 Blackblooded Dominance | Atlas passive
 2 Blessing of the Source {@abyss,holy} | Atlas passive
@@ -32,6 +38,8 @@ window.NOE_GAME_DATA = `
 2 Blood on the Stones {blood,physical} | Atlas passive
 2 Bloodrite Vestments {@vaal,blood} | Atlas passive
 2 Bountiful Bloodlines {blood} | Atlas passive
+1 Bountiful Harvest | Atlas passive
+1 Brave The Tower | Atlas passive
 1 Breachlord Bloodline {forge,void} | Bloodline, Breach
 2 Breeding Program {@dream} | Atlas passive
 2 Breeding Season | Atlas passive
@@ -46,9 +54,11 @@ window.NOE_GAME_DATA = `
 2 Call of the Spirits {spirit} | Atlas passive
 2 Careful Procurement | Atlas passive
 1 Casing the Joint | Atlas passive
+1 Cassia's Pride | Atlas passive
 2 Cataclysm Survivors | Atlas passive
 2 Cataclysm's Wake | Atlas passive
 1 Catarina Bloodline {undead} | Bloodline, Catarina
+1 Chain of Command | Atlas passive
 1 Chaos Bloodline {chaos} | Bloodline, The Trialmaster
 2 Civil Contentment | Atlas passive
 2 Civil Turmoil | Atlas passive
@@ -63,12 +73,15 @@ window.NOE_GAME_DATA = `
 2 Constant Crossroads | Atlas passive
 2 Contagious Carrion | Atlas passive
 1 Contested Development | Atlas passive
+1 Contract Killers | Atlas passive
 1 Corrupted Gaze {chaos} | Atlas passive
 2 Corrupted Infusion {chaos} | Atlas passive
 2 Corrupted Lattices {chaos} | Atlas passive
 2 Craftsman's Creed {forge,oath} | Atlas passive
 1 Cryptic Gateway {undead} | Atlas passive
+1 Crystal Lattice | Atlas passive
 2 Crystal Realm | Atlas passive
+1 Crystal Resonance | Atlas passive
 1 Crystalline Carapaces | Atlas passive
 2 Crystalline Growths | Atlas passive
 2 Crystalline Overgrowth | Atlas passive
@@ -76,6 +89,7 @@ window.NOE_GAME_DATA = `
 2 Cultivate the Sea {sacrifice,sea} | Atlas passive
 2 Curious Spirits {spirit} | Atlas passive
 2 Dam the River | Atlas passive
+1 Dance of Destruction | Atlas passive
 2 Dangerous Game | Atlas passive
 2 Dark Bloodlines {@abyss,blood,chaos} | Atlas passive
 2 Dark Depths {@abyss,chaos} | Atlas passive
@@ -87,20 +101,25 @@ window.NOE_GAME_DATA = `
 2 Depths Chance {@abyss} | Atlas passive
 2 Desert Adept {maraketh} | Atlas passive
 2 Desert Mastery {maraketh} | Atlas passive
+1 Destructive Play | Atlas passive
 1 Devoted Carapaces | Atlas passive
 1 Devout Pursuit | Atlas passive
 1 Dimensional Foothold | Atlas passive
 2 Directed Worship | Atlas passive
 2 Disengaged Safeties | Atlas passive
 2 Distant Origins | Atlas passive
+1 Distinguished Demolitionist | Atlas passive
 2 Diverse Control {@dream} | Atlas passive
 2 Divine Power {holy} | Atlas passive
 2 Divined Blessing {holy} | Atlas passive
 2 Double or Nothing | Atlas passive
+1 Doubling Season | Atlas passive
+1 Drawn to Power | Atlas passive
 2 Drawn to the Light {holy} | Atlas passive
 2 Dressed in Fineries | Atlas passive
 2 Ecological Shift | Atlas passive
 2 Edict's Aftermath | Atlas passive
+1 Educated Upbringing | Atlas passive
 1 Effective Leadership | Atlas passive
 2 Efficient Arteries {@vaal} | Atlas passive
 1 Emblematic | Atlas passive
@@ -112,8 +131,10 @@ window.NOE_GAME_DATA = `
 2 Eons of Contamination | Atlas passive
 2 Eons of Domination | Atlas passive
 2 Eons of Escalation | Atlas passive
+1 Epidemiology | Atlas passive
 2 Essence Dowsing | Atlas passive
 2 Essence Transference {@dream} | Atlas passive
+1 Etched by Acid | Atlas passive
 1 Eternal Hunt {eternal,hunt} | Atlas passive
 1 Eternal Torment {eternal} | Atlas passive
 1 Eve of Invasion | Atlas passive
@@ -127,6 +148,7 @@ window.NOE_GAME_DATA = `
 1 Expert Reconnaissance | Atlas passive
 1 Explorative Carapaces | Atlas passive
 2 Exquisite Design {@dream} | Atlas passive
+1 Extreme Archaeology | Atlas passive
 2 Fabled Showdown | Atlas passive
 1 Face Off | Atlas passive
 2 Face the Past | Atlas passive
@@ -134,14 +156,17 @@ window.NOE_GAME_DATA = `
 2 Famous Locals | Atlas passive
 1 Farrul Bloodline {azmeri,beast} | Bloodline, Farrul
 1 Fear of the Light {holy} | Atlas passive
+1 Fecund Colony | Atlas passive
 2 Feeling Lucky | Atlas passive
 2 Fellow Outcasts {exile} | Atlas passive
 1 Fiendish Opulence | Atlas passive
 2 Fit for a King {royal} | Atlas passive
 2 Flesh Flower {@dream,blood} | Atlas passive
+1 Flexible Dogma | Atlas passive
 1 For Love of the Queen {royal} | Atlas passive
 2 Forest Adept {nature} | Atlas passive
 2 Forest Mastery {nature} | Atlas passive
+1 Fortified Dominance | Atlas passive
 2 Fortunate Path | Atlas passive
 2 Frantic Invasion {@dream} | Atlas passive
 1 Frantic Mining | Atlas passive
@@ -159,16 +184,19 @@ window.NOE_GAME_DATA = `
 2 Ghastly Relics {@abyss} | Atlas passive
 2 Gift of the Cleansed | Atlas passive
 2 Grand Mirror Chance {@delirium,wealth} | Atlas passive
+1 Grasp the Past | Atlas passive
 2 Grass Adept | Atlas passive
 2 Grass Mastery | Atlas passive
 2 -Greater Gifts | Atlas passive
 2 Growing Wealth {@dream,wealth} | Atlas passive
 2 Grueling Journey | Atlas passive
+1 Gruelling Gauntlet | Atlas passive
 1 Guarded Hoards {wealth} | Atlas passive
 2 Guiding Light {holy} | Atlas passive
 2 Gutting and Skinning | Atlas passive
 2 Harmonic Corruption {chaos,vaal} | Atlas passive
 1 Harrowing Carapaces | Atlas passive
+1 Haruspicy | Atlas passive
 2 He Approaches | Atlas passive
 2 Head of the Snake {beast} | Atlas passive
 2 Healing the Land | Atlas passive
@@ -194,6 +222,7 @@ window.NOE_GAME_DATA = `
 2 Increased Tribute | Atlas passive
 1 Inspired Darkness {chaos} | Atlas passive
 2 Intensifying Energies | Atlas passive
+1 Invasive Adversaries | Atlas passive
 2 Invigorated Sacrifices {sacrifice} | Atlas passive
 2 Irregular Stones {physical} | Atlas passive
 2 Keen Appraisal | Atlas passive
@@ -214,6 +243,7 @@ window.NOE_GAME_DATA = `
 1 Lucky Guess | Atlas passive
 1 Lycia Bloodline | Bloodline, Lycia
 2 Magnanimous Offerings {sacrifice} | Atlas passive
+1 Massing Forces | Atlas passive
 2 Matriarch's Power | Atlas passive
 2 Mechanical Guardians {holy} | Atlas passive
 2 Merging Worlds | Atlas passive
@@ -227,7 +257,9 @@ window.NOE_GAME_DATA = `
 1 Mortal Gateway {undead} | Atlas passive
 2 Mountain Adept | Atlas passive
 2 Mountain Mastery | Atlas passive
+1 Mounting Modifiers | Atlas passive
 2 Multi-Dimensional Lattice | Atlas passive
+1 Multiplying Modifiers | Atlas passive
 2 Mutating Monsters | Atlas passive
 2 Mysteries of Silence | Atlas passive
 2 Mysterious Gifts | Atlas passive
@@ -238,6 +270,7 @@ window.NOE_GAME_DATA = `
 2 Nemesis Rising | Atlas passive
 1 No Honour Among Thieves | Atlas passive
 1 Obsessed with Vengeance | Atlas passive
+1 Occult Devotion | Atlas passive
 2 Offerings to the Queen {@vaal,royal,sacrifice} | Atlas passive
 2 Old Pirate's Trick {pirate} | Atlas passive
 1 Olroth Bloodline {kalguur} | Bloodline, Olroth
@@ -247,13 +280,16 @@ window.NOE_GAME_DATA = `
 2 On the Wind | Atlas passive
 2 Ongoing Chants | Atlas passive
 2 Organised Forces | Atlas passive
+1 Orichalcum Infusion | Atlas passive
 1 Oshabi Bloodline {blood,exile} | Bloodline, Oshabi
 1 Outcasted Carapaces {exile} | Atlas passive
+1 Overloaded Circuits | Atlas passive
 2 Overlord's Domain | Atlas passive
 2 Overlord's Influence | Atlas passive
 1 Packed with Energy | Atlas passive
 1 Pale Clarion | Atlas passive
 1 Paranoid Fixation | Atlas passive
+1 Paranormal Meeting | Atlas passive
 2 Partial Translations | Atlas passive
 1 Pathological | Atlas passive
 2 Patient Battue | Atlas passive
@@ -272,31 +308,42 @@ window.NOE_GAME_DATA = `
 2 Precursor Influence | Atlas passive
 1 Primal Drought {beast} | Atlas passive
 1 Profitable Prayers {holy} | Atlas passive
+1 Prolific Essence | Atlas passive
 2 Promised Devotion {oath} | Atlas passive
+1 Prospector's Luck | Atlas passive
 1 Prospero's Wager | Atlas passive
 2 Protected Treasures {@vaal,wealth} | Atlas passive
 1 Protracted Battle {war} | Atlas passive
+1 Prove Yourself Worthy | Atlas passive
 2 Provoke the Swarm {@dream} | Atlas passive
 2 Radiant Waystones {holy,sun} | Atlas passive
+1 Rampant Growth | Atlas passive
 1 Rather Not | Atlas passive
 2 Reactive Hiveseeding {@dream} | Atlas passive
+1 Reactive Swarm | Atlas passive
 2 Reality Wound {@dream} | Atlas passive
 2 Reborn in Shadow {chaos} | Atlas passive
 2 Recurring Nightmares {@delirium,madness,night} | Atlas passive
 2 Reduced Destabilization {@vaal} | Atlas passive
 2 Reinvigorated Sacrifices {sacrifice} | Atlas passive
 1 Remarkable Relics | Atlas passive
+1 Remembered Kindness | Atlas passive
 2 Remnants of Greatness | Atlas passive
 2 Remnants of Power | Atlas passive
+1 Remnants of the Past | Atlas passive
 2 Resonant Lattice | Atlas passive
 1 Resource Reallocation | Atlas passive
 2 Riches of the Empire {@vaal,wealth} | Atlas passive
 2 Rising Danger | Atlas passive
+1 Rogue Trader | Atlas passive
 2 Rotting Bones {@abyss,undead} | Atlas passive
 2 Royal Lenience {royal} | Atlas passive
 2 Royal Prerogative {@vaal,royal} | Atlas passive
 1 Royal Souls {royal,undead} | Atlas passive
 2 Royal Tithe {oath,royal,sacrifice} | Atlas passive
+1 Ruckus | Atlas passive
+1 Ruinous Wager | Atlas passive
+1 Runic Distortion | Atlas passive
 1 Sacred Lands {holy} | Atlas passive
 2 Sacred Sap {holy} | Atlas passive
 1 Saresh Bloodline {chaos,faridun} | Bloodline, Saresh
@@ -304,7 +351,9 @@ window.NOE_GAME_DATA = `
 1 Scratchin' up the Ground | Atlas passive
 1 Screaming Whispers {madness} | Atlas passive
 1 Sealed Domain | Atlas passive
+1 Seance | Atlas passive
 2 Seasonal Blessing {holy} | Atlas passive
+1 Secret Compartments | Atlas passive
 1 Secret Stash | Atlas passive
 2 Secrets of the Ancients {@vaal} | Atlas passive
 2 Secrets of the Azmeri {azmeri} | Atlas passive
@@ -312,10 +361,14 @@ window.NOE_GAME_DATA = `
 2 Serle's Legacy | Atlas passive
 2 Shadow of Undeath {@abyss,chaos} | Atlas passive
 2 Shape the Chains {@dream} | Atlas passive
+1 Shaping the Mountains | Atlas passive
 1 Shaping the Seas {sea} | Atlas passive
+1 Shaping the Skies | Atlas passive
 1 Shaping the Valley | Atlas passive
+1 Shaping the World | Atlas passive
 2 Shattered Questions {physical} | Atlas passive
 2 Shining Trail {holy} | Atlas passive
+1 Significant Troves | Atlas passive
 1 Skittering Darkness {chaos} | Atlas passive
 1 Skittering Swarms | Atlas passive
 2 Sole Purpose {@dream} | Atlas passive
@@ -327,6 +380,7 @@ window.NOE_GAME_DATA = `
 2 Spoils of War {war} | Atlas passive
 2 Sprawling Rupture {@abyss} | Atlas passive
 2 Spreading Darkness {chaos} | Atlas passive
+1 Stand Your Ground | Atlas passive
 2 Steady Development | Atlas passive
 2 Stir the Swarm {@abyss} | Atlas passive
 2 Stitch the Flesh {blood} | Atlas passive
@@ -337,17 +391,22 @@ window.NOE_GAME_DATA = `
 2 Strategic Advantage | Atlas passive
 2 Study the Chains {@dream} | Atlas passive
 1 Sturdy Construction | Atlas passive
+1 Subtle Manipulations | Atlas passive
 1 Sulphite Infusion | Atlas passive
+1 Supplication | Atlas passive
 2 Swamp Adept | Atlas passive
 2 Swamp Mastery | Atlas passive
 1 Swarming Hive | Atlas passive
 2 Swelling Hives {@dream} | Atlas passive
 1 Swelling Ranks | Atlas passive
 2 Symbiotic Strongboxes | Atlas passive
+1 Syncretism | Atlas passive
 1 Synthesised Stability | Atlas passive
 1 Tainted Carapaces | Atlas passive
+1 Tamper-Proof | Atlas passive
 2 Tear Open the Rift {@dream} | Atlas passive
 2 Tempting Offers | Atlas passive
+1 That Which You Seek | Atlas passive
 2 The Chosen Path | Atlas passive
 1 The Dutiful Soldier {war} | Atlas passive
 2 The High Road | Atlas passive
@@ -357,19 +416,25 @@ window.NOE_GAME_DATA = `
 1 The Hunt for Saqawal {azmeri,hunt} | Atlas passive
 2 The Journey Ahead | Atlas passive
 2 The Lost Architect {@vaal,exile} | Atlas passive
+1 The Most Toys | Atlas passive
+1 The Paths Not Taken | Atlas passive
 1 The Price of Progress | Atlas passive
 2 The Quest Continues | Atlas passive
 1 The Singular Eternity | Atlas passive
+1 Thorough Exploration | Atlas passive
+1 Timeless Conflict | Atlas passive
 1 Towering Carapaces | Atlas passive
 1 Trade Embargo | Atlas passive
 1 Trail of Destruction | Atlas passive
 2 Training and Preparation {@vaal} | Atlas passive
 2 Transcendent Progress {@vaal,ascension} | Atlas passive
 1 Trapping Carapaces {hunt} | Atlas passive
+1 Traumatic Experience | Atlas passive
 2 Traveller's Woe | Atlas passive
 2 Treasure Coves {wealth} | Atlas passive
 2 Treasured Caches {wealth} | Atlas passive
 2 Trove Seekers | Atlas passive
+1 Twice Tempted | Atlas passive
 2 Twin Threats | Atlas passive
 1 Two-Hearted Hunt {blood,hunt} | Atlas passive
 2 Umbral Gathering | Atlas passive
@@ -379,15 +444,19 @@ window.NOE_GAME_DATA = `
 2 Unforeseen Threats | Atlas passive
 2 Unholy Influence {@abyss,chaos} | Atlas passive
 1 Unimaginable Horrors | Atlas passive
+1 Unrelenting Torment | Atlas passive
 2 Unseen Rivers | Atlas passive
 2 Unstable Energies | Atlas passive
 2 Untold Histories | Atlas passive
+1 Unwavering Vision | Atlas passive
 1 Vault of Mysteries | Atlas passive
 1 Velka Bloodline {sea,undead} | Bloodline, Velka
 2 Verdant Growth {nature} | Atlas passive
 2 Vile Treasures {@abyss,chaos,wealth} | Atlas passive
+1 Violent Skirmish | Atlas passive
 2 Viridi's Sacrifice {azmeri,sacrifice} | Atlas passive
 1 Vivid Drought | Atlas passive
+1 Vivid Memories | Atlas passive
 2 Volatile Connection | Atlas passive
 1 Voracious Throng | Atlas passive
 1 Votive Hoard {wealth} | Atlas passive
@@ -396,10 +465,13 @@ window.NOE_GAME_DATA = `
 2 Water Adept | Atlas passive
 2 Water Mastery | Atlas passive
 2 Well-equipped Opponents | Atlas passive
+1 Wellspring of Creation | Atlas passive
 1 Wild Drought {beast} | Atlas passive
 2 Will of the Draiocht | Atlas passive
 2 Wombgift Quantity {@dream} | Atlas passive
+1 Wrath of the Cosmos | Atlas passive
 2 Xipocado's Machinations {@vaal} | Atlas passive
+1 Yield Upon Yield | Atlas passive
 1 House @Keita {oath} | Trarthan house of mercenaries
 1 House @Cyaxan {oath} | Trarthan house of mercenaries
 1 House @Azadi {oath} | Trarthan house of mercenaries
@@ -1103,10 +1175,7 @@ b Elemental Ailments | Keyword
 2 Runeforging | Crafting
 2 Runic Ward | Defence
 2 Honour | Trial of the Sekhemas
-1 Ruinous Wager | Atlas passive
-1 Gruelling Gauntlet | Atlas passive
 1 Blind Allegiance | Atlas passive
-1 Occult Devotion | Atlas passive
 1 Dogmatic Fervour | Atlas passive
 1 Sacrificial Due | Atlas passive
 1 Exacting Tribute | Atlas passive
@@ -1116,8 +1185,6 @@ b Elemental Ailments | Keyword
 1 Spoils of War | Atlas passive
 1 Battle-Tested | Atlas passive
 1 Leader of Men | Atlas passive
-1 Chain of Command | Atlas passive
-1 Reactive Swarm | Atlas passive
 1 Abyssal Weaving | Abyss, Chest full of threads
 1 Crowkeeper {storm} | Covens Fate
 1 Sanguine {blood} | Covens Fate
@@ -1250,15 +1317,9 @@ b Large Strongbox | Strongbox
 2 The Sanguar
 2 The Bloodbound
 2 The Twilight Order
-1 Vivid Memories | Atlas passive
-1 Ancient Writings | Atlas passive
 1 Outside Entities | Atlas passive
 1 Exodus of Souls | Atlas passive
 1 Fortune's Favour | Atlas passive
-1 Arbitrary Tenets | Atlas passive
-1 Drawn to Power | Atlas passive
-1 Yield Upon Yield | Atlas passive
-1 Wellspring of Creation | Atlas passive
 1 Multiple Fronts | Atlas passive
 1 Mystical Woods | Atlas passive
 1 Suffused with Darkness | Atlas passive
@@ -1266,18 +1327,12 @@ b Large Strongbox | Strongbox
 1 Exotic Repositories | Atlas passive
 1 Mycelial Swarm | Atlas passive
 1 Trialmaster's Boon | Atlas passive
-1 Seance | Atlas passive
 1 What Lies Beneath | Atlas passive
-1 Educated Upbringing | Atlas passive
 1 Hidden Flank | Atlas passive
 1 Architects of Demise | Atlas passive
 1 Hunting Grounds | Atlas passive
 1 Kalguuran Companionship | Atlas passive
-1 Haruspicy | Atlas passive
-1 Etched by Acid | Atlas passive
 1 Group Solidarity | Atlas passive
-1 Paranormal Meeting | Atlas passive
-1 Prolific Essence | Atlas passive
 1 Bound for Utzaal | Atlas passive
 1 Beckoning Horror | Atlas passive
 1 Awakened Depths | Atlas passive
@@ -1286,17 +1341,12 @@ b Large Strongbox | Strongbox
 1 Soldiers of Yore | Atlas passive
 1 Recrystallisation | Atlas passive
 1 Endangered Species | Atlas passive
-1 Stand Your Ground | Atlas passive
 1 Torn Veil | Atlas passive
-1 Remnants of the Past | Atlas passive
 1 Arboriculture | Atlas passive
 1 Blended Realities | Atlas passive
 1 Altered Prophecy | Atlas passive
-1 Flexible Dogma | Atlas passive
-1 Extreme Archaeology | Atlas passive
 1 Anomie | Atlas passive
 1 Timeworn Sands | Atlas passive
-1 Massing Forces | Atlas passive
 1 Ailith's Provocation | Atlas passive
 1 Stacked Odds | Atlas passive
 1 Descent Into Madness | Atlas passive
@@ -1309,69 +1359,49 @@ b Large Strongbox | Strongbox
 1 True Terrors | Atlas passive
 1 Lost in Transit | Atlas passive
 1 Conquered Conquerors | Atlas passive
-1 The Most Toys | Atlas passive
 1 Darkness Rising | Atlas passive
 1 Divide and Conquer | Atlas passive
 1 Lightless Chasm | Atlas passive
 1 Fortune Seeker | Atlas passive
-1 Supplication | Atlas passive
 1 Fata Morgana | Atlas passive
-1 The Paths Not Taken | Atlas passive
 1 Dead and Buried | Atlas passive
 1 Clawed Open | Atlas passive
 1 Verisium Infusion | Atlas passive
 1 Verdant Lands | Atlas passive
-1 Cassia's Pride | Atlas passive
 1 Hidden Horrors | Atlas passive
 1 Beasts of Prey | Atlas passive
 1 Crimson Infusion | Atlas passive
-1 Tamper-Proof | Atlas passive
 1 Royal Guard | Atlas passive
 1 Arch Enemy | Atlas passive
 1 Trial by Fire | Atlas passive
 1 Time Dilation | Atlas passive
-1 Syncretism | Atlas passive
-1 Invasive Adversaries | Atlas passive
 1 Unconditional Release | Atlas passive
-1 Crystal Lattice | Atlas passive
 1 Exiled Will | Atlas passive
 1 Ancient Machinations | Atlas passive
-1 Violent Skirmish | Atlas passive
 1 Sprawling Veins | Atlas passive
 1 Celestial Presence | Atlas passive
 1 Protracted Siege | Atlas passive
 1 Enduring Legacy | Atlas passive
-1 Subtle Manipulations | Atlas passive
 1 Path of Worship | Atlas passive
-1 Rampant Growth | Atlas passive
 1 Affluent Parasites | Atlas passive
 1 Passage of Time | Atlas passive
 1 Seeing Double | Atlas passive
 1 Virulent Plague | Atlas passive
 1 Abyssal Army | Atlas passive
-1 Multiplying Modifiers | Atlas passive
-1 Unrelenting Torment | Atlas passive
 1 Phantom Anomalies | Atlas passive
 1 Apex Predators | Atlas passive
 1 Trarthan Vapours | Atlas passive
 1 Eldritch Gaze | Atlas passive
 1 Fate Bespoken | Atlas passive
-1 Ruckus | Atlas passive
 1 House Supremacy | Atlas passive
-1 Significant Troves | Atlas passive
 1 Twist of Fate | Atlas passive
-1 Mounting Modifiers | Atlas passive
 1 Biological Vector | Atlas passive
 1 Immunosuppression | Atlas passive
-1 Dance of Destruction | Atlas passive
 1 Controlled Detonation | Atlas passive
 1 Subterranean Treasures | Atlas passive
-1 Amber Infusion | Atlas passive
-1 Prove Yourself Worthy | Atlas passive
 1 Word of the Exarch | Atlas passive
 1 Power Struggle | Atlas passive
 1 Kindled Flame | Atlas passive
-1 Brave The Tower | Atlas passive
 1 Unlikely Partnership | Atlas passive
 1 Gross Abnormalities | Atlas passive
 1 Trial of Glory | Atlas passive
@@ -1381,30 +1411,20 @@ b Large Strongbox | Strongbox
 1 Blood Feud | Atlas passive
 1 Ancient Technologies | Atlas passive
 1 Unearthed Construct | Atlas passive
-1 Traumatic Experience | Atlas passive
 1 Renowned Fighter | Atlas passive
 1 Explorer's Reliquary | Atlas passive
-1 Fortified Dominance | Atlas passive
 1 Servants of the Well | Atlas passive
 1 The Shadow of Hunger | Atlas passive
 1 Repressed Emotion | Atlas passive
-1 Distinguished Demolitionist | Atlas passive
 1 Ill Feeling | Atlas passive
-1 That Which You Seek | Atlas passive
-1 Contract Killers | Atlas passive
 1 Controlled Chaos | Atlas passive
-1 Grasp the Past | Atlas passive
 1 Scent of Blood | Atlas passive
-1 Rogue Trader | Atlas passive
 1 Unexpected Stranger | Atlas passive
 1 Augured Cache | Atlas passive
 1 Military Reserves | Atlas passive
 1 Height of Horror | Atlas passive
 1 Secrets Unveiled | Atlas passive
-1 Doubling Season | Atlas passive
 1 High Stakes | Atlas passive
-1 Timeless Conflict | Atlas passive
-1 Wrath of the Cosmos | Atlas passive
 1 Fertile Ground | Atlas passive
 1 Nose-to-Tail | Atlas passive
 1 Herd Mentality | Atlas passive
@@ -1414,34 +1434,24 @@ b Large Strongbox | Strongbox
 1 Extra Provisions | Atlas passive
 1 A Light in the Dark | Atlas passive
 1 Secrets of the Vaal | Atlas passive
-1 Overloaded Circuits | Atlas passive
-1 Bountiful Harvest | Atlas passive
-1 Runic Distortion | Atlas passive
 1 Chittering Champions | Atlas passive
-1 Fecund Colony | Atlas passive
 1 Baptised by Fire | Atlas passive
 1 Dextral Threads | Atlas passive
 1 Call of the Grove | Atlas passive
 1 The Light of Dawn | Atlas passive
 1 Hard Bargain | Atlas passive
 1 Fated Meeting | Atlas passive
-1 Amplified Energies | Atlas passive
 1 Head of the Snake | Atlas passive
 1 Unbecoming Emotion | Atlas passive
 1 Heart of the Grove | Atlas passive
-1 Crystal Resonance | Atlas passive
 1 Sustained Horde | Atlas passive
 1 Faith in Arms | Atlas passive
 1 False Prophets | Atlas passive
 1 Supernatural Genesis | Atlas passive
-1 Remembered Kindness | Atlas passive
 1 Fellow Hunter | Atlas passive
-1 Epidemiology | Atlas passive
 1 Nature's Favour | Atlas passive
 1 Deep Bloodlines | Atlas passive
 1 Untold Riches | Atlas passive
-1 Twice Tempted | Atlas passive
-1 Orichalcum Infusion | Atlas passive
 1 Loot and Pillage | Atlas passive
 1 Nothing Ventured, Nothing Gained | Atlas passive
 1 Sinistral Threads | Atlas passive
@@ -1450,24 +1460,14 @@ b Large Strongbox | Strongbox
 1 Mineral Influence | Atlas passive
 1 Speaker of the Dead | Atlas passive
 1 Reality Tether | Atlas passive
-1 Secret Compartments | Atlas passive
-1 Thorough Exploration | Atlas passive
 1 Gilded Armour | Atlas passive
 1 Emerging Realities | Atlas passive
 1 Templar Ingenuity | Atlas passive
-1 Amplified Artefacts | Atlas passive
 1 Threadbare | Atlas passive
-1 Prospector's Luck | Atlas passive
-1 Unwavering Vision | Atlas passive
-1 Bismuth Infusion | Atlas passive
-1 Destructive Play
 1 Up the Stakes
 1 Back to Basics
 1 Malignant Modifiers
-1 Shaping the Mountains
-1 Shaping the Skies
 1 Shaping the Valleys
-1 Shaping the World
 1 Dream within a Dream
 1 Hostile Territory
 1 Dream Corruption
@@ -3649,8 +3649,8 @@ b Andvarius <ring>
 1 Angler's Plait
 1 Annihilation's Approach <boots,freeze,speed>
 1 Apep's Rage <rage,wand,poison,mana>
-1 Apep's Slumber <shield,soul,poison>
-b Apep's Supremacy {vaal} <shield:1,soul:1,poison,bleed:1>
+1 Apep's Slumber <soul,shield,poison>
+b Apep's Supremacy {vaal} <soul:1,shield:1,poison,bleed:1>
 1 Apex Mode <jewel,crit>
 1 Apparitions <jewel,minion,speed>
 2 Apron of Emiran <bleed>
@@ -3685,7 +3685,7 @@ b Atziri's Acuity {vaal} <gloves,leech,crit,bleed:2>
 1 Atziri's Reflection {vaal} <shield,curse,speed>
 1 Atziri's Reign {eternal,vaal} <jewel,soul>
 b Atziri's Rule {vaal} <staff,storm:1,stun:1,shield:1>
-b Atziri's Splendour {vaal} <gloves:2,boots:2,helmet:2,shield:2>
+b Atziri's Splendour {vaal} <gloves:2,boots:2,helmet:2,soul:2>
 b Atziri's Step {vaal} <boots,stun:2,speed>
 1 Augmented Distant Memory
 1 Augyre <mace,crit,speed>
@@ -3727,7 +3727,7 @@ b Berek's Respite <ring,earth,wind:2,shock>
 1 Bisco's Collar <amulet>
 1 Bisco's Leash <belt>
 1 Bitter Instinct <shield>
-1 Bitterbind Point <shield,soul,crit,minion>
+1 Bitterbind Point <soul,shield,crit,minion>
 2 Bitterbloom <flask,mana>
 1 Bitterdream <mace>
 b Black Sun Crest <helmet>
@@ -3771,7 +3771,7 @@ b Bramblejack {ezomyte} <stun>
 1 Breathstealer <gloves,minion,mana,speed>
 2 Briarpatch {ezomyte} <boots,plant,stun,crit>
 1 Brightbeak {karui,templar} <mace,stun,crit,speed>
-1 Brinerot Flag <shield,soul,warcry,charge>
+1 Brinerot Flag <soul,shield,warcry,charge>
 1 Brinerot Mark <curse,ring,golem,minion>
 1 Brinerot Whalers {templar} <boots,shock,speed>
 b Briskwrap {ezomyte} <corpse:2,charge:2,flask,aura:2>
@@ -4038,7 +4038,7 @@ b Empire's Grasp {eternal} <gloves>
 1 Esh's Visage <soul,shield,shock>
 2 Eshtera's Path {maraketh} <ring,jewel>
 1 Essence Worm <ring,aura>
-b Essentia Sanguis <claw:1,gloves:2,leech,shield:1>
+b Essentia Sanguis <claw:1,gloves:2,leech,soul:1>
 1 Eternal Damnation <amulet,charge,mana>
 2 Eventide Petals {kalguur,void} <amulet,chain,crit>
 2 Evergrasping Ring <ring,aura,mana,speed>
@@ -4055,7 +4055,7 @@ b Eye of Chayula <amulet,stun>
 b Ezomyte Peak {ezomyte} <helmet,stun:2>
 b Facebreaker {eternal,ezomyte} <gloves,mace:2,stun,crit:1>
 2 Fairgraves' Curse <curse,bow,rain,ignite>
-1 Fairgraves' Tricorne <helmet,shock,stun,shield>
+1 Fairgraves' Tricorne <helmet,shock,stun,soul>
 1 Faithguard {kalguur} <helmet>
 1 Faminebind <belt,flask>
 1 Farrul's Bite <helmet,crit>
@@ -4067,7 +4067,7 @@ b Facebreaker {eternal,ezomyte} <gloves,mace:2,stun,crit:1>
 1 Feastbind <belt,leech,flask,mana>
 2 Feathered Fortress <shield,minion,speed>
 2 Fellflight {azmeri,ezomyte,void} <amulet,rage,shock,charge>
-1 Femurs of the Saints <staff,bone,shield,soul>
+1 Femurs of the Saints <staff,bone,soul,shield>
 1 Fencoil <staff,trap,shield,mana>
 1 Fenumus' Shroud
 1 Fenumus' Spinnerets <boots,speed>
@@ -4110,7 +4110,7 @@ b Foxshade {ezomyte} <speed>
 1 Fragility <jewel,charge>
 1 -Fragment of Eternity
 2 Freedom of Faith
-1 From Dust {eternal} <sand,jewel,bone,time>
+1 From Dust {eternal} <sand,jewel,time,bone>
 2 From Nothing
 b Frostbreath {eternal} <mace,freeze,stun:1,crit:2>
 1 Frostferno <helmet,mana>
@@ -4294,7 +4294,7 @@ b Kaom's Roots {karui,void} <plant,boots,stun:2>
 1 Kitava's Thirst {karui} <helmet,time,mana,speed>
 2 Kitoko's Current <gloves,shock,speed>
 1 Kondo's Pride <sword,leech,crit,bleed>
-1 Kongming's Stratagem <shield,soul,trap>
+1 Kongming's Stratagem <soul,shield,trap>
 1 Kongor's Undying Rage <rage,mace,stun,crit>
 1 Kurgal's Gaze <jewel>
 1 Lakishu's Blade <sword,stun,shield,speed>
@@ -4315,7 +4315,7 @@ b Leer Cast <helmet,aura:2,mana>
 1 Lethal Pride <jewel>
 2 Levinstone {eternal} <ring,chain,shock,mana>
 b Lifesprig {ezomyte} <wand,plant:2,leech:2,mana>
-1 Light of Lunaris <shield,soul,crit>
+1 Light of Lunaris <soul,shield,crit>
 1 Lightbane Raiment <shield>
 b Lightning Coil {karui}
 1 Lightpoacher <helmet,jewel,explode,soul>
@@ -4344,7 +4344,7 @@ b Mahuxotl's Machination {vaal} <shield,soul,minion:2>
 2 Makoto {vaal} <sword,curse,speed>
 1 Malachai's Artifice <ring>
 1 Malachai's Awakening {eternal} <helmet,bleed>
-1 Malachai's Loop <shield,soul,shock,charge>
+1 Malachai's Loop <soul,shield,shock,charge>
 1 Malachai's Mark <curse,gloves>
 1 Malachai's Simula {eternal} <helmet,bleed,mana>
 1 Malachai's Vision <helmet,mana>
@@ -4355,7 +4355,7 @@ b Mahuxotl's Machination {vaal} <shield,soul,minion:2>
 b Maligaro's Virtuosity <gloves,crit,speed>
 1 Maloney's Mechanism <bow,time,speed>
 1 Maloney's Nightfall <bow,stun,speed>
-1 Manastorm <shield,soul,flask,mana>
+1 Manastorm <soul,shield,flask,mana>
 1 Mantle of Dreams
 1 Mantra of Flames <jewel>
 1 Mao Kun
@@ -4376,7 +4376,7 @@ b Mask of the Stitched Demon {vaal} <helmet,mana:1>
 1 Mask of the Tribunal <helmet,shield,crit,mana>
 2 Mastered Domain
 2 Matsya <staff,freeze,soul,crit>
-1 Matua Tupuna <shield,soul,curse,aura>
+1 Matua Tupuna <soul,shield,curse,aura>
 1 Maw of Conquest <helmet,poison,crit>
 1 Maw of Mischief <helmet,bone,minion,mana>
 1 Medved's Challenge <gloves,flask>
@@ -4465,7 +4465,7 @@ b Olroth's Resolve {kalguur} <flask>
 1 Oni-Goroshi <sword,ignite,crit>
 2 Opportunity <flask>
 1 Orbala's Stand {maraketh} <boots,stun,speed>
-1 Ordered Fate <shield,soul,channel,crit>
+1 Ordered Fate <soul,shield,channel,crit>
 1 Oriath's End <flask,explode>
 b Original Sin {templar} <ring,aura:2>
 1 Ornament of the East {maraketh} <claw,stun,shield,speed>
@@ -4545,7 +4545,7 @@ b Quill Rain {ezomyte} <rain,bow,mana:1,speed>
 1 Rapid Expansion {eternal} <jewel,slam,charge,stun>
 1 Rashkaldor's Patience <amulet,shock,charge,freeze>
 1 Rat's Nest <helmet,crit,speed>
-b Rathpith Globe {vaal} <shield:1,soul:1,channel:2,crit>
+b Rathpith Globe {vaal} <soul:1,shield:1,channel:2,crit>
 1 Rational Doctrine <jewel,crit>
 1 Ravenous Passion <helmet,rage,mana>
 1 Razor of the Seventh Sun <sword,ignite>
@@ -4739,7 +4739,7 @@ b Scold's Bridle <helmet,mana,speed>
 2 Seeing Stars <mace,slam,speed>
 1 Seething Fury {ezomyte} <jewel,shield,crit>
 1 Self-Flagellation <jewel,curse>
-1 Sentari's Answer <shield,soul,chain,time>
+1 Sentari's Answer <soul,shield,chain,time>
 2 Serle's Grit {kalguur,void} <mace,plant>
 1 Serle's Masterwork <mace,stun>
 2 Serpent's Egg {maraketh,vaal} <amulet,mana>
@@ -4814,7 +4814,7 @@ b Soul Mantle {vaal} <soul,totem,curse,minion>
 b Soul Tether {vaal} <soul,belt,charm:2,leech:2>
 1 Soul's Wick <soul,jewel,crit,minion>
 1 Soulbound {eternal} <ring,mana,speed>
-1 Soulthirst {vaal} <belt,flask,stun,shield>
+1 Soulthirst {vaal} <belt,flask,stun,soul>
 1 Soulwrest {void} <staff,corpse,shield,minion>
 1 Southbound <gloves,freeze>
 1 Speaker's Wreath <helmet,ignite,minion,speed>
@@ -4963,15 +4963,15 @@ b The Dancing Dervish <sword,speed>
 1 The Desecrated Chalice {faridun} <mace,leech,flask,crit>
 2 The Desperate Alliance
 1 The Devourer of Minds {void} <helmet,charge,minion>
-b The Devouring Diadem <helmet,corpse,mine:1,bone:1>
-1 The Draugur's Lantern <shield,soul,ignite>
+b The Devouring Diadem <helmet,corpse,mine:1,time:1>
+1 The Draugur's Lantern <soul,shield,ignite>
 1 The Druggery <belt,flask,stun,shield>
 1 The Effigon <amulet>
 1 The Embalmer <gloves,poison>
 2 The Empty Roar <warcry,mace,leech,bleed>
 1 The Enmity Divine <staff,leech,shield,crit>
 1 The Ephemeral Bond <amulet,charge,crit,mana>
-1 The Eternal Apple <shield,soul,warcry,time>
+1 The Eternal Apple <soul,shield,warcry,time>
 2 The Eternal Spark <shock,flask,mana>
 1 The Eternal Struggle <amulet,crit,mana,speed>
 1 The Eternity Shroud <bleed>
@@ -5075,7 +5075,7 @@ b The Rat Cage <speed>
 1 The Sacred Chalice <mace,flask,crit>
 b The Sands of Time <sand,mace:1,time:1,soul:2>
 1 The Saviour <sword,crit,speed>
-1 The Scales of Justice <shield,soul,shock,ignite>
+1 The Scales of Justice <soul,shield,shock,ignite>
 1 The Scourge <claw,leech,companion,minion>
 1 The Screaming Eagle <axe,speed>
 b The Searing Touch <staff,orb:2,ignite,shield:1>
@@ -5276,7 +5276,7 @@ b Wanderlust {ezomyte} <boots,freeze:1,mana:1,speed>
 1 Weight of Sin <jewel,speed>
 1 Weight of the Empire {eternal} <jewel>
 1 Wellwater Phylactery <flask,mana>
-1 Whakatutuki o Matua <shield,soul,curse,aura>
+1 Whakatutuki o Matua <soul,shield,curse,aura>
 1 Whakawairua Tuahu
 1 Wheel of the Stormsail <shield,curse>
 2 Whisper of the Brotherhood <ring,mana>
@@ -5465,7 +5465,7 @@ b Yriel's Fostering <poison,curse:2,companion:2,soul:2>
 1 Foulborn Soul Tether {vaal} <soul,belt,charm:2,leech:2>
 1 Foulborn Meginord's Girdle {karui} <belt,rage:2,flask>
 1 Foulborn Headhunter {karui} <belt,stun:2>
-1 Foulborn Soulthirst {vaal} <belt,flask,stun,shield>
+1 Foulborn Soulthirst {vaal} <belt,flask,stun,soul>
 1 Foulborn The Magnate <belt,flask,stun>
 1 Foulborn Mageblood <belt,flask:1,speed:2>
 1 Foulborn Auxium <belt,chain,leech,charge>
@@ -5575,10 +5575,10 @@ b Yriel's Fostering <poison,curse:2,companion:2,soul:2>
 1 Foulborn Chalice of Horrors <shield,leech,curse,speed>
 1 Foulborn Great Old One's Ward <shield,speed>
 1 Foulborn Kiloava's Bluster <shield,speed>
-1 Foulborn Rathpith Globe {vaal} <shield:1,soul:1,channel:2,crit>
-1 Foulborn Matua Tupuna <shield,soul,curse,aura>
-1 Foulborn Kongming's Stratagem <shield,soul,trap>
-1 Foulborn Malachai's Loop <shield,soul,shock,charge>
+1 Foulborn Rathpith Globe {vaal} <soul:1,shield:1,channel:2,crit>
+1 Foulborn Matua Tupuna <soul,shield,curse,aura>
+1 Foulborn Kongming's Stratagem <soul,shield,trap>
+1 Foulborn Malachai's Loop <soul,shield,shock,charge>
 1 Foulborn Esh's Mirror <soul,shield,shock>
 1 Foulborn Esh's Visage <soul,shield,shock>
 1 Foulborn The Anticipation <shield>
@@ -5677,11 +5677,9 @@ b Blacksmith's Whetstone
 2 Blazing Flux
 1 Blessed Orb
 1 Blighted Delirium Orb
+1 Blighted Scouting Report {poison}
+2 Bloodbound Essence {blood}
 1 Bloodstained Fossil
-2 Bloodvial of Eldra
-2 Bloodvial of Komaki
-2 Bloodvial of Rithva
-2 Bloodvial of Sevira
 1 Bound Fossil
 2 Breach -Splinter
 1 Brinehook's Ducat
@@ -5697,6 +5695,7 @@ b Chaos Orb
 2 Chilling Flux
 1 Chromatic Orb
 1 Clear Oil
+2 Coalesced Essence
 2 Concentrated Liquid Fear
 2 Concentrated Liquid Isolation
 2 Concentrated Liquid Suffering
@@ -5710,7 +5709,6 @@ b Chaos Orb
 1 Cryptic Astrolabe
 2 Cryptic Key
 2 Crystallised Corruption
-1 Crystallised Rancour
 1 Cyaxan's Ducat
 2 Cyclonic Alloy
 1 Dead Man's Sulphur
@@ -5735,8 +5733,8 @@ b Chaos Orb
 1 Deafening Essence of Wrath
 1 Deafening Essence of Zeal
 1 Deft Fossil
+1 Delirious Scouting Report {madness}
 1 Dense Fossil
-1 Dextral Catalyst
 2 Diluted Liquid Greed
 2 Diluted Liquid Guilt
 2 Diluted Liquid Ire
@@ -5775,6 +5773,7 @@ b Essence of Insanity
 2 Essence of the Breach
 2 Essence of the Infinite
 2 Essence of the Mind
+2 Essence of the Sanguar
 1 Essence of Trickery
 2 Eternal Gold
 b Exalted Orb
@@ -5787,6 +5786,7 @@ b Exalted Orb
 2 Exceptional Verisium
 1 Exotic Coinage
 2 Expansive Alloy
+1 Explorer's Scouting Report
 1 Faceted Fossil
 1 Facetor's Lens
 1 Feral Astrolabe
@@ -5862,6 +5862,7 @@ b Hinekora's Lock
 1 Imprinted Bestiary Orb
 2 Incurable Hide
 1 Indigo Oil
+1 Influenced Scouting Report
 1 Instilling Orb
 1 Intrinsic Catalyst
 1 Jagged Fossil
@@ -5947,6 +5948,7 @@ b Mirror of Kalandra
 1 Omen of the Soul Devourer
 1 Omen of Trichromatism
 1 Opalescent Oil
+1 Operative's Scouting Report
 1 Opulent Fossil
 b Orb of Alchemy
 1 Orb of Alteration
@@ -5965,6 +5967,7 @@ b Orb of Transmutation
 1 Orb of Unmaking
 1 Orb of Unravelling
 1 Originator's Exalted Orb
+1 Otherworldly Scouting Report
 2 Perfect Chaos Orb
 2 Perfect Essence of Abrasion
 2 Perfect Essence of Alacrity
@@ -6008,7 +6011,6 @@ b Orb of Transmutation
 1 Prismatic Oil
 1 Pristine Fossil
 2 Protective Alloy
-2 Raw Bloodstone
 2 Reaver Catalyst
 1 Redeemer's Exalted Orb
 2 Refined Adaptive Catalyst
@@ -6026,7 +6028,6 @@ b Orb of Transmutation
 2 Refined Xoph's Catalyst
 1 Reflecting Mist
 1 Reflective Oil
-1 Refracting Fog
 b Regal Orb
 2 Regal -Shard
 2 Revered Starlit Ore
@@ -6041,9 +6042,6 @@ b Regal Orb
 1 Sacred Crystallised Lifeforce
 1 Sacred Orb
 1 Sanctified Fossil
-2 Sanguar Oil
-2 Sanguar Resin
-2 Sanguar Thread
 2 Sanguine Iron
 2 Scarlet Hide
 1 Scorched Fossil
@@ -6074,7 +6072,6 @@ b Scroll of Wisdom
 1 Sepia Oil
 1 Serrated Fossil
 1 Shaper's Exalted Orb
-2 Shattered Triskelion
 1 Shrieking Essence of Anger
 1 Shrieking Essence of Anguish
 1 Shrieking Essence of Contempt
@@ -6101,7 +6098,7 @@ b Scroll of Wisdom
 1 Silver Oil
 b Simulacrum -Splinter
 1 Singular Delirium Orb
-1 Sinistral Catalyst
+1 Singular Scouting Report
 2 Skittering Catalyst
 1 Soul Core of Finesse
 1 Soul Core of Instability
@@ -6131,6 +6128,7 @@ b Simulacrum -Splinter
 1 Tempering Orb
 1 Templar Enshrouding Crystal
 1 Thaumaturge's Delirium Orb
+2 Thaumaturgic Flux
 1 The Changeling's Ducat
 1 The Genteel's Ducat
 2 The Runebinder's Alloy
@@ -6159,6 +6157,7 @@ b Transmutation -Shard
 2 Vaal Cultivation Orb
 1 Vaal Enshrouding Crystal
 b Vaal Orb
+1 Vaal Scouting Report {vaal}
 1 Valdo's Puzzle Box
 1 Veiled Chaos Orb
 1 Veiled Exalted Orb
@@ -6171,7 +6170,6 @@ b Vaal Orb
 1 Vivid Crystallised Lifeforce
 1 Vivid Wisps
 2 Void Flux
-1 Volatile Vaal Orb
 2 Vorana's Crest of the Scythe
 1 Wailing Essence of Anger
 1 Wailing Essence of Anguish
@@ -6221,8 +6219,6 @@ b Vaal Orb
 2 Crimson Copper {blood} | Conquerors of Wraeclast
 2 Crimson Leather {blood} | Conquerors of Wraeclast
 2 Crimson Silver {blood} | Conquerors of Wraeclast
-2 Essence of the Sanguar
-2 Bloodbound Essence
 2 Petition Splinter
 2 Runic Splinter
 2 Preserved Vertebrae
@@ -6242,15 +6238,7 @@ b Vaal Orb
 1 Apprentice Cartographer's Seal
 1 Journeyman Cartographer's Seal
 1 Master Cartographer's Seal
-1 Singular Scouting Report
-1 Otherworldly Scouting Report
 1 Comprehensive Scouting Report
-1 Vaal Scouting Report
-1 Delirious Scouting Report
-1 Operative's Scouting Report
-1 Blighted Scouting Report
-1 Influenced Scouting Report
-1 Explorer's Scouting Report
 1 Lycia's Invocation -of Minion Instability | Sanctum
 1 Lycia's Invocation -of Resolute Technique | Sanctum
 1 Lycia's Invocation -of Blood Magic | Sanctum
@@ -6296,12 +6284,6 @@ b Vaal Orb
 1 Potent Alchemical Resonator <delve> | Delve
 1 Powerful Alchemical Resonator <delve> | Delve
 1 Prime Alchemical Resonator <delve> | Delve
-1 Primitive Chaotic Resonator <delve> | Delve
-1 Potent Chaotic Resonator <delve> | Delve
-1 Powerful Chaotic Resonator <delve> | Delve
-1 Prime Chaotic Resonator <delve> | Delve
-2 Thaumaturgic Flux
-2 Coalesced Essence
 
 # notable
 2 A Debt to Darkness [monk,shadow] {chaos,oath} | Maximum Darkness, Shade duration
@@ -9182,6 +9164,7 @@ b Albino Rhoa {beast}
 1 @Dawn, Harbinger of Solaris
 1 Defiled Proclamation
 1 Demon of the Drowned
+1 @Deshret
 1 Dimachaeri Cassius
 1 Doedre Darktongue
 1 @Doedre the Vile
@@ -9198,6 +9181,7 @@ b Druid of the Broken Circle
 1 @Edryd, the Second Seer
 1 Effigy of Fear
 1 Elder Devourer
+2 @Elwynian
 1 Eoin Greyfur
 1 @Ephij, Crackling Sky {lightning}
 2 @Eridon, Champion of Sand
@@ -9289,6 +9273,7 @@ b Hound of the Pit
 1 @K'Tash, Hateful in Death
 2 @K'tash, the Hate Shepherd
 1 @Kadavrus the Defiler
+2 @Kaimana
 1 @Kali the Crazed
 1 @Kamaq, Soilmaker
 2 @Karash, The Dune Dweller
@@ -9324,6 +9309,7 @@ b Knight of the Sun
 1 @M'gaska, the Living Pyre
 1 Magmatic Golem {fire,minion}
 1 Maker of Mires
+2 @Makoru
 1 @Malachai, The Nightmare
 1 @Maligaro, the Artist
 1 @Maligaro, The Broken
@@ -9334,6 +9320,7 @@ b Knight of the Sun
 1 Master of the Blade
 2 Master Thaumaturge
 2 Masterwork Smith {forge}
+2 @Matiki
 1 @Merveil, the Reflection
 1 @Merveil, the Returned
 1 @Merveil, the Siren
@@ -9342,6 +9329,7 @@ b Knight of the Sun
 1 Minara Anemina
 1 Mistress Hyseria
 1 Mistress of Flame
+2 @Mortimer
 2 @Morvak, the Infernal
 1 Mother @of the Hive
 1 Murderer's Row
@@ -9415,6 +9403,7 @@ b Primordium of the Pit
 2 Royal Spy Master {royal}
 1 @Rua
 1 Rudiarius Felix
+2 @Ruhaki
 1 @Rukuku, the Pagan God
 2 @Ruzhan, the Blazing Sword
 1 @Ryslatha, the Puppet Mistress
@@ -9462,6 +9451,7 @@ b Strider of the Pit
 1 @Tahsin, Warmaker
 1 @Talin, Faithbreaker
 1 @Targoth, Undying Goliath
+2 @Tecrod
 2 @Temoc, Drill Overseer
 1 The All-seeing Eye
 1 The Animal Pack
@@ -9501,6 +9491,7 @@ b Strider of the Pit
 1 The Hundred Foot Shadow
 1 The Infernal Seal
 1 The Infinite Hunger
+b The King in the Mists {mist,royal}
 1 The Matriarch
 1 The Maven
 1 The Neglected Flame
@@ -9528,6 +9519,7 @@ b Strider of the Pit
 1 @Thornrunner
 2 @Thraeven, Wing of Winter
 1 @Tolman
+2 @Torbik
 2 @Torcall, Sobbing Child
 1 Torchoak Grove
 1 Tormented Temptress
@@ -9682,21 +9674,15 @@ b @Varashta | Mirage
 2 Jade Legacy | Boss of Tavakai's Dream
 2 @Oriana
 2 @Cedrus
-2 @Elwynian
 2 @Varric
 2 @Rafe
 2 @Veronica
 2 @Essie
-2 @Tecrod
 2 @Azmadi
 2 @Halani
 2 @Lailuma
-2 @Matiki
-2 @Kaimana
-2 @Makoru
 1 @Mayor Ondar
 1 @Chitus
-1 @Deshret
 1 @Rigwald
 1 @Skothe
 1 @Zerphi
@@ -9994,7 +9980,6 @@ b @Varashta | Mirage
 1 Guardian of the East | The Vinktar Square map boss
 1 Guardian of the South | The Vinktar Square map boss
 1 Guardian of the West | The Vinktar Square map boss
-b The King in the Mists
 1 Lussi "Rotmother" Roth | Warbands
 1 Musky "Two-Eyes" Grenn | Warbands
 1 Alpha Paradisae | Invasion
@@ -10114,9 +10099,7 @@ b @Royale Announcer
 2 @Sebastian Carroway
 2 @Gwendolyn Albright
 2 @Servitor Marius
-2 @Mortimer
 2 @Tiberius
-2 @Ruhaki
 2 @Armando, -the Depraved
 2 @Cualli, Fallen Smith
 2 @Xolotl
@@ -10133,7 +10116,6 @@ b @Royale Announcer
 2 @Kaho
 2 -The Catha
 2 @Jikatzi
-2 @Torbik
 2 @Pruvius
 2 @Ixlitzi
 2 @Vel Anxa, -of -the Order
@@ -10207,6 +10189,86 @@ b @Ange
 2 @Raynor, -the Subjugator | Map boss
 
 # mechitem
+2 Abyss Tablet {undead}
+1 Abyss Thread {undead}
+1 Al-Hezmin's Crest
+1 An Audience With The King {royal}
+1 Ancient Wombgift
+1 Archive Reliquary Key
+2 Banded Wombgift
+1 Baran's Crest
+1 Bestiary Thread
+1 Betrayal Thread
+1 Blight Thread {poison}
+1 Blood-filled Vessel {blood}
+2 Breach Tablet {void}
+1 Breach Thread {void}
+2 Call of the Shadows {chaos}
+1 Cosmic Reliquary Key {void}
+1 Cursed Poppet
+1 Decaying Reliquary Key {chaos}
+1 Dedication to the Goddess
+2 Delirium Tablet {madness}
+1 Drox's Crest
+1 Echo of Loneliness
+1 Echo of Reverence
+1 Echo of Trauma
+1 Expedition Thread
+1 Forgotten Reliquary Key
+1 Gift to the Goddess
+1 Hivebrain Gland
+1 Incandescent Invitation
+1 Incursion Thread
+2 Irradiated Tablet
+b Lavish Wombgift
+1 Legion Thread {minion,war}
+1 Lonely Reliquary Key
+1 Mercenary Warrant
+1 Mysterious Wombgift
+2 Origin Core
+2 Origin Cradle
+2 Origin Spark {lightning}
+2 Ornate Wombgift
+1 Oubliette Reliquary Key
+2 Overseer Tablet
+1 Polaric Invitation {cold}
+1 Provisioning Wombgift
+2 Revelatory Wombgift
+1 Reverent Reliquary Key
+2 Ritual Tablet {sacrifice}
+1 Ritual Thread {sacrifice}
+1 Sacred Blossom {holy}
+1 Sacrifice at Dawn {sacrifice,sun}
+1 Sacrifice at Dusk {night,sacrifice}
+1 Sacrifice at Midnight {night,sacrifice}
+1 Sacrifice at Noon {sacrifice,sun}
+1 Screaming Invitation
+2 Sevira's First Signet
+2 Sevira's Second Signet
+2 Sevira's Third Signet
+1 Shiny Reliquary Key
+2 Signet Wombgift
+2 Silver Coin {wealth}
+1 Syndicate Medallion
+2 Temple Tablet {vaal}
+2 The Head of Vruun
+1 The Maven's Writ {void}
+1 Timeless Eternal Emblem {eternal}
+1 Timeless Karui Emblem {karui}
+1 Timeless Maraketh Emblem {maraketh}
+1 Timeless Templar Emblem {templar}
+1 Timeless Vaal Emblem {vaal}
+1 Traumatic Reliquary Key
+1 Tribute to the Goddess
+1 Ultimatum Thread {trial}
+1 Veritania's Crest
+1 Visceral Reliquary Key
+1 Voidborn Reliquary Key {void}
+1 Writhing Invitation
+1 Zorath's Eye of Authority
+1 Zorath's Eye of Malevolence
+1 Zorath's Eye of the Endless
+1 Zorath's Eye of the Inevitable
 1 The Original Scripture {holy} | Sanctum
 1 Blood Crucible {blood} | Scourge
 1 Dream Furnace {blood} | Scourge
@@ -10302,11 +10364,9 @@ b @Ange
 1 Abyss Scarab of Descending
 1 Abyss Scarab of Multitudes
 1 Abyss Scarab of the Consort
-1 Abyss Thread
 1 Abyssal Delirium Orb
 1 Abyssal Incubator
 1 Admiral Proclar's Pipe
-1 Al-Hezmin's Crest
 1 Alchemical Chalice
 1 Allflame Ember of Abyss
 1 Allflame Ember of Anarchy
@@ -10382,7 +10442,6 @@ b @Ange
 1 Ambush Scarab of Hidden Compartments
 1 Ambush Scarab of Potency
 1 Amplifying Power Core
-1 An Audience With The King
 1 Anarchy Scarab
 1 Anarchy Scarab of Gigantification
 1 Anarchy Scarab of Partnership
@@ -10392,26 +10451,21 @@ b @Ange
 1 Ancient Reliquary Key
 1 Ancient Seal
 1 Ancient Stalker Sentinel
-1 Ancient Wombgift
-1 Archive Reliquary Key
 1 Armour Recombinator
 1 Augmentation Implant
 1 Augmenting Power Core
 1 Awakened Sextant
 1 Awakening Fragment
 1 Bane of the Loyal
-1 Baran's Crest
 1 Bestiary Orb
 1 Bestiary Scarab
 1 Bestiary Scarab of Duplicating
 1 Bestiary Scarab of the Herd
 1 Bestiary Scarab of the Shadowed Crow
-1 Bestiary Thread
 1 Betrayal Scarab
 1 Betrayal Scarab of Reinforcements
 1 Betrayal Scarab of Unbreaking
 1 Betrayal Scarab of the Allflame
-1 Betrayal Thread
 1 Beyond Scarab
 1 Beyond Scarab of Corruption
 1 Beyond Scarab of Haemophilia
@@ -10429,10 +10483,8 @@ b @Ange
 1 Blight Scarab of Bounty
 1 Blight Scarab of Invigoration
 1 Blight Scarab of the Blightheart
-1 Blight Thread
 1 Blighted Incubator
 1 Blood of Innocence
-1 Blood-filled Vessel
 1 Bound Rune
 1 Bounty Rune
 1 Box of Tripyxis
@@ -10443,7 +10495,6 @@ b @Ange
 1 Breach Scarab of the Hive
 1 Breach Scarab of the Incensed Swarm
 1 Breach Scarab of the Marshal
-1 Breach Thread
 1 Brimstone Apex Sentinel
 1 Brimstone Pandemonium Sentinel
 1 Brimstone Stalker Sentinel
@@ -10482,7 +10533,6 @@ b @Ange
 1 Coral Reef Chart
 1 Cosmic Apex Sentinel
 1 Cosmic Fragment
-1 Cosmic Reliquary Key
 1 Craicic Lure
 1 Crest of Ezomyr
 1 Crest of the Elderslayers
@@ -10492,11 +10542,8 @@ b @Ange
 1 Cryptic Stalker Sentinel
 1 Crystalline Geode
 1 Cube Of Absorption
-1 Cursed Poppet
 1 Decaying Fragment
-1 Decaying Reliquary Key
 1 Deceptive Astrolabe
-1 Dedication to the Goddess
 1 Dekhara's Resolve
 1 Delirium Orb
 1 Delirium Scarab
@@ -10516,7 +10563,6 @@ b @Ange
 1 Domination Scarab of Apparitions
 1 Domination Scarab of Evolution
 1 Domination Scarab of Terrors
-1 Drox's Crest
 1 Ducat of Tsoatha's Gift
 1 Ducat of the Eucarid Isle
 1 Ducat of the Fallen Stars
@@ -10524,9 +10570,6 @@ b @Ange
 1 Ducat of the Grasping Deep
 1 Ducat of the Undead Sea
 1 Eber's Key
-1 Echo of Loneliness
-1 Echo of Reverence
-1 Echo of Trauma
 1 Elder Scarab
 1 Eldritch Ember
 1 Eldritch Incubator
@@ -10552,7 +10595,6 @@ b @Ange
 1 Expedition Scarab of Infusion
 1 Expedition Scarab of Runefinding
 1 Expedition Scarab of Verisium Powder
-1 Expedition Thread
 1 Ez Myrae Tome
 1 Fading Reflecting Mist
 1 Farric Lure
@@ -10571,7 +10613,6 @@ b @Ange
 1 Forbidden Tattoo of the Templar
 1 Forbidden Tattoo of the Witch
 1 Foreboding Incubator
-1 Forgotten Reliquary Key
 1 Fossilised Delirium Orb
 1 Fossilised Incubator
 1 Fragment of Constriction
@@ -10593,7 +10634,6 @@ b @Ange
 1 Gemcutter's Incubator
 1 Gemcutters Lens
 1 Geomancer's Incubator
-1 Gift to the Goddess
 1 Golden Brooch
 1 Golden Ceremonial Mask
 1 Golden Grotesque
@@ -10615,7 +10655,6 @@ b @Ange
 1 Harvest Scarab of Doubling
 1 Heart Coil
 1 Heart of the Gargoyle
-1 Hivebrain Gland
 1 Hooded Cloak
 1 Horned Scarab of Awakening
 1 Horned Scarab of Bloodlines
@@ -10627,13 +10666,11 @@ b @Ange
 1 Igneous Geode
 1 Imperial Delirium Orb
 1 Impossible Crystal
-1 Incandescent Invitation
 1 Incense of Keth
 1 Incursion Scarab
 1 Incursion Scarab of Champions
 1 Incursion Scarab of Invasion
 1 Incursion Scarab of Timelines
-1 Incursion Thread
 1 Influencing Scarab of Hordes
 1 Influencing Scarab of Interference
 1 Influencing Scarab of the Elder
@@ -10659,15 +10696,12 @@ b @Ange
 1 Legion Scarab of Officers
 1 Legion Scarab of The Sekhema
 1 Legion Scarab of Treasures
-1 Legion Thread
 1 Life Rune
 1 Living Ice
 1 Lonely Fragment
-1 Lonely Reliquary Key
 1 Maddening Incubator
 1 Maddening Object
 1 Magmatic Ore
-1 Mercenary Warrant
 1 Message in a Bottle
 1 Minor Idol
 1 Mirror of Teklatipitzi
@@ -10679,7 +10713,6 @@ b @Ange
 1 Mortal Set
 1 Mountain Rune
 1 Mysterious Incubator
-1 Mysterious Wombgift
 1 Necromancy Net
 1 Noble Idol
 1 Obscured Delirium Orb
@@ -10698,10 +10731,8 @@ b @Ange
 1 Orbala's Fifth Adventure
 1 Ornate Incubator
 1 Otherworldly Incubator
-1 Oubliette Reliquary Key
 1 Pale Court Set
 1 Perandus Coin
-1 Polaric Invitation
 1 Portal Shredder
 1 Power Core
 1 Power Rune
@@ -10715,7 +10746,6 @@ b @Ange
 1 Primeval Stalker Sentinel
 1 Primordial Remnant
 1 Prospecting Astrolabe
-1 Provisioning Wombgift
 1 Reality Fragment
 1 Red Packet
 1 Regal Implant
@@ -10725,21 +10755,14 @@ b @Ange
 1 Reliquary Scarab
 1 Remnant of Corruption
 1 Reverent Fragment
-1 Reverent Reliquary Key
 1 Ritual Scarab of Abundance
 1 Ritual Scarab of Corpses
 1 Ritual Scarab of Selectiveness
 1 Ritual Scarab of Wisps
-1 Ritual Thread
 1 River Rune
 1 Rod of Detonation
 1 Rusted Stalker Sentinel
-1 Sacred Blossom
 1 Sacrifice Set
-1 Sacrifice at Dawn
-1 Sacrifice at Dusk
-1 Sacrifice at Midnight
-1 Sacrifice at Noon
 1 Sand of Eternity
 1 Sandy Seabed Chart
 1 Saqawine Lure
@@ -10754,12 +10777,10 @@ b @Ange
 1 Scarab of the Commander
 1 Scarab of the Dextral
 1 Scarab of the Sinistral
-1 Screaming Invitation
 1 Seal of Lunaris
 1 Seal of Solaris
 1 Secondary Regrading Lens
 1 Shaper Scarab
-1 Shiny Reliquary Key
 1 Silver Brooch
 1 Silver Coin
 1 Simple Iron Net
@@ -10779,7 +10800,6 @@ b @Ange
 1 Sun Rune
 1 Surveyor's Compass
 1 Sword of the Inverse Relic
-1 Syndicate Medallion
 1 Synthesising Fragment
 1 Tainted Blessing
 1 Tattered Cloak
@@ -10788,18 +10808,12 @@ b @Ange
 1 Thaumaturgical Net
 1 The Goddess of Water
 1 The Golden Ibis
-1 The Maven's Writ
 1 The Sea Pearl Heirloom
 1 Thermal Vents Chart
 1 Time Rune
 1 Time-Lost Incubator
 1 Time-light Scroll
 1 Timeless Delirium Orb
-1 Timeless Eternal Emblem
-1 Timeless Karui Emblem
-1 Timeless Maraketh Emblem
-1 Timeless Templar Emblem
-1 Timeless Vaal Emblem
 1 Timeworn Reliquary Key
 1 Titanic Scarab
 1 Titanic Scarab of Legend
@@ -10816,8 +10830,6 @@ b @Ange
 1 Trarthan Scarab of Renown
 1 Trarthan Scarab of Surprising Alliances
 1 Traumatic Fragment
-1 Traumatic Reliquary Key
-1 Tribute to the Goddess
 1 Tul's Breachstone
 1 Tusked Hominid Skull
 1 Ultimatum Scarab
@@ -10825,7 +10837,6 @@ b @Ange
 1 Ultimatum Scarab of Catalysing
 1 Ultimatum Scarab of Dueling
 1 Ultimatum Scarab of Inscription
-1 Ultimatum Thread
 1 Uncarved Gemstone
 1 Unrelenting Timeless Eternal Emblem
 1 Unrelenting Timeless Karui Emblem
@@ -10839,7 +10850,6 @@ b @Ange
 1 Uul-Netol's Breachstone
 1 Vaal Reliquary Key
 1 Veiled Scarab
-1 Veritania's Crest
 1 Vial Of Power
 1 Vial of Awakening
 1 Vial of Consequence
@@ -10850,34 +10860,21 @@ b @Ange
 1 Vial of Transcendence
 1 Vial of the Ghost
 1 Vial of the Ritual
-1 Visceral Reliquary Key
-1 Voidborn Reliquary Key
 1 Volkuur's Key
 1 War Rune
 1 Weapon Recombinator
 1 Whisper-woven Cloak
 1 Whispering Incubator
-1 Writhing Invitation
 1 Xoph's Breachstone
 1 Yriel's Key
-1 Zorath's Eye of Authority
-1 Zorath's Eye of Malevolence
-1 Zorath's Eye of the Endless
-1 Zorath's Eye of the Inevitable
-2 Abyss Tablet
 2 Aldur's Saga
 2 Amphora Relic
 2 Ancient Crisis Fragment
-2 Banded Wombgift
-2 Breach Tablet
-2 Call of the Shadows
 2 Coffer Relic
-2 Delirium Tablet
 2 Djinn Barya
 2 Expedition Tablet
 2 Faded Crisis Fragment
 2 Incense Relic
-2 Irradiated Tablet
 2 Medved's Saga
 2 Olroth's Saga
 2 Omen of Abyssal Echoes
@@ -10921,29 +10918,16 @@ b @Ange
 2 Omen of the Hunt
 2 Omen of the Liege
 2 Omen of the Sovereign
-2 Origin Core
-2 Origin Cradle
-2 Origin Spark
-2 Ornate Wombgift
-2 Overseer Tablet
 2 Primary Calamity Fragment
-2 Revelatory Wombgift
-2 Ritual Tablet
 2 Seal Relic
 2 Secondary Calamity Fragment
-2 Sevira's First Signet
-2 Sevira's Second Signet
-2 Sevira's Third Signet
-2 Signet Wombgift
 2 Tapestry Relic
-2 Temple Tablet
 2 Tertiary Calamity Fragment
 2 Uhtred's Saga
 2 Urn Relic
 2 Vase Relic
 2 Vorana's Saga
 2 Weathered Crisis Fragment
-b Lavish Wombgift
 b Omen of Resurgence
 1 Breach Leaguestone | Legacy
 1 Perandus Leaguestone | Legacy
@@ -11392,73 +11376,51 @@ b Omen of Resurgence
 1 Sentinel Controller | Sentinel league
 
 # card
-1 Hope
-1 Death
-1 Loyalty
-1 The Traitor
-1 The Stormcaller
-1 Rebirth
-1 Forbidden Power
-1 The Fathomless Depths
-1 Perfection
-1 The Awakened
-1 Winter's Embrace
-1 Duality
-1 Magnum Opus
-1 The Leviathan
-1 Last Stand
-1 Apocalypse
-1 Divine Shard
-1 A Chilling Wind
+1 A Chilling Wind {cold}
 1 A Dab of Ink
-1 A Dusty Memory
+1 A Dusty Memory {void}
 1 A Familiar Call
-1 A Fate Worse Than Death
+1 A Fate Worse Than Death {fate,undead}
 1 A Modest Request
 1 A Mother's Parting Gift
 1 A Note in the Wind
-1 A Sea of Blue
-1 A Stone Perfected
-1 Abandoned Wealth
+1 A Sea of Blue {sea}
+1 A Stone Perfected {physical}
+1 Abandoned Wealth {wealth}
 1 Acclimatisation
-1 Akil's Prophecy
+1 Akil's Prophecy {fate}
 1 Alivia's Grace
 1 Alluring Bounty
-1 Alone in the Darkness
+1 Alone in the Darkness {chaos}
 1 Altered Perception
 1 Ambitious Obsession
 1 Anarchy's Price
-1 Arrogance of the Vaal
+1 Arrogance of the Vaal {vaal}
 1 Assassin's Favour
 1 Assassin's Gift
-1 Astral Protection
-1 Atziri's Arsenal
+1 Astral Protection {void}
+1 Atziri's Arsenal {vaal}
 1 Audacity
 1 Auspicious Ambitions
 1 Avian Pursuit
 1 Azure Rage
 1 Azyran's Reward
 1 Baited Expectations
-1 Beauty Through Death
+1 Beauty Through Death {undead}
 1 Bijoux
-1 Birth of the Three
-1 Blessing of God
 1 Blind Venture
 1 Boon of Justice
 1 Boon of the First Ones
-1 Bound by Flame
+1 Bound by Flame {fire}
 1 Boundless Realms
-1 Bowyer's Dream
-1 Broken Promises
+1 Bowyer's Dream {madness}
 1 Broken Truce
 1 Brother's Gift
 1 Brother's Stash
-1 Brotherhood in Exile
+1 Brotherhood in Exile {exile}
 1 Brush, Paint and Palette
-1 Buried Treasure
-1 Burning Blood
+1 Burning Blood {blood,fire}
 1 Call to the First Ones
-1 Cameria's Cut
 1 Cartographer's Delight
 1 Chaotic Disposition
 1 Chasing Risk
@@ -11469,11 +11431,11 @@ b Omen of Resurgence
 1 Coveted Possession
 1 Cursed Words
 1 Damnation
-1 Dark Dreams
-1 Dark Temptation
+1 Dark Dreams {chaos,madness}
+1 Dark Temptation {chaos}
 1 Darker Half
-1 Deadly Joy
-1 Deathly Designs
+1 Deadly Joy {undead}
+1 Deathly Designs {undead}
 1 Dementophobia
 1 Demigod's Wager
 1 Desecrated Virtue
@@ -11481,38 +11443,38 @@ b Omen of Resurgence
 1 Destined to Crumble
 1 Dialla's Subjugation
 1 Disdain
-1 Divine Beauty
-1 Divine Justice
-1 Doedre's Madness
-1 Doryani's Epiphany
-1 Draped in Dreams
+1 Divine Beauty {holy}
+1 Divine Justice {holy}
+1 Doedre's Madness {madness}
+1 Doryani's Epiphany {vaal}
+1 Draped in Dreams {madness}
+1 Duality
 1 Dying Anguish
-1 Dying Light
-1 Earth Drinker
+1 Dying Light {holy}
+1 Earth Drinker {physical}
 1 Echoes of Love
-1 Eldritch Perfection
-1 Emperor of Purity
-1 Emperor's Luck
-1 Endless Night
-1 Energy Sword
-1 Etched in Blood
-1 Eternal Bonds
+1 Eldritch Perfection {void}
+1 Emperor of Purity {eternal,royal,templar}
+1 Emperor's Luck {eternal,royal}
+1 Endless Night {night}
+1 Energy Sword {physical}
+1 Etched in Blood {blood}
+1 Eternal Bonds {eternal}
 1 Ever-Changing
-1 Fateful Meeting
 1 Father's Love
-1 Fire Of Unknown Origin
+1 Fire Of Unknown Origin {fire}
 1 Friendship
-1 From Bone to Ashes
+1 From Bone to Ashes {fire,undead}
 1 Further Invention
 1 Gemcutter's Mercy
-1 Gemcutter's Promise
+1 Gemcutter's Promise {oath}
 1 Gift of Asenath
-1 Gift of the Gemling Queen
+1 Gift of the Gemling Queen {royal}
 1 Glimmer of Hope
-1 Grave Knowledge
-1 Guardian's Challenge
-1 Harmony of Souls
-1 Haunting Shadows
+1 Grave Knowledge {undead}
+1 Guardian's Challenge {holy}
+1 Harmony of Souls {undead}
+1 Haunting Shadows {chaos,undead}
 1 Her Mask
 1 Heterochromia
 1 History
@@ -11520,8 +11482,8 @@ b Omen of Resurgence
 1 House of Mirrors
 1 Hubris
 1 Humility
-1 Hunter's Resolve
-1 Hunter's Reward
+1 Hunter's Resolve {hunt}
+1 Hunter's Reward {hunt}
 1 I See Brothers
 1 Immortal Resolve
 1 Imperfect Memories
@@ -11529,140 +11491,115 @@ b Omen of Resurgence
 1 Jack in the Box
 1 Judging Voices
 1 Justified Ambition
-1 Keeper's Corruption
-1 Lachrymal Necrosis
-1 Lantador's Lost Love
+1 Keeper's Corruption {chaos,vaal}
+1 Lachrymal Necrosis {undead}
+1 Lantador's Lost Love {exile}
 1 Last Hope
-1 Left to Fate
+1 Last Stand
 1 Lethean Temptation
-1 Light and Truth
+1 Light and Truth {holy}
 1 Lingering Remnants
-1 Lonely Warrior
-1 Lost Worlds
-1 Love Through Ice
-1 Luck of the Vaal
+1 Lonely Warrior {physical,war}
+1 Lost Worlds {exile}
+1 Love Through Ice {cold}
+1 Loyalty
 1 Lucky Bastion
 1 Lucky Connections
 1 Lucky Deck
 1 Luminous Trove
 1 Lysah's Respite
-1 Man With Bear
 1 Matryoshka
-1 Mawr Blaidd
+1 Mawr Blaidd {beast}
 1 Merciless Armament
 1 Might is Right
-1 Misery in Darkness
+1 Misery in Darkness {chaos}
 1 Mitts
-1 Monochrome
-1 More is Never Enough
 1 No Traces
-1 Nook's Crown
+1 Nook's Crown {royal}
 1 One Last Score
 1 Outfoxed
-1 Parasitic Passengers
-1 Peaceful Moments
+1 Peaceful Moments {time}
 1 Pearls Before Swine
-1 Poisoned Faith
+1 Perfection
+1 Poisoned Faith {holy,poison}
 1 Prejudice
 1 Pride Before the Fall
 1 Pride of the First Ones
-1 Prometheus' Armoury
+1 Prometheus' Armoury {physical}
 1 Prosperity
+1 Rain of Chaos {chaos}
 1 Rain Tempter
-1 Rain of Chaos
-1 Rats
+1 Rats {beast}
+1 Rebirth
 1 Rebirth and Renewal
 1 Reckless Ambition
-1 Reflection of the Heart
-1 Remembrance
+1 Reflection of the Heart {blood}
 1 Runic Luck
-1 Sambodhi's Vow
+1 Sambodhi's Vow {oath}
 1 Sambodhi's Wisdom
-1 Scholar of the Seas
+1 Scholar of the Seas {sea}
 1 Seven Years Bad Luck
-1 Shard of Fate
-1 Silence and Frost
+1 Silence and Frost {cold}
 1 Society's Remorse
-1 Something Dark
-1 Soul Quenched
+1 Something Dark {chaos}
 1 Squandered Prosperity
-1 Struck by Lightning
+1 Struck by Lightning {lightning}
 1 Succor of the Sinless
-1 Temperance
+1 Temperance {forge}
 1 Terrible Secret of Space
 1 The Academic
 1 The Admirer
-1 The Adventuring Spirit
+1 The Adventuring Spirit {spirit}
 1 The Aesthete
-1 The Apothecary
+1 The Apothecary {ascension}
 1 The Archmage's Right Hand
-1 The Arena Champion
-1 The Army of Blood
+1 The Army of Blood {blood,minion}
 1 The Artist
 1 The Aspirant
 1 The Astromancer
 1 The Avenger
-1 The Bargain
-1 The Battle Born
-1 The Bear Woman
-1 The Beast
-1 The Betrayal
+1 The Battle Born {war}
+1 The Bear Woman {beast}
 1 The Bitter Blossom
-1 The Blazing Fire
-1 The Blessing of Moosh
+1 The Blazing Fire {fire}
+1 The Blessing of Moosh {holy}
 1 The Body
-1 The Bones
-1 The Brawny Battle Mage
-1 The Breach
-1 The Brittle Emperor
+1 The Bones {undead}
+1 The Brawny Battle Mage {war}
 1 The Cache
 1 The Cacophony
 1 The Calling
-1 The Card Sharp
 1 The Carrion Crow
-1 The Cartographer
 1 The Cataclysm
-1 The Catalyst
 1 The Catch
-1 The Celestial Justicar
-1 The Celestial Stone
+1 The Celestial Justicar {holy}
 1 The Chains that Bind
-1 The Cheater
 1 The Chosen
-1 The Coming Storm
-1 The Conduit
+1 The Coming Storm {lightning}
 1 The Craving
-1 The Cursed King
 1 The Damned
 1 The Dapper Prodigy
-1 The Dark Mage
-1 The Darkest Dream
-1 The Deal
+1 The Dark Mage {chaos}
+1 The Darkest Dream {madness}
 1 The Deceiver
 1 The Deep Ones
-1 The Demon
 1 The Demoness
 1 The Destination
-1 The Devastator
 1 The Doctor
 1 The Doppelganger
-1 The Dragon
-1 The Dragon's Heart
-1 The Dreamer
-1 The Dreamland
+1 The Dragon's Heart {blood}
+1 The Dreamland {madness}
 1 The Drunken Aristocrat
 1 The Dungeon Master
 1 The Easy Stroll
-1 The Eldritch Decay
-1 The Emptiness
-1 The Encroaching Darkness
-1 The Endless Darkness
-1 The Endurance
+1 The Eldritch Decay {chaos,void}
+1 The Encroaching Darkness {chaos}
+1 The Endless Darkness {chaos}
 1 The Enforcer
 1 The Enlightened
 1 The Enthusiasts
 1 The Escape
-1 The Eternal War
+1 The Eternal War {eternal,war}
 1 The Ethereal
 1 The Everlasting
 1 The Explorer
@@ -11676,2268 +11613,2323 @@ b Omen of Resurgence
 1 The Flora's Gift
 1 The Fool
 1 The Forbidden Fruit
-1 The Forgotten Treasure
-1 The Formless Sea
-1 The Forsaken
+1 The Forgotten Treasure {wealth}
+1 The Formless Sea {sea}
+1 The Forsaken {exile}
 1 The Fortunate
 1 The Forward Gaze
 1 The Fox
-1 The Fox in the Brambles
+1 The Fox in the Brambles {nature}
 1 The Gambler
 1 The Garish Power
 1 The Gemcutter
 1 The Gentleman
 1 The Gladiator
-1 The Golden Era
+1 The Golden Era {wealth}
 1 The Greatest Intentions
 1 The Gulf
-1 The Hale Heart
+1 The Hale Heart {blood}
 1 The Harvester
 1 The Hermit
 1 The Heroic Shot
 1 The Hive of Knowledge
-1 The Hoarder
+1 The Hoarder {wealth}
 1 The Hook
-1 The Hunger
 1 The Immortal
 1 The Incantation
 1 The Innocent
 1 The Inoculated
-1 The Insane Cat
+1 The Insane Cat {madness}
 1 The Insatiable
 1 The Inventor
 1 The Jester
 1 The Jeweller's Boon
 1 The Journalist
 1 The Journey
-1 The King's Blade
-1 The King's Heart
+1 The King's Blade {physical,royal}
+1 The King's Heart {blood,royal}
 1 The Lake
-1 The Landing
 1 The Last Laugh
 1 The Last One Standing
 1 The Last Supper
-1 The Lich
+1 The Leviathan
+1 The Lich {undead}
 1 The Life Thief
 1 The Lion
 1 The Long Con
-1 The Long Watch
-1 The Lord in Black
-1 The Lord of Celebration
+1 The Lord in Black {royal}
+1 The Lord of Celebration {royal}
 1 The Lover
-1 The Lunaris Priestess
-1 The Mad King
-1 The Magma Crab
-1 The Master
+1 The Lunaris Priestess {night}
+1 The Mad King {madness,royal}
+1 The Magma Crab {beast,fire}
 1 The Master Artisan
 1 The Mayor
 1 The Mercenary
 1 The Messenger
 1 The Metalsmith's Gift
 1 The Mind's Eyes
-1 The Miracle
-1 The Mountain
 1 The Nurse
-1 The Oath
-1 The Obscured
-1 The Offering
+1 The Oath {oath}
+1 The Offering {sacrifice}
 1 The Offspring
 1 The Old Man
 1 The One That Got Away
 1 The One With All
-1 The Opulent
 1 The Pack Leader
-1 The Pact
+1 The Pact {oath}
 1 The Patient
 1 The Penitent
 1 The Poet
-1 The Polymath
 1 The Porcupine
 1 The Price of Devotion
 1 The Price of Loyalty
 1 The Price of Prescience
 1 The Price of Protection
 1 The Primordial
-1 The Prince of Darkness
+1 The Prince of Darkness {chaos,royal}
 1 The Professor
-1 The Progeny of Lunaris
-1 The Puzzle
-1 The Queen
-1 The Rabbit's Foot
-1 The Rabid Rhoa
+1 The Progeny of Lunaris {night}
+1 The Queen {royal}
 1 The Realm
-1 The Return of the Rat
+1 The Return of the Rat {beast}
 1 The Risk
-1 The Rite of Elements
+1 The Rite of Elements {sacrifice}
 1 The Road to Power
 1 The Rusted Bard
 1 The Ruthless Ceinture
-1 The Sacrifice
-1 The Saint's Treasure
+1 The Saint's Treasure {holy,wealth}
 1 The Samurai's Eye
 1 The Scarred Meadow
-1 The Scavenger
-1 The Scholar
 1 The Scout
-1 The Seeker
 1 The Sephirot
 1 The Shepherd's Sandals
 1 The Shieldbearer
 1 The Shortcut
 1 The Side Quest
 1 The Sigil
-1 The Silly Boy
-1 The Siren
-1 The Skeleton
-1 The Slumbering Beast
-1 The Soul
-1 The Spark and the Flame
-1 The Spoiled Prince
+1 The Slumbering Beast {beast}
+1 The Spark and the Flame {fire,lightning}
+1 The Spoiled Prince {royal}
 1 The Standoff
 1 The Strategist
-1 The Summoner
-1 The Sun
+1 The Summoner {minion}
 1 The Surgeon
 1 The Surveyor
-1 The Survivalist
-1 The Sustenance
-1 The Sword King's Salute
+1 The Sword King's Salute {physical,royal}
 1 The Thaumaturgist
-1 The Throne
+1 The Throne {royal}
 1 The Tinkerer's Table
 1 The Tireless Extractor
-1 The Tower
 1 The Transformation
-1 The Trial
+1 The Trial {trial}
 1 The Tumbleweed
-1 The Twilight Moon
+1 The Twilight Moon {night}
 1 The Twins
-1 The Tyrant
 1 The Undaunted
 1 The Undisputed
 1 The Unexpected Prize
 1 The Union
 1 The Valkyrie
-1 The Valley of Steel Boxes
 1 The Vast
 1 The Visionary
-1 The Void {fate,void}
 1 The Warden
-1 The Warlord
 1 The Watcher
 1 The Web
 1 The Wedding Gift
 1 The White Knight
 1 The Whiteout
 1 The Wilted Rose
-1 The Wind
 1 The Witch
-1 The Wolf
-1 The Wolf's Legacy
-1 The Wolf's Shadow
-1 The Wolven King's Bite
+1 The Wolf's Legacy {beast}
+1 The Wolf's Shadow {beast,chaos}
+1 The Wolven King's Bite {royal}
 1 The Wolverine
-1 The World Eater
-1 The Wrath
+1 The World Eater {void}
 1 The Wretched
 1 Thirst for Knowledge
-1 Three Faces in the Dark
 1 Three Voices
-1 Thunderous Skies
-1 Time-Lost Relic
-1 Toxic Tidings
+1 Thunderous Skies {lightning}
+1 Time-Lost Relic {exile,time}
+1 Toxic Tidings {poison}
 1 Tranquillity
-1 Treasure Hunter
-1 Treasures of the Vaal
+1 Treasure Hunter {hunt,wealth}
+1 Treasures of the Vaal {vaal,wealth}
 1 Triskaidekaphobia
 1 Turn the Other Cheek
 1 Unchained
-1 Underground Forest
+1 Underground Forest {nature}
 1 Unrequited Love
 1 Vanity
-1 Vile Power
+1 Vile Power {chaos}
 1 Vinia's Token
-1 Void of the Elements
+1 Void of the Elements {chaos,void}
 1 Volatile Power
-1 Wealth and Power
-1 When Currents Blaze
+1 Wealth and Power {wealth}
+1 When Currents Blaze {fire}
 1 Who Asked
+1 Hope
+1 Death
+1 The Traitor
+1 The Stormcaller
+1 Forbidden Power
+1 The Fathomless Depths
+1 The Awakened
+1 Winter's Embrace
+1 Magnum Opus
+1 Apocalypse
+1 Divine Shard
+1 Birth of the Three
+1 Blessing of God
+1 Broken Promises
+1 Buried Treasure
+1 Cameria's Cut
+1 Fateful Meeting
+1 Left to Fate
+1 Luck of the Vaal
+1 Man With Bear
+1 Monochrome
+1 More is Never Enough
+1 Parasitic Passengers
+1 Remembrance
+1 Shard of Fate
+1 Soul Quenched
+1 The Arena Champion
+1 The Bargain
+1 The Beast
+1 The Betrayal
+1 The Breach
+1 The Brittle Emperor
+1 The Card Sharp
+1 The Cartographer
+1 The Catalyst
+1 The Celestial Stone
+1 The Cheater
+1 The Conduit
+1 The Cursed King
+1 The Deal
+1 The Demon
+1 The Devastator
+1 The Dragon
+1 The Dreamer
+1 The Emptiness
+1 The Endurance
+1 The Hunger
+1 The Landing
+1 The Long Watch
+1 The Master
+1 The Miracle
+1 The Mountain
+1 The Obscured
+1 The Opulent
+1 The Polymath
+1 The Puzzle
+1 The Rabbit's Foot
+1 The Rabid Rhoa
+1 The Sacrifice
+1 The Scavenger
+1 The Scholar
+1 The Seeker
+1 The Silly Boy
+1 The Siren
+1 The Skeleton
+1 The Soul
+1 The Sun
+1 The Survivalist
+1 The Sustenance
+1 The Tower
+1 The Tyrant
+1 The Valley of Steel Boxes
+1 The Void {fate,void}
+1 The Warlord
+1 The Wind
+1 The Wolf
+1 The Wrath
+1 Three Faces in the Dark
 
 # base
+2 Aberrant Sledge | Two Hand Mace
+2 Absent Amulet | Amulet
+1 Abyssal Axe {physical,undead} | Two Hand Axe
+2 Abyssal Cuirass {undead} | Body Armour
+2 Abyssal Flail {undead} | Flail
+1 Abyssal Sceptre {undead} | Sceptre
+2 Abyssal Signet {undead} | Ring
+1 Accumulator Wand | Wand
+2 Acrid Wand | Wand
+2 Adherent Cuffs | Gloves
+2 Adorned Coat | Body Armour
+2 Adorned Gloves | Gloves
+2 Aegis Buckler {holy} | Buckler
+2 Aegis Quarterstaff {holy} | Warstaff
+2 Aeonic Quarterstaff {time} | Warstaff
+1 Aetherwind Gloves | Gloves
+1 Agate Amulet | Amulet
+2 Aged Cuffs | Gloves
+2 Akoyan Club | One Hand Mace
+2 Akoyan Spear | Spear
+1 Alder Spiked Shield | Shield
+2 Alloy Crossbow | Crossbow
+1 Alloyed Spiked Shield | Shield
+2 Alpha Talisman {beast} | Talisman
+2 Altar Robe {sacrifice} | Body Armour
+1 Alternating Sceptre | Sceptre
+b Amber Amulet | Amulet
+1 Ambush Boots | Boots
+1 Ambush Mitts | Gloves
+1 Ambusher | Dagger
+2 Amethyst Charm | Utility Flask
+1 Amethyst Flask | Utility Flask
+b Amethyst Ring | Ring
+2 Amphora Trap {hunt} | Trap Tool
+1 Anarchic Spiritblade {spirit} | One Hand Sword
+2 Ancestor Tower Shield {spirit} | Tower Shield
+1 Ancestral Club {spirit} | One Hand Mace
+2 Ancestral Mail {spirit} | Body Armour
+2 Ancestral Sword {physical,spirit} | Two Hand Sword
+2 Ancestral Tiara {spirit} | Helmet
+2 Anchorite Garb | Body Armour
+2 Ancient Buckler | Buckler
+2 Ancient Cuffs | Gloves
+1 Ancient Greaves | Boots
+2 Ancient Leggings | Boots
+2 Ancient Mail | Body Armour
+1 Ancient Mask | Helmet
+1 Ancient Spirit Shield {spirit} | Shield
+1 Ancient Sword {physical} | One Hand Sword
+2 Ancient Visor | Helmet
+1 Angelic Kite Shield {holy} | Shield
+2 Anima Quarterstaff | Warstaff
+2 Antidote Charm | Utility Flask
+1 Antique Gauntlets | Gloves
+1 Antique Greaves | Boots
+1 Antique Rapier | Thrusting One Hand Sword
+2 Antler Focus {beast} | Focus
+2 Anvil Maul {forge,physical} | Two Hand Mace
+1 Ape Talisman | Amulet
+1 Apex Cleaver {physical} | Two Hand Axe
+1 Apex Rapier | Thrusting One Hand Sword
+2 Apostle Leggings | Boots
+1 Apothecary's Gloves {ascension} | Gloves
+1 Apprentice Gloves | Gloves
+1 Aquamarine Flask | Utility Flask
+2 Arcane Raiment | Body Armour
+1 Arcane Vestment | Body Armour
+1 Arcanist Gloves | Gloves
+1 Arcanist Slippers | Boots
+2 Arced Blade {physical} | Two Hand Sword
+1 Archdemon Crown {royal} | Helmet
+2 Archon Crown {royal} | Helmet
+1 Archon Kite Shield | Shield
+1 Arena Plate | Body Armour
+1 Arming Axe {physical} | One Hand Axe
+2 Arming Longsword | Two Hand Sword
+2 Array Buckler | Buckler
+2 Arsonist's Trap {hunt} | Trap Tool
+2 Artillery Bow | Bow
+1 Artillery Quiver | Quiver
+2 Ascetic Garb | Body Armour
+2 Ashbark Talisman | Talisman
+1 Ashbark Tincture | Tincture
+2 Ashen Staff {fire} | Staff
+1 Assassin Bow | Bow
+2 Assassin Garb | Body Armour
+1 Assassin's Boots | Boots
+1 Assassin's Garb | Body Armour
+1 Assassin's Mitts | Gloves
+1 Astral Leather {void} | Body Armour
+1 Astral Plate {void} | Body Armour
+1 Astrolabe Amulet | Amulet
+1 Atonement Mask | Helmet
+2 Attuned Focus | Focus
+2 Attuned Wand | Wand
+2 Aureate Targe | Targe
+1 Auric Mace | One Hand Mace
+2 Austere Garb | Body Armour
+1 Aventail Helmet | Helmet
+1 Awl | Claw
+2 Azure Amulet | Amulet
+2 Balanced Longsword | Two Hand Sword
+2 Bandit Hatchet | One Hand Axe
+1 Banishing Blade {exile,physical} | Two Hand Sword
+2 Barbed Bracers | Gloves
+1 Barbed Club | One Hand Mace
+2 Barbed Spear | Spear
+1 Barbute Helmet | Helmet
+1 Baroque Round Shield | Shield
+2 Baroque Targe | Targe
+2 Barricade Tower Shield | Tower Shield
+2 Barrier Quarterstaff | Warstaff
+1 Basalt Flask | Utility Flask
+1 Baselard | One Hand Sword
+1 Basemetal Treads | Boots
+1 Basket Rapier | Thrusting One Hand Sword
+2 Basket Trap {hunt} | Trap Tool
+b Bastard Sword {physical} | Two Hand Sword
+1 Battered Foil | Thrusting One Hand Sword
+1 Battered Helm | Helmet
+1 Battery Staff | Staff
+1 Battle Buckler {war} | Shield
+1 Battle Hammer {forge,physical,war} | One Hand Mace
+1 Battle Lamellar {war} | Body Armour
+1 Battle Plate {war} | Body Armour
+1 Battle Sword {physical,war} | One Hand Sword
+2 Beaded Circlet | Helmet
+1 Behemoth Mace | One Hand Mace
+2 Belted Coat | Body Armour
+2 Biostatic Ring | Ring
+1 Bismuth Flask | Utility Flask
+1 Black Maw Talisman {beast} | Amulet
+1 Black Widow Talisman {undead} | Amulet
+2 Blackfire Crossbow | Crossbow
+2 Blacksteel Crest Shield | Crest Shield
+2 Blacksteel Gauntlets | Gloves
+2 Blacksteel Sabatons | Boots
+2 Blacksteel Tower Shield | Tower Shield
+1 Bladed Mace {physical} | One Hand Mace
+2 Bladed Shoes {physical} | Boots
+2 Bladed Trap {hunt,physical} | Trap Tool
+1 Blasting Blade {physical} | Two Hand Sword
+1 Blasting Wand | Wand
+1 Blazing Arrow Quiver {fire} | Quiver
+2 Blazon Crest Shield | Crest Shield
+1 Blinder | Claw
+1 Blizzard Crown {cold,royal} | Helmet
+1 Blood Raiment {blood} | Body Armour
+1 Blood Sap Tincture {blood} | Tincture
+1 Blood Sceptre {blood} | Sceptre
+1 Blood Viper Talisman {beast,blood} | Amulet
+2 Bloodletting Dagger {blood} | Dagger
+2 Bloodstone Amulet {blood} | Amulet
+1 Blue Pearl Amulet | Amulet
+1 Blunt Arrow Quiver | Quiver
+2 Blunt Quiver | Quiver
+1 Boarding Axe {beast,physical} | One Hand Axe
+2 Bold Sabatons | Boots
+2 Bolstered Mitts | Gloves
+2 Bolting Quarterstaff | Warstaff
+2 Bombard Crossbow | Crossbow
+1 Bone Armour {physical,undead} | Body Armour
+1 Bone Bow {undead} | Bow
+1 Bone Circlet {undead} | Helmet
+1 Bone Helmet {undead} | Helmet
+2 Bone Raiment {undead} | Body Armour
+1 Bone Ring {undead} | Ring
+1 Bone Spirit Shield {spirit,undead} | Shield
+2 Bone Wand {undead} | Wand
+1 Boom Mace | One Hand Mace
+1 Boot Blade {physical} | Rune Dagger
+1 Boot Knife | Rune Dagger
+1 Borealwood Tincture {cold} | Tincture
+2 Bound Bracers | Gloves
+2 Bound Cuffs | Gloves
+2 Bound Sandals | Boots
+2 Braced Sabatons | Boots
+2 Braced Tower Shield | Tower Shield
+1 Branded Kite Shield | Shield
+1 Brass Maul {physical} | Two Hand Mace
+1 Brass Spirit Shield {spirit} | Shield
+2 Brazier Trap {hunt} | Trap Tool
+2 Brigand Mace | One Hand Mace
+2 Brigand Mask | Helmet
+2 Brimmed Helm | Helmet
+1 Brimstone Treads {fire} | Boots
+1 Broad Axe {physical} | One Hand Axe
+2 Broad Spear | Spear
+1 Broad Sword {physical} | One Hand Sword
+1 Broadhead Arrow Quiver | Quiver
+2 Broadhead Quiver | Quiver
+2 Broadsword | One Hand Sword
+1 Bronze Gauntlets | Gloves
+2 Bronze Greaves | Boots
+1 Bronze Plate | Body Armour
+1 Bronze Sceptre | Sceptre
+1 Bronze Tower Shield | Shield
+1 Bronzescale Boots | Boots
+1 Bronzescale Gauntlets | Gloves
+2 Buckled Wraps | Gloves
+1 Buckskin Tower Shield | Shield
+1 Buckskin Tunic | Body Armour
+2 Bulwark Greaves {physical} | Boots
+1 Burnished Foil {fire} | Thrusting One Hand Sword
+2 Burnished Gauntlets {fire} | Gloves
+1 Burnished Spiked Shield {fire} | Shield
+1 Butcher Axe {blood,physical} | One Hand Axe
+1 Butcher Knife {blood} | Rune Dagger
+1 Butcher Sword {blood,physical} | Two Hand Sword
+1 Cabalist Regalia {royal} | Body Armour
+1 Calling Wand | Wand
+1 Capricious Spiritblade {spirit} | One Hand Sword
+1 Captured Soul {undead} | Pantheon Soul
+1 Cardinal Round Shield | Shield
+1 Carnal Armour {physical} | Body Armour
+1 Carnal Boots | Boots
+1 Carnal Mitts | Gloves
+1 Carnal Sceptre | Sceptre
+1 Carrion Queen Talisman {royal} | Amulet
+2 Carved Targe | Targe
+1 Carved Wand | Wand
+1 Carving Knife | Rune Dagger
+1 Cat's Paw | Claw
+2 Cavalry Boots | Boots
+2 Cavalry Bow | Bow
+1 Cedar Tower Shield | Shield
+1 Ceremonial Axe {physical} | One Hand Axe
+2 Ceremonial Halberd | Two Hand Axe
+1 Ceremonial Kite Shield | Shield
+1 Ceremonial Mace | One Hand Mace
+1 Cerulean Ring | Ring
+1 Chain Belt | Belt
+1 Chain Boots | Boots
+2 Chain Flail | Flail
+1 Chain Gloves | Gloves
+1 Chain Hauberk | Body Armour
+2 Chain Mail | Body Armour
+2 Chain Tiara | Helmet
+1 Chainmail Doublet | Body Armour
+1 Chainmail Tunic | Body Armour
+1 Chainmail Vest | Body Armour
+2 Champion Cuirass {war} | Body Armour
+2 Champion Helm {war} | Helmet
+1 Champion Kite Shield {war} | Shield
+2 Changeling Talisman | Talisman
+1 Charan's Sword {physical} | One Hand Sword
+2 Charged Dirk {lightning} | Dagger
+2 Charmed Shoes | Boots
+2 Charred Shortsword {fire} | One Hand Sword
+1 Chest Splitter | One Hand Axe
+2 Chieftain Bow | Bow
+2 Chieftain Cuirass | Body Armour
+2 Chieftain Sword {physical} | Two Hand Sword
+1 Chieftain Talisman | Amulet
+1 Chimeral Talisman {beast} | Amulet
+1 Chimerascale Boots {beast} | Boots
+1 Chimerascale Gauntlets {beast} | Gloves
+1 Chiming Spirit Shield {spirit} | Shield
+2 Chiming Staff | Staff
+2 Chiseled Targe | Targe
+2 Chronal Sceptre | Sceptre
+2 Cinched Boots | Boots
+2 Cinderbark Talisman {fire} | Talisman
+2 Cinquedea | Dagger
+1 Citadel Bow | Bow
+1 Citrine Amulet | Amulet
+2 Clamping Trap {hunt} | Trap Tool
+2 Clandestine Jacket | Body Armour
+1 Clasped Boots | Boots
+1 Clasped Mitts | Gloves
+2 Clasped Sceptre | Sceptre
+2 Clay Trap {hunt} | Trap Tool
+2 Claymore | Two Hand Sword
+1 Cleaver {physical} | One Hand Axe
+2 Cleric Vestments | Body Armour
+2 Cloaked Mail | Body Armour
+2 Clockwork Trap {hunt,time} | Trap Tool
+1 Close Helmet | Helmet
+2 Closed Helm | Helmet
+1 Cloth Belt | Belt
+1 Cloudwhisper Boots | Boots
+1 Cobalt Jewel | Jewel
+1 Cobra Talisman {beast} | Amulet
+1 Cogwork Ring | Ring
+1 Coiled Staff | Warstaff
+1 Coiled Wand | Wand
+1 Cold-attuned Buckler {cold} | Shield
+1 Colossal Tower Shield | Shield
+b Colosseum Plate | Body Armour
+1 Colossus Mallet | Two Hand Mace
+2 Commander Gauntlets | Gloves
+2 Commander Greathelm | Helmet
+2 Commander Sword {physical} | One Hand Sword
+1 Commander's Brigandine | Body Armour
+b Composite Bow | Bow
+1 Composite Ring | Ring
+1 Compound Bow | Bow
+1 Compound Spiked Shield | Shield
+2 Condemned Talisman | Talisman
+2 Conduit Trap {hunt} | Trap Tool
+1 Cone Helmet | Helmet
+1 Congregator Wand | Wand
+1 Conjurer Boots | Boots
+1 Conjurer Gloves | Gloves
+2 Conjurer Mantle | Body Armour
+1 Conjurer's Vestment | Body Armour
+2 Conqueror Plate {void} | Body Armour
+1 Conqueror's Helmet {void} | Helmet
+1 Conquest Chainmail {war} | Body Armour
+1 Conquest Helmet {war} | Helmet
+1 Conquest Lamellar {war} | Body Armour
+2 Conscripted Instrument | Crossbow
+2 Construct Crossbow | Crossbow
+2 Construct Hammer {forge,physical} | One Hand Mace
+1 Convening Wand | Wand
+1 Convoking Wand | Wand
+1 Copper Kris | Rune Dagger
+1 Copper Plate | Body Armour
+1 Copper Sword {physical} | One Hand Sword
+1 Copper Tower Shield | Shield
+1 Coral Amulet | Amulet
+1 Coral Ring | Ring
+1 Cord Belt | Belt
+2 Corona Amulet | Amulet
+1 Coronal Leather | Body Armour
+1 Coronal Maul {physical} | Two Hand Mace
+1 Corroded Blade {physical} | Two Hand Sword
+2 Corroded Longsword | Two Hand Sword
+1 Corroded Tower Shield | Shield
+1 Corrugated Buckler | Shield
+2 Corsair Cap {pirate} | Helmet
+2 Corsair Coat {pirate} | Body Armour
+1 Corsair Sword {physical,pirate} | One Hand Sword
+2 Corsair Vest {pirate} | Body Armour
+1 Corundum Flask | Utility Flask
+2 Corvus Mantle | Body Armour
+1 Courtesan Sword {physical,royal} | Thrusting One Hand Sword
+2 Covered Sabatons | Boots
+2 Covert Hood | Helmet
+2 Covetous Blade {physical} | Two Hand Sword
+2 Cowled Helm | Helmet
+1 Crack Mace | One Hand Mace
+2 Crackling Quarterstaff {lightning} | Warstaff
+1 Craicic Talisman | Amulet
+2 Crescent Dagger | Dagger
+2 Crescent Quarterstaff | Warstaff
+1 Crescent Staff | Staff
+2 Crescent Targe | Targe
+1 Crested Tower Shield | Shield
+2 Crimson Amulet {blood} | Amulet
+1 Crimson Jewel {blood} | Jewel
+1 Crimson Raiment {blood} | Body Armour
+1 Crimson Round Shield {blood} | Shield
+1 Croaker Talisman | Amulet
+2 Crone Knife | Dagger
+2 Crossblade Spear | Spear
+2 Crown Mace {royal} | One Hand Mace
+2 Crucible Tower Shield {forge} | Tower Shield
+b Crude Bow | Bow
+2 Crumbling Maul {physical} | Two Hand Mace
+1 Crusader Boots | Boots
+1 Crusader Buckler | Shield
+1 Crusader Chainmail | Body Armour
+1 Crusader Gloves | Gloves
+1 Crusader Helmet | Helmet
+1 Crusader Plate | Body Armour
+1 Crushing Force Magnifier {physical} | Two Hand Mace
+1 Cryonic Ring | Ring
+1 Crypt Armour {physical,undead} | Body Armour
+2 Cryptic Crown {royal,undead} | Helmet
+2 Cryptic Helm {undead} | Helmet
+2 Cryptic Leggings {undead} | Boots
+1 Crystal Belt | Belt
+2 Crystal Focus | Focus
+1 Crystal Sceptre | Sceptre
+2 Crystal Staff | Staff
+1 Crystal Wand | Wand
+2 Cultist Bow {sacrifice} | Bow
+2 Cultist Crown {royal,sacrifice} | Helmet
+2 Cultist Gauntlets {sacrifice} | Gloves
+2 Cultist Greathammer {sacrifice} | Two Hand Mace
+2 Cumbrous Crossbow | Crossbow
+2 Cursed Blade {physical} | Two Hand Sword
+1 Curved Blade {physical} | Two Hand Sword
+b Cutlass | One Hand Sword
+1 Cutthroat's Garb | Body Armour
+1 Dagger Axe {physical} | Two Hand Axe
+2 Daggerfoot Shoes | Boots
+2 Dark Blade {chaos,physical} | One Hand Sword
+1 Darksteel Treads | Boots
+1 Darkwood Sceptre | Sceptre
+2 Dastard Armour {physical} | Body Armour
+1 Deadhand Talisman {undead} | Amulet
+1 Death Bow {undead} | Bow
+2 Death Mail {undead} | Body Armour
+2 Death Mantle {undead} | Body Armour
+2 Death Mask {undead} | Helmet
+1 Decimation Bow | Bow
+2 Decorated Helm | Helmet
+1 Decorative Axe {physical} | One Hand Axe
+1 Decurve Bow | Bow
+2 Dedalian Crossbow | Crossbow
+1 Deerskin Boots | Boots
+1 Deerskin Gloves | Gloves
+2 Defiant Tower Shield | Tower Shield
+1 Deicide Mask | Helmet
+2 Deified Crest Shield {ascension} | Crest Shield
+1 Demon Crown {royal} | Helmet
+1 Demon Dagger | Rune Dagger
+1 Demon's Horn | Wand
+1 Desert Brigandine {maraketh} | Body Armour
+2 Desert Buckler {maraketh} | Buckler
+2 Desert Cap {maraketh} | Helmet
+2 Desolate Crossbow | Crossbow
+1 Despot Axe {physical} | Two Hand Axe
+1 Destiny Leather {fate} | Body Armour
+2 Destroyer Mitts | Gloves
+1 Destroyer Regalia {royal} | Body Armour
+2 Detailed Mitts | Gloves
+1 Devourer Talisman | Amulet
+1 Devout Chainmail | Body Armour
+2 Diamond | Jewel
+1 Diamond Flask | Utility Flask
+1 Diamond Ring | Ring
+1 Dire Pelt {beast} | Helmet
+1 Disapprobation Axe {physical} | One Hand Axe
+2 Distorted Amulet | Amulet
+b Divine Crown {holy,royal} | Helmet
+1 Double Axe {physical} | Two Hand Axe
+2 Double Belt | Belt
+1 Double Claw {beast} | Claw
+2 Double Limb Bow | Bow
+2 Doubled Gauntlets | Gloves
+2 Dousing Charm | Utility Flask
+1 Dragon Mace | One Hand Mace
+1 Dragonbone Rapier | Thrusting One Hand Sword
+b Dragonscale Boots | Boots
+1 Dragonscale Doublet | Body Armour
+1 Dragonscale Gauntlets | Gloves
+1 Dragoon Sword {physical} | Thrusting One Hand Sword
+2 Drakeskin Boots | Boots
+2 Dread Hatchet | One Hand Axe
+2 Dread Longsword | Two Hand Sword
+1 Dread Maul {physical} | Two Hand Mace
+1 Dream Mace {madness} | One Hand Mace
+2 Dreaming Quarterstaff {madness} | Warstaff
+1 Dreamquest Slippers {madness} | Boots
+1 Driftwood Club {exile} | One Hand Mace
+1 Driftwood Maul {exile,physical} | Two Hand Mace
+1 Driftwood Sceptre {exile} | Sceptre
+1 Driftwood Spiked Shield {exile} | Shield
+1 Driftwood Wand {exile} | Wand
+2 Druidic Crown {nature,royal} | Helmet
+2 Druidic Focus {nature} | Focus
+2 Druidic Staff {nature} | Staff
+2 Dualstring Bow | Bow
+2 Dueling Wand | Wand
+2 Dusk Amulet {night} | Amulet
+1 Dusk Blade {night,physical} | One Hand Sword
+b Dusk Ring {night} | Ring
+1 Duskwalk Slippers {night} | Boots
+2 Dyad Crossbow | Crossbow
+1 Eagle Claw {beast} | Claw
+1 Ebony Tower Shield | Shield
+1 Eclipse Staff {night} | Staff
+2 Edged Buckler | Buckler
+1 Eelskin Boots | Boots
+1 Eelskin Gloves | Gloves
+1 Eelskin Tunic | Body Armour
+2 Effigial Tower Shield | Tower Shield
+2 Elaborate Sandals | Boots
+1 Elder Sword {physical,void} | One Hand Sword
+2 Elegant Crossbow | Crossbow
+1 Elegant Foil | Thrusting One Hand Sword
+1 Elegant Ringmail | Body Armour
+1 Elegant Round Shield | Shield
+1 Elegant Sword {physical} | One Hand Sword
+2 Elegant Wraps | Gloves
+2 Elementalist Robe | Body Armour
+2 Elite Greathelm | Helmet
+2 Ember Greataxe {fire} | Two Hand Axe
+2 Emblem Crest Shield | Crest Shield
+2 Embossed Boots | Boots
+2 Embroidered Boots | Boots
+b Embroidered Gloves | Gloves
+2 Emerald Ring | Ring
+1 Enameled Buckler | Shield
+2 Engraved Bracers | Gloves
+2 Engraved Crossbow | Crossbow
+2 Engraved Focus | Focus
+1 Engraved Greatsword | Two Hand Sword
+1 Engraved Hatchet | One Hand Axe
+2 Engraved Knife | Dagger
+1 Engraved Wand | Wand
+2 Enlightened Robe | Body Armour
+2 Enriched Bloodstone Amulet {blood} | Amulet
+2 Enriched Crimson Amulet {blood} | Amulet
+1 Enthalpic Ring | Ring
+2 Esoteric Crossbow | Crossbow
+1 Estoc | Thrusting One Hand Sword
+1 Etched Greatsword | Two Hand Sword
+1 Etched Hatchet | One Hand Axe
+1 Etched Kite Shield | Shield
+1 Eternal Burgonet {eternal} | Helmet
+1 Eternal Sword {eternal,physical} | One Hand Sword
+1 Eventuality Rod | Warstaff
+2 Execratus Hammer {forge,physical} | One Hand Mace
+2 Explorer Armour {physical} | Body Armour
+1 Exquisite Blade {physical} | Two Hand Sword
+1 Exquisite Leather | Body Armour
+2 Exquisite Vest | Body Armour
+2 Extravagant Crossbow | Crossbow
+1 Eye Gouger | Claw
+1 Ezomyte Axe {ezomyte,physical} | Two Hand Axe
+1 Ezomyte Blade {ezomyte,physical} | Two Hand Sword
+1 Ezomyte Burgonet {ezomyte} | Helmet
+1 Ezomyte Dagger {ezomyte} | Rune Dagger
+1 Ezomyte Spiked Shield {ezomyte} | Shield
+1 Ezomyte Staff {ezomyte} | Warstaff
+1 Ezomyte Tower Shield {ezomyte} | Shield
+2 Face Mask | Helmet
+1 Faithful Helmet {holy} | Helmet
+2 Faithful Leggings {holy} | Boots
+2 Falchion | One Hand Sword
+2 Falconer's Jacket | Body Armour
+2 Familial Talisman | Talisman
+2 Fanatic Bow | Bow
+2 Fanatic Greathammer | Two Hand Mace
+1 Fancy Foil | Thrusting One Hand Sword
+2 Fang Talisman {beast} | Talisman
+2 Faridun Mask {faridun} | Helmet
+1 Farric Talisman | Amulet
+1 Faun's Horn | Wand
+1 Feathered Arrow Quiver | Quiver
+2 Feathered Raiment | Body Armour
+2 Feathered Robe | Body Armour
+2 Feathered Sandals | Boots
+2 Feathered Targe | Targe
+2 Feathered Tiara | Helmet
+2 Featherweight Boots | Boots
+2 Felled Greatclub | Two Hand Mace
+2 Felt Cap | Helmet
+1 Fencer Helm | Helmet
+1 Fenumal Talisman | Amulet
+1 Festival Mask | Helmet
+1 Field Lamellar | Body Armour
+1 Fiend Dagger | Rune Dagger
+2 Fierce Greathelm | Helmet
+2 Fine Belt | Belt
+2 Fine Bracers | Gloves
+1 Fingerless Silk Gloves | Gloves
+1 Fir Round Shield | Shield
+1 Fire Arrow Quiver {fire} | Quiver
+2 Fire Quiver {fire} | Quiver
+2 Firm Bracers | Gloves
+1 Fishscale Gauntlets | Gloves
+2 Fists of Stone {physical} | Gloves
+2 Flamberge | Two Hand Sword
+1 Flame Hellion Talisman {beast,fire} | Amulet
+b Flanged Mace | One Hand Mace
+2 Flared Boots {fire} | Boots
+1 Flashfire Blade {physical} | Rune Dagger
+2 Flax Sandals | Boots
+1 Flaying Knife | Dagger
+1 Fleshripper {blood} | Two Hand Axe
+2 Flexed Crossbow | Crossbow
+2 Flexile Sabatons | Boots
+2 Flourished Longsword | Two Hand Sword
+2 Flowing Raiment | Body Armour
+1 Fluted Bascinet | Helmet
+2 Flying Spear | Spear
+1 Focused Amulet | Amulet
+1 Footman Sword {physical} | Two Hand Sword
+2 Forge Maul {forge,physical} | Two Hand Mace
+2 Forked Spear | Spear
+2 Forking Belt | Belt
+1 Formless Ring | Ring
+2 Fortified Hammer {forge,physical} | One Hand Mace
+2 Fortress Sabatons | Boots
+2 Fortress Tower Shield | Tower Shield
+1 Fossilised Spirit Shield {spirit} | Shield
+1 Foul Staff | Warstaff
+1 Foundry Bow {forge} | Bow
+2 Frayed Shoes | Boots
+2 Freebooter Cap | Helmet
+2 Frenzied Talisman | Talisman
+1 Fright Claw {beast} | Claw
+1 Fright Maul {physical} | Two Hand Mace
+2 Frigid Wand {cold} | Wand
+1 Frontier Leather | Body Armour
+1 Frost Hellion Talisman {beast,cold} | Amulet
+1 Fugitive Boots | Boots
+1 Fugitive Ring | Ring
+1 Fulgurite Tincture | Tincture
+1 Full Chainmail | Body Armour
+1 Full Dragonscale | Body Armour
+1 Full Leather | Body Armour
+b Full Plate | Body Armour
+1 Full Ringmail | Body Armour
+1 Full Scale Armour {physical} | Body Armour
+1 Full Wyrmscale | Body Armour
+1 Full Wyvernscale {beast} | Body Armour
+2 Fungal Talisman {poison} | Talisman
+2 Fur Plate | Body Armour
+2 Furtive Wraps | Gloves
+1 Gale Crown {royal} | Helmet
+2 Gallant Helm | Helmet
+2 Galvanic Wand {lightning} | Wand
+1 Gargantuan Talisman | Amulet
+2 Garment | Body Armour
+2 Gauze Wraps | Gloves
+1 Gavel | One Hand Mace
+2 Gelid Staff {cold} | Staff
+2 Gemini Bow | Bow
+1 Gemini Claw {beast} | Claw
+2 Gemini Crossbow | Crossbow
+1 Gemstone Sword {physical} | One Hand Sword
+1 General's Brigandine | Body Armour
+1 General's Helmet | Helmet
+1 Geodesic Ring | Ring
+1 Ghastly Eye Jewel | Abyss Jewel
+2 Giant Maul {physical} | Two Hand Mace
+1 Giantslayer Helmet | Helmet
+1 Gilded Axe {physical} | Two Hand Axe
+1 Gilded Buckler | Shield
+1 Gilded Sallet | Helmet
+2 Gilded Vestments | Body Armour
+2 Gilt Leggings | Boots
+1 Girded Tower Shield | Shield
+2 Glacial Fortress {cold} | Tower Shield
+2 Gladiator Armour {physical} | Body Armour
+1 Gladiator Helmet | Helmet
+1 Gladiator Plate | Body Armour
+2 Gladiatorial Helm | Helmet
+1 Gladius | One Hand Sword
+b Glass Shank | Dagger
+2 Gleaming Cuffs | Gloves
+2 Gloam Amulet | Amulet
+b Gloam Ring | Ring
+1 Glorious Leather | Body Armour
+b Glorious Plate | Body Armour
+1 Gnarled Branch | Staff
+1 Goat's Horn {beast} | Wand
+1 Goathide Boots {beast} | Boots
+1 Goathide Buckler {beast} | Shield
+1 Goathide Gloves {beast} | Gloves
+1 Goatman Talisman {beast} | Amulet
+b Gold Amulet {wealth} | Amulet
+2 Gold Circlet {wealth} | Helmet
+1 Gold Flask {wealth} | Utility Flask
+b Gold Ring {wealth} | Ring
+2 Goldcast Cuffs {wealth} | Gloves
+1 Golden Buckler {wealth} | Shield
+2 Golden Charm {wealth} | Utility Flask
+1 Golden Kris {wealth} | Rune Dagger
+1 Golden Mask {wealth} | Helmet
+2 Golden Targe {wealth} | Targe
+1 Goliath Gauntlets | Gloves
+2 Goliath Greathelm | Helmet
+1 Goliath Greaves | Boots
+1 Goliath Talisman | Amulet
+2 Gothic Quarterstaff | Warstaff
+2 Gothic Sword {physical} | One Hand Sword
+1 Gouger | Claw
+2 Graceful Quarterstaff | Warstaff
+1 Graceful Sword {physical} | One Hand Sword
+2 Grand Bracers | Gloves
+2 Grand Cuisses | Boots
+2 Grand Manchettes | Gloves
+2 Grand Regalia {royal} | Body Armour
+1 Grand Ringmail | Body Armour
+2 Grand Spear | Spear
+2 Grand Targe | Targe
+2 Grand Visage | Helmet
+1 Granite Flask | Utility Flask
+1 Grappler | One Hand Sword
+b Grasping Mail | Body Armour
+2 Grasping Ring | Ring
+1 Great Crown {royal} | Helmet
+2 Great Flail | Flail
+1 Great Helmet | Helmet
+1 Great Mallet | Two Hand Mace
+1 Great Maw Talisman {beast} | Amulet
+1 Great White Claw {beast} | Claw
+2 Greatbow | Bow
+2 Greatmace | Two Hand Mace
+1 Greatwolf Talisman | Amulet
+2 Grim Gloves | Gloves
+1 Grinning Fetish | Sceptre
+2 Grinning Mask | Helmet
+1 Gripped Gloves | Gloves
+1 Grizzly Pelt {beast} | Helmet
+2 Grounding Charm | Utility Flask
+1 Grove Bow {nature} | Bow
+2 Guarded Flail | Flail
+2 Guarded Helm | Helmet
+2 Guardian Bow {holy} | Bow
+2 Guardian Greathelm {holy} | Helmet
+2 Guardian Spear {holy} | Spear
+1 Guarding Gauntlets | Gloves
+1 Gut Ripper | Claw
+2 Gutspike Buckler | Buckler
+1 Gutting Knife | Dagger
+1 Hammered Buckler {physical} | Shield
+1 Harbinger Bow | Bow
+2 Hardened Bracers | Gloves
+2 Hardleather Coat | Body Armour
+2 Hardwood Spear | Spear
+2 Hardwood Targe | Targe
+1 Harlequin Mask | Helmet
+1 Harmonic Spirit Shield {spirit} | Shield
+1 Harpy Rapier | Thrusting One Hand Sword
+1 Harpyskin Boots | Boots
+1 Harpyskin Gloves | Gloves
+1 Haunted Bascinet {undead} | Helmet
+2 Havoc Raiment | Body Armour
+1 Headman's Sword {physical} | Two Hand Sword
+1 Headsman Axe {physical} | Two Hand Axe
+2 Heartwood Shortbow {blood} | Bow
+1 Heat-attuned Tower Shield {fire} | Shield
+1 Heathen Wand {fire} | Wand
+1 Heavy Arrow Quiver | Quiver
+b Heavy Belt | Belt
+2 Heavy Bow | Bow
+2 Heavy Crown {royal} | Helmet
+2 Heavy Trap {hunt} | Trap Tool
+2 Hefty Quarterstaff | Warstaff
+1 Helical Ring | Ring
+2 Helix Spear | Spear
+1 Hellion's Paw {beast} | Claw
+2 Heraldric Tower Shield | Tower Shield
+2 Hermit Garb | Body Armour
+2 Heroic Armour {physical} | Body Armour
+2 Hewn Mask | Helmet
+2 Hexed Blade {physical} | Dagger
+2 Hexer's Robe | Body Armour
+1 Highborn Bow | Bow
+1 Highborn Staff | Staff
+1 Highland Blade {physical} | Two Hand Sword
+1 Holy Chainmail {holy} | Body Armour
+2 Holy Flail {holy} | Flail
+2 Holy Longsword {holy} | Two Hand Sword
+1 Honed Cleaver {physical} | Two Hand Axe
+2 Honed Dagger | Dagger
+2 Hooded Mask | Helmet
+1 Hook Sword {physical} | One Hand Sword
+2 Hook Trap {hunt} | Trap Tool
+2 Horned Crown {royal} | Helmet
+1 Horned Sceptre | Sceptre
+1 Hubris Circlet | Helmet
+2 Hungering Longsword | Two Hand Sword
+b Hunter Hood {hunt} | Helmet
+2 Hunting Shoes {hunt} | Boots
+2 Hunting Spear {hunt} | Spear
+1 Hussar Brigandine | Body Armour
+1 Hybrid Arachnid Talisman {beast} | Amulet
+1 Hydrascale Boots | Boots
+1 Hydrascale Gauntlets | Gloves
+1 Hypnotic Eye Jewel | Abyss Jewel
+2 Icicle Flail | Flail
+1 Imbued Wand | Wand
+1 Imp Crown {royal} | Helmet
+1 Imp Dagger | Rune Dagger
+1 Impact Force Propagator | Two Hand Mace
+1 Imperial Bow | Bow
+1 Imperial Buckler | Shield
+1 Imperial Claw {beast} | Claw
+2 Imperial Greathelm | Helmet
+1 Imperial Maul {physical} | Two Hand Mace
+2 Imperial Robe | Body Armour
+1 Imperial Skean | Rune Dagger
+1 Imperial Staff | Staff
+2 Imperial Sword {physical} | One Hand Sword
+1 Infantry Brigandine | Body Armour
+1 Infernal Axe {fire,physical} | One Hand Axe
+1 Infernal Blade {fire,physical} | Rune Dagger
+2 Infernal Crossbow {fire} | Crossbow
+1 Infernal Sword {fire,physical} | Two Hand Sword
+1 Infiltrator Boots | Boots
+1 Infiltrator Mitts | Gloves
+2 Intricate Crest Shield | Crest Shield
+2 Intricate Crossbow | Crossbow
+2 Intricate Gloves | Gloves
+2 Invoking Belt | Belt
+1 Iolite Ring | Ring
+2 Iron Buckler {physical} | Buckler
+1 Iron Circlet {physical} | Helmet
+2 Iron Crown {physical,royal} | Helmet
+2 Iron Cuirass {physical} | Body Armour
+2 Iron Flail {physical} | Flail
+1 Iron Flask {physical} | Utility Flask
+1 Iron Gauntlets {physical} | Gloves
+b Iron Greaves {physical} | Boots
+1 Iron Hat {physical} | Helmet
+1 Iron Mask {physical} | Helmet
+b Iron Ring {physical} | Ring
+1 Iron Sceptre {physical} | Sceptre
+1 Iron Staff {physical} | Warstaff
+2 Ironclad Vestments | Body Armour
+2 Ironhead Spear | Spear
+1 Ironscale Boots | Boots
+1 Ironscale Gauntlets | Gloves
+1 Ironwood Buckler | Shield
+2 Ironwood Greathammer | Two Hand Mace
+2 Ironwood Shortbow | Bow
+1 Ironwood Tincture | Tincture
+1 Ivory Bow | Bow
+1 Ivory Spirit Shield {spirit} | Shield
+b Jade Amulet | Amulet
+1 Jade Chopper | Two Hand Axe
+2 Jade Club | One Hand Mace
+1 Jade Flask | Utility Flask
+1 Jade Hatchet | One Hand Axe
+2 Jade Talisman | Talisman
+2 Jade Tiara | Helmet
+1 Jagged Foil | Thrusting One Hand Sword
+2 Jagged Greataxe | Two Hand Axe
+1 Jagged Maul {physical} | Two Hand Mace
+1 Jasper Axe {physical} | One Hand Axe
+1 Jasper Chopper | Two Hand Axe
+2 Jaw Trap {hunt} | Trap Tool
+1 Jester Mask | Helmet
+1 Jet Amulet | Amulet
+1 Jet Ring | Ring
+1 Jewelled Foil | Thrusting One Hand Sword
+2 Jewelled Gloves | Gloves
+2 Jingling Crest Shield | Crest Shield
+1 Jingling Spirit Shield {spirit} | Shield
+1 Judgement Staff | Warstaff
+2 Juggernaut Plate {physical} | Body Armour
+2 Kalguuran Cuffs {kalguur} | Gloves
+2 Kalguuran Forgehammer {forge,kalguur} | One Hand Mace
+2 Kalguuran Shortsword {kalguur} | One Hand Sword
+2 Kamasan Tiara | Helmet
+1 Karui Axe {karui,physical} | One Hand Axe
+1 Karui Chopper {karui} | Two Hand Axe
+1 Karui Maul {karui,physical} | Two Hand Mace
+1 Karui Sceptre {karui} | Sceptre
+2 Keth Raiment {maraketh} | Body Armour
+2 Khanda | Two Hand Sword
+2 Kinetic Ring | Ring
+1 Kinetic Wand | Wand
+2 Knight Armour {physical} | Body Armour
+1 Knight Helm | Helmet
+2 Knightly Mitts | Gloves
+2 Kopis | One Hand Sword
+1 Labrys | Two Hand Axe
+2 Lace Hood | Helmet
+2 Laced Boots | Boots
+1 Lacewood Spirit Shield {spirit} | Shield
+1 Lacquered Buckler | Shield
+1 Lacquered Garb | Body Armour
+1 Lacquered Helmet | Helmet
+2 Lamellar Mail | Body Armour
+2 Lament Amulet | Amulet
+2 Laminate Buckler | Buckler
+1 Laminated Kite Shield | Shield
+b Lapis Amulet | Amulet
+1 Large Cluster Jewel | Jewel
+1 Lathi | Staff
+2 Lattice Sandals | Boots
+1 Latticed Ringmail | Body Armour
+2 Lavish Crown {royal} | Helmet
+2 Layered Gauntlets | Gloves
+1 Layered Kite Shield | Shield
+2 Lazuli Ring | Ring
+1 Lead Sceptre | Sceptre
+2 Lead Trap {hunt} | Trap Tool
+2 Leaden Greathammer | Two Hand Mace
+1 Leather Belt | Belt
+2 Leather Buckler | Buckler
+1 Leather Cap | Helmet
+1 Leather Hood | Helmet
+2 Leather Vest | Body Armour
+2 Leatherbound Hood | Helmet
+2 Leatherplate Boots | Boots
+1 Leatherscale Boots | Boots
+1 Legion Boots {minion,war} | Boots
+1 Legion Gloves {minion,war} | Gloves
+1 Legion Hammer {forge,minion,physical,war} | One Hand Mace
+1 Legion Plate {minion,war} | Body Armour
+1 Legion Sword {minion,physical,war} | One Hand Sword
+2 Lethal Trap {hunt} | Trap Tool
+1 Leviathan Gauntlets | Gloves
+1 Leviathan Greaves | Boots
+2 Leyline Focus | Focus
+1 Leyline Gloves | Gloves
+1 Lich's Circlet {undead} | Helmet
+1 Light Brigandine {holy} | Body Armour
+1 Linden Kite Shield | Shield
+2 Linen Belt | Belt
+2 Linen Wraps | Gloves
+1 Lion Pelt {beast} | Helmet
+1 Lion Sword {physical} | Two Hand Sword
+b Lithe Blade {physical} | Two Hand Sword
+2 Lizardscale Boots | Boots
+2 Loaded Belt | Belt
+2 Long Belt | Belt
+1 Long Bow | Bow
+2 Long Quarterstaff | Warstaff
+1 Long Staff | Staff
+1 Longsword | Two Hand Sword
+1 Lordly Plate | Body Armour
+1 Loricated Ringmail | Body Armour
+2 Lumbering Talisman | Talisman
+2 Lumen Mace | One Hand Mace
+2 Lunar Amulet {night} | Amulet
+2 Lunar Quarterstaff {night} | Warstaff
+1 Lunaris Circlet {night} | Helmet
+2 Luxurious Slippers | Boots
+1 Lynx Talisman {beast} | Amulet
+2 Machete | One Hand Sword
+1 Maelstrom Staff | Warstaff
+1 Mage's Vestment | Body Armour
+1 Magistrate Crown {royal} | Helmet
+1 Magma Hound Talisman {fire} | Amulet
+1 Magmatic Tower Shield {fire} | Shield
+2 Magus Tiara | Helmet
+1 Mahogany Tower Shield | Shield
+2 Mail Belt | Belt
+2 Mail Breaker | Dagger
+2 Mail Sabatons | Boots
+2 Mail Vestments | Body Armour
+1 Majestic Pelt {beast,royal} | Helmet
+1 Majestic Plate {royal} | Body Armour
+2 Maji Platemail | Body Armour
+2 Maji Talisman | Talisman
+2 Makeshift Crossbow | Crossbow
+1 Malign Fangs {beast,chaos} | Claw
+1 Mallet | Two Hand Mace
+2 Mammoth Targe | Targe
+1 Manifold Ring | Ring
+1 Maple Round Shield | Shield
+2 Marabout Garb | Body Armour
+1 Maraketh Bow {maraketh} | Bow
+2 Maraketh Cuirass {maraketh} | Body Armour
+2 Marauding Mace | One Hand Mace
+1 Marble Amulet | Amulet
+1 Marshall's Brigandine | Body Armour
+1 Martyr Boots {holy,sacrifice} | Boots
+2 Martyr Crown {holy,royal,sacrifice} | Helmet
+1 Martyr Gloves {holy,sacrifice} | Gloves
+2 Masked Greathelm | Helmet
+2 Massive Greathammer | Two Hand Mace
+2 Massive Mitts | Gloves
+2 Masterwork Trap {hunt} | Trap Tool
+1 Meatgrinder | Two Hand Mace
+1 Mechanical Belt | Belt
+2 Mechanised Trap {hunt} | Trap Tool
+2 Medallion Trap {hunt} | Trap Tool
+1 Medium Cluster Jewel | Jewel
+1 Mesh Boots | Boots
+1 Mesh Gloves | Gloves
+2 Messer | One Hand Sword
+1 Micro-Distillery Belt | Belt
+1 Midnight Blade {night,physical} | One Hand Sword
+2 Midnight Dirk {night} | Dagger
+1 Military Staff | Warstaff
+1 Mind Cage | Helmet
+1 Mirrored Spiked Shield | Shield
+2 Mnemonic Ring | Ring
+2 Molten Hammer {fire,forge,physical} | One Hand Mace
+2 Molten Shortsword {fire} | One Hand Sword
+2 Monastic Garb | Body Armour
+2 Montante | Two Hand Sword
+2 Monument Greataxe | Two Hand Axe
+2 Monument Greaves | Boots
+2 Moon Dagger {night} | Dagger
+1 Moon Staff {night} | Staff
+1 Moonlit Circlet {night} | Helmet
+1 Moonstone Ring {night} | Ring
+2 Mortuary Sword {physical} | One Hand Sword
+1 Mosaic Kite Shield | Shield
+2 Mosaic Targe | Targe
+2 Moulded Mitts | Gloves
+1 Murder Boots | Boots
+1 Murder Mitts | Gloves
+1 Murderous Eye Jewel | Abyss Jewel
+1 Mycelium Core | Jewel
+2 Mystic Raiment | Body Armour
+1 Nailed Fist | Claw
+1 Nameless Ring {void} | Ring
+1 Necromancer Circlet {undead} | Helmet
+1 Necromancer Silks {undead} | Body Armour
+1 Necrotic Armour {physical,undead} | Body Armour
+2 Nettle Talisman | Talisman
+1 Nexus Gloves | Gloves
+1 Nightmare Bascinet {madness,night} | Helmet
+1 Nightmare Mace {madness,night} | One Hand Mace
+1 Nightweave Robe {night} | Body Armour
+1 Nightwind Slippers {night} | Boots
+1 Noble Axe {physical} | Two Hand Axe
+2 Noble Circlet | Helmet
+1 Noble Claw {beast} | Claw
+2 Noble Sabatons | Boots
+1 Noble Tricorne | Helmet
+1 Nubuck Boots | Boots
+1 Nubuck Gloves | Gloves
+2 Oak Greathammer {nature} | Two Hand Mace
+1 Oakbranch Tincture | Tincture
+2 Obliterator Bow | Bow
+2 Obsidian Dagger | Dagger
+1 Occultist's Vestment | Body Armour
+1 Octopus Talisman | Amulet
+1 Oiled Coat | Body Armour
+1 Oiled Vest | Body Armour
+2 Omen Crest Shield {fate} | Crest Shield
+2 Omen Sceptre {fate} | Sceptre
+1 Omen Wand {fate} | Wand
+2 Oneiric Ring | Ring
+1 Onyx Amulet | Amulet
+1 Opal Ring | Ring
+1 Opal Sceptre | Sceptre
+1 Opal Wand | Wand
+2 Opulent Gloves | Gloves
+2 Oracular Focus | Focus
+1 Organic Ring | Ring
+2 Orichalcum Spear | Spear
+2 Ornate Belt | Belt
+2 Ornate Buckler | Buckler
+2 Ornate Gauntlets | Gloves
+2 Ornate Greaves | Boots
+2 Ornate Knife | Dagger
+2 Ornate Longsword | Two Hand Sword
+1 Ornate Mace | One Hand Mace
+2 Ornate Mitts | Gloves
+2 Ornate Plate | Body Armour
+1 Ornate Quiver | Quiver
+b Ornate Ringmail | Body Armour
+1 Ornate Spiked Shield | Shield
+1 Ornate Sword {physical} | Two Hand Sword
+1 Oscillating Sceptre | Sceptre
+2 Overclad Armour {physical} | Body Armour
+1 Padded Jacket | Body Armour
+2 Padded Leggings | Boots
+1 Padded Vest | Body Armour
+1 Pagan Wand | Wand
+b Painted Tower Shield | Shield, Tower Shield
+1 Paladin Boots | Boots
+1 Paladin Crown {royal} | Helmet
+1 Paladin Gloves | Gloves
+1 Paladin's Hauberk | Body Armour
+2 Paragon Greathelm | Helmet
+2 Paralysing Staff | Staff
+2 Parrying Dagger | Dagger
+2 Pathfinder Coat | Body Armour
+1 Paua Amulet | Amulet
+1 Paua Ring | Ring
+2 Pauascale Gloves | Gloves
+2 Pearl Buckler | Buckler
+2 Pearl Ring | Ring
+1 Pecoraro | Thrusting One Hand Sword
+2 Pelage Targe | Targe
+2 Pelt Leggings {beast} | Boots
+2 Pelt Mantle {beast} | Body Armour
+1 Penetrating Arrow Quiver | Quiver
+2 Penetrating Quiver | Quiver
+1 Penitent Mask | Helmet
+2 Penumbra Amulet | Amulet
+b Penumbra Ring | Ring
+2 Perching Staff | Staff
+2 Permafrost Staff {cold} | Staff
+1 Pernach | One Hand Mace
+1 Petrified Club | One Hand Mace
+2 Phalanx Tower Shield | Tower Shield
+1 Phantom Boots {undead} | Boots
+2 Phantom Kris {undead} | Dagger
+1 Phantom Mace {undead} | One Hand Mace
+1 Phantom Mitts {undead} | Gloves
+2 Piercing Crossbow | Crossbow
+1 Pig-Faced Bascinet | Helmet
+1 Piledriver | Two Hand Mace
+2 Pilgrim Vestments | Body Armour
+1 Pine Buckler | Shield
+1 Pinnacle Tower Shield | Shield
+2 Pious Leggings {holy} | Boots
+2 Pious Quarterstaff {holy} | Warstaff
+1 Pitbull Talisman | Amulet
+1 Plague Mask {poison} | Helmet
+1 Plagued Arachnid Talisman {beast,poison} | Amulet
+1 Plank Kite Shield | Shield
+2 Plate Belt | Belt
+2 Plate Gauntlets | Gloves
+2 Plate Piercer | Dagger
+1 Plate Vest | Body Armour
+2 Plated Buckler | Buckler
+1 Plated Gauntlets | Gloves
+2 Plated Mace | One Hand Mace
+1 Plated Maul {physical} | Two Hand Mace
+1 Platinum Kris | Rune Dagger
+1 Platinum Sceptre | Sceptre
+2 Plumed Cap | Helmet
+2 Plumed Focus | Focus
+1 Pneumatic Dagger | Dagger
+1 Poignard | Dagger
+2 Pointed Maul {physical} | Two Hand Mace
+1 Poisonberry Tincture {poison} | Tincture
+1 Polar Buckler {cold} | Shield
+1 Poleaxe | Two Hand Axe
+2 Polished Bracers | Gloves
+1 Polished Spiked Shield | Shield
+2 Portent Amulet {fate} | Amulet
+1 Potentiality Rod | Warstaff
+1 Praetor Crown {royal} | Helmet
+2 Precise Greathammer | Two Hand Mace
+1 Precursor Gauntlets | Gloves
+1 Precursor Greaves | Boots
+1 Prehistoric Claw {beast} | Claw
+1 Preserving Gauntlets | Gloves
+1 Pressurised Dagger | Dagger
+1 Primal Arrow Quiver {beast} | Quiver
+2 Primal Markings {beast} | Body Armour
+2 Primal Talisman {beast} | Talisman
+2 Primed Quiver | Quiver
+1 Primeval Rapier | Thrusting One Hand Sword
+1 Primitive Staff | Staff
+2 Primordial Blade {physical} | Two Hand Sword
+1 Primordial -Fragment | Unique Fragment
+1 Primordial Staff | Staff
+1 Prismatic Jewel | Jewel
+b Prismatic Ring | Ring
+1 Prismatic Tincture | Tincture
+1 Profane Wand {chaos} | Wand
+1 Prong Dagger | Dagger
+2 Pronged Spear | Spear
+1 Prophecy Wand {fate} | Wand
+1 Prophet Crown {royal} | Helmet
+1 Psychotic Axe {physical} | One Hand Axe
+2 Pyrophyte Staff {fire} | Staff
+1 Quarterstaff | Staff
+1 Quartz Flask | Utility Flask
+1 Quartz Sceptre | Sceptre
+1 Quartz Wand | Wand
+1 Quicksilver Flask | Utility Flask
+2 Quickslip Shoes | Boots
+1 Quilted Jacket | Body Armour
+2 Quilted Vest | Body Armour
+2 Rabid Talisman | Talisman
+2 Radiant Focus {holy,sun} | Focus
+2 Raider Plate | Body Armour
+2 Rambler Jacket | Body Armour
+2 Rampart Tower Shield | Tower Shield
+1 Ranger Bow | Bow
+1 Ratcheting Ring | Ring
+2 Rattling Sceptre | Sceptre
+1 Raven Mask {beast,madness} | Helmet
+2 Ravenous Staff {beast,madness} | Staff
+2 Rawhide Belt | Belt
+b Rawhide Boots | Boots
+1 Rawhide Gloves | Gloves
+1 Rawhide Tower Shield | Shield
+2 Razor Quarterstaff | Warstaff
+2 Reaping Staff {undead} | Staff
+1 Reaver Axe {physical} | One Hand Axe
+1 Reaver Helmet | Helmet
+1 Reaver Sword {physical} | Two Hand Sword
+1 Reciprocation Staff | Staff
+2 Reckoner Jacket | Body Armour
+b Recurve Bow | Bow
+1 Redwood Spiked Shield | Shield
+2 Reefsteel Greaves {sea} | Boots
+2 Refined Breach Ring {void} | Ring
+2 Refined Trap {hunt} | Trap Tool
+2 Reflecting Staff | Staff
+1 Reflex Bow | Bow
+2 Regalia Longsword {royal} | Two Hand Sword
+1 Regicide Mask | Helmet
+1 Reinforced Greaves | Boots
+1 Reinforced Kite Shield | Shield
+1 Reinforced Tower Shield | Shield
+2 Rending Staff {physical} | Staff
+1 Retch Talisman | Amulet
+2 Revered Vestments | Body Armour
+1 Rhex Talisman | Amulet
+1 Rhoa Talisman {beast} | Amulet
+2 Rhoahide Coat {beast} | Body Armour
+2 Ridged Buckler | Buckler
+2 Righteous Cuffs {holy} | Gloves
+b Ring | Ring
+2 Ring Flail | Flail
+2 Ringed Buckler | Buckler
+1 Ringmail Boots | Boots
+1 Ringmail Coat | Body Armour
+2 Ringmail Gauntlets | Gloves
+1 Ringmail Gloves | Gloves
+2 Rippled Longsword | Two Hand Sword
+2 Ritual Dagger {sacrifice} | Dagger
+1 Ritual Sceptre {sacrifice} | Sceptre
+2 Ritual Sword {physical,sacrifice} | Two Hand Sword
+1 Riveted Boots | Boots
+1 Riveted Gloves | Gloves
+2 Riveted Mitts | Gloves
+2 Roaring Staff | Staff
+2 Roaring Talisman | Talisman
+1 Rock Breaker | One Hand Mace
+2 Rogue Armour {physical} | Body Armour
+2 Rope Cuffs | Gloves
+1 Rosethorn Tincture | Tincture
+1 Rotted Round Shield | Shield
+2 Rotwood Oar | Staff
+2 Rough Greaves | Boots
+1 Royal Axe {physical,royal} | One Hand Axe
+1 Royal Bow {royal} | Bow
+1 Royal Burgonet {royal} | Helmet
+1 Royal Plate {royal} | Body Armour
+1 Royal Sceptre {royal} | Sceptre
+1 Royal Skean {royal} | Rune Dagger
+1 Royal Staff {royal} | Staff
+2 Royal Tower Shield {royal} | Tower Shield
+2 Ruby | Jewel
+1 Ruby Amulet | Amulet
+2 Ruby Charm | Utility Flask
+1 Ruby Flask | Utility Flask
+b Ruby Ring | Ring
+2 Ruination Maul {physical} | Two Hand Mace
+2 Runed Focus | Focus
+2 Runefather's Grasping Mail | Body Armour
+1 Runic Crest | Helmet
+1 Runic Crown {royal} | Helmet
+2 Runic Fork | Wand
+1 Runic Gages | Gloves
+1 Runic Gauntlets | Gloves
+1 Runic Gloves | Gloves
+1 Runic Greaves | Boots
+1 Runic Hatchet | One Hand Axe
+1 Runic Helm | Helmet
+1 Runic Sabatons | Boots
+2 Runic Shortsword | One Hand Sword
+1 Runic Sollerets | Boots
+1 Rusted Coif | Helmet
+2 Rusted Cuirass | Body Armour
+2 Rusted Greathelm | Helmet
+1 Rusted Hatchet | One Hand Axe
+1 Rusted Spike | Thrusting One Hand Sword
+1 Rusted Sword {physical} | One Hand Sword
+1 Rustic Sash | Belt
+b Sabre | One Hand Sword
+2 Sacral Quiver | Quiver
+2 Sacramental Robe | Body Armour
+1 Sacred Chainmail {holy} | Body Armour
+2 Sacred Focus {holy} | Focus
+2 Sacred Maul {holy,physical} | Two Hand Mace
+1 Sacrificial Garb {sacrifice} | Body Armour
+2 Sacrificial Mantle {sacrifice} | Body Armour
+2 Sacrificial Regalia {royal,sacrifice} | Body Armour
+1 Sadist Garb | Body Armour
+1 Sage Gloves | Gloves
+1 Sage Slippers | Boots
+1 Sage Wand | Wand
+1 Sage's Robe | Body Armour
+1 Sai | Dagger
+1 Saint's Hauberk {holy} | Body Armour
+1 Saintly Chainmail {holy} | Body Armour
+2 Saintly Crown {holy,royal} | Helmet
+1 Sallet | Helmet
+1 Sambar Sceptre | Sceptre
+1 Samite Gloves | Gloves
+1 Samite Slippers | Boots
+1 Samnite Helmet | Helmet
+2 Sanctified Staff {holy} | Staff
+2 Sanctuary Sword {holy,physical} | One Hand Sword
+1 Sand Spitter Talisman | Amulet
+2 Sandsworn Sandals | Boots
+1 Sanguine Raiment {blood} | Body Armour
+2 Sapphire | Jewel
+2 Sapphire Charm | Utility Flask
+1 Sapphire Flask | Utility Flask
+b Sapphire Ring | Ring
+1 Saqawine Talisman | Amulet
+1 Satin Gloves | Gloves
+1 Satin Slippers | Boots
+1 Savage Crab Talisman {beast} | Amulet
+1 Savant's Robe | Body Armour
+2 Saw Blade {physical} | Two Hand Sword
+1 Scale Doublet | Body Armour
+2 Scale Mail | Body Armour
+1 Scale Vest | Body Armour
+2 Scalper's Jacket | Body Armour
+1 Scare Mask | Helmet
+2 Scarlet Pendant | Amulet
+1 Scarlet Raiment | Body Armour
+1 Scarlet Round Shield | Shield
+1 Scholar Boots | Boots
+2 Scholar's Raiment | Body Armour
+1 Scholar's Robe | Body Armour
+2 Scimitar | One Hand Sword
+1 Scorpion Talisman {beast} | Amulet
+2 Scoundrel Jacket | Body Armour
+2 Scout's Vest | Body Armour
+1 Scrabbler Talisman | Amulet
+1 Seaglass Amulet | Amulet
+2 Seaglass Spear | Spear
+1 Searching Eye Jewel {fire} | Abyss Jewel
+2 Searing Wand {fire} | Wand
+2 Seastorm Mantle | Body Armour
+2 Sectarian Crest Shield | Crest Shield
+2 Sectioned Bracers | Gloves
+2 Secured Leggings | Boots
+2 Secured Wraps | Gloves
+1 Secutor Helm | Helmet
+2 Seer Crest Shield {fate} | Crest Shield
+1 Sekhem {maraketh} | Sceptre
+2 Sekhema Sandals {maraketh} | Boots
+2 Sekheman Crest Shield {maraketh} | Crest Shield
+2 Sentinel Greathelm | Helmet
+1 Sentinel Jacket | Body Armour
+1 Serpentine Staff {beast} | Warstaff
+2 Serpentscale Coat {beast} | Body Armour
+1 Serpentscale Gauntlets {beast} | Gloves
+1 Serrated Arrow Quiver | Quiver
+1 Serrated Foil | Thrusting One Hand Sword
+2 Serrated Quiver | Quiver
+2 Shabby Hood | Helmet
+1 Shabby Jerkin | Body Armour
+1 Shackled Boots | Boots
+2 Shaded Mask | Helmet
+1 Shadow Axe {chaos,physical} | Two Hand Axe
+1 Shadow Sceptre {chaos} | Sceptre
+1 Shadowed Ring {chaos} | Ring
+1 Shagreen Boots | Boots
+1 Shagreen Gloves | Gloves
+1 Shagreen Tower Shield | Shield
+2 Shaman Mantle {nature} | Body Armour
+1 Sharkskin Boots | Boots
+1 Sharkskin Gloves | Gloves
+1 Sharkskin Tunic | Body Armour
+1 Sharktooth Arrow Quiver | Quiver
+1 Shield Crab Talisman {beast} | Amulet
+2 Shielded Helm | Helmet
+1 Short Bow | Bow
+2 Shortbow | Bow
+2 Shortsword | One Hand Sword
+2 Shrine Sceptre | Sceptre
+2 Shrouded Vest {mist} | Body Armour
+2 Sickle Sword {physical} | One Hand Sword
+1 Siege Axe {physical,war} | One Hand Axe
+2 Siege Crossbow {war} | Crossbow
+1 Siege Helmet {war} | Helmet
+2 Sigil Crest Shield | Crest Shield
+2 Signet Cuffs | Gloves
+1 Silk Gloves | Gloves
+b Silk Robe | Body Armour
+b Silk Slippers | Boots
+1 Silken Garb | Body Armour
+1 Silken Hood | Helmet
+1 Silken Vest | Body Armour
+1 Silken Wrap | Body Armour
+2 Silver Charm | Utility Flask
+1 Silver Flask | Utility Flask
+2 Simple Dagger | Dagger
+1 Simple Robe | Body Armour
+1 Simplex Amulet | Amulet
+2 Sinew Belt | Belt
+2 Sinister Quarterstaff | Warstaff
+1 Sinner Tricorne | Helmet
+2 Siphoning Wand | Wand
+2 Sirenscale Gloves | Gloves
+1 Skean | Rune Dagger
+b Skinning Knife | Dagger
+2 Skullcrusher Quarterstaff | Warstaff
+2 Skycrown Tiara | Helmet
+2 Slaughter Blade {physical} | One Hand Sword
+1 Slaughter Knife | Rune Dagger
+1 Sledgehammer | Two Hand Mace
+1 Sleek Coat | Body Armour
+2 Sleek Jacket | Body Armour
+2 Slender Flail | Flail
+2 Slicing Quarterstaff | Warstaff
+2 Slim Mace | One Hand Mace
+1 Slink Boots | Boots
+1 Slink Gloves | Gloves
+2 Slipstrike Vest | Body Armour
+1 Small Cluster Jewel | Jewel
+1 Smallsword | Thrusting One Hand Sword
+2 Smithing Hammer {forge,physical} | One Hand Mace
+2 Smooth Quarterstaff | Warstaff
+2 Smuggler Coat | Body Armour
+2 Snare Trap {hunt} | Trap Tool
+1 Sniper Bow | Bow
+2 Soaring Mask | Helmet
+2 Soaring Spear | Spear
+2 Soaring Targe | Targe
+2 Solar Amulet {sun} | Amulet
+1 Solar Maul {physical,sun} | Two Hand Mace
+1 Solarine Bow {sun} | Bow
+1 Solaris Circlet {sun} | Helmet
+1 Soldier Boots {war} | Boots
+2 Soldier Cuirass {war} | Body Armour
+1 Soldier Gloves {war} | Gloves
+2 Soldier Greathelm {war} | Helmet
+1 Soldier Helmet {war} | Helmet
+1 Soldier's Brigandine {war} | Body Armour
+2 Solid Mask | Helmet
+1 Somatic Wand | Wand
+2 Sombre Gloves | Gloves
+1 Sorcerer Boots | Boots
+1 Sorcerer Gloves | Gloves
+2 Sorcerous Tiara | Helmet
+1 Sorrow Mask | Helmet
+1 Sovereign Spiked Shield {royal} | Shield
+1 Sparkling Claw {beast,lightning} | Claw
+1 Spectral Axe {physical,undead} | One Hand Axe
+2 Spectral Kris {undead} | Dagger
+1 Spectral Sword {physical,undead} | Two Hand Sword
+1 Spider Crab Talisman {beast} | Amulet
+1 Spidersilk Robe {beast} | Body Armour
+2 Spike Trap {hunt} | Trap Tool
+1 Spike-Point Arrow Quiver | Quiver
+2 Spiked Buckler | Buckler
+1 Spiked Bundle | Shield
+b Spiked Club | One Hand Mace
+1 Spiked Gloves | Gloves
+1 Spiked Round Shield | Shield
+2 Spiked Spear | Spear
+1 Spine Bow | Bow
+2 Spined Bracers | Gloves
+1 Spiny Maul {physical} | Two Hand Mace
+1 Spiny Round Shield | Shield
+2 Spiny Talisman | Talisman
+2 Spiral Wraps | Gloves
+1 Spiraled Foil | Thrusting One Hand Sword
+1 Spiraled Wand | Wand
+2 Spired Greathelm | Helmet
+2 Spiritbone Crown {royal,spirit} | Helmet
+1 Splendid Round Shield | Shield
+2 Splintered Flail | Flail
+b Splintered Tower Shield | Shield, Tower Shield
+1 Sporebloom Tincture {poison} | Tincture
+1 Squid Talisman | Amulet
+1 Stabilising Sceptre | Sceptre
+2 Stacked Sabatons | Boots
+1 Stag Sceptre {beast} | Sceptre
+2 Stalking Belt {hunt} | Belt
+2 Stalking Bracers {hunt} | Gloves
+2 Stalking Spear {hunt} | Spear
+2 Staunching Charm | Utility Flask
+1 Stealth Boots | Boots
+1 Stealth Gloves | Gloves
+1 Steel Circlet {physical} | Helmet
+1 Steel Gauntlets {physical} | Gloves
+1 Steel Greaves {physical} | Boots
+1 Steel Kite Shield {physical} | Shield
+2 Steel Plate {physical} | Body Armour
+1 Steel Ring {physical} | Ring
+1 Steelhead {physical} | Two Hand Mace
+2 Steelmail Gauntlets {physical} | Gloves
+2 Steelpoint Quarterstaff {physical} | Warstaff
+2 Steelpoint Shoes {physical} | Boots
+1 Steelscale Boots {physical} | Boots
+1 Steelscale Gauntlets {physical} | Gloves
+1 Steelwood Bow {physical} | Bow
+2 Stellar Amulet | Amulet
+1 Stibnite Flask | Utility Flask
+1 Stiletto | Dagger
+2 Stitched Gloves | Gloves
+2 Stocky Mitts | Gloves
+2 Stoic Sceptre | Sceptre
+1 Stone Axe {physical} | Two Hand Axe
+2 Stone Charm {physical} | Utility Flask
+2 Stone Flail {physical} | Flail
+2 Stone Greaves {physical} | Boots
+1 Stone Hammer {forge,physical} | One Hand Mace
+2 Stone Tower Shield {physical} | Tower Shield
+2 Storm Dagger {lightning} | Dagger
+1 Stormrider Boots {lightning} | Boots
+1 Strapped Boots | Boots
+1 Strapped Leather | Body Armour
+1 Strapped Mitts | Gloves
+2 Stratified Targe | Targe
+2 Straw Sandals | Boots
+2 Strider Vest | Body Armour
+2 Strife Pick | One Hand Mace
+2 Striking Quarterstaff | Warstaff
+2 Striking Spear | Spear
+1 Studded Belt | Belt
+2 Studded Boots | Boots
+2 Studded Greatclub | Two Hand Mace
+1 Studded Round Shield | Shield
+2 Studded Sandals | Boots
+2 Studded Targe | Targe
+2 Studded Vest | Body Armour
+2 Sturdy Crossbow | Crossbow
+1 Stygian Vise | Belt
+1 Subsuming Spirit Shield {spirit} | Shield
+2 Suede Bracers | Gloves
+1 Sulphur Flask | Utility Flask
+1 Sun Leather {sun} | Body Armour
+1 Sun Plate {sun} | Body Armour
+1 Sundering Axe {physical} | Two Hand Axe
+1 Sunfire Circlet | Helmet
+1 Supreme Leather | Body Armour
+1 Supreme Spiked Shield | Shield
+2 Swathed Cap | Helmet
+2 Swiftstalker Coat | Body Armour
+1 Synaptic Ring | Ring
+1 Syndicate's Garb | Body Armour
+1 Talon Axe {beast,physical} | Two Hand Axe
+1 Tarnished Spirit Shield {spirit} | Shield
+2 Tasalian Focus | Focus
+2 Tasalian Greaves | Boots
+2 Tattered Robe | Body Armour
+1 Taurus Talisman | Amulet
+2 Tawhoan Greatclub {karui} | Two Hand Mace
+2 Tawhoan Tower Shield {karui} | Tower Shield
+1 Teak Round Shield | Shield
+2 Tearing Flail | Flail
+1 Tempered Foil {forge} | Thrusting One Hand Sword
+2 Tempered Mitts {forge} | Gloves
+2 Temple Maul {physical,vaal} | Two Hand Mace
+2 Temple Spear {vaal} | Spear
+2 Temporal Blade {physical} | One Hand Sword
+1 Tenderizer | One Hand Mace
+2 Tenebrous Amulet | Amulet
+2 Tenebrous Crown {royal} | Helmet
+b Tenebrous Ring | Ring
+2 Tense Crossbow | Crossbow
+1 Terror Claw {beast} | Claw
+1 Terror Maul {physical} | Two Hand Mace
+2 Tethering Bands | Gloves
+2 Thane Mail | Body Armour
+2 Thawing Charm | Utility Flask
+1 Thicket Bow | Bow
+1 Thief's Garb | Body Armour
+1 Thorium Spirit Shield {spirit} | Shield
+1 Thorn Rapier {nature} | Thrusting One Hand Sword
+2 Threaded Shoes | Boots
+1 Thresher Claw {beast} | Claw
+1 Throat Stabber | Claw
+2 Thunder Talisman {lightning} | Talisman
+1 Thwarting Gauntlets | Gloves
+2 Tideseer Mantle {sea} | Body Armour
+1 Tiger Hook | One Hand Sword
+1 Tiger Sword {physical} | Two Hand Sword
+1 Tiger Talisman | Amulet
+1 Tiger's Paw | Claw
+1 Timber Axe {physical} | Two Hand Axe
+2 Time-Lost Diamond {exile,time} | Jewel
+2 Time-Lost Emerald {exile,time} | Jewel
+2 Time-Lost Ruby {exile,time} | Jewel
+2 Time-Lost Sapphire {exile,time} | Jewel
+b Timeless Jewel | Jewel
+1 Timeworn Claw {beast} | Claw
+1 Tinker Gloves | Gloves
+1 Titan Gauntlets {physical} | Gloves
+1 Titan Greaves {physical} | Boots
+2 Titan Mitts {physical} | Gloves
+1 Titan Plate {physical} | Body Armour
+1 Titanium Spirit Shield {physical,spirit} | Shield
+1 Tomahawk | One Hand Axe
+2 Tonal Focus | Focus
+2 Topaz Charm | Utility Flask
+1 Topaz Flask | Utility Flask
+b Topaz Ring | Ring
+2 Torment Club | One Hand Mace
+2 Torment Jacket | Body Armour
+2 Torn Gloves | Gloves
+1 Tornado Wand | Wand
+1 Torture Cage | Helmet
+1 Torturer Garb | Body Armour
+1 Torturer's Mask | Helmet
+2 Totemic Greatclub {spirit} | Two Hand Mace
+2 Totemic Greaves {spirit} | Boots
+1 Totemic Maul {physical,spirit} | Two Hand Mace
+2 Tournament Mail | Body Armour
+2 Toxic Quiver {poison} | Quiver
+1 Transfer-attuned Spirit Shield {spirit} | Shield
+1 Trapper Boots {hunt} | Boots
+2 Trapper Hood {hunt} | Helmet
+1 Trapper Mitts {hunt} | Gloves
+1 Trapsetter Gloves {hunt} | Gloves
+2 Trarthan Cannon | Crossbow
+2 Treasured Blade {physical,wealth} | One Hand Sword
+2 Tribal Bow | Bow
+1 Tribal Circlet | Helmet
+1 Tribal Club | One Hand Mace
+2 Tribal Mask | Helmet
+1 Tribal Maul {physical} | Two Hand Mace
+1 Tricorne | Helmet
+2 Trimmed Greaves | Boots
+1 Trisula | Dagger
+1 Triumphant Lamellar | Body Armour
+1 Turquoise Amulet | Amulet
+2 Twig Circlet | Helmet
+2 Twig Focus | Focus
+1 Twig Spirit Shield {spirit} | Shield
+1 Twilight Blade {night,physical} | One Hand Sword
+2 Twilight Longsword {night} | Two Hand Sword
+1 Twilight Regalia {night,royal} | Body Armour
+2 Twilight Tiara {night} | Helmet
+1 Twin Claw {beast} | Claw
+2 Twin Flail | Flail
+2 Twisted Amulet | Amulet
+2 Twisted Wand | Wand
+1 Two-Handed Sword {physical} | Two Hand Sword
+1 Two-Point Arrow Quiver | Quiver
+2 Two-Point Quiver | Quiver
+b Two-Stone Ring {physical} | Ring
+1 Two-Toned Boots | Boots
+2 Tyrant Blade {physical} | Two Hand Sword
+1 Tyrant's Sekhem {maraketh} | Sceptre
+2 Umbral Garb | Body Armour
+1 Unset Amulet | Amulet
+b Unset Ring | Ring
+2 Urn Trap {hunt} | Trap Tool
+1 Ursa Talisman {beast} | Amulet
+1 Ursine Pelt {beast} | Helmet
+2 Utility Belt | Belt
+2 Utility Wraps | Gloves
+2 Utzaal Cuirass {vaal} | Body Armour
+1 Vaal Aspect {vaal} | Unique Fragment
+1 Vaal Axe {physical,vaal} | Two Hand Axe
+1 Vaal Blade {physical,vaal} | One Hand Sword
+1 Vaal Buckler {vaal} | Shield
+1 Vaal Claw {beast,vaal} | Claw
+2 Vaal Crest Shield {vaal} | Crest Shield
+2 Vaal Cuirass {vaal} | Body Armour
+1 Vaal Gauntlets {vaal} | Gloves
+2 Vaal Gloves {vaal} | Gloves
+1 Vaal Greatsword {vaal} | Two Hand Sword
+b Vaal Greaves {vaal} | Boots
+1 Vaal Hatchet {vaal} | One Hand Axe
+1 Vaal Mask {vaal} | Helmet
+2 Vaal Mitts {vaal} | Gloves
+1 Vaal Rapier {vaal} | Thrusting One Hand Sword
+1 Vaal Regalia {royal,vaal} | Body Armour
+1 Vaal Sceptre {vaal} | Sceptre
+1 Vaal Spirit Shield {spirit,vaal} | Shield
+2 Vaal Tower Shield {vaal} | Tower Shield
+2 Vaal Wraps {vaal} | Gloves
+2 Vagabond Armour {physical} | Body Armour
+2 Vampiric Longsword | Two Hand Sword
+2 Vampiric Sword {physical} | One Hand Sword
+1 Vanguard Belt {war} | Belt
+1 Variscite Blade {physical} | One Hand Sword
+1 Varnished Coat | Body Armour
+2 Varnished Crossbow | Crossbow
+2 Veiled Mask | Helmet
+1 Velour Boots | Boots
+1 Velour Gloves | Gloves
+2 Velour Shoes | Boots
+2 Velvet Cap | Helmet
+1 Velvet Gloves | Gloves
+1 Velvet Slippers | Boots
+2 Venerable Defender | Targe
+2 Venerated Mantle | Body Armour
+2 Veridical Chain | Amulet
+2 Vermeil Circlet | Helmet
+1 Vermillion Ring | Ring
+2 Veteran Sabatons | Boots
+2 Vicious Talisman | Talisman
+1 Vile Arrow Quiver {chaos} | Quiver
+2 Vile Robe {chaos} | Body Armour
+1 Vile Staff {chaos} | Warstaff
+1 Vine Circlet {nature} | Helmet
+2 Viper Cap {beast} | Helmet
+1 Viridian Jewel {azmeri} | Jewel
+2 Visceral Quiver | Quiver
+2 Visored Helm | Helmet
+1 Visored Sallet | Helmet
+2 Vitalic Ring {blood} | Ring
+1 Void Axe {chaos,physical,void} | Two Hand Axe
+1 Void Fangs {beast,chaos,void} | Claw
+1 Void Sceptre {chaos,void} | Sceptre
+2 Volant Quiver | Quiver
+2 Volatile Wand | Wand
+2 Voltaic Staff {lightning} | Staff
+2 Voltaic Trap {hunt,lightning} | Trap Tool
+2 Voltfang Talisman {lightning} | Talisman
+2 Voodoo Focus | Focus
+2 Votive Raiment | Body Armour
+1 Vulture Talisman {beast} | Amulet
+1 Walnut Spirit Shield {spirit} | Shield
+2 Wanderer Shoes {exile} | Boots
+1 War Axe {physical,war} | One Hand Axe
+1 War Buckler {war} | Shield
+1 War Hammer {forge,physical,war} | One Hand Mace
+1 War Plate {war} | Body Armour
+2 War Spear {war} | Spear
+1 War Sword {physical,war} | One Hand Sword
+2 War Wraps {war} | Gloves
+2 Warbow | Bow
+2 Warded Helm | Helmet
+2 Warden Bow | Bow
+2 Warding Quarterstaff | Warstaff
+1 Warlock Boots | Boots
+1 Warlock Gloves | Gloves
+2 Warlock Leggings | Boots
+2 Warlord Cuirass {war} | Body Armour
+2 Warmonger Bow | Bow
+2 Warmonger Greathelm | Helmet
+2 Warpick | One Hand Mace
+2 Warrior Greathelm {physical,war} | Helmet
+1 Watcher Talisman | Amulet
+1 Waxed Garb | Body Armour
+2 Waxed Jacket | Body Armour
+2 Wayfarer Jacket | Body Armour
+2 Wayward Crest Shield | Crest Shield
+2 Weaver Leggings | Boots
+1 Whalebone Rapier | Thrusting One Hand Sword
+2 Whorl Focus | Focus
+2 Wicker Tiara | Helmet
+2 Wide Belt | Belt
+1 Widowsilk Robe {undead} | Body Armour
+1 Wild Leather {beast} | Body Armour
+2 Wildwood Talisman {azmeri,beast} | Talisman
+1 Windbreak Boots | Boots
+2 Wingbeat Talisman | Talisman
+2 Winged Dagger | Dagger
+2 Winged Spear | Spear
+1 Winter Crown {cold,royal} | Helmet
+2 Withered Wand {chaos} | Wand
+1 Wolf Alpha Talisman {beast} | Amulet
+1 Wolf Pelt {beast} | Helmet
+2 Wolfskin Mantle {beast} | Body Armour
+2 Wooden Buckler {nature} | Buckler
+2 Wooden Club {nature} | One Hand Mace
+1 Woodful Staff {nature} | Staff
+1 Woodsplitter {nature} | Two Hand Axe
+1 Wool Gloves | Gloves
+1 Wool Shoes | Boots
+2 Woven Cap | Helmet
+2 Woven Focus | Focus
+1 Wraith Axe {physical,undead} | One Hand Axe
+1 Wraith Sword {physical,undead} | Two Hand Sword
+1 Wrapped Boots | Boots
+2 Wrapped Greathelm | Helmet
+1 Wrapped Mitts | Gloves
+2 Wrapped Quarterstaff | Warstaff
+2 Wrapped Sandals | Boots
+2 Wrath Sceptre | Sceptre
+1 Wrist Chopper | One Hand Axe
+1 Wyrm Mace | One Hand Mace
+1 Wyrmbone Rapier | Thrusting One Hand Sword
+1 Wyrmscale Boots | Boots
+2 Wyrmscale Coat | Body Armour
+1 Wyrmscale Doublet | Body Armour
+1 Wyrmscale Gauntlets | Gloves
+1 Wyvernscale Boots {beast} | Boots
+1 Wyvernscale Gauntlets {beast} | Gloves
+1 Yew Spirit Shield {spirit} | Shield
+1 Zealot Boots {holy} | Boots
+2 Zealot Bow {holy} | Bow
+1 Zealot Gloves {holy} | Gloves
+1 Zealot Helmet {holy} | Helmet
+2 Zenith Vestments | Body Armour
+1 Zodiac Leather | Body Armour
 1 Sanctified Relic
-1 Amethyst Flask
-1 Aquamarine Flask
-1 Basalt Flask
-1 Bismuth Flask
-1 Corundum Flask
-1 Diamond Flask
-1 Gold Flask
-1 Granite Flask
-1 Iron Flask
-1 Jade Flask
-1 Quartz Flask
-1 Quicksilver Flask
-1 Ruby Flask
-1 Sapphire Flask
-1 Silver Flask
-1 Stibnite Flask
-1 Sulphur Flask
-1 Topaz Flask
-2 Aberrant Sledge
-2 Absent Amulet
-1 Abyssal Axe
-2 Abyssal Cuirass
-2 Abyssal Flail
-1 Abyssal Sceptre
-2 Abyssal Signet
-1 Accumulator Wand
-2 Acrid Wand
 2 Adherent Bow
-2 Adherent Cuffs
 2 Adherent Leggings
 2 Adherent's Raiment
-2 Adorned Coat
-2 Adorned Gloves
 2 Adorned Wraps
-2 Aegis Buckler
-2 Aegis Quarterstaff
 1 Aegis Tulgraft
-2 Aeonic Quarterstaff
-1 Aetherwind Gloves
-1 Agate Amulet
-2 Aged Cuffs
 2 Aged Tower Shield
-2 Akoyan Club
-2 Akoyan Spear
-1 Alder Spiked Shield
-2 Alloy Crossbow
-1 Alloyed Spiked Shield
-2 Alpha Talisman
-2 Altar Robe
-1 Alternating Sceptre
-b Amber Amulet
-1 Ambush Boots
-1 Ambush Mitts
-1 Ambusher
-2 Amethyst Charm
-b Amethyst Ring
-2 Amphora Trap
-1 Anarchic Spiritblade
-2 Ancestor Tower Shield
-1 Ancestral Club
-2 Ancestral Mail
-2 Ancestral Sword
-2 Ancestral Tiara
-2 Anchorite Garb
-2 Ancient Buckler
-2 Ancient Cuffs
 b Ancient Gauntlets
-1 Ancient Greaves
-2 Ancient Leggings
-2 Ancient Mail
-1 Ancient Mask
 2 Ancient Mitts
-1 Ancient Spirit Shield
-1 Ancient Sword
-2 Ancient Visor
-1 Angelic Kite Shield
-2 Anima Quarterstaff
-2 Antidote Charm
-1 Antique Gauntlets
-1 Antique Greaves
-1 Antique Rapier
-2 Antler Focus
-2 Anvil Maul
-1 Ape Talisman
-1 Apex Cleaver
-1 Apex Rapier
-2 Apostle Leggings
-1 Apothecary's Gloves
-1 Apprentice Gloves
-2 Arcane Raiment
-1 Arcane Vestment
-1 Arcanist Gloves
-1 Arcanist Slippers
-2 Arced Blade
 2 Arced Claw
-1 Archdemon Crown
 2 Arched Greataxe
-2 Archon Crown
-1 Archon Kite Shield
 2 Arcing Quarterstaff
-1 Arena Plate
-1 Arming Axe
-2 Arming Longsword
 2 Armoured Claw
 2 Aromatic Sceptre
-2 Array Buckler
 2 Arrayed Focus
-2 Arsonist's Trap
-2 Artillery Bow
-1 Artillery Quiver
-2 Ascetic Garb
-2 Ashbark Talisman
-1 Ashbark Tincture
-2 Ashen Staff
 1 Ashscale Talisman
-1 Assassin Bow
-2 Assassin Garb
-1 Assassin's Boots
-1 Assassin's Garb
-1 Assassin's Mitts
 1 Assembled Eye Jewel
 1 Assembler Wand
-1 Astral Leather
-1 Astral Plate
-1 Astrolabe Amulet
-1 Atonement Mask
-2 Attuned Focus
-2 Attuned Wand
-2 Aureate Targe
-1 Auric Mace
-2 Austere Garb
-1 Aventail Helmet
 2 Avian Mask
 2 Avian Robe
 2 Avian Targe
 2 Avian Tiara
 1 Avian Twins Talisman
-1 Awl
-2 Azure Amulet
-2 Balanced Longsword
 2 Bandage Wraps
-2 Bandit Hatchet
 2 Bandit Mace
 2 Bandit Mask
 2 Bangled Sandals
-1 Banishing Blade
 2 Barbarian Plate
 2 Barbarous Quarterstaff
-2 Barbed Bracers
-1 Barbed Club
-2 Barbed Spear
-1 Barbute Helmet
 2 Baroque Gloves
-1 Baroque Round Shield
-2 Baroque Targe
-2 Barricade Tower Shield
-2 Barrier Quarterstaff
-1 Baselard
-1 Basemetal Treads
-1 Basket Rapier
-2 Basket Trap
-b Bastard Sword
 2 Bastion Sabatons
-1 Battered Foil
-1 Battered Helm
 1 Battering Uulgraft
-1 Battery Staff
 2 Battle Axe
-1 Battle Buckler
-1 Battle Hammer
-1 Battle Lamellar
 2 Battle Pick
-1 Battle Plate
-1 Battle Sword
-2 Beaded Circlet
 2 Bearded Axe
 2 Bearskin Mantle
-1 Behemoth Mace
-2 Belted Coat
-2 Biostatic Ring
-1 Black Maw Talisman
-1 Black Widow Talisman
-2 Blackfire Crossbow
 2 Blacksmith Maul
-2 Blacksteel Crest Shield
-2 Blacksteel Gauntlets
-2 Blacksteel Sabatons
-2 Blacksteel Tower Shield
-1 Bladed Mace
 2 Bladed Quarterstaff
-2 Bladed Shoes
 2 Bladed Spear
-2 Bladed Trap
 2 Bladeguard Buckler
-1 Blasting Blade
-1 Blasting Wand
-1 Blazing Arrow Quiver
-2 Blazon Crest Shield
 2 Bleak Crossbow
-1 Blinder
-1 Blizzard Crown
-1 Blood Raiment
-1 Blood Sap Tincture
-1 Blood Sceptre
-1 Blood Viper Talisman
-2 Bloodletting Dagger
-2 Bloodstone Amulet
-1 Blue Pearl Amulet
-1 Blunt Arrow Quiver
 1 Blunt Force Condenser
-2 Blunt Quiver
-1 Boarding Axe
 2 Boarding Hatchet
-2 Bold Sabatons
-2 Bolstered Mitts
-2 Bolting Quarterstaff
-2 Bombard Crossbow
-1 Bone Armour
-1 Bone Bow
-1 Bone Circlet
-1 Bone Helmet
-2 Bone Raiment
-1 Bone Ring
-1 Bone Spirit Shield
-2 Bone Wand
 1 Bonespire Talisman
-1 Boom Mace
-1 Boot Blade
-1 Boot Knife
-1 Borealwood Tincture
 2 Bound Boots
-2 Bound Bracers
-2 Bound Cuffs
 2 Bound Leggings
-2 Bound Sandals
-2 Braced Sabatons
-2 Braced Tower Shield
 2 Braided Cuffs
 2 Branched Spear
-1 Branded Kite Shield
-1 Brass Maul
-1 Brass Spirit Shield
-2 Brazier Trap
 b Breach Ring
 1 Breakrib Talisman
-2 Brigand Mace
-2 Brigand Mask
-2 Brimmed Helm
-1 Brimstone Treads
-1 Broad Axe
-2 Broad Spear
-1 Broad Sword
-1 Broadhead Arrow Quiver
-2 Broadhead Quiver
-2 Broadsword
-1 Bronze Gauntlets
-2 Bronze Greaves
-1 Bronze Plate
-1 Bronze Sceptre
-1 Bronze Tower Shield
-1 Bronzescale Boots
-1 Bronzescale Gauntlets
-2 Buckled Wraps
-1 Buckskin Tower Shield
-1 Buckskin Tunic
-2 Bulwark Greaves
 2 Bulwark Tower Shield
-1 Burnished Foil
-2 Burnished Gauntlets
-1 Burnished Spiked Shield
-1 Butcher Axe
-1 Butcher Knife
-1 Butcher Sword
 2 Cabalist Helm
-1 Cabalist Regalia
 2 Calescent Hammer
-1 Calling Wand
 1 Callous Mask
 2 Calm Leg
 2 Cambric Wraps
 2 Cannonade Crossbow
 1 Capacity Rod
-1 Capricious Spiritblade
 2 Captain Gauntlets
-1 Cardinal Round Shield
-1 Carnal Armour
-1 Carnal Boots
-1 Carnal Mitts
-1 Carnal Sceptre
-1 Carrion Queen Talisman
 2 Carved Greaves
-2 Carved Targe
-1 Carved Wand
 2 Carving Hatchet
-1 Carving Knife
 2 Cassis Helm
 2 Caster Arm
-1 Cat's Paw
-2 Cavalry Boots
-2 Cavalry Bow
-1 Cedar Tower Shield
-1 Ceremonial Axe
-2 Ceremonial Halberd
-1 Ceremonial Kite Shield
-1 Ceremonial Mace
 2 Ceremonial Robe
-1 Cerulean Ring
-1 Chain Belt
-1 Chain Boots
-2 Chain Flail
-1 Chain Gloves
-1 Chain Hauberk
-2 Chain Mail
-2 Chain Tiara
 2 Chain Vestments
-1 Chainmail Doublet
-1 Chainmail Tunic
-1 Chainmail Vest
-2 Champion Cuirass
-2 Champion Helm
-1 Champion Kite Shield
-2 Changeling Talisman
-1 Charan's Sword
-2 Charged Dirk
-2 Charmed Shoes
-2 Charred Shortsword
-1 Chest Splitter
 1 Chestplate
-2 Chieftain Bow
-2 Chieftain Cuirass
-2 Chieftain Sword
-1 Chieftain Talisman
-1 Chimeral Talisman
-1 Chimerascale Boots
-1 Chimerascale Gauntlets
-1 Chiming Spirit Shield
-2 Chiming Staff
-2 Chiseled Targe
-2 Chronal Sceptre
 1 Chrysalis Talisman
-2 Cinched Boots
-2 Cinderbark Talisman
-2 Cinquedea
-1 Citadel Bow
-1 Citrine Amulet
-2 Clamping Trap
-2 Clandestine Jacket
-1 Clasped Boots
-1 Clasped Mitts
-2 Clasped Sceptre
-2 Clay Trap
-2 Claymore
 2 Cleansing Charm
-1 Cleaver
-2 Cleric Vestments
-2 Cloaked Mail
-2 Clockwork Trap
-1 Close Helmet
-2 Closed Helm
-1 Cloth Belt
-1 Cloudwhisper Boots
 1 Clutching Talisman
-1 Cobalt Jewel
-1 Cobra Talisman
-1 Cogwork Ring
 2 Coiled Buckler
-1 Coiled Staff
-1 Coiled Wand
-1 Cold-attuned Buckler
-1 Colossal Tower Shield
-b Colosseum Plate
-1 Colossus Mallet
 2 Combat Arm
-2 Commander Gauntlets
-2 Commander Greathelm
-2 Commander Sword
-1 Commander's Brigandine
 2 Commanding Arm
-b Composite Bow
-1 Composite Ring
-1 Compound Bow
-1 Compound Spiked Shield
-2 Condemned Talisman
 1 Conductive Quiver
-2 Conduit Trap
-1 Cone Helmet
-1 Congregator Wand
-1 Conjurer Boots
-1 Conjurer Gloves
-2 Conjurer Mantle
-1 Conjurer's Vestment
-2 Conqueror Plate
-1 Conqueror's Helmet
-1 Conquest Chainmail
-1 Conquest Helmet
-1 Conquest Lamellar
-2 Conscripted Instrument
-2 Construct Crossbow
-2 Construct Hammer
-1 Convening Wand
-1 Convoking Wand
-1 Copper Kris
-1 Copper Plate
-1 Copper Sword
-1 Copper Tower Shield
-1 Coral Amulet
-1 Coral Ring
-1 Cord Belt
-2 Corona Amulet
-1 Coronal Leather
-1 Coronal Maul
-1 Corroded Blade
 2 Corroded Greathelm
-2 Corroded Longsword
-1 Corroded Tower Shield
-1 Corrugated Buckler
-2 Corsair Cap
-2 Corsair Coat
-1 Corsair Sword
-2 Corsair Vest
 1 Corvine Charm
-2 Corvus Mantle
 2 Coursing Spear
-1 Courtesan Sword
-2 Covered Sabatons
-2 Covert Hood
-2 Covetous Blade
-2 Cowled Helm
-1 Crack Mace
-2 Crackling Quarterstaff
-1 Craicic Talisman
 2 Crescent Axe
-2 Crescent Dagger
-2 Crescent Quarterstaff
-1 Crescent Staff
-2 Crescent Targe
-1 Crested Tower Shield
-2 Crimson Amulet
-1 Crimson Jewel
-1 Crimson Raiment
-1 Crimson Round Shield
 2 Critical Wand
-1 Croaker Talisman
-2 Crone Knife
-2 Crossblade Spear
-2 Crown Mace
-2 Crucible Tower Shield
-b Crude Bow
 2 Crude Claw
 2 Cruel Talisman
-2 Crumbling Maul
-1 Crusader Boots
-1 Crusader Buckler
-1 Crusader Chainmail
-1 Crusader Gloves
-1 Crusader Helmet
-1 Crusader Plate
-1 Crushing Force Magnifier
-1 Cryonic Ring
-1 Crypt Armour
-2 Cryptic Crown
-2 Cryptic Helm
-2 Cryptic Leggings
-1 Crystal Belt
-2 Crystal Focus
-1 Crystal Sceptre
-1 Crystal Wand
-2 Cultist Bow
-2 Cultist Crown
 2 Cultist Focus
-2 Cultist Gauntlets
-2 Cultist Greathammer
 2 Cultist Tower Shield
-2 Cumbrous Crossbow
 1 Cured Quiver
-2 Cursed Blade
 2 Cursespeaker's Robe
-1 Curved Blade
-b Cutlass
-1 Cutthroat's Garb
-1 Dagger Axe
-2 Daggerfoot Shoes
-2 Dark Blade
 2 Dark Staff
-1 Darksteel Treads
-1 Darkwood Sceptre
-2 Dastard Armour
-1 Deadhand Talisman
-1 Death Bow
-2 Death Mail
-2 Death Mantle
-2 Death Mask
-1 Decimation Bow
-2 Decorated Helm
-1 Decorative Axe
 2 Decrepifying Arm
-1 Decurve Bow
-2 Dedalian Crossbow
 1 Deep One Talisman
-1 Deerskin Boots
-1 Deerskin Gloves
 2 Deerstalker Hood
-2 Defiant Tower Shield
 2 Deflective Arm
-1 Deicide Mask
-2 Deified Crest Shield
 2 Dekharan Crest Shield
-1 Demon Crown
-1 Demon Dagger
-1 Demon's Horn
 2 Descry Crest Shield
-1 Desert Brigandine
-2 Desert Buckler
-2 Desert Cap
 2 Desert Circlet
-2 Desolate Crossbow
-1 Despot Axe
-1 Destiny Leather
-2 Destroyer Mitts
-1 Destroyer Regalia
-2 Detailed Mitts
 2 Devotional Sceptre
-1 Devourer Talisman
 2 Devouring Sceptre
-1 Devout Chainmail
-2 Diamond
-1 Diamond Ring
-1 Dire Pelt
-1 Disapprobation Axe
 2 Disintegrating Maul
-2 Distorted Amulet
-b Divine Crown
 2 Domed Helm
-1 Double Axe
-2 Double Belt
-1 Double Claw
-2 Double Limb Bow
-2 Doubled Gauntlets
-2 Dousing Charm
-1 Dragon Mace
-1 Dragonbone Rapier
-b Dragonscale Boots
-1 Dragonscale Doublet
-1 Dragonscale Gauntlets
-1 Dragoon Sword
 1 Draining Eshgraft
-2 Drakeskin Boots
-2 Dread Hatchet
-2 Dread Longsword
-1 Dread Maul
-1 Dream Mace
-2 Dreaming Quarterstaff
-1 Dreamquest Slippers
-1 Driftwood Club
-1 Driftwood Maul
-1 Driftwood Sceptre
-1 Driftwood Spiked Shield
-1 Driftwood Wand
 2 Druidic Circlet
-2 Druidic Crown
-2 Druidic Focus
-2 Druidic Staff
-2 Dualstring Bow
-2 Dueling Wand
 2 Dull Hatchet
 2 Dunerunner Sandals
-2 Dusk Amulet
-1 Dusk Blade
-b Dusk Ring
-1 Duskwalk Slippers
-2 Dyad Crossbow
-1 Eagle Claw
-1 Ebony Tower Shield
-1 Eclipse Staff
-2 Edged Buckler
 2 Edged Claw
-1 Eelskin Boots
-1 Eelskin Gloves
-1 Eelskin Tunic
-2 Effigial Tower Shield
-2 Elaborate Sandals
-1 Elder Sword
-2 Elegant Crossbow
-1 Elegant Foil
 2 Elegant Glaive
 2 Elegant Greathelm
 2 Elegant Greaves
 2 Elegant Mitts
 2 Elegant Plate
-1 Elegant Ringmail
-1 Elegant Round Shield
 2 Elegant Slippers
-1 Elegant Sword
-2 Elegant Wraps
-2 Elementalist Robe
-2 Elite Greathelm
 2 Embellished Gloves
-2 Ember Greataxe
-2 Emblem Crest Shield
-2 Embossed Boots
-2 Embroidered Boots
-b Embroidered Gloves
 2 Emerald
-2 Emerald Ring
 2 Empyreal Crest Shield
-1 Enameled Buckler
 1 Endothermic Buckler
 b Energy Blade One Handed
 b Energy Blade Two Handed
-2 Engraved Bracers
 2 Engraved Crest Shield
-2 Engraved Crossbow
-2 Engraved Focus
-1 Engraved Greatsword
-1 Engraved Hatchet
 2 Engraved Helm
-2 Engraved Knife
-1 Engraved Wand
-2 Enlightened Robe
-1 Enthalpic Ring
 1 Erupting Xophgraft
-2 Esoteric Crossbow
-1 Estoc
-1 Etched Greatsword
-1 Etched Hatchet
-1 Etched Kite Shield
-1 Eternal Burgonet
-1 Eternal Sword
 b Ethereal Blade
 1 Ethereal Bow
 2 Evangelist Garb
 2 Evasive Leg
-1 Eventuality Rod
-2 Execratus Hammer
 2 Executioner Greataxe
 1 Exhausting Spirit Shield
 1 Exothermic Tower Shield
-2 Explorer Armour
-1 Exquisite Blade
-1 Exquisite Leather
-2 Exquisite Vest
 2 Extended Cleaver
-2 Extravagant Crossbow
-1 Eye Gouger
-1 Ezomyte Axe
-1 Ezomyte Blade
-1 Ezomyte Burgonet
-1 Ezomyte Dagger
-1 Ezomyte Spiked Shield
-1 Ezomyte Staff
-1 Ezomyte Tower Shield
-2 Face Mask
-1 Faithful Helmet
-2 Faithful Leggings
-2 Falchion
-2 Falconer's Jacket
-2 Familial Talisman
-2 Fanatic Bow
-2 Fanatic Greathammer
-1 Fancy Foil
-2 Fang Talisman
 1 Fangjaw Talisman
-2 Faridun Mask
-1 Farric Talisman
-1 Faun's Horn
-1 Feathered Arrow Quiver
 2 Feathered Mitts
-2 Feathered Raiment
-2 Feathered Robe
-2 Feathered Sandals
-2 Feathered Targe
-2 Feathered Tiara
-2 Featherweight Boots
-2 Felled Greatclub
-2 Felt Cap
-1 Fencer Helm
-1 Fenumal Talisman
-1 Festival Mask
 1 Fickle Spiritblade
-1 Field Lamellar
-1 Fiend Dagger
-2 Fierce Greathelm
-2 Fine Belt
-2 Fine Bracers
-1 Fingerless Silk Gloves
-1 Fir Round Shield
-1 Fire Arrow Quiver
-2 Fire Quiver
-2 Firm Bracers
 b Fishing Rod
-1 Fishscale Gauntlets
-2 Fists of Stone
-2 Flamberge
-1 Flame Hellion Talisman
 1 Flamecaller Xophgraft
-b Flanged Mace
 1 Flare Mace
-2 Flared Boots
 2 Flared Mace
-1 Flashfire Blade
-2 Flax Sandals
-1 Flaying Knife
-1 Fleshripper
-2 Flexed Crossbow
-2 Flexile Sabatons
 1 Flickerflame Blade
-2 Flourished Longsword
-2 Flowing Raiment
-1 Fluted Bascinet
-2 Flying Spear
-1 Focused Amulet
-1 Footman Sword
 2 Forest Crown
-2 Forge Maul
 2 Forked Claw
-2 Forked Spear
-2 Forking Belt
-1 Formless Ring
-2 Fortified Hammer
-2 Fortress Sabatons
-2 Fortress Tower Shield
-1 Fossilised Spirit Shield
-1 Foul Staff
-1 Foundry Bow
-2 Frayed Shoes
-2 Freebooter Cap
 1 Freezing Tulgraft
-2 Frenzied Talisman
-1 Fright Claw
-1 Fright Maul
-2 Frigid Wand
-1 Frontier Leather
-1 Frost Hellion Talisman
-1 Fugitive Boots
-1 Fugitive Ring
-1 Fulgurite Tincture
-1 Full Chainmail
-1 Full Dragonscale
-1 Full Leather
-b Full Plate
-1 Full Ringmail
-1 Full Scale Armour
-1 Full Wyrmscale
-1 Full Wyvernscale
-2 Fungal Talisman
-2 Fur Plate
 2 Fur-lined Targe
-2 Furtive Wraps
 2 Fury Cleaver
 2 Fury Talisman
-1 Gale Crown
-2 Gallant Helm
-2 Galvanic Wand
-1 Gargantuan Talisman
-2 Garment
-2 Gauze Wraps
-1 Gavel
-2 Gelid Staff
-2 Gemini Bow
-1 Gemini Claw
-2 Gemini Crossbow
-1 Gemstone Sword
-1 General's Brigandine
-1 General's Helmet
-1 Geodesic Ring
-1 Ghastly Eye Jewel
 1 Ghostflame Blade
-2 Giant Maul
-1 Giantslayer Helmet
-1 Gilded Axe
-1 Gilded Buckler
-1 Gilded Sallet
-2 Gilded Vestments
-2 Gilt Leggings
-1 Girded Tower Shield
-2 Glacial Fortress
-2 Gladiator Armour
-1 Gladiator Helmet
-1 Gladiator Plate
-2 Gladiatorial Helm
-1 Gladius
-b Glass Shank
-2 Gleaming Cuffs
-2 Gloam Amulet
-b Gloam Ring
-1 Glorious Leather
-b Glorious Plate
 2 Glowering Crest Shield
-1 Gnarled Branch
-1 Goat's Horn
-1 Goathide Boots
-1 Goathide Buckler
-1 Goathide Gloves
-1 Goatman Talisman
-b Gold Amulet
-2 Gold Circlet
 2 Gold Gloves
-b Gold Ring
-2 Goldcast Cuffs
 b Golden Blade
 b Golden Bracers
-1 Golden Buckler
 b Golden Caligae
-2 Golden Charm
 b Golden Flame
 2 Golden Greaves
 b Golden Hoop
-1 Golden Kris
 2 Golden Mail
 b Golden Mantle
-1 Golden Mask
 b Golden Obi
 b Golden Plate
 2 Golden Shield
-2 Golden Targe
 b Golden Visage
 b Golden Wreath
 2 Goldwork Sabatons
 2 Goldworked Tower Shield
-1 Goliath Gauntlets
-2 Goliath Greathelm
-1 Goliath Greaves
-1 Goliath Talisman
-2 Gothic Quarterstaff
-2 Gothic Sword
-1 Gouger
-2 Graceful Quarterstaff
-1 Graceful Sword
-2 Grand Bracers
-2 Grand Cuisses
-2 Grand Manchettes
-2 Grand Regalia
-1 Grand Ringmail
-2 Grand Spear
-2 Grand Targe
-2 Grand Visage
-1 Grappler
-b Grasping Mail
-2 Grasping Ring
-1 Great Crown
-2 Great Flail
-1 Great Helmet
-1 Great Mallet
-1 Great Maw Talisman
-1 Great White Claw
-2 Greatbow
-2 Greatmace
 2 Greatsword
-1 Greatwolf Talisman
-2 Grim Gloves
-1 Grinning Fetish
-2 Grinning Mask
-1 Gripped Gloves
-1 Grizzly Pelt
-2 Grounding Charm
-1 Grove Bow
-2 Guarded Flail
-2 Guarded Helm
-2 Guardian Bow
-2 Guardian Greathelm
 2 Guardian Quarterstaff
-2 Guardian Spear
 2 Guarding Arm
-1 Guarding Gauntlets
-1 Gut Ripper
-2 Gutspike Buckler
-1 Gutting Knife
 2 Hallowed Crown
 2 Hallowed Focus
 2 Hallowed Sceptre
-1 Hammered Buckler
-1 Harbinger Bow
-2 Hardened Bracers
 1 Hardening Uulgraft
-2 Hardleather Coat
-2 Hardwood Spear
-2 Hardwood Targe
-1 Harlequin Mask
-1 Harmonic Spirit Shield
-1 Harpy Rapier
-1 Harpyskin Boots
-1 Harpyskin Gloves
 2 Hatungo Garb
-1 Haunted Bascinet
-2 Havoc Raiment
 2 Hawker's Jacket
-1 Headman's Sword
-1 Headsman Axe
 2 Heartcarver Mantle
-2 Heartwood Shortbow
-1 Heat-attuned Tower Shield
-1 Heathen Wand
-1 Heavy Arrow Quiver
-b Heavy Belt
-2 Heavy Bow
-2 Heavy Crown
 2 Heavy Greathammer
 2 Heavy Plate
 1 Heavy Quiver
-2 Heavy Trap
 1 Hedron Bow
-2 Hefty Quarterstaff
 2 Heirloom Cuffs
-1 Helical Ring
-2 Helix Spear
-1 Hellion's Paw
-2 Heraldric Tower Shield
-2 Hermit Garb
-2 Heroic Armour
-2 Hewn Mask
 1 Hexclaw Talisman
-2 Hexed Blade
-2 Hexer's Robe
-1 Highborn Bow
-1 Highborn Staff
-1 Highland Blade
 1 Hollowpoint Dagger
-1 Holy Chainmail
-2 Holy Flail
-2 Holy Longsword
 2 Homeguard Greathelm
-1 Honed Cleaver
-2 Honed Dagger
-2 Hooded Mask
 2 Hook Axe
-1 Hook Sword
-2 Hook Trap
 2 Hooked Claw
-2 Horned Crown
-1 Horned Sceptre
 1 Horned Talisman
 2 Howling Talisman
-1 Hubris Circlet
-2 Hungering Longsword
-b Hunter Hood
 2 Hunting Bracers
 2 Hunting Coat
-2 Hunting Shoes
-2 Hunting Spear
-1 Hussar Brigandine
-1 Hybrid Arachnid Talisman
-1 Hydrascale Boots
-1 Hydrascale Gauntlets
-1 Hypnotic Eye Jewel
-2 Icicle Flail
 2 Icicle Staff
-1 Imbued Wand
-1 Imp Crown
-1 Imp Dagger
-1 Impact Force Propagator
 1 Impaling Uulgraft
-1 Imperial Bow
-1 Imperial Buckler
-1 Imperial Claw
-2 Imperial Greathelm
-1 Imperial Maul
-2 Imperial Robe
-1 Imperial Skean
-1 Imperial Staff
-2 Imperial Sword
-1 Infantry Brigandine
-1 Infernal Axe
-1 Infernal Blade
-2 Infernal Crossbow
-1 Infernal Sword
-1 Infiltrator Boots
-1 Infiltrator Mitts
 2 Inquisitor Crown
-2 Intricate Crest Shield
-2 Intricate Crossbow
-2 Intricate Gloves
-2 Invoking Belt
-1 Iolite Ring
-2 Iron Buckler
-1 Iron Circlet
-2 Iron Crown
-2 Iron Cuirass
-2 Iron Flail
-1 Iron Gauntlets
-b Iron Greaves
-1 Iron Hat
-1 Iron Mask
-b Iron Ring
-1 Iron Sceptre
-1 Iron Staff
-2 Ironclad Vestments
-2 Ironhead Spear
 2 Ironmail Gauntlets
-1 Ironscale Boots
-1 Ironscale Gauntlets
-1 Ironwood Buckler
-2 Ironwood Greathammer
-2 Ironwood Shortbow
 2 Ironwood Targe
-1 Ironwood Tincture
 2 Itinerant Jacket
-1 Ivory Bow
-1 Ivory Spirit Shield
-b Jade Amulet
-1 Jade Chopper
-2 Jade Club
-1 Jade Hatchet
-2 Jade Talisman
-2 Jade Tiara
-1 Jagged Foil
-2 Jagged Greataxe
-1 Jagged Maul
 2 Jagged Spear
-1 Jasper Axe
-1 Jasper Chopper
-2 Jaw Trap
-1 Jester Mask
-1 Jet Amulet
-1 Jet Ring
-1 Jewelled Foil
-2 Jewelled Gloves
 2 Jingling Buckler
-2 Jingling Crest Shield
 2 Jingling Focus
-1 Jingling Spirit Shield
 1 Jolting Eshgraft
-1 Judgement Staff
-2 Juggernaut Plate
 2 Jungle Tiara
-2 Kalguuran Cuffs
-2 Kalguuran Forgehammer
-2 Kalguuran Shortsword
-2 Kamasan Tiara
-1 Karui Axe
-1 Karui Chopper
-1 Karui Maul
-1 Karui Sceptre
-2 Keth Raiment
 b Keyblade
-2 Khanda
-2 Kinetic Ring
-1 Kinetic Wand
-2 Knight Armour
-1 Knight Helm
-2 Knightly Mitts
-2 Kopis
-1 Labrys
-2 Lace Hood
-2 Laced Boots
 2 Laced Sandals
-1 Lacewood Spirit Shield
-1 Lacquered Buckler
-1 Lacquered Garb
-1 Lacquered Helmet
-2 Lamellar Mail
-2 Lament Amulet
-2 Laminate Buckler
-1 Laminated Kite Shield
-b Lapis Amulet
-1 Large Cluster Jewel
-1 Lathi
-2 Lattice Sandals
-1 Latticed Ringmail
-2 Lavish Crown
-2 Layered Gauntlets
-1 Layered Kite Shield
 2 Layered Vest
-2 Lazuli Ring
-1 Lead Sceptre
-2 Lead Trap
-2 Leaden Greathammer
-1 Leather Belt
-2 Leather Buckler
-1 Leather Cap
-1 Leather Hood
-2 Leather Vest
-2 Leatherbound Hood
-2 Leatherplate Boots
-1 Leatherscale Boots
-1 Legion Boots
-1 Legion Gloves
-1 Legion Hammer
-1 Legion Plate
-1 Legion Sword
-2 Lethal Trap
-1 Leviathan Gauntlets
-1 Leviathan Greaves
-2 Leyline Focus
-1 Leyline Gloves
-1 Lich's Circlet
-1 Light Brigandine
 2 Light Halberd
 1 Light Quiver
-1 Linden Kite Shield
-2 Linen Belt
-2 Linen Wraps
-1 Lion Pelt
-1 Lion Sword
 2 Lionheart Greaves
-b Lithe Blade
-2 Lizardscale Boots
 2 Lizardscale Coat
-2 Loaded Belt
 1 Lone Antler Talisman
-2 Long Belt
-1 Long Bow
-2 Long Quarterstaff
-1 Long Staff
-1 Longsword
 1 Longtooth Talisman
-1 Lordly Plate
-1 Loricated Ringmail
-2 Lumbering Talisman
-2 Lumen Mace
-2 Lunar Amulet
-2 Lunar Quarterstaff
-1 Lunaris Circlet
 1 Lupine Charm
 2 Lupine Sceptre
 2 Luxurious Robe
-2 Luxurious Slippers
-1 Lynx Talisman
-2 Machete
-1 Maelstrom Staff
-1 Mage's Vestment
-1 Magistrate Crown
-1 Magma Hound Talisman
-1 Magmatic Tower Shield
-2 Magus Tiara
-1 Mahogany Tower Shield
-2 Mail Belt
-2 Mail Breaker
-2 Mail Sabatons
-2 Mail Vestments
 2 Mailed Crown
-1 Majestic Pelt
-1 Majestic Plate
-2 Maji Platemail
-2 Maji Talisman
-2 Makeshift Crossbow
-1 Malign Fangs
-1 Mallet
 1 Maltreatment Axe
-2 Mammoth Targe
 1 Mandible Talisman
-1 Manifold Ring
 2 Mantled Mail
-1 Maple Round Shield
-2 Marabout Garb
-1 Maraketh Bow
-2 Maraketh Cuirass
-2 Marauding Mace
-1 Marble Amulet
 2 Marching Mace
-1 Marshall's Brigandine
-1 Martyr Boots
-2 Martyr Crown
-1 Martyr Gloves
-2 Masked Greathelm
-2 Massive Greathammer
-2 Massive Mitts
 2 Massive Spear
-2 Masterwork Trap
-1 Meatgrinder
 1 Mechalarm Belt
-1 Mechanical Belt
-2 Mechanised Trap
-2 Medallion Trap
-1 Medium Cluster Jewel
 2 Mercenary Greathelm
 2 Mercenary Targe
-1 Mesh Boots
-1 Mesh Gloves
-2 Messer
 2 Metalworked Tower Shield
-1 Micro-Distillery Belt
-1 Midnight Blade
-2 Midnight Dirk
 2 Militant Bow
-1 Military Staff
-1 Mind Cage
-1 Mirrored Spiked Shield
-2 Mnemonic Ring
-2 Molten Hammer
-2 Molten Shortsword
 1 Molten Xophgraft
-2 Monastic Garb
 1 Monkey Paw Talisman
 1 Monkey Twins Talisman
-2 Montante
-2 Monument Greataxe
-2 Monument Greaves
-2 Moon Dagger
-1 Moon Staff
-1 Moonlit Circlet
-1 Moonstone Ring
 b Morning Star
-2 Mortuary Sword
-1 Mosaic Kite Shield
-2 Mosaic Targe
-2 Moulded Mitts
-1 Murder Boots
-1 Murder Mitts
-1 Murderous Eye Jewel
-1 Mycelium Core
-2 Mystic Raiment
-1 Nailed Fist
-1 Nameless Ring
 2 Narrow Hood
-1 Necromancer Circlet
-1 Necromancer Silks
-1 Necrotic Armour
-2 Nettle Talisman
-1 Nexus Gloves
-1 Nightmare Bascinet
-1 Nightmare Mace
-1 Nightweave Robe
-1 Nightwind Slippers
-1 Noble Axe
-2 Noble Circlet
-1 Noble Claw
 2 Noble Greathelm
-2 Noble Sabatons
 2 Noble Tower Shield
-1 Noble Tricorne
-1 Nubuck Boots
-1 Nubuck Gloves
 b Oak Buckler
-2 Oak Greathammer
 2 Oak Mask
-1 Oakbranch Tincture
-2 Obliterator Bow
-2 Obsidian Dagger
 2 Occultist Mantle
-1 Occultist's Vestment
 b Ochre Sceptre
-1 Octopus Talisman
 2 Offering Wand
-1 Oiled Coat
 2 Oiled Jacket
-1 Oiled Vest
-2 Omen Crest Shield
-2 Omen Sceptre
-1 Omen Wand
 2 Ominous Gloves
-2 Oneiric Ring
-1 Onyx Amulet
-1 Opal Ring
-1 Opal Sceptre
-1 Opal Wand
-2 Opulent Gloves
-2 Oracular Focus
-1 Organic Ring
-2 Orichalcum Spear
-2 Ornate Belt
-2 Ornate Buckler
 2 Ornate Cuffs
-2 Ornate Gauntlets
-2 Ornate Greaves
-2 Ornate Knife
-2 Ornate Longsword
-1 Ornate Mace
-2 Ornate Mitts
-2 Ornate Plate
-1 Ornate Quiver
-b Ornate Ringmail
-1 Ornate Spiked Shield
-1 Ornate Sword
-1 Oscillating Sceptre
-2 Overclad Armour
-1 Padded Jacket
-2 Padded Leggings
-1 Padded Vest
-1 Pagan Wand
 b Painted Buckler
 2 Painted Crest Shield
 2 Painted Crossbow
-b Painted Tower Shield
-1 Paladin Boots
-1 Paladin Crown
-1 Paladin Gloves
-1 Paladin's Hauberk
-2 Paragon Greathelm
-2 Paralysing Staff
 2 Pariah Mask
-2 Parrying Dagger
 2 Patchwork Vest
-2 Pathfinder Coat
-1 Paua Amulet
-1 Paua Ring
-2 Pauascale Gloves
-2 Pearl Buckler
-2 Pearl Ring
 b Pearlescent Amulet
-1 Pecoraro
-2 Pelage Targe
-2 Pelt Leggings
-2 Pelt Mantle
-1 Penetrating Arrow Quiver
-2 Penetrating Quiver
-1 Penitent Mask
-2 Penumbra Amulet
-b Penumbra Ring
-2 Perching Staff
-2 Permafrost Staff
-1 Pernach
-1 Petrified Club
-2 Phalanx Tower Shield
-1 Phantom Boots
-2 Phantom Kris
-1 Phantom Mace
-1 Phantom Mitts
 2 Pict Claw
 2 Piercing Claw
-2 Piercing Crossbow
-1 Pig-Faced Bascinet
-1 Piledriver
-2 Pilgrim Vestments
-1 Pine Buckler
-1 Pinnacle Tower Shield
-2 Pious Leggings
-2 Pious Quarterstaff
-1 Pitbull Talisman
-1 Plague Mask
-1 Plagued Arachnid Talisman
-1 Plank Kite Shield
-2 Plate Belt
-2 Plate Gauntlets
-2 Plate Piercer
-1 Plate Vest
-2 Plated Buckler
 2 Plated Claw
-1 Plated Gauntlets
 b Plated Greaves
-2 Plated Mace
-1 Plated Maul
 2 Plated Mitts
 2 Plated Vestments
-1 Platinum Kris
-1 Platinum Sceptre
-2 Plumed Cap
-2 Plumed Focus
-1 Pneumatic Dagger
-1 Poignard
-2 Pointed Maul
-1 Poisonberry Tincture
-1 Polar Buckler
-1 Poleaxe
-2 Polished Bracers
-1 Polished Spiked Shield
 2 Polished Targe
-2 Portent Amulet
-1 Potentiality Rod
-1 Praetor Crown
-2 Precise Greathammer
-1 Precursor Gauntlets
-1 Precursor Greaves
-1 Prehistoric Claw
-1 Preserving Gauntlets
-1 Pressurised Dagger
-1 Primal Arrow Quiver
-2 Primal Markings
 1 Primal Skull Talisman
-2 Primal Talisman
 1 Prime Cleaver
-2 Primed Quiver
-1 Primeval Rapier
-1 Primitive Staff
-2 Primordial Blade
-1 Primordial Staff
 2 Primordial Wand
-1 Prismatic Jewel
-b Prismatic Ring
-1 Prismatic Tincture
 2 Profane Cleaver
-1 Profane Wand
-1 Prong Dagger
-2 Pronged Spear
-1 Prophecy Wand
-1 Prophet Crown
 2 Prospero's Coin
 2 Protector Bow
-1 Psychotic Axe
-2 Pyrophyte Staff
 2 Quartered Crest Shield
-1 Quarterstaff
-1 Quartz Sceptre
-1 Quartz Wand
-2 Quickslip Shoes
-1 Quilted Jacket
-2 Quilted Vest
-2 Rabid Talisman
-2 Radiant Focus
-2 Raider Plate
-2 Rambler Jacket
-2 Rampart Tower Shield
 1 Random One Hand Sword
 1 Random Two Hand Sword
-1 Ranger Bow
-1 Ratcheting Ring
-2 Rattling Sceptre
-1 Raven Mask
-2 Ravenous Staff
-2 Rawhide Belt
-b Rawhide Boots
-1 Rawhide Gloves
-1 Rawhide Tower Shield
-2 Razor Quarterstaff
 2 Razorglass Claw
 2 Reaching Quarterstaff
-2 Reaping Staff
-1 Reaver Axe
 2 Reaver Glaive
-1 Reaver Helmet
-1 Reaver Sword
 1 Rebuking Blade
-1 Reciprocation Staff
-2 Reckoner Jacket
-b Recurve Bow
-1 Redwood Spiked Shield
-2 Reefsteel Greaves
 2 Refined Bracers
-2 Refined Breach Ring
-2 Refined Trap
-2 Reflecting Staff
-1 Reflex Bow
-2 Regalia Longsword
-1 Regicide Mask
-1 Reinforced Greaves
-1 Reinforced Kite Shield
-1 Reinforced Tower Shield
 2 Rending Halberd
-2 Rending Staff
 1 Replicating Eshgraft
 2 Restorative Leg
-1 Retch Talisman
-2 Revered Vestments
-1 Rhex Talisman
-1 Rhoa Talisman
-2 Rhoahide Coat
 2 Rider Bow
-2 Ridged Buckler
 2 Riding Coat
-2 Righteous Cuffs
-b Ring
-2 Ring Flail
 2 Ring Mail
-2 Ringed Buckler
-1 Ringmail Boots
-1 Ringmail Coat
-2 Ringmail Gauntlets
-1 Ringmail Gloves
-2 Rippled Longsword
-2 Ritual Dagger
-1 Ritual Sceptre
-2 Ritual Sword
 2 River Raiment
-1 Riveted Boots
-1 Riveted Gloves
-2 Riveted Mitts
-2 Roaring Staff
-2 Roaring Talisman
 2 Robust Crossbow
-1 Rock Breaker
-2 Rogue Armour
-2 Rope Cuffs
-1 Rosethorn Tincture
 1 Rot Head Talisman
 1 Rotfeather Talisman
 2 Rotted Hood
-1 Rotted Round Shield
-2 Rotwood Oar
-2 Rough Greaves
-1 Royal Axe
-1 Royal Bow
-1 Royal Burgonet
-1 Royal Plate
-1 Royal Sceptre
-1 Royal Skean
-1 Royal Staff
-2 Royal Tower Shield
-2 Ruby
-1 Ruby Amulet
-2 Ruby Charm
-b Ruby Ring
 2 Rugged Cuirass
 1 Rugged Quiver
-2 Ruination Maul
-2 Runed Focus
-2 Runefather's Grasping Mail
-1 Runic Crest
-1 Runic Crown
-2 Runic Fork
-1 Runic Gages
-1 Runic Gauntlets
-1 Runic Gloves
-1 Runic Greaves
-1 Runic Hatchet
-1 Runic Helm
-1 Runic Sabatons
-2 Runic Shortsword
-1 Runic Sollerets
 2 Runner Vest
-1 Rusted Coif
-2 Rusted Cuirass
-2 Rusted Greathelm
-1 Rusted Hatchet
-1 Rusted Spike
-1 Rusted Sword
-1 Rustic Sash
-b Sabre
-2 Sacral Quiver
-2 Sacramental Robe
-1 Sacred Chainmail
-2 Sacred Focus
-2 Sacred Maul
 2 Sacrificial Axe
-1 Sacrificial Garb
-2 Sacrificial Mantle
-2 Sacrificial Regalia
-1 Sadist Garb
-1 Sage Gloves
-1 Sage Slippers
-1 Sage Wand
-1 Sage's Robe
-1 Sai
-1 Saint's Hauberk
-1 Saintly Chainmail
-2 Saintly Crown
-1 Sallet
-1 Sambar Sceptre
-1 Samite Gloves
-1 Samite Slippers
-1 Samnite Helmet
-2 Sanctified Staff
-2 Sanctuary Sword
-1 Sand Spitter Talisman
 2 Sandsworn Cuirass
-2 Sandsworn Sandals
 2 Sandsworn Tiara
-1 Sanguine Raiment
-2 Sapphire
-2 Sapphire Charm
-b Sapphire Ring
-1 Saqawine Talisman
-1 Satin Gloves
-1 Satin Slippers
-1 Savage Crab Talisman
 2 Savage Greataxe
-1 Savant's Robe
-2 Saw Blade
-1 Scale Doublet
-2 Scale Mail
-1 Scale Vest
-2 Scalper's Jacket
-1 Scare Mask
-2 Scarlet Pendant
-1 Scarlet Raiment
-1 Scarlet Round Shield
-1 Scholar Boots
-2 Scholar's Raiment
-1 Scholar's Robe
-2 Scimitar
-1 Scorpion Talisman
 2 Scoundrel Armour
-2 Scoundrel Jacket
-2 Scout's Vest
-1 Scrabbler Talisman
-1 Seaglass Amulet
-2 Seaglass Spear
-1 Searching Eye Jewel
-2 Searing Wand
-2 Seastorm Mantle
-2 Sectarian Crest Shield
-2 Sectioned Bracers
-2 Secured Leggings
-2 Secured Wraps
-1 Secutor Helm
-2 Seer Crest Shield
-1 Sekhem
-2 Sekhema Sandals
-2 Sekheman Crest Shield
-2 Sentinel Greathelm
-1 Sentinel Jacket
-1 Serpentine Staff
 b Serpentscale Boots
-2 Serpentscale Coat
-1 Serpentscale Gauntlets
-1 Serrated Arrow Quiver
-1 Serrated Foil
-2 Serrated Quiver
-2 Shabby Hood
-1 Shabby Jerkin
-1 Shackled Boots
-2 Shaded Mask
-1 Shadow Axe
 1 Shadow Fangs
-1 Shadow Sceptre
-1 Shadowed Ring
-1 Shagreen Boots
-1 Shagreen Gloves
-1 Shagreen Tower Shield
-2 Shaman Mantle
 2 Shamanistic Leggings
-1 Sharkskin Boots
-1 Sharkskin Gloves
-1 Sharkskin Tunic
-1 Sharktooth Arrow Quiver
 b Sharktooth Claw
-1 Shield Crab Talisman
-2 Shielded Helm
-1 Short Bow
-2 Shortbow
-2 Shortsword
-2 Shrine Sceptre
 2 Shrouded Mail
-2 Shrouded Vest
-2 Sickle Sword
-1 Siege Axe
-2 Siege Crossbow
-1 Siege Helmet
-2 Sigil Crest Shield
-2 Signet Cuffs
-1 Silk Gloves
-b Silk Robe
-b Silk Slippers
-1 Silken Garb
-1 Silken Hood
-1 Silken Vest
-1 Silken Wrap
-2 Silver Charm
 2 Silverbuckled Shoes
-2 Simple Dagger
-1 Simple Robe
-1 Simplex Amulet
-2 Sinew Belt
-2 Sinister Quarterstaff
-1 Sinner Tricorne
-2 Siphoning Wand
-2 Sirenscale Gloves
-1 Skean
-b Skinning Knife
 2 Skulking Mask
-2 Skullcrusher Quarterstaff
-2 Skycrown Tiara
-2 Slaughter Blade
-1 Slaughter Knife
-1 Sledgehammer
 2 Sleek Boots
-1 Sleek Coat
-2 Sleek Jacket
-2 Slender Flail
-2 Slicing Quarterstaff
-2 Slim Mace
-1 Slink Boots
-1 Slink Gloves
-2 Slipstrike Vest
-1 Small Cluster Jewel
-1 Smallsword
-2 Smithing Hammer
-2 Smooth Quarterstaff
-2 Smuggler Coat
 2 Snakewood Greathammer
 2 Snakewood Shortbow
-2 Snare Trap
-1 Sniper Bow
-2 Soaring Mask
-2 Soaring Spear
-2 Soaring Targe
-2 Solar Amulet
-1 Solar Maul
-1 Solarine Bow
-1 Solaris Circlet
-1 Soldier Boots
-2 Soldier Cuirass
-1 Soldier Gloves
-2 Soldier Greathelm
 2 Soldier Helm
-1 Soldier Helmet
-1 Soldier's Brigandine
 2 Soldiering Sabatons
 2 Solemn Maul
-2 Solid Mask
-1 Somatic Wand
-2 Sombre Gloves
-1 Sorcerer Boots
-1 Sorcerer Gloves
-2 Sorcerous Tiara
-1 Sorrow Mask
-1 Sovereign Spiked Shield
-1 Sparkling Claw
-1 Spectral Axe
-2 Spectral Kris
-1 Spectral Sword
-1 Spider Crab Talisman
-1 Spidersilk Robe
-2 Spike Trap
-1 Spike-Point Arrow Quiver
 2 Spiked Bracers
-2 Spiked Buckler
-1 Spiked Bundle
-b Spiked Club
-1 Spiked Gloves
-1 Spiked Round Shield
-2 Spiked Spear
 2 Spikeward Buckler
 1 Spiking Uulgraft
-1 Spine Bow
-2 Spined Bracers
 1 Spinefuse Talisman
-1 Spiny Maul
-1 Spiny Round Shield
-2 Spiny Talisman
-2 Spiral Wraps
-1 Spiraled Foil
-1 Spiraled Wand
-2 Spired Greathelm
-2 Spiritbone Crown
-1 Splendid Round Shield
-2 Splintered Flail
-b Splintered Tower Shield
 1 Splitnewt Talisman
 2 Splitting Greataxe
-1 Sporebloom Tincture
 2 Sprinters Leg
 1 Squalling Tulgraft
-1 Squid Talisman
-1 Stabilising Sceptre
-2 Stacked Sabatons
-1 Stag Sceptre
 2 Staghorn Focus
-2 Stalking Belt
-2 Stalking Bracers
-2 Stalking Spear
-2 Staunching Charm
-1 Stealth Boots
-1 Stealth Gloves
-1 Steel Circlet
-1 Steel Gauntlets
-1 Steel Greaves
-1 Steel Kite Shield
-2 Steel Plate
-1 Steel Ring
-1 Steelhead
 2 Steelhead Spear
-2 Steelmail Gauntlets
-2 Steelpoint Quarterstaff
-2 Steelpoint Shoes
-1 Steelscale Boots
-1 Steelscale Gauntlets
-1 Steelwood Bow
-2 Stellar Amulet
-1 Stiletto
-2 Stitched Gloves
-2 Stocky Mitts
 2 Stoic Crest Shield
-2 Stoic Sceptre
 1 Stoking Xophgraft
-1 Stone Axe
-2 Stone Charm
 2 Stone Cuirass
-2 Stone Flail
-2 Stone Greaves
-1 Stone Hammer
 2 Stone Targe
-2 Stone Tower Shield
-2 Storm Dagger
 1 Storming Eshgraft
-1 Stormrider Boots
 2 Stout Crossbow
-1 Strapped Boots
-1 Strapped Leather
-1 Strapped Mitts
-2 Stratified Targe
-2 Straw Sandals
-2 Strider Vest
-2 Strife Pick
-2 Striking Quarterstaff
-2 Striking Spear
 2 Structured Hammer
-1 Studded Belt
-2 Studded Boots
-2 Studded Greatclub
-1 Studded Round Shield
-2 Studded Sandals
-2 Studded Targe
-2 Studded Vest
-2 Sturdy Crossbow
 2 Sturdy Leg
-1 Stygian Vise
-1 Subsuming Spirit Shield
-2 Suede Bracers
 1 Summoning Tulgraft
-1 Sun Leather
-1 Sun Plate
-1 Sundering Axe
-1 Sunfire Circlet
-1 Supreme Leather
-1 Supreme Spiked Shield
 2 Surefooted Leg
-2 Swathed Cap
 2 Swift Bracers
 2 Swift Spear
-2 Swiftstalker Coat
-1 Synaptic Ring
-1 Syndicate's Garb
-1 Talon Axe
 2 Talon Claw
-1 Tarnished Spirit Shield
-2 Tasalian Focus
-2 Tasalian Greaves
-2 Tattered Robe
-1 Taurus Talisman
 2 Taut Crossbow
-2 Tawhoan Greatclub
-2 Tawhoan Tower Shield
-1 Teak Round Shield
-2 Tearing Flail
-1 Tempered Foil
-2 Tempered Mitts
 2 Templar Vestments
-2 Temple Maul
-2 Temple Spear
-2 Temporal Blade
-1 Tenderizer
-2 Tenebrous Amulet
-2 Tenebrous Crown
-b Tenebrous Ring
-2 Tense Crossbow
-1 Terror Claw
-1 Terror Maul
-2 Tethering Bands
-2 Thane Mail
-2 Thawing Charm
-1 Thicket Bow
-1 Thief's Garb
-1 Thorium Spirit Shield
-1 Thorn Rapier
-2 Threaded Shoes
 1 Three Hands Talisman
 1 Three Rat Talisman
-1 Thresher Claw
-1 Throat Stabber
-2 Thunder Talisman
-1 Thwarting Gauntlets
-2 Tideseer Mantle
-1 Tiger Hook
-1 Tiger Sword
-1 Tiger Talisman
-1 Tiger's Paw
-1 Timber Axe
-2 Time-Lost Diamond
-2 Time-Lost Emerald
-2 Time-Lost Ruby
-2 Time-Lost Sapphire
-b Timeless Jewel
-1 Timeworn Claw
-1 Tinker Gloves
-1 Titan Gauntlets
-1 Titan Greaves
-2 Titan Mitts
-1 Titan Plate
-1 Titanium Spirit Shield
-1 Tomahawk
-2 Tonal Focus
-2 Topaz Charm
-b Topaz Ring
-2 Torment Club
-2 Torn Gloves
-1 Tornado Wand
-1 Torture Cage
 2 Torture Wand
-1 Torturer Garb
-1 Torturer's Mask
-2 Totemic Greatclub
-2 Totemic Greaves
-1 Totemic Maul
-2 Tournament Mail
-2 Toxic Quiver
 2 Trailblazer Armour
-1 Transfer-attuned Spirit Shield
 1 Transformer Staff
-1 Trapper Boots
-2 Trapper Hood
-1 Trapper Mitts
-1 Trapsetter Gloves
-2 Trarthan Cannon
-2 Treasured Blade
 2 Treerunner Shoes
-2 Tribal Bow
-1 Tribal Circlet
-1 Tribal Club
-2 Tribal Mask
-1 Tribal Maul
-1 Tricorne
-2 Trimmed Greaves
-1 Trisula
-1 Triumphant Lamellar
-1 Turquoise Amulet
-2 Twig Circlet
-2 Twig Focus
-1 Twig Spirit Shield
-1 Twilight Blade
-2 Twilight Longsword
-1 Twilight Regalia
-2 Twilight Tiara
 2 Twin Bow
-1 Twin Claw
 2 Twin Crossbow
-2 Twin Flail
-2 Twisted Amulet
-2 Twisted Wand
-1 Two-Handed Sword
-1 Two-Point Arrow Quiver
-2 Two-Point Quiver
-b Two-Stone Ring
-2 Tyrant Blade
-1 Tyrant's Sekhem
-2 Umbral Garb
 1 Undying Flesh Talisman
-1 Unset Amulet
-b Unset Ring
-2 Urn Trap
-1 Ursa Talisman
 1 Ursine Charm
-1 Ursine Pelt
-2 Utility Belt
-2 Utility Wraps
-2 Utzaal Cuirass
-1 Vaal Axe
-1 Vaal Blade
-1 Vaal Buckler
-1 Vaal Claw
-2 Vaal Crest Shield
-2 Vaal Cuirass
-1 Vaal Gauntlets
-2 Vaal Gloves
-1 Vaal Greatsword
-b Vaal Greaves
-1 Vaal Hatchet
-1 Vaal Mask
-2 Vaal Mitts
-1 Vaal Rapier
-1 Vaal Regalia
-1 Vaal Sceptre
-1 Vaal Spirit Shield
-2 Vaal Tower Shield
-2 Vaal Wraps
-2 Vagabond Armour
-2 Vampiric Longsword
-2 Vampiric Sword
-1 Vanguard Belt
-1 Variscite Blade
-1 Varnished Coat
-2 Varnished Crossbow
-2 Veiled Mask
-1 Velour Boots
-1 Velour Gloves
-2 Velour Shoes
-2 Velvet Cap
-1 Velvet Gloves
-1 Velvet Slippers
-2 Venerable Defender
-2 Venerated Mantle
-2 Veridical Chain
-2 Vermeil Circlet
-1 Vermillion Ring
-2 Veteran Sabatons
-2 Vicious Talisman
-1 Vile Arrow Quiver
 2 Vile Greataxe
-2 Vile Robe
-1 Vile Staff
-1 Vine Circlet
-2 Viper Cap
-1 Viridian Jewel
-2 Visceral Quiver
-2 Visored Helm
-1 Visored Sallet
-2 Vitalic Ring
-1 Void Axe
-1 Void Fangs
-1 Void Sceptre
-2 Volant Quiver
-2 Volatile Wand
-2 Voltaic Staff
-2 Voltaic Trap
-2 Voltfang Talisman
-2 Voodoo Focus
-2 Votive Raiment
-1 Vulture Talisman
-1 Walnut Spirit Shield
 2 Wanderer Armour
-2 Wanderer Shoes
-1 War Axe
-1 War Buckler
-1 War Hammer
-1 War Plate
-2 War Spear
-1 War Sword
-2 War Wraps
-2 Warbow
-2 Warded Helm
-2 Warden Bow
-2 Warding Quarterstaff
-1 Warlock Boots
-1 Warlock Gloves
-2 Warlock Leggings
-2 Warlord Cuirass
-2 Warmonger Bow
-2 Warmonger Greathelm
-2 Warpick
-2 Warrior Greathelm
-1 Watcher Talisman
-1 Waxed Garb
-2 Waxed Jacket
 2 Waxing Quarterstaff
-2 Wayfarer Jacket
 2 Wayfarer Shoes
-2 Wayward Crest Shield
-2 Weaver Leggings
 1 Wereclaw Talisman
-1 Whalebone Rapier
-2 Whorl Focus
-2 Wicker Tiara
-2 Wide Belt
-1 Widowsilk Robe
-1 Wild Leather
-2 Wildwood Talisman
-1 Windbreak Boots
-2 Wingbeat Talisman
-2 Winged Dagger
-2 Winged Spear
-1 Winter Crown
-2 Withered Wand
-1 Wolf Alpha Talisman
-1 Wolf Pelt
 2 Wolfbone Claw
-2 Wolfskin Mantle
-2 Wooden Buckler
-2 Wooden Club
-1 Woodful Staff
-1 Woodsplitter
 2 Wool Cap
-1 Wool Gloves
-1 Wool Shoes
-2 Woven Cap
-2 Woven Focus
-1 Wraith Axe
-1 Wraith Sword
-1 Wrapped Boots
 2 Wrapped Cap
-2 Wrapped Greathelm
-1 Wrapped Mitts
-2 Wrapped Quarterstaff
-2 Wrapped Sandals
-2 Wrath Sceptre
 2 Wreath Focus
-1 Wrist Chopper
 1 Writhing Talisman
-1 Wyrm Mace
-1 Wyrmbone Rapier
-1 Wyrmscale Boots
-2 Wyrmscale Coat
-1 Wyrmscale Doublet
-1 Wyrmscale Gauntlets
-1 Wyvernscale Boots
-1 Wyvernscale Gauntlets
-1 Yew Spirit Shield
-1 Zealot Boots
-2 Zealot Bow
 2 Zealot Crown
 2 Zealot Gauntlets
-1 Zealot Gloves
 2 Zealot Greathammer
-1 Zealot Helmet
-2 Zenith Vestments
-1 Zodiac Leather
 1 Small Life Flask <flask>
 b Medium Life Flask <flask>
 1 Large Life Flask <flask>
@@ -13968,7 +13960,6 @@ b Colossal Mana Flask <flask>
 1 Colossal Hybrid Flask <flask>
 1 Sacred Hybrid Flask <flask>
 1 Hallowed Hybrid Flask <flask>
-1 Two-Toned Boots
 1 Censer Relic | Sanctum
 1 Processional Relic | Sanctum
 1 Candlestick Relic | Sanctum
@@ -14730,927 +14721,1191 @@ b Colossal Mana Flask <flask>
 2 Runemastered Familial Talisman {forge}
 2 Runeforged Vicious Talisman {forge}
 2 Runemastered Runic Fork {forge}
-1 Synthesised Paua Amulet
-1 Synthesised Coral Amulet
-1 Synthesised Amber Amulet
-1 Synthesised Jade Amulet
-1 Synthesised Lapis Amulet
-1 Synthesised Gold Amulet
-1 Synthesised Onyx Amulet
-1 Synthesised Turquoise Amulet
-1 Synthesised Agate Amulet
-1 Synthesised Citrine Amulet
-1 Synthesised Ruby Amulet
-1 Synthesised Unset Amulet
+1 Synthesised Paua Amulet | Amulet
+1 Synthesised Coral Amulet | Amulet
+1 Synthesised Amber Amulet | Amulet
+1 Synthesised Jade Amulet | Amulet
+1 Synthesised Lapis Amulet | Amulet
+1 Synthesised Gold Amulet {wealth} | Amulet
+1 Synthesised Onyx Amulet | Amulet
+1 Synthesised Turquoise Amulet | Amulet
+1 Synthesised Agate Amulet | Amulet
+1 Synthesised Citrine Amulet | Amulet
+1 Synthesised Ruby Amulet | Amulet
+1 Synthesised Unset Amulet | Amulet
 1 Synthesised Pearlescent Amulet
-1 Synthesised Blue Pearl Amulet
-1 Synthesised Marble Amulet
-1 Synthesised Seaglass Amulet
-1 Synthesised Astrolabe Amulet
-1 Synthesised Simplex Amulet
-1 Synthesised Focused Amulet
-1 Synthesised Rusted Hatchet
-1 Synthesised Jade Hatchet
-1 Synthesised Boarding Axe
-1 Synthesised Cleaver
-1 Synthesised Broad Axe
-1 Synthesised Arming Axe
-1 Synthesised Decorative Axe
-1 Synthesised Spectral Axe
-1 Synthesised Etched Hatchet
-1 Synthesised Jasper Axe
-1 Synthesised Tomahawk
-1 Synthesised Wrist Chopper
-1 Synthesised War Axe
-1 Synthesised Chest Splitter
-1 Synthesised Ceremonial Axe
-1 Synthesised Wraith Axe
-1 Synthesised Engraved Hatchet
-1 Synthesised Karui Axe
-1 Synthesised Siege Axe
-1 Synthesised Reaver Axe
-1 Synthesised Butcher Axe
-1 Synthesised Vaal Hatchet
-1 Synthesised Royal Axe
-1 Synthesised Infernal Axe
-1 Synthesised Runic Hatchet
+1 Synthesised Blue Pearl Amulet | Amulet
+1 Synthesised Marble Amulet | Amulet
+1 Synthesised Seaglass Amulet | Amulet
+1 Synthesised Astrolabe Amulet | Amulet
+1 Synthesised Simplex Amulet | Amulet
+1 Synthesised Focused Amulet | Amulet
+1 Synthesised Rusted Hatchet | One Hand Axe
+1 Synthesised Jade Hatchet | One Hand Axe
+1 Synthesised Boarding Axe {beast,physical} | One Hand Axe
+1 Synthesised Cleaver {physical} | One Hand Axe
+1 Synthesised Broad Axe {physical} | One Hand Axe
+1 Synthesised Arming Axe {physical} | One Hand Axe
+1 Synthesised Decorative Axe {physical} | One Hand Axe
+1 Synthesised Spectral Axe {physical,undead} | One Hand Axe
+1 Synthesised Etched Hatchet | One Hand Axe
+1 Synthesised Jasper Axe {physical} | One Hand Axe
+1 Synthesised Tomahawk | One Hand Axe
+1 Synthesised Wrist Chopper | One Hand Axe
+1 Synthesised War Axe {physical,war} | One Hand Axe
+1 Synthesised Chest Splitter | One Hand Axe
+1 Synthesised Ceremonial Axe {physical} | One Hand Axe
+1 Synthesised Wraith Axe {physical,undead} | One Hand Axe
+1 Synthesised Engraved Hatchet | One Hand Axe
+1 Synthesised Karui Axe {karui,physical} | One Hand Axe
+1 Synthesised Siege Axe {physical,war} | One Hand Axe
+1 Synthesised Reaver Axe {physical} | One Hand Axe
+1 Synthesised Butcher Axe {blood,physical} | One Hand Axe
+1 Synthesised Vaal Hatchet {vaal} | One Hand Axe
+1 Synthesised Royal Axe {physical,royal} | One Hand Axe
+1 Synthesised Infernal Axe {fire,physical} | One Hand Axe
+1 Synthesised Runic Hatchet | One Hand Axe
 1 Synthesised Maltreatment Axe
-1 Synthesised Disapprobation Axe
-1 Synthesised Psychotic Axe
-1 Synthesised Stone Axe
-1 Synthesised Jade Chopper
-1 Synthesised Woodsplitter
-1 Synthesised Poleaxe
-1 Synthesised Double Axe
-1 Synthesised Gilded Axe
-1 Synthesised Shadow Axe
-1 Synthesised Dagger Axe
-1 Synthesised Jasper Chopper
-1 Synthesised Timber Axe
-1 Synthesised Headsman Axe
-1 Synthesised Labrys
-1 Synthesised Noble Axe
-1 Synthesised Abyssal Axe
-1 Synthesised Talon Axe
-1 Synthesised Karui Chopper
-1 Synthesised Sundering Axe
-1 Synthesised Ezomyte Axe
-1 Synthesised Vaal Axe
-1 Synthesised Despot Axe
-1 Synthesised Void Axe
-1 Synthesised Fleshripper
+1 Synthesised Disapprobation Axe {physical} | One Hand Axe
+1 Synthesised Psychotic Axe {physical} | One Hand Axe
+1 Synthesised Stone Axe {physical} | Two Hand Axe
+1 Synthesised Jade Chopper | Two Hand Axe
+1 Synthesised Woodsplitter {nature} | Two Hand Axe
+1 Synthesised Poleaxe | Two Hand Axe
+1 Synthesised Double Axe {physical} | Two Hand Axe
+1 Synthesised Gilded Axe {physical} | Two Hand Axe
+1 Synthesised Shadow Axe {chaos,physical} | Two Hand Axe
+1 Synthesised Dagger Axe {physical} | Two Hand Axe
+1 Synthesised Jasper Chopper | Two Hand Axe
+1 Synthesised Timber Axe {physical} | Two Hand Axe
+1 Synthesised Headsman Axe {physical} | Two Hand Axe
+1 Synthesised Labrys | Two Hand Axe
+1 Synthesised Noble Axe {physical} | Two Hand Axe
+1 Synthesised Abyssal Axe {physical,undead} | Two Hand Axe
+1 Synthesised Talon Axe {beast,physical} | Two Hand Axe
+1 Synthesised Karui Chopper {karui} | Two Hand Axe
+1 Synthesised Sundering Axe {physical} | Two Hand Axe
+1 Synthesised Ezomyte Axe {ezomyte,physical} | Two Hand Axe
+1 Synthesised Vaal Axe {physical,vaal} | Two Hand Axe
+1 Synthesised Despot Axe {physical} | Two Hand Axe
+1 Synthesised Void Axe {chaos,physical,void} | Two Hand Axe
+1 Synthesised Fleshripper {blood} | Two Hand Axe
 1 Synthesised Prime Cleaver
-1 Synthesised Honed Cleaver
-1 Synthesised Apex Cleaver
-1 Synthesised Rustic Sash
-1 Synthesised Chain Belt
-1 Synthesised Leather Belt
-1 Synthesised Heavy Belt
-1 Synthesised Cloth Belt
-1 Synthesised Studded Belt
-1 Synthesised Micro-Distillery Belt
+1 Synthesised Honed Cleaver {physical} | Two Hand Axe
+1 Synthesised Apex Cleaver {physical} | Two Hand Axe
+1 Synthesised Rustic Sash | Belt
+1 Synthesised Chain Belt | Belt
+1 Synthesised Leather Belt | Belt
+1 Synthesised Heavy Belt | Belt
+1 Synthesised Cloth Belt | Belt
+1 Synthesised Studded Belt | Belt
+1 Synthesised Micro-Distillery Belt | Belt
 1 Synthesised Mechalarm Belt
-1 Synthesised Mechanical Belt
-1 Synthesised Vanguard Belt
-1 Synthesised Crystal Belt
-1 Synthesised Stygian Vise
-1 Synthesised Cord Belt
-1 Synthesised Plate Vest
+1 Synthesised Mechanical Belt | Belt
+1 Synthesised Vanguard Belt {war} | Belt
+1 Synthesised Crystal Belt | Belt
+1 Synthesised Stygian Vise | Belt
+1 Synthesised Cord Belt | Belt
+1 Synthesised Plate Vest | Body Armour
 1 Synthesised Chestplate
-1 Synthesised Copper Plate
-1 Synthesised War Plate
-1 Synthesised Full Plate
-1 Synthesised Arena Plate
-1 Synthesised Lordly Plate
-1 Synthesised Bronze Plate
-1 Synthesised Battle Plate
-1 Synthesised Sun Plate
-1 Synthesised Colosseum Plate
-1 Synthesised Majestic Plate
+1 Synthesised Copper Plate | Body Armour
+1 Synthesised War Plate {war} | Body Armour
+1 Synthesised Full Plate | Body Armour
+1 Synthesised Arena Plate | Body Armour
+1 Synthesised Lordly Plate | Body Armour
+1 Synthesised Bronze Plate | Body Armour
+1 Synthesised Battle Plate {war} | Body Armour
+1 Synthesised Sun Plate {sun} | Body Armour
+1 Synthesised Colosseum Plate | Body Armour
+1 Synthesised Majestic Plate {royal} | Body Armour
 1 Synthesised Golden Plate
-1 Synthesised Crusader Plate
-1 Synthesised Astral Plate
-1 Synthesised Gladiator Plate
-1 Synthesised Glorious Plate
-1 Synthesised Titan Plate
-1 Synthesised Legion Plate
-1 Synthesised Royal Plate
-1 Synthesised Shabby Jerkin
-1 Synthesised Strapped Leather
-1 Synthesised Buckskin Tunic
-1 Synthesised Wild Leather
-1 Synthesised Full Leather
-1 Synthesised Sun Leather
-1 Synthesised Thief's Garb
-1 Synthesised Eelskin Tunic
-1 Synthesised Frontier Leather
-1 Synthesised Glorious Leather
-1 Synthesised Coronal Leather
-1 Synthesised Cutthroat's Garb
-1 Synthesised Sharkskin Tunic
-1 Synthesised Destiny Leather
-1 Synthesised Exquisite Leather
-1 Synthesised Zodiac Leather
-1 Synthesised Assassin's Garb
-1 Synthesised Supreme Leather
-1 Synthesised Astral Leather
-1 Synthesised Syndicate's Garb
-1 Synthesised Simple Robe
-1 Synthesised Silken Vest
-1 Synthesised Scholar's Robe
-1 Synthesised Silken Garb
-1 Synthesised Mage's Vestment
-1 Synthesised Silk Robe
-1 Synthesised Cabalist Regalia
-1 Synthesised Sage's Robe
-1 Synthesised Silken Wrap
-1 Synthesised Conjurer's Vestment
-1 Synthesised Spidersilk Robe
-1 Synthesised Destroyer Regalia
-1 Synthesised Savant's Robe
-1 Synthesised Necromancer Silks
-1 Synthesised Occultist's Vestment
-1 Synthesised Widowsilk Robe
-1 Synthesised Vaal Regalia
-1 Synthesised Arcane Vestment
-1 Synthesised Nightweave Robe
-1 Synthesised Twilight Regalia
-1 Synthesised Scale Vest
-1 Synthesised Light Brigandine
-1 Synthesised Scale Doublet
-1 Synthesised Infantry Brigandine
-1 Synthesised Full Scale Armour
-1 Synthesised Soldier's Brigandine
-1 Synthesised Field Lamellar
-1 Synthesised Wyrmscale Doublet
-1 Synthesised Hussar Brigandine
-1 Synthesised Full Wyrmscale
-1 Synthesised Commander's Brigandine
-1 Synthesised Battle Lamellar
-1 Synthesised Dragonscale Doublet
-1 Synthesised Desert Brigandine
-1 Synthesised Full Dragonscale
-1 Synthesised General's Brigandine
-1 Synthesised Triumphant Lamellar
-1 Synthesised Full Wyvernscale
-1 Synthesised Marshall's Brigandine
-1 Synthesised Conquest Lamellar
-1 Synthesised Chainmail Vest
-1 Synthesised Chainmail Tunic
-1 Synthesised Ringmail Coat
-1 Synthesised Chainmail Doublet
-1 Synthesised Full Ringmail
-1 Synthesised Full Chainmail
-1 Synthesised Holy Chainmail
-1 Synthesised Latticed Ringmail
-1 Synthesised Crusader Chainmail
-1 Synthesised Ornate Ringmail
-1 Synthesised Chain Hauberk
-1 Synthesised Devout Chainmail
-1 Synthesised Loricated Ringmail
-1 Synthesised Conquest Chainmail
-1 Synthesised Elegant Ringmail
-1 Synthesised Saint's Hauberk
-1 Synthesised Saintly Chainmail
-1 Synthesised Grand Ringmail
-1 Synthesised Paladin's Hauberk
-1 Synthesised Sacred Chainmail
-1 Synthesised Padded Vest
-1 Synthesised Oiled Vest
-1 Synthesised Padded Jacket
-1 Synthesised Oiled Coat
-1 Synthesised Scarlet Raiment
-1 Synthesised Waxed Garb
-1 Synthesised Bone Armour
-1 Synthesised Quilted Jacket
-1 Synthesised Sleek Coat
-1 Synthesised Crimson Raiment
-1 Synthesised Lacquered Garb
-1 Synthesised Crypt Armour
-1 Synthesised Sentinel Jacket
-1 Synthesised Varnished Coat
-1 Synthesised Blood Raiment
-1 Synthesised Sadist Garb
-1 Synthesised Carnal Armour
-1 Synthesised Sanguine Raiment
-1 Synthesised Torturer Garb
-1 Synthesised Necrotic Armour
-1 Synthesised Sacrificial Garb
-1 Synthesised Grasping Mail
-1 Synthesised Iron Greaves
-1 Synthesised Steel Greaves
+1 Synthesised Crusader Plate | Body Armour
+1 Synthesised Astral Plate {void} | Body Armour
+1 Synthesised Gladiator Plate | Body Armour
+1 Synthesised Glorious Plate | Body Armour
+1 Synthesised Titan Plate {physical} | Body Armour
+1 Synthesised Legion Plate {minion,war} | Body Armour
+1 Synthesised Royal Plate {royal} | Body Armour
+1 Synthesised Shabby Jerkin | Body Armour
+1 Synthesised Strapped Leather | Body Armour
+1 Synthesised Buckskin Tunic | Body Armour
+1 Synthesised Wild Leather {beast} | Body Armour
+1 Synthesised Full Leather | Body Armour
+1 Synthesised Sun Leather {sun} | Body Armour
+1 Synthesised Thief's Garb | Body Armour
+1 Synthesised Eelskin Tunic | Body Armour
+1 Synthesised Frontier Leather | Body Armour
+1 Synthesised Glorious Leather | Body Armour
+1 Synthesised Coronal Leather | Body Armour
+1 Synthesised Cutthroat's Garb | Body Armour
+1 Synthesised Sharkskin Tunic | Body Armour
+1 Synthesised Destiny Leather {fate} | Body Armour
+1 Synthesised Exquisite Leather | Body Armour
+1 Synthesised Zodiac Leather | Body Armour
+1 Synthesised Assassin's Garb | Body Armour
+1 Synthesised Supreme Leather | Body Armour
+1 Synthesised Astral Leather {void} | Body Armour
+1 Synthesised Syndicate's Garb | Body Armour
+1 Synthesised Simple Robe | Body Armour
+1 Synthesised Silken Vest | Body Armour
+1 Synthesised Scholar's Robe | Body Armour
+1 Synthesised Silken Garb | Body Armour
+1 Synthesised Mage's Vestment | Body Armour
+1 Synthesised Silk Robe | Body Armour
+1 Synthesised Cabalist Regalia {royal} | Body Armour
+1 Synthesised Sage's Robe | Body Armour
+1 Synthesised Silken Wrap | Body Armour
+1 Synthesised Conjurer's Vestment | Body Armour
+1 Synthesised Spidersilk Robe {beast} | Body Armour
+1 Synthesised Destroyer Regalia {royal} | Body Armour
+1 Synthesised Savant's Robe | Body Armour
+1 Synthesised Necromancer Silks {undead} | Body Armour
+1 Synthesised Occultist's Vestment | Body Armour
+1 Synthesised Widowsilk Robe {undead} | Body Armour
+1 Synthesised Vaal Regalia {royal,vaal} | Body Armour
+1 Synthesised Arcane Vestment | Body Armour
+1 Synthesised Nightweave Robe {night} | Body Armour
+1 Synthesised Twilight Regalia {night,royal} | Body Armour
+1 Synthesised Scale Vest | Body Armour
+1 Synthesised Light Brigandine {holy} | Body Armour
+1 Synthesised Scale Doublet | Body Armour
+1 Synthesised Infantry Brigandine | Body Armour
+1 Synthesised Full Scale Armour {physical} | Body Armour
+1 Synthesised Soldier's Brigandine {war} | Body Armour
+1 Synthesised Field Lamellar | Body Armour
+1 Synthesised Wyrmscale Doublet | Body Armour
+1 Synthesised Hussar Brigandine | Body Armour
+1 Synthesised Full Wyrmscale | Body Armour
+1 Synthesised Commander's Brigandine | Body Armour
+1 Synthesised Battle Lamellar {war} | Body Armour
+1 Synthesised Dragonscale Doublet | Body Armour
+1 Synthesised Desert Brigandine {maraketh} | Body Armour
+1 Synthesised Full Dragonscale | Body Armour
+1 Synthesised General's Brigandine | Body Armour
+1 Synthesised Triumphant Lamellar | Body Armour
+1 Synthesised Full Wyvernscale {beast} | Body Armour
+1 Synthesised Marshall's Brigandine | Body Armour
+1 Synthesised Conquest Lamellar {war} | Body Armour
+1 Synthesised Chainmail Vest | Body Armour
+1 Synthesised Chainmail Tunic | Body Armour
+1 Synthesised Ringmail Coat | Body Armour
+1 Synthesised Chainmail Doublet | Body Armour
+1 Synthesised Full Ringmail | Body Armour
+1 Synthesised Full Chainmail | Body Armour
+1 Synthesised Holy Chainmail {holy} | Body Armour
+1 Synthesised Latticed Ringmail | Body Armour
+1 Synthesised Crusader Chainmail | Body Armour
+1 Synthesised Ornate Ringmail | Body Armour
+1 Synthesised Chain Hauberk | Body Armour
+1 Synthesised Devout Chainmail | Body Armour
+1 Synthesised Loricated Ringmail | Body Armour
+1 Synthesised Conquest Chainmail {war} | Body Armour
+1 Synthesised Elegant Ringmail | Body Armour
+1 Synthesised Saint's Hauberk {holy} | Body Armour
+1 Synthesised Saintly Chainmail {holy} | Body Armour
+1 Synthesised Grand Ringmail | Body Armour
+1 Synthesised Paladin's Hauberk | Body Armour
+1 Synthesised Sacred Chainmail {holy} | Body Armour
+1 Synthesised Padded Vest | Body Armour
+1 Synthesised Oiled Vest | Body Armour
+1 Synthesised Padded Jacket | Body Armour
+1 Synthesised Oiled Coat | Body Armour
+1 Synthesised Scarlet Raiment | Body Armour
+1 Synthesised Waxed Garb | Body Armour
+1 Synthesised Bone Armour {physical,undead} | Body Armour
+1 Synthesised Quilted Jacket | Body Armour
+1 Synthesised Sleek Coat | Body Armour
+1 Synthesised Crimson Raiment {blood} | Body Armour
+1 Synthesised Lacquered Garb | Body Armour
+1 Synthesised Crypt Armour {physical,undead} | Body Armour
+1 Synthesised Sentinel Jacket | Body Armour
+1 Synthesised Varnished Coat | Body Armour
+1 Synthesised Blood Raiment {blood} | Body Armour
+1 Synthesised Sadist Garb | Body Armour
+1 Synthesised Carnal Armour {physical} | Body Armour
+1 Synthesised Sanguine Raiment {blood} | Body Armour
+1 Synthesised Torturer Garb | Body Armour
+1 Synthesised Necrotic Armour {physical,undead} | Body Armour
+1 Synthesised Sacrificial Garb {sacrifice} | Body Armour
+1 Synthesised Grasping Mail | Body Armour
+1 Synthesised Iron Greaves {physical} | Boots
+1 Synthesised Steel Greaves {physical} | Boots
 1 Synthesised Plated Greaves
-1 Synthesised Reinforced Greaves
-1 Synthesised Antique Greaves
-1 Synthesised Ancient Greaves
-1 Synthesised Goliath Greaves
-1 Synthesised Vaal Greaves
-1 Synthesised Titan Greaves
-1 Synthesised Precursor Greaves
-1 Synthesised Leviathan Greaves
-1 Synthesised Basemetal Treads
-1 Synthesised Darksteel Treads
-1 Synthesised Brimstone Treads
-1 Synthesised Rawhide Boots
-1 Synthesised Goathide Boots
-1 Synthesised Deerskin Boots
-1 Synthesised Nubuck Boots
-1 Synthesised Eelskin Boots
-1 Synthesised Sharkskin Boots
-1 Synthesised Shagreen Boots
-1 Synthesised Stealth Boots
-1 Synthesised Slink Boots
-1 Synthesised Harpyskin Boots
-1 Synthesised Velour Boots
-1 Synthesised Cloudwhisper Boots
-1 Synthesised Windbreak Boots
-1 Synthesised Stormrider Boots
-1 Synthesised Wool Shoes
-1 Synthesised Velvet Slippers
-1 Synthesised Silk Slippers
-1 Synthesised Scholar Boots
-1 Synthesised Satin Slippers
-1 Synthesised Samite Slippers
-1 Synthesised Conjurer Boots
-1 Synthesised Arcanist Slippers
-1 Synthesised Sorcerer Boots
-1 Synthesised Sage Slippers
-1 Synthesised Warlock Boots
-1 Synthesised Duskwalk Slippers
-1 Synthesised Nightwind Slippers
-1 Synthesised Dreamquest Slippers
-1 Synthesised Leatherscale Boots
-1 Synthesised Ironscale Boots
-1 Synthesised Bronzescale Boots
-1 Synthesised Steelscale Boots
+1 Synthesised Reinforced Greaves | Boots
+1 Synthesised Antique Greaves | Boots
+1 Synthesised Ancient Greaves | Boots
+1 Synthesised Goliath Greaves | Boots
+1 Synthesised Vaal Greaves {vaal} | Boots
+1 Synthesised Titan Greaves {physical} | Boots
+1 Synthesised Precursor Greaves | Boots
+1 Synthesised Leviathan Greaves | Boots
+1 Synthesised Basemetal Treads | Boots
+1 Synthesised Darksteel Treads | Boots
+1 Synthesised Brimstone Treads {fire} | Boots
+1 Synthesised Rawhide Boots | Boots
+1 Synthesised Goathide Boots {beast} | Boots
+1 Synthesised Deerskin Boots | Boots
+1 Synthesised Nubuck Boots | Boots
+1 Synthesised Eelskin Boots | Boots
+1 Synthesised Sharkskin Boots | Boots
+1 Synthesised Shagreen Boots | Boots
+1 Synthesised Stealth Boots | Boots
+1 Synthesised Slink Boots | Boots
+1 Synthesised Harpyskin Boots | Boots
+1 Synthesised Velour Boots | Boots
+1 Synthesised Cloudwhisper Boots | Boots
+1 Synthesised Windbreak Boots | Boots
+1 Synthesised Stormrider Boots {lightning} | Boots
+1 Synthesised Wool Shoes | Boots
+1 Synthesised Velvet Slippers | Boots
+1 Synthesised Silk Slippers | Boots
+1 Synthesised Scholar Boots | Boots
+1 Synthesised Satin Slippers | Boots
+1 Synthesised Samite Slippers | Boots
+1 Synthesised Conjurer Boots | Boots
+1 Synthesised Arcanist Slippers | Boots
+1 Synthesised Sorcerer Boots | Boots
+1 Synthesised Sage Slippers | Boots
+1 Synthesised Warlock Boots | Boots
+1 Synthesised Duskwalk Slippers {night} | Boots
+1 Synthesised Nightwind Slippers {night} | Boots
+1 Synthesised Dreamquest Slippers {madness} | Boots
+1 Synthesised Leatherscale Boots | Boots
+1 Synthesised Ironscale Boots | Boots
+1 Synthesised Bronzescale Boots | Boots
+1 Synthesised Steelscale Boots {physical} | Boots
 1 Synthesised Serpentscale Boots
-1 Synthesised Wyrmscale Boots
-1 Synthesised Hydrascale Boots
-1 Synthesised Dragonscale Boots
-1 Synthesised Chimerascale Boots
-1 Synthesised Wyvernscale Boots
-1 Synthesised Two-Toned Boots
-1 Synthesised Chain Boots
-1 Synthesised Ringmail Boots
-1 Synthesised Mesh Boots
-1 Synthesised Riveted Boots
-1 Synthesised Zealot Boots
-1 Synthesised Soldier Boots
-1 Synthesised Legion Boots
-1 Synthesised Crusader Boots
-1 Synthesised Martyr Boots
-1 Synthesised Paladin Boots
-1 Synthesised Wrapped Boots
-1 Synthesised Strapped Boots
-1 Synthesised Clasped Boots
-1 Synthesised Shackled Boots
-1 Synthesised Trapper Boots
-1 Synthesised Ambush Boots
-1 Synthesised Carnal Boots
-1 Synthesised Assassin's Boots
-1 Synthesised Murder Boots
-1 Synthesised Infiltrator Boots
-1 Synthesised Phantom Boots
-1 Synthesised Fugitive Boots
-1 Synthesised Runic Greaves
-1 Synthesised Runic Sollerets
-1 Synthesised Runic Sabatons
-1 Synthesised Crude Bow
-1 Synthesised Short Bow
-1 Synthesised Long Bow
-1 Synthesised Composite Bow
-1 Synthesised Recurve Bow
-1 Synthesised Bone Bow
-1 Synthesised Royal Bow
-1 Synthesised Death Bow
-1 Synthesised Reflex Bow
-1 Synthesised Grove Bow
-1 Synthesised Decurve Bow
-1 Synthesised Compound Bow
-1 Synthesised Sniper Bow
-1 Synthesised Ivory Bow
-1 Synthesised Highborn Bow
-1 Synthesised Decimation Bow
-1 Synthesised Steelwood Bow
-1 Synthesised Thicket Bow
-1 Synthesised Citadel Bow
-1 Synthesised Ranger Bow
-1 Synthesised Assassin Bow
-1 Synthesised Spine Bow
-1 Synthesised Imperial Bow
-1 Synthesised Harbinger Bow
-1 Synthesised Maraketh Bow
+1 Synthesised Wyrmscale Boots | Boots
+1 Synthesised Hydrascale Boots | Boots
+1 Synthesised Dragonscale Boots | Boots
+1 Synthesised Chimerascale Boots {beast} | Boots
+1 Synthesised Wyvernscale Boots {beast} | Boots
+1 Synthesised Two-Toned Boots | Boots
+1 Synthesised Chain Boots | Boots
+1 Synthesised Ringmail Boots | Boots
+1 Synthesised Mesh Boots | Boots
+1 Synthesised Riveted Boots | Boots
+1 Synthesised Zealot Boots {holy} | Boots
+1 Synthesised Soldier Boots {war} | Boots
+1 Synthesised Legion Boots {minion,war} | Boots
+1 Synthesised Crusader Boots | Boots
+1 Synthesised Martyr Boots {holy,sacrifice} | Boots
+1 Synthesised Paladin Boots | Boots
+1 Synthesised Wrapped Boots | Boots
+1 Synthesised Strapped Boots | Boots
+1 Synthesised Clasped Boots | Boots
+1 Synthesised Shackled Boots | Boots
+1 Synthesised Trapper Boots {hunt} | Boots
+1 Synthesised Ambush Boots | Boots
+1 Synthesised Carnal Boots | Boots
+1 Synthesised Assassin's Boots | Boots
+1 Synthesised Murder Boots | Boots
+1 Synthesised Infiltrator Boots | Boots
+1 Synthesised Phantom Boots {undead} | Boots
+1 Synthesised Fugitive Boots | Boots
+1 Synthesised Runic Greaves | Boots
+1 Synthesised Runic Sollerets | Boots
+1 Synthesised Runic Sabatons | Boots
+1 Synthesised Crude Bow | Bow
+1 Synthesised Short Bow | Bow
+1 Synthesised Long Bow | Bow
+1 Synthesised Composite Bow | Bow
+1 Synthesised Recurve Bow | Bow
+1 Synthesised Bone Bow {undead} | Bow
+1 Synthesised Royal Bow {royal} | Bow
+1 Synthesised Death Bow {undead} | Bow
+1 Synthesised Reflex Bow | Bow
+1 Synthesised Grove Bow {nature} | Bow
+1 Synthesised Decurve Bow | Bow
+1 Synthesised Compound Bow | Bow
+1 Synthesised Sniper Bow | Bow
+1 Synthesised Ivory Bow | Bow
+1 Synthesised Highborn Bow | Bow
+1 Synthesised Decimation Bow | Bow
+1 Synthesised Steelwood Bow {physical} | Bow
+1 Synthesised Thicket Bow | Bow
+1 Synthesised Citadel Bow | Bow
+1 Synthesised Ranger Bow | Bow
+1 Synthesised Assassin Bow | Bow
+1 Synthesised Spine Bow | Bow
+1 Synthesised Imperial Bow | Bow
+1 Synthesised Harbinger Bow | Bow
+1 Synthesised Maraketh Bow {maraketh} | Bow
 1 Synthesised Hedron Bow
-1 Synthesised Foundry Bow
-1 Synthesised Solarine Bow
+1 Synthesised Foundry Bow {forge} | Bow
+1 Synthesised Solarine Bow {sun} | Bow
 1 Synthesised Ethereal Bow
-1 Synthesised Nailed Fist
+1 Synthesised Nailed Fist | Claw
 1 Synthesised Sharktooth Claw
-1 Synthesised Awl
-1 Synthesised Cat's Paw
-1 Synthesised Blinder
-1 Synthesised Timeworn Claw
-1 Synthesised Sparkling Claw
-1 Synthesised Fright Claw
-1 Synthesised Double Claw
-1 Synthesised Thresher Claw
-1 Synthesised Gouger
-1 Synthesised Tiger's Paw
-1 Synthesised Gut Ripper
-1 Synthesised Prehistoric Claw
-1 Synthesised Noble Claw
-1 Synthesised Eagle Claw
-1 Synthesised Twin Claw
-1 Synthesised Great White Claw
-1 Synthesised Throat Stabber
-1 Synthesised Hellion's Paw
-1 Synthesised Eye Gouger
-1 Synthesised Vaal Claw
-1 Synthesised Imperial Claw
-1 Synthesised Terror Claw
-1 Synthesised Gemini Claw
+1 Synthesised Awl | Claw
+1 Synthesised Cat's Paw | Claw
+1 Synthesised Blinder | Claw
+1 Synthesised Timeworn Claw {beast} | Claw
+1 Synthesised Sparkling Claw {beast,lightning} | Claw
+1 Synthesised Fright Claw {beast} | Claw
+1 Synthesised Double Claw {beast} | Claw
+1 Synthesised Thresher Claw {beast} | Claw
+1 Synthesised Gouger | Claw
+1 Synthesised Tiger's Paw | Claw
+1 Synthesised Gut Ripper | Claw
+1 Synthesised Prehistoric Claw {beast} | Claw
+1 Synthesised Noble Claw {beast} | Claw
+1 Synthesised Eagle Claw {beast} | Claw
+1 Synthesised Twin Claw {beast} | Claw
+1 Synthesised Great White Claw {beast} | Claw
+1 Synthesised Throat Stabber | Claw
+1 Synthesised Hellion's Paw {beast} | Claw
+1 Synthesised Eye Gouger | Claw
+1 Synthesised Vaal Claw {beast,vaal} | Claw
+1 Synthesised Imperial Claw {beast} | Claw
+1 Synthesised Terror Claw {beast} | Claw
+1 Synthesised Gemini Claw {beast} | Claw
 1 Synthesised Shadow Fangs
-1 Synthesised Malign Fangs
-1 Synthesised Void Fangs
-1 Synthesised Glass Shank
-1 Synthesised Skinning Knife
-1 Synthesised Stiletto
-1 Synthesised Prong Dagger
-1 Synthesised Flaying Knife
-1 Synthesised Poignard
-1 Synthesised Trisula
-1 Synthesised Gutting Knife
-1 Synthesised Ambusher
-1 Synthesised Sai
+1 Synthesised Malign Fangs {beast,chaos} | Claw
+1 Synthesised Void Fangs {beast,chaos,void} | Claw
+1 Synthesised Glass Shank | Dagger
+1 Synthesised Skinning Knife | Dagger
+1 Synthesised Stiletto | Dagger
+1 Synthesised Prong Dagger | Dagger
+1 Synthesised Flaying Knife | Dagger
+1 Synthesised Poignard | Dagger
+1 Synthesised Trisula | Dagger
+1 Synthesised Gutting Knife | Dagger
+1 Synthesised Ambusher | Dagger
+1 Synthesised Sai | Dagger
 1 Synthesised Hollowpoint Dagger
-1 Synthesised Pressurised Dagger
-1 Synthesised Pneumatic Dagger
+1 Synthesised Pressurised Dagger | Dagger
+1 Synthesised Pneumatic Dagger | Dagger
 1 Synthesised Ethereal Blade
-1 Synthesised Carving Knife
-1 Synthesised Boot Knife
-1 Synthesised Copper Kris
-1 Synthesised Skean
-1 Synthesised Imp Dagger
-1 Synthesised Butcher Knife
-1 Synthesised Boot Blade
-1 Synthesised Golden Kris
-1 Synthesised Royal Skean
-1 Synthesised Fiend Dagger
-1 Synthesised Slaughter Knife
-1 Synthesised Ezomyte Dagger
-1 Synthesised Platinum Kris
-1 Synthesised Imperial Skean
-1 Synthesised Demon Dagger
+1 Synthesised Carving Knife | Rune Dagger
+1 Synthesised Boot Knife | Rune Dagger
+1 Synthesised Copper Kris | Rune Dagger
+1 Synthesised Skean | Rune Dagger
+1 Synthesised Imp Dagger | Rune Dagger
+1 Synthesised Butcher Knife {blood} | Rune Dagger
+1 Synthesised Boot Blade {physical} | Rune Dagger
+1 Synthesised Golden Kris {wealth} | Rune Dagger
+1 Synthesised Royal Skean {royal} | Rune Dagger
+1 Synthesised Fiend Dagger | Rune Dagger
+1 Synthesised Slaughter Knife | Rune Dagger
+1 Synthesised Ezomyte Dagger {ezomyte} | Rune Dagger
+1 Synthesised Platinum Kris | Rune Dagger
+1 Synthesised Imperial Skean | Rune Dagger
+1 Synthesised Demon Dagger | Rune Dagger
 1 Synthesised Flickerflame Blade
-1 Synthesised Flashfire Blade
-1 Synthesised Infernal Blade
-1 Synthesised Iron Gauntlets
-1 Synthesised Plated Gauntlets
-1 Synthesised Bronze Gauntlets
-1 Synthesised Steel Gauntlets
-1 Synthesised Antique Gauntlets
+1 Synthesised Flashfire Blade {physical} | Rune Dagger
+1 Synthesised Infernal Blade {fire,physical} | Rune Dagger
+1 Synthesised Iron Gauntlets {physical} | Gloves
+1 Synthesised Plated Gauntlets | Gloves
+1 Synthesised Bronze Gauntlets | Gloves
+1 Synthesised Steel Gauntlets {physical} | Gloves
+1 Synthesised Antique Gauntlets | Gloves
 1 Synthesised Ancient Gauntlets
-1 Synthesised Goliath Gauntlets
-1 Synthesised Vaal Gauntlets
-1 Synthesised Titan Gauntlets
-1 Synthesised Precursor Gauntlets
-1 Synthesised Leviathan Gauntlets
-1 Synthesised Preserving Gauntlets
-1 Synthesised Guarding Gauntlets
-1 Synthesised Thwarting Gauntlets
-1 Synthesised Spiked Gloves
-1 Synthesised Rawhide Gloves
-1 Synthesised Goathide Gloves
-1 Synthesised Deerskin Gloves
-1 Synthesised Nubuck Gloves
-1 Synthesised Eelskin Gloves
-1 Synthesised Sharkskin Gloves
-1 Synthesised Shagreen Gloves
-1 Synthesised Stealth Gloves
-1 Synthesised Slink Gloves
-1 Synthesised Harpyskin Gloves
-1 Synthesised Velour Gloves
-1 Synthesised Tinker Gloves
-1 Synthesised Apprentice Gloves
-1 Synthesised Trapsetter Gloves
-1 Synthesised Gripped Gloves
-1 Synthesised Wool Gloves
-1 Synthesised Velvet Gloves
-1 Synthesised Silk Gloves
-1 Synthesised Embroidered Gloves
-1 Synthesised Satin Gloves
-1 Synthesised Samite Gloves
-1 Synthesised Conjurer Gloves
-1 Synthesised Arcanist Gloves
-1 Synthesised Sorcerer Gloves
-1 Synthesised Sage Gloves
-1 Synthesised Warlock Gloves
-1 Synthesised Leyline Gloves
-1 Synthesised Aetherwind Gloves
-1 Synthesised Nexus Gloves
-1 Synthesised Fingerless Silk Gloves
-1 Synthesised Fishscale Gauntlets
-1 Synthesised Ironscale Gauntlets
-1 Synthesised Bronzescale Gauntlets
-1 Synthesised Steelscale Gauntlets
-1 Synthesised Serpentscale Gauntlets
-1 Synthesised Wyrmscale Gauntlets
-1 Synthesised Hydrascale Gauntlets
-1 Synthesised Dragonscale Gauntlets
-1 Synthesised Chimerascale Gauntlets
-1 Synthesised Wyvernscale Gauntlets
-1 Synthesised Chain Gloves
-1 Synthesised Ringmail Gloves
-1 Synthesised Mesh Gloves
-1 Synthesised Riveted Gloves
-1 Synthesised Zealot Gloves
-1 Synthesised Soldier Gloves
-1 Synthesised Legion Gloves
-1 Synthesised Crusader Gloves
-1 Synthesised Martyr Gloves
-1 Synthesised Paladin Gloves
-1 Synthesised Apothecary's Gloves
-1 Synthesised Wrapped Mitts
-1 Synthesised Strapped Mitts
-1 Synthesised Clasped Mitts
-1 Synthesised Trapper Mitts
-1 Synthesised Ambush Mitts
-1 Synthesised Carnal Mitts
-1 Synthesised Assassin's Mitts
-1 Synthesised Murder Mitts
-1 Synthesised Infiltrator Mitts
-1 Synthesised Phantom Mitts
-1 Synthesised Runic Gloves
-1 Synthesised Runic Gages
-1 Synthesised Runic Gauntlets
-1 Synthesised Iron Hat
-1 Synthesised Cone Helmet
-1 Synthesised Barbute Helmet
-1 Synthesised Close Helmet
-1 Synthesised Gladiator Helmet
-1 Synthesised Reaver Helmet
-1 Synthesised Siege Helmet
-1 Synthesised Samnite Helmet
-1 Synthesised Ezomyte Burgonet
-1 Synthesised Royal Burgonet
-1 Synthesised Eternal Burgonet
-1 Synthesised General's Helmet
-1 Synthesised Conqueror's Helmet
-1 Synthesised Giantslayer Helmet
-1 Synthesised Leather Cap
-1 Synthesised Tricorne
-1 Synthesised Leather Hood
-1 Synthesised Wolf Pelt
-1 Synthesised Hunter Hood
-1 Synthesised Noble Tricorne
-1 Synthesised Ursine Pelt
-1 Synthesised Silken Hood
-1 Synthesised Sinner Tricorne
-1 Synthesised Lion Pelt
-1 Synthesised Dire Pelt
-1 Synthesised Grizzly Pelt
-1 Synthesised Majestic Pelt
-1 Synthesised Vine Circlet
-1 Synthesised Iron Circlet
-1 Synthesised Torture Cage
-1 Synthesised Tribal Circlet
-1 Synthesised Bone Circlet
-1 Synthesised Lunaris Circlet
-1 Synthesised Steel Circlet
-1 Synthesised Necromancer Circlet
-1 Synthesised Solaris Circlet
-1 Synthesised Mind Cage
-1 Synthesised Hubris Circlet
-1 Synthesised Moonlit Circlet
-1 Synthesised Sunfire Circlet
-1 Synthesised Lich's Circlet
-1 Synthesised Battered Helm
-1 Synthesised Sallet
-1 Synthesised Visored Sallet
-1 Synthesised Gilded Sallet
-1 Synthesised Secutor Helm
-1 Synthesised Fencer Helm
-1 Synthesised Lacquered Helmet
-1 Synthesised Fluted Bascinet
-1 Synthesised Pig-Faced Bascinet
-1 Synthesised Nightmare Bascinet
-1 Synthesised Knight Helm
-1 Synthesised Conquest Helmet
-1 Synthesised Haunted Bascinet
-1 Synthesised Sorrow Mask
-1 Synthesised Atonement Mask
-1 Synthesised Penitent Mask
-1 Synthesised Rusted Coif
-1 Synthesised Soldier Helmet
-1 Synthesised Great Helmet
-1 Synthesised Crusader Helmet
-1 Synthesised Aventail Helmet
-1 Synthesised Zealot Helmet
-1 Synthesised Great Crown
-1 Synthesised Magistrate Crown
-1 Synthesised Prophet Crown
-1 Synthesised Praetor Crown
-1 Synthesised Faithful Helmet
-1 Synthesised Paladin Crown
-1 Synthesised Divine Crown
-1 Synthesised Imp Crown
-1 Synthesised Demon Crown
-1 Synthesised Archdemon Crown
-1 Synthesised Bone Helmet
-1 Synthesised Scare Mask
-1 Synthesised Plague Mask
-1 Synthesised Iron Mask
-1 Synthesised Festival Mask
-1 Synthesised Golden Mask
-1 Synthesised Raven Mask
+1 Synthesised Goliath Gauntlets | Gloves
+1 Synthesised Vaal Gauntlets {vaal} | Gloves
+1 Synthesised Titan Gauntlets {physical} | Gloves
+1 Synthesised Precursor Gauntlets | Gloves
+1 Synthesised Leviathan Gauntlets | Gloves
+1 Synthesised Preserving Gauntlets | Gloves
+1 Synthesised Guarding Gauntlets | Gloves
+1 Synthesised Thwarting Gauntlets | Gloves
+1 Synthesised Spiked Gloves | Gloves
+1 Synthesised Rawhide Gloves | Gloves
+1 Synthesised Goathide Gloves {beast} | Gloves
+1 Synthesised Deerskin Gloves | Gloves
+1 Synthesised Nubuck Gloves | Gloves
+1 Synthesised Eelskin Gloves | Gloves
+1 Synthesised Sharkskin Gloves | Gloves
+1 Synthesised Shagreen Gloves | Gloves
+1 Synthesised Stealth Gloves | Gloves
+1 Synthesised Slink Gloves | Gloves
+1 Synthesised Harpyskin Gloves | Gloves
+1 Synthesised Velour Gloves | Gloves
+1 Synthesised Tinker Gloves | Gloves
+1 Synthesised Apprentice Gloves | Gloves
+1 Synthesised Trapsetter Gloves {hunt} | Gloves
+1 Synthesised Gripped Gloves | Gloves
+1 Synthesised Wool Gloves | Gloves
+1 Synthesised Velvet Gloves | Gloves
+1 Synthesised Silk Gloves | Gloves
+1 Synthesised Embroidered Gloves | Gloves
+1 Synthesised Satin Gloves | Gloves
+1 Synthesised Samite Gloves | Gloves
+1 Synthesised Conjurer Gloves | Gloves
+1 Synthesised Arcanist Gloves | Gloves
+1 Synthesised Sorcerer Gloves | Gloves
+1 Synthesised Sage Gloves | Gloves
+1 Synthesised Warlock Gloves | Gloves
+1 Synthesised Leyline Gloves | Gloves
+1 Synthesised Aetherwind Gloves | Gloves
+1 Synthesised Nexus Gloves | Gloves
+1 Synthesised Fingerless Silk Gloves | Gloves
+1 Synthesised Fishscale Gauntlets | Gloves
+1 Synthesised Ironscale Gauntlets | Gloves
+1 Synthesised Bronzescale Gauntlets | Gloves
+1 Synthesised Steelscale Gauntlets {physical} | Gloves
+1 Synthesised Serpentscale Gauntlets {beast} | Gloves
+1 Synthesised Wyrmscale Gauntlets | Gloves
+1 Synthesised Hydrascale Gauntlets | Gloves
+1 Synthesised Dragonscale Gauntlets | Gloves
+1 Synthesised Chimerascale Gauntlets {beast} | Gloves
+1 Synthesised Wyvernscale Gauntlets {beast} | Gloves
+1 Synthesised Chain Gloves | Gloves
+1 Synthesised Ringmail Gloves | Gloves
+1 Synthesised Mesh Gloves | Gloves
+1 Synthesised Riveted Gloves | Gloves
+1 Synthesised Zealot Gloves {holy} | Gloves
+1 Synthesised Soldier Gloves {war} | Gloves
+1 Synthesised Legion Gloves {minion,war} | Gloves
+1 Synthesised Crusader Gloves | Gloves
+1 Synthesised Martyr Gloves {holy,sacrifice} | Gloves
+1 Synthesised Paladin Gloves | Gloves
+1 Synthesised Apothecary's Gloves {ascension} | Gloves
+1 Synthesised Wrapped Mitts | Gloves
+1 Synthesised Strapped Mitts | Gloves
+1 Synthesised Clasped Mitts | Gloves
+1 Synthesised Trapper Mitts {hunt} | Gloves
+1 Synthesised Ambush Mitts | Gloves
+1 Synthesised Carnal Mitts | Gloves
+1 Synthesised Assassin's Mitts | Gloves
+1 Synthesised Murder Mitts | Gloves
+1 Synthesised Infiltrator Mitts | Gloves
+1 Synthesised Phantom Mitts {undead} | Gloves
+1 Synthesised Runic Gloves | Gloves
+1 Synthesised Runic Gages | Gloves
+1 Synthesised Runic Gauntlets | Gloves
+1 Synthesised Iron Hat {physical} | Helmet
+1 Synthesised Cone Helmet | Helmet
+1 Synthesised Barbute Helmet | Helmet
+1 Synthesised Close Helmet | Helmet
+1 Synthesised Gladiator Helmet | Helmet
+1 Synthesised Reaver Helmet | Helmet
+1 Synthesised Siege Helmet {war} | Helmet
+1 Synthesised Samnite Helmet | Helmet
+1 Synthesised Ezomyte Burgonet {ezomyte} | Helmet
+1 Synthesised Royal Burgonet {royal} | Helmet
+1 Synthesised Eternal Burgonet {eternal} | Helmet
+1 Synthesised General's Helmet | Helmet
+1 Synthesised Conqueror's Helmet {void} | Helmet
+1 Synthesised Giantslayer Helmet | Helmet
+1 Synthesised Leather Cap | Helmet
+1 Synthesised Tricorne | Helmet
+1 Synthesised Leather Hood | Helmet
+1 Synthesised Wolf Pelt {beast} | Helmet
+1 Synthesised Hunter Hood {hunt} | Helmet
+1 Synthesised Noble Tricorne | Helmet
+1 Synthesised Ursine Pelt {beast} | Helmet
+1 Synthesised Silken Hood | Helmet
+1 Synthesised Sinner Tricorne | Helmet
+1 Synthesised Lion Pelt {beast} | Helmet
+1 Synthesised Dire Pelt {beast} | Helmet
+1 Synthesised Grizzly Pelt {beast} | Helmet
+1 Synthesised Majestic Pelt {beast,royal} | Helmet
+1 Synthesised Vine Circlet {nature} | Helmet
+1 Synthesised Iron Circlet {physical} | Helmet
+1 Synthesised Torture Cage | Helmet
+1 Synthesised Tribal Circlet | Helmet
+1 Synthesised Bone Circlet {undead} | Helmet
+1 Synthesised Lunaris Circlet {night} | Helmet
+1 Synthesised Steel Circlet {physical} | Helmet
+1 Synthesised Necromancer Circlet {undead} | Helmet
+1 Synthesised Solaris Circlet {sun} | Helmet
+1 Synthesised Mind Cage | Helmet
+1 Synthesised Hubris Circlet | Helmet
+1 Synthesised Moonlit Circlet {night} | Helmet
+1 Synthesised Sunfire Circlet | Helmet
+1 Synthesised Lich's Circlet {undead} | Helmet
+1 Synthesised Battered Helm | Helmet
+1 Synthesised Sallet | Helmet
+1 Synthesised Visored Sallet | Helmet
+1 Synthesised Gilded Sallet | Helmet
+1 Synthesised Secutor Helm | Helmet
+1 Synthesised Fencer Helm | Helmet
+1 Synthesised Lacquered Helmet | Helmet
+1 Synthesised Fluted Bascinet | Helmet
+1 Synthesised Pig-Faced Bascinet | Helmet
+1 Synthesised Nightmare Bascinet {madness,night} | Helmet
+1 Synthesised Knight Helm | Helmet
+1 Synthesised Conquest Helmet {war} | Helmet
+1 Synthesised Haunted Bascinet {undead} | Helmet
+1 Synthesised Sorrow Mask | Helmet
+1 Synthesised Atonement Mask | Helmet
+1 Synthesised Penitent Mask | Helmet
+1 Synthesised Rusted Coif | Helmet
+1 Synthesised Soldier Helmet {war} | Helmet
+1 Synthesised Great Helmet | Helmet
+1 Synthesised Crusader Helmet | Helmet
+1 Synthesised Aventail Helmet | Helmet
+1 Synthesised Zealot Helmet {holy} | Helmet
+1 Synthesised Great Crown {royal} | Helmet
+1 Synthesised Magistrate Crown {royal} | Helmet
+1 Synthesised Prophet Crown {royal} | Helmet
+1 Synthesised Praetor Crown {royal} | Helmet
+1 Synthesised Faithful Helmet {holy} | Helmet
+1 Synthesised Paladin Crown {royal} | Helmet
+1 Synthesised Divine Crown {holy,royal} | Helmet
+1 Synthesised Imp Crown {royal} | Helmet
+1 Synthesised Demon Crown {royal} | Helmet
+1 Synthesised Archdemon Crown {royal} | Helmet
+1 Synthesised Bone Helmet {undead} | Helmet
+1 Synthesised Scare Mask | Helmet
+1 Synthesised Plague Mask {poison} | Helmet
+1 Synthesised Iron Mask {physical} | Helmet
+1 Synthesised Festival Mask | Helmet
+1 Synthesised Golden Mask {wealth} | Helmet
+1 Synthesised Raven Mask {beast,madness} | Helmet
 1 Synthesised Callous Mask
-1 Synthesised Regicide Mask
-1 Synthesised Harlequin Mask
-1 Synthesised Vaal Mask
-1 Synthesised Deicide Mask
-1 Synthesised Jester Mask
-1 Synthesised Ancient Mask
-1 Synthesised Torturer's Mask
-1 Synthesised Gale Crown
-1 Synthesised Winter Crown
-1 Synthesised Blizzard Crown
-1 Synthesised Runic Helm
-1 Synthesised Runic Crest
-1 Synthesised Runic Crown
-1 Synthesised Crimson Jewel
-1 Synthesised Viridian Jewel
-1 Synthesised Cobalt Jewel
-1 Synthesised Driftwood Club
-1 Synthesised Tribal Club
-1 Synthesised Spiked Club
-1 Synthesised Stone Hammer
-1 Synthesised War Hammer
-1 Synthesised Bladed Mace
-1 Synthesised Ceremonial Mace
-1 Synthesised Dream Mace
-1 Synthesised Wyrm Mace
-1 Synthesised Petrified Club
-1 Synthesised Barbed Club
-1 Synthesised Rock Breaker
-1 Synthesised Battle Hammer
-1 Synthesised Flanged Mace
-1 Synthesised Ornate Mace
-1 Synthesised Phantom Mace
-1 Synthesised Dragon Mace
-1 Synthesised Ancestral Club
-1 Synthesised Tenderizer
-1 Synthesised Gavel
-1 Synthesised Legion Hammer
-1 Synthesised Pernach
-1 Synthesised Auric Mace
-1 Synthesised Nightmare Mace
-1 Synthesised Behemoth Mace
+1 Synthesised Regicide Mask | Helmet
+1 Synthesised Harlequin Mask | Helmet
+1 Synthesised Vaal Mask {vaal} | Helmet
+1 Synthesised Deicide Mask | Helmet
+1 Synthesised Jester Mask | Helmet
+1 Synthesised Ancient Mask | Helmet
+1 Synthesised Torturer's Mask | Helmet
+1 Synthesised Gale Crown {royal} | Helmet
+1 Synthesised Winter Crown {cold,royal} | Helmet
+1 Synthesised Blizzard Crown {cold,royal} | Helmet
+1 Synthesised Runic Helm | Helmet
+1 Synthesised Runic Crest | Helmet
+1 Synthesised Runic Crown {royal} | Helmet
+1 Synthesised Crimson Jewel {blood} | Jewel
+1 Synthesised Viridian Jewel {azmeri} | Jewel
+1 Synthesised Cobalt Jewel | Jewel
+1 Synthesised Driftwood Club {exile} | One Hand Mace
+1 Synthesised Tribal Club | One Hand Mace
+1 Synthesised Spiked Club | One Hand Mace
+1 Synthesised Stone Hammer {forge,physical} | One Hand Mace
+1 Synthesised War Hammer {forge,physical,war} | One Hand Mace
+1 Synthesised Bladed Mace {physical} | One Hand Mace
+1 Synthesised Ceremonial Mace | One Hand Mace
+1 Synthesised Dream Mace {madness} | One Hand Mace
+1 Synthesised Wyrm Mace | One Hand Mace
+1 Synthesised Petrified Club | One Hand Mace
+1 Synthesised Barbed Club | One Hand Mace
+1 Synthesised Rock Breaker | One Hand Mace
+1 Synthesised Battle Hammer {forge,physical,war} | One Hand Mace
+1 Synthesised Flanged Mace | One Hand Mace
+1 Synthesised Ornate Mace | One Hand Mace
+1 Synthesised Phantom Mace {undead} | One Hand Mace
+1 Synthesised Dragon Mace | One Hand Mace
+1 Synthesised Ancestral Club {spirit} | One Hand Mace
+1 Synthesised Tenderizer | One Hand Mace
+1 Synthesised Gavel | One Hand Mace
+1 Synthesised Legion Hammer {forge,minion,physical,war} | One Hand Mace
+1 Synthesised Pernach | One Hand Mace
+1 Synthesised Auric Mace | One Hand Mace
+1 Synthesised Nightmare Mace {madness,night} | One Hand Mace
+1 Synthesised Behemoth Mace | One Hand Mace
 1 Synthesised Flare Mace
-1 Synthesised Crack Mace
-1 Synthesised Boom Mace
-1 Synthesised Driftwood Sceptre
-1 Synthesised Darkwood Sceptre
-1 Synthesised Bronze Sceptre
-1 Synthesised Quartz Sceptre
-1 Synthesised Iron Sceptre
+1 Synthesised Crack Mace | One Hand Mace
+1 Synthesised Boom Mace | One Hand Mace
+1 Synthesised Driftwood Sceptre {exile} | Sceptre
+1 Synthesised Darkwood Sceptre | Sceptre
+1 Synthesised Bronze Sceptre | Sceptre
+1 Synthesised Quartz Sceptre | Sceptre
+1 Synthesised Iron Sceptre {physical} | Sceptre
 1 Synthesised Ochre Sceptre
-1 Synthesised Ritual Sceptre
-1 Synthesised Shadow Sceptre
-1 Synthesised Horned Sceptre
-1 Synthesised Grinning Fetish
-1 Synthesised Sekhem
-1 Synthesised Crystal Sceptre
-1 Synthesised Lead Sceptre
-1 Synthesised Blood Sceptre
-1 Synthesised Royal Sceptre
-1 Synthesised Abyssal Sceptre
-1 Synthesised Stag Sceptre
-1 Synthesised Karui Sceptre
-1 Synthesised Tyrant's Sekhem
-1 Synthesised Opal Sceptre
-1 Synthesised Platinum Sceptre
-1 Synthesised Vaal Sceptre
-1 Synthesised Carnal Sceptre
-1 Synthesised Void Sceptre
-1 Synthesised Sambar Sceptre
-1 Synthesised Oscillating Sceptre
-1 Synthesised Stabilising Sceptre
-1 Synthesised Alternating Sceptre
-1 Synthesised Driftwood Maul
-1 Synthesised Tribal Maul
-1 Synthesised Mallet
-1 Synthesised Sledgehammer
-1 Synthesised Jagged Maul
-1 Synthesised Brass Maul
-1 Synthesised Fright Maul
+1 Synthesised Ritual Sceptre {sacrifice} | Sceptre
+1 Synthesised Shadow Sceptre {chaos} | Sceptre
+1 Synthesised Horned Sceptre | Sceptre
+1 Synthesised Grinning Fetish | Sceptre
+1 Synthesised Sekhem {maraketh} | Sceptre
+1 Synthesised Crystal Sceptre | Sceptre
+1 Synthesised Lead Sceptre | Sceptre
+1 Synthesised Blood Sceptre {blood} | Sceptre
+1 Synthesised Royal Sceptre {royal} | Sceptre
+1 Synthesised Abyssal Sceptre {undead} | Sceptre
+1 Synthesised Stag Sceptre {beast} | Sceptre
+1 Synthesised Karui Sceptre {karui} | Sceptre
+1 Synthesised Tyrant's Sekhem {maraketh} | Sceptre
+1 Synthesised Opal Sceptre | Sceptre
+1 Synthesised Platinum Sceptre | Sceptre
+1 Synthesised Vaal Sceptre {vaal} | Sceptre
+1 Synthesised Carnal Sceptre | Sceptre
+1 Synthesised Void Sceptre {chaos,void} | Sceptre
+1 Synthesised Sambar Sceptre | Sceptre
+1 Synthesised Oscillating Sceptre | Sceptre
+1 Synthesised Stabilising Sceptre | Sceptre
+1 Synthesised Alternating Sceptre | Sceptre
+1 Synthesised Driftwood Maul {exile,physical} | Two Hand Mace
+1 Synthesised Tribal Maul {physical} | Two Hand Mace
+1 Synthesised Mallet | Two Hand Mace
+1 Synthesised Sledgehammer | Two Hand Mace
+1 Synthesised Jagged Maul {physical} | Two Hand Mace
+1 Synthesised Brass Maul {physical} | Two Hand Mace
+1 Synthesised Fright Maul {physical} | Two Hand Mace
 1 Synthesised Morning Star
-1 Synthesised Totemic Maul
-1 Synthesised Great Mallet
-1 Synthesised Steelhead
-1 Synthesised Spiny Maul
-1 Synthesised Plated Maul
-1 Synthesised Dread Maul
-1 Synthesised Solar Maul
-1 Synthesised Karui Maul
-1 Synthesised Colossus Mallet
-1 Synthesised Piledriver
-1 Synthesised Meatgrinder
-1 Synthesised Imperial Maul
-1 Synthesised Terror Maul
-1 Synthesised Coronal Maul
+1 Synthesised Totemic Maul {physical,spirit} | Two Hand Mace
+1 Synthesised Great Mallet | Two Hand Mace
+1 Synthesised Steelhead {physical} | Two Hand Mace
+1 Synthesised Spiny Maul {physical} | Two Hand Mace
+1 Synthesised Plated Maul {physical} | Two Hand Mace
+1 Synthesised Dread Maul {physical} | Two Hand Mace
+1 Synthesised Solar Maul {physical,sun} | Two Hand Mace
+1 Synthesised Karui Maul {karui,physical} | Two Hand Mace
+1 Synthesised Colossus Mallet | Two Hand Mace
+1 Synthesised Piledriver | Two Hand Mace
+1 Synthesised Meatgrinder | Two Hand Mace
+1 Synthesised Imperial Maul {physical} | Two Hand Mace
+1 Synthesised Terror Maul {physical} | Two Hand Mace
+1 Synthesised Coronal Maul {physical} | Two Hand Mace
 1 Synthesised Blunt Force Condenser
-1 Synthesised Crushing Force Magnifier
-1 Synthesised Impact Force Propagator
-1 Synthesised Ornate Quiver
-1 Synthesised Serrated Arrow Quiver
-1 Synthesised Fire Arrow Quiver
-1 Synthesised Sharktooth Arrow Quiver
-1 Synthesised Feathered Arrow Quiver
-1 Synthesised Penetrating Arrow Quiver
-1 Synthesised Blunt Arrow Quiver
-1 Synthesised Two-Point Arrow Quiver
-1 Synthesised Spike-Point Arrow Quiver
-1 Synthesised Blazing Arrow Quiver
-1 Synthesised Broadhead Arrow Quiver
-1 Synthesised Vile Arrow Quiver
-1 Synthesised Heavy Arrow Quiver
-1 Synthesised Primal Arrow Quiver
-1 Synthesised Artillery Quiver
-1 Synthesised Iron Ring
-1 Synthesised Coral Ring
-1 Synthesised Paua Ring
-1 Synthesised Gold Ring
-1 Synthesised Topaz Ring
-1 Synthesised Sapphire Ring
-1 Synthesised Ruby Ring
-1 Synthesised Prismatic Ring
-1 Synthesised Moonstone Ring
-1 Synthesised Amethyst Ring
-1 Synthesised Diamond Ring
-1 Synthesised Two-Stone Ring
-1 Synthesised Unset Ring
-1 Synthesised Bone Ring
-1 Synthesised Steel Ring
-1 Synthesised Opal Ring
-1 Synthesised Vermillion Ring
-1 Synthesised Cerulean Ring
-1 Synthesised Iolite Ring
-1 Synthesised Cogwork Ring
-1 Synthesised Geodesic Ring
-1 Synthesised Composite Ring
-1 Synthesised Manifold Ring
-1 Synthesised Ratcheting Ring
-1 Synthesised Helical Ring
-1 Synthesised Dusk Ring
-1 Synthesised Penumbra Ring
-1 Synthesised Gloam Ring
-1 Synthesised Tenebrous Ring
-1 Synthesised Shadowed Ring
-1 Synthesised Nameless Ring
-1 Synthesised Cryonic Ring
-1 Synthesised Enthalpic Ring
-1 Synthesised Synaptic Ring
-1 Synthesised Organic Ring
-1 Synthesised Fugitive Ring
-1 Synthesised Formless Ring
-1 Synthesised Ring
+1 Synthesised Crushing Force Magnifier {physical} | Two Hand Mace
+1 Synthesised Impact Force Propagator | Two Hand Mace
+1 Synthesised Ornate Quiver | Quiver
+1 Synthesised Serrated Arrow Quiver | Quiver
+1 Synthesised Fire Arrow Quiver {fire} | Quiver
+1 Synthesised Sharktooth Arrow Quiver | Quiver
+1 Synthesised Feathered Arrow Quiver | Quiver
+1 Synthesised Penetrating Arrow Quiver | Quiver
+1 Synthesised Blunt Arrow Quiver | Quiver
+1 Synthesised Two-Point Arrow Quiver | Quiver
+1 Synthesised Spike-Point Arrow Quiver | Quiver
+1 Synthesised Blazing Arrow Quiver {fire} | Quiver
+1 Synthesised Broadhead Arrow Quiver | Quiver
+1 Synthesised Vile Arrow Quiver {chaos} | Quiver
+1 Synthesised Heavy Arrow Quiver | Quiver
+1 Synthesised Primal Arrow Quiver {beast} | Quiver
+1 Synthesised Artillery Quiver | Quiver
+1 Synthesised Iron Ring {physical} | Ring
+1 Synthesised Coral Ring | Ring
+1 Synthesised Paua Ring | Ring
+1 Synthesised Gold Ring {wealth} | Ring
+1 Synthesised Topaz Ring | Ring
+1 Synthesised Sapphire Ring | Ring
+1 Synthesised Ruby Ring | Ring
+1 Synthesised Prismatic Ring | Ring
+1 Synthesised Moonstone Ring {night} | Ring
+1 Synthesised Amethyst Ring | Ring
+1 Synthesised Diamond Ring | Ring
+1 Synthesised Two-Stone Ring {physical} | Ring
+1 Synthesised Unset Ring | Ring
+1 Synthesised Bone Ring {undead} | Ring
+1 Synthesised Steel Ring {physical} | Ring
+1 Synthesised Opal Ring | Ring
+1 Synthesised Vermillion Ring | Ring
+1 Synthesised Cerulean Ring | Ring
+1 Synthesised Iolite Ring | Ring
+1 Synthesised Cogwork Ring | Ring
+1 Synthesised Geodesic Ring | Ring
+1 Synthesised Composite Ring | Ring
+1 Synthesised Manifold Ring | Ring
+1 Synthesised Ratcheting Ring | Ring
+1 Synthesised Helical Ring | Ring
+1 Synthesised Dusk Ring {night} | Ring
+1 Synthesised Penumbra Ring | Ring
+1 Synthesised Gloam Ring | Ring
+1 Synthesised Tenebrous Ring | Ring
+1 Synthesised Shadowed Ring {chaos} | Ring
+1 Synthesised Nameless Ring {void} | Ring
+1 Synthesised Cryonic Ring | Ring
+1 Synthesised Enthalpic Ring | Ring
+1 Synthesised Synaptic Ring | Ring
+1 Synthesised Organic Ring | Ring
+1 Synthesised Fugitive Ring | Ring
+1 Synthesised Formless Ring | Ring
+1 Synthesised Ring | Ring
 1 Synthesised Breach Ring
-1 Synthesised Splintered Tower Shield
-1 Synthesised Corroded Tower Shield
-1 Synthesised Rawhide Tower Shield
-1 Synthesised Cedar Tower Shield
-1 Synthesised Copper Tower Shield
-1 Synthesised Reinforced Tower Shield
-1 Synthesised Painted Tower Shield
-1 Synthesised Buckskin Tower Shield
-1 Synthesised Mahogany Tower Shield
-1 Synthesised Bronze Tower Shield
-1 Synthesised Girded Tower Shield
-1 Synthesised Crested Tower Shield
-1 Synthesised Shagreen Tower Shield
-1 Synthesised Ebony Tower Shield
-1 Synthesised Ezomyte Tower Shield
-1 Synthesised Colossal Tower Shield
-1 Synthesised Pinnacle Tower Shield
+1 Synthesised Splintered Tower Shield | Shield, Tower Shield
+1 Synthesised Corroded Tower Shield | Shield
+1 Synthesised Rawhide Tower Shield | Shield
+1 Synthesised Cedar Tower Shield | Shield
+1 Synthesised Copper Tower Shield | Shield
+1 Synthesised Reinforced Tower Shield | Shield
+1 Synthesised Painted Tower Shield | Shield, Tower Shield
+1 Synthesised Buckskin Tower Shield | Shield
+1 Synthesised Mahogany Tower Shield | Shield
+1 Synthesised Bronze Tower Shield | Shield
+1 Synthesised Girded Tower Shield | Shield
+1 Synthesised Crested Tower Shield | Shield
+1 Synthesised Shagreen Tower Shield | Shield
+1 Synthesised Ebony Tower Shield | Shield
+1 Synthesised Ezomyte Tower Shield {ezomyte} | Shield
+1 Synthesised Colossal Tower Shield | Shield
+1 Synthesised Pinnacle Tower Shield | Shield
 1 Synthesised Exothermic Tower Shield
-1 Synthesised Magmatic Tower Shield
-1 Synthesised Heat-attuned Tower Shield
-1 Synthesised Goathide Buckler
-1 Synthesised Pine Buckler
+1 Synthesised Magmatic Tower Shield {fire} | Shield
+1 Synthesised Heat-attuned Tower Shield {fire} | Shield
+1 Synthesised Goathide Buckler {beast} | Shield
+1 Synthesised Pine Buckler | Shield
 1 Synthesised Painted Buckler
-1 Synthesised Hammered Buckler
-1 Synthesised War Buckler
-1 Synthesised Gilded Buckler
+1 Synthesised Hammered Buckler {physical} | Shield
+1 Synthesised War Buckler {war} | Shield
+1 Synthesised Gilded Buckler | Shield
 1 Synthesised Oak Buckler
-1 Synthesised Enameled Buckler
-1 Synthesised Corrugated Buckler
-1 Synthesised Battle Buckler
-1 Synthesised Golden Buckler
-1 Synthesised Ironwood Buckler
-1 Synthesised Lacquered Buckler
-1 Synthesised Vaal Buckler
-1 Synthesised Crusader Buckler
-1 Synthesised Imperial Buckler
+1 Synthesised Enameled Buckler | Shield
+1 Synthesised Corrugated Buckler | Shield
+1 Synthesised Battle Buckler {war} | Shield
+1 Synthesised Golden Buckler {wealth} | Shield
+1 Synthesised Ironwood Buckler | Shield
+1 Synthesised Lacquered Buckler | Shield
+1 Synthesised Vaal Buckler {vaal} | Shield
+1 Synthesised Crusader Buckler | Shield
+1 Synthesised Imperial Buckler | Shield
 1 Synthesised Endothermic Buckler
-1 Synthesised Polar Buckler
-1 Synthesised Cold-attuned Buckler
-1 Synthesised Twig Spirit Shield
-1 Synthesised Yew Spirit Shield
-1 Synthesised Bone Spirit Shield
-1 Synthesised Tarnished Spirit Shield
-1 Synthesised Jingling Spirit Shield
-1 Synthesised Brass Spirit Shield
-1 Synthesised Walnut Spirit Shield
-1 Synthesised Ivory Spirit Shield
-1 Synthesised Ancient Spirit Shield
-1 Synthesised Chiming Spirit Shield
-1 Synthesised Thorium Spirit Shield
-1 Synthesised Lacewood Spirit Shield
-1 Synthesised Fossilised Spirit Shield
-1 Synthesised Vaal Spirit Shield
-1 Synthesised Harmonic Spirit Shield
-1 Synthesised Titanium Spirit Shield
+1 Synthesised Polar Buckler {cold} | Shield
+1 Synthesised Cold-attuned Buckler {cold} | Shield
+1 Synthesised Twig Spirit Shield {spirit} | Shield
+1 Synthesised Yew Spirit Shield {spirit} | Shield
+1 Synthesised Bone Spirit Shield {spirit,undead} | Shield
+1 Synthesised Tarnished Spirit Shield {spirit} | Shield
+1 Synthesised Jingling Spirit Shield {spirit} | Shield
+1 Synthesised Brass Spirit Shield {spirit} | Shield
+1 Synthesised Walnut Spirit Shield {spirit} | Shield
+1 Synthesised Ivory Spirit Shield {spirit} | Shield
+1 Synthesised Ancient Spirit Shield {spirit} | Shield
+1 Synthesised Chiming Spirit Shield {spirit} | Shield
+1 Synthesised Thorium Spirit Shield {spirit} | Shield
+1 Synthesised Lacewood Spirit Shield {spirit} | Shield
+1 Synthesised Fossilised Spirit Shield {spirit} | Shield
+1 Synthesised Vaal Spirit Shield {spirit,vaal} | Shield
+1 Synthesised Harmonic Spirit Shield {spirit} | Shield
+1 Synthesised Titanium Spirit Shield {physical,spirit} | Shield
 1 Synthesised Exhausting Spirit Shield
-1 Synthesised Subsuming Spirit Shield
-1 Synthesised Transfer-attuned Spirit Shield
-1 Synthesised Rotted Round Shield
-1 Synthesised Fir Round Shield
-1 Synthesised Studded Round Shield
-1 Synthesised Scarlet Round Shield
-1 Synthesised Splendid Round Shield
-1 Synthesised Maple Round Shield
-1 Synthesised Spiked Round Shield
-1 Synthesised Crimson Round Shield
-1 Synthesised Baroque Round Shield
-1 Synthesised Teak Round Shield
-1 Synthesised Spiny Round Shield
-1 Synthesised Cardinal Round Shield
-1 Synthesised Elegant Round Shield
-1 Synthesised Plank Kite Shield
-1 Synthesised Linden Kite Shield
-1 Synthesised Reinforced Kite Shield
-1 Synthesised Layered Kite Shield
-1 Synthesised Ceremonial Kite Shield
-1 Synthesised Etched Kite Shield
-1 Synthesised Steel Kite Shield
-1 Synthesised Laminated Kite Shield
-1 Synthesised Angelic Kite Shield
-1 Synthesised Branded Kite Shield
-1 Synthesised Champion Kite Shield
-1 Synthesised Mosaic Kite Shield
-1 Synthesised Archon Kite Shield
-1 Synthesised Spiked Bundle
-1 Synthesised Driftwood Spiked Shield
-1 Synthesised Alloyed Spiked Shield
-1 Synthesised Burnished Spiked Shield
-1 Synthesised Ornate Spiked Shield
-1 Synthesised Redwood Spiked Shield
-1 Synthesised Compound Spiked Shield
-1 Synthesised Polished Spiked Shield
-1 Synthesised Sovereign Spiked Shield
-1 Synthesised Alder Spiked Shield
-1 Synthesised Ezomyte Spiked Shield
-1 Synthesised Mirrored Spiked Shield
-1 Synthesised Supreme Spiked Shield
-1 Synthesised Gnarled Branch
-1 Synthesised Primitive Staff
-1 Synthesised Long Staff
-1 Synthesised Royal Staff
-1 Synthesised Crescent Staff
-1 Synthesised Woodful Staff
-1 Synthesised Quarterstaff
-1 Synthesised Highborn Staff
-1 Synthesised Moon Staff
-1 Synthesised Primordial Staff
-1 Synthesised Lathi
-1 Synthesised Imperial Staff
-1 Synthesised Eclipse Staff
+1 Synthesised Subsuming Spirit Shield {spirit} | Shield
+1 Synthesised Transfer-attuned Spirit Shield {spirit} | Shield
+1 Synthesised Rotted Round Shield | Shield
+1 Synthesised Fir Round Shield | Shield
+1 Synthesised Studded Round Shield | Shield
+1 Synthesised Scarlet Round Shield | Shield
+1 Synthesised Splendid Round Shield | Shield
+1 Synthesised Maple Round Shield | Shield
+1 Synthesised Spiked Round Shield | Shield
+1 Synthesised Crimson Round Shield {blood} | Shield
+1 Synthesised Baroque Round Shield | Shield
+1 Synthesised Teak Round Shield | Shield
+1 Synthesised Spiny Round Shield | Shield
+1 Synthesised Cardinal Round Shield | Shield
+1 Synthesised Elegant Round Shield | Shield
+1 Synthesised Plank Kite Shield | Shield
+1 Synthesised Linden Kite Shield | Shield
+1 Synthesised Reinforced Kite Shield | Shield
+1 Synthesised Layered Kite Shield | Shield
+1 Synthesised Ceremonial Kite Shield | Shield
+1 Synthesised Etched Kite Shield | Shield
+1 Synthesised Steel Kite Shield {physical} | Shield
+1 Synthesised Laminated Kite Shield | Shield
+1 Synthesised Angelic Kite Shield {holy} | Shield
+1 Synthesised Branded Kite Shield | Shield
+1 Synthesised Champion Kite Shield {war} | Shield
+1 Synthesised Mosaic Kite Shield | Shield
+1 Synthesised Archon Kite Shield | Shield
+1 Synthesised Spiked Bundle | Shield
+1 Synthesised Driftwood Spiked Shield {exile} | Shield
+1 Synthesised Alloyed Spiked Shield | Shield
+1 Synthesised Burnished Spiked Shield {fire} | Shield
+1 Synthesised Ornate Spiked Shield | Shield
+1 Synthesised Redwood Spiked Shield | Shield
+1 Synthesised Compound Spiked Shield | Shield
+1 Synthesised Polished Spiked Shield | Shield
+1 Synthesised Sovereign Spiked Shield {royal} | Shield
+1 Synthesised Alder Spiked Shield | Shield
+1 Synthesised Ezomyte Spiked Shield {ezomyte} | Shield
+1 Synthesised Mirrored Spiked Shield | Shield
+1 Synthesised Supreme Spiked Shield | Shield
+1 Synthesised Gnarled Branch | Staff
+1 Synthesised Primitive Staff | Staff
+1 Synthesised Long Staff | Staff
+1 Synthesised Royal Staff {royal} | Staff
+1 Synthesised Crescent Staff | Staff
+1 Synthesised Woodful Staff {nature} | Staff
+1 Synthesised Quarterstaff | Staff
+1 Synthesised Highborn Staff | Staff
+1 Synthesised Moon Staff {night} | Staff
+1 Synthesised Primordial Staff | Staff
+1 Synthesised Lathi | Staff
+1 Synthesised Imperial Staff | Staff
+1 Synthesised Eclipse Staff {night} | Staff
 1 Synthesised Transformer Staff
-1 Synthesised Reciprocation Staff
-1 Synthesised Battery Staff
-1 Synthesised Iron Staff
-1 Synthesised Coiled Staff
-1 Synthesised Vile Staff
-1 Synthesised Military Staff
-1 Synthesised Serpentine Staff
-1 Synthesised Foul Staff
-1 Synthesised Ezomyte Staff
-1 Synthesised Maelstrom Staff
-1 Synthesised Judgement Staff
+1 Synthesised Reciprocation Staff | Staff
+1 Synthesised Battery Staff | Staff
+1 Synthesised Iron Staff {physical} | Warstaff
+1 Synthesised Coiled Staff | Warstaff
+1 Synthesised Vile Staff {chaos} | Warstaff
+1 Synthesised Military Staff | Warstaff
+1 Synthesised Serpentine Staff {beast} | Warstaff
+1 Synthesised Foul Staff | Warstaff
+1 Synthesised Ezomyte Staff {ezomyte} | Warstaff
+1 Synthesised Maelstrom Staff | Warstaff
+1 Synthesised Judgement Staff | Warstaff
 1 Synthesised Capacity Rod
-1 Synthesised Potentiality Rod
-1 Synthesised Eventuality Rod
-1 Synthesised Rusted Sword
-1 Synthesised Copper Sword
-1 Synthesised Sabre
-1 Synthesised Broad Sword
-1 Synthesised War Sword
-1 Synthesised Ancient Sword
-1 Synthesised Elegant Sword
-1 Synthesised Dusk Blade
-1 Synthesised Hook Sword
-1 Synthesised Variscite Blade
-1 Synthesised Cutlass
-1 Synthesised Baselard
-1 Synthesised Battle Sword
-1 Synthesised Elder Sword
-1 Synthesised Graceful Sword
-1 Synthesised Twilight Blade
-1 Synthesised Grappler
-1 Synthesised Gemstone Sword
-1 Synthesised Corsair Sword
-1 Synthesised Gladius
-1 Synthesised Legion Sword
-1 Synthesised Vaal Blade
-1 Synthesised Eternal Sword
-1 Synthesised Midnight Blade
-1 Synthesised Tiger Hook
+1 Synthesised Potentiality Rod | Warstaff
+1 Synthesised Eventuality Rod | Warstaff
+1 Synthesised Rusted Sword {physical} | One Hand Sword
+1 Synthesised Copper Sword {physical} | One Hand Sword
+1 Synthesised Sabre | One Hand Sword
+1 Synthesised Broad Sword {physical} | One Hand Sword
+1 Synthesised War Sword {physical,war} | One Hand Sword
+1 Synthesised Ancient Sword {physical} | One Hand Sword
+1 Synthesised Elegant Sword {physical} | One Hand Sword
+1 Synthesised Dusk Blade {night,physical} | One Hand Sword
+1 Synthesised Hook Sword {physical} | One Hand Sword
+1 Synthesised Variscite Blade {physical} | One Hand Sword
+1 Synthesised Cutlass | One Hand Sword
+1 Synthesised Baselard | One Hand Sword
+1 Synthesised Battle Sword {physical,war} | One Hand Sword
+1 Synthesised Elder Sword {physical,void} | One Hand Sword
+1 Synthesised Graceful Sword {physical} | One Hand Sword
+1 Synthesised Twilight Blade {night,physical} | One Hand Sword
+1 Synthesised Grappler | One Hand Sword
+1 Synthesised Gemstone Sword {physical} | One Hand Sword
+1 Synthesised Corsair Sword {physical,pirate} | One Hand Sword
+1 Synthesised Gladius | One Hand Sword
+1 Synthesised Legion Sword {minion,physical,war} | One Hand Sword
+1 Synthesised Vaal Blade {physical,vaal} | One Hand Sword
+1 Synthesised Eternal Sword {eternal,physical} | One Hand Sword
+1 Synthesised Midnight Blade {night,physical} | One Hand Sword
+1 Synthesised Tiger Hook | One Hand Sword
 1 Synthesised Fickle Spiritblade
-1 Synthesised Capricious Spiritblade
-1 Synthesised Anarchic Spiritblade
+1 Synthesised Capricious Spiritblade {spirit} | One Hand Sword
+1 Synthesised Anarchic Spiritblade {spirit} | One Hand Sword
 1 Synthesised Ghostflame Blade
 1 Synthesised Random One Hand Sword
-1 Synthesised Rusted Spike
-1 Synthesised Whalebone Rapier
-1 Synthesised Battered Foil
-1 Synthesised Basket Rapier
-1 Synthesised Jagged Foil
-1 Synthesised Antique Rapier
-1 Synthesised Elegant Foil
-1 Synthesised Thorn Rapier
-1 Synthesised Smallsword
-1 Synthesised Wyrmbone Rapier
-1 Synthesised Burnished Foil
-1 Synthesised Estoc
-1 Synthesised Serrated Foil
-1 Synthesised Primeval Rapier
-1 Synthesised Fancy Foil
-1 Synthesised Apex Rapier
-1 Synthesised Courtesan Sword
-1 Synthesised Dragonbone Rapier
-1 Synthesised Tempered Foil
-1 Synthesised Pecoraro
-1 Synthesised Spiraled Foil
-1 Synthesised Vaal Rapier
-1 Synthesised Jewelled Foil
-1 Synthesised Harpy Rapier
-1 Synthesised Dragoon Sword
-1 Synthesised Corroded Blade
-1 Synthesised Longsword
-1 Synthesised Bastard Sword
-1 Synthesised Two-Handed Sword
-1 Synthesised Etched Greatsword
-1 Synthesised Ornate Sword
-1 Synthesised Spectral Sword
-1 Synthesised Curved Blade
-1 Synthesised Butcher Sword
-1 Synthesised Footman Sword
-1 Synthesised Highland Blade
-1 Synthesised Engraved Greatsword
-1 Synthesised Tiger Sword
-1 Synthesised Wraith Sword
-1 Synthesised Lithe Blade
-1 Synthesised Headman's Sword
-1 Synthesised Reaver Sword
-1 Synthesised Ezomyte Blade
-1 Synthesised Vaal Greatsword
-1 Synthesised Lion Sword
-1 Synthesised Infernal Sword
-1 Synthesised Exquisite Blade
+1 Synthesised Rusted Spike | Thrusting One Hand Sword
+1 Synthesised Whalebone Rapier | Thrusting One Hand Sword
+1 Synthesised Battered Foil | Thrusting One Hand Sword
+1 Synthesised Basket Rapier | Thrusting One Hand Sword
+1 Synthesised Jagged Foil | Thrusting One Hand Sword
+1 Synthesised Antique Rapier | Thrusting One Hand Sword
+1 Synthesised Elegant Foil | Thrusting One Hand Sword
+1 Synthesised Thorn Rapier {nature} | Thrusting One Hand Sword
+1 Synthesised Smallsword | Thrusting One Hand Sword
+1 Synthesised Wyrmbone Rapier | Thrusting One Hand Sword
+1 Synthesised Burnished Foil {fire} | Thrusting One Hand Sword
+1 Synthesised Estoc | Thrusting One Hand Sword
+1 Synthesised Serrated Foil | Thrusting One Hand Sword
+1 Synthesised Primeval Rapier | Thrusting One Hand Sword
+1 Synthesised Fancy Foil | Thrusting One Hand Sword
+1 Synthesised Apex Rapier | Thrusting One Hand Sword
+1 Synthesised Courtesan Sword {physical,royal} | Thrusting One Hand Sword
+1 Synthesised Dragonbone Rapier | Thrusting One Hand Sword
+1 Synthesised Tempered Foil {forge} | Thrusting One Hand Sword
+1 Synthesised Pecoraro | Thrusting One Hand Sword
+1 Synthesised Spiraled Foil | Thrusting One Hand Sword
+1 Synthesised Vaal Rapier {vaal} | Thrusting One Hand Sword
+1 Synthesised Jewelled Foil | Thrusting One Hand Sword
+1 Synthesised Harpy Rapier | Thrusting One Hand Sword
+1 Synthesised Dragoon Sword {physical} | Thrusting One Hand Sword
+1 Synthesised Corroded Blade {physical} | Two Hand Sword
+1 Synthesised Longsword | Two Hand Sword
+1 Synthesised Bastard Sword {physical} | Two Hand Sword
+1 Synthesised Two-Handed Sword {physical} | Two Hand Sword
+1 Synthesised Etched Greatsword | Two Hand Sword
+1 Synthesised Ornate Sword {physical} | Two Hand Sword
+1 Synthesised Spectral Sword {physical,undead} | Two Hand Sword
+1 Synthesised Curved Blade {physical} | Two Hand Sword
+1 Synthesised Butcher Sword {blood,physical} | Two Hand Sword
+1 Synthesised Footman Sword {physical} | Two Hand Sword
+1 Synthesised Highland Blade {physical} | Two Hand Sword
+1 Synthesised Engraved Greatsword | Two Hand Sword
+1 Synthesised Tiger Sword {physical} | Two Hand Sword
+1 Synthesised Wraith Sword {physical,undead} | Two Hand Sword
+1 Synthesised Lithe Blade {physical} | Two Hand Sword
+1 Synthesised Headman's Sword {physical} | Two Hand Sword
+1 Synthesised Reaver Sword {physical} | Two Hand Sword
+1 Synthesised Ezomyte Blade {ezomyte,physical} | Two Hand Sword
+1 Synthesised Vaal Greatsword {vaal} | Two Hand Sword
+1 Synthesised Lion Sword {physical} | Two Hand Sword
+1 Synthesised Infernal Sword {fire,physical} | Two Hand Sword
+1 Synthesised Exquisite Blade {physical} | Two Hand Sword
 1 Synthesised Rebuking Blade
-1 Synthesised Blasting Blade
-1 Synthesised Banishing Blade
+1 Synthesised Blasting Blade {physical} | Two Hand Sword
+1 Synthesised Banishing Blade {exile,physical} | Two Hand Sword
 1 Synthesised Random Two Hand Sword
-1 Synthesised Driftwood Wand
-1 Synthesised Goat's Horn
-1 Synthesised Carved Wand
-1 Synthesised Quartz Wand
-1 Synthesised Spiraled Wand
-1 Synthesised Sage Wand
-1 Synthesised Pagan Wand
-1 Synthesised Faun's Horn
-1 Synthesised Engraved Wand
-1 Synthesised Crystal Wand
-1 Synthesised Coiled Wand
-1 Synthesised Omen Wand
-1 Synthesised Heathen Wand
-1 Synthesised Demon's Horn
-1 Synthesised Imbued Wand
-1 Synthesised Opal Wand
-1 Synthesised Tornado Wand
-1 Synthesised Prophecy Wand
-1 Synthesised Profane Wand
+1 Synthesised Driftwood Wand {exile} | Wand
+1 Synthesised Goat's Horn {beast} | Wand
+1 Synthesised Carved Wand | Wand
+1 Synthesised Quartz Wand | Wand
+1 Synthesised Spiraled Wand | Wand
+1 Synthesised Sage Wand | Wand
+1 Synthesised Pagan Wand | Wand
+1 Synthesised Faun's Horn | Wand
+1 Synthesised Engraved Wand | Wand
+1 Synthesised Crystal Wand | Wand
+1 Synthesised Coiled Wand | Wand
+1 Synthesised Omen Wand {fate} | Wand
+1 Synthesised Heathen Wand {fire} | Wand
+1 Synthesised Demon's Horn | Wand
+1 Synthesised Imbued Wand | Wand
+1 Synthesised Opal Wand | Wand
+1 Synthesised Tornado Wand | Wand
+1 Synthesised Prophecy Wand {fate} | Wand
+1 Synthesised Profane Wand {chaos} | Wand
 1 Synthesised Assembler Wand
-1 Synthesised Congregator Wand
-1 Synthesised Accumulator Wand
-1 Synthesised Somatic Wand
-1 Synthesised Blasting Wand
-1 Synthesised Kinetic Wand
-1 Synthesised Convoking Wand
-1 Synthesised Calling Wand
-1 Synthesised Convening Wand
+1 Synthesised Congregator Wand | Wand
+1 Synthesised Accumulator Wand | Wand
+1 Synthesised Somatic Wand | Wand
+1 Synthesised Blasting Wand | Wand
+1 Synthesised Kinetic Wand | Wand
+1 Synthesised Convoking Wand | Wand
+1 Synthesised Calling Wand | Wand
+1 Synthesised Convening Wand | Wand
 
 # socket
+2 Adept Rune
+2 Aldur's Legacy
+2 Amanamu's Gaze
+2 Ancient Rune of Animosity
+2 Ancient Rune of Blades {physical}
+2 Ancient Rune of Control
+2 Ancient Rune of Decay {chaos}
+2 Ancient Rune of Detonation
+2 Ancient Rune of Discovery
+2 Ancient Rune of Dueling
+2 Ancient Rune of Extraction
+2 Ancient Rune of Mechanism
+2 Ancient Rune of Prowess
+2 Ancient Rune of Retaliation
+2 Ancient Rune of Shattering {physical}
+2 Ancient Rune of Splinters
+2 Ancient Rune of the Horde {minion}
+2 Ancient Rune of the Titan {physical}
+2 Ancient Rune of Witchcraft
+2 Astrid's Creativity
+2 Atmohua's Soul Core of Retreat {undead}
+2 Atziri's Soul Core of Alacrity {undead,vaal}
+2 Atziri's Soul Core of Devotion {undead,vaal}
+2 Atziri's Soul Core of Inoculation {undead,vaal}
+2 Atziri's Soul Core of Vitality {blood,undead,vaal}
+2 Bat Idol {beast}
+2 Bear Idol {beast}
+2 Betrayal of Aldur
+2 Boar Idol {beast}
+2 Body Rune
+2 Breath of Aldur
+2 Cadigan's Epiphany
+2 Carved Cunning
+2 Carved Majesty {royal}
+2 Carved Mischief
+2 Carved Tenacity
+2 Cat Idol
+2 Charging Rune
+2 Cholotl's Soul Core of War {undead,war}
+2 Citaqualotl's Soul Core of Foulness {undead}
+2 Citaqualotl's Thesis
+2 Countess Seske's Rune of Archery
+2 Courtesan Mannan's Rune of Cruelty {blood,royal}
+2 Craiceann's Rune of Recovery {azmeri}
+2 Craiceann's Rune of Warding {azmeri}
+2 Desert Rune {maraketh}
+2 Emergent Instinct
+2 Emergent Possibility
+2 Emergent Protection
+2 Emergent Vigour
+2 Estazunti's Soul Core of Convalescence {undead}
+2 Farrul's Rune of Grace {azmeri}
+2 Farrul's Rune of the Chase {azmeri}
+2 Farrul's Rune of the Hunt {azmeri,hunt}
+2 Fenumus' Rune of Agony {azmeri}
+2 Fenumus' Rune of Draining {azmeri}
+2 Fenumus' Rune of Spinning {azmeri}
+2 Fox Idol
+2 Glacial Rune {cold}
+2 Guatelitzi's Soul Core of Endurance {undead}
+2 Guatelitzi's Thesis
+2 Hawk Idol
+2 Hayoxi's Soul Core of Heatproofing {fire,undead}
+2 Hedgewitch Assandra's Rune of Wisdom
+2 Idol of Alira
+2 Idol of Eeshta
+2 Idol of Egrin
+2 Idol of Eramir
+2 Idol of Greust
+2 Idol of Grold
+2 Idol of Kraityn
+2 Idol of Maxarius
+2 Idol of Oak {nature}
+2 Idol of Ralakesh
+2 Idol of Silk
+2 Idol of Sirrius
+2 Idol of the Martyr {holy,sacrifice}
+2 Idol of the Pharisee
+2 Idol of the Sycophant
+2 Idol of Thruldana
+2 Idol of Yeena
+2 Inspiration Rune
+2 Ire of Aldur
+2 Iron Rune {physical}
+2 Jiquani's Soul Core of Abundance {undead}
+2 Jiquani's Soul Core of Automation {undead}
+2 Jiquani's Soul Core of Malediction {undead}
+2 Jiquani's Soul Core of Munitions {undead}
+2 Jiquani's Soul Core of Quaking {undead}
+2 Jiquani's Soul Core of Radiance {holy,undead}
+2 Jiquani's Soul Core of Rallying {undead}
+2 Jiquani's Soul Core of Rippling {undead}
+2 Jiquani's Soul Core of Severing {undead}
+2 Jiquani's Soul Core of Snares {hunt,undead}
+2 Jiquani's Soul Core of Squalls {undead}
+2 Jiquani's Soul Core of Targeting {undead}
+2 Jiquani's Soul Core of Thundering {lightning,undead}
+2 Jiquani's Thesis
+2 Katla's Gloom {night}
+2 Kolr's Hunt {hunt}
+2 Kurgal's Gaze
+2 Lady Hestra's Rune of Winter {cold,royal}
+2 Legacy of Adonia's Ego
+2 Legacy of Aegis Aurora {holy}
+2 Legacy of Alkem Eira
+2 Legacy of Amor Mandragora
+2 Legacy of Ashrend
+2 Legacy of Blackbraid
+2 Legacy of Bluetongue
+2 Legacy of Brain Rattler
+2 Legacy of Bramblejack {nature}
+2 Legacy of Briarpatch {nature}
+2 Legacy of Briskwrap
+2 Legacy of Bristleboar
+2 Legacy of Brynhand's Mark
+2 Legacy of Bushwhack
+2 Legacy of Candlemaker {fire}
+2 Legacy of Chernobog's Pillar
+2 Legacy of Crown of Thorns {nature,royal}
+2 Legacy of Cursecarver
+2 Legacy of Deathblow {undead}
+2 Legacy of Deidbell
+2 Legacy of Dionadair
+2 Legacy of Duality
+2 Legacy of Dunkelhalt
+2 Legacy of Dusk Vigil {night}
+2 Legacy of Edyrn's Tusks
+2 Legacy of Elevore
+2 Legacy of Erian's Cobble
+2 Legacy of Ervig's Cane
+2 Legacy of Eyes of the Runefather
+2 Legacy of Ezomyte Peak {ezomyte}
+2 Legacy of Facebreaker
+2 Legacy of Foxshade
+2 Legacy of Gatecrasher
+2 Legacy of Greentusk
+2 Legacy of Greymake
+2 Legacy of Hoghunt
+2 Legacy of Horns of Brynden
+2 Legacy of Hrimnor's Hymn
+2 Legacy of Ironbound
+2 Legacy of Keeper of the Arc {lightning}
+2 Legacy of Legionstride {minion,war}
+2 Legacy of Lifesprig
+2 Legacy of Mjolner
+2 Legacy of Northpaw
+2 Legacy of Oaksworn
+2 Legacy of Obern's Bastion
+2 Legacy of Olrovasara
+2 Legacy of Quill Rain
+2 Legacy of Redbeak
+2 Legacy of Rondel de Ezo
+2 Legacy of Runeseeker's Call
+2 Legacy of Serle's Grit
+2 Legacy of Seske's Spoon
+2 Legacy of Shiversting {cold}
+2 Legacy of Spiteful Floret
+2 Legacy of Starkonja's Head {void}
+2 Legacy of Svalinn
+2 Legacy of The Blood Thorn {blood,nature}
+2 Legacy of The Fallen Formation
+2 Legacy of The Knight-errant
+2 Legacy of The Sentry
+2 Legacy of The Smiling Knight
+2 Legacy of The Unleashed
+2 Legacy of The Vile Knight {chaos}
+2 Legacy of Trampletoe
+2 Legacy of Trenchtimbre
+2 Legacy of Twisted Empyrean
+2 Legacy of Tyranny's Grip
+2 Legacy of Wanderlust {exile}
+2 Legacy of Wings of Caelyn
+2 Legacy of Winter's Bite {cold}
+2 Legacy of Wulfsbane
+2 Masterwork Rune
+2 Medved's Tending {kalguur}
+2 Mind Rune
+2 Opiloti's Soul Core of Assault {undead}
+2 Owl Idol {beast}
+2 Ox Idol
+2 Panther Idol {beast}
+2 Passion of Aldur
+2 Primate Idol
+2 Quipolatl's Soul Core of Flow {undead}
+2 Quipolatl's Thesis
+2 Rabbit Idol
+2 Rebirth Rune
+2 Resolve Rune
+2 Robust Rune
+2 Rune of Accumulation
+2 Rune of Confrontation
+2 Rune of Consistency
+2 Rune of Culmination
+2 Rune of Foundations
+2 Rune of Liberation
+2 Rune of Reach
+2 Rune of Renown
+2 Rune of the Blossom
+2 Rune of the Hunt {hunt}
+2 Rune of the Prism
+2 Rune of Vital Flame {blood,fire}
+2 Rune of Vitality {blood}
+2 Saqawal's Rune of Erosion {azmeri}
+2 Saqawal's Rune of Memory {azmeri,void}
+2 Saqawal's Rune of the Sky {azmeri}
+2 Serle's Triumph
+2 Snake Idol {beast}
+2 Soul Core of Atmohua {undead}
+2 Soul Core of Azcapa {undead,vaal}
+2 Soul Core of Cholotl {undead}
+2 Soul Core of Citaqualotl {undead}
+2 Soul Core of Jiquani {undead}
+2 Soul Core of Opiloti {undead}
+2 Soul Core of Puhuarte {undead}
+2 Soul Core of Quipolatl {undead}
+2 Soul Core of Tacati {undead}
+2 Soul Core of Ticaba {undead}
+2 Soul Core of Topotante {undead}
+2 Soul Core of Tzamoto {undead}
+2 Soul Core of Vizoma {undead}
+2 Soul Core of Xopec {undead}
+2 Soul Core of Zalatl {undead}
+2 Soul Core of Zantipi {undead}
+2 Stag Idol {beast}
+2 Stoat Idol
+2 Stone Rune {physical}
+2 Storm Rune {lightning}
+2 Tacati's Soul Core of Affliction {undead}
+2 Tecrod's Gaze
+2 Thane Girt's Rune of Wildness {beast}
+2 Thane Grannell's Rune of Mastery
+2 Thane Leld's Rune of Spring {nature}
+2 Thane Myrk's Rune of Summer
+2 The Greatwolf's Rune of Claws {beast}
+2 The Greatwolf's Rune of Willpower
+2 Thrud's Might
+2 Topotante's Soul Core of Dampening {undead}
+2 Tzamoto's Soul Core of Ferocity {undead}
+2 Uhtred's Sidereus {kalguur}
+2 Ulaman's Gaze
+2 Uromoti's Soul Core of Attenuation {undead}
+2 Vorana's Carnage {blood,kalguur}
+2 Ward Rune
+2 Warding Rune of Annihilation
+2 Warding Rune of Armature
+2 Warding Rune of Bodyguards
+2 Warding Rune of Courage
+2 Warding Rune of Desperation
+2 Warding Rune of Disintegration
+2 Warding Rune of Equinox
+2 Warding Rune of Glancing
+2 Warding Rune of Heart {blood}
+2 Warding Rune of Hollowing
+2 Warding Rune of Nourishment
+2 Warding Rune of Obsession
+2 Warding Rune of Protection
+2 Warding Rune of Reinforcement
+2 Warding Rune of Salvaging
+2 Warding Rune of Stability
+2 Warding Rune of Symbiosis
+2 Wolf Idol {beast}
+2 Xipocado's Soul Core of Dominion {undead}
+2 Xopec's Soul Core of Power {undead}
+2 Zalatl's Soul Core of Insulation {undead}
 1 Ancestral Tattoo of Bloodlines
 1 Honoured Tattoo of the Barbarian
 1 Honoured Tattoo of the Berserker
@@ -15775,274 +16030,10 @@ b Colossal Mana Flask <flask>
 1 Tattoo of the Valako Shieldbearer
 1 Tattoo of the Valako Stormrider
 1 Tattoo of the Valako Warrior
-2 Adept Rune
-2 Aldur's Legacy
-2 Amanamu's Gaze
-2 Ancient Rune of Animosity
-2 Ancient Rune of Blades
-2 Ancient Rune of Control
-2 Ancient Rune of Decay
-2 Ancient Rune of Detonation
-2 Ancient Rune of Discovery
-2 Ancient Rune of Dueling
-2 Ancient Rune of Extraction
-2 Ancient Rune of Mechanism
-2 Ancient Rune of Prowess
-2 Ancient Rune of Retaliation
-2 Ancient Rune of Shattering
-2 Ancient Rune of Splinters
-2 Ancient Rune of Witchcraft
-2 Ancient Rune of the Horde
-2 Ancient Rune of the Titan
-2 Astrid's Creativity
-2 Atmohua's Soul Core of Retreat
-2 Atziri's Soul Core of Alacrity
-2 Atziri's Soul Core of Devotion
-2 Atziri's Soul Core of Inoculation
-2 Atziri's Soul Core of Vitality
-2 Bear Idol
-2 Betrayal of Aldur
-2 Boar Idol
-2 Body Rune
-2 Breath of Aldur
-2 Cadigan's Epiphany
-2 Carved Cunning
-2 Carved Majesty
-2 Carved Mischief
-2 Carved Tenacity
-2 Cat Idol
-2 Charging Rune
-2 Cholotl's Soul Core of War
-2 Citaqualotl's Soul Core of Foulness
-2 Citaqualotl's Thesis
-2 Countess Seske's Rune of Archery
-2 Courtesan Mannan's Rune of Cruelty
-2 Craiceann's Rune of Recovery
-2 Craiceann's Rune of Warding
-2 Desert Rune
-2 Emergent Instinct
-2 Emergent Possibility
-2 Emergent Protection
-2 Emergent Vigour
-2 Estazunti's Soul Core of Convalescence
-2 Farrul's Rune of Grace
-2 Farrul's Rune of the Chase
-2 Farrul's Rune of the Hunt
-2 Fenumus' Rune of Agony
-2 Fenumus' Rune of Draining
-2 Fenumus' Rune of Spinning
-2 Fox Idol
-2 Glacial Rune
-2 Guatelitzi's Soul Core of Endurance
-2 Guatelitzi's Thesis
-2 Hawk Idol
-2 Hayoxi's Soul Core of Heatproofing
-2 Hedgewitch Assandra's Rune of Wisdom
-2 Idol of Alira
-2 Idol of Eeshta
-2 Idol of Egrin
-2 Idol of Eramir
-2 Idol of Greust
-2 Idol of Grold
-2 Idol of Kraityn
-2 Idol of Maxarius
-2 Idol of Oak
-2 Idol of Ralakesh
-2 Idol of Silk
-2 Idol of Sirrius
-2 Idol of Thruldana
-2 Idol of Yeena
-2 Idol of the Martyr
-2 Idol of the Pharisee
-2 Idol of the Sycophant
-2 Inspiration Rune
-2 Ire of Aldur
-2 Iron Rune
-2 Jiquani's Soul Core of Abundance
-2 Jiquani's Soul Core of Automation
-2 Jiquani's Soul Core of Malediction
-2 Jiquani's Soul Core of Munitions
-2 Jiquani's Soul Core of Quaking
-2 Jiquani's Soul Core of Radiance
-2 Jiquani's Soul Core of Rallying
-2 Jiquani's Soul Core of Rippling
-2 Jiquani's Soul Core of Severing
-2 Jiquani's Soul Core of Snares
-2 Jiquani's Soul Core of Squalls
-2 Jiquani's Soul Core of Targeting
-2 Jiquani's Soul Core of Thundering
-2 Jiquani's Thesis
-2 Katla's Gloom
-2 Kolr's Hunt
-2 Kurgal's Gaze
-2 Lady Hestra's Rune of Winter
-2 Legacy of Adonia's Ego
-2 Legacy of Aegis Aurora
-2 Legacy of Alkem Eira
-2 Legacy of Amor Mandragora
-2 Legacy of Ashrend
-2 Legacy of Blackbraid
-2 Legacy of Bluetongue
-2 Legacy of Brain Rattler
-2 Legacy of Bramblejack
-2 Legacy of Briarpatch
-2 Legacy of Briskwrap
-2 Legacy of Bristleboar
-2 Legacy of Brynhand's Mark
-2 Legacy of Bushwhack
-2 Legacy of Candlemaker
-2 Legacy of Chernobog's Pillar
-2 Legacy of Crown of Thorns
-2 Legacy of Cursecarver
-2 Legacy of Deathblow
-2 Legacy of Deidbell
-2 Legacy of Dionadair
-2 Legacy of Duality
-2 Legacy of Dunkelhalt
-2 Legacy of Dusk Vigil
-2 Legacy of Edyrn's Tusks
-2 Legacy of Elevore
-2 Legacy of Erian's Cobble
-2 Legacy of Ervig's Cane
-2 Legacy of Eyes of the Runefather
-2 Legacy of Ezomyte Peak
-2 Legacy of Facebreaker
-2 Legacy of Foxshade
-2 Legacy of Gatecrasher
-2 Legacy of Greentusk
-2 Legacy of Greymake
-2 Legacy of Hoghunt
-2 Legacy of Horns of Brynden
-2 Legacy of Hrimnor's Hymn
-2 Legacy of Ironbound
-2 Legacy of Keeper of the Arc
 2 Legacy of Kingsguard
-2 Legacy of Legionstride
-2 Legacy of Lifesprig
-2 Legacy of Mjolner
-2 Legacy of Northpaw
-2 Legacy of Oaksworn
-2 Legacy of Obern's Bastion
-2 Legacy of Olrovasara
-2 Legacy of Quill Rain
-2 Legacy of Redbeak
-2 Legacy of Rondel de Ezo
-2 Legacy of Runeseeker's Call
-2 Legacy of Serle's Grit
-2 Legacy of Seske's Spoon
-2 Legacy of Shiversting
-2 Legacy of Spiteful Floret
-2 Legacy of Starkonja's Head
-2 Legacy of Svalinn
-2 Legacy of The Blood Thorn
-2 Legacy of The Fallen Formation
-2 Legacy of The Knight-errant
-2 Legacy of The Sentry
-2 Legacy of The Smiling Knight
-2 Legacy of The Unleashed
-2 Legacy of The Vile Knight
-2 Legacy of Trampletoe
-2 Legacy of Trenchtimbre
-2 Legacy of Twisted Empyrean
-2 Legacy of Tyranny's Grip
-2 Legacy of Wanderlust
-2 Legacy of Wings of Caelyn
-2 Legacy of Winter's Bite
-2 Legacy of Wulfsbane
-2 Masterwork Rune
-2 Medved's Tending
-2 Mind Rune
-2 Opiloti's Soul Core of Assault
-2 Owl Idol
-2 Ox Idol
-2 Panther Idol
-2 Passion of Aldur
-2 Primate Idol
-2 Quipolatl's Soul Core of Flow
-2 Quipolatl's Thesis
-2 Rabbit Idol
 2 Raven-Touched Shard
-2 Rebirth Rune
-2 Resolve Rune
-2 Robust Rune
-2 Rune of Accumulation
-2 Rune of Confrontation
-2 Rune of Consistency
-2 Rune of Culmination
-2 Rune of Foundations
-2 Rune of Liberation
-2 Rune of Reach
-2 Rune of Renown
-2 Rune of Vital Flame
-2 Rune of Vitality
-2 Rune of the Blossom
-2 Rune of the Hunt
-2 Rune of the Prism
-2 Saqawal's Rune of Erosion
-2 Saqawal's Rune of Memory
-2 Saqawal's Rune of the Sky
-2 Serle's Triumph
-2 Snake Idol
-2 Soul Core of Atmohua
-2 Soul Core of Azcapa
-2 Soul Core of Cholotl
-2 Soul Core of Citaqualotl
-2 Soul Core of Jiquani
-2 Soul Core of Opiloti
-2 Soul Core of Puhuarte
-2 Soul Core of Quipolatl
-2 Soul Core of Tacati
-2 Soul Core of Ticaba
-2 Soul Core of Topotante
-2 Soul Core of Tzamoto
-2 Soul Core of Vizoma
-2 Soul Core of Xopec
-2 Soul Core of Zalatl
-2 Soul Core of Zantipi
-2 Stag Idol
-2 Stoat Idol
-2 Stone Rune
-2 Storm Rune
-2 Tacati's Soul Core of Affliction
-2 Tecrod's Gaze
 2 Tempered Rune
-2 Thane Girt's Rune of Wildness
-2 Thane Grannell's Rune of Mastery
-2 Thane Leld's Rune of Spring
-2 Thane Myrk's Rune of Summer
-2 The Greatwolf's Rune of Claws
-2 The Greatwolf's Rune of Willpower
-2 Thrud's Might
-2 Topotante's Soul Core of Dampening
-2 Tzamoto's Soul Core of Ferocity
-2 Uhtred's Sidereus
-2 Ulaman's Gaze
-2 Uromoti's Soul Core of Attenuation
 2 Vision Rune
-2 Vorana's Carnage
-2 Ward Rune
-2 Warding Rune of Annihilation
-2 Warding Rune of Armature
-2 Warding Rune of Bodyguards
-2 Warding Rune of Courage
-2 Warding Rune of Desperation
-2 Warding Rune of Disintegration
-2 Warding Rune of Equinox
-2 Warding Rune of Glancing
-2 Warding Rune of Heart
-2 Warding Rune of Hollowing
-2 Warding Rune of Nourishment
-2 Warding Rune of Obsession
-2 Warding Rune of Protection
-2 Warding Rune of Reinforcement
-2 Warding Rune of Salvaging
-2 Warding Rune of Stability
-2 Warding Rune of Symbiosis
-2 Wolf Idol
-2 Xipocado's Soul Core of Dominion
-2 Xopec's Soul Core of Power
-2 Zalatl's Soul Core of Insulation
-2 Bat Idol
 2 Idol of Estazunti
 2 Greater Rune -of Leadership {kalguur}
 2 Greater Rune -of Tithing {kalguur}
@@ -16072,6 +16063,7 @@ b Abyssal Walker
 1 Alira's Blood Guard
 1 Alira's Blood Hand
 1 Alira's Deadeye
+1 Alira's Dearest
 1 Alira's Martyr
 1 Alira's Souleye
 2 Alpha Primate
@@ -16146,7 +16138,9 @@ b Angler Maw
 1 Augmented Dead
 1 Augmented Grappler
 1 Aurate Archer
+1 Aurate Warrior {physical,war}
 1 Auric Champion
+1 Auric Colossus
 1 Aurid Synthete
 1 Auto-Enforcer
 1 Autumnal Archer
@@ -16225,6 +16219,7 @@ b Blackblooded Tarhulk
 2 Blasting Transcendent
 1 Bleached Crawler
 1 Bleached Horror
+1 Bleak Aspirant
 1 Bleak Vicar
 2 Bleating Butcher
 2 Bleating Crusher
@@ -16297,6 +16292,7 @@ b Blood Elemental {blood}
 1 Bone Rhoa
 1 Bone Scavenger
 b Bone Stalker
+1 Bone Warden {undead}
 2 Boneflesh Crawler
 2 Boneflesh Ravager
 1 Bonewarped Archer
@@ -16322,6 +16318,7 @@ b Bramble Burrower
 1 Brittle Bleeder
 1 Brittle Born-again
 1 Brittle Chillcaller
+1 Brittle Cleric {cold}
 1 Brittle Cogwork
 1 Brittle Corsair
 1 Brittle Farmer
@@ -16410,6 +16407,7 @@ b Bramble Burrower
 1 Charging Corsair
 1 Charmed Buccaneer
 1 Charred Beast
+1 Charred Skeleton {fire,minion,undead}
 2 Chaw Mongrel
 1 Chayula's Ideal
 1 Chayula's Perfected
@@ -16716,6 +16714,7 @@ b Drowned Crawler
 1 Fated Siren
 1 Fathom Screamer
 2 Fecund Growth
+1 Fencer Statue
 2 Feral Bat
 1 Feral Chimeral
 1 Feral Fowl
@@ -16751,6 +16750,7 @@ b Firebreather
 1 Flame Beast
 1 Flame Bishop
 1 Flame Creator
+1 Flame Guardian {fire,holy}
 1 Flame Harbinger
 1 Flame Hellion
 1 Flame Mother
@@ -16858,6 +16858,8 @@ b Flesh Larva
 1 Frost Archmage
 1 Frost Auto-Scout
 1 Frost Bishop
+1 Frost Champion {cold,war}
+1 Frost Guardian {cold,holy}
 1 Frost Harbinger
 1 Frost Keeper
 1 Frost Preacher
@@ -16969,6 +16971,7 @@ b Guardian Turtle
 1 Harbinger of Solaris
 1 Harbinger Puppet
 1 Harbinger Worshipper
+1 Harbinger's Panthera {beast}
 1 Hatchling
 1 Heartless Deserter
 1 Heavy Guard
@@ -16995,6 +16998,7 @@ b Guardian Turtle
 1 Hulking Titan
 2 Hunchback Clubber
 2 Hungering Stalker
+1 Hungry Corpse {undead}
 1 Hungry Maw
 2 Hungry Wolf
 1 Hunter Asp
@@ -17130,6 +17134,7 @@ b It That Watches
 1 Kelp Crab
 1 Kiln Mother
 2 Kinarha
+1 Kitava Zealot {holy,karui}
 1 Kitava's Heart {blood,karui}
 1 Kitava's Herald
 2 Knight-Gaunt
@@ -17198,6 +17203,7 @@ b Lightless Serpent
 1 Maelstrom
 1 Mage Mercenary
 1 Magma Golem {fire,minion}
+1 Majestic Statue {royal}
 1 Malachai's Enlightened
 2 Malcontent of Kitava
 2 Malevolent Newborn
@@ -17225,6 +17231,7 @@ b Lightless Serpent
 2 Maraketh Warrior
 1 Marionette
 2 Marrowclack the Monstrous
+1 Martial Statue
 2 Martyr of Mercy
 1 Martyr's Devoted {holy,sacrifice}
 2 Matron of Pain
@@ -17305,6 +17312,7 @@ b Molten Imp
 1 Nesting Spider {beast}
 2 Nettle Ant
 1 Night Adder
+1 Night Horror {night}
 1 Nightbearer
 1 Nightmarish Carrion
 1 Nightmarish Crawler
@@ -17459,6 +17467,7 @@ b Porcupine Goliath
 1 Primeval Phantasm
 1 Primitive Ape
 2 Primitive Instinct
+1 Primordial Creation
 1 Primordial Rhoa
 2 Primordial Shrieker
 1 Prized Croaker
@@ -17540,6 +17549,7 @@ b Ravenous Misshapen
 1 Restless Archer
 1 Restless Bone Rhoa
 1 Restless Knight
+1 Restless Labourer
 2 Restless Mariner
 2 Restless Rook
 2 Restless Screamer
@@ -17656,6 +17666,7 @@ b Runed Knight
 1 Scinteel Synthete
 1 Scion of Corruption
 2 Scion of Kitava
+1 Scorched Guard {fire}
 1 Scorched Mage
 2 Scorned Wraith
 2 Scorpion Monkey
@@ -17664,6 +17675,7 @@ b Runed Knight
 1 Scrabbling Spitter
 1 Screaming Loneliness
 1 Screecher
+1 Scum Crawler
 2 Scute Lizard
 1 Scuttler
 1 Sea Hag
@@ -17788,6 +17800,7 @@ b Skullslinger
 1 Soulless Watcher
 1 Soulmourn
 1 Soulseeker
+1 Sparking Bones {lightning,undead}
 1 Sparking Mage
 1 Spawn
 1 Spear Dancer
@@ -17967,6 +17980,7 @@ b Spinesnatcher
 1 Thunder Archmage
 1 Thunder Bishop
 1 Thunder Champion
+1 Thunder Guardian {holy,lightning}
 1 Thunder Harbinger
 1 Thunder Keeper
 1 Thunder Preacher
@@ -18112,6 +18126,7 @@ b Unearthed Zombie
 2 Unrealised Vision
 1 Unresting Bleeder
 1 Unresting Bones
+1 Unstable Aberration
 1 Unstable Devourer
 1 Unstable Drowned
 1 Unstable Larva
@@ -18160,6 +18175,7 @@ b Unearthed Zombie
 1 Vakali Totem {spirit}
 2 Vargir the Feral Mutt {beast}
 1 Vassal of Inti
+1 Vault Guardian {holy}
 1 Vault Hunter
 2 Vault Lurker
 1 Vaulting Croaker
@@ -18282,6 +18298,7 @@ b Wailing Widow
 1 World Shatterer
 2 Worm-King
 1 Wraith
+1 Wrapped Nobleman
 2 Wretched Adherent
 1 Wretched Defiler
 2 Wretched Rattler
@@ -18500,19 +18517,16 @@ b Wailing Widow
 1 Bleached Spider Crab
 1 Grizzled Bear
 1 Carrion Raider
-1 Scum Crawler
 1 Rabid Minion
 1 Spectral Soldier
 1 Ethereal Soldier
 1 Spectral Warrior
-1 Kitava Zealot
 1 Maddened Fanatic
 1 Feast Attendant
 1 Azurite Ant
 1 Stoneskin Warrior
 1 Broodspawn Parasite
 1 Plated Parasite
-1 Primordial Creation
 1 Protoguard
 1 Hill Shard
 1 Hill Fragment
@@ -18524,7 +18538,6 @@ b Wailing Widow
 1 Sulphuric Scorpion
 1 Sand Scorpion
 1 Rattling Recruit
-1 Charred Skeleton
 1 Cinder Claimant
 1 Burnt Claimant
 1 Frost Claimant
@@ -18533,29 +18546,18 @@ b Wailing Widow
 1 Storm Claimant
 1 Maze Crusher
 1 Bone Archer
-1 Brittle Cleric
-1 Vault Guardian
 1 Brittle Gladiator
 1 Restless Skeletal Colossal
 1 Awoken Giant
-1 Frost Guardian
-1 Frost Champion
 1 Frost Relicguard
-1 Flame Guardian
 1 Flame Champion
 1 Flame Relicguard
 1 Pirate Lord's Crewman
-1 Bone Warden
-1 Sparking Bones
-1 Thunder Guardian
 1 Thunder Relicguard
 1 Shavronne's Admirer
 1 Cinder Bones
 1 Icy Bones
 1 Crackling Bones
-1 Restless Labourer
-1 Scorched Guard
-1 Bleak Aspirant
 1 Crackling Acolyte
 1 Corrupted Elite
 1 Primeval Watcher
@@ -18566,14 +18568,9 @@ b Wailing Widow
 1 Arakaali's Acolyte
 1 Hybrid Arachnid
 1 Plated Arachnid
-1 Fencer Statue
 1 Brittle Fencer
 1 Brittle Maul Statue
 1 Figment -of Swords
-1 Aurate Warrior
-1 Auric Colossus
-1 Martial Statue
-1 Majestic Statue
 1 Auric Lion
 1 Frightened Citizen
 1 Depraved Enforcer
@@ -18587,20 +18584,14 @@ b Wailing Widow
 1 Adolescent Rhex
 1 Escaped Rhex
 1 Rhexback Spearman
-1 Night Horror
 1 Student -of Pain
 1 Dune Warrior
 1 Vaal Wardog
 1 Mountain Lynx
 1 Sulphurspawn
-1 Harbinger's Panthera
-1 Hungry Corpse
-1 Alira's Dearest
-1 Unstable Aberration
 1 Darktongue Thrall
 1 Darktongue Servant
 1 Darktongue Slave
-1 Wrapped Nobleman
 1 Dessicated Maraketh
 1 Chaos Golem <minion> | Minion
 1 Flame Golem <minion> | Minion
@@ -18662,6 +18653,7 @@ b Abyssal Depths
 1 Acton's Nightmare
 1 Ageless Arena
 2 Aggorat
+2 All That Remains
 1 Alleyways
 1 Alluring Pool
 1 Alpine Hideout
@@ -18689,6 +18681,7 @@ b Abyssal Depths
 1 Armoury
 2 Arroyo
 1 Arsenal
+2 Asala's Dream {madness}
 2 Ashen Forest
 1 Ashen Wood
 1 Aspirant's Trial
@@ -18765,6 +18758,7 @@ b Channel
 1 Citadel
 1 City Square
 2 Clearfell
+2 Clearfell Encampment {ezomyte}
 2 Cliffside
 1 Clouded Ledge
 1 Clouded Ridge
@@ -18781,6 +18775,7 @@ b Channel
 1 Coral Reef
 1 Coral Ruins
 1 Core
+2 Corrupted Expanse {chaos}
 1 Cortex
 1 Cosmic Reliquary
 1 Court Arena {royal}
@@ -18789,6 +18784,7 @@ b Channel
 1 Courtyard of Wasting
 1 Covered-up Hollow
 1 Coves
+2 Cradle of the Nine
 2 Crag
 2 Craggy Peninsula
 1 Craiceann's Cove
@@ -18818,6 +18814,7 @@ b Crux of Nothingness
 1 Defiled Cathedral
 1 Defiled Den
 2 Deforestation
+2 Den of Pleasure
 2 Derelict Catacombs
 2 Derelict Mansion
 1 Desecrated Lair
@@ -18841,9 +18838,11 @@ b Crux of Nothingness
 1 Doedre's Cesspool
 1 Domain Crossing
 1 Domain Enclosure
+2 Domain of the Beast {beast}
 1 Domain of Timeless Conflict
 1 Domain Path
 1 Domain Walkways
+2 Doryani's Dream {madness,vaal}
 1 Doryani's Machinarium
 2 Dreadnought
 2 Dreadnought Vanguard
@@ -18863,6 +18862,7 @@ b Crux of Nothingness
 1 Esh's Domain
 1 Estate Crossing
 1 Estate Enclosure
+2 Estate of the High Templar {templar}
 1 Estate Path
 1 Estate Walkways
 1 Estuary
@@ -18876,6 +18876,7 @@ b Crux of Nothingness
 2 Eye of Hinekora
 1 Eye of the Storm
 1 Factory
+2 Fallen Estates
 2 Famed Pond
 2 Farmlands Hideout
 1 Farrul's Den
@@ -18921,6 +18922,7 @@ b Fortress
 1 Gallery of Wisdom
 1 Gambling District
 1 Gardens
+2 Gardens of Cecilia {nature}
 2 Garukhan's Tomb
 b Geode
 1 Ghetto
@@ -19087,7 +19089,9 @@ b Monastery of the Keepers
 1 Narrow Ravine
 b Necropolis
 1 Neglected Cellar
+2 Nexus of Nightmare {madness,night}
 2 Ngakanu
+2 Noble Terraces
 1 Nocturnal Hideout
 1 Noxious Gutter
 2 Oasis
@@ -19099,6 +19103,7 @@ b Necropolis
 1 Olmec's Sanctum
 2 Orbala's Crossing
 1 Orchard
+2 Oriana's Dream {madness}
 1 Oriath Delusion
 2 Oriath Harbour
 1 Oriath Square
@@ -19110,6 +19115,7 @@ b Necropolis
 1 Overgrown Hideout
 1 Overgrown Ruin
 1 Overgrown Shrine
+1 Overseer's Tower
 1 Palace
 1 Park
 1 Path of Endurance
@@ -19297,6 +19303,7 @@ b Spider Woods {beast,nature}
 1 Spires of Delusion
 2 Sprawling Jungle
 2 Spring
+2 Square of the Saviour
 2 Stagnant Basin
 1 Stagnant Canal
 1 Stagnant Sewers {beast}
@@ -19328,6 +19335,7 @@ b Spider Woods {beast,nature}
 1 Syndicate Laboratory
 1 Synthesised World
 1 Tane's Laboratory
+2 Tavakai's Dream {madness}
 1 Temple
 2 Temple of Kopec
 1 Tenebria
@@ -19338,6 +19346,7 @@ b Terrace
 1 The Aqueduct
 1 The Arachnid Tomb
 1 The Archives
+2 The Ardura Caravan
 1 The Ascent
 1 The Ashen Fields
 2 The Assembly
@@ -19448,6 +19457,7 @@ b The Grand Arena
 1 The Heart of Phrecia
 1 The Hedge Maze
 1 The Hidden Underbelly
+2 The Hideaway
 1 The High Gardens
 1 The Hollow Cave
 1 The Imperial Fields
@@ -19492,6 +19502,7 @@ b The Grand Arena
 1 The Pale Court
 2 The Patriarch Halls
 1 The Phrecia Outskirts
+2 The Procession Hall
 1 The Proving Grounds
 1 The Putrid Cloister
 1 The Quarry
@@ -19545,6 +19556,7 @@ b The Grand Arena
 1 The Tunnel
 1 The Twilight Strand
 1 The Twilight Temple
+2 The Undercroft
 1 The Upper Prison
 1 The Upper Sceptre of God
 1 The Utzaal Arena
@@ -19692,20 +19704,6 @@ b @Kalguur {kalguur,sea} | Home of the Kalguurans
 2 Enslavement Quarry | League mission
 2 Heretical Temple | League mission
 2 Jade Quarry | League mission
-2 The Hideaway
-2 Gardens of Cecilia
-2 Fallen Estates
-2 Estate of the High Templar
-2 Den of Pleasure
-2 The Undercroft
-2 Cradle of the Nine
-2 The Procession Hall
-2 Noble Terraces
-2 All That Remains
-2 Corrupted Expanse
-2 Asala's Dream
-2 Doryani's Dream
-2 Tavakai's Dream
 2 Church of the Fractured
 2 Shark Pit
 2 Silent Hall
@@ -19713,13 +19711,6 @@ b @Kalguur {kalguur,sea} | Home of the Kalguurans
 1 The Lunaris Temple
 1 The Temple of Decay
 1 The Solaris Temple
-2 Square of the Saviour
-2 Domain of the Beast
-2 Oriana's Dream
-2 Nexus of Nightmare
-1 Overseer's Tower
-2 Clearfell Encampment
-2 The Ardura Caravan
 2 Vulnerable Colony
 2 Defiled Village
 2 Noble Necropolis
@@ -43246,9 +43237,10 @@ b The arrow of a master | The Trialmaster line
 1 Worn Statue | Affliction
 2 Yseld's Valediction {ezomyte,fire,war} | By Yseld
 `;
+window.NOE_CARDS = "The Traitor=Corrupted Wand*4;Perfection=Shaper Jewellery*5;The Awakened=Influenced Jewellery*6;Three Faces in the Dark=Chaos Orb*7;Doedre's Madness=Doedre*9;The Aesthete=Shavronne*8;The Wolf=Rigwald*5;The Dreamer=Chayula*6;The Admirer=Atziri*9;Monochrome=Valdo's Puzzle Box*3;The Long Watch=The Fourth Vow*3;The Stormcaller=Agnerod Staff*4;Duality=Body Armour*2;The Leviathan=Maven Item*7;Altered Perception=Simulacrum*3;A Chilling Wind=Vaal Cold Snap*4;A Dab of Ink=The Poet's Pen*9;A Fate Worse Than Death=Cortex*4;A Modest Request=Megalomaniac*3;A Mother's Parting Gift=Fertile Mind*6;A Note in the Wind=Asenath's Mark*4;A Sea of Blue=Orb of Alteration*3;Abandoned Wealth=Exalted Orb*5;Acclimatisation=Orb of Alteration*2;Akil's Prophecy=Elegant Round Shield*3;Alivia's Grace=Queen of the Forest*6;Alluring Bounty=Exalted Orb*7;Ambitious Obsession=Threaded Delirium Orb*4;Anarchy's Price=Voltaxic Rift*13;Apocalypse=Eyes of the Greatwolf*2;Assassin's Gift=Divinarius*9;Audacity=Doryani's Fist*5;Avian Pursuit=Vivid Crystallised Lifeforce*3;Azyran's Reward=Prismatic Jewel*9;Beauty Through Death=Atziri's Reflection*5;Bijoux=Cluster Jewel*3;Blind Venture=Ring*7;Boon of Justice=Offering to the Goddess*6;Bound by Flame=Flame Link*2;Boundless Realms=Map*4;Bowyer's Dream=Harbinger Bow*6;Broken Truce=Cold Iron Point*5;Brother's Gift=Divine Orb*1;Brother's Stash=Exalted Orb*1;Brotherhood in Exile=One With Nothing*5;Brush, Paint and Palette=The Artist*5;Burning Blood=Xoph's Blood*6;Cartographer's Delight=Map*3;Chaotic Disposition=Chaos Orb*1;Checkmate=Simulacrum Splinter*8;Choking Guilt=Stranglegasp*6;Coveted Possession=Regal Orb*9;Cursed Words=Maw of Mischief*13;Damnation=The Original Scripture*16;Dark Dreams=Bone Helmet*4;Dark Temptation=Obliteration*5;Darker Half=Eldritch Chaos Orb*3;Death=Mon'tregul's Grasp*4;Dementophobia=Delirium Orb*11;Demigod's Wager=Orb of Annulment*7;Desperate Crusade=Prism Guardian*3;Disdain=Delirium Orb*5;Divine Beauty=Divine Orb*12;Divine Justice=Grand Spectrum*1;Divine Shard=Divine Vessel*2;Draped in Dreams=Astral Plate*5;Dying Light=Diamond Ring*10;Earth Drinker=Granite Flask*5;Echoes of Love=Fidelitas' Spike*3;Emperor of Purity=Holy Chainmail*7;Endless Night=Maloney's Mechanism*7;Energy Sword=Ephemeral Edge*3;Etched in Blood=Rigwald's Quills*9;Eternal Bonds=Replica Cortex*4;Ever-Changing=Orb of Unmaking*3;Father's Love=Sublime Vision*2;Fire Of Unknown Origin=Nimis*7;Forbidden Power=Balefire*4;Friendship=Aul's Uprising*3;From Bone to Ashes=Ngamahu's Flame*8;Gift of Asenath=Asenath's Gentle Touch*5;Glimmer of Hope=Gold Ring*8;Grave Knowledge=Summon Raging Spirit*6;Heterochromia=Two-Stone Ring*2;History=Hinekora's Lock*5;Hope=Prismatic Ring*5;House of Mirrors=Mirror of Kalandra*9;Hubris=Ring*5;Humility=Tabula Rasa*9;Hunter's Reward=The Taming*3;I See Brothers=Fracturing Orb*2;Imperfect Memories=Astrolabe*5;Imperial Legacy=Imperial Bow*22;Judging Voices=Forbidden Shako*9;Lantador's Lost Love=Two-Stone Ring*7;Last Stand=The Surrender*3;Lethean Temptation=Nebulis*6;Light and Truth=Crystal Sceptre*2;Lonely Warrior=Defiance of Destiny*10;Lost Worlds=Map*8;Love Through Ice=Unnatural Instinct*4;Loyalty=Orb of Fusing*5;Luck of the Vaal=Vaal Gauntlets*1;Lucky Bastion=Svalinn*6;Lucky Connections=Orb of Fusing*7;Lucky Deck=Stacked Deck*9;Luminous Trove=Voices*7;Lysah's Respite=Agate Amulet*6;Mawr Blaidd=Eyes of the Greatwolf*16;Might is Right=Trypanon*9;Misery in Darkness=Shroud of the Lightless*6;No Traces=Orb of Scouring*9;Nook's Crown=Bone Helmet*4;Outfoxed=Veiled Exalted Orb*2;Peaceful Moments=Timeless Jewel*5;Pearls Before Swine=Progenesis*3;Poisoned Faith=Arakaali's Fang*8;Pride Before the Fall=Kaom's Heart*8;Pride of the First Ones=Farrul's Fur*7;Rain Tempter=Map*9;Rain of Chaos=Chaos Orb*8;Rats=Rat's Nest*8;Rebirth=Charan's Sword*27;Rebirth and Renewal=Simplex Amulet*12;Reckless Ambition=Omeyocan*6;Reflection of the Heart=Kalandra's Touch*2;Remembrance=Precursor's Emblem*8;Sambodhi's Wisdom=Tabula Rasa*3;Scholar of the Seas=Mao Kun*7;Seven Years Bad Luck=Mirror Shard*13;Silence and Frost=The Pandemonius*7;Society's Remorse=Orb of Alteration*1;Something Dark=Blueprint*5;Squandered Prosperity=The Light of Meaning*5;Succor of the Sinless=Bottled Faith*6;The Academic=Inspired Learning*8;The Adventuring Spirit=Victario's Influence*6;The Apothecary=Mageblood*5;The Arena Champion=Map*10;The Army of Blood=Bloodbond*6;The Artist=Enhance*11;The Astromancer=The Eternity Shroud*7;The Avenger=Mjolner*12;The Beast=Belly of the Beast*6;The Betrayal=Maligaro's Virtuosity*9;The Blazing Fire=Chin Sol*6;The Bones=Vaal Summon Skeletons*6;The Brittle Emperor=Voll's Devotion*8;The Catalyst=Vaal Orb*3;The Catch=Fishing Rod*18;The Celestial Justicar=Astral Plate*6;The Celestial Stone=Opal Ring*10;The Chosen=Skin of the Lords*5;The Coming Storm=Lightning Coil*8;The Conduit=Doryani's Fist*9;The Craving=Unending Hunger*4;The Cursed King=Rigwald's Curse*8;The Damned=Soul Ripper*6;The Darkest Dream=Severed in Sleep*6;The Deceiver=Belt of the Deceiver*4;The Deep Ones=Tidebreaker*5;The Demon=Headhunter*10;The Demoness=Death's Hand*5;The Destination=Watcher's Eye*9;The Devastator=Atziri's Disfavour*8;The Doctor=Headhunter*8;The Doppelganger=Mirror Arrow*2;The Dragon=Coruscating Elixir*4;The Dragon's Heart=Empower*11;The Dreamland=Poorjoy's Asylum*8;The Drunken Aristocrat=Divination Distillate*8;The Easy Stroll=Map*2;The Encroaching Darkness=Map*8;The Endless Darkness=Voidforge*9;The Enlightened=Enlighten*6;The Enthusiasts=Victario's Influence*3;The Escape=Seven-League Step*5;The Eternal War=Timeless Jewel*4;The Ethereal=Vaal Regalia*7;The Explorer=Map*6;The Eye of Terror=Mageblood*8;The Fathomless Depths=Lightpoacher*8;The Feast=Romira's Banquet*5;The Fiend=Headhunter*11;The Finishing Touch=Fertile Catalyst*2;The Fishmonger=Albino Rhoa Feather*4;The Fletcher=Drillneck*5;The Fool=Orb of Chance*4;The Forgotten Treasure=Leather Belt*6;The Formless Sea=Varunastra*7;The Forsaken=Umbilicus Immortalis*7;The Fortunate=Divine Orb*12;The Fox in the Brambles=Bramblejack*7;The Gemcutter=Gemcutter's Prism*3;The Gladiator=Nightmare Bascinet*5;The Greatest Intentions=The Saviour*10;The Gulf=Thread of Hope*5;The Harvester=The Harvest*11;The Hermit=Lifesprig*9;The Heroic Shot=Chromatic Orb*1;The Hive of Knowledge=Machina Mitts*6;The Hoarder=Exalted Orb*12;The Hunger=Taste of Hate*9;The Immortal=House of Mirrors*10;The Incantation=The Whispering Ice*4;The Innocent=Orb of Regret*10;The Insane Cat=Mageblood*9;The Insatiable=The Harvest*3;The Inventor=Vaal Orb*6;The King's Heart=Kaom's Heart*8;The Lake=Reflecting Mist*8;The Last Laugh=Replica Dragonfang's Flight*5;The Last One Standing=Atziri's Disfavour*10;The Last Supper=Bino's Kitchen Knife*6;The Lich=Midnight Bargain*12;The Life Thief=Zerphi's Heart*6;The Lunaris Priestess=Sire of Shards*5;The Mad King=Vaal Aspect*7;The Magma Crab=Vaal Molten Shell*6;The Mayor=The Light of Meaning*5;The Metalsmith's Gift=Prismatic Ring*6;The Mind's Eyes=Astral Projector*7;The Nurse=The Doctor*8;The Oath=Death's Oath*6;The Offering=Shavronne's Wrappings*8;The Offspring=Ryslatha's Coil*9;The Old Man=Fishing Rod*12;The One That Got Away=Replica Bated Breath*7;The One With All=Le Heup of All*6;The Opulent=Ring*5;The Pack Leader=Alpha's Howl*6;The Pact=Pledge of Hands*9;The Patient=The Nurse*8;The Penitent=Unset Ring*5;The Poet=Blood of Corruption*9;The Polymath=Astramentis*3;The Porcupine=Short Bow*6;The Price of Devotion=Mageblood*7;The Price of Loyalty=Skin of the Loyal*4;The Prince of Darkness=Elegant Hubris*6;The Professor=The Putrid Cloister*4;The Progeny of Lunaris=Dying Sun*2;The Queen=Atziri's Acuity*16;The Realm=Portal*5;The Return of the Rat=Tavukai*3;The Risk=Ventor's Gamble*3;The Rusted Bard=Tainted Mythic Orb*9;The Ruthless Ceinture=Meginord's Girdle*7;The Sacrifice=Sacrificial Garb*4;The Saint's Treasure=Exalted Orb*10;The Samurai's Eye=Watcher's Eye*3;The Scarred Meadow=Wake of Destruction*9;The Scavenger=Carcass Jack*8;The Scholar=Scroll of Wisdom*3;The Scout=Exalted Orb*8;The Seeker=Orb of Annulment*9;The Sephirot=Divine Orb*11;The Shieldbearer=The Squire*8;The Siren=The Whispering Ice*7;The Skeleton=Summon Skeletons*6;The Slumbering Beast=Hinekora's Lock*5;The Soul=Soul Taker*9;The Spark and the Flame=Berek's Respite*2;The Standoff=Rustic Sash*3;The Strategist=Inspired Learning*6;The Sun=Rise of the Phoenix*7;The Surveyor=Map*4;The Survivalist=Orb of Alchemy*3;The Sword King's Salute=Daresso's Salute*7;The Thaumaturgist=Shavronne's Revelation*8;The Throne=Kaom's Roots*2;The Transformation=Tainted Mythic Orb*5;The Trial=Map*7;The Twilight Moon=The Twilight Temple*6;The Union=Gemcutter's Prism*7;The Vast=Song of the Sirens*7;The Visionary=Lioneye's Vision*6;The Warlord=Coronal Maul*6;The Watcher=Crown of Eyes*12;The Wedding Gift=Arakaali's Fang*2;The White Knight=Astral Plate*8;The Whiteout=Cospri's Malice*8;The Wind=Windripper*7;The Witch=Kiara's Determination*8;The Wolf's Legacy=Vaults of Atziri*4;The Wolf's Shadow=Hyaon's Fury*3;The Wolven King's Bite=Rigwald's Quills*8;The World Eater=Starforge*8;The Wrath=Chaos Orb*8;Thirst for Knowledge=Gluttony*5;Thunderous Skies=Storm Cloud*5;Toxic Tidings=Dendrobate*5;Tranquillity=Voltaxic Rift*7;Treasure Hunter=Vaults of Atziri*7;Triskaidekaphobia=Map*13;Turn the Other Cheek=Pacifism*3;Unchained=Facebreaker*4;Underground Forest=Grand Eldritch Ichor*4;Unrequited Love=Mirror Shard*16;Vanity=Tabula Rasa*9;Vile Power=Doomfletch*5;Vinia's Token=Orb of Regret*5;Wealth and Power=Enlighten*11;When Currents Blaze=Stormfire*2;Winter's Embrace=Circle of Fear*2";
 window.NOE_DROPS = {"The Eater of Worlds":["Ashes of the Stars","Inextricable Fate","The Gluttonous Tide","Ravenous Passion","Melding of the Flesh","Nimis"],"Aul, the Crystal King":["Aul's Uprising","Crown of the Tyrant","Ahkeli's Meadow","Putembo's Mountain","Uzaza's Valley"],"Lycia, Herald of the Scourge":["Eternal Damnation","Unholy Accomplice","Sandstorm Visage","Original Sin","The Winds of Fate"],"The Searing Exarch":["Crystallised Omniscience","Dawnstrider","Annihilation's Approach","The Celestial Brace","Dissolution of the Flesh","Dawnbreaker","The Annihilating Light"],"Namharim, Born of Night":["The Felbog Fang"],"The Elder":["Impresence","Cyclopean Coil","The Eternity Shroud","Hopeshredder","Blasphemer's Grasp","Soul Ascension","Indigon","The Devourer of Minds","Nebuloch","Voidfletcher","Mark of the Elder","Mark of the Shaper"],"Vic Vox":["Leadership's Price"],"Vinny Vox":["Leadership's Price"],"The Vaal Omnitect":["Sacrificial Heart","String of Servitude","Soul Catcher","Tempered Flesh","Tempered Mind","Tempered Spirit"],"The Shaper":["Solstice Vigil","The Tides of Time","Voidwalker","Dying Sun","Shaper's Touch","Entropic Devastation","Echoes of Creation","The Unblinking Eye","Zana's Ingenuity","Starforge"],"Breachlord":["Uul-Netol's Vow"],"The Black Star":["The Eternal Struggle","Sudden Dawn","Polaric Devastation"],"The Infinite Hunger":["The Eternal Struggle","Ceaseless Feast","Black Zenith"],"Incarnation of Neglect":["Venarius' Astrolabe","The Arkhon's Tools","Betrayal's Sting","Legacy of the Rose"],"Incarnation of Dread":["Whispers of Infinity","Bonemeld","Seven Teachings","Mantle of Dreams","Wine of the Prophet","The Dark Monarch","The Unseen Hue"],"Uber Incarnation of Neglect":["Haunting Memories","Festering Resentment","Refuge in Isolation","Bitter Instinct"],"Rigwald, the Wolven King":["Rigwald's Savagery","Rigwald's Crest","Rigwald's Command"],"Incarnation of Fear":["Starcaller","Servant of Decay","Coiling Whisper","Enmity's Embrace"],"It That Was Esh":["The Grey Wind","Hand of the Lords","Lost Unity","The Sundered Will","The Will of Esh","The Will of Tul","The Will of Uul-Netol","The Will of Xoph","Jiquani's Potential"],"It That Was Tul":["The Grey Wind","Hand of the Lords","Lost Unity","The Sundered Will","The Will of Esh","The Will of Tul","The Will of Uul-Netol","The Will of Xoph","Jiquani's Potential"],"Atziri, Queen of the Vaal":["Atziri's Disfavour","Doryani's Invitation","Atziri's Splendour","Atziri's Step","Atziri's Promise","Atziri's Acuity","The Vertex","Doryani's Catalyst","Triumvirate Authority","Atziri's Reflection","Atziri's Rule","Pledge of Hands"],"Zorath":["Spinesnatch","Subsume the Source"],"The Maven":["Arn's Anguish","Graven's Secret","Olesya's Delight","Doppelgänger Guise","Legacy of Fury","Progenesis","Viridi's Veil","Echoforge","Grace of the Goddess"],"Sirus, Awakener of Worlds":["The Burden of Truth","The Tempest Rising","Oriath's End","Hands of the High Templar","Crown of the Inward Eye","Thread of Hope","The Saviour"],"Ersi, Mother of Thorns":["Bear's Girdle"],"Friedrich Tarollo, Slave Merchant":["Chains of Emancipation"],"Amanamu, Liege of the Lightless":["Darkness Enthroned","Shroud of the Lightless","Bubonic Trail","Tombfist","Lightpoacher"],"Ulaman, Sovereign of the Well":["Darkness Enthroned","Shroud of the Lightless","Bubonic Trail","Tombfist","Lightpoacher"],"Transportation Leaders":["Hyperboreus"],"Saresh, of the Weeping Black":["Screams of the Desiccated"],"K'Tash, the Hate Shepherd":["Unholy Accomplice"],"Mercenary":["Binds of Bloody Vengeance","Scornflux","Howlcrack","Azadi Crest"],"Craiceann, First of the Deep":["Craiceann's Carapace","Craiceann's Tracks","Craiceann's Pincers","Craiceann's Chitin"],"Synthete Nightmare":["The Apostate","Garb of the Ephemeral","Bottled Faith","Offering to the Serpent","Rational Doctrine","Nebulis","Circle of Ambition"],"Elreon, Light's Judge":["Cloak of Tawm'r Isley"],"Fenumus, First of the Night":["Fenumus' Shroud","Fenumus' Spinnerets","Fenumus' Weave","Fenumus' Toxins"],"Farrul, First of the Plains":["Farrul's Fur","Farrul's Chase","Farrul's Pounce","Farrul's Bite"],"Saqawal, First of the Sky":["Saqawal's Nest","Saqawal's Talons","Saqawal's Winds","Saqawal's Flock"],"Admiral Darnaw":["The Admiral"],"Catarina, Master of Undeath":["The Queen's Hunger","Cinderswallow Urn","The Devouring Diadem","Bitterbind Point","Cane of Kulemak"],"The Apex Assembly":["Doryani's Delusion"],"Doryani's Machinarium":["Doryani's Delusion"],"The Trialmaster":["Temptation Step","Hateforge","Glimpse of Chaos","Yaomac's Accord","Mahuxotl's Machination","Relic of the Pact"],"Fortification Leaders":["The Crimson Storm"],"Uber Incarnation of Fear":["Wing of the Wyvern","The Caged Mammoth","Woespike"],"Oshabi, Avatar of the Grove":["Law of the Wilds","Abhorrent Interrogation","Witchhunter's Judgment"],"The Coven Queen":["The Covetous Dark","Veil of Flesh","Bane of the Apostate"],"Uber Incarnation of Dread":["Wellwater Phylactery","The Hallowed Monarch","The Golden Charlatan"],"Velka, the Tide Witch":["Stormblood","Seablister","The Crustacean's Call"],"Avatar of Thunder":["Vessel of Vinktar"],"The Vinktar Square":["Vessel of Vinktar"],"Medved, Feller of Heroes":["Elixir of the Unbroken Circle"],"Olroth, Origin of the Fall":["Olroth's Resolve","Cadigan's Crown","Keeper of the Arc","Heroic Tragedy","Olrovasara","Svalinn"],"Uhtred, Covetous Traitor":["Starlight Chalice"],"Vorana, Last to Fall":["Vorana's Preparation"],"Admiral Valerius":["Admiral's Arrogance"],"Kurgal, the Blackblooded":["Command of the Pit","Hale Negator","Ahkeli's Valley","Putembo's Meadow","Uzaza's Mountain"],"Nightmare of the Depraved Trinity":["Malachai's Mark"],"Janaar, the Omen":["Plume of Pursuit"],"Nightmare of Catarina":["Wraithlord"],"Nashta, The Usurper":["The Fledgling"],"Altered/Augmented/Rewritten/Twisted Synthete":["Mask of the Tribunal","Circle of Anguish","Circle of Fear","Circle of Guilt","Circle of Nostalgia","Circle of Regret","Perepiteia"],"The Unbreakable":["Apex Mode","Nadir Mode"],"Abyssal Liches":["Amanamu's Gaze","Kurgal's Gaze","Tecrod's Gaze","Ulaman's Gaze"],"Zorath, Vile Assembled":["Festering Vengeance","Extinguishing Grasp","Baleful Dominion","Destructive Aspiration"],"Effulgent Blightworm":["Putrid Seed"],"Ahuatotli, the Blind":["Cerberus Limb","Ahkeli's Mountain","Putembo's Valley","Uzaza's Meadow"],"Rigwald, The Wolven King":["Rigwald's Quills"],"Catarina":["Spinehail"],"Sasan, the Bandit Lord":["The Bandit Lord's Band"],"The Original Scripture":["Original Sin"],"Research Leaders":["Vivinsect"],"The Black Knight":["Svalinn"],"Filthscrabble":["The Draugur's Lantern"],"Nightmare of Uhtred":["Manastorm"],"Selenia, the Endless Night":["Vix Lunaris"],"Helial, the Day Unending":["Invictus Solaris"],"Captainsbane":["Dread Captain's Cutlass"],"Hillock":["Oni-Goroshi"],"Intervention Leaders":["Paradoxica"],"Xesht, We That Are One":["Choir of the Storm","The Pandemonius","Xoph's Blood","Skin of the Loyal","Hand of Wisdom and Action","Controlled Metamorphosis","Beyond Reach"],"The King in the Mists":["Ingenuity","Pragmatism","The Burden of Shadows"],"Trialmaster":["Zerphi's Genesis","Hateforge","Glimpse of Chaos","The Adorned","Mahuxotl's Machination"],"Atziri's Vault":["Atziri's Splendour","Atziri's Step","Drillneck","Atziri's Contempt","Atziri's Rule"],"Zarokh, the Temporal":["Temporalis","Sandstorm Visage","Eshtera's Path","Safrin's Resolve","Zaida's Longevity"],"Kosis, The Revelation":["Perfidy","Melting Maelstrom","Assailum","Collapsing Horizon"],"Arbiter of Ash":["Morior Invictus","Ab Aeterno","Sine Aequo","Solus Ipse","Sacred Flame"],"Sevira, Sovereign of Silas":["Pale Sovereign's Demand"],"Vessel of Kulemak":["Undying Hate"]};
 window.NOE_DROPS_IN = {"1":{"The Eater of Worlds":["Ashes of the Stars","Inextricable Fate","The Gluttonous Tide","Ravenous Passion","Melding of the Flesh","Nimis"],"Aul, the Crystal King":["Aul's Uprising","Crown of the Tyrant","Ahkeli's Meadow","Putembo's Mountain","Uzaza's Valley"],"Lycia, Herald of the Scourge":["Eternal Damnation","Unholy Accomplice","Sandstorm Visage","Original Sin","The Winds of Fate"],"The Searing Exarch":["Crystallised Omniscience","Dawnstrider","Annihilation's Approach","The Celestial Brace","Dissolution of the Flesh","Dawnbreaker","The Annihilating Light"],"Namharim, Born of Night":["The Felbog Fang"],"The Elder":["Impresence","Cyclopean Coil","The Eternity Shroud","Hopeshredder","Blasphemer's Grasp","Soul Ascension","Indigon","The Devourer of Minds","Nebuloch","Voidfletcher","Mark of the Elder","Mark of the Shaper"],"Vic Vox":["Leadership's Price"],"Vinny Vox":["Leadership's Price"],"The Vaal Omnitect":["Sacrificial Heart","String of Servitude","Soul Catcher","Tempered Flesh","Tempered Mind","Tempered Spirit"],"The Shaper":["Solstice Vigil","The Tides of Time","Voidwalker","Dying Sun","Shaper's Touch","Entropic Devastation","Echoes of Creation","The Unblinking Eye","Zana's Ingenuity","Starforge"],"Breachlord":["Uul-Netol's Vow"],"The Black Star":["The Eternal Struggle","Sudden Dawn","Polaric Devastation"],"The Infinite Hunger":["The Eternal Struggle","Ceaseless Feast","Black Zenith"],"Incarnation of Neglect":["Venarius' Astrolabe","The Arkhon's Tools","Betrayal's Sting","Legacy of the Rose"],"Incarnation of Dread":["Whispers of Infinity","Bonemeld","Seven Teachings","Mantle of Dreams","Wine of the Prophet","The Dark Monarch","The Unseen Hue"],"Uber Incarnation of Neglect":["Haunting Memories","Festering Resentment","Refuge in Isolation","Bitter Instinct"],"Rigwald, the Wolven King":["Rigwald's Savagery","Rigwald's Crest","Rigwald's Command"],"Incarnation of Fear":["Starcaller","Servant of Decay","Coiling Whisper","Enmity's Embrace"],"It That Was Esh":["The Grey Wind","Hand of the Lords","Lost Unity","The Sundered Will","The Will of Esh","The Will of Tul","The Will of Uul-Netol","The Will of Xoph","Jiquani's Potential"],"It That Was Tul":["The Grey Wind","Hand of the Lords","Lost Unity","The Sundered Will","The Will of Esh","The Will of Tul","The Will of Uul-Netol","The Will of Xoph","Jiquani's Potential"],"Atziri, Queen of the Vaal":["Atziri's Disfavour","Doryani's Invitation","Atziri's Splendour","Atziri's Step","Atziri's Promise","Atziri's Acuity","The Vertex","Doryani's Catalyst","Triumvirate Authority","Atziri's Reflection","Atziri's Rule","Pledge of Hands"],"Zorath":["Spinesnatch","Subsume the Source"],"The Maven":["Arn's Anguish","Graven's Secret","Olesya's Delight","Doppelgänger Guise","Legacy of Fury","Progenesis","Viridi's Veil","Echoforge","Grace of the Goddess"],"Sirus, Awakener of Worlds":["The Burden of Truth","The Tempest Rising","Oriath's End","Hands of the High Templar","Crown of the Inward Eye","Thread of Hope","The Saviour"],"Ersi, Mother of Thorns":["Bear's Girdle"],"Friedrich Tarollo, Slave Merchant":["Chains of Emancipation"],"Amanamu, Liege of the Lightless":["Darkness Enthroned","Shroud of the Lightless","Bubonic Trail","Tombfist","Lightpoacher"],"Ulaman, Sovereign of the Well":["Darkness Enthroned","Shroud of the Lightless","Bubonic Trail","Tombfist","Lightpoacher"],"Transportation Leaders":["Hyperboreus"],"Saresh, of the Weeping Black":["Screams of the Desiccated"],"K'Tash, the Hate Shepherd":["Unholy Accomplice"],"Mercenary":["Binds of Bloody Vengeance","Scornflux","Howlcrack","Azadi Crest"],"Craiceann, First of the Deep":["Craiceann's Carapace","Craiceann's Tracks","Craiceann's Pincers","Craiceann's Chitin"],"Synthete Nightmare":["The Apostate","Garb of the Ephemeral","Bottled Faith","Offering to the Serpent","Rational Doctrine","Nebulis","Circle of Ambition"],"Elreon, Light's Judge":["Cloak of Tawm'r Isley"],"Fenumus, First of the Night":["Fenumus' Shroud","Fenumus' Spinnerets","Fenumus' Weave","Fenumus' Toxins"],"Farrul, First of the Plains":["Farrul's Fur","Farrul's Chase","Farrul's Pounce","Farrul's Bite"],"Saqawal, First of the Sky":["Saqawal's Nest","Saqawal's Talons","Saqawal's Winds","Saqawal's Flock"],"Admiral Darnaw":["The Admiral"],"Catarina, Master of Undeath":["The Queen's Hunger","Cinderswallow Urn","The Devouring Diadem","Bitterbind Point","Cane of Kulemak"],"The Apex Assembly":["Doryani's Delusion"],"Doryani's Machinarium":["Doryani's Delusion"],"The Trialmaster":["Temptation Step","Hateforge","Glimpse of Chaos","Yaomac's Accord","Mahuxotl's Machination","Relic of the Pact"],"Fortification Leaders":["The Crimson Storm"],"Uber Incarnation of Fear":["Wing of the Wyvern","The Caged Mammoth","Woespike"],"Oshabi, Avatar of the Grove":["Law of the Wilds","Abhorrent Interrogation","Witchhunter's Judgment"],"The Coven Queen":["The Covetous Dark","Veil of Flesh","Bane of the Apostate"],"Uber Incarnation of Dread":["Wellwater Phylactery","The Hallowed Monarch","The Golden Charlatan"],"Velka, the Tide Witch":["Stormblood","Seablister","The Crustacean's Call"],"Avatar of Thunder":["Vessel of Vinktar"],"The Vinktar Square":["Vessel of Vinktar"],"Medved, Feller of Heroes":["Elixir of the Unbroken Circle"],"Olroth, Origin of the Fall":["Olroth's Resolve","Cadigan's Crown"],"Uhtred, Covetous Traitor":["Starlight Chalice"],"Vorana, Last to Fall":["Vorana's Preparation"],"Admiral Valerius":["Admiral's Arrogance"],"Kurgal, the Blackblooded":["Command of the Pit","Hale Negator","Ahkeli's Valley","Putembo's Meadow","Uzaza's Mountain"],"Nightmare of the Depraved Trinity":["Malachai's Mark"],"Janaar, the Omen":["Plume of Pursuit"],"Nightmare of Catarina":["Wraithlord"],"Nashta, The Usurper":["The Fledgling"],"Altered/Augmented/Rewritten/Twisted Synthete":["Mask of the Tribunal","Circle of Anguish","Circle of Fear","Circle of Guilt","Circle of Nostalgia","Circle of Regret","Perepiteia"],"The Unbreakable":["Apex Mode","Nadir Mode"],"Abyssal Liches":["Amanamu's Gaze","Kurgal's Gaze","Tecrod's Gaze","Ulaman's Gaze"],"Zorath, Vile Assembled":["Festering Vengeance","Extinguishing Grasp","Baleful Dominion","Destructive Aspiration"],"Effulgent Blightworm":["Putrid Seed"],"Ahuatotli, the Blind":["Cerberus Limb","Ahkeli's Mountain","Putembo's Valley","Uzaza's Meadow"],"Rigwald, The Wolven King":["Rigwald's Quills"],"Catarina":["Spinehail"],"Sasan, the Bandit Lord":["The Bandit Lord's Band"],"The Original Scripture":["Original Sin"],"Research Leaders":["Vivinsect"],"The Black Knight":["Svalinn"],"Filthscrabble":["The Draugur's Lantern"],"Nightmare of Uhtred":["Manastorm"],"Selenia, the Endless Night":["Vix Lunaris"],"Helial, the Day Unending":["Invictus Solaris"],"Captainsbane":["Dread Captain's Cutlass"],"Hillock":["Oni-Goroshi"],"Intervention Leaders":["Paradoxica"]},"2":{"Xesht, We That Are One":["Choir of the Storm","The Pandemonius","Xoph's Blood","Skin of the Loyal","Hand of Wisdom and Action","Controlled Metamorphosis","Beyond Reach"],"The King in the Mists":["Ingenuity","Pragmatism","The Burden of Shadows"],"Trialmaster":["Zerphi's Genesis","Hateforge","Glimpse of Chaos","The Adorned","Mahuxotl's Machination"],"Atziri's Vault":["Atziri's Splendour","Atziri's Step","Drillneck","Atziri's Contempt","Atziri's Rule"],"Zarokh, the Temporal":["Temporalis","Sandstorm Visage","Eshtera's Path","Safrin's Resolve","Zaida's Longevity"],"Kosis, The Revelation":["Perfidy","Melting Maelstrom","Assailum","Collapsing Horizon"],"Arbiter of Ash":["Morior Invictus","Ab Aeterno","Sine Aequo","Solus Ipse","Sacred Flame"],"Olroth, Origin of the Fall":["Olroth's Resolve","Keeper of the Arc","Heroic Tragedy","Olrovasara","Svalinn"],"Sevira, Sovereign of Silas":["Pale Sovereign's Demand"],"Vessel of Kulemak":["Undying Hate"]}};
-window.NOE_OLD_NAMES = "Cosmic Reliquary=a father's love;Lighthouse=a redblade warlord|beacon map|lighthouse map;Flooded Mine=abandoned cavern map|cavern map|flooded mine map|mine map|shaped cavern map|shaped flooded mine map;Abomination=abomination map;Caldera=abyss map|caldera map;Abyss Scarab of Crystals=abyss scarab of edifice;Abyss Scarab of Descending=abyss scarab of emptiness;Abyss Scarab of the Consort=abyss scarab of profound depth|abyssal scarab of the consort;Academy=academy map|shaped academy map;Acid Caverns=acid caverns map|acid lakes|acid lakes map|shaped acid caverns map|shaped acid lakes map;Mortal Set=advanced vaal fragments|mortal fragment;Agent of the Void=agents of the void;Clayshaper=ahkeli, the clayshaper;Al-Hezmin, The Hunter=al-hezmin's citadel map;Alder Spiked Shield=alder spike shield;Alleyways=alleyways map;Curse of the Allflame=allflame encounter|frozen seas;Alloyed Spiked Shield=alloyed spike shield;Alpha's Howl=alpha howl;Orb of Alteration=alt orb|orb of transformation|orbs of alteration;Knife in the Back=ambush and assassinate;Challenging Delirium Orb=amorphous delirium orb;Ancient City=ancient city map|shaped ancient city map|shaped vaal city map|vaal city map;Angelic Kite Shield=angel kite shield;Animate Weapon=animated weapons;Royal Burgonet=annihilator casque;Armageddon Brand=anomalous armageddon brand;Blood and Sand=anomalous blood and sand;Brand Recall=anomalous brand recall;Cyclone=anomalous cyclone|phantasmal cyclone;Dash=anomalous dash;Defiance Banner=anomalous defiance banner;Determination=anomalous determination;Discipline=anomalous discipline;Divine Ire=anomalous divine ire;Dread Banner=anomalous dread banner;Essence Drain=anomalous essence drain;Ethereal Knives=anomalous ethereal knives;Explosive Arrow=anomalous explosive arrow;Flame Dash=anomalous flame dash;Flammability=anomalous flammability;Forbidden Rite=anomalous forbidden rite;Freezing Pulse=anomalous freezing pulse|freeze pulse;Glacial Cascade=anomalous glacial cascade;Grace=anomalous grace;Ground Slam=anomalous ground slam;Haste=anomalous haste;Ice Nova=anomalous ice nova|anomalous vaal ice nova|frost nova;Ice Shot=anomalous ice shot|ice arrow;Ice Spear=anomalous ice spear|phantasmal ice spear;Icicle Mine=anomalous icicle mine|freeze mine;Immortal Call=anomalous immortal call;Incinerate=anomalous incinerate;Leap Slam=anomalous leap slam|phantasmal leap slam;Lightning Strike=anomalous lightning strike|phantasmal lightning strike;Perforate=anomalous perforate;Petrified Blood=anomalous petrified blood;Portal=anomalous portal;Power Siphon=anomalous power siphon|power syphon;Precision=anomalous precision;Puncture=anomalous puncture;Purity of Elements=anomalous purity of elements;Purity of Fire=anomalous purity of fire;Purity of Ice=anomalous purity of ice|anomalous vaal impurity of ice;Purity of Lightning=anomalous purity of lightning;Raise Spectre=anomalous raise spectre|orb spectre|phantasmal raise spectre|raised spectre;Raise Zombie=anomalous raise zombie|summon zombie;Smite=anomalous smite|phantasmal smite;Smoke Mine=anomalous smoke mine|smoke trap;Spark=anomalous spark|phantasmal spark;Spellslinger=anomalous spellslinger|spellslinger support;Summon Ice Golem=anomalous summon ice golem;Summon Lightning Golem=anomalous summon lightning golem;Summon Skeletons=anomalous summon skeletons;Summon Skitterbots=anomalous summon skitterbots;Summon Stone Golem=anomalous summon stone golem;Toxic Rain=anomalous toxic rain|phantasmal toxic rain;Vaal Lightning Strike=anomalous vaal lightning strike;Vaal Summon Skeletons=anomalous vaal summon skeletons;Volatile Dead=anomalous volatile dead;Whirling Blades=anomalous whirling blades;Wither=anomalous wither;Withering Step=anomalous withering step;Forge of the Titans=antique furnace;Simple Sextant=apprentice cartographer's sextant|apprentice cartographers sextant;Field Medicine=aqueous accelerant;Arachnid Nest=arachnid nest map|shaped arachnid nest map;Arachnid Tomb=arachnid tomb map|shaped arachnid tomb map;Arc of Surging=arc of branching;Arcade=arcade map|shaped arcade map;Astrolabe=arcane astrolabe;Arcane Sanctuary=arcane swiftness;Essence Infusion=arcane vision;Arcanist Brand=arcanist brand support;Archbishop Geofri the Abashed=archbishop geofri|archbishop geofri of phrecia;Archive Reliquary=archive cache;Arctic Armour=arctic armor;Creeping Frost=arctic breath;War of Attrition=arena challenger;Dark Arts=arena lord|dauntless zeal;Arena=arena map|shaped arena map;Arid Lake=arid lake map|dried lake map|shaped arid lake map;Eternal Burgonet=armageddon casque;Armourer's Scrap=armor scrap|armour shard;Armoury=armory map|armoury map|shaped armory map|shaped armoury map;To Dust=army of bones;Ikiaho's Promise=arohongui's tending;Sione, Sun's Roar=arohongui, moon's presence;Arrow Dancing=arrow dodging|ondar's guile;Arsenal=arsenal map|shaped arsenal map;Ashen Wood=ashen wood map|ashen woods map|dry woods|dry woods map|shaped ashen wood map;Presage=aspect of the panther;Regicide Mask=assassin mask;Assassin Bow=assassin's bow;Assassin's Favour=assassin's favor;Atoll=atoll map|mountain ledge|mountain ledge map|shaped atoll map;Attack Mastery=attack masteries;Aul, the Crystal King=aul, the last king;Autoexertion=autoexertion support|call to arms support;Automation=automation support;Death and Taxes=avatar of ash|avatar of silence|avatar of winter;Lesson of the Seasons=avatar of the chase;Oath of Winter=avatar of the slaughter;Avatar of the Wilds=avatar of the veil;Awakener's Orb=awakener orb;Ballistics=ballistic mastery|projectile acceleration iii;Deal with the Bandits=bandit lord;Bane=bane support;Baran, The Crusader=baran's citadel map;Barrows=barrows map|shaped barrows map;Basilica=basilica map|the cleansing light;Leather Cap=battered cap;Admonisher=battle cry;Path of Exile Royale=battle royale;Battlemage's Cry=battlemage's cry support;Bazaar=bazaar map;Beach=beach map|shaped beach map;Bestial Maw=beastial maw;Belfry=belfry map;Syndicate Hideout=betrayal safehouse|transportation safehouse;Betrayal Scarab of the Allflame=betrayal scarab of intelligence;Betrayal Scarab of Unbreaking=betrayal scarab of perpetuation;Blackguard of Wrath=blackguard of wraith;Hearty=blade sovereign;Pig-Faced Bascinet=bladed helmet;Explosive Elements=blast cascade;Fugitive Boots=blessed boots;Mycelium Core=blight core|mycelium jewel;Blight=blight encounter;Blight Scarab of the Blightheart=blight scarab of oils;Blighted Map=blight map|blighted lands;Blight-ravaged Map=blight ravaged;Breathstealer=blighted spore;Reap=blood charge|blood charges;Blood Rage=blood frenzy;Courage=bludgeon blitz;Bog=bog map|shaped bog map;Bone Crypt=bone crypt map|catacomb map|catacombs map|shaped bone crypt map|shaped catacombs map;Bramble Valley=bramble valley map;Hive Fortress=breach fortress;Vruun, Marshal of Xesht=breach marshal;Breach Scarab of Instability=breach scarab of lordship;Breach Scarab of the Incensed Swarm=breach scarab of snares;Breach Scarab of the Marshal=breach scarab of splintering;Burial Chambers=burial chambers map|shaped burial chambers map;Miscreation=burning miscreation;Burnished Spiked Shield=burnished spike shield;Cage=cage map;Calaf, Headstaver=calaf, the headstaver;Canyon=canyon map|shaped canyon map;Captain Clayborne, The Accursed=captain clayborne;Captain Fairgraves=captain sigmund fairgraves|fairgraves eternal;Carcass=carcass map;Cartography Scarab of Risk=cartography scarab of ascension;Cartography Scarab of the Multitude=cartography scarab of duplication;Lunaris Circlet=carved circlet;Castle Ruins=castle ruins map|shaped castle ruins map|village ruin|village ruin map;Cato, Scholar of Light=cato, defiler of light;The Caverns=caverns level 1|caverns level 2|waterfall cave|waterfall cave level 1|waterfall cave level 2|waterfall caves;Celestial Mathematics=celestial math;Cells=cells map|shaped cells map;Cemetery=cemetery map|shaped cemetery map;Festival Mask=ceremonial mask;Soldier Helmet=chainmail coif;Chambers of Impurity=chambers of impurity map;Orb of Chance=chance orb;Channel=channel map|shaped channel map;Chaos Mastery=chaos masteries;Chaos Orb=chaos sphere;Resonator=chaotic resonator|delve socketable currency|delve stackable socketable currency;Breachstone=charged breachstone|empowered breachstone|enriched breachstone|flawless breachstone|pure breachstone;Inveterate=charging offensive;Chateau=chateau map;Dreamer=chayula, the dreamer;Cholotl, Architect of the War=cholotl, architect of war;Citadel=citadel map;City Square=city square map;Intuition=claws of the pride;Cloak of Defiance=cloak of defience;Clockwork Sentry=clockwork sentries;Cold Mastery=cold masteries;Cold River=cold river map;Colonnade=colonnade map|shaped colonnade map;Colosseum=colosseum map;Safeguard=command of the elements;General Adus=commander adus;Magistrate Crown=commander's ring coif;Greater Black Scythe Artifact=common black scythe artifact;Greater Broken Circle Artifact=common broken circle artifact;Greater Order Artifact=common order artifact;Greater Sun Artifact=common sun artifact;Conquest Helmet=conquest helm;Conservatory=conservatory map;The Constrictor=constrictor-occupied map;Secutor Helm=coolus helmet;Iron Circlet=copper circlet;Iron Mask=copper mask;Coral Ruins=coral ruins map;Core=core map;Devouring Totem=corpse devouring;Rusted Coif=corroded chain coif;Courthouse=courthouse map;Courtyard=courtyard map|shaped courtyard map;Courtyard of Wasting=courtyard of wasting map;Coves=coves map|pirate treasure|shaped coves map;Spider Crab Talisman=crabcrust talisman;Crater=crater map|tribunal map;The Crematorium=crematorium level 1|crematorium level 2;Lava Chamber=crematorium map|lava chamber map;Velka, the Tide Witch=cressie, tamed behemoth;Nightmare Bascinet=crested helmet;Crimson Temple=crimson temple map;Crimson Township=crimson township map;Deft Fossil=crit fossil|enchanted fossil;Infused=critical mass;Chimeric Croaker=croaking chimeral;Prophet Crown=crusader's chain coif;Cursed Crypt=crypt map|cursed crypt map|shaped crypt map|shaped cursed crypt map;Crystal Ore=crystal ore map|shaped crystal ore map|tunnel map;Lifeforce=crystallised lifeforce|crystallized lifeforce|harvest lifeforce;Crystallised Rancour=crystallized rancor|crystallized rancour;Last Rites=cursed concoction;Incursion Thread=cursed treasure;Leer Cast=damage aura;Dannig=dannig, warrior skald|dannig, the blacksmith;Doedre's Spite=dark discourse;Dark Forest=dark forest map;Malicious Intent=dark intent;Dark Bargain of Trarthus=dark pact of trarthus;Curiosity=deadly end;Deathmarked=deadly infusion;Eye of the Storm=deatomisation storm|deatomization storm|inner deatomization storm|outer deatomization storm;Thwarting Gauntlets=debilitation gauntlets;Kalguuran Delirium Orb=decadent delirium orb;Kalguuran Incubator=decadent incubator;Defiled Cathedral=defiled cathedral map;Simulacrum Splinter=delirium fragment|delirium splinter|simulacrum fragment;Desert=desert map|shaped desert map;Desert Spring=desert spring map|oasis map|shaped desert spring map|shaped oasis map;Meginord's Vise=deshret's vise;Ezomyte Burgonet=destroyer casque;Dig=dig map;Wine of the Prophet=divination buff;Divination Scarab of Pilfering=divination scarab of completion;Divination Scarab of Plenty=divination scarab of curation;Purity of Flesh=divine toughness;Dockhand Wraith=dockworker ghost;Domination Scarab of Apparitions=domination scarab of abnormality;Domination Scarab of Evolution=domination scarab of teachings;Dominus=dominus, ascendant;Doryani=doryani of the vaal|doryani, queen's thaumaturgist;Locus of Corruption=double corruption;Plummeting Ursa=drop bear;Drox, The Warlord=drox's citadel map;Peninsula=dry peninsula|dry peninsula map|peninsula map|shaped peninsula map;Dry Sea=dry sea map;Dunes=dunes map|shaped dunes map;Dungeon=dungeon map|shaped dungeon map;Claws of the Magpie=eagle talons;Excavation=elder excavation map|excavation map;Elder's Orb=elder map|elder orb;The Eldritch Decay=elder ground effect;Crest of the Elderslayers=elderslayer fragment;Elemental Hit of the Spectrum=ele hit of the spectrum;Izaro=emperor izaro|izaro phrecius;Voll, Emperor of Purity=emperor voll|high templar voll|voll of thebrus;Steel Circlet=encrusted circlet;Fundamental Fossil=encrusted fossil;Energised Armour=energized amour|energized armor;Enigmatic Defence=enigmatic defense;Deceptive Astrolabe=enshrouded astrolabe;The Enslaver=enslaver-occupied map;The Eradicator=eradicator-occupied map;Gneiss=erosive rubble;Estuary=estuary map;Etched Kite Shield=etched shield;The Eternal Laboratory=eternal library;Close Helmet=executioner casque;Expedition=expedition remnant;Expedition Scarab of Infusion=expedition scarab of the skald;Hybridisation Chamber=experimental chest;Replenishing Remedies=exposure tolerance;Hubris Circlet=ezomyte circlet;Facetor's Lens=facetor lens;Factory=factory map|shaped factory map;Claws of the Falcon=falcon claws;Focal Point=fast and deadly;Faustus=faustus, the fence|faustus, the financier;Fidelitas, the Mourning=fidelitis, the mourning;Fields=fields map;Fencer Helm=finned helmet;Highland Hellion=fire hellion;Pyroclast Mine=fire nova mine;Flame Wall=fire wall;Holy Flame Totem=fire totem|flame totem;Crucible of Flame=fireproof chest;Spiteful Presence=first among equals;Sallet=flanged helmet;Cone Helmet=footman's casque;Forbidden Woods=forbidden woods map;Noble Tricorne=forest hood;Forge of the Phoenix=forge of the phoenix map;Forgotten Reliquary=forgotten guilt;Forking River=forking river map;The Master=forsaken master|master level;Fortress=fortress map;Fossilised Spirit Shield=fossilized spirit shield;Foundry=foundry map;Friedrich Tarollo, Slave Merchant=freidrich tarollo|freidrich tarollo, slave merchant|friedrich tarollo;Frozen Cabins=frozen cabins map;Frozen Legion=frozen sweep;Fungal Hollow=fungal hollow map|springs map;Gardens=gardens map|shaped gardens map;Tinker Gloves=gauche gloves;General's Cry=general's cry support|mirage warriors|mirrage warriors;Geode=geode map|quarry map|shaped geode map|shaped quarry map;Ghetto=ghetto map|shaped ghetto map;Ambush Scarab=gilded ambush scarab|polished ambush scarab|rusted ambush scarab|winged ambush scarab;Blight Scarab=gilded blight scarab|polished blight scarab|rusted blight scarab|winged blight scarab;Breach Scarab=gilded breach scarab|polished breach scarab|rusted breach scarab|winged breach scarab;Bone Circlet=gilded circlet;Elder Scarab=gilded elder scarab|polished elder scarab|rusted elder scarab|winged elder scarab;Expedition Scarab=gilded expedition scarab|polished expedition scarab|rusted expedition scarab|winged expedition scarab;Gilded Sallet=gilded helmet;Shaper Scarab=gilded shaper scarab|polished shaper scarab|rusted shaper scarab|winged shaper scarab;Ultimatum Scarab=gilded ultimatum scarab|polished ultimatum scarab|rusted ultimatum scarab|winged ultimatum scarab;Glacier=glacier map|gorge map;Barbute Helmet=gladiator casque;Deflection=gladiatoral combat;Necromancer Circlet=gleaming circlet;The Goddess Scorned=goddess scourned;Gold=gold coin;Through Sacred Ground=golden hand quest;Demigod's Stride=golden path;Demigod's Triumph=golden radiance;The Dweller of the Deep=grandaddy crab|the deep dweller;Grave Trough=grave trough map;Graveyard=graveyard map|shaped graveyard map;Grotto=grotto map|shaped grotto map;Introspection=grounded commander;Ursine Pelt=grove hood;Toxic Grove=grove vessel;Guarding Gauntlets=gruelling gauntlets;Inevitable Ambush=guardian's aid;Gwennen=gwennen, the gambler;Blunt Trauma=hammer blows;Hand of Heresy=hands of heresy;The Beachhead=harbinger map;Infused Beachhead=harbinger map;Harbinger Scarab of Obelisks=harbinger scarab of discernment;King Harbinger=harbinger boss|regal harbinger;The Harvest=harvest plot|the black core;Overprepared=hasty reconstruction;Haunted Mansion=haunted mansion map;Heart of the Warrior=heart of the gladiator;The Callous Mask=heathen mask;Pact of Lycia=heaven's scourge;Spiritual Command=herd the flock;Hezmana's Bloodlust=hezmana's bloodust;Terrace=high gardens map|shaped terrace map|terrace map;Venarius=high templar venarius;The Refinery=highgate refinery;Hinekora=hinekora, mother of death;Entrench=honed edge;Honoured Alliance=honored alliance;Honoured Tattoo of the Wise=honoured tattoo of the wise man;Orb of Horizons=horizon orb;The Beast=hunted beast;Hunter Hood=hunter cap;Silken Hood=huntress cap;Queen Hyrri Ngamaku=hyrri of ngamakanui;Asenath's Mark=hyrri's mark;Ice Golem=ice elemental;Iceberg=iceberg map;Scroll of Wisdom=id scroll|scrolls of wisdom|wisdom scroll;Cooperation=ignominious fate;Gladiator Helmet=imperial casque;Praetor Crown=imperial chain coif;Essence=imprisoned monster|imprisoned monsters;Infested Valley=infested valley map;Influencing Scarab of Interference=influencing scarab of conversion;Wild Chieftain=infused mod;Crusader Helmet=inlaid chain coif;Maligaro=inquisitor maligaro;Instruments of Virtue=instrument of virtue;Intuitive Link=intuitive link support;The Rusted Bard=iron bard|the iron bard;Iron Reflexes=iron reflex;Ivory Temple=ivory temple map;Jewelled Foil=jeweled foil;Jeweller's Orb=jeweler's orb;Prime Sextant=journeyman cartographer's sextant|journeyman cartographers sextant;Judgement Staff=judgment staff;Lion Pelt=jungle hood;Jungle Valley=jungle valley map;Kadavrus the Defiler=kadavrus, surgeon to the umbra;Kalria, The Fallen=kalria, the risen;King Kaom=karui king;Kinetic Rain=kinetic anomaly;Kingmaker=kingmaker's presence;Karui Shores=kirac's vault;Kishara's Star=kishara star;Oak's Sniper=kraityn's sniper;Blood Crucible=krangled items;Laboratory=laboratory map;Lair=lair map;Lair of the Hydra=lair of the hydra map;Zerphi's Last Breath=last breath;Lava Lake=lava lake map;Ancient Reliquary=legacy relic;Legion Scarab of Treasures=legion scarab of command;Legion=legion encounter|legion monolith;Leo, Wolf of the Pits=leo redmane;Clever Thief=lethal assault;Letters of Exile=letter of exile;Leyline=leyline map|sulphur wastes|sulphur wastes map|torishi, aurora-sage;Lightning Mastery=lightning masteries;Lightning Tendrils=lightning tendies|phantasmal lightning tendrils;Heart of Thunder=lightning weaver;Link Mastery=link masteries;Lioneye's Glare=lionseye glare;Ancient Sculptor=liquid gold;Lookout=lookout map;Ondar, the Betrayer=lord mayor ondar;Rolling Magma=magma orb;Malformation=malformation map|shaped malformation map;Replica Leer Cast=mana regeneration aura;General Marceus Lioneye=marceus lioneye;Marchak, The Betrayer=marchak's annihilator|marchak's eviscerator|marchak's impaler;Mark the Prey=mark the weak;Marshes=marshes map|shaped marshes map;Awakened Sextant=master cartographer's sextant|master cartographers sextant;Master of Blades=master of force;Matua Tupuna=matua tapuna;Mausoleum=mausoleum map;The Maven's Invitation=maven invitation;Maven's Chisel of Threads=maven's chisel of scarabs;Maze=maze map;Maze of the Minotaur=maze of the minotaur map;Trickery=mental acuity;Siege Helmet=mercenary casque;Merveil's Blessed=merveil blessed;Sea Witch=merveil's favored|siren's daughter;The Cavern of Anger=merveil's lair;Merveil, the Siren=merveil, the twisted;Mesa=mesa map|shaped mesa map;Zealot Helmet=mesh chain coif;Metamorph=metamorph boss;Primal Skull Talisman=meteor golem;Azurite Mine Encampment=mine encampment;Mineral Pools=mineral pools map;Mirage=mirage area|mirage double;Mortifying Aspect=modifying aspect|summer commander;Moon Temple=moon temple map;Challenging Incubator=morphing incubator;Mud Geyser=mud geyser map|shaped mud geyser map;Deicide Mask=murder mask;Murder Mitts=murder mits;Museum=museum map|shaped museum map;Museum of Artefacts=museum of artifacts;Scarab of Divinity=mysterious scarab;Tainted Mythic Orb=mythic orb;Necropolis=necropolis map;Mystical Infusion=noxious strike;Bandit=oak's aspirant;Oath of the Maji=oath of the magi;Arcanist's Dominion=occultist's dominion;The Den=old fields cave|the cave;Omen of Trichromatism=omen of blanching;The Vaal Omnitect=omnitect's paralysis|omnitect's thruster;Victario's Flight=ondar's flight;Warrior Training=ophidian aim;Orb of Dominance=orb of domination;Orb of Scouring=orbs of scouring;Orchard=orchard map|shaped orchard map;Lacquered Helmet=ornate helmet;Overgrown Ruin=overgrown ruin map;Overgrown Shrine=overgrown shrine map|shaped overgrown shrine map;Vaal Mask=pagan mask;Defy Pain=pain reaver;Palace=palace map;Plague Mask=palgue mask|wooden mask;Bastion of Elements=paragon of calamity;Park=park map;Pen=pen map;Heart of Destruction=pendulum of destruction;Opulent Fossil=perfect fossil;Solaris Circlet=petrified circlet;Phantasmagoria=phantasmagoria map|shaped phantasmagoria map;Desecrate=phantasmal desecrate;Discharge=phantasmal discharge;Earthquake=phantasmal earthquake;Frostbolt=phantasmal frostbolt;Lancing Steel=phantasmal lancing steel;Lightning Warp=phantasmal lightning warp;Mirror Arrow=phantasmal mirror arrow;Molten Strike=phantasmal molten strike;Rain of Arrows=phantasmal rain of arrows;Seismic Trap=phantasmal seismic trap;Sigil of Power=phantasmal sigil of power;Unearth=phantasmal unearth|bone construct|bone constructs;Winter Orb=phantasmal winter orb;The Crypt=phrecia cathedral;Pier=pier map|shaped pier map;Piety=piety of theopolis;Piety the Empyrean=piety the empyrian;Pit=pit map|shaped pit map;Pit of the Chimera=pit of the chimera map;Plateau=plateau map;Plaza=plaza map;Caustic Arrow=poison arrow;Fluted Bascinet=polished helmet;Sanctum of Immortality=pools coffer;The Wetlands=pools and streams|the spawning ground;Port=port map|quay map|shaped port map;Precinct=precinct map;Destructive Aspect=precise commander;One With Nature=precise interception;Beacon of Corruption=precursor beacon;Tarcus Veruso=prima imperialus;Primal Crystallised Lifeforce=primal crystallized lifeforce;Primordial Blocks=primordial blocks map|torture chamber|torture chamber map;Primordial Pool=primordial pool map|shaped primordial pool map;Shavronne's Tower=prison rooftop;Projectile Mastery=projectile masteries;Sniper's Mark=projectile weakness|sniper mark;Promenade=promenade map|shaped promenade map;Prophecy Wand=prophesy wand;Fangjaw Talisman=protective golem|regenerative golem;Electric Presence=pure commander;The Purifier=purifier-occupied map;Power of Purpose=purpose of power;Oath of Summer=quartz infusion;Atziri, Queen of the Vaal=queen atziri|uber atziri;Garukhan, Queen of the Winds=queen of the winds;Racecourse=racecourse map|shaped racecourse map;Ramparts=ramparts map|shaped ramparts map;Ballista Totem=ranged attack totem;Reaver Helmet=reaver casque;Reckless Defence=reckless defense;Cannibalistic Rite=red storm|vitality extraction;Redemption Sentry=redemption sentries;Reef=reef map|shaped reef map;Reflecting Mist=reflective mist;Orb of Regret=regret orb;Rejuvenation Totem=rejuv totem;Monkey Paw Talisman=relentless rhoa;Relic Chambers=relic chamber map|relic chambers map;Vault Key=reliquary key;Titanic Scarab of Treasures=reliquary scarab of overlords;Titanic Scarab of Legend=reliquary scarab of vision;Remnant of Corruption=remnant of corruption aura;Residence=residence map|shaped residence map;Protection Mastery=resistance and ailment protection mastery;The Tempest=resplendent tempest;Visored Sallet=ribbed helmet;Ridan, Afarud Commander=ridan, of the afarud;Soul of Steel=riddle of steel;Rigwald's Charge=rigvald's charge;Great Helmet=ringmail coif;Acrimony=risk awareness;Ritual Scarab of Wisps=ritual scarab of recognition;Ritual=ritual totem|ritual totems;The Riverways=river crossings;The Climb=rocky climb|the rocky climb;Rog=rog, the dealer|rog, the disenchanter;Rogue's Marker=rogue marker;Mind Cage=royal circlet;Stormbind=rune blast;Stormbind of Teleportation=rune blast of teleportation;Runegraft of Refraction=runegraft of recompense;Iron Hat=rusted casque;Battered Helm=rusted helmet;Imbalanced Guard=sacred bastion;Sacred Crystallised Lifeforce=sacred crystallized lifeforce;Sacred Flora=sacred fauna;Sacrificial Garb=sacrifical garb;Sacrifice Set=sacrifice fragment|sacrifice fragments|vaal fragment|vaal fragments|vaal sacrifice fragments;Samnite Helmet=samite helmet|vaal casque;Sanctuary=sanctuary map;Saresh, of the Weeping Black=saresh, the weeping black;The Library=sarn library;The Sewers=sarn sewers|undying blockage;Scarab of the Sinistral=scarab of bisection;Scarab of the Dextral=scarab of unity;Scriptorium=scriptorium map;Scroll Fragment=scroll of wisdom fragment;Saemus' Gift=seamus' gift;Asenath=sekhema asenath;Deshret=sekhema deshret;Absolution=sentinels of absolution;Sepulchre=sepulchre map;Coiled Wand=serpent wand;Toxic Sewer=sewer map|shaped sewer map|shaped toxic sewer map|toxic sewer map;Crimson Scholar=shadow scholar;Shaggy Monstrosity=shaggy monstrosities;Shaper's Orb=shaped map;Shore=shaped shore map|shore map;Spider Forest=shaped spider forest map|spider forest map;Spider Lair=shaped spider lair map|spider lair map;Strand=shaped strand map|strand map;Temple=shaped temple map|temple map;Thicket=shaped thicket map|thicket map;The Tower=shaped tower map|tower map;Tropical Island=shaped tropical island map|tropical island map;Underground River=shaped underground river map|underground river map;Vaal Pyramid=shaped vaal pyramid map|vaal pyramid decoration|vaal pyramid map;Villa=shaped villa map|villa map;Waste Pool=shaped waste pool map|waste pool map;Wharf=shaped wharf map|wharf map;Key to the Crucible=shaper set;The Rotting Core=shavronne's sorrow;Shiny Reliquary=shiny toy box;Shipyard=shipyard map;Powerful Bond=shocking strikes;Galvanic Arrow=shrapnel shot;Shrine=shrine map;The Siege=siege map;Decaying Reliquary=silent legacy;Silo=silo map;Trapsetter Gloves=sinistral gloves;Siosa=siosa foaga;Siphoning Trap=siphon trap;Sirus, Awakener of Worlds=sirus the awakener|sirus, the awakener|sirus, the awakener of worlds|the awakener;Divinia=sister divinia;Plagued Arachnid Talisman=skittercreep talisman;Threaded Delirium Orb=skittering delirium orb;Molten Xophgraft=smoldering xophgraft;Snipe=snipe support;Soldier Boots=soldier's boots;Life Raker=soul raker;Apprentice Gloves=southswing gloves;Spark of the Nova=spark nova;Cowards' Wail=spectral totem;Splinter of Chayula=splinters of chayula;Splinter of Esh=splinters of esh;Splinter of Xoph=splinters of xoph;Fenumal Plagued Arachnid=split beast;Savage Wounds=splitting strikes;Summon Raging Spirit of Enormity=srs of enormity;Wasting=stabbing thirst;Stagnation=stagnation map;Volatile Presence=stalwart commander;Cannibal=starving cannibal;Static Strike of Gathering Lightning=static strike of gathering;Practical Application=steady hands;Harlequin Mask=steel mask;Storm of Corruption=storm coffer;Wolf Pelt=studded hood;Sulphur Vents=sulfur vents|sulphur vents map;Delve=sulphite veins|voltaxic sulphite vein|voltaxic sulphite veins;Rhex Talisman=summergrand talisman;Summit=summit map;Summon Skeletons of Archers=summon skeletons of archery;Summon Skeletons of Mages=summon skeletons of sorcery|summon skeletons of of sorcery;Sunken City=sunken city map;Merciless Skewering=swift skewering;Catarina, Master of Undeath=syndicate mastermind;Tainted Orb of Fusing=tainted fusing;Avatar of the Hunt=talons of murder;Fetid Shambler=tar zombie;Scare Mask=tarnished mask;Tattoo of the Valako Warrior=tattoo of the valako storm conduit;Preserving Gauntlets=taxing gauntlets;Tectonic Slam=tec slam;Temporal Chains=temp chains;The Tempest's Binding=tempest binding;Rigwald, the Wolven King=thane rigwald;The Ebony Barracks=the barracks;The Conqueror Wurm=the conqueror worm;Kitava, The Destroyer=the destroyer's heart;The Elder=the elder in the shaper's realm;The Encephalophage=the encephelophage;The Ashen Fields=the fortress encampment;Gruthkul, Mother of Despair=the mother of despair|weight of despair;The High Gardens=the pools of terror;The Queen=the queen's tenacity;The Oasis=the sand pit;The Siren's Cadence=the siren's last cadence;Arakaali, Spinner of Shadows=the spinner of shadows;The Coast=the terraces;The Depraved Trinity=the unholy trio;The Upper Sceptre of God=the upper scepter of god;The Upper Prison=the warden's chambers|the warden's quarters;Sharp and Cruel=the weaver's needle;Theatre of Lies=theater of lies|theatre of lies map;Sinner Tricorne=thicket hood;Thief's Torment=thieves torment;Mjolner=thor hammer;Thrill Killer=thrill seeker;Conduit of Lightning=thunder coffer;Heart of Darkness=thunderous salvos;Timeworn Reliquary=timeworn chest;Tentacle Miscreation=titty bitches;Toxic Rain of Sporeburst=tr of sporeburst;Trap=traps and mines;The Oppressor=trash to trash;Warrior's Blood=troll's blood;Tujen=tujen, the haggler|tujen, the harbourmaster;Two-Handed Sword=two hand swords;Maddening Object=uber elder fragment|uber elder fragments;The Lord's Labyrinth=uber lab;Underground Sea=underground sea map;Andvarius=ungil's coil;Orb of Unravelling=unraveling orb;Vaal Bone Warden=vaal bone guardian;Vaal=vaal civilization|vaal empire;Vaal Immortal Call=vaal ic;The Vaal Ruins=vaal ruins level 1|vaal ruins level 2;Shaper=valdo caeserius;Vault=vault map;Vaults of Atziri=vault of atziri;The Haunted Reliquary=vault of venarius;Volatile Dead of Seething=vd of seething;Righteous Path=vengeful commander;Veritania, The Redeemer=veritania's citadel map;Vermillion Ring=vermilion ring;Assured Strike=versatile stance;Victario=victario nevalius|victario, the people's poet;Visceral Reliquary=visceral remnant;Vivid Crystallised Lifeforce=vivid crystallized lifeforce;Voidborn Reliquary=voidborn chest;Volcano=volcano map;Geofri's Baptism=voll's baptism;Wandslinger=wandslinger's prowess;Warcry Mastery=warcry masteries;Call to Arms=warlord's call;Warrior's Legacy=warrior legacy;Wasteland=wasteland map;Watcher's Eye=watcher eye;Waterways=waterways map;Oath of Spring=way of the poacher;Weathered Carving=weathered stones;Bloodsoaked Blade=weeping wounds;Written in Blood=weight lifting;Oubliette Reliquary=what little remains;Wild Crystallised Lifeforce=wild crystallized lifeforce;Might of the Bear=wildwood rucksack;Ambition=will of chaos;Frantic Aspect=winter commander;Natural Authority=words of glory;Aventail Helmet=woven ring coif;Xipocado, Architect to the Queen=xipocado, architect of the queen;Great Crown=zealot's chain coif;Ziggurat=ziggurat map;Abyss Tablet=abyss precursor tablet;Accelerated Growth=accelerated growth i;Malignant Growth=accelerated growth ii;Heirloom Cuffs=advanced aged cuffs;Ceremonial Robe=advanced altar robe;Hatungo Garb=advanced anchorite garb;Staghorn Focus=advanced antler focus;Jagged Spear=advanced barbed spear;Guardian Quarterstaff=advanced barrier quarterstaff;Desert Circlet=advanced beaded circlet;Painted Crest Shield=advanced blazon crest shield;Ancient Mitts=advanced bolstered mitts;Cannonade Crossbow=advanced bombard crossbow;Swift Bracers=advanced bound bracers;Goldwork Sabatons=advanced braced sabatons;Metalworked Tower Shield=advanced braced tower shield;Bandit Mace=advanced brigand mace;Domed Helm=advanced brimmed helm;Massive Spear=advanced broad spear;Lionheart Greaves=advanced bronze greaves;Ring Mail=advanced chain mail;Sandsworn Tiara=advanced chain tiara;Stone Targe=advanced chiseled targe;Mantled Mail=advanced cloaked mail;Rider Bow=advanced composite bow;Structured Hammer=advanced construct hammer;Cabalist Helm=advanced cowled helm;Arcing Quarterstaff=advanced crackling quarterstaff;Waxing Quarterstaff=advanced crescent quarterstaff;Polished Targe=advanced crescent targe;Disintegrating Maul=advanced crumbling maul;Arrayed Focus=advanced crystal focus;Adherent Bow=advanced cultist bow;Zealot Crown=advanced cultist crown;Zealot Greathammer=advanced cultist greathammer;Zealot Gauntlets=advanced doubled gauntlets;Twin Bow=advanced dualstring bow;Twin Crossbow=advanced dyad crossbow;Cultist Tower Shield=advanced effigial tower shield;Noble Greathelm=advanced elite greathelm;Descry Crest Shield=advanced emblem crest shield;Sleek Boots=advanced embossed boots;Trailblazer Armour=advanced explorer armour;Bandit Mask=advanced face mask;Avian Robe=advanced feathered robe;Dunerunner Sandals=advanced feathered sandals;Avian Targe=advanced feathered targe;Jungle Tiara=advanced feathered tiara;Wool Cap=advanced felt cap;Hunting Bracers=advanced firm bracers;Blacksmith Maul=advanced forge maul;Branched Spear=advanced forked spear;Bleak Crossbow=advanced forlorn crossbow;Wayfarer Shoes=advanced frayed shoes;Heavy Plate=advanced full plate;Barbarian Plate=advanced fur plate;Bandage Wraps=advanced gauze wraps;Ornate Cuffs=advanced goldcast cuffs;Barbarous Quarterstaff=advanced gothic quarterstaff;Engraved Helm=advanced guarded helm;Ironwood Targe=advanced hardwood targe;Inquisitor Crown=advanced heavy crown;Noble Tower Shield=advanced heraldric tower shield;Ascetic Garb=advanced hermit garb;Oak Mask=advanced hewn mask;Cursespeaker's Robe=advanced hexer's robe;Skulking Mask=advanced hooded mask;Forest Crown=advanced horned crown;Deerstalker Hood=advanced hunter hood;Treerunner Shoes=advanced hunting shoes;Coursing Spear=advanced hunting spear;Gold Gloves=advanced intricate gloves;Mailed Crown=advanced iron crown;Rugged Cuirass=advanced iron cuirass;Plated Greaves=advanced iron greaves|soldiering greaves;Plated Vestments=advanced ironclad vestments;Steelhead Spear=advanced ironhead spear;Baroque Gloves=advanced jewelled gloves;Dekharan Crest Shield=advanced jingling crest shield;River Raiment=advanced keth raiment;Narrow Hood=advanced lace hood;Bound Boots=advanced laced boots;Bangled Sandals=advanced lattice sandals;Captain Gauntlets=advanced layered gauntlets;Heavy Greathammer=advanced leaden greathammer;Cambric Wraps=advanced linen wraps;Serpentscale Boots=advanced lizardscale boots;Reaching Quarterstaff=advanced long quarterstaff;Soldiering Sabatons=advanced mail sabatons;Chain Vestments=advanced mail vestments;Evangelist Garb=advanced marabout garb;Sandsworn Cuirass=advanced maraketh cuirass;Hallowed Crown=advanced martyr crown;Feathered Mitts=advanced moulded mitts;Snakewood Greathammer=advanced oak greathammer;Glowering Crest Shield=advanced omen crest shield;Adherent Leggings=advanced padded leggings;Aged Tower Shield=advanced painted tower shield;Hunting Coat=advanced pathfinder coat;Fur-lined Targe=advanced pelage targe;Shamanistic Leggings=advanced pelt leggings;Bearskin Mantle=advanced pelt mantle;Templar Vestments=advanced pilgrim vestments;Marching Mace=advanced plated mace;Hallowed Focus=advanced plumed focus;Patchwork Vest=advanced quilted vest;Bulwark Tower Shield=advanced rampart tower shield;Riding Coat=advanced rhoahide coat;Ironmail Gauntlets=advanced ringmail gauntlets;Plated Mitts=advanced riveted mitts;Scoundrel Armour=advanced rogue armour;Braided Cuffs=advanced rope cuffs;Corroded Greathelm=advanced rusted greathelm;Heartcarver Mantle=advanced sacrificial mantle;Golden Mail=advanced scale mail;Hawker's Jacket=advanced scalper's jacket;Runner Vest=advanced scout's vest;Quartered Crest Shield=advanced sectarian crest shield;Refined Bracers=advanced sectioned bracers;Bound Leggings=advanced secured leggings;Lizardscale Coat=advanced serpentscale coat;Rotted Hood=advanced shabby hood;Occultist Mantle=advanced shaman mantle;Cassis Helm=advanced shielded helm|gladiatoral helm;Snakewood Shortbow=advanced shortbow;Engraved Crest Shield=advanced sigil crest shield;Luxurious Robe=advanced silk robe;Elegant Slippers=advanced silk slippers;Bladed Quarterstaff=advanced slicing quarterstaff;Flared Mace=advanced slim mace;Calescent Hammer=advanced smithing hammer;Mercenary Greathelm=advanced soldier greathelm;Ominous Gloves=advanced sombre gloves;Spiked Bracers=advanced spined bracers;Adorned Wraps=advanced spiral wraps;Elegant Greathelm=advanced spired greathelm;Bastion Sabatons=advanced stacked sabatons;Elegant Plate=advanced steel plate;Studded Boots=advanced steeltoe boots|steeltoe boots;Embroidered Gloves=advanced stitched gloves;Carved Greaves=advanced stone greaves;Goldworked Tower Shield=advanced stone tower shield;Mercenary Targe=advanced studded targe;Layered Vest=advanced studded vest;Robust Crossbow=advanced sturdy crossbow;Wrapped Cap=advanced swathed cap;Elegant Mitts=advanced tempered mitts;Solemn Maul=advanced temple maul;Taut Crossbow=advanced tense crossbow;Silverbuckled Shoes=advanced threaded shoes;Jingling Focus=advanced tonal focus;Avian Mask=advanced tribal mask;Elegant Greaves=advanced trimmed greaves;Druidic Circlet=advanced twig circlet;Stone Cuirass=advanced vaal cuirass;Wanderer Armour=advanced vagabond armour;Painted Crossbow=advanced varnished crossbow;Pariah Mask=advanced veiled mask;Soldier Helm=advanced visored helm;Cultist Focus=advanced voodoo focus;Adherent's Raiment=advanced votive raiment;Swift Spear=advanced war spear;Protector Bow=advanced warden bow;Battle Pick=advanced warpick;Oiled Jacket=advanced waxed jacket;Itinerant Jacket=advanced wayfarer jacket;Avian Tiara=advanced wicker tiara;Wreath Focus=advanced woven focus;Homeguard Greathelm=advanced wrapped greathelm;Laced Sandals=advanced wrapped sandals;Militant Bow=advanced zealot bow;Pledge of Absolution=aerisvane's wings;Measured Ammo Conservation=ammo conservation iii;Urgent Totems I=ancestral urgency;Chieftain Sword=ancient greatblade;Charged Dirk=arcane dirk;Arcane Raiment=arcane robe;Rapid Casting I=arcane tempo;Armour Break=armour broken|break armour|breaking armour|broken armour|fully armour broken|fully break|fully breaking armour|fully breaks|fully broken|fully broken armour|overbroken armour;Plumed Cap=armoured cap;Adorned Coat=armoured vest;Artificer's Shard=artificer shard;Atlas=atlas map;Atziri, the Red Queen=atziri's vault|queen atziri;An Audience with the King=audience with the king;Orok Fleshstabber=azakh-kul fleshstabber;Orok Hunter=azakh-kul hunter;Orok Shaman=azakh-kul shaman;Orok Throatcutter=azakh-kul throatcutter;Balbala, the Advisor=balbala, the released;Bear Idol=bear talisman;Master's Will=bidding iii;Mist-shrouded Tome=bile-soaked tome;Surprise Attack=blind i;Blinding Potency=blind ii;Boar Idol=boar talisman;Wisdom of the Maji=bonded modifier;Bone Cage=bone wall;Bounty=bounty i;The Brambleghast=bramble abomination;Breach Tablet=breach precursor tablet;Yaomac's Orb of Sacrifice=brutal orb of sacrifice;Pure Brutality=brutality iii;Apex of Filth=bubbling respite;Masterwork Smith=calzari, masterwork smith;Azak Brute=carver brute;Azak Fledgling=carver fledgling;Azak Fleshstabber=carver fleshstabber;Azak Mauler=carver mauler;Azak Shaman=carver shaman;Azak Spearthrower=carver spearthrower;Azak Stalker=carver stalker;Azak Throatcutter=carver throatcutter;Azak Torchbearer=carver torchbearer;Cast on Critical=cast on crit;Cat Idol=cat talisman;Rattling Sceptre=celebrant sceptre;Chaos Attunement=chaos infusion;Chaotic Surge=chaotic infusion;Charge Regulation=charge infusion;Breach=clasped hand;Threads of Chaos=consuming questions;Vermeil Circlet=coral circlet;Ancestral Crescendo=crescendo iii;Dedalian Crossbow=daedalian crossbow;Dark Effigy=dark effegy;Delirium Tablet=delirium precursor tablet;The Slithering Dead=den of snakes;Liquid Despair=distilled despair;Liquid Disgust=distilled disgust;Liquid Envy=distilled envy;Concentrated Liquid Fear=distilled fear;Diluted Liquid Greed=distilled greed;Diluted Liquid Guilt=distilled guilt;Diluted Liquid Ire=distilled ire;Concentrated Liquid Isolation=distilled isolation;Liquid Paranoia=distilled paranoia;Concentrated Liquid Suffering=distilled suffering;Kalguuran Cuffs=diviner cuffs|verisium cuffs;Incessant Cacophony=dominion over flesh|incessant cacophany;Impending Doom=doom blast;Bullseye=eagle eyes;Elemental Confluence=elemental armament iii;Soaring Midnight=embrace the fall;Charged Sparks=empowered sparks i;Polar Sparks=empowered sparks ii;Encase in Jade=encased in jade;Essence of Abrasion=essence of torment;Sealed Vault=estazunti's vault|vaal vault;Inferno=eternal flame iii;Expedition Tablet=expedition precursor tablet;Ancient Cuffs=expert aged cuffs;Sacramental Robe=expert altar robe|priestess robe;Druidic Focus=expert antler focus;Spiked Spear=expert barbed spear;Aegis Quarterstaff=expert barrier quarterstaff;Ornate Mitts=expert bolstered mitts;Siege Crossbow=expert bombard crossbow;Noble Sabatons=expert braced sabatons;Royal Tower Shield=expert braced tower shield;Marauding Mace=expert brigand mace;Grand Spear=expert broad spear;Sorcerous Tiara=expert chain tiara;Shrouded Mail=expert cloaked mail;Cavalry Bow=expert composite bow;Fortified Hammer=expert construct hammer;Cryptic Helm=expert cowled helm;Bolting Quarterstaff=expert crackling quarterstaff;Lunar Quarterstaff=expert crescent quarterstaff;Baroque Targe=expert crescent targe;Ruination Maul=expert crumbling maul;Leyline Focus=expert crystal focus;Fanatic Bow=expert cultist bow;Fanatic Greathammer=expert cultist greathammer;Cultist Gauntlets=expert doubled gauntlets;Gemini Bow=expert dualstring bow;Gemini Crossbow=expert dyad crossbow;Paragon Greathelm=expert elite greathelm;Brigand Mask=expert face mask;Sandsworn Sandals=expert feathered sandals;Soaring Targe=expert feathered targe;Kamasan Tiara=expert feathered tiara;Woven Cap=expert felt cap;Stalking Bracers=expert firm bracers;Anvil Maul=expert forge maul;Pronged Spear=expert forked spear;Desolate Crossbow=expert forlorn crossbow;Wanderer Shoes=expert frayed shoes;War Wraps=expert gauze wraps;Gleaming Cuffs=expert goldcast cuffs;Sinister Quarterstaff=expert gothic quarterstaff;Warded Helm=expert guarded helm;Divine Crown=expert heavy crown;Vile Robe=expert hexer's robe;Druidic Crown=expert horned crown;Trapper Hood=expert hunter hood;Quickslip Shoes=expert hunting shoes;Stalking Spear=expert hunting spear;Vaal Gloves=expert intricate gloves;Soldier Cuirass=expert iron cuirass;Bulwark Greaves=expert iron greaves|veteran greaves;Orichalcum Spear=expert ironhead spear;Opulent Gloves=expert jewelled gloves;Sekheman Crest Shield=expert jingling crest shield;Flowing Raiment=expert keth raiment;Cinched Boots=expert laced boots;Commander Gauntlets=expert layered gauntlets;Massive Greathammer=expert leaden greathammer;Elegant Wraps=expert linen wraps;Dragonscale Boots=expert lizardscale boots;Striking Quarterstaff=expert long quarterstaff;Veteran Sabatons=expert mail sabatons;Saintly Crown=expert martyr crown;Vaal Mitts=expert moulded mitts;Ironwood Greathammer=expert oak greathammer;Vaal Crest Shield=expert omen crest shield;Faithful Leggings=expert padded leggings;Swiftstalker Coat=expert pathfinder coat;Mammoth Targe=expert pelage targe;Warlock Leggings=expert pelt leggings;Wolfskin Mantle=expert pelt mantle;Crown Mace=expert plated mace;Sacred Focus=expert plumed focus;Fortress Tower Shield=expert rampart tower shield;Steelmail Gauntlets=expert ringmail gauntlets;Knightly Mitts=expert riveted mitts;Dastard Armour=expert rogue armour;Bound Cuffs=expert rope cuffs;Death Mantle=expert sacrificial mantle;Death Mail=expert scale mail;Falconer's Jacket=expert scalper's jacket;Grand Bracers=expert sectioned bracers;Apostle Leggings=expert secured leggings;Wyrmscale Coat=expert serpentscale coat;Conjurer Mantle=expert shaman mantle;Champion Helm=expert shielded helm;Ironwood Shortbow=expert shortbow;Intricate Crest Shield=expert sigil crest shield;Luxurious Slippers=expert silk slippers;Razor Quarterstaff=expert slicing quarterstaff;Flanged Mace=expert slim mace;Molten Hammer=expert smithing hammer;Warmonger Greathelm=expert soldier greathelm;Grim Gloves=expert sombre gloves;Barbed Bracers=expert spined bracers;Vaal Wraps=expert spiral wraps;Masked Greathelm=expert spired greathelm;Fortress Sabatons=expert stacked sabatons;Ornate Plate=expert steel plate;Cavalry Boots=expert steeltoe boots;Vaal Greaves=expert stone greaves;Vaal Tower Shield=expert stone tower shield;Slipstrike Vest=expert studded vest;Stout Crossbow=expert sturdy crossbow;Desert Cap=expert swathed cap;Sacred Maul=expert temple maul;Flexed Crossbow=expert tense crossbow;Charmed Shoes=expert threaded shoes;Soaring Mask=expert tribal mask;Ornate Greaves=expert trimmed greaves;Utzaal Cuirass=expert vaal cuirass;Engraved Crossbow=expert varnished crossbow;Faridun Mask=expert veiled mask;Flying Spear=expert war spear;Guardian Bow=expert warden bow;Strife Pick=expert warpick;Sleek Jacket=expert waxed jacket;Rambler Jacket=expert wayfarer jacket;Skycrown Tiara=expert wicker tiara;Bound Sandals=expert wrapped sandals;Warmonger Bow=expert zealot bow;Compressed Duration I=fast forward;Corrupted Abomination=fleshbind, corrupted abomination;Inevitability=flood of echoes;Kopec's Orb of Sacrifice=fortified orb of sacrifice;Fox Idol=fox talisman;Fracturing Orb=fractured item;Fresh Clip=fresh clip i;Rapid Clip=fresh clip ii;Unchained Beast=goreback, the unchained beast;Greater Essence of Abrasion=greater essence of torment;Lightning Bolt=greater lightning bolt;Cirel's Cultivation=greatwood i;Refracted Infusion=heart of the storm;Horns of Brynden=horns of bynden;Royal Blood Priest=huitzil, royal blood priest;Reverie=husk of dreams;Grasp of the Void=illusory void;Inexorable Critical=inevitable critical|inexorable critical i;Avowed Inexorable Critical=inexorable critical ii;Elemental Surge=infuse weapon;Surging Avatar=infused avatar;Cooldown Recovery I=ingenuity support;Irradiated Tablet=irradiated precursor tablet;Bahlak, the Sky Seer=ixmucane, vulture of chaos;Jagged Ground=jagged ground i;Tectonic Ground=jagged ground ii;Jewelled Gloves=jeweled gloves;Ketzuli, High Priest of the Sun=kaazuli, high priest of the sun;Knockback=knock enemies back|knockback distance|knocking back|knocks back;Phantom Kris=kris knife;Soul Core of Azcapa=large soul core of azcapa;Legacy of Eyes of the Runefather=legacy of a worthy foe;Legacy of Horns of Brynden=legacy of horns of bynden;Thundergod's Wrath=lightning spell on hit;Graven Stakes=load graven stakes;Magnified Area I=magnified effect;Derelict Mansion=mansion in the mists;Rapid Attacks I=martial tempo;Site of the Chosen=martyr of the first edict;Transcendent Limb=mechanical limbs|prosthetic limb;Guardian Construct=menmek, guardian construct;Midnight Dirk=midnight dagger;Nova Projectiles=nova projectiles i;Burst Nova=nova projectiles ii;Overseer Tablet=overseer precursor tablet|overseer's precursor tablet;Owl Idol=owl talisman;Ox Idol=ox talisman;Parry=parried enemies;Dominus' Grasp=piety's mercy;Pin=pin i;Scholar's Raiment=plated raiment;Practical Magic=practical magic i;Elemental Armament I=primal armament;Primate Idol=primate talisman;Kamasa's Orb of Sacrifice=profane orb of sacrifice;Profanity=profanity i;Pervasive Profanity=profanity ii;Projectile Acceleration=projectile acceleration i;Phasing=projectile acceleration ii;Heavy Projectiles I=projectile deceleration i;Heavy Projectiles II=projectile deceleration ii;And Protect me from Harm=protect me from harm;Rabbit Idol=rabbit talisman;Multiplying Squalls=rain dancer;Frantic Rapid Attacks=rapid attacks iii;Shifting Rapid Casting=rapid casting iii;Sable Edge=reach of night;Sap of Nightmares=reality rending;Subjugation=refraction iii;Remnant Potency=remnant potency i;Remnant Resonance=remnant potency ii;Predatory Instinct=reveal weaknesses;Artillery Ballista=ripwire ballista;Risu=risu, faridun defector;Ritual Tablet=ritual precursor tablet;Yugul's Orb of Sacrifice=royal orb of sacrifice;Rune of Liberation=rune of acrobatics;Ruzhan's Gambit=ruzhan's trap;Storm's Recollection=scouring winds;Eshtera's Path=sekhema's resolve;Safrin's Resolve=sekhema's resolve;Zaida's Longevity=sekhema's resolve;Snake Idol=serpent idol|serpent talisman;Raise Shield=shield bash;Shock=shock chance;Mighty Silverfist=silverback blackfist;Siora, Blade of the Mists=siora, blade of mists;Skeletal Arsonist=skeleton arsonist|skeleton arsonists;Spiralling Conspiracy=spiraling conspiracy;Splinter of Lorrata=splinter of loratta;Druidic Staff=spriggan staff;Stag Idol=stag talisman;Quadrilla Sergeant=steelpaw, quadrilla sergeant;Flourished Longsword=stone greatsword;Potent Exposure=strip away;Relentless Stun=stun iii;Acute Affliction=swift affliction iii;Bladed Spear=sword spear;Idol of Eeshta=talisman of eeshta;Idol of Egrin=talisman of egrin;Idol of Grold=talisman of grold;Idol of Maxarius=talisman of maxarius;Idol of Ralakesh=talisman of ralakesh;Idol of Sirrius=talisman of sirrius;Idol of Thruldana=talisman of thruldana;Tame Beast=tamed beast;Tavakai, the Chieftain=tavakai, the consumed|tavakai, the fallen;Temple Tablet=temple precursor tablet;Sacred Reservoir=temporal sandstorm;Thrax, Cyclops of Trarthus=thag-tror, the mammoth;The Blackwood=the beltimber;Freythorn=the canopy;The Catha's Guidance=the catha's balance;Vow of Naoma=the dancing mirage|vow of noama;Dreadnought=the dreadnaught;Brakka, the Withered Crone=the eater of children;Azarian, the Forsaken Son=the forsaken son;The Road Warrior=the immortan;Ogham Manor=the iron manor;Jungle Ruins=the jungle depths;The King in the Mists=the king of the mists;The Burning Monolith=the monolith;The Morrigan's Balance=the morrigan's guidance;The Grelwood=the old forest;Jamanra, the Risen King=the perennial king;The Ezomyte Megaliths=the phaaryl megalith;The Wanderer=the wayfarer;Tor Gul, the Defiler=tor gul;Poison Pustule=toxic pustule;Trarthan Cannon=trathan cannon;Oswald=treasure hunter oswald;The Trial of Chaos=trial of the chaos god;Trial of the Sekhemas=trials of the sekhemas;Twilight Reliquary Key=twilight reliquary;Uncut Spirit Gem=uncut buff skill gem;Upheaval=upheaval i;Seismic Upheaval=upheaval ii;Vaal Axeman=vaal axemen;Sanctuary Sword=vampiric blade;Wildwood Persistence=wildwood persistance;Wolf Idol=wolf talisman;Aeonic Quarterstaff=wyrm quarterstaff;Xesht, We That Are One=xesht, we who are one;Royal Commander=xolotl, royal commander;Xyclucian, the Chimera=xyclucian, the chimeral;Zarokh, the Temporal=zarokh, the eternal";
+window.NOE_OLD_NAMES = "Cosmic Reliquary=a father's love;Lighthouse=a redblade warlord|beacon map|lighthouse map;Flooded Mine=abandoned cavern map|cavern map|flooded mine map|mine map|shaped cavern map|shaped flooded mine map;Abomination=abomination map;Caldera=abyss map|caldera map;Abyss Scarab of Crystals=abyss scarab of edifice;Abyss Scarab of Descending=abyss scarab of emptiness;Abyss Scarab of the Consort=abyss scarab of profound depth|abyssal scarab of the consort;Academy=academy map|shaped academy map;Acid Caverns=acid caverns map|acid lakes|acid lakes map|shaped acid caverns map|shaped acid lakes map;Mortal Set=advanced vaal fragments|mortal fragment;Agent of the Void=agents of the void;Clayshaper=ahkeli, the clayshaper;Al-Hezmin, The Hunter=al-hezmin's citadel map;Alder Spiked Shield=alder spike shield;Alleyways=alleyways map;Curse of the Allflame=allflame encounter|frozen seas;Alloyed Spiked Shield=alloyed spike shield;Alpha's Howl=alpha howl;Orb of Alteration=alt orb|orb of transformation|orbs of alteration;Knife in the Back=ambush and assassinate;Challenging Delirium Orb=amorphous delirium orb;Ancient City=ancient city map|shaped ancient city map|shaped vaal city map|vaal city map;Angelic Kite Shield=angel kite shield;Animate Weapon=animated weapons;Royal Burgonet=annihilator casque;Armageddon Brand=anomalous armageddon brand;Blood and Sand=anomalous blood and sand;Brand Recall=anomalous brand recall;Cyclone=anomalous cyclone|phantasmal cyclone;Dash=anomalous dash;Defiance Banner=anomalous defiance banner;Determination=anomalous determination;Discipline=anomalous discipline;Divine Ire=anomalous divine ire;Dread Banner=anomalous dread banner;Essence Drain=anomalous essence drain;Ethereal Knives=anomalous ethereal knives;Explosive Arrow=anomalous explosive arrow;Flame Dash=anomalous flame dash;Flammability=anomalous flammability;Forbidden Rite=anomalous forbidden rite;Freezing Pulse=anomalous freezing pulse|freeze pulse;Glacial Cascade=anomalous glacial cascade;Grace=anomalous grace;Ground Slam=anomalous ground slam;Haste=anomalous haste;Ice Nova=anomalous ice nova|anomalous vaal ice nova|frost nova;Ice Shot=anomalous ice shot|ice arrow;Ice Spear=anomalous ice spear|phantasmal ice spear;Icicle Mine=anomalous icicle mine|freeze mine;Immortal Call=anomalous immortal call;Incinerate=anomalous incinerate;Leap Slam=anomalous leap slam|phantasmal leap slam;Lightning Strike=anomalous lightning strike|phantasmal lightning strike;Perforate=anomalous perforate;Petrified Blood=anomalous petrified blood;Portal=anomalous portal;Power Siphon=anomalous power siphon|power syphon;Precision=anomalous precision;Puncture=anomalous puncture;Purity of Elements=anomalous purity of elements;Purity of Fire=anomalous purity of fire;Purity of Ice=anomalous purity of ice|anomalous vaal impurity of ice;Purity of Lightning=anomalous purity of lightning;Raise Spectre=anomalous raise spectre|orb spectre|phantasmal raise spectre|raised spectre;Raise Zombie=anomalous raise zombie|summon zombie;Smite=anomalous smite|phantasmal smite;Smoke Mine=anomalous smoke mine|smoke trap;Spark=anomalous spark|phantasmal spark;Spellslinger=anomalous spellslinger|spellslinger support;Summon Ice Golem=anomalous summon ice golem;Summon Lightning Golem=anomalous summon lightning golem;Summon Skeletons=anomalous summon skeletons;Summon Skitterbots=anomalous summon skitterbots;Summon Stone Golem=anomalous summon stone golem;Toxic Rain=anomalous toxic rain|phantasmal toxic rain;Vaal Lightning Strike=anomalous vaal lightning strike;Vaal Summon Skeletons=anomalous vaal summon skeletons;Volatile Dead=anomalous volatile dead;Whirling Blades=anomalous whirling blades;Wither=anomalous wither;Withering Step=anomalous withering step;Forge of the Titans=antique furnace;Simple Sextant=apprentice cartographer's sextant|apprentice cartographers sextant;Field Medicine=aqueous accelerant;Arachnid Nest=arachnid nest map|shaped arachnid nest map;Arachnid Tomb=arachnid tomb map|shaped arachnid tomb map;Arc of Surging=arc of branching;Arcade=arcade map|shaped arcade map;Astrolabe=arcane astrolabe;Arcane Sanctuary=arcane swiftness;Essence Infusion=arcane vision;Arcanist Brand=arcanist brand support;Archbishop Geofri the Abashed=archbishop geofri|archbishop geofri of phrecia;Archive Reliquary=archive cache;Arctic Armour=arctic armor;Creeping Frost=arctic breath;War of Attrition=arena challenger;Dark Arts=arena lord|dauntless zeal;Arena=arena map|shaped arena map;Arid Lake=arid lake map|dried lake map|shaped arid lake map;Eternal Burgonet=armageddon casque;Armourer's Scrap=armor scrap|armour shard;Armoury=armory map|armoury map|shaped armory map|shaped armoury map;To Dust=army of bones;Ikiaho's Promise=arohongui's tending;Sione, Sun's Roar=arohongui, moon's presence;Arrow Dancing=arrow dodging|ondar's guile;Arsenal=arsenal map|shaped arsenal map;Ashen Wood=ashen wood map|ashen woods map|dry woods|dry woods map|shaped ashen wood map;Presage=aspect of the panther;Regicide Mask=assassin mask;Assassin Bow=assassin's bow;Assassin's Favour=assassin's favor;Atoll=atoll map|mountain ledge|mountain ledge map|shaped atoll map;Attack Mastery=attack masteries;Aul, the Crystal King=aul, the last king;Autoexertion=autoexertion support|call to arms support;Automation=automation support;Death and Taxes=avatar of ash|avatar of silence|avatar of winter;Lesson of the Seasons=avatar of the chase;Oath of Winter=avatar of the slaughter;Avatar of the Wilds=avatar of the veil;Awakener's Orb=awakener orb;Ballistics=ballistic mastery|projectile acceleration iii;Deal with the Bandits=bandit lord;Bane=bane support;Baran, The Crusader=baran's citadel map;Barrows=barrows map|shaped barrows map;Basilica=basilica map|the cleansing light;Leather Cap=battered cap;Admonisher=battle cry;Path of Exile Royale=battle royale;Battlemage's Cry=battlemage's cry support;Bazaar=bazaar map;Beach=beach map|shaped beach map;Bestial Maw=beastial maw;Belfry=belfry map;Syndicate Hideout=betrayal safehouse|transportation safehouse;Betrayal Scarab of the Allflame=betrayal scarab of intelligence;Betrayal Scarab of Unbreaking=betrayal scarab of perpetuation;Blackguard of Wrath=blackguard of wraith;Hearty=blade sovereign;Pig-Faced Bascinet=bladed helmet;Explosive Elements=blast cascade;Fugitive Boots=blessed boots;Mycelium Core=blight core|mycelium jewel;Blight=blight encounter;Blight Scarab of the Blightheart=blight scarab of oils;Blighted Map=blight map|blighted lands;Blight-ravaged Map=blight ravaged;Breathstealer=blighted spore;Reap=blood charge|blood charges;Blood Rage=blood frenzy;Courage=bludgeon blitz;Bog=bog map|shaped bog map;Bone Crypt=bone crypt map|catacomb map|catacombs map|shaped bone crypt map|shaped catacombs map;Bramble Valley=bramble valley map;Hive Fortress=breach fortress;Vruun, Marshal of Xesht=breach marshal;Breach Scarab of Instability=breach scarab of lordship;Breach Scarab of the Incensed Swarm=breach scarab of snares;Breach Scarab of the Marshal=breach scarab of splintering;Burial Chambers=burial chambers map|shaped burial chambers map;Miscreation=burning miscreation;Burnished Spiked Shield=burnished spike shield;Cage=cage map;Calaf, Headstaver=calaf, the headstaver;Canyon=canyon map|shaped canyon map;Captain Clayborne, The Accursed=captain clayborne;Captain Fairgraves=captain sigmund fairgraves|fairgraves eternal;Captured Soul=captured soul of arachnoxia|captured soul of avatar of undoing|captured soul of bin'aia, crimson rain|captured soul of captain clayborne, the accursed|captured soul of captain tanner lightfoot|captured soul of corruptor eedaiak|captured soul of fire and fury|captured soul of fragment of winter|captured soul of hybrid widow|captured soul of khor, sister of shadows|captured soul of lord of the ashen arrow|captured soul of lycius, midnight's howl|captured soul of maligaro the mutilator|captured soul of megaera|captured soul of pesquin, the mad baron|captured soul of pirate treasure|captured soul of puruna, the challenger|captured soul of queen of the great tangle|captured soul of the blacksmith|captured soul of the cursed king|captured soul of the hollow lady|captured soul of the primal one|captured soul of the restless shade|captured soul of the sanguine siren|captured soul of the winged death|captured soul of vision of justice|pantheon soul;Carcass=carcass map;Cartography Scarab of Risk=cartography scarab of ascension;Cartography Scarab of the Multitude=cartography scarab of duplication;Lunaris Circlet=carved circlet;Castle Ruins=castle ruins map|shaped castle ruins map|village ruin|village ruin map;Cato, Scholar of Light=cato, defiler of light;The Caverns=caverns level 1|caverns level 2|waterfall cave|waterfall cave level 1|waterfall cave level 2|waterfall caves;Celestial Mathematics=celestial math;Cells=cells map|shaped cells map;Cemetery=cemetery map|shaped cemetery map;Festival Mask=ceremonial mask;Soldier Helmet=chainmail coif;Chambers of Impurity=chambers of impurity map;Orb of Chance=chance orb;Channel=channel map|shaped channel map;Chaos Mastery=chaos masteries;Chaos Orb=chaos sphere;Resonator=chaotic resonator|delve socketable currency|delve stackable socketable currency;Breachstone=charged breachstone|empowered breachstone|enriched breachstone|flawless breachstone|pure breachstone;Inveterate=charging offensive;Chateau=chateau map;Dreamer=chayula, the dreamer;Cholotl, Architect of the War=cholotl, architect of war;Citadel=citadel map;City Square=city square map;Intuition=claws of the pride;Cloak of Defiance=cloak of defience;Clockwork Sentry=clockwork sentries;Cold Mastery=cold masteries;Cold River=cold river map;Colonnade=colonnade map|shaped colonnade map;Colosseum=colosseum map;Safeguard=command of the elements;General Adus=commander adus;Magistrate Crown=commander's ring coif;Greater Black Scythe Artifact=common black scythe artifact;Greater Broken Circle Artifact=common broken circle artifact;Greater Order Artifact=common order artifact;Greater Sun Artifact=common sun artifact;Conquest Helmet=conquest helm;Conservatory=conservatory map;The Constrictor=constrictor-occupied map;Secutor Helm=coolus helmet;Iron Circlet=copper circlet;Iron Mask=copper mask;Coral Ruins=coral ruins map;Core=core map;Devouring Totem=corpse devouring;Rusted Coif=corroded chain coif;Courthouse=courthouse map;Courtyard=courtyard map|shaped courtyard map;Courtyard of Wasting=courtyard of wasting map;Coves=coves map|pirate treasure|shaped coves map;Spider Crab Talisman=crabcrust talisman;Crater=crater map|tribunal map;The Crematorium=crematorium level 1|crematorium level 2;Lava Chamber=crematorium map|lava chamber map;Velka, the Tide Witch=cressie, tamed behemoth;Nightmare Bascinet=crested helmet;Crimson Temple=crimson temple map;Crimson Township=crimson township map;Deft Fossil=crit fossil|enchanted fossil;Infused=critical mass;Chimeric Croaker=croaking chimeral;Prophet Crown=crusader's chain coif;Cursed Crypt=crypt map|cursed crypt map|shaped crypt map|shaped cursed crypt map;Crystal Ore=crystal ore map|shaped crystal ore map|tunnel map;Lifeforce=crystallised lifeforce|crystallized lifeforce|harvest lifeforce;Crystallised Rancour=crystallized rancor|crystallized rancour;Last Rites=cursed concoction;Incursion Thread=cursed treasure;Leer Cast=damage aura;Dannig=dannig, warrior skald|dannig, the blacksmith;Doedre's Spite=dark discourse;Dark Forest=dark forest map;Malicious Intent=dark intent;Dark Bargain of Trarthus=dark pact of trarthus;Curiosity=deadly end;Deathmarked=deadly infusion;Eye of the Storm=deatomisation storm|deatomization storm|inner deatomization storm|outer deatomization storm;Thwarting Gauntlets=debilitation gauntlets;Kalguuran Delirium Orb=decadent delirium orb;Kalguuran Incubator=decadent incubator;Defiled Cathedral=defiled cathedral map;Simulacrum Splinter=delirium fragment|delirium splinter|simulacrum fragment;Desert=desert map|shaped desert map;Desert Spring=desert spring map|oasis map|shaped desert spring map|shaped oasis map;Meginord's Vise=deshret's vise;Ezomyte Burgonet=destroyer casque;Dig=dig map;Wine of the Prophet=divination buff;Divination Scarab of Pilfering=divination scarab of completion;Divination Scarab of Plenty=divination scarab of curation;Purity of Flesh=divine toughness;Dockhand Wraith=dockworker ghost;Domination Scarab of Apparitions=domination scarab of abnormality;Domination Scarab of Evolution=domination scarab of teachings;Dominus=dominus, ascendant;Doryani=doryani of the vaal|doryani, queen's thaumaturgist;Locus of Corruption=double corruption;Plummeting Ursa=drop bear;Drox, The Warlord=drox's citadel map;Peninsula=dry peninsula|dry peninsula map|peninsula map|shaped peninsula map;Dry Sea=dry sea map;Dunes=dunes map|shaped dunes map;Dungeon=dungeon map|shaped dungeon map;Claws of the Magpie=eagle talons;Excavation=elder excavation map|excavation map;Elder's Orb=elder map|elder orb;The Eldritch Decay=elder ground effect;Crest of the Elderslayers=elderslayer fragment;Elemental Hit of the Spectrum=ele hit of the spectrum;Izaro=emperor izaro|izaro phrecius;Voll, Emperor of Purity=emperor voll|high templar voll|voll of thebrus;Steel Circlet=encrusted circlet;Fundamental Fossil=encrusted fossil;Energised Armour=energized amour|energized armor;Enigmatic Defence=enigmatic defense;Deceptive Astrolabe=enshrouded astrolabe;The Enslaver=enslaver-occupied map;The Eradicator=eradicator-occupied map;Gneiss=erosive rubble;Estuary=estuary map;Etched Kite Shield=etched shield;The Eternal Laboratory=eternal library;Close Helmet=executioner casque;Expedition=expedition remnant;Expedition Scarab of Infusion=expedition scarab of the skald;Hybridisation Chamber=experimental chest;Replenishing Remedies=exposure tolerance;Hubris Circlet=ezomyte circlet;Facetor's Lens=facetor lens;Factory=factory map|shaped factory map;Claws of the Falcon=falcon claws;Focal Point=fast and deadly;Faustus=faustus, the fence|faustus, the financier;Fidelitas, the Mourning=fidelitis, the mourning;Fields=fields map;Fencer Helm=finned helmet;Highland Hellion=fire hellion;Pyroclast Mine=fire nova mine;Flame Wall=fire wall;Holy Flame Totem=fire totem|flame totem;Crucible of Flame=fireproof chest;Spiteful Presence=first among equals;Sallet=flanged helmet;Cone Helmet=footman's casque;Forbidden Woods=forbidden woods map;Noble Tricorne=forest hood;Forge of the Phoenix=forge of the phoenix map;Forgotten Reliquary=forgotten guilt;Forking River=forking river map;The Master=forsaken master|master level;Fortress=fortress map;Fossilised Spirit Shield=fossilized spirit shield;Foundry=foundry map;Friedrich Tarollo, Slave Merchant=freidrich tarollo|freidrich tarollo, slave merchant|friedrich tarollo;Frozen Cabins=frozen cabins map;Frozen Legion=frozen sweep;Fungal Hollow=fungal hollow map|springs map;Gardens=gardens map|shaped gardens map;Tinker Gloves=gauche gloves;General's Cry=general's cry support|mirage warriors|mirrage warriors;Geode=geode map|quarry map|shaped geode map|shaped quarry map;Ghetto=ghetto map|shaped ghetto map;Ambush Scarab=gilded ambush scarab|polished ambush scarab|rusted ambush scarab|winged ambush scarab;Blight Scarab=gilded blight scarab|polished blight scarab|rusted blight scarab|winged blight scarab;Breach Scarab=gilded breach scarab|polished breach scarab|rusted breach scarab|winged breach scarab;Bone Circlet=gilded circlet;Elder Scarab=gilded elder scarab|polished elder scarab|rusted elder scarab|winged elder scarab;Expedition Scarab=gilded expedition scarab|polished expedition scarab|rusted expedition scarab|winged expedition scarab;Gilded Sallet=gilded helmet;Shaper Scarab=gilded shaper scarab|polished shaper scarab|rusted shaper scarab|winged shaper scarab;Ultimatum Scarab=gilded ultimatum scarab|polished ultimatum scarab|rusted ultimatum scarab|winged ultimatum scarab;Glacier=glacier map|gorge map;Barbute Helmet=gladiator casque;Deflection=gladiatoral combat;Necromancer Circlet=gleaming circlet;The Goddess Scorned=goddess scourned;Gold=gold coin;Through Sacred Ground=golden hand quest;Demigod's Stride=golden path;Demigod's Triumph=golden radiance;The Dweller of the Deep=grandaddy crab|the deep dweller;Grave Trough=grave trough map;Graveyard=graveyard map|shaped graveyard map;Grotto=grotto map|shaped grotto map;Introspection=grounded commander;Ursine Pelt=grove hood;Toxic Grove=grove vessel;Guarding Gauntlets=gruelling gauntlets;Inevitable Ambush=guardian's aid;Gwennen=gwennen, the gambler;Blunt Trauma=hammer blows;Hand of Heresy=hands of heresy;The Beachhead=harbinger map;Infused Beachhead=harbinger map;Harbinger Scarab of Obelisks=harbinger scarab of discernment;King Harbinger=harbinger boss|regal harbinger;The Harvest=harvest plot|the black core;Overprepared=hasty reconstruction;Haunted Mansion=haunted mansion map;Heart of the Warrior=heart of the gladiator;The Callous Mask=heathen mask;Pact of Lycia=heaven's scourge;Spiritual Command=herd the flock;Hezmana's Bloodlust=hezmana's bloodust;Terrace=high gardens map|shaped terrace map|terrace map;Venarius=high templar venarius;The Refinery=highgate refinery;Hinekora=hinekora, mother of death;Entrench=honed edge;Honoured Alliance=honored alliance;Honoured Tattoo of the Wise=honoured tattoo of the wise man;Orb of Horizons=horizon orb;The Beast=hunted beast;Hunter Hood=hunter cap;Silken Hood=huntress cap;Queen Hyrri Ngamaku=hyrri of ngamakanui;Asenath's Mark=hyrri's mark;Ice Golem=ice elemental;Iceberg=iceberg map;Scroll of Wisdom=id scroll|scrolls of wisdom|wisdom scroll;Cooperation=ignominious fate;Gladiator Helmet=imperial casque;Praetor Crown=imperial chain coif;Essence=imprisoned monster|imprisoned monsters;Infested Valley=infested valley map;Influencing Scarab of Interference=influencing scarab of conversion;Wild Chieftain=infused mod;Crusader Helmet=inlaid chain coif;Maligaro=inquisitor maligaro;Instruments of Virtue=instrument of virtue;Intuitive Link=intuitive link support;The Rusted Bard=iron bard|the iron bard;Iron Reflexes=iron reflex;Ivory Temple=ivory temple map;Jewelled Foil=jeweled foil;Jeweller's Orb=jeweler's orb;Prime Sextant=journeyman cartographer's sextant|journeyman cartographers sextant;Judgement Staff=judgment staff;Lion Pelt=jungle hood;Jungle Valley=jungle valley map;Kadavrus the Defiler=kadavrus, surgeon to the umbra;Kalria, The Fallen=kalria, the risen;King Kaom=karui king;Kinetic Rain=kinetic anomaly;Kingmaker=kingmaker's presence;Karui Shores=kirac's vault;Kishara's Star=kishara star;Oak's Sniper=kraityn's sniper;Blood Crucible=krangled items;Laboratory=laboratory map;Lair=lair map;Lair of the Hydra=lair of the hydra map;Zerphi's Last Breath=last breath;Lava Lake=lava lake map;Ancient Reliquary=legacy relic;Legion Scarab of Treasures=legion scarab of command;Legion=legion encounter|legion monolith;Leo, Wolf of the Pits=leo redmane;Clever Thief=lethal assault;Letters of Exile=letter of exile;Leyline=leyline map|sulphur wastes|sulphur wastes map|torishi, aurora-sage;Lightning Mastery=lightning masteries;Lightning Tendrils=lightning tendies|phantasmal lightning tendrils;Heart of Thunder=lightning weaver;Link Mastery=link masteries;Lioneye's Glare=lionseye glare;Ancient Sculptor=liquid gold;Lookout=lookout map;Ondar, the Betrayer=lord mayor ondar;Rolling Magma=magma orb;Malformation=malformation map|shaped malformation map;Replica Leer Cast=mana regeneration aura;General Marceus Lioneye=marceus lioneye;Marchak, The Betrayer=marchak's annihilator|marchak's eviscerator|marchak's impaler;Mark the Prey=mark the weak;Marshes=marshes map|shaped marshes map;Awakened Sextant=master cartographer's sextant|master cartographers sextant;Master of Blades=master of force;Matua Tupuna=matua tapuna;Mausoleum=mausoleum map;The Maven's Invitation=maven invitation;Maven's Chisel of Threads=maven's chisel of scarabs;Maze=maze map;Maze of the Minotaur=maze of the minotaur map;Trickery=mental acuity;Siege Helmet=mercenary casque;Merveil's Blessed=merveil blessed;Sea Witch=merveil's favored|siren's daughter;The Cavern of Anger=merveil's lair;Merveil, the Siren=merveil, the twisted;Mesa=mesa map|shaped mesa map;Zealot Helmet=mesh chain coif;Metamorph=metamorph boss;Primal Skull Talisman=meteor golem;Azurite Mine Encampment=mine encampment;Mineral Pools=mineral pools map;Mirage=mirage area|mirage double;Mortifying Aspect=modifying aspect|summer commander;Moon Temple=moon temple map;Challenging Incubator=morphing incubator;Mud Geyser=mud geyser map|shaped mud geyser map;Deicide Mask=murder mask;Murder Mitts=murder mits;Museum=museum map|shaped museum map;Museum of Artefacts=museum of artifacts;Scarab of Divinity=mysterious scarab;Tainted Mythic Orb=mythic orb;Necropolis=necropolis map;Mystical Infusion=noxious strike;Bandit=oak's aspirant;Oath of the Maji=oath of the magi;Arcanist's Dominion=occultist's dominion;The Den=old fields cave|the cave;Omen of Trichromatism=omen of blanching;The Vaal Omnitect=omnitect's paralysis|omnitect's thruster;Victario's Flight=ondar's flight;Warrior Training=ophidian aim;Orb of Dominance=orb of domination;Orb of Scouring=orbs of scouring;Orchard=orchard map|shaped orchard map;Lacquered Helmet=ornate helmet;Overgrown Ruin=overgrown ruin map;Overgrown Shrine=overgrown shrine map|shaped overgrown shrine map;Vaal Mask=pagan mask;Defy Pain=pain reaver;Palace=palace map;Plague Mask=palgue mask|wooden mask;Bastion of Elements=paragon of calamity;Park=park map;Pen=pen map;Heart of Destruction=pendulum of destruction;Opulent Fossil=perfect fossil;Solaris Circlet=petrified circlet;Phantasmagoria=phantasmagoria map|shaped phantasmagoria map;Desecrate=phantasmal desecrate;Discharge=phantasmal discharge;Earthquake=phantasmal earthquake;Frostbolt=phantasmal frostbolt;Lancing Steel=phantasmal lancing steel;Lightning Warp=phantasmal lightning warp;Mirror Arrow=phantasmal mirror arrow;Molten Strike=phantasmal molten strike;Rain of Arrows=phantasmal rain of arrows;Seismic Trap=phantasmal seismic trap;Sigil of Power=phantasmal sigil of power;Unearth=phantasmal unearth|bone construct|bone constructs;Winter Orb=phantasmal winter orb;The Crypt=phrecia cathedral;Pier=pier map|shaped pier map;Piety=piety of theopolis;Piety the Empyrean=piety the empyrian;Pit=pit map|shaped pit map;Pit of the Chimera=pit of the chimera map;Plateau=plateau map;Plaza=plaza map;Caustic Arrow=poison arrow;Fluted Bascinet=polished helmet;Sanctum of Immortality=pools coffer;The Wetlands=pools and streams|the spawning ground;Port=port map|quay map|shaped port map;Precinct=precinct map;Destructive Aspect=precise commander;One With Nature=precise interception;Beacon of Corruption=precursor beacon;Tarcus Veruso=prima imperialus;Primal Crystallised Lifeforce=primal crystallized lifeforce;Primordial Blocks=primordial blocks map|torture chamber|torture chamber map;Primordial Pool=primordial pool map|shaped primordial pool map;Shavronne's Tower=prison rooftop;Projectile Mastery=projectile masteries;Sniper's Mark=projectile weakness|sniper mark;Promenade=promenade map|shaped promenade map;Prophecy Wand=prophesy wand;Fangjaw Talisman=protective golem|regenerative golem;Electric Presence=pure commander;The Purifier=purifier-occupied map;Power of Purpose=purpose of power;Oath of Summer=quartz infusion;Atziri, Queen of the Vaal=queen atziri|uber atziri;Garukhan, Queen of the Winds=queen of the winds;Racecourse=racecourse map|shaped racecourse map;Ramparts=ramparts map|shaped ramparts map;Ballista Totem=ranged attack totem;Reaver Helmet=reaver casque;Reckless Defence=reckless defense;Cannibalistic Rite=red storm|vitality extraction;Redemption Sentry=redemption sentries;Reef=reef map|shaped reef map;Reflecting Mist=reflective mist;Orb of Regret=regret orb;Rejuvenation Totem=rejuv totem;Monkey Paw Talisman=relentless rhoa;Relic Chambers=relic chamber map|relic chambers map;Vault Key=reliquary key;Titanic Scarab of Treasures=reliquary scarab of overlords;Titanic Scarab of Legend=reliquary scarab of vision;Remnant of Corruption=remnant of corruption aura;Residence=residence map|shaped residence map;Protection Mastery=resistance and ailment protection mastery;The Tempest=resplendent tempest;Visored Sallet=ribbed helmet;Ridan, Afarud Commander=ridan, of the afarud;Soul of Steel=riddle of steel;Rigwald's Charge=rigvald's charge;Great Helmet=ringmail coif;Acrimony=risk awareness;Ritual Scarab of Wisps=ritual scarab of recognition;Ritual=ritual totem|ritual totems;The Riverways=river crossings;The Climb=rocky climb|the rocky climb;Rog=rog, the dealer|rog, the disenchanter;Rogue's Marker=rogue marker;Mind Cage=royal circlet;Stormbind=rune blast;Stormbind of Teleportation=rune blast of teleportation;Runegraft of Refraction=runegraft of recompense;Iron Hat=rusted casque;Battered Helm=rusted helmet;Imbalanced Guard=sacred bastion;Sacred Crystallised Lifeforce=sacred crystallized lifeforce;Sacred Flora=sacred fauna;Sacrificial Garb=sacrifical garb;Sacrifice Set=sacrifice fragment|sacrifice fragments|vaal fragment|vaal fragments|vaal sacrifice fragments;Samnite Helmet=samite helmet|vaal casque;Sanctuary=sanctuary map;Saresh, of the Weeping Black=saresh, the weeping black;The Library=sarn library;The Sewers=sarn sewers|undying blockage;Scarab of the Sinistral=scarab of bisection;Scarab of the Dextral=scarab of unity;Scriptorium=scriptorium map;Scroll Fragment=scroll of wisdom fragment;Saemus' Gift=seamus' gift;Asenath=sekhema asenath;Deshret=sekhema deshret;Absolution=sentinels of absolution;Sepulchre=sepulchre map;Coiled Wand=serpent wand;Toxic Sewer=sewer map|shaped sewer map|shaped toxic sewer map|toxic sewer map;Crimson Scholar=shadow scholar;Shaggy Monstrosity=shaggy monstrosities;Shaper's Orb=shaped map;Shore=shaped shore map|shore map;Spider Forest=shaped spider forest map|spider forest map;Spider Lair=shaped spider lair map|spider lair map;Strand=shaped strand map|strand map;Temple=shaped temple map|temple map;Thicket=shaped thicket map|thicket map;The Tower=shaped tower map|tower map;Tropical Island=shaped tropical island map|tropical island map;Underground River=shaped underground river map|underground river map;Vaal Pyramid=shaped vaal pyramid map|vaal pyramid decoration|vaal pyramid map;Villa=shaped villa map|villa map;Waste Pool=shaped waste pool map|waste pool map;Wharf=shaped wharf map|wharf map;Key to the Crucible=shaper set;The Rotting Core=shavronne's sorrow;Shiny Reliquary=shiny toy box;Shipyard=shipyard map;Powerful Bond=shocking strikes;Galvanic Arrow=shrapnel shot;Shrine=shrine map;The Siege=siege map;Decaying Reliquary=silent legacy;Silo=silo map;Trapsetter Gloves=sinistral gloves;Siosa=siosa foaga;Siphoning Trap=siphon trap;Sirus, Awakener of Worlds=sirus the awakener|sirus, the awakener|sirus, the awakener of worlds|the awakener;Divinia=sister divinia;Plagued Arachnid Talisman=skittercreep talisman;Threaded Delirium Orb=skittering delirium orb;Molten Xophgraft=smoldering xophgraft;Snipe=snipe support;Soldier Boots=soldier's boots;Life Raker=soul raker;Apprentice Gloves=southswing gloves;Spark of the Nova=spark nova;Cowards' Wail=spectral totem;Splinter of Chayula=splinters of chayula;Splinter of Esh=splinters of esh;Splinter of Xoph=splinters of xoph;Fenumal Plagued Arachnid=split beast;Savage Wounds=splitting strikes;Summon Raging Spirit of Enormity=srs of enormity;Wasting=stabbing thirst;Stagnation=stagnation map;Volatile Presence=stalwart commander;Cannibal=starving cannibal;Static Strike of Gathering Lightning=static strike of gathering;Practical Application=steady hands;Harlequin Mask=steel mask;Storm of Corruption=storm coffer;Wolf Pelt=studded hood;Sulphur Vents=sulfur vents|sulphur vents map;Delve=sulphite veins|voltaxic sulphite vein|voltaxic sulphite veins;Rhex Talisman=summergrand talisman;Summit=summit map;Summon Skeletons of Archers=summon skeletons of archery;Summon Skeletons of Mages=summon skeletons of sorcery|summon skeletons of of sorcery;Sunken City=sunken city map;Merciless Skewering=swift skewering;Catarina, Master of Undeath=syndicate mastermind;Tainted Orb of Fusing=tainted fusing;Avatar of the Hunt=talons of murder;Fetid Shambler=tar zombie;Scare Mask=tarnished mask;Tattoo of the Valako Warrior=tattoo of the valako storm conduit;Preserving Gauntlets=taxing gauntlets;Tectonic Slam=tec slam;Temporal Chains=temp chains;The Tempest's Binding=tempest binding;Rigwald, the Wolven King=thane rigwald;The Ebony Barracks=the barracks;The Conqueror Wurm=the conqueror worm;Kitava, The Destroyer=the destroyer's heart;The Elder=the elder in the shaper's realm;The Encephalophage=the encephelophage;The Ashen Fields=the fortress encampment;Gruthkul, Mother of Despair=the mother of despair|weight of despair;The High Gardens=the pools of terror;The Queen=the queen's tenacity;The Oasis=the sand pit;The Siren's Cadence=the siren's last cadence;Arakaali, Spinner of Shadows=the spinner of shadows;The Coast=the terraces;The Depraved Trinity=the unholy trio;The Upper Sceptre of God=the upper scepter of god;The Upper Prison=the warden's chambers|the warden's quarters;Sharp and Cruel=the weaver's needle;Theatre of Lies=theater of lies|theatre of lies map;Sinner Tricorne=thicket hood;Thief's Torment=thieves torment;Mjolner=thor hammer;Thrill Killer=thrill seeker;Conduit of Lightning=thunder coffer;Heart of Darkness=thunderous salvos;Timeworn Reliquary=timeworn chest;Tentacle Miscreation=titty bitches;Toxic Rain of Sporeburst=tr of sporeburst;Trap=traps and mines;The Oppressor=trash to trash;Warrior's Blood=troll's blood;Tujen=tujen, the haggler|tujen, the harbourmaster;Two-Handed Sword=two hand swords;Maddening Object=uber elder fragment|uber elder fragments;The Lord's Labyrinth=uber lab;Vaal Aspect=ultimatum aspect;Underground Sea=underground sea map;Andvarius=ungil's coil;Orb of Unravelling=unraveling orb;Vaal Bone Warden=vaal bone guardian;Vaal=vaal civilization|vaal empire;Vaal Immortal Call=vaal ic;The Vaal Ruins=vaal ruins level 1|vaal ruins level 2;Shaper=valdo caeserius;Vault=vault map;Vaults of Atziri=vault of atziri;The Haunted Reliquary=vault of venarius;Volatile Dead of Seething=vd of seething;Righteous Path=vengeful commander;Veritania, The Redeemer=veritania's citadel map;Vermillion Ring=vermilion ring;Assured Strike=versatile stance;Victario=victario nevalius|victario, the people's poet;Visceral Reliquary=visceral remnant;Vivid Crystallised Lifeforce=vivid crystallized lifeforce;Voidborn Reliquary=voidborn chest;Volcano=volcano map;Geofri's Baptism=voll's baptism;Wandslinger=wandslinger's prowess;Warcry Mastery=warcry masteries;Call to Arms=warlord's call;Warrior's Legacy=warrior legacy;Wasteland=wasteland map;Watcher's Eye=watcher eye;Waterways=waterways map;Oath of Spring=way of the poacher;Weathered Carving=weathered stones;Bloodsoaked Blade=weeping wounds;Written in Blood=weight lifting;Oubliette Reliquary=what little remains;Wild Crystallised Lifeforce=wild crystallized lifeforce;Might of the Bear=wildwood rucksack;Ambition=will of chaos;Frantic Aspect=winter commander;Natural Authority=words of glory;Aventail Helmet=woven ring coif;Xipocado, Architect to the Queen=xipocado, architect of the queen;Great Crown=zealot's chain coif;Ziggurat=ziggurat map;Abyss Tablet=abyss precursor tablet;Accelerated Growth=accelerated growth i;Malignant Growth=accelerated growth ii;Heirloom Cuffs=advanced aged cuffs;Ceremonial Robe=advanced altar robe;Hatungo Garb=advanced anchorite garb;Staghorn Focus=advanced antler focus;Jagged Spear=advanced barbed spear;Guardian Quarterstaff=advanced barrier quarterstaff;Desert Circlet=advanced beaded circlet;Painted Crest Shield=advanced blazon crest shield;Ancient Mitts=advanced bolstered mitts;Cannonade Crossbow=advanced bombard crossbow;Swift Bracers=advanced bound bracers;Goldwork Sabatons=advanced braced sabatons;Metalworked Tower Shield=advanced braced tower shield;Bandit Mace=advanced brigand mace;Domed Helm=advanced brimmed helm;Massive Spear=advanced broad spear;Lionheart Greaves=advanced bronze greaves;Ring Mail=advanced chain mail;Sandsworn Tiara=advanced chain tiara;Stone Targe=advanced chiseled targe;Mantled Mail=advanced cloaked mail;Rider Bow=advanced composite bow;Structured Hammer=advanced construct hammer;Cabalist Helm=advanced cowled helm;Arcing Quarterstaff=advanced crackling quarterstaff;Waxing Quarterstaff=advanced crescent quarterstaff;Polished Targe=advanced crescent targe;Disintegrating Maul=advanced crumbling maul;Arrayed Focus=advanced crystal focus;Adherent Bow=advanced cultist bow;Zealot Crown=advanced cultist crown;Zealot Greathammer=advanced cultist greathammer;Zealot Gauntlets=advanced doubled gauntlets;Twin Bow=advanced dualstring bow;Twin Crossbow=advanced dyad crossbow;Cultist Tower Shield=advanced effigial tower shield;Noble Greathelm=advanced elite greathelm;Descry Crest Shield=advanced emblem crest shield;Sleek Boots=advanced embossed boots;Trailblazer Armour=advanced explorer armour;Bandit Mask=advanced face mask;Avian Robe=advanced feathered robe;Dunerunner Sandals=advanced feathered sandals;Avian Targe=advanced feathered targe;Jungle Tiara=advanced feathered tiara;Wool Cap=advanced felt cap;Hunting Bracers=advanced firm bracers;Blacksmith Maul=advanced forge maul;Branched Spear=advanced forked spear;Bleak Crossbow=advanced forlorn crossbow;Wayfarer Shoes=advanced frayed shoes;Heavy Plate=advanced full plate;Barbarian Plate=advanced fur plate;Bandage Wraps=advanced gauze wraps;Ornate Cuffs=advanced goldcast cuffs;Barbarous Quarterstaff=advanced gothic quarterstaff;Engraved Helm=advanced guarded helm;Ironwood Targe=advanced hardwood targe;Inquisitor Crown=advanced heavy crown;Noble Tower Shield=advanced heraldric tower shield;Ascetic Garb=advanced hermit garb;Oak Mask=advanced hewn mask;Cursespeaker's Robe=advanced hexer's robe;Skulking Mask=advanced hooded mask;Forest Crown=advanced horned crown;Deerstalker Hood=advanced hunter hood;Treerunner Shoes=advanced hunting shoes;Coursing Spear=advanced hunting spear;Gold Gloves=advanced intricate gloves;Mailed Crown=advanced iron crown;Rugged Cuirass=advanced iron cuirass;Plated Greaves=advanced iron greaves|soldiering greaves;Plated Vestments=advanced ironclad vestments;Steelhead Spear=advanced ironhead spear;Baroque Gloves=advanced jewelled gloves;Dekharan Crest Shield=advanced jingling crest shield;River Raiment=advanced keth raiment;Narrow Hood=advanced lace hood;Bound Boots=advanced laced boots;Bangled Sandals=advanced lattice sandals;Captain Gauntlets=advanced layered gauntlets;Heavy Greathammer=advanced leaden greathammer;Cambric Wraps=advanced linen wraps;Serpentscale Boots=advanced lizardscale boots;Reaching Quarterstaff=advanced long quarterstaff;Soldiering Sabatons=advanced mail sabatons;Chain Vestments=advanced mail vestments;Evangelist Garb=advanced marabout garb;Sandsworn Cuirass=advanced maraketh cuirass;Hallowed Crown=advanced martyr crown;Feathered Mitts=advanced moulded mitts;Snakewood Greathammer=advanced oak greathammer;Glowering Crest Shield=advanced omen crest shield;Adherent Leggings=advanced padded leggings;Aged Tower Shield=advanced painted tower shield;Hunting Coat=advanced pathfinder coat;Fur-lined Targe=advanced pelage targe;Shamanistic Leggings=advanced pelt leggings;Bearskin Mantle=advanced pelt mantle;Templar Vestments=advanced pilgrim vestments;Marching Mace=advanced plated mace;Hallowed Focus=advanced plumed focus;Patchwork Vest=advanced quilted vest;Bulwark Tower Shield=advanced rampart tower shield;Riding Coat=advanced rhoahide coat;Ironmail Gauntlets=advanced ringmail gauntlets;Plated Mitts=advanced riveted mitts;Scoundrel Armour=advanced rogue armour;Braided Cuffs=advanced rope cuffs;Corroded Greathelm=advanced rusted greathelm;Heartcarver Mantle=advanced sacrificial mantle;Golden Mail=advanced scale mail;Hawker's Jacket=advanced scalper's jacket;Runner Vest=advanced scout's vest;Quartered Crest Shield=advanced sectarian crest shield;Refined Bracers=advanced sectioned bracers;Bound Leggings=advanced secured leggings;Lizardscale Coat=advanced serpentscale coat;Rotted Hood=advanced shabby hood;Occultist Mantle=advanced shaman mantle;Cassis Helm=advanced shielded helm|gladiatoral helm;Snakewood Shortbow=advanced shortbow;Engraved Crest Shield=advanced sigil crest shield;Luxurious Robe=advanced silk robe;Elegant Slippers=advanced silk slippers;Bladed Quarterstaff=advanced slicing quarterstaff;Flared Mace=advanced slim mace;Calescent Hammer=advanced smithing hammer;Mercenary Greathelm=advanced soldier greathelm;Ominous Gloves=advanced sombre gloves;Spiked Bracers=advanced spined bracers;Adorned Wraps=advanced spiral wraps;Elegant Greathelm=advanced spired greathelm;Bastion Sabatons=advanced stacked sabatons;Elegant Plate=advanced steel plate;Studded Boots=advanced steeltoe boots|steeltoe boots;Embroidered Gloves=advanced stitched gloves;Carved Greaves=advanced stone greaves;Goldworked Tower Shield=advanced stone tower shield;Mercenary Targe=advanced studded targe;Layered Vest=advanced studded vest;Robust Crossbow=advanced sturdy crossbow;Wrapped Cap=advanced swathed cap;Elegant Mitts=advanced tempered mitts;Solemn Maul=advanced temple maul;Taut Crossbow=advanced tense crossbow;Silverbuckled Shoes=advanced threaded shoes;Jingling Focus=advanced tonal focus;Avian Mask=advanced tribal mask;Elegant Greaves=advanced trimmed greaves;Druidic Circlet=advanced twig circlet;Stone Cuirass=advanced vaal cuirass;Wanderer Armour=advanced vagabond armour;Painted Crossbow=advanced varnished crossbow;Pariah Mask=advanced veiled mask;Soldier Helm=advanced visored helm;Cultist Focus=advanced voodoo focus;Adherent's Raiment=advanced votive raiment;Swift Spear=advanced war spear;Protector Bow=advanced warden bow;Battle Pick=advanced warpick;Oiled Jacket=advanced waxed jacket;Itinerant Jacket=advanced wayfarer jacket;Avian Tiara=advanced wicker tiara;Wreath Focus=advanced woven focus;Homeguard Greathelm=advanced wrapped greathelm;Laced Sandals=advanced wrapped sandals;Militant Bow=advanced zealot bow;Pledge of Absolution=aerisvane's wings;Measured Ammo Conservation=ammo conservation iii;Urgent Totems I=ancestral urgency;Chieftain Sword=ancient greatblade;Charged Dirk=arcane dirk;Arcane Raiment=arcane robe;Rapid Casting I=arcane tempo;Armour Break=armour broken|break armour|breaking armour|broken armour|fully armour broken|fully break|fully breaking armour|fully breaks|fully broken|fully broken armour|overbroken armour;Plumed Cap=armoured cap;Adorned Coat=armoured vest;Artificer's Shard=artificer shard;Atlas=atlas map;Atziri, the Red Queen=atziri's vault|queen atziri;An Audience with the King=audience with the king;Orok Fleshstabber=azakh-kul fleshstabber;Orok Hunter=azakh-kul hunter;Orok Shaman=azakh-kul shaman;Orok Throatcutter=azakh-kul throatcutter;Balbala, the Advisor=balbala, the released;Bear Idol=bear talisman;Master's Will=bidding iii;Mist-shrouded Tome=bile-soaked tome;Surprise Attack=blind i;Blinding Potency=blind ii;Boar Idol=boar talisman;Wisdom of the Maji=bonded modifier;Bone Cage=bone wall;Bounty=bounty i;The Brambleghast=bramble abomination;Breach Tablet=breach precursor tablet;Yaomac's Orb of Sacrifice=brutal orb of sacrifice;Pure Brutality=brutality iii;Apex of Filth=bubbling respite;Masterwork Smith=calzari, masterwork smith;Azak Brute=carver brute;Azak Fledgling=carver fledgling;Azak Fleshstabber=carver fleshstabber;Azak Mauler=carver mauler;Azak Shaman=carver shaman;Azak Spearthrower=carver spearthrower;Azak Stalker=carver stalker;Azak Throatcutter=carver throatcutter;Azak Torchbearer=carver torchbearer;Cast on Critical=cast on crit;Cat Idol=cat talisman;Rattling Sceptre=celebrant sceptre;Chaos Attunement=chaos infusion;Chaotic Surge=chaotic infusion;Charge Regulation=charge infusion;Breach=clasped hand;Threads of Chaos=consuming questions;Vermeil Circlet=coral circlet;Ancestral Crescendo=crescendo iii;Dedalian Crossbow=daedalian crossbow;Dark Effigy=dark effegy;Delirium Tablet=delirium precursor tablet;The Slithering Dead=den of snakes;Liquid Despair=distilled despair;Liquid Disgust=distilled disgust;Liquid Envy=distilled envy;Concentrated Liquid Fear=distilled fear;Diluted Liquid Greed=distilled greed;Diluted Liquid Guilt=distilled guilt;Diluted Liquid Ire=distilled ire;Concentrated Liquid Isolation=distilled isolation;Liquid Paranoia=distilled paranoia;Concentrated Liquid Suffering=distilled suffering;Kalguuran Cuffs=diviner cuffs|verisium cuffs;Incessant Cacophony=dominion over flesh|incessant cacophany;Impending Doom=doom blast;Bullseye=eagle eyes;Elemental Confluence=elemental armament iii;Soaring Midnight=embrace the fall;Charged Sparks=empowered sparks i;Polar Sparks=empowered sparks ii;Encase in Jade=encased in jade;Essence of Abrasion=essence of torment;Sealed Vault=estazunti's vault|vaal vault;Inferno=eternal flame iii;Expedition Tablet=expedition precursor tablet;Ancient Cuffs=expert aged cuffs;Sacramental Robe=expert altar robe|priestess robe;Druidic Focus=expert antler focus;Spiked Spear=expert barbed spear;Aegis Quarterstaff=expert barrier quarterstaff;Ornate Mitts=expert bolstered mitts;Siege Crossbow=expert bombard crossbow;Noble Sabatons=expert braced sabatons;Royal Tower Shield=expert braced tower shield;Marauding Mace=expert brigand mace;Grand Spear=expert broad spear;Sorcerous Tiara=expert chain tiara;Shrouded Mail=expert cloaked mail;Cavalry Bow=expert composite bow;Fortified Hammer=expert construct hammer;Cryptic Helm=expert cowled helm;Bolting Quarterstaff=expert crackling quarterstaff;Lunar Quarterstaff=expert crescent quarterstaff;Baroque Targe=expert crescent targe;Ruination Maul=expert crumbling maul;Leyline Focus=expert crystal focus;Fanatic Bow=expert cultist bow;Fanatic Greathammer=expert cultist greathammer;Cultist Gauntlets=expert doubled gauntlets;Gemini Bow=expert dualstring bow;Gemini Crossbow=expert dyad crossbow;Paragon Greathelm=expert elite greathelm;Brigand Mask=expert face mask;Sandsworn Sandals=expert feathered sandals;Soaring Targe=expert feathered targe;Kamasan Tiara=expert feathered tiara;Woven Cap=expert felt cap;Stalking Bracers=expert firm bracers;Anvil Maul=expert forge maul;Pronged Spear=expert forked spear;Desolate Crossbow=expert forlorn crossbow;Wanderer Shoes=expert frayed shoes;War Wraps=expert gauze wraps;Gleaming Cuffs=expert goldcast cuffs;Sinister Quarterstaff=expert gothic quarterstaff;Warded Helm=expert guarded helm;Divine Crown=expert heavy crown;Vile Robe=expert hexer's robe;Druidic Crown=expert horned crown;Trapper Hood=expert hunter hood;Quickslip Shoes=expert hunting shoes;Stalking Spear=expert hunting spear;Vaal Gloves=expert intricate gloves;Soldier Cuirass=expert iron cuirass;Bulwark Greaves=expert iron greaves|veteran greaves;Orichalcum Spear=expert ironhead spear;Opulent Gloves=expert jewelled gloves;Sekheman Crest Shield=expert jingling crest shield;Flowing Raiment=expert keth raiment;Cinched Boots=expert laced boots;Commander Gauntlets=expert layered gauntlets;Massive Greathammer=expert leaden greathammer;Elegant Wraps=expert linen wraps;Dragonscale Boots=expert lizardscale boots;Striking Quarterstaff=expert long quarterstaff;Veteran Sabatons=expert mail sabatons;Saintly Crown=expert martyr crown;Vaal Mitts=expert moulded mitts;Ironwood Greathammer=expert oak greathammer;Vaal Crest Shield=expert omen crest shield;Faithful Leggings=expert padded leggings;Swiftstalker Coat=expert pathfinder coat;Mammoth Targe=expert pelage targe;Warlock Leggings=expert pelt leggings;Wolfskin Mantle=expert pelt mantle;Crown Mace=expert plated mace;Sacred Focus=expert plumed focus;Fortress Tower Shield=expert rampart tower shield;Steelmail Gauntlets=expert ringmail gauntlets;Knightly Mitts=expert riveted mitts;Dastard Armour=expert rogue armour;Bound Cuffs=expert rope cuffs;Death Mantle=expert sacrificial mantle;Death Mail=expert scale mail;Falconer's Jacket=expert scalper's jacket;Grand Bracers=expert sectioned bracers;Apostle Leggings=expert secured leggings;Wyrmscale Coat=expert serpentscale coat;Conjurer Mantle=expert shaman mantle;Champion Helm=expert shielded helm;Ironwood Shortbow=expert shortbow;Intricate Crest Shield=expert sigil crest shield;Luxurious Slippers=expert silk slippers;Razor Quarterstaff=expert slicing quarterstaff;Flanged Mace=expert slim mace;Molten Hammer=expert smithing hammer;Warmonger Greathelm=expert soldier greathelm;Grim Gloves=expert sombre gloves;Barbed Bracers=expert spined bracers;Vaal Wraps=expert spiral wraps;Masked Greathelm=expert spired greathelm;Fortress Sabatons=expert stacked sabatons;Ornate Plate=expert steel plate;Cavalry Boots=expert steeltoe boots;Vaal Greaves=expert stone greaves;Vaal Tower Shield=expert stone tower shield;Slipstrike Vest=expert studded vest;Stout Crossbow=expert sturdy crossbow;Desert Cap=expert swathed cap;Sacred Maul=expert temple maul;Flexed Crossbow=expert tense crossbow;Charmed Shoes=expert threaded shoes;Soaring Mask=expert tribal mask;Ornate Greaves=expert trimmed greaves;Utzaal Cuirass=expert vaal cuirass;Engraved Crossbow=expert varnished crossbow;Faridun Mask=expert veiled mask;Flying Spear=expert war spear;Guardian Bow=expert warden bow;Strife Pick=expert warpick;Sleek Jacket=expert waxed jacket;Rambler Jacket=expert wayfarer jacket;Skycrown Tiara=expert wicker tiara;Bound Sandals=expert wrapped sandals;Warmonger Bow=expert zealot bow;Compressed Duration I=fast forward;Corrupted Abomination=fleshbind, corrupted abomination;Inevitability=flood of echoes;Kopec's Orb of Sacrifice=fortified orb of sacrifice;Fox Idol=fox talisman;Fracturing Orb=fractured item;Fresh Clip=fresh clip i;Rapid Clip=fresh clip ii;Unchained Beast=goreback, the unchained beast;Greater Essence of Abrasion=greater essence of torment;Lightning Bolt=greater lightning bolt;Cirel's Cultivation=greatwood i;Refracted Infusion=heart of the storm;Horns of Brynden=horns of bynden;Royal Blood Priest=huitzil, royal blood priest;Reverie=husk of dreams;Grasp of the Void=illusory void;Inexorable Critical=inevitable critical|inexorable critical i;Avowed Inexorable Critical=inexorable critical ii;Elemental Surge=infuse weapon;Surging Avatar=infused avatar;Cooldown Recovery I=ingenuity support;Irradiated Tablet=irradiated precursor tablet;Bahlak, the Sky Seer=ixmucane, vulture of chaos;Jagged Ground=jagged ground i;Tectonic Ground=jagged ground ii;Jewelled Gloves=jeweled gloves;Ketzuli, High Priest of the Sun=kaazuli, high priest of the sun;Knockback=knock enemies back|knockback distance|knocking back|knocks back;Phantom Kris=kris knife;Soul Core of Azcapa=large soul core of azcapa;Legacy of Eyes of the Runefather=legacy of a worthy foe;Legacy of Horns of Brynden=legacy of horns of bynden;Thundergod's Wrath=lightning spell on hit;Graven Stakes=load graven stakes;Magnified Area I=magnified effect;Derelict Mansion=mansion in the mists;Rapid Attacks I=martial tempo;Site of the Chosen=martyr of the first edict;Transcendent Limb=mechanical limbs|prosthetic limb;Guardian Construct=menmek, guardian construct;Midnight Dirk=midnight dagger;Nova Projectiles=nova projectiles i;Burst Nova=nova projectiles ii;Overseer Tablet=overseer precursor tablet|overseer's precursor tablet;Owl Idol=owl talisman;Ox Idol=ox talisman;Parry=parried enemies;Dominus' Grasp=piety's mercy;Pin=pin i;Scholar's Raiment=plated raiment;Practical Magic=practical magic i;Elemental Armament I=primal armament;Primate Idol=primate talisman;Kamasa's Orb of Sacrifice=profane orb of sacrifice;Profanity=profanity i;Pervasive Profanity=profanity ii;Projectile Acceleration=projectile acceleration i;Phasing=projectile acceleration ii;Heavy Projectiles I=projectile deceleration i;Heavy Projectiles II=projectile deceleration ii;And Protect me from Harm=protect me from harm;Rabbit Idol=rabbit talisman;Multiplying Squalls=rain dancer;Frantic Rapid Attacks=rapid attacks iii;Shifting Rapid Casting=rapid casting iii;Sable Edge=reach of night;Sap of Nightmares=reality rending;Subjugation=refraction iii;Remnant Potency=remnant potency i;Remnant Resonance=remnant potency ii;Predatory Instinct=reveal weaknesses;Artillery Ballista=ripwire ballista;Risu=risu, faridun defector;Ritual Tablet=ritual precursor tablet;Yugul's Orb of Sacrifice=royal orb of sacrifice;Rune of Liberation=rune of acrobatics;Ruzhan's Gambit=ruzhan's trap;Storm's Recollection=scouring winds;Eshtera's Path=sekhema's resolve;Safrin's Resolve=sekhema's resolve;Zaida's Longevity=sekhema's resolve;Snake Idol=serpent idol|serpent talisman;Raise Shield=shield bash;Shock=shock chance;Mighty Silverfist=silverback blackfist;Siora, Blade of the Mists=siora, blade of mists;Skeletal Arsonist=skeleton arsonist|skeleton arsonists;Spiralling Conspiracy=spiraling conspiracy;Splinter of Lorrata=splinter of loratta;Druidic Staff=spriggan staff;Stag Idol=stag talisman;Quadrilla Sergeant=steelpaw, quadrilla sergeant;Flourished Longsword=stone greatsword;Potent Exposure=strip away;Relentless Stun=stun iii;Acute Affliction=swift affliction iii;Bladed Spear=sword spear;Idol of Eeshta=talisman of eeshta;Idol of Egrin=talisman of egrin;Idol of Grold=talisman of grold;Idol of Maxarius=talisman of maxarius;Idol of Ralakesh=talisman of ralakesh;Idol of Sirrius=talisman of sirrius;Idol of Thruldana=talisman of thruldana;Tame Beast=tamed beast;Tavakai, the Chieftain=tavakai, the consumed|tavakai, the fallen;Temple Tablet=temple precursor tablet;Sacred Reservoir=temporal sandstorm;Thrax, Cyclops of Trarthus=thag-tror, the mammoth;The Blackwood=the beltimber;Freythorn=the canopy;The Catha's Guidance=the catha's balance;Vow of Naoma=the dancing mirage|vow of noama;Dreadnought=the dreadnaught;Brakka, the Withered Crone=the eater of children;Azarian, the Forsaken Son=the forsaken son;The Road Warrior=the immortan;Ogham Manor=the iron manor;Jungle Ruins=the jungle depths;The King in the Mists=the king of the mists;The Burning Monolith=the monolith;The Morrigan's Balance=the morrigan's guidance;The Grelwood=the old forest;Jamanra, the Risen King=the perennial king;The Ezomyte Megaliths=the phaaryl megalith;The Wanderer=the wayfarer;Tor Gul, the Defiler=tor gul;Poison Pustule=toxic pustule;Trarthan Cannon=trathan cannon;Oswald=treasure hunter oswald;The Trial of Chaos=trial of the chaos god;Trial of the Sekhemas=trials of the sekhemas;Twilight Reliquary Key=twilight reliquary;Uncut Spirit Gem=uncut buff skill gem;Upheaval=upheaval i;Seismic Upheaval=upheaval ii;Vaal Axeman=vaal axemen;Sanctuary Sword=vampiric blade;Wildwood Persistence=wildwood persistance;Wolf Idol=wolf talisman;Aeonic Quarterstaff=wyrm quarterstaff;Xesht, We That Are One=xesht, we who are one;Royal Commander=xolotl, royal commander;Xyclucian, the Chimera=xyclucian, the chimeral;Zarokh, the Temporal=zarokh, the eternal";
 
 /* Links between things: what they give, what they are made on, what is next to them. Written by tools/build-links.mjs */
 window.NOE_TOLD = "1 Vaal:Ahn's Heritage,Ancient Waystones,Atziri's Acuity,Atziri's Disfavour,Atziri's Foible,Atziri's Mirror,Atziri's Promise,Atziri's Reflection,Atziri's Splendour,Atziri's Step,Bloodseeker,Demon Stitcher,Doomfletch's Prism,Doryani's Delusion,Doryani's Fist,Drillneck,Hateforge,Mahuxotl's Machination,Offering to the Serpent,Panquetzaliztli,Rathpith Globe,Rearguard,Rebuke of the Vaal,Rumi's Concoction,Sacrificial Harvest,Soul Ripper,Soul Tether,Soulthirst,String of Servitude,The Adorned,The Queen's Hunger,The Vertex,Zeel's Amplifier;1 Doryani:Blood of Corruption,Cane of Unravelling,Doryani's Catalyst,Doryani's Delusion,Doryani's Fist,Doryani's Invitation,Dream Fragments,Fate of the Vaal,Panquetzaliztli,Timetwist,Vaal Caress;1 Queen:Ahuana's Bite,Atziri's Acuity,Atziri's Disfavour,Atziri's Mirror,Atziri's Promise,Atziri's Reflection,Atziri's Splendour,Atziri's Step,Blood of Corruption,Cane of Unravelling,Doryani's Delusion,Doryani's Invitation,Dreadmaidens' Sacrament,Ordered Fate,Pledge of Hands,The Vertex,Timetwist,Transcendent Spirit,Vaal Caress;1 Shavronne:Eldritch Knowledge,Scold's Bridle,Shavronne's Gambit,Shavronne's Revelation,Shavronne's Wrappings;1 Brutus:Brutus' Lead Sprinkler,Shavronne's Gambit,Shavronne's Revelation,The Warden's Brand;1 Kadavrus:Femurs of the Saints,Shavronne's Revelation,Violent Dead;1 Daresso:Combat Focus,Daresso's Courage,Daresso's Defiance,Daresso's Salute,Perseverance,Ring of Blades,Star of Wraeclast;1 Voll:Brightbeak,Combat Focus,Inevitability,The Vigil,The Writhing Jar,Voll's Devotion,Voll's Protector;1 Victario:Marylene's Fallacy,Nevalius Inheritance,Sudden Ignition,Tear of Purity,The Three Dragons,Victario's Acuity,Victario's Flight,Victario's Influence;1 King:Abberath's Hooves,Abberath's Horn,Aul's Uprising,Blood of the Karui,Daresso's Defiance,Kingmaker,Misinformation,Pearl of Tsoatha,Perseverance,Skullhead,The Brine Crown,Tidebreaker,Uzaza's Valley;1 Molten:Blackgleam,Redblade Tramplers,The Signal Fire;1 Fire:Berek's Respite,Chernobog's Pillar,Faminebind,Forbidden Flame,Mokou's Embrace,The Signal Fire,Wings of Entropy;1 Last:Ancient Waystones,Aul's Uprising,Saqawal's Nest,Wildwrap;1 Great:Architect's Hand,Faminebind,Ngamahu Tiki,Scornflux,Svalinn,The Magnate,The Nomad,The Tactician,Zeel's Amplifier;1 Malachai:Collateral Damage,Essence Worm,Honourhome,Lightning Coil,Malachai's Awakening,Malachai's Simula,Omen on the Winds;1 Guardian:Malachai's Awakening,Malachai's Simula,The Blood Dance;1 Kaom:Ashcaller,Blood of the Karui,Combat Focus,Headhunter,Kaom's Command,Kaom's Primacy,Kaom's Sign,Kaom's Way,Lavianga's Spirit,Lavianga's Wisdom,Meginord's Girdle,Ngamahu's Sign,Pitch Darkness,Skirmish,Tasalio's Sign,Tavukai,The Gull,Valako's Sign,Wildfire;1 Geofri:Duskdawn,Geofri's Baptism,Geofri's Devotion,Geofri's Legacy,Maligaro's Cruelty,Realm Ender;1 Maligaro:Carcass Jack,Doedre's Malevolence,Doedre's Tenure,Doedre's Tongue,Duskblight,Dusktoe,Fidelitas' Spike,Growing Agony,Maligaro's Lens,Maligaro's Restraint,Maligaro's Virtuosity,Static Electricity,Void Battery;1 Doedre:Doedre's Elixir,Doedre's Malevolence,Doedre's Skin,Doedre's Tenure;1 Asenath:Asenath's Chant,Asenath's Mark,Darkscorn;1 Heart:Cloak of Defiance,Iron Heart,Ming's Heart,The Iron Fortress;1 Atziri:Atziri's Acuity,Atziri's Disfavour,Atziri's Mirror,Atziri's Promise,Atziri's Reflection,Atziri's Reign,Atziri's Splendour,Atziri's Step,Bloodsoaked Medallion,Chill of Corruption,The Vertex,Vaal Sentencing;1 Black:Atziri's Foible,Aukuna's Will,Roth's Reach,The Siege,Vorana's March;1 White:Atziri's Foible;1 Shackled:The Aylardex;1 Book:Eye of Innocence;1 Innocence:Eye of Innocence,Original Sin;1 Spirit:Darkscorn,Ngamahu Tiki;1 Lavianga:Ashcaller,Blood of the Karui,Headhunter,Lavianga's Spirit,Lavianga's Wisdom,Tavukai,The Blood Dance,The Gull;1 Beidat:Tainted Pact;1 Toryal:Khatal's Weeping;1 First:Cadigan's Authority,Craiceann's Carapace,Craiceann's Chitin,Craiceann's Pincers,Craiceann's Tracks,Farrul's Bite,Farrul's Chase,Farrul's Fur,Farrul's Pounce,Feastbind,Fenumus' Shroud,Fenumus' Spinnerets,Fenumus' Toxins,Fenumus' Weave,Firesong,Natural Hierarchy,Rigwald's Curse,Saqawal's Flock,Saqawal's Nest,Saqawal's Talons,Saqawal's Winds,The Monastery Bell,Uzaza's Valley,Vaal Caress;1 Mother:Faminebind,The Retch,Uul-Netol's Kiss;1 Zerphi:Soulthirst;1 Sword:Daresso's Defiance,Perseverance;1 Hands:The Druggery;1 High:Ceinture of Benevolence,Dawnbreaker,Doryani's Prototype,Hand of Heresy,Soulbound,Temptation Step,The Unblinking Eye,The Writhing Jar,Wine of the Prophet;1 Maxarius:Ceinture of Benevolence,Dawnbreaker;1 Brittle:The Perfect Form;1 Soul:Soul Strike,The Covenant;1 Blood:Redblade Banner,The Covenant;1 Kitava:Kitava's Feast,Kitava's Thirst,Utula's Hunger;1 Marceus:Lioneye's Glare,Lioneye's Remorse,Lioneye's Vision,Pitch Darkness;1 Beast:Belly of the Beast;1 Chaos:Cherrubim's Maleficence,Ixchel's Temptation,Ming's Heart;1 Dominus:Doryani's Prototype;1 Solaris:Corona Solaris,Crystal Vault,Invictus Solaris,Magna Eclipsis,Night's Hold,Prismatic Eclipse;1 Olroth:Olroth's Charge,Olroth's Resolve;1 Master:Dream Fragments,Ichimonji,Ralakesh's Impatience;1 Varashta:The Flame of Hope;1 Sekhema:Advancing Fortress,Aukuna's Will,Darkscorn,Snakebite,Steel Spirit,The Dark Monarch,The Flame of Hope,The Hallowed Monarch,The Siege;1 Batoor:The Bane of Hope;1 Rigwald:Quill Rain,Rigwald's Charge,Winter's Bounty;1 Atalui:Bloodseeker,Soul Ripper;1 Nightmare:Corrupted Energy,The Whispering Ice;1 Siosa:Ancient Waystones;1 Bertrand:Goblinedge;1 Fairgraves:Fairgraves' Tricorne,Ngamahu's Flame;1 Uhtred:Starlight Chalice;1 Coven:Dreadmaidens' Sacrament,Ordered Fate;1 Marcus:Abhorrent Interrogation;1 Storm:Berek's Grip,Berek's Respite,Facebreaker;1 Deshret:Advancing Fortress,Careful Planning,Snakebite;1 Xibaqua:Demon Stitcher,Mask of the Stitched Demon;1 Chitus:Chitus' Apex,Chitus' Needle,Combat Focus,Emperor's Vigilance,Empire's Grasp,First Snow,Inevitability,Might and Influence,Prospero's Protection,Rapid Expansion,Weight of the Empire;1 Izaro:Glitterdisc,Inevitability,Izaro's Dilemma,Spine of the First Claimant,Winds of Change,Xirgil's Crank;1 Ancient:Elevore,Rain of Splinters;1 Furious:Replica Alpha's Howl;1 Cadigan:Cadigan's Authority,Cadigan's Crown;1 Viper:Maw of Conquest;1 Saresh:The Dark Monarch,The Hallowed Monarch;1 Burning:Crown of Eyes;1 Garukhan:The Hallowed Monarch;1 Tukohama:Kitava's Thirst,Tukohama's Fortress;1 Thane:Firesong;1 Barkhul:Brawn;1 Ondar:Prospero's Protection,Weight of the Empire;1 Blind:The Vigil;1 Chayula:The Blue Dream,The Green Dream,The Red Dream;1 Titan:The Redblade;1 Rust:The Goddess Scorned;1 Lunaris:Corona Solaris,Magna Eclipsis,Prismatic Eclipse;1 Kiloava:Valako's Sign;1 Herald:Valako's Sign;1 Water:Tasalio's Sign;1 Rakiata:Tasalio's Sign;1 Akoya:Ngamahu's Sign;1 Void:Mark of the Elder;1 Priest:Soulbound;1 Atazek:Soulbound;1 Broken:The Will of Xoph;1 Sasan:The Bandit Lord's Band;1 Witch:Pearl of Tsoatha,The Draugur's Lantern;1 Champion:Spine of the First Claimant;1 Lord:Dawnbreaker,Replica Earendel's Embrace;1 Bone:Replica Earendel's Embrace;1 Font:Replica Nebulis;1 Guard:The Whispering Ice;1 Rashi:The Sacred Chalice;1 Rukh:The Desecrated Chalice;1 Cursed:Voidhome;1 Trinian:Mystic Refractor;1 Prime:Mystic Refractor;1 Stone:Piscator's Vigil;2 Great:Ashrend,Bluetongue,Lightning Coil,Svalinn;2 Fire:Ashrend,Berek's Respite,Chernobog's Pillar,Fireflower,Sacred Flame;2 Lachlann:Ashrend,Redbeak;2 Varashta:Sands of Silk,The Flame of Hope;2 Sekhema:Crest of Ardura,Daevata's Wind,Eshtera's Path,Hiltless,Molten Tenet,Safrin's Resolve,Sands of Silk,The Flame of Hope,The Thaumic Draw,Vow of Naoma,Zaida's Longevity;2 Atziri:Ako's Answer,Atziri's Acuity,Atziri's Splendour,Atziri's Step,Quatl's Molt,The Vertex,Zerphi's Genesis;2 Saresh:Grasp of Undeath,Hand of Weeping Black,Necromantle;2 Soul:The Covenant;2 Blood:Blood Price,Hiltless,Redflare Conduit,Shiversting,The Covenant;2 Heart:Cloak of Defiance,Guiding Palm of the Heart,Ming's Heart;2 Hallowed:Silks of Veneration;2 Nightmare:Belly of the Beast;2 Beast:Belly of the Beast;2 Malachai:Belly of the Beast;2 Dominus:Doryani's Prototype;2 High:Corona of the Red Sun,Doryani's Prototype,The Hallowed Monarch;2 Daresso:Daresso's Defiance,Silverthorne;2 Barkhul:Daresso's Defiance;2 Solaris:Icetomb;2 Goddess:Arakaali's Gift,Reverie;2 Voll:Spire of Ire,The Hallowed Monarch,Voll's Protector;2 Rakiata:Waveshaper;2 First:Agnar,Bluetongue,Dreadroar,Elevore,Fellflight,Northpaw,The Unleashed;2 Master:Apron of Emiran,Dream Fragments,The Watcher in the Dark;2 Queen:Atziri's Acuity,Atziri's Contempt,Atziri's Splendour,Atziri's Step,Serpent's Egg,The Vertex,Viper's Pledge;2 Vaal:Atziri's Acuity,Atziri's Splendour,Atziri's Step,Demon Stitcher,Drillneck,Flesh Crucible,Hateforge,Mahuxotl's Machination,Powertread,Quecholli,Rathpith Globe,Rearguard,Safrin's Resolve,Soul Tether,The Adorned,The Vertex;2 Viper:Constricting Command;2 Royal:Constricting Command,The Celestial Brace;2 Xibaqua:Demon Stitcher,Mask of the Stitched Demon;2 Burning:Crown of Eyes;2 Shavronne:Scold's Bridle;2 King:Aegis Aurora,Keelhaul,The Honoured Dead,Tidebreaker;2 Cadigan:Duality,The Celestial Brace,The Honoured Dead;2 Dishonoured:Atsak's Sight;2 Victario:The Three Dragons;2 Chitus:Empire's Grasp,Screamcatcher;2 Aldur:Aegis Aurora,The Celestial Brace;2 Maligaro:Doedre's Tenure,Duskblight,Maligaro's Virtuosity,Screamcatcher,Spire of Ire,The Prisoner's Manacles;2 Doedre:Doedre's Tenure;2 Diamora:Nightscale;2 Molten:Blackgleam,Molten Tenet,Redblade Banner,Torchoak Step;2 Water:Kaom's Roots;2 Kaom:Ancestral Arbalest,Ashcaller,Headhunter,Kaom's Roots,Lavianga's Spirits,Meginord's Girdle,Ngamahu's Chosen;2 Conqueror:Kaom's Roots;2 Draven:Dionadair,Dunkelhalt,The Sentry;2 Baran:Stalwart Ode;2 Black:Cursecarver,Grasp of Undeath,Hiltless,Murkshaft;2 Asinia:Spinehail;2 Lunaris:The Everlasting Gaze;2 Thane:Agnar,Bluetongue,Fellflight,Greentusk,Ironbound,Midnight Braid,Nighthowl;2 Rigwald:Greentusk,Midnight Braid,Nighthowl,Quill Rain;2 Farrul:Dreadroar;2 Saqawal:Fellflight,Redbeak;2 Varric:Agnar,Bluetongue,Fellflight;2 Kabala:Bijouborne,Serpent's Egg;2 Doryani:Dream Fragments,Quecholli;2 Chaos:Ming's Heart;2 Innocence:Original Sin;2 Storm:Berek's Grip,Berek's Respite;2 Lavianga:Ashcaller,Headhunter,Lavianga's Spirits;2 Tukohama:Blood of the Warrior,Marohi Erqi;2 Uhtred:Uhtred's Chalice;2 Garukhan:Edge of Confluence;2 Brutus:Brutus' Lead Sprinkler;2 Infinite:Twisted Empyrean;2 Beira:Winter's Bite;2 Druid:Ervig's Cane,Hysseg's Claw;2 Gemling:Screamcatcher;2 Marceus:Lioneye's Glare;2 Dawn:Penance;2 Book:Guiding Palm;2 Benevolent:Guiding Palm,Palm of the Dreamer;2 Twisted:Death's Hand;2 Tormented:Death's Hand;2 Gruthkul:Fury of the King;2 Mother:Fury of the King;2 Spirit:Nascent Hope,Rite of Passage;2 Arbiter:Solus Ipse;2 Zerphi:Zerphi's Genesis;2 Olroth:Olroth's Resolve;2 Ghorr:The Gnashing Sash;2 Beidat:Bursting Decay";
@@ -43261,9 +43253,9 @@ window.NOE_ATLAS2 = "Serle's Legacy/circle+mapboss/1q.n.27|Edict's Aftermath/ess
 window.NOE_ATLAS = "Vivid Memories/synthesis+mapboss/|Ancient Writings/expedition/52|Outside Entities//6a.65.4n.1w|Battle-Tested/legion/|Exodus of Souls/torment/62.65.4n|Fortune's Favour/ore/8|Arbitrary Tenets/ritual+gamble/3i.1r|Drawn to Power/shrine+packs/2h.3h|Yield Upon Yield/ore/5|Wellspring of Creation//4k.60.59.1w|Multiple Fronts/breach/1g|Mystical Woods/wildwood/|Suffused with Darkness/abyss/4z|Rampant Infection/blight/4z|Exotic Repositories/strongbox+mercenary/21|Mycelial Swarm/blight/5n.3e|Trialmaster's Boon/ultimatum/3c|Seance/torment+rare/2|What Lies Beneath/expedition+quantity/5v.1q.36|Educated Upbringing/memory/5l.40|Hidden Flank/syndicate/9|Shaping the Valleys/gamble/2p|Architects of Demise/incursion+torment/|Hunting Grounds/menagerie/13.3h|Kalguuran Companionship/expedition/3h|Haruspicy/cards+packs/1a.3z.w|Etched by Acid/eater/45|Group Solidarity/packs/2p|Paranormal Meeting/torment/|Prolific Essence/essence/4z|Bound for Utzaal/ultimatum/|Beckoning Horror/shrine/|Awakened Depths/abyss/p.1a.3z|Gruelling Gauntlet/ultimatum/15.2m|Leader of Men/legion+quantity/36|Coercive Interrogation/syndicate/|Bonded for Life/menagerie/|Soldiers of Yore/incursion+packs/4h|Recrystallisation/essence+corrupt/1w.1p.2|Endangered Species/menagerie/n.3h|Sacrificial Due/ritual/|Stand Your Ground/ultimatum/x.2m|Torn Veil/demons/|Blood Pact/ritual/61.1c|Remnants of the Past/mapboss/|Arboriculture/harvest/25|Blended Realities//4u.48.36.38|Altered Prophecy/cards/5z|Flexible Dogma/ritual/61.17|Extreme Archaeology/expedition/3j.47|Anomie/rare/5z|Timeworn Sands/mirage/4n|Massing Forces/breach/a|Ailith's Provocation/breach/2q|Stacked Odds/mercenary/|Descent Into Madness/delirium/1w.4x.51|Twilit Hollow/wildwood/5z|Metamorphic Refinement/ore/25|Security Measures/strongbox/|Imperfect Reflections/rare/2y|Trarthan Policy/mercenary/39|Commensurate Corruption/essence/1w.12.2|True Terrors/mapboss/36.i|Burial Rites/ritual/6.3i|Lost in Transit/ore/|Conquered Conquerors/conqueror+mapboss/|The Most Toys/maven+mapboss+gamble/3b|Darkness Rising/abyss/5g.27|Divide and Conquer/breach/43.1j.4x.51|Lightless Chasm/abyss/|Fortune Seeker/strongbox/|Supplication/shrine/|Fata Morgana/mirage/|The Paths Not Taken/cards+gamble/6d.37.4i.2f|Dead and Buried/expedition/|Clawed Open/breach+rare/3p|Verisium Infusion/ore/2a.3l.6e.5s|Verdant Lands/harvest+gamble/19.1l|Cassia's Pride/blight/69|Reactive Swarm/abyss/5g.1v|Hidden Horrors/strongbox/|Beasts of Prey/menagerie/|Crimson Infusion/ore+corrupt/3l.24.6e.5s|Tamper-Proof/strongbox/4g.64.3c|Royal Guard/rogueexile+mapboss/|Arch Enemy/rogueexile/3r|Trial by Fire/ultimatum+quantity+experience/|Time Dilation/incursion/2x.21|Shaping the Mountains/rare/3h.3c|Syncretism/shrine+gamble/7.3h|Invasive Adversaries/packs/65|Unconditional Release/syndicate/2.2r|Crystal Lattice/essence/5d.46.48.4u|Exiled Will/rogueexile+torment/38.1a.36|Ancient Machinations/ultimatum+gamble/x.15|Violent Skirmish/breach/1w.43|Sprawling Veins/blight/4z|Celestial Presence//l.4v.4w.r|Protracted Siege/breach/1h|Enduring Legacy/syndicate/2j.2|Subtle Manipulations/thread/|Path of Worship/shrine/4z|Rampant Growth/eater+quantity+packs/36.1a|Malignant Modifiers//|Affluent Parasites/mapboss/5z|Passage of Time/incursion+quantity/2f.21|Seeing Double/rogueexile+rare+quantity/1n|Virulent Plague/blight/1w|Abyssal Army/abyss+experience/44.4n|Multiplying Modifiers/thread/|Unrelenting Torment/torment+mapboss/3v|Phantom Anomalies//|Apex Predators/menagerie/4q|Trarthan Vapours/mercenary/5h.4a|Eldritch Gaze/eater/2u.1a.38.2l|Fate Bespoken/cards+mapboss+quantity/21|Ruckus/rogueexile/2l.1a.36|House Supremacy/mercenary/1o|Significant Troves/thread+mapboss/1w|Destructive Play/maven+mapboss/1u|Twist of Fate/corrupt+gamble/5w.2b.64.2g|Mounting Modifiers//1a|Biological Vector/blight+gamble/5n.f|Immunosuppression/blight/2.65.4n.1w|Shaping the Skies/packs/2|Dance of Destruction//2g.n.13.2h|Exacting Tribute/ritual+mapboss/6.1r|Controlled Detonation/expedition/1d.47|Subterranean Treasures/abyss/|Amber Infusion/ore/2a.24.6e.5s|Prove Yourself Worthy/ultimatum+quantity/|Word of the Exarch/exarch+quantity+packs/4n.65.2|Power Struggle/incursion/|Kindled Flame/breach/23|Brave The Tower/ultimatum+gamble/|Unlikely Partnership/rogueexile+mercenary/2d|Gross Abnormalities/mapboss+quantity+packs/1w|Trial of Glory/labyrinth/|Rich Soil/harvest/|Disturb the Dead/torment+rare/32|Ghostflame Communion/shrine+torment/36|Blood Feud/legion/1a|Ancient Technologies/sentinel/|Unearthed Construct/sentinel/p.1a.w|Traumatic Experience/memory/j.5l|Renowned Fighter/mercenary/|Explorer's Reliquary/strongbox/4y|Fortified Dominance/breach+quantity/1w.2n|Servants of the Well/abyss+rare/30.4n|The Shadow of Hunger/eater/q|Repressed Emotion/essence/2k.4u.5d.48|Distinguished Demolitionist/expedition/1d.3j|Ill Feeling/essence/2k.5d.4u.1a|That Which You Seek/delirium/|Contract Killers/mercenary+rogueexile/5h.35|Controlled Chaos/ultimatum/66.3c|Grasp the Past/memory/|Scent of Blood/demons/|Rogue Trader/rogueexile/|Unexpected Stranger/rogueexile/|Augured Cache/strongbox/2b.64|Military Reserves/incursion/11|Height of Horror/mapboss+experience/21|Secrets Unveiled//5c.65.2|Doubling Season/harvest+quantity/9|High Stakes/mercenary+quantity/|Timeless Conflict/legion/5t|Wrath of the Cosmos/exarch/3n.65.2.30|Fertile Ground/breach/54.1w|Nose-to-Tail/menagerie/6d|Herd Mentality/menagerie/34|Minor Fiefdoms/mercenary/|Chain of Command/legion/|Artefacts of the Vaal/incursion/|Buried Feeling/essence/2k.46.48.1a|Spoils of War/legion/2p|Extra Provisions/legion+gamble/2p|A Light in the Dark/ritual+wildwood/51.1w.1j|Secrets of the Vaal/strongbox+corrupt/42|Overloaded Circuits/gamble/2t.2o.d.t|Bountiful Harvest/harvest+wildwood+mapboss+experience/|Dogmatic Fervour/ritual/4x.1w.1j|Runic Distortion/expedition/5q.1|Chittering Champions/thread+mapboss/|Fecund Colony/breach/4o|Baptised by Fire/exarch/58|Dextral Threads/thread/5x.1a|Call of the Grove/harvest/9|The Light of Dawn/exarch/55|Hard Bargain/syndicate/9.1w|Fated Meeting/torment/|Amplified Energies/essence/|Head of the Snake/syndicate/4j.65|Unbecoming Emotion/essence/2k.48.46.4u|Heart of the Grove/harvest+quantity/5z|Crystal Resonance/essence+mapboss+gamble/|Sustained Horde/abyss/27.1v|Faith in Arms/mercenary+shrine+gamble/35.4a|Occult Devotion/ritual/5z|False Prophets/shrine/|Supernatural Genesis/essence+rogueexile/|Remembered Kindness/memory/j.40|Fellow Hunter/menagerie+mapboss/|Epidemiology/blight/f.3e|Nature's Favour/harvest+essence+wildwood/1w|Deep Bloodlines/packs/|Untold Riches/expedition/52|Twice Tempted/strongbox/3c|Orichalcum Infusion/ore/6e.24.2a.3l|Prolonged Struggle/legion/4m|Loot and Pillage/mercenary/3h|Nothing Ventured, Nothing Gained/expedition/i|Shaping the World/mapboss/3c|Sinistral Threads/thread/56.1a|Unthreaded/thread/6b.5z|Merged Worlds//1e.2w.1k.5i|Mineral Influence/ore/9|Blind Allegiance/ritual/17.1c|Speaker of the Dead/torment/4.65.4n|Reality Tether//|Secret Compartments/strongbox/4g.2b.3c|Thorough Exploration/wildwood+mapboss/4n.4j.2.2i|Ruinous Wager/ultimatum/4b.3c|Gilded Armour/mapboss+quantity/|Emerging Realities//|Templar Ingenuity/blight/26|Amplified Artefacts/thread+rare/2|Threadbare/thread/5y.5z|Prospector's Luck/ore/|Unwavering Vision/thread+quantity/4p.21|Bismuth Infusion/ore/5s.24.2a.3l";
 window.NOE_HOMES = "1Ziggurat:Corpse Thief,Lightless Terror,Wellwing,Deep Stalker,Thresher,Lightless Nightmare,Wellwing Matriarch,Tremorbones,Bloody Burrower,Putrid Corpse,Grizzly Beast,Charred Beast,Bloodsoaked Executioner,Confession Extractor,Brutal Incarcerator,Fire Frenzy,Arsonist,Cannibal Fire-breather,Decayed Skeleton,Electric Executor,World Shatterer,Goatman Magus,Bearded Bolter,Impaling Abomination,Mother of Rot,Resolute Guard,Molten Chimeral,Cursed Captain,Spectral Warrior,Chaos Fanatic,Maddened Fanatic,Stoneskin Dancer,Apex Monstrosity,Chilling Hellion,Melted Goliath,Spitting Parasite,Animated Glacier,Refinery Shocker,Lightning Protector,Hulking Titan,Molten Soul,Grand Necromancer,Primeval Hunter,Sandworn Poacher,Unresting Bleeder,Unresting Bones,Bloodstained Conjuror,Forgotten Marksman,Forgotten Emperor,Primeval Watcher,Sanguine Serpent,Plagued Arachnid,Noxious Crawler,Plated Arachnid,Scalding Scorpion,Sandworn Chattel,Burning Faith,Vibrant Gargoyle,Deranged Slaver,Depraved Slaver,Temple Guard,Saintly Evangelist,Lightning Tamer,Chaos Caller,Repulsive Ophidian,Flame Creator,Tasing Miscreation,Shocking Mistress,Caustic Demon,Demon of the Drowned,Wretched Defiler,Spined Goliath,Disruptor,Senior Scientist,Chosen Loyal,Tribal Queen,Reinforced Lithomancer,Cleansing Guardian,Putrefied Shaman,Spectral Leader,Ancient Spearman,Mindless Thrall,Soaring Death;1Abomination:Tremorbones,Bloody Burrower,Putrid Corpse,Grizzly Beast,Charred Beast,Bloodsoaked Executioner,Confession Extractor,Brutal Incarcerator,Fire Frenzy,Arsonist,Cannibal Fire-breather,Decayed Skeleton,Electric Executor,World Shatterer,Goatman Magus,Bearded Bolter,Impaling Abomination,Mother of Rot,Resolute Guard,Molten Chimeral,Cursed Captain,Spectral Warrior,Chaos Fanatic,Maddened Fanatic,Stoneskin Dancer,Apex Monstrosity,Chilling Hellion,Melted Goliath,Spitting Parasite,Animated Glacier,Refinery Shocker,Lightning Protector,Hulking Titan,Molten Soul,Grand Necromancer,Sandworn Poacher,Unresting Bleeder,Unresting Bones,Bloodstained Conjuror,Forgotten Marksman,Forgotten Emperor,Sanguine Serpent,Plagued Arachnid,Noxious Crawler,Plated Arachnid,Scalding Scorpion,Sandworn Chattel,Burning Faith,Vibrant Gargoyle,Deranged Slaver,Depraved Slaver,Temple Guard,Saintly Evangelist,Lightning Tamer,Chaos Caller,Repulsive Ophidian,Flame Creator,Tasing Miscreation,Shocking Mistress,Caustic Demon,Demon of the Drowned,Wretched Defiler,Spined Goliath,Disruptor,Senior Scientist,Chosen Loyal,Tribal Queen,Reinforced Lithomancer,Cleansing Guardian,Putrefied Shaman,Spectral Leader,Ancient Spearman,Mindless Thrall,Soaring Death;1Citadel:Tremorbones,Bloody Burrower,Putrid Corpse,Grizzly Beast,Charred Beast,Bloodsoaked Executioner,Confession Extractor,Brutal Incarcerator,Fire Frenzy,Arsonist,Cannibal Fire-breather,Decayed Skeleton,Electric Executor,Unearthed Zombie,Unearthed Rampager,Unearthed Runecaster,Black Scythe Arbalist,Priest of the Chalice,Druid of the Broken Circle,Druidic Dire Familiar,Black Scythe Mercenary,Order Ostiary,World Shatterer,Goatman Magus,Bearded Bolter,Impaling Abomination,Mother of Rot,Resolute Guard,Molten Chimeral,Cursed Captain,Spectral Warrior,Chaos Fanatic,Maddened Fanatic,Stoneskin Dancer,Apex Monstrosity,Chilling Hellion,Melted Goliath,Spitting Parasite,Animated Glacier,Refinery Shocker,Lightning Protector,Hulking Titan,Molten Soul,Grand Necromancer,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Unearthed Skeletal Archer,Sandworn Poacher,Unresting Bleeder,Unresting Bones,Bloodstained Conjuror,Forgotten Marksman,Forgotten Emperor,Sanguine Serpent,Plagued Arachnid,Noxious Crawler,Plated Arachnid,Scalding Scorpion,Sandworn Chattel,Burning Faith,Vibrant Gargoyle,Deranged Slaver,Depraved Slaver,Temple Guard,Saintly Evangelist,Lightning Tamer,Chaos Caller,Repulsive Ophidian,Flame Creator,Tasing Miscreation,Shocking Mistress,Caustic Demon,Demon of the Drowned,Wretched Defiler,Spined Goliath,Disruptor,Senior Scientist,Chosen Loyal,Tribal Queen,Reinforced Lithomancer,Cleansing Guardian,Putrefied Shaman,Spectral Leader,Ancient Spearman,Mindless Thrall,Soaring Death;1Fortress:Tremorbones,Bloody Burrower,Putrid Corpse,Grizzly Beast,Charred Beast,Bloodsoaked Executioner,Confession Extractor,Brutal Incarcerator,Fire Frenzy,Arsonist,Cannibal Fire-breather,Decayed Skeleton,Electric Executor,World Shatterer,Goatman Magus,Bearded Bolter,Impaling Abomination,Mother of Rot,Resolute Guard,Molten Chimeral,Cursed Captain,Spectral Warrior,Chaos Fanatic,Maddened Fanatic,Stoneskin Dancer,Apex Monstrosity,Chilling Hellion,Melted Goliath,Spitting Parasite,Animated Glacier,Refinery Shocker,Lightning Protector,Hulking Titan,Molten Soul,Grand Necromancer,Sandworn Poacher,Unresting Bleeder,Unresting Bones,Bloodstained Conjuror,Forgotten Marksman,Forgotten Emperor,Sanguine Serpent,Plagued Arachnid,Noxious Crawler,Plated Arachnid,Scalding Scorpion,Sandworn Chattel,Burning Faith,Vibrant Gargoyle,Deranged Slaver,Depraved Slaver,Temple Guard,Saintly Evangelist,Lightning Tamer,Chaos Caller,Repulsive Ophidian,Flame Creator,Tasing Miscreation,Shocking Mistress,Caustic Demon,Demon of the Drowned,Wretched Defiler,Spined Goliath,Disruptor,Senior Scientist,Chosen Loyal,Tribal Queen,Reinforced Lithomancer,Cleansing Guardian,Putrefied Shaman,Spectral Leader,Ancient Spearman,Mindless Thrall,Soaring Death;1Sanctuary:Tremorbones,Bloody Burrower,Putrid Corpse,Grizzly Beast,Charred Beast,Bloodsoaked Executioner,Confession Extractor,Brutal Incarcerator,Fire Frenzy,Arsonist,Cannibal Fire-breather,Decayed Skeleton,Electric Executor,World Shatterer,Goatman Magus,Bearded Bolter,Impaling Abomination,Mother of Rot,Resolute Guard,Molten Chimeral,Cursed Captain,Spectral Warrior,Chaos Fanatic,Maddened Fanatic,Stoneskin Dancer,Apex Monstrosity,Chilling Hellion,Melted Goliath,Spitting Parasite,Animated Glacier,Refinery Shocker,Lightning Protector,Hulking Titan,Molten Soul,Grand Necromancer,Sandworn Poacher,Unresting Bleeder,Unresting Bones,Bloodstained Conjuror,Forgotten Marksman,Forgotten Emperor,Sanguine Serpent,Plagued Arachnid,Noxious Crawler,Plated Arachnid,Scalding Scorpion,Sandworn Chattel,Burning Faith,Vibrant Gargoyle,Deranged Slaver,Depraved Slaver,Temple Guard,Saintly Evangelist,Lightning Tamer,Chaos Caller,Repulsive Ophidian,Flame Creator,Pale Angel,Tasing Miscreation,Shocking Mistress,Caustic Demon,Demon of the Drowned,Pale Seraphim,Wretched Defiler,Pale Cherubim,Pale Virtue,Spined Goliath,Disruptor,Senior Scientist,Chosen Loyal,Tribal Queen,Reinforced Lithomancer,Cleansing Guardian,Putrefied Shaman,Spectral Leader,Ancient Spearman,Mindless Thrall,Soaring Death;1Crux of Nothingness:Wildwood Werewolf,Wildwood Wolf,Bloodtainter Arachnid;1The Viridian Wildwood:Wildwood Werewolf,Wildwood Wolf,Bloodtainter Arachnid,Whipleg Arachnid,Infested Corpse,Fungal Reaver,Wildwood Wasp;1Barrows:Cave Beast,Enraptured Beast,Bone Cruncher,Thicket Hulk,Forest Beast,Shaggy Monstrosity,Hairy Bonecruncher,Blood Ape,Blood Chieftain,Carnage Ape,Barrow Ape,Murk Fiend,Cave Skitterer,Spindle Spider;1Fragmented Memory:Cave Beast,Bone Cruncher,Corrupted Beast,Forest Beast,Blackguard Mage,Blackguard Arcmage,Mortality Experimenter,Flesh Sculptor,Reanimator,Blackguard Elite,Blackguard Soldier,Truth Extractor,Blackguard Stalker,Blackguard Jaeger,Oak's Sniper,Alira's Deadeye,Alira's Blood Guard,Wailing Widow,Shaggy Monstrosity,Hairy Bonecruncher,Carnage Chieftain,Blood Ape,Dread Primate,Blood Chieftain,Bone Stalker,Cannibal,Rooster Fiend,Talon Archer,Chimeric Croaker,Goatman,Bearded Devil,Goatman Shaman,Bearded Shaman,Colossus Crusher,Alpine Shaman,Alpine Devil,Bearded Skycaller,Hill Devil,Carrion Swarmer,Carrion Burrower,Rhoa Mare,Bone Rhoa,Corrupted Rhoa,Gut Spiker,Whipping Miscreation,Tentacle Miscreation,Slashed Miscreation,Burned Miscreation,Plumed Chimeral,Spectral Bowman,Cursed Mariner,Spectral Scoundrel,Spectral Corsair,Ashen Buccaneer,Spectral Swashbuckler,Phantom Occultist,Spectral Mage,Undying Grappler,Shavronne's Gemling,Flame Sentinel,Galvanic Ribbon,Gut Flayer,Vaal Construct,Carrion Queen,Kaom's Chosen,Tukohama's Vanguard,Kitava Zealot,Kitava's Herald,Avian Retch,Gluttonous Gull,Shrieker,Dune Hellion,Shackled Hellion,Flame Hellion,Knitted Horror,Pocked Lanternbearer,Pocked Goliath,Pocked Miner,Voidbearer,Mad Gladiator,Rumbling Mass,Churning Titan,Ruined Titan,Kiln Mother,Sin Lord,Ash Prophet,Death Bishop,Defiler,Undying Incinerator,Undying Alchemist,Sewage Crawler,Merveil's Daughter,Assault Ribbon,Stygian Revenant,Escaped Revenant,Merveil's Blessed,Singing Siren,Merveil's Attendant,Merveil's Chosen,Brittle Poacher,Frost Harbinger,Sparking Mage,Desecrated Saint,Vaal Slayer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Bonewarped Archer,Bloodstained Archer,Axiom Frostguard,Frost Preacher,Gleaming Saint,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Risen Saint,Brittle Farmer,Bonewarped Warrior,Bloodstained Warrior,Frost Guardian,Flame Guardian,Bone Warden,Crow Keeper,Voll's Fallen,Bloodstained Fallen,Impure Archer,Voll's Vanguard,Bloodstained Vanguard,Bloodsoaked Vanguard,Brittle Longshoreman,Desecrated Thrall,Vaal Fallen,Bramble Cobra,Night Adder,Serpentine Construct,Crypt Stalker,Leaping Spider,Noxious Tarantula,Arakaali's Daughter,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Cave Skitterer,Spindle Spider,Noisome Ophidian,Oriath Enforcer,Slave Catcher,Deranged Slaver,Depraved Slaver,Indoctrinated Slave,Slave Driver,Heretical Adjudicator,Heretical Ward,Heretical Guardian,Undying Evangelist,Undying Impaler,Undying Outcast,Undying Untouchable,Undying Engineer,Undying Worker,Undying Archivist,Stinking Undying,Undying Wretch,Undying Aristocrat,Undying Socialite,Undying Ravager,Scinteel Synthete,Sanguine Sister,Dockhand Wraith,Tunneler,Piety's Miscreation,Drenched Miscreation,Shocked Miscreation,Aurid Synthete,Porcupine Goliath,Fury Hound,Pitbull Demon,Purge Hound,Hyrri's Sister,Lavianga's Acolyte,Tukohama's Scout,Tukohama's Warrior,Cursed Spawn,Slimy Nemesis,Venomous Spawn,Proto-Synthete,Mindweave Sentinel,Mindweave Guardian,Mindweave Razor,Filimite,Surgefiend,Surgefiend Alpha,Flaric Synthete,Frosal Synthete,Winged Synthete,Razor Halo,Wrought Reaver,Wrought Decapitator,Plummeting Ursa,Mindless Scavenger,Dripping Dead,Shambling Cadaver,Sutured Aberration;1Grotto:Cave Beast,Enraptured Beast,Bone Cruncher,Thicket Hulk,Forest Beast,Shaggy Monstrosity,Armour Cruncher,Hairy Bonecruncher,Blood Ape,Cave Skitterer,Spindle Spider;1Lair:Cave Beast,Enraptured Beast,Bone Cruncher,Thicket Hulk,Forest Beast,Shaggy Monstrosity,Hairy Bonecruncher,Blood Ape,Stygian Ape,Stygian Silverback,Cave Skitterer,Spindle Spider,Plummeting Ursa;1Maze of the Minotaur:Cave Beast,Hairy Bonecruncher,Stalag Nightmare,Rumbling Mass,Hulking Titan,Churning Titan,Ruined Titan,Devourer;1The Den:Cave Beast,Enraptured Beast,Bone Cruncher,Barrow Ape,Flame Hellion,Stalag Nightmare,Dirt Scrabbler,Cave Skitterer,Tunnelfiend,Infested Tunnelfiend;1Underground Sea:Cave Beast,Flame Hellion,Stalag Nightmare,Merveil's Favoured,Merveil's Blessed,Singing Siren,Merveil's Attendant,Merveil's Chosen,Merveil's Retainer,Crypt Weaver,Spindle Spider,Cursed Spawn,Slimy Nemesis,Venomous Spawn;1The Ashen Fields:Enraptured Beast,Stag Acolyte,Ralakesh's Horn,Bear Acolyte,Ralakesh's Claw,Boar Acolyte,Ralakesh's Tusk,Hairy Bonecruncher,Carnage Chieftain,Host Chieftain,Infested Ape,Carnage Ape,Ruined Titan;1The Broken Bridge:Enraptured Beast,Kraityn's Scout,Kraityn's Thrall,Hairy Bonecruncher,Carnage Chieftain,Carnage Ape,Barrow Ape,Ravenous Parasite,Plague Wasp,Rumbling Mass,Rubble Golem,Disbanded Dead,Brittle Bandit,Scavenging Vulture;1The Lake of Kalandra:Primal Beast,Aboriginal Chieftain,Unearthed Zombie,Black Scythe Arbalist,Knight of the Sun,Runed Knight,Priest of the Chalice,Druid of the Broken Circle,Druidic Dire Familiar,Black Scythe Mercenary,Order Ostiary,Primordial Rhoa,Bestial Maw,Wild Chimeral,Fossil Eater,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Unearthed Skeletal Archer,Ancient Devourer;1Untainted Paradise:Primal Beast,Carnage Chieftain,Host Chieftain,Blood Ape,Dread Primate,Stygian Ape,Infested Ape,Blood Chieftain,Aboriginal Chieftain,Carnage Ape,Primitive Ape,Rhoa Mare,Primordial Rhoa,Murk Runner,Bestial Maw,Wild Chimeral,Fossil Eater,Bramble Cobra,Ancient Devourer;1Castle Ruins:Bone Cruncher,Kraityn's Sentry,Kraityn's Scout,Highwayman,Kraityn's Aspirant,Rooster Fiend,Talon Archer,Hulking Titan,Pitbull Demon;1The Crossroads:Bone Cruncher,Kraityn's Scout,Kraityn's Aspirant,Stag Acolyte,Bear Acolyte,Boar Acolyte,Hairy Bonecruncher,Rumbling Mass,Hulking Titan,Dirt Scrabbler,Brittle Archer,Ash Harvester,Scarecrow,Scavenging Vulture;1The Dread Thicket:Thicket Hulk,Dread Primate,Skeleton Spriggan,Glade Mamba,Plummeting Ursa,Woods Ursa;1Acid Caverns:Skeletal Beast,Scum Crawler,Bone Rhoa,Fetid Maw,Filth Maw,Infested Maw;1Burial Chambers:Skeletal Beast,Dripping Dead,Shambling Cadaver,Sutured Aberration;1Cemetery:Skeletal Beast,Hulking Titan,Frost Harbinger,Sparking Mage,Ancient Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Drowned,Dripping Dead,Shambling Cadaver,Sutured Aberration,Rotting Damned,Withered Husk,Fetid Shambler;1Graveyard:Skeletal Beast,Ancient Archer,Ancient Bonestalker,Drowned,Dripping Dead,Shambling Cadaver,Sutured Aberration,Rotting Damned,Withered Husk,Fetid Shambler;1Hallowed Ground:Skeletal Beast,Frost Harbinger,Sparking Mage,Ancient Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker;1Mud Geyser:Skeletal Beast,Rhoa Mare,Tercel Rhoa,Bone Rhoa,Diabolist,Cursed Spawn;1Museum:Skeletal Beast,Brittle Poacher,Thunder Keeper,Ancient Bonestalker,Undying Evangelist,Undying Archivist;1Oba's Cursed Trove:Skeletal Beast,Necromancer,Bone Rhoa,Whipping Miscreation,Tentacle Miscreation,Burned Miscreation,Diabolist,Defiler,Undying Incinerator,Brittle Bleeder,Brittle Poacher,Plagued Bowman,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Brittle Arsonist,Axiom Thunderguard,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Frost Champion,Flame Guardian,Bone Warden,Archer Statue,Fencer Statue,Brittle Maul Statue,Undying Cultist,Drenched Miscreation,Shocked Miscreation;1The Putrid Cloister:Skeletal Beast,Brittle Poacher,Thunder Keeper,Undying Evangelist,Undying Archivist,Student of Brutality,Student of Pain,Student of Torture;1Whakawairua Tuahu:Skeletal Beast,Zombie Rhoa,Whipping Miscreation,Tentacle Miscreation,Merveil's Attendant,Merveil's Chosen,Noble Dead,Cursed Spawn,Spawn;1Carcass:Corrupted Beast,Corrupted Rhoa,Gut Spiker,Gut Flayer,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bloodstained Archer,Bonewarped Warrior,Bloodstained Warrior,Noisome Ophidian;1Core:Corrupted Beast,Corrupted Rhoa,Gut Spiker,Gut Flayer,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bloodstained Archer,Bonewarped Warrior,Bloodstained Warrior,Noisome Ophidian;1Malformation:Corrupted Beast,Corrupted Rhoa,Gut Spiker,Gut Flayer,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bloodstained Archer,Bonewarped Warrior,Bloodstained Warrior,Noisome Ophidian;1Phantasmagoria:Corrupted Beast,Corrupted Rhoa,Gut Spiker,Gut Flayer,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bloodstained Archer,Bonewarped Warrior,Bloodstained Warrior,Noisome Ophidian;1Primordial Pool:Corrupted Beast,Corrupted Rhoa,Gut Spiker,Gut Flayer,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bloodstained Archer,Bonewarped Warrior,Bloodstained Warrior,Noisome Ophidian;1The Sarn Ramparts:Forest Beast,Carrion Swarmer,Carrion Burrower,Carrion Queen,Sand Leaper,Spine Serpent,Undying Outcast,Undying Ravager;1Armoury:Blackguard Mage,Blackguard Arcmage,Mortality Experimenter,Reanimator,Blackguard Elite,Blackguard Soldier,Piety's Miscreation;1Colonnade:Blackguard Mage,Blackguard Arcmage,Solaris Champion,Solarsworn Infernomage,Solarsworn Archmage,Blackguard Elite,Solaris Elite,Blackguard Soldier,Solar Scout,Flame Sentinel,Galvanic Ribbon,Assault Ribbon;1Ramparts:Blackguard Mage,Blackguard Elite,Blackguard Soldier,Carrion Swarmer,Carrion Burrower,Carrion Queen;1The Battlefront:Blackguard Mage,Blackguard Elite,Blackguard Scout,Blackguard Soldier,Flame Sentinel,Galvanic Ribbon,Assault Ribbon;1Promenade:Blackguard Arcmage,Mortality Experimenter,Blackguard Elite,Blackguard Soldier,Spectral Soldier,Spectral Officer,Spectral Legionnaire,Spectral Tactician;1The Ebony Barracks:Blackguard Arcmage,Mortality Experimenter,Blackguard Elite,Blackguard Soldier;1The Hall of Grandmasters:Blackguard Arcmage,Mortality Experimenter,Blackguard Elite,Blackguard Soldier,Spectral Soldier,Spectral Officer,Spectral Legionnaire,Spectral Tactician;1Lair of the Hydra:Lunarsworn Wintermage,Lunarsworn Archmage,Lunaris Elite,Lunaris Champion,Lunar Scout,Undying Grappler,Stinking Undying,Skulking Dweller;1The Harbour Bridge:Lunarsworn Wintermage,Solaris Champion,Solarsworn Infernomage,Solarsworn Archmage,Lunarsworn Archmage,Solaris Elite,Lunaris Elite,Lunaris Champion,Lunar Scout,Solar Scout,Lunaris Zealot,Moontouched Zealot,Lunar Devotee,Solar Elemental,Lunaris Concubine,Flame Sentinel,Frost Sentinel,Solar Guard,Infernal Sentinel,Assault Ribbon,Rime Sentinel,Auric Lion,Molten Lion,Night Horror,Dusk Horror;1The Lunaris Concourse:Lunarsworn Wintermage,Lunarsworn Archmage,Lunaris Elite,Lunar Scout,Lunaris Concubine,Frost Sentinel,Assault Ribbon,Rime Sentinel,Lunar Miscreation,Moontouched Miscreation,Night Horror,Dusk Horror;1The Twilight Temple:Lunarsworn Wintermage,Solaris Champion,Solarsworn Infernomage,Solarsworn Archmage,Lunarsworn Archmage,Solaris Elite,Lunaris Elite,Lunaris Champion,Lunar Scout,Solar Scout,Lunaris Zealot,Moontouched Zealot,Lunar Devotee,Solar Elemental,Lunaris Concubine,Flame Sentinel,Frost Sentinel,Solar Guard,Infernal Sentinel,Assault Ribbon,Rime Sentinel,Auric Lion,Molten Lion,Lunar Miscreation,Moontouched Miscreation,Night Horror,Dusk Horror;1Poorjoy's Asylum:Solaris Champion,Mortality Experimenter,Flesh Sculptor,Reanimator,Solarsworn Infernomage,Solarsworn Archmage,Solaris Elite,Solar Scout,Chimeric Croaker,Whipping Miscreation,Tentacle Miscreation,Burned Miscreation,Flame Sentinel,Galvanic Ribbon,Infernal Sentinel,Assault Ribbon,Piety's Miscreation,Drenched Miscreation,Shocked Miscreation;1Temple:Solaris Champion,Solarsworn Infernomage,Solarsworn Archmage,Solaris Elite,Solar Scout,Chimeric Croaker,Flame Sentinel,Galvanic Ribbon,Infernal Sentinel,Assault Ribbon;1The Solaris Concourse:Solaris Champion,Solarsworn Infernomage,Solarsworn Archmage,Solaris Elite,Solar Scout,Solar Elemental,Flame Sentinel,Solar Guard,Infernal Sentinel,Assault Ribbon;1Foundry:Mortality Experimenter,Piety's Miscreation;1Overgrown Ruin:Mortality Experimenter,Whipping Miscreation,Slashed Miscreation,Burned Miscreation,Sin Lord,Brittle Poacher,Sparking Mage,Axiom Thunderguard,Sparking Bones,Piety's Miscreation,Drenched Miscreation,Shocked Miscreation;1Shipyard:Blackguard Firemage,Spectral Bowman,Cursed Mariner,Spectral Scoundrel,Spectral Corsair,Spectral Swashbuckler,Phantom Occultist,Soulless Watcher,Brittle Longshoreman,Brittle Corsair,Dockhand Wraith,Slimy Nemesis;1The Upper Sceptre of God:Praetorian Guard,Chimeric Croaker,Whipping Miscreation,Tentacle Miscreation,Plumed Chimeral,Voidbearer,Brooding Tarantula,Undying Evangelist,Undying Aristocrat,Miscreation;1The Western Forest:Blackguard Soldier,Shadow Archer,Alira's Martyr,Alira's Blood Guard,Shadow Stalker,Stag Acolyte,Bear Acolyte,Boar Acolyte,Skeleton Spriggan,Vaal Recluse,Ink Spinner,Brooding Tarantula,Enraptured Arachnid,Alira's Dearest,Pale Blackguard;1The City of Sarn:Guard,Carrion Swarmer,Restless Archer,Flayed Warrior,Undying Outcast;1Basilica:Temple Scholar,Temple Justicar,Prayer Guard,Temple Adjudicator,Flame Mother;1City Square:Temple Scholar,Temple Justicar,Truth Extractor,Blackguard Stalker,Blackguard Jaeger,Oriath Enforcer,Slave Catcher,Indoctrinated Slave,Slave Driver,Temple Adjudicator,Temple Guardian,Flame Mother,Purge Hound;1Courtyard of Wasting:Temple Scholar,Flame Mother;1Rewritten Distant Memory:Temple Scholar,Temple Justicar,Prayer Guard,Temple Adjudicator,Flame Mother,Aurid Synthete,Proto-Synthete,Filimite,Wrought Reaver,Wrought Decapitator;1The Chamber of Innocence:Temple Scholar,Temple Justicar,Prayer Guard,Temple Adjudicator,Blessed Sister;1Cells:Temple Justicar,Cinder Elemental,Ash Prophet,Undying Incinerator,Brittle Poacher,Frost Harbinger,Plagued Bowman,Sparking Mage,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden,Oriath Enforcer,Temple Adjudicator,Temple Guardian,Undying Wretch,Shavronne's Envy,Shavronne's Greed;1The Templar Courts:Temple Justicar,Blackguard Stalker,Temple Adjudicator,Temple Ward,Temple Guardian;1Theatre of Lies:Temple Justicar,Oriath Enforcer,Temple Adjudicator,Purge Hound;1Chambers of Impurity:Twisted Justicar,Depraved Justicar,Enthralled Enforcer,Depraved Enforcer;1Crimson Township:Twisted Justicar,Depraved Justicar;1Defiled Cathedral:Twisted Justicar,Depraved Justicar;1The Desecrated Chambers:Twisted Justicar,Depraved Justicar,Feast Attendant,Heretical Ward,Heretical Guardian;1The Torched Courts:Twisted Justicar,Depraved Justicar,Kitava Zealot,Kitava's Herald,Heretical Adjudicator,Heretical Ward,Heretical Guardian,Sanguine Sister;1Cage:Truth Extractor,Indoctrinated Slave;1The Control Blocks:Truth Extractor,Defiled Extractor,Corrupted Extractor,Experimented Dead,Oriath Enforcer,Enthralled Enforcer,Depraved Enforcer,Slave Catcher,Deranged Slaver,Depraved Slaver,Karui Rebel,Indoctrinated Slave,Deformed Slave,Slave Driver,Crazed Driver,Heretical Adjudicator,Purge Hound;1The Slave Pens:Truth Extractor,Oriath Enforcer,Karui Rebel,Indoctrinated Slave;1Silo:Defiled Extractor,Corrupted Extractor,Deranged Slaver,Depraved Slaver,Deformed Slave,Crazed Driver;1Oriath Square:Blackguard Stalker,Frightened Citizen,Oriath Enforcer,Slave Catcher,Karui Rebel,Temple Ward,Temple Guardian,Flame Mother,Purge Hound;1Pen:Blackguard Stalker,Oriath Enforcer,Slave Driver,Purge Hound;1The Ascent:Blackguard Jaeger,Alpine Shaman,Alpine Devil,Mountain Hellion,Mountain Hellion Alpha,Vendigo,Risen Jaeger;1Fungal Hollow:Oak's Sniper,Alira's Deadeye,Oak's Devoted,Kraityn's Sentry,Callow Sniper,Kraityn's Scout,Alira's Martyr,Alira's Blood Guard,Callow Thug,Shadow Stalker,Highwayman,Oak's Brute,Enraptured Crab,Rhoa Mare,Murk Runner,Bramble Cobra;1Mesa:Oak's Sniper,Oak's Devoted,Kraityn's Sentry,Callow Sniper,Callow Thug,Oak's Brute,Avian Retch,Spine Serpent;1The Wetlands:Oak's Sniper,Oak's Devoted,Hairy Bonecruncher,Enraptured Crab,Rhoa Mare,Tercel Rhoa,Infested Rhoa,Fetid Maw,Infested Maw,Skeleton Spriggan,Ravenous Parasite,Carrion Wasp,Bramble Cobra;1Olmec's Sanctum:Alira's Deadeye,Alira's Blood Guard,Chimeric Croaker,Goatman,Bearded Devil,Goatman Shaman,Bearded Shaman,Galvanic Ribbon,Vaal Construct,Flame Hellion,Cinder Elemental,Sin Lord,Ash Prophet,Death Bishop,Defiler,Undying Incinerator,Undying Alchemist,Toxic Crawler,Frost Harbinger,Incinerated Mage,Sparking Mage,Brittle Archer,Axiom Frostguard,Brittle Arsonist,Axiom Thunderguard,Thunder Champion,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Flame Champion,Bone Warden,Enlightened Vicar,Bleak Aspirant,Bramble Cobra,Serpentine Construct,Undying Archivist,Shocked Miscreation;1Coves:Callow Sniper,Alira's Martyr,Shadow Stalker,Spectral Bowman,Cursed Mariner,Spectral Scoundrel,Spectral Corsair,Spectral Swashbuckler,Phantom Occultist,Spectral Mage;1The Old Fields:Kraityn's Scout,Hairy Bonecruncher,Carnage Chieftain,Carnage Ape,Goatman,Ruined Titan,Dirt Scrabbler,Scarecrow;1Dark Forest:Shadow Archer,Alira's Martyr,Alira's Blood Guard,Shadow Stalker,Bramble Cobra,Night Adder,Host Adder,Noxious Tarantula,Devourer;1The Northern Forest:Shadow Archer,Treacherous Deserter,Shadow Stalker,Heartless Deserter,Hairy Bonecruncher,Blood Ape,Blood Chieftain,Bramble Cobra,Night Adder,Host Adder,Ink Spinner,Corrupted Arach,Devourer,Woods Ursa,Infested Ursa;1The Riverways:Shadow Archer,Callow Thug,Shadow Stalker,Stag Acolyte,Bear Acolyte,Boar Acolyte,Host Chieftain,Stygian Ape,Infested Ape,Stygian Silverback,Fetid Maw,Infested Maw,Skeleton Spriggan,Bramble Cobra,Host Cobra,Plummeting Ursa;1Ashen Wood:Stag Acolyte,Bear Acolyte,Boar Acolyte,Hairy Bonecruncher,Blood Chieftain,Carnage Ape,Dune Hellion,Stalag Nightmare,Rumbling Mass,Hulking Titan,Churning Titan,Ruined Titan;1The Southern Forest:Stag Acolyte,Bear Acolyte,Boar Acolyte,Host Chieftain,Blood Ape,Infested Ape,Blood Chieftain,Infested Crab,Carrion Swarmer,Bramble Cobra;1Altered Distant Memory:Wailing Widow,Handmaiden,Warped Regurgitator,Kitava Zealot,Sanguine Sister,Proto-Synthete,Mindweave Sentinel,Mindweave Guardian,Mindweave Razor,Frosal Synthete;1Grave Trough:Wailing Widow,Wraith;1Siege:Wailing Widow,Handmaiden,Warped Regurgitator,Kitava Zealot,Sanguine Sister;1Synthesised World:Wailing Widow,Handmaiden,Warped Regurgitator,Kitava Zealot,Sanguine Sister;1The Cathedral Rooftop:Wailing Widow,Shrieking Witch,Kitava Zealot,Kitava's Herald,Desecrated Thrall;1The Caverns:Shaggy Monstrosity,Armour Cruncher,Phantom Occultist,Ancient Construct,Howler,Sin Lord,Ash Prophet,Death Bishop,Frost Archmage,Flame Archmage,Thunder Archmage,Frost Guardian,Flame Guardian,Bone Warden,Devourer,Slimy Nemesis;1Underground River:Shaggy Monstrosity,Armour Cruncher,Vaal Construct,Merveil's Favoured,Merveil's Blessed,Singing Siren,Merveil's Attendant,Merveil's Chosen,Merveil's Retainer,Cursed Spawn,Slimy Nemesis,Plummeting Ursa,Infested Tunnelfiend;1Peninsula:Hairy Bonecruncher,Cannibal Fire-eater,Cannibal,Rumbling Mass,Ruined Titan;1Thicket:Carnage Chieftain,Host Chieftain,Blood Ape,Dread Primate,Stygian Ape,Infested Ape,Blood Chieftain,Carnage Ape,Bramble Cobra,Night Adder,Crypt Stalker,Glade Mamba,Plummeting Ursa;1Tropical Island:Carnage Chieftain,Host Chieftain,Blood Ape,Dread Primate,Stygian Ape,Infested Ape,Blood Chieftain,Carnage Ape,Rhoa Mare,Murk Runner,Bramble Cobra;1Jungle Valley:Blood Ape,Blood Chieftain,Bramble Cobra,Night Adder,Crypt Stalker,Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Cave Skitterer,Spindle Spider,Plagued Arachnid;1The Temple of Atzoatl:Blood Ape,Blood Chieftain,Chimeric Croaker,Plumed Chimeral,Ancient Construct,Risen Vaal Fanatic,Risen Vaal Advocate,Risen Vaal Zealot,Enhanced Vaal Fallen,Vaal Slayer,Soulseeker,Vaal Fallen,Colossal Vaal Fallen,Bramble Cobra,Serpentine Construct;1The Imperial Gardens:Barrow Ape,Avian Retch,Hulking Titan,Glade Mamba,Devourer,Porcupine Goliath,Pale Blackguard;1Cursed Crypt:Bone Stalker,Necromancer,Brittle Poacher,Frost Harbinger,Plagued Bowman,Sparking Mage,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Priest,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Ash Harvester,Risen Saint,Frost Guardian,Flame Guardian,Bone Warden;1Mausoleum:Bone Stalker,Desecrated Saint,Bone Husk,Brittle Cleric;1The Coward's Trial:Bone Stalker,Necromancer,Bone Scavenger,Brittle Bleeder,Brittle Poacher,Frost Harbinger,Plagued Bowman,Sparking Mage,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Priest,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Ash Harvester,Risen Saint,Frost Guardian,Frost Champion,Flame Guardian,Flame Champion,Bone Warden,Thunder Guardian,Enlightened Vicar,Fetid Shambler;1The Ossuary:Bone Stalker,Desecrated Saint,Bone Husk,Brittle Cleric,Awoken Giant;1Hive Colony:It That Lashes,It That Hates,It That Hunts,It That Shreds,It That Guards,It That Controls,It That Grasps,It That Watches,It That Crawls,It That Creeps,It That Stalks;1Hive Fortress:It That Lashes,It That Hates,It That Hunts,It That Shreds,It That Guards,It That Controls,It That Grasps,It That Watches,It That Crawls,It That Creeps,It That Stalks;1Chayula's Domain:It That Watches,Chayula's Perfected,It That Waits,It That Whispers,Chayula's Ideal,It That Reaches;1Esh's Domain:It That Watches,It That Waits,It That Whispers,It That Reaches,Scale of Esh;1Tul's Domain:It That Watches,It of Tul,It That Waits,It That Whispers,It That Reaches,They of Tul;1Uul-Netol's Domain:It That Watches,Uul-Netol's Trophy,Uul-Netol's Pet,It That Waits,It That Whispers,It That Reaches;1Xoph's Domain:It That Watches,Xoph's Loyal,It That Waits,It That Whispers,It That Reaches,Xoph's Favoured;1Arena:Fighting Bull,Rooster Fiend,Talon Archer,Bearded Devil,Shackled Hellion,Mad Gladiator,Pitbull Demon;1Colosseum:Fighting Bull,Rooster Fiend,Talon Archer,Shackled Hellion,Mad Gladiator,Pitbull Demon,Rotten Gladiator;1Pit:Fighting Bull,Rooster Fiend,Talon Archer,Shackled Hellion,Mad Gladiator,Pitbull Demon;1Racecourse:Fighting Bull,Shackled Hellion,Mad Gladiator;1The Grand Arena:Fighting Bull,Mad Gladiator;1Fields:Avalanche Rider,Grazing Taurus,Brittle Farmer,Scarecrow,Crow Keeper;1The Foothills:Avalanche Rider,Colossus Crusher,Hill Devil,Knitted Horror,Hill Shard,Hill Fragment,Hill Remnant,Mountain Fragment,Arctic Wolf,Voll's Fallen,Voll's Vanguard,Rotting Vulture;1The Imperial Fields:Grazing Taurus,Feral Fowl,Carrion Swarmer,Carrion Burrower,Flame Sentinel,Carrion Queen,Lowlands Hopper,Infernal Sentinel,Assault Ribbon,Brittle Farmer,Scarecrow,Crow Keeper,Auric Lion,Molten Lion,Devourer;1Desert:Sandworn Slaves,Dust Scrabbler,Voll's Fallen,Voll's Vanguard,Dessicated Maraketh;1The Vastiri Desert:Sandworn Slaves,Sand Skitterer,Black Scorpion,Sand Scorpion,Predatory Scorpion,Sand Serpent,Wild Rhex,Maternal Rhex,Adolescent Rhex,Escaped Rhex,Rhexback Raider,Rhexback Spearman,Dessicated Maraketh;1Mao Kun:Cannibal Fire-eater,Cannibal,Fairgraves' Corsair,Savvy Mariner,Deadly Buccaneer,Brine Vassal,Swarthy Mollusc;1Shore:Cannibal Fire-eater,Cannibal,Granite Eater,Crustacean Sniper,Obsidian Eater,Merveil's Favoured;1The Coast:Cannibal Fire-eater,Cannibal,Coconut Crab,Spider Crab,Kelp Crab,Shore Crab,Savage Crab,Tukohama's Vanguard,Gravel Eater,Crustacean Sniper,War Hound,Tukohama's Scout,Tukohama's Warrior,Drowned;1The Ledge:Cannibal Fire-eater,Cannibal,Goatman,Gluttonous Gull,Ancient Archer,Rattling Bones;1Atoll:Cannibal,Goatman,Bearded Devil,Goatman Shaman,Bearded Shaman,Bearded Skycaller,Gluttonous Gull,Dreadwheel;1Dunes:Cannibal,Crustacean Sniper,Wild Rhex,Maternal Rhex,Adolescent Rhex,Rhexback Raider,Rhexback Spearman;1The Tidal Island:Cannibal,Coconut Crab,Spider Crab,Kelp Crab,Shore Crab,Savage Crab,Crustacean Sniper,Drowned;1Moon Temple:Lunaris Zealot,Moontouched Zealot,Lunar Devotee,Lunaris Concubine,Lunar Miscreation,Moontouched Miscreation,Night Horror,Dusk Horror;1Infused Beachhead:Harbinger Fanatic,Harbinger Worshipper,Harbinger Puppet,Savage Crab,Crustacean Pelter,Harbinger's Panthera;1The Beachhead:Harbinger Fanatic,Harbinger Worshipper,Harbinger Puppet,Savage Crab,Crustacean Pelter,Harbinger's Panthera;1Death and Taxes:Necromancer,Ashen Buccaneer,Sin Lord,Ash Prophet,Death Bishop,Defiler,Frost Harbinger,Sparking Mage,Vaal Slayer,Brittle Archer,Axiom Frostguard,Frost Priest,Brittle Arsonist,Flame Priest,Flame Harbinger,Axiom Thunderguard,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Frost Champion,Flame Guardian,Flame Champion,Bone Warden,Thunder Guardian,Scorched Guard,Vaal Fallen;1Dungeon:Necromancer,Bone Rhoa,Sin Lord,Diabolist,Ash Prophet,Death Bishop,Defiler,Frost Harbinger,Sparking Mage,Flame Harbinger,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden,Scorched Guard,Fetid Shambler;1Necropolis:Necromancer,Ashen Buccaneer,Sin Lord,Ash Prophet,Death Bishop,Defiler,Frost Harbinger,Sparking Mage,Brittle Archer,Frost Priest,Flame Priest,Flame Harbinger,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden,Scorched Guard;1Primordial Blocks:Necromancer,Whipping Miscreation,Diabolist,Brittle Bleeder,Brittle Poacher,Plagued Bowman,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Axiom Thunderguard,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden,Drenched Miscreation,Shocked Miscreation;1The Fellshrine Ruins:Necromancer,Carrion Wasp,Hulking Titan,Ancient Archer,Brittle Born-again,Ancient Bonestalker,Enraptured Arachnid,Idolised Saint,Soulmourn,Shambling Cadaver,Devout Dead;1Daresso's Dream:Rooster Fiend,Rooster Demon,Talon Archer,Talon Demon,Flame Hellion,Pitbull Demon,Pit Butcher,Rotten Gladiator;1Pit of the Chimera:Rooster Fiend,Talon Archer,Goatman,Bearded Devil,Dune Hellion,Enslaved Hellion,Flame Hellion;1The Grain Gate:Feral Fowl,Ruins Hellion,Brittle Lookout,Undying Outcast,Undying Untouchable,Undying Worker,Undying Degenerate,Undying Dreg,Vicious Hound;1Sandy Seabed:Coconut Crab,Lost Crewman,Seaclaimed Skeleton,Seaclaimed Sniper,Scuttler,Drowned Crawler,Sea Hag,Ferocious Otter,Hungry Maw,Lost Boatswain;1The Cavern of Wrath:Coconut Crab,Spider Crab,Kelp Crab,Shore Crab,Spectral Bowman,Ashen Buccaneer,Drifting Eye,Singing Siren,Cursed Spawn,Slimy Bloodsucker;1The Flooded Depths:Coconut Crab,Spider Crab,Kelp Crab,Shore Crab,Drifting Eye,Ancient Bonestalker,Siren's Spawn,Dripping Dead;1Beach:Savage Crab,Spectral Bowman,Cursed Mariner,Spectral Scoundrel,Spectral Corsair,Spectral Swashbuckler,Phantom Occultist,Spectral Mage;1Infested Valley:Savage Crab,Infested Crab,Vicious Parasite,Plated Parasite,Spitting Parasite,Host Cobra,Enraptured Arachnid;1The Cavern of Anger:Infested Crab,Spectral Corsair,Cavern Drifter,Brine Vassal,Obsidian Eater,Merveil's Daughter,Singing Siren,Merveil's Attendant,Cursed Spawn,Siren's Spawn,Slimy Bloodsucker;1Leyline:Bleached Crawler,Avian Retch,Dust Scrabbler,Sun Bleached Fallen,Sun Bleached Vanguard,Spine Serpent,Sulphurspawn,Mindless Scavenger;1Sulphur Vents:Bleached Crawler,Sun Bleached Fallen,Sun Bleached Vanguard,Sulphurspawn;1The Boiling Lake:Bleached Crawler,Bleached Horror,Sulphuric Scorpion,Sun Bleached Fallen,Sun Bleached Vanguard,Sulphurspawn;1Gardens:Chimeric Croaker,Plumed Chimeral,Ruined Titan,Glade Mamba,Porcupine Goliath;1Ivory Temple:Chimeric Croaker,Solar Elemental,Plumed Chimeral,Solar Guard,Avian Retch,Ruined Titan,Noxious Tarantula,Auric Lion,Molten Lion,Devourer;1Orchard:Chimeric Croaker,Plumed Chimeral,Noxious Tarantula,Devourer,Porcupine Goliath;1Perandus Manor:Chimeric Croaker,Undying Grappler,Cinder Claimant,Frost Claimant,Thundrous Claimant,Bitter Deceiver,Seething Deceiver,Fulminating Deceiver,Spine Serpent,Maze Webspinner,Undying Evangelist,Undying Untouchable,Undying Archivist,Stinking Undying,Undying Cultist,Undying Aristocrat;1The High Gardens:Chimeric Croaker,Chrome-touched Croaker,Chrome-infused Croaker,Plumed Chimeral,Chrome-infused Chimeral,Chrome-touched Chimeral,Undying Initiate,Undying Patrician,Porcupine Goliath,Chrome-touched Goliath,Chrome-infused Goliath;1The Sceptre of God:Chimeric Croaker,Plumed Chimeral,Undying Evangelist,Undying Archivist,Undying Aristocrat;1Villa:Chimeric Croaker,Plumed Chimeral;1Desert Spring:Vaulting Croaker,Feral Chimeral,Spine Serpent;1The Oasis:Vaulting Croaker,Feral Chimeral,Black Scorpion,Sand Scorpion,Predatory Scorpion,Sandy Lookout,Sandy Guardian,Sand Serpent,Wild Rhex,Maternal Rhex,Adolescent Rhex,Escaped Rhex,Rhexback Raider,Rhexback Spearman;1Terrace:Chrome-touched Croaker,Chrome-infused Croaker,Chrome-infused Chimeral,Chrome-touched Chimeral,Chrome-touched Goliath,Chrome-infused Goliath;1The Submerged Passage:Consuming Parasite,Ancient Bonestalker,Cursed Spawn,Broodling,Dripping Dead;1Glacier:Goatman,Bearded Devil,Goatman Shaman,Bearded Shaman,Bearded Skycaller,Dune Hellion,Flame Hellion;1Lighthouse:Goatman,Gluttonous Gull,Dune Hellion,Ancient Archer,Rattling Bones;1The Climb:Goatman,Goatman Shaman,Burning Bowman,Dreadwheel;1Plateau:Bearded Devil,Bearded Shaman,Colossus Crusher,Alpine Shaman,Alpine Devil,Hill Devil,Highland Hellion,Flame Hellion,Brittle Poacher,Frost Harbinger,Plagued Bowman,Sparking Mage,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden;1Prisoner's Gate:Bearded Devil,Goatman Fire-raiser,Bearded Shaman,Goatman Stomper,Enslaved Hellion,Flame Hellion,Gravel Eater,Burning Bowman;1Canyon:Goatman Shaman,Goatman Fire-raiser,Carrion Swarmer,Carrion Burrower,Carrion Queen,Pitbull Demon;1The Descent:Colossus Crusher,Alpine Shaman,Alpine Devil,Freezing Wolf,Mountain Hellion,Mountain Hellion Alpha,Vendigo,Frozen Titan,Snow Wolf,Mountain Lynx,Risen Jaeger;1The Slums:Carrion Minion,Carrion Queen,Spine Serpent,Undying Outcast;1Bazaar:Carrion Swarmer,Frost Sentinel,Assault Ribbon,Rime Sentinel,Spine Serpent,Undying Impaler,Undying Untouchable,Undying Worker;1Ghetto:Carrion Swarmer,Carrion Queen,Undying Impaler,Undying Outcast,Undying Ravager;1Precinct:Carrion Swarmer,Carrion Queen,Dust Scrabbler,Dirt Scrabbler,Infested Skitterer,Sand Leaper,Spine Serpent,Undying Impaler,Undying Outcast,Undying Ravager,Porcupine Goliath;1The Marketplace:Carrion Swarmer,Spine Serpent,Undying Impaler,Undying Outcast,Undying Untouchable,Undying Worker;1The Toxic Conduits:Scum Crawler,Filth Maw,Sewer Drifter,Acid Slitherer,Sutured Aberration;1Toxic Sewer:Scum Crawler,Fetid Maw,Undying Grappler,Undying Alchemist,Sewage Crawler,Stinking Undying;1Arid Lake:Rhoa Mare,Tercel Rhoa,Dripping Dead;1Marshes:Rhoa Mare,Murk Runner,Hybrid Arachnid,Scalding Arachnid;1The Mud Flats:Rhoa Mare,Tercel Rhoa,Tukohama's Vanguard,Tukohama's Scout,Tukohama's Warrior,Dripping Dead;1The Ship Graveyard:Murk Runner,Spectral Swashbuckler,Slimy Bloodsucker,Fetid Shambler;1Bog:Bone Rhoa,Soulless Watcher,Diabolist,Merveil's Attendant,Slimy Bloodsucker;1The Fetid Pool:Bone Rhoa,Ancient Archer,Ancient Bonestalker,Dripping Dead;1The Library:Bone Rhoa,Thunder Keeper,Ancient Bonestalker,Undying Archivist;1Maligaro's Sanctum:Arranged Anatomy,Wide-eyed Assemblage,Hybrid Arachnid,Scalding Arachnid,Undying Inductor;1The Belly of the Beast:Gut Spiker,Gut Flayer,Stygian Revenant,Bonewarped Warrior,Noisome Ophidian;1The Harvest:Gut Spiker,Gut Flayer,Primordial Creation,Wandering Eye,Stygian Revenant,Bonewarped Archer,Bonewarped Warrior,Noisome Ophidian;1The Rotting Core:Gut Spiker,Gut Flayer,Shavronne's Vision,Maligaro's Passion,Maligaro's Cruelty,Stygian Revenant,Maligaro's Inspiration,Maligaro's Muse,Noisome Ophidian,Shavronne's Envy,Doedre's Suffering,Doedre's Torment,Shavronne's Legacy;1The Ravaged Square:Handmaiden,Warped Regurgitator,Kiln Mother,Enthralled Enforcer,Depraved Enforcer,Deranged Slaver,Depraved Slaver,Heretical Adjudicator,Heretical Ward,Heretical Guardian,Wicker Man,Purge Hound;1The Sewers:Fetid Maw,Undying Grappler,Soulless Watcher,Undying Alchemist,Stinking Undying;1Doedre's Cesspool:Filth Maw,Undying Grappler,Sewer Drifter,Undying Alchemist,Acid Slitherer,Stinking Undying;1Residence:Plumed Chimeral,Undying Grappler,Shavronne's Gemling,Brooding Tarantula,Undying Evangelist,Undying Archivist,Undying Aristocrat,Undying Socialite;1Secluded Cove:Lost Corsair,Lost Mariner,Lost Buccaneer,Spectral Corsair,Spectral Swashbuckler;1Flooded Mine:Spectral Bowman,Ashen Buccaneer,Hill Shard,Hill Fragment,Hill Remnant,Mountain Fragment,Cave Skitterer,Spindle Spider;1Frozen Cabins:Spectral Bowman,Cursed Mariner,Spectral Scoundrel,Spectral Corsair,Spectral Swashbuckler,Phantom Occultist;1The Ship Graveyard Cave:Spectral Bowman,Cursed Mariner,Fathom Screamer,Fetid Shambler;1The Brine King's Reef:Spectral Corsair,Brine Vassal,Swarthy Mollusc;1Waterways:Spectral Corsair,Impure Archer,Mindless Scavenger,Infested Vulture,Pale Blackguard,Pale Commander;1The Crypt:Spectral Mage,Frost Bishop,Frost Preacher,Vault Guardian,Crypt Ambusher,Wraith;1The Grand Promenade:Spectral Soldier,Spectral Officer,Spectral Legionnaire,Spectral Tactician,Undying Evangelist,Undying Socialite,Pale Blackguard,Pale Commander;1The Lower Prison:Ghoul,Diabolist,Ash Prophet,Brittle Poacher,Brittle Arsonist,Brittle Thief,Flame Guardian,Cell Crawler,Rattling Condemned,Rotting Damned;1The Upper Prison:Ghoul,Diabolist,Brittle Bleeder,Axiom Frostguard,Axiom Thunderguard,Brittle Thief,Cell Crawler,Rotting Damned;1Scriptorium:Undying Grappler,Frost Keeper,Frost Preacher,Ancient Bonestalker,Undying Archivist,Wraith;1The Refinery:Undying Grappler,Refinery Construct,Brittle Poacher,Ancient Worker,Undying Worker,Undying Labourer,Undying Operator;1Palace:Shavronne's Gemling,Voidbearer,Spine Serpent,Brooding Tarantula,Undying Evangelist,Undying Aristocrat,Undying Socialite;1Shavronne's Tower:Shavronne's Gemling,Thunder Whisperer,Thunder Thrall,Thunder Guardian,Rattling Condemned;1Tower:Shavronne's Gemling,Ash Prophet,Incinerated Mage,Timeless Wanderer,Angered Remains,Flame Guardian,Rattling Condemned;1Arcade:Flame Sentinel,Galvanic Ribbon,Assault Ribbon,Undying Untouchable,Undying Worker,Skulking Dweller;1The Canals:Warped Regurgitator,Kitava Zealot,Kitava's Herald,Desecrated Thrall,Wicker Man;1The Feeding Trough:Warped Regurgitator,Kitava Zealot,Kitava's Herald,Desecrated Thrall,Wicker Man;1Doryani's Machinarium:Ancient Construct,Vaal Construct,Vaal Slayer,Vaal Fallen,Colossal Vaal Fallen,Vaal Thunderguard,Serpentine Construct,Vaal Frost Guardian,Vaal Flame Guardian,Vaal Bone Warden,Vaal Arsonist,Vaal Frostguard;1Excavation:Ancient Construct,Shrieker,Pocked Goliath,Pocked Miner,Stalag Nightmare,Serpentine Construct,Tunneler;1Maze:Ancient Construct,Vaal Construct,Vaal Slayer,Vaal Fallen,Colossal Vaal Fallen,Vaal Thunderguard,Serpentine Construct,Vaal Frost Guardian,Vaal Flame Guardian,Vaal Bone Warden,Vaal Arsonist,Vaal Frostguard;1The Alluring Abyss:Ancient Construct,Vaal Fallen,Vaal Thunderguard,Serpentine Construct;1The Ancient Pyramid:Ancient Construct,Flame Scuttler,Sin Lord,Ash Prophet,Death Bishop,Frost Archmage,Flame Archmage,Thunder Archmage,Frost Champion,Flame Champion,Thunder Guardian,Serpentine Construct;1The Apex of Sacrifice:Ancient Construct,Vaal Fallen,Vaal Thunderguard,Serpentine Construct;1The Vaal Ruins:Ancient Construct,Flame Salvager,Vaal Fallen,Serpentine Construct,Undead Vaal Archer,Undead Vaal Bladedancer,Undead Vaal Commander,Undead Vaal Guard;1Vaal Pyramid:Ancient Construct,Vaal Construct,Vaal Slayer,Vaal Fallen,Colossal Vaal Fallen,Vaal Thunderguard,Serpentine Construct,Vaal Frost Guardian,Vaal Flame Guardian,Vaal Bone Warden,Vaal Arsonist,Vaal Frostguard;1Vaal Temple:Ancient Construct,Sin Lord,Ash Prophet,Death Bishop,Frost Archmage,Flame Archmage,Thunder Archmage,Frost Champion,Flame Champion,Thunder Guardian,Vaal Fallen,Colossal Vaal Fallen;1Vaults of Atziri:Ancient Construct,Vaal Construct,Vaal Slayer,Vaal Fallen,Colossal Vaal Fallen,Vaal Thunderguard,Serpentine Construct,Vaal Frost Guardian,Vaal Flame Guardian,Vaal Bone Warden,Vaal Arsonist,Vaal Frostguard;1The Causeway:Ancient Sentry Apparatus,Vaal Fallen,Serpentine Construct,Spine Construct,Vaal Gargantuan;1The Vaal City:Ancient Sentry Apparatus,Serpentine Construct,Arakaali's Daughter,Vaal Gargantuan,Vaal Arsonist;1Ancient City:Vaal Construct,Vaal Slayer,Vaal Fallen,Colossal Vaal Fallen,Vaal Thunderguard,Serpentine Construct,Vaal Frost Guardian,Vaal Flame Guardian,Vaal Bone Warden,Vaal Arsonist,Vaal Frostguard;1Caldera:Kaom's Chosen,Voidbearer,Fury Hound,Hyrri's Sister,Lavianga's Acolyte;1Kaom's Stronghold:Kaom's Chosen,Hyrri's Sister,Lavianga's Acolyte;1Volcano:Kaom's Chosen,Fury Hound,Hyrri's Sister,Lavianga's Acolyte;1Lava Lake:Tukohama's Vanguard,Tukohama's Warrior;1The Karui Fortress:Tukohama's Vanguard,Tukohama's Scout,Tukohama's Warrior;1Alleyways:Kitava Zealot,Kiln Mother,Wicker Man;1Belfry:Kitava Zealot,Kitava's Herald,Twisted Effigy;1The Ruined Square:Kitava Zealot,Deranged Slaver,Depraved Slaver,Heretical Adjudicator,Heretical Ward,Heretical Guardian;1Courtyard:Avian Retch,Gluttonous Gull,Glade Mamba,Pale Blackguard;1The Vinktar Square:Avian Retch,Gluttonous Gull,Glade Mamba,Pale Blackguard;1Wasteland:Avian Retch,Knitted Horror,Dust Scrabbler,Voll's Fallen,Voll's Vanguard,Spine Serpent,Mindless Scavenger;1Arachnid Nest:Shrieker,Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Crypt Weaver,Cave Skitterer,Spindle Spider,Plagued Arachnid,Devourer,Tunneler;1The Crystal Veins:Shrieker,Pocked Illuminator,Pocked Behemoth,Pocked Miner,Pocked Plunderer,Burrower;1The Tunnel:Screecher,Pocked Giant,Pocked Mason,Pocked Flamebringer,Crystallised Fallen,Crystallised Sentry,Buried Tarantula,Diseased Arachnid,Wraith,Crawler;1Estuary:Freezing Wolf,Voidbearer,Living Fury,Snow Wolf,Night Adder,Fury Hound,Mountain Lynx;1Iceberg:Mountain Hellion,Mountain Hellion Alpha;1The Quay:Ruins Hellion,Brittle Lookout,Undying Outcast,Undying Untouchable,Undying Engineer,Undying Worker,Undying Degenerate,Undying Dreg,Dockhand Wraith,Labourer Wraith,Foreman;1Forge of the Phoenix:Flame Hellion,Cinder Elemental,Ash Prophet,Undying Incinerator,Flame Guardian,Vaal Fallen,Vaal Arsonist;1Arsenal:Knitted Horror,Undying Incinerator,Voll's Fallen,Voll's Vanguard,Undying Impaler,Undying Outcast,Undying Untouchable,Undying Worker,Undying Wretch,Porcupine Goliath;1The Dried Lake:Knitted Horror,Dust Scrabbler,Voll's Fallen,Voll's Vanguard,Mindless Scavenger;1Crystal Ore:Pocked Lanternbearer,Pocked Illuminator,Pocked Goliath,Pocked Miner,Tunneler;1Geode:Pocked Lanternbearer,Pocked Miner,Crystallised Fallen,Crystallised Sentry,Tunneler;1The Quarry:Pocked Giant,Pocked Mason,Pocked Flamebringer,Bonewarped Warrior,Crystallised Fallen,Crystallised Sentry,Crawler;1Stagnation:Vicious Parasite,Plated Parasite,Spitting Parasite;1Forbidden Woods:Vendigo;1Summit:Vendigo,Frozen Titan,Risen Jaeger;1Pier:Voidbearer,Soulless Watcher,Brittle Longshoreman,Brittle Corsair,Dockhand Wraith,Foreman,Slimy Nemesis;1Port:Voidbearer,Undying Cultist,Dockhand Wraith,Slimy Nemesis;1The Docks:Voidbearer,Brittle Longshoreman,Brittle Corsair,Undying Worker,Dockhand Wraith;1Wharf:Voidbearer,Brittle Longshoreman,Brittle Corsair,Dockhand Wraith,Foreman;1Factory:Cinder Elemental,Undying Incinerator,Undying Labourer,Undying Operator;1Lava Chamber:Cinder Elemental,Ash Prophet,Incinerated Mage,Flame Harbinger,Flame Guardian,Scorched Guard,Undying Evangelist,Undying Wretch;1The Crematorium:Cinder Elemental,Ash Prophet,Undying Incinerator,Incinerated Mage,Flame Guardian,Undying Wretch;1Plaza:Molten Shaker,Crushing Mass,Ancient Combatant,Maze Crusher,Maze Needleback;1Cold River:Frozen Titan;1Kaom's Dream:Living Fury,Night Adder,Fury Hound;1Waste Pool:Soulless Watcher,Undying Alchemist,Sewage Crawler;1Dry Sea:Brine Vassal,Swarthy Mollusc;1Reef:Brine Vassal,Swarthy Mollusc;1Acton's Nightmare:Maligaro's Passion,Maligaro's Cruelty,Brittle Archer,Scorched Mage,Corrupted Arach,Mutant Arach,Spindle Spider,Shocked Miscreation;1Bone Crypt:Sin Lord,Ash Prophet,Death Bishop,Defiler,Brittle Poacher,Frost Harbinger,Plagued Bowman,Sparking Mage,Vexing Archer,Bone Husk,Ancient Archer,Burning Bowman,Vault Hunter,Brittle Archer,Axiom Frostguard,Frost Preacher,Brittle Arsonist,Flame Harbinger,Axiom Thunderguard,Thunder Champion,Ancient Bonestalker,Brittle Cleric,Brittle Thief,Vault Guardian,Frost Guardian,Flame Guardian,Bone Warden,Enlightened Vicar,Bleak Aspirant;1The Catacombs:Death Bishop,Frost Preacher,Bleak Aspirant,Undying Archivist,Undying Cultist;1Crater:Undying Incinerator,Undying Impaler,Undying Wretch;1The Ridge:Infested Skitterer,Timeless Hunter,Timeless Wanderer,Infested Serpent,Dreadwheel;1The Twilight Strand:Sand Spitter,Noble Dead,Drowned;1Mineral Pools:Merveil's Favoured,Merveil's Blessed,Singing Siren,Merveil's Attendant,Merveil's Chosen,Merveil's Retainer,Cursed Spawn;1Dig:Black Scorpion,Sulphuric Scorpion,Predatory Scorpion;1The Blood Aqueduct:Escaped Revenant,Bloodstained Archer,Bloodstained Warrior,Bloodsoaked Vanguard,Pale Blackguard,Pale Commander;1The Beacon:Brittle Poacher,Weathered Watchman,Sandworn Watchman;1Chateau:Cinder Claimant,Frost Claimant,Thundrous Claimant,Bitter Deceiver,Seething Deceiver,Fulminating Deceiver,Spine Serpent,Maze Webspinner;1Vault:Ancient Combatant,Maze Crusher,Skeleton Engineer,Undead Engineer,Cinder Servant;1Crimson Temple:Bloodstained Archer,Bloodstained Fallen,Bloodstained Vanguard,Bloodsoaked Vanguard;1The Archives:Frost Keeper,Thunder Keeper,Undying Archivist;1Laboratory:Gleaming Saint,Risen Saint;1The Reliquary:Gleaming Saint,Risen Saint;1Conservatory:Brittle Gladiator,Risen Gladiator,Undying Initiate,Undying Patrician;1The Bath House:Brittle Gladiator,Risen Gladiator,Undying Initiate,Undying Patrician;1Coral Forest:Lost Crewman,Reefclaimed Skeleton,Infested Horror,Flesh Louse,Angler Maw,Drowned Crawler,Sea Hag,Wriggling Horror,Lost Boatswain,Living Coral;1Coral Reef:Lost Crewman,Reefclaimed Skeleton,Infested Horror,Flesh Louse,Angler Maw,Drowned Crawler,Sea Hag,Wriggling Horror,Lost Boatswain,Living Coral;1The Aqueduct:Voll's Fallen,Impure Archer,Dockhand Wraith,Infested Vulture,Pale Blackguard;1Channel:Impure Archer,Mindless Scavenger,Pale Blackguard,Pale Commander;1Lookout:Desecrated Thrall;1The Weaver's Chambers:Lurking Venom,Vaal Recluse,Hatchling;1Arachnid Tomb:Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Crypt Weaver,Cave Skitterer,Spindle Spider,Plagued Arachnid,Devourer;1Spider Forest:Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Cave Skitterer,Spindle Spider,Plagued Arachnid,Devourer;1Spider Lair:Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Cave Skitterer,Spindle Spider,Hatchling,Plagued Arachnid;1Sunken City:Leaping Spider,Noxious Tarantula,Webbed Spider,Virulent Spider,Ink Spinner,Corrupted Arach,Cave Skitterer,Spindle Spider,Plagued Arachnid;1Park:Noble Dead;1Strand:Noble Dead,Drowned;1Twisted Distant Memory:Noble Dead,Scinteel Synthete,Proto-Synthete,Filimite,Surgefiend,Surgefiend Alpha;1Augmented Distant Memory:Deranged Slaver,Depraved Slaver,Proto-Synthete,Filimite,Flaric Synthete,Winged Synthete,Razor Halo;1Courthouse:Deranged Slaver,Depraved Slaver;1Academy:Undying Evangelist,Undying Archivist,Stinking Undying;1Sepulchre:Doedre's Suffering,Doedre's Torment;1Pillars of Arun:Wild Rhex,Maternal Rhex,Adolescent Rhex,Rhexback Raider,Rhexback Spearman;1Cortex:Scinteel Synthete,Aurid Synthete,Proto-Synthete,Mindweave Sentinel,Mindweave Guardian,Mindweave Razor,Filimite,Surgefiend,Surgefiend Alpha,Flaric Synthete,Frosal Synthete,Winged Synthete,Razor Halo,Wrought Reaver,Wrought Decapitator;1Distant Memory:Scinteel Synthete,Aurid Synthete,Proto-Synthete,Mindweave Sentinel,Mindweave Guardian,Mindweave Razor,Filimite,Surgefiend,Surgefiend Alpha,Flaric Synthete,Frosal Synthete,Winged Synthete,Razor Halo,Wrought Reaver,Wrought Decapitator;1Fractured Laboratory:Scinteel Synthete,Aurid Synthete,Proto-Synthete,Mindweave Sentinel,Mindweave Guardian,Mindweave Razor,Filimite,Surgefiend,Surgefiend Alpha,Flaric Synthete,Frosal Synthete,Winged Synthete,Razor Halo,Wrought Reaver,Wrought Decapitator;1Syndicate Hideout:Syndicate Operative,Flesh Manipulator,Spirit Weaver,Risen Lackey,Flayed Vanguard,Flayed Lookout,Mangled Sculpture,Creeping Tangle,Ravager Maw,Syndicate Assassin,Syndicate Agent,Syndicate Silencer,Syndicate Conduit,Syndicate Fabricator,Syndicate Muscle,Syndicate Beheader,Syndicate Enforcer,Syndicate Marksman;1The Hidden Underbelly:Artless Assassin,Foul Thug,Miserly Poacher,Cruel Arsonist,Spiteful Smuggler,Malicious Bruiser,Twisted Firestarter;1The Swarmforge:Demon Harpy,Demon Herder,Demon Imp,Demon Beast,Demon Ghast;1Bramble Valley:Devourer;1The Pale:Pale Seraphim,Pale Cherubim,Pale Servitor,Pale Virtue;1The Fetid Fleshpit:Ravenous Misshapen,Ravenous Bloodshaper,Ravenous Homunculus,Ravenous Brute,Ravenous Digester,Ravenous Macerator;1Mastermind's Lair:Flesh Manipulator,Spirit Weaver,Risen Lackey,Flayed Vanguard,Flayed Lookout,Mangled Sculpture,Creeping Tangle,Ravager Maw;2Abyssal Depths:Lightless Abomination,Lightless Moray,Lightless Vengewing,Lightless Serpent,Hound of the Pit,Primordium of the Pit,Strider of the Pit,Abyssal Shambler,Abyssal Walker,Abyssal Strangler,Gargantuan Larva,Fungoid of the Pit,Blackblooded Proboscite,Blackblooded Cretin,Blackblooded Elite,Blackblooded Blisterboil,Blackblooded Tarhulk,Flesh Larva;2Lightless Void:Lightless Abomination,Lightless Moray,Lightless Vengewing,Lightless Serpent,Abyssal Shambler,Abyssal Walker,Abyssal Strangler,Gargantuan Larva,Flesh Larva;2Lightless Passage:Lightless Moray,Lightless Vengewing,Lightless Serpent,Strider of the Pit,Abyssal Shambler,Abyssal Walker,Abyssal Strangler,Gargantuan Larva,Fungoid of the Pit,Blackblooded Proboscite,Blackblooded Cretin,Blackblooded Elite,Blackblooded Blisterboil,Lost Men Zealot,Lost Men Subjugator,Lost Men Brute,Flesh Larva;2Dark Domain:Abyssal Shambler,Abyssal Walker,Abyssal Strangler,Gargantuan Larva,Blackblooded Proboscite,Blackblooded Cretin,Blackblooded Elite,Blackblooded Blisterboil,Blackblooded Tarhulk,Flesh Larva;2Spring:Adorned Beetle,Adorned Scarab;2The Lost City:Adorned Beetle,Tarnished Beetle,Adorned Scarab,Risen Maraketh,Serpent Shaman,Risen Arbalest,Serpent Clan,Sand Spirit;2Trial of the Sekhemas:Adorned Beetle,Adorned Scarab,Brimstone Crab,Goliath,Risen Maraketh,Serpent Shaman,Porcupine Goliath,Frost Wraith,Risen Arbalest,Skitter Golem,Vault Lurker,Serpent Clan,Quake Golem,Desiccated Lich,Mar Acolyte,Sandflesh Mage,Rasp Scavenger,Tombshrieker,Vesper Bat,Sand Spirit,Dune Lurker,Winged Horror,Walking Goliath,Urnwalker,Risen Tale-woman,Black Strider;2Keth:Tarnished Beetle,Tarnished Scarab,Risen Maraketh,Serpent Shaman,Living Sand,Serpent Clan,Desiccated Lich;2Serpent Clan Stronghold:Tarnished Beetle,Tarnished Scarab,Risen Maraketh,Serpent Shaman,Bone Stalker,Risen Arbalest,Serpent Clan,Desiccated Lich,Skullslinger,Ribrattle,Spinesnatcher,Skeletal Cobra;2Chimeral Wetlands:Diretusk Boar,Bloom Serpent,Ill-fated Explorer,Prowling Chimeral,River Drake;2Infested Barrens:Diretusk Boar,Bane Sapling,Antlion Charger,Ill-fated Explorer;2Steppe:Diretusk Boar;2Sump:Diretusk Boar,Ill-fated Explorer;2The Riverbank:Porcupine Crab,Drowned;2Ice Cave:Quill Crab,Spiked Scuttler;2Shoreline Hideout:Quill Crab,Coconut Crab,Caustic Crab,Elephant Tortoise,Spiked Scuttler,Stoneback Rhoa;2Untainted Paradise:Quill Crab,Caustic Crab,Bramble Burrower,Bramble Rhoa,Bramble Hulk,Bramble Ape;2Whakapanu Island:Quill Crab,Coconut Crab,Caustic Crab,Scorpion Monkey,Elephant Tortoise,Spiked Scuttler,Stoneback Rhoa;2Hunting Grounds:Venomous Crab,Venomous Crab Matriarch,Bramble Burrower,Bramble Rhoa,Bramble Hulk,Bramble Ape;2Sandspit:Venomous Crab,Venomous Crab Matriarch;2Crimson Shores:Brimstone Crab;2Vastiri Outskirts:Brimstone Crab,Rotting Hulk,Sandscoured Dead,Hyena Demon,Sun Clan Scavenger,Crag Leaper;2Sprawling Jungle:Caustic Crab,Unearthed Zombie,Unearthed Soldier,Unearthed Urchin,Druid of the Broken Circle,Scorpion Monkey,Stoneback Rhoa;2Crux of Nothingness:Cultist Archer,Cultist Daggerdancer,Cultist Witch,Cultist Warrior,Cultist Brute;2Deforestation:Cultist Archer,Cultist Witch,Cultist Warrior,Cultist Brute;2Freythorn:Cultist Archer,Cultist Daggerdancer,Cultist Witch,Skeleton Spriggan,Skullslinger,Ribrattle,Spinesnatcher,Cultist Warrior,Cultist Brute;2Mire:Cultist Archer,Cultist Daggerdancer;2The Viridian Wildwood:Cultist Archer,Cultist Daggerdancer,Cultist Witch,Cultist Warrior,Cultist Brute,Forgotten Stag,Treant Foulspawn,Treant Hookhorror,Treant Fungalreaver,Treant Spriggan,Treant Sage,Treant Mystic,Nameless Dweller,Nameless Horror,Nameless Lurker,Nameless Vermin,Nameless Burrower,Nameless Hulk;2Arid Reservoir:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry;2Dreadnought:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Spearwoman,Faridun Infantry,Faridun Plaguebringer,Plague Swarm,Plague Harvester,Faridun Crawler;2Dried Cistern:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry;2Fortified Gate:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry,Faridun Plaguebringer;2Impenetrable Fortress:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry;2Lazarin Castle:Faridun Butcher,Faridun Swordsman,Faridun Heavy Infantry,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Plaguebringer,Serpent Clan;2Outlaw Convoy:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry;2Sacred Reservoir:Faridun Butcher,Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Infantry;2The Copper Citadel:Faridun Butcher,Faridun Infantry;2Bandit Caravan:Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry;2Oasis:Faridun Neophyte,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry;2Outlands:Faridun Neophyte,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry;2Sanctuary:Faridun Neophyte,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry;2The Halani Gates:Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Spearwoman,Faridun Infantry;2The Spires of Deshar:Faridun Neophyte,Faridun Fledgling,Faridun Spearman,Faridun Swordsman,Faridun Heavy Infantry,Faridun Wind-slicer,Faridun Bladedancer,Faridun Javelineer,Faridun Impaler,Faridun Spearwoman,Faridun Infantry,Winged Fiend,Maraketh Undead;2Apex of Filth:Filthy First-born,Hunchback Clubber,Flathead Clubber,Pyromushroom Cultivator,Foul Sage,Flathead Youngling,Foul Blacksmith,Foul Mauler,Filthy Lobber,Flathead Warrior,Filthy Crone;2Backwash:Filthy First-born,Flathead Clubber,Pyromushroom Cultivator,Foul Sage,Foul Blacksmith,Foul Mauler,Filthy Lobber,Flathead Warrior,Filthy Crone;2The Drowned City:Filthy First-born,River Hag,Chyme Skitterer,Hunchback Clubber,Flathead Clubber,River Drake,Foul Sage,Foul Blacksmith,Foul Mauler,Filthy Lobber,Flathead Warrior,Filthy Crone,Drowned Explorer,Drowned Crawler;2Ogham Manor:Iron Enforcer,Iron Sharpshooter,Iron Spearman,Iron Guard,Iron Thaumaturgist,Tendril Prowler,Courtesan,Blood Carrier,Blood Cretin,Blood Collector,Tendril Sentinel;2The Iron Citadel:Iron Sharpshooter,Iron Spearman;2Western Enigma Chamber:Iron Sharpshooter,Iron Spearman;2The Manor Ramparts:Iron Spearman,Iron Guard,Iron Thaumaturgist,Courtesan,Blood Carrier,Blood Cretin,Blood Collector,Death Knight,Gargoyle Demon,Decrepit Mercenary;2Bastille:Iron Guard,Decrepit Mercenary;2Ogham Farmlands:Iron Guard,Iron Thaumaturgist,Voracious Werewolf,Pack Werewolf,Werewolf Prowler,Decrepit Mercenary,Rotting Crow,Risen Farmhand,Scarecrow Beast,Mangy Dog;2Fortified Penitentiary:Iron Thaumaturgist,Spined Necromancer,Eternal Guard;2Grimhaven:Iron Thaumaturgist,Decrepit Mercenary;2Ogham Prison:Iron Thaumaturgist,Eternal Torturer,Spined Necromancer,Eternal Guard;2Rathmire Castle:Iron Thaumaturgist;2Forge:Goliath;2The Titan Grotto:Goliath,Sandflesh Skeleton,Sandflesh Warrior,Sandflesh Mage,Winged Horror,Black Strider;2Isle of Decay:Infested Octopus,Infested Turtle,Infested Anglerfish,Infested Manta,Armoured Parasite,Kreth Parasite,Moray Clan;2Lost Men Ritual Site:Lost Men Necromancer,Lost Men Zealot,Lost Men Brute,Gilded Cobra,Skullslinger,Ribrattle,Spinesnatcher,Walking Goliath;2Mastodon Badlands:Lost Men Necromancer,Lost Men Zealot,Lost Men Brute,Cinder Spider,Gilded Cobra,Skullslinger,Ribrattle,Spinesnatcher;2The Bone Pits:Lost Men Necromancer,Lost Men Zealot,Drudge Osseodon,Lost Men Subjugator,Lost Men Brute,Hyena Demon,Sun Clan Scavenger,Gilded Cobra,Skullslinger,Ribrattle,Spinesnatcher;2Wayward Isle:Lost Men Necromancer,Lost Men Zealot,Gilded Cobra,Skullslinger,Ribrattle,Spinesnatcher;2Penitentiary:Lost Men Zealot,Gilded Cobra;2Commune of the Lost:Quadrilla,Entwined Hulk,Constricted Spitter,Scorpion Monkey;2Foreboding Village:Quadrilla,Entwined Hulk,Constricted Spitter,Scorpion Monkey;2Jungle Ruins:Quadrilla,Feral Primate,Alpha Primate,Bane Sapling,Antlion Charger,Entwined Hulk,Snakethroat Shambler,Constricted Shambler,Constricted Spitter;2Menacing Ritual Site:Quadrilla,Skeleton Spriggan,Scorpion Monkey;2Ominous Altar:Quadrilla,Skeleton Spriggan,Scorpion Monkey;2Riverside:Quadrilla,Scorpion Monkey;2Rupture:Quadrilla,Scorpion Monkey;2Jiquani's Machinarium:Rotted Rat,Vaal Skeletal Archer,Vaal Skeletal Warrior,Vaal Skeletal Priest,Vaal Skeletal Squire,Pale-stitched Stalker,Rusted Reconstructor,Rusted Dyna Golem,Crawler Sentinel;2Mystic Refuge:Rotted Rat,Unearthed Runecaster,Unearthed Soldier,Unearthed Urchin,Druid of the Broken Circle,Entwined Hulk,Snakethroat Shambler,Entrailhome Shambler,Constricted Shambler,Constricted Spitter;2The Venom Crypts:Rotted Rat,Orok Hunter,Orok Fleshstabber,Orok Throatcutter,Orok Shaman,Entwined Hulk,Snakethroat Shambler,Entrailhome Shambler,Slitherspitter,Constricted Shambler,Constricted Spitter,Scorpion Monkey;2Lost Catacombs:Unearthed Skeletal Archer,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Fungal Rattler,Fungal Zombie,Fungal Proliferator,Fungal Artillery,Fungal Wolf,Unearthed Zombie,Unearthed Rampager,Unearthed Runecaster,Runed Knight,Priest of the Chalice;2Obscure Island:Unearthed Skeletal Archer,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Order Ostiary,Knight of the Sun,Skittering Jellycrab,Amphibious Prowler;2Runic Catacombs:Unearthed Skeletal Archer,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Order Ostiary,Unearthed Zombie,Unearthed Rampager,Unearthed Runecaster,Unearthed Soldier,Unearthed Urchin,Black Scythe Arbalest,Knight of the Sun,Runed Knight,Priest of the Chalice,Druid of the Broken Circle,Black Scythe Mercenary;2Skull of the Titan:Unearthed Skeletal Archer,Unearthed Skeletal Swordsman,Unearthed Skeletal Warrior,Skitter Golem,Unearthed Zombie,Unearthed Rampager,Black Scythe Arbalest,Black Scythe Mercenary,Vault Lurker,Quake Golem,Tombshrieker;2Deserted Post:Order Ostiary,Unearthed Runecaster,Unearthed Soldier,Unearthed Urchin,Knight of the Sun;2Jiquani's Sanctum:Vaal Skeletal Archer,Vaal Skeletal Warrior,Vaal Skeletal Priest,Vaal Skeletal Squire,Prowling Shade,Pale-stitched Stalker,Undead Vaal Bladedancer,Undead Vaal Guard;2Fortress:Vaal Skeletal Priest,Vaal Skeletal Squire;2Greenhouse:Vaal Skeletal Priest,Vaal Skeletal Squire;2Seepage:Fungal Rattler,Fungal Proliferator,Fungal Artillery;2The Grelwood:Fungal Rattler,Pack Werewolf,Werewolf Prowler,Fungal Zombie,Fungal Proliferator,Vile Imp,Vile Hag;2The Grim Tangle:Fungal Rattler,Fungal Zombie,Fungal Proliferator,Fungal Artillery,Fungal Wolf;2Mud Burrow:Wretched Rattler,Mud Simulacrum,Flesh Larva;2Buried Shrines:Risen Maraketh,Risen Arbalest,Mar Acolyte,Vesper Bat,Sand Spirit;2Marrow:Risen Maraketh,Risen Arbalest,Mar Acolyte;2Path of Mourning:Risen Maraketh,Maraketh Undead,Risen Tale-woman;2Traitor's Passage:Risen Maraketh,Risen Arbalest,Skitter Golem,Vault Lurker,Quake Golem,Desiccated Lich,Tombshrieker;2Valley of the Titans:Risen Maraketh,Risen Arbalest,Skitter Golem,Quake Golem,Desiccated Lich,Dune Lurker,Mantis Rat,Walking Goliath;2Rustbowl:Ancient Ezomyte,Risen Arbalest;2The Ezomyte Megaliths:Ancient Ezomyte,Pack Werewolf,Werewolf Prowler,Vile Imp,Vile Hag,Risen Arbalest,Skeleton Spriggan;2The Red Vale:Ancient Ezomyte,Maw Demon,Bloom Serpent,Risen Arbalest;2Ornate Chambers:Serpent Shaman,Serpent Clan;2Arastas:Twilight Order Soldier,Twilight Order Officer,Gargantuan Wasp,Swarming Wasp,Righteous Axewielder,Faithful Warrior,Faithful Archer,Twilight Order Oathsworn,Twilight Order Priest,Nymph Wasp;2Cliffside:Twilight Order Soldier,Twilight Order Officer,Righteous Axewielder,Faithful Warrior,Faithful Archer,Twilight Order Oathsworn,Twilight Order Priest;2Enslavement Quarry:Twilight Order Soldier,Twilight Order Officer,Zealous Guard,Zealous Pillarcrusher,Zealous Excavator,Zealous Courser,Zealous Shockwarden,Nymph Wasp;2Neglected Lighthouse:Twilight Order Soldier,Twilight Order Officer,Faithful Archer,Twilight Order Priest;2Oriath Harbour:Twilight Order Soldier,Twilight Order Officer,Hungering Stalker,Rotting Cannoneer,Rotting Demolitionist;2Snowfall:Twilight Order Soldier,Twilight Order Officer;2Square of the Saviour:Twilight Order Soldier,Twilight Order Officer,Righteous Axewielder,Faithful Warrior,Faithful Archer,Twilight Order Oathsworn;2The Excavation:Twilight Order Soldier,Twilight Order Officer,Zealous Guard,Zealous Pillarcrusher,Zealous Excavator,Zealous Courser,Zealous Shockwarden,Righteous Axewielder,Faithful Warrior,Faithful Archer,Twilight Order Oathsworn;2Treacherous Dig Site:Twilight Order Soldier,Twilight Order Officer,Righteous Axewielder,Faithful Warrior,Faithful Archer;2Twilight Watchtower:Twilight Order Soldier,Twilight Order Officer,Faithful Archer;2Library of Kamasa:Vaal Guard,Vaal Excoriator,Vaal Overseer,Vaal Enforcer,Vaal Researcher;2Utzaal:Vaal Guard,Viper Legionnaire,Chaotic Zealot,Gelid Zealot,Vaal Excoriator,Vaal Overseer,Vaal Goliath,Loyal Jaguar;2Aggorat:Blood Priest,Blood Priestess,Blood Zealot,Chaotic Zealot,Gelid Zealot,Fiery Zealot,Bannerbearing Zealot,Vaal Goliath,Vaal Formshifter,Vaal Axeman;2Lost Towers:Blood Priest,Blood Priestess,Blood Zealot,Vaal Formshifter;2Sealed Vault:Blood Priest,Blood Priestess,Blood Zealot,Vaal Formshifter;2Vaal City:Viper Legionnaire;2Ogham Village:Voracious Werewolf,Werewolf Prowler,Blood Cretin,Blood Collector,Decrepit Mercenary,Burning Dead;2Deshar:Porcupine Goliath,Cinder Spider,Regurgitating Vulture,Vile Vulture,Rasp Scavenger,Maraketh Undead,Black Strider;2Steaming Springs:Bramble Rhoa;2Cemetery of the Eternals:Frost Wraith,Hungering Stalker,Death Knight,Undertaker,Burdened Wretch,Bearer of Penitence,Risen Rattler;2Lofty Summit:Frost Wraith,Risen Rattler;2Mausoleum of the Praetor:Lightning Wraith,Courtesan,Blood Cretin,Ghoul Commander,Skulking Ghoul,Risen Rattler,Wheelbound Hag,Eternal Knight;2Willow:Lightning Wraith,Risen Rattler;2Decay:Fungal Zombie,Fungal Proliferator,Fungal Artillery;2Deserted:Living Sand,Desiccated Lich;2Clearfell:Lumbering Dead,Vile Imp,Vile Hag,Rotten Wolf;2Bloodwood:Courtesan,Blood Cretin,Blood Collector;2Necropolis:Death Knight,Risen Rattler;2Crimson Cemetery:Gargoyle Demon,Skulking Ghoul,Spined Necromancer;2Noble Necropolis:Gargoyle Demon,Skulking Ghoul,Spined Necromancer;2Corrupted Hamlet:Decrepit Mercenary;2Defiled Village:Decrepit Mercenary;2Farmlands Hideout:Decrepit Mercenary,Risen Farmhand,Scarecrow Beast;2Razed Fields:Decrepit Mercenary;2Tomb of the Consort:Bone Stalker,Risen Rattler,Dread Servant,Eternal Knight,Knight-Gaunt;2Derelict Mansion:Tendril Sentinel;2Abandoned Prison:Risen Rattler,Rattling Gibbet,Eternal Torturer,Spined Necromancer,Prowling Skeleton,Eaten Rat,Eternal Prisoner,Eternal Guard;2Crypt:Risen Rattler,Knight-Gaunt;2Epitaph:Risen Rattler,Dread Servant,Eternal Knight;2Stronghold:Risen Rattler,Rattling Gibbet;2Blooming Field:Bloom Serpent;2Plantation:Risen Farmhand,Scarecrow Beast;2Inferno:Burning Dead;2Hidden Grotto:Skitter Golem,Quake Golem;2Sinter Rift:Skitter Golem,Quake Golem;2Raucous Menagerie:Rhex,Molten Imp;2The Dreadnought's Wake:Rhex,Rasp Scavenger,Corrupted Corpse,Plague Swarm,Plague Nymph,Plague Harvester,The Punished;2Mawdun Quarry:Armoured Rhex,Forsaken Hulk,Corrupted Corpse,Plague Swarm,Plague Harvester,Faridun Crawler,Forsaken Miner;2The Matlan Waterways:Chyme Skitterer,Azak Stalker,Azak Spearthrower,Azak Fleshstabber,Azak Mongrelmaster,Azak Throatcutter,Azak Shaman,Azak Brute,Chaw Mongrel,River Drake;2Mournful Cliffside:Unearthed Zombie,Unearthed Runecaster,Unearthed Soldier,Black Scythe Arbalest,Black Scythe Mercenary,Gargantuan Wasp,Swarming Wasp,Nymph Wasp;2Secluded Temple:Unearthed Runecaster,Unearthed Soldier,Unearthed Urchin,Runed Knight,Priest of the Chalice,Vile Vulture,Goliath Shrike,Manshrike,Vilespit Gull;2Slash:Skeleton Spriggan,Cultivated Grove;2Spider Woods:Vault Lurker,Black Strider;2The Undercroft:Cinder Spider,Tombshrieker,Winged Horror,Mantis Rat,Black Strider;2Cenotes:Rotting Hulk,Swamp Golem,Bogfelled Slave,Bogfelled Commoner;2Sandswept Marsh:Rotting Hulk,Bogfelled Slave,Bogfelled Commoner,Dredge Fiend,Orok Hunter,Orok Fleshstabber,Orok Throatcutter,Orok Shaman,Bloodthief Wasp;2Serpent Territory:Serpent Clan;2Mesa:Hyena Demon,Sun Clan Scavenger;2Precursor Tower:Hyena Demon,Sun Clan Scavenger;2Savannah:Hyena Demon,Sun Clan Scavenger;2Wetlands:Hyena Demon,Sun Clan Scavenger;2Confluence:Vile Vulture,Rasp Scavenger;2Shrike Island:Vile Vulture,Goliath Shrike,Manshrike,Carrion Gull,Vilespit Gull,Scavenged Skeleton,Raven Shrike,Gull Shrike;2Arid Plains:Mar Acolyte,Sand Spirit;2Channel:Mar Acolyte,Sand Spirit;2Alpine Ridge:Winged Fiend;2Ashlands:Sandflesh Skeleton,Sandflesh Warrior,Sandflesh Mage;2Ancient Gateway:Tombshrieker,Precursor Driller,Precursor Refractor,Precursor Spherator,Precursor Fabricator,Black Strider;2Eastern Gateway:Tombshrieker,Precursor Driller,Precursor Refractor,Precursor Spherator,Precursor Fabricator,Black Strider;2The Matriarch Halls:Tombshrieker,Precursor Driller,Precursor Refractor,Precursor Spherator,Precursor Fabricator,Black Strider;2The Patriarch Halls:Tombshrieker,Precursor Driller,Precursor Refractor,Precursor Spherator,Precursor Fabricator,Black Strider;2Western Gateway:Tombshrieker,Precursor Driller,Precursor Refractor,Precursor Spherator,Precursor Fabricator,Black Strider;2Canyon:Maraketh Undead,Risen Tale-woman;2Mawdun Mine:Corrupted Corpse,Plague Nymph,Mantis Rat,Forgotten Stalker,Forgotten Crawler,Forgotten Satyr,Faridun Crawler,Forsaken Miner;2Hive:Plague Nymph;2The Cisterns:Plague Nymph,Mantis Rat;2Burial Bog:Bogfelled Slave,Bogfelled Commoner,Dredge Fiend;2Sulphuric Caverns:Orok Hunter,Orok Fleshstabber,Orok Throatcutter,Orok Shaman;2Reservoir:Azak Stalker,Azak Spearthrower,Azak Fleshstabber,Azak Throatcutter,Azak Mauler;2The Azak Bog:Azak Stalker,Azak Spearthrower,Azak Fleshstabber,Azak Throatcutter,Azak Shaman,Azak Brute,Azak Fledgling,Azak Torchbearer,Azak Mauler,Chaw Mongrel;2Azak Village:Azak Spearthrower,Azak Throatcutter,Azak Shaman;2Merciless Tribe:Azak Spearthrower,Azak Throatcutter,Azak Shaman;2Headland:Pale-stitched Stalker;2Temple of Kopec:Adorned Miscreation,Bloodrite Guard,Priest of the Sun,Bloodrite Priest;2Sinking Spire:Hunchback Clubber,Flathead Clubber,Filthy Crone;2Gardens of Cecilia:Bane Sapling;2Woodland:Antlion Charger,Ill-fated Explorer;2Overgrown:Entwined Hulk,Snakethroat Shambler,Constricted Shambler,Constricted Spitter,Scorpion Monkey;2Ravine:Snakethroat Shambler,Constricted Spitter;2Rockpools:Snakethroat Shambler,Constricted Shambler,Constricted Spitter;2Bluff:Entrailhome Shambler,Slitherspitter,Constricted Spitter;2Augury:Slitherspitter,Constricted Spitter;2Creek:River Drake;2Molten Vault:Gold-Melted Sentinel,Gold-Melted Shambler,Gold-melted Blacksmith;2The Molten Vault:Gold-Melted Sentinel,Vaal Embalmed Axeman,Vaal Embalmed Spearman,Vaal Embalmed Rogue,Vaal Embalmed Archer,Vaal Embalmed Bearer,Gold-Melted Shambler,Gold-melted Blacksmith;2The Assembly:Rusted Dyna Golem;2Slick:Undead Vaal Guard;2Frigid Bluffs:Blood Zealot,Gelid Zealot;2Bazaar:Chaotic Zealot,Vaal Overseer,Vaal Goliath;2Vaal Village:Vaal Goliath;2Eastern Enigma Chamber:Surgical Experimentalist,Brutal Transcendent,Warrior Transcendent,Bladelash Transcendent;2Mortuary:Surgical Experimentalist,Brutal Transcendent,Warrior Transcendent,Bladelash Transcendent;2The Black Chambers:Surgical Experimentalist,Goliath Transcendent,Brutal Transcendent,Shielded Transcendent,Fused Swordsman,Doryani's Elite,Warrior Transcendent,Bladelash Transcendent;2The Stone Citadel:Surgical Experimentalist,Brutal Transcendent,Warrior Transcendent,Bladelash Transcendent;2Sun Temple:Bloodrite Guard,Priest of the Sun,Bloodrite Priest;2Cloister:Forgotten Stalker;2Eternal Pantheon:Forgotten Stalker,Forgotten Crawler,Forgotten Satyr,Forgotten Stag;2Riverhold:Mangy Dog,Rabid Dog;2Slums of Theopolis:Mangy Dog;2Pit:Faridun Crawler;2Mineshaft:Forsaken Miner;2Necromancer's Gathering:Walking Goliath,Chaos Zealot,Skeletal Cobra;2Hive Colony:It That Hates,It That Lashes,It That Hunts,It That Shreds,It That Guards,It That Controls,It That Creeps,It That Stalks;2Hive Fortress:It That Hates,It That Lashes,It That Hunts,It That Shreds,It That Guards,It That Controls,It That Creeps,It That Stalks;2Twisted Domain:It That Hates,It That Lashes,It That Hunts,It That Shreds,It That Guards,It That Controls,It That Grasps,It That Crawls,It That Watches,It That Creeps,It That Stalks;2Eye of Hinekora:Guardian Turtle,Guardian Lizard;2Sinkhole:Guardian Turtle,Guardian Lizard,Ancestral Channeler,Ancestral Archer,Ancestral Guardian,Ancestral Warrior,Ancestral Headtaker,Ancestral Hornbearer;2Trenches:Gargantuan Wasp,Swarming Wasp;2Castaway:Drowned Explorer,Drowned Bearer,Drowned Crawler,Rotting Soulcatcher,Man o' War,Rotting Cannoneer,Rotting Demolitionist,Gull Shrike,Bloated Anchorman,Searot Skeleton,Searot Harpooner,Searot Sniper;2Flotsam:Drowned Explorer,Drowned Bearer,Rotting Soulcatcher,Rotting Cannoneer,Rotting Demolitionist,Bloated Anchorman;2Journey's End:Drowned Explorer,Rotting Soulcatcher,Man o' War,Rotting Cannoneer,Rotting Demolitionist;2Kedge Bay:Drowned Explorer,Drowned Bearer,Drowned Crawler,Gull Shrike,Bloated Anchorman,Searot Skeleton,Searot Harpooner,Searot Sniper;2Port:Drowned Explorer,Rotting Cannoneer;2Colony:Goliath Shrike,Manshrike;2Kinfolk Bestiary:Vilespit Gull,Skulltop Kin,Feral Kin,Spearbearer Kin,Tallwalker Kin,Wardrum Kin,Tuskbearer Kin,Shaman Kin;2Prison Hideout:Eternal Torturer;2Solitary Confinement:Spined Necromancer,Prowling Skeleton,Pale Tidecrasher,Pale Brinesplitter,Pale Waterwalker,Eternal Guard,Pale Abductor,Coral-crowned Skeleton,Bulbous Maw,Angler Maw;2Frozen Falls:Pale Tidecrasher,Pale Brinesplitter,Pale Waterwalker,Pale Abductor,Bulbous Maw;2Singing Caverns:Coral-crowned Skeleton,Spiked Ray,Skittering Jellycrab,Ghastly Siren,Giant Maw,Luminous Spinefish,Brine Maiden,Amphibious Prowler;2Azmerian Ranges:Elephant Tortoise,Stoneback Rhoa;2Caldera:Skulltop Kin,Feral Kin,Spearbearer Kin,Tallwalker Kin,Wardrum Kin,Tuskbearer Kin,Shaman Kin,Torchbearer Kin;2Isle of Kin:Skulltop Kin,Feral Kin,Spearbearer Kin,Tallwalker Kin,Wardrum Kin,Tuskbearer Kin,Shaman Kin;2Volcanic Warrens:Skulltop Kin,Feral Kin,Spearbearer Kin,Tallwalker Kin,Wardrum Kin,Tuskbearer Kin,Shaman Kin,Molten Imp,Torchbearer Kin;2Rugosa:Skittering Jellycrab,Giant Maw;2Frenzied Village:Guardian Lizard,Ancestral Channeler,Ancestral Guardian,Ancestral Warrior,Ancestral Headtaker,Ancestral Hornbearer;2Morukoa Castle:Guardian Lizard,Ancestral Channeler,Ancestral Archer,Ancestral Guardian,Ancestral Warrior,Ancestral Headtaker,Blackbark Demolisher,Spearfisher,Tasalio Trawler,Ancestral Hornbearer;2Tavakai's Dream:Guardian Lizard,Ancestral Archer;2Halls of the Dead:Ancestral Channeler,Ancestral Archer,Ancestral Guardian,Ancestral Warrior,Ancestral Headtaker,Ancestral Hornbearer;2Digsite:Zealous Guard,Zealous Pillarcrusher,Zealous Excavator,Zealous Courser,Zealous Shockwarden;2Heart of the Tribe:Blood-fevered Brew-breather,Blood-fevered Hookman,Blood-fevered Spearman,Blood-fevered Axeman,Blood-fevered Warrior,Blood-fevered Maceman,Blood-fevered Wisewoman,Blood-fevered Plaguespreader;2Ngakanu:Blood-fevered Brew-breather,Blood-fevered Hookman,Blood-fevered Axeman,Blood-fevered Warrior,Blood-fevered Maceman,Blood-fevered Tuskbeast,Blood-fevered Wisewoman;2Raider Village:Blood-fevered Brew-breather,Blood-fevered Hookman,Blood-fevered Spearman,Blood-fevered Axeman,Blood-fevered Warrior,Blood-fevered Maceman,Blood-fevered Tuskbeast,Blood-fevered Wisewoman,Blood-fevered Plaguespreader;2The Jade Isles:Blood-fevered Brew-breather,Blood-fevered Hookman,Blood-fevered Spearman,Blood-fevered Axeman,Blood-fevered Warrior,Blood-fevered Maceman,Blood-fevered Tuskbeast,Blood-fevered Wisewoman,Blood-fevered Plaguespreader;2Archives:Righteous Axewielder,Twilight Order Priest;2Cradle of the Nine:Righteous Axewielder,Faithful Warrior,Twilight Order Oathsworn,Twilight Order Priest;2The Procession Hall:Righteous Axewielder,Faithful Warrior,Twilight Order Priest;2Mezzanine:Faithful Warrior;2Noble Terraces:Faithful Warrior,Faithful Archer";
 window.NOE_FACT_WORDS = "people Karui=@karui|people Vaal=@vaal|people Ezomyte=@ezomyte|people Maraketh=@maraketh|people Oriath=@templar|people Templar=@templar|people Bandits=Ambush Loot Toll Ransom Campfire Hideout Plunder/Outlaw Brigand Cutthroat Highwayman|people Cultists=Rite Altar Idol Chant Robe Incense Candle/Zealot Fanatic Acolyte|people Gladiators=Arena Trident Crowd Net Laurel Applause/Champion Contender Swordsman|land Urban=Street Alley Gutter Rooftop Market Lantern Plaza Tenement/Beggar Watchman Merchant|land Dungeon=Cell Shackle Gaoler Torch Corridor Chain Gate/Prisoner Warden Jailer|land Temple=Altar Shrine Pillar Incense Offering Idol Sanctum/Priest Pilgrim Acolyte|land Cave=Cavern Stalactite Echo Grotto Tunnel Burrow Darkness/Miner Lurker Caver|land Swamp=Marsh Mire Bog Reed Mud Leech Moss Fen/Ferryman Wader Croaker|land Forest=Grove Thicket Bramble Glade Root Moss Canopy Trail/Woodsman Hunter Forager|land Mountain=Summit Crag Ridge Cliff Avalanche Peak Gorge/Climber Goatherd Hermit|land Beach=Tide Shore Driftwood Shell Surf Dune Shipwreck/Castaway Beachcomber Sailor|sort Body Armour=Breastplate Cuirass Hauberk Mantle Robe Vest Raiment/Wearer Armourer Tailor|sort Helmet=#helmet|sort Gloves=#gloves|sort Boots=#boots|sort Belt=#belt|sort Shield=#shield|sort Crest Shield=#shield|sort Targe=#shield|sort Buckler=#shield|sort Bow=#bow|sort Quiver=#bow|sort Crossbow=#crossbow|sort Wand=#wand|sort Staff=#staff|sort Warstaff=#staff|sort Quarterstaff=#staff|sort Dagger=#dagger|sort Rune Dagger=#dagger|sort Claw=#claw|sort Spear=#spear|sort One Hand Sword=#sword|sort Two Hand Sword=#sword|sort Thrusting Sword=#sword|sort One Hand Axe=#axe|sort Two Hand Axe=#axe|sort One Hand Mace=#mace|sort Two Hand Mace=#mace|sort Sceptre=#mace|sort Ring=#ring|sort Amulet=#amulet";
-window.NOE_FACTS = "sort base 1 Wand:Goat's Horn;Faun's Horn;Demon's Horn|people base 1 Maraketh:Pagan Wand;Heathen Wand;Profane Wand;Prong Dagger;Trisula;Sai;Double Claw;Twin Claw;Gemini Claw;Etched Hatchet;Engraved Hatchet;Runic Hatchet;Hook Sword;Grappler;Tiger Hook;Smallsword;Courtesan Sword;Dragoon Sword;Wyrm Mace;Dragon Mace;Behemoth Mace;Horned Sceptre;Stag Sceptre;Sambar Sceptre;Reflex Bow;Steelwood Bow;Maraketh Bow;Crescent Staff;Moon Staff;Eclipse Staff;Dagger Axe;Talon Axe;Fleshripper;Curved Blade;Lithe Blade;Exquisite Blade;Morning Star;Solar Maul;Coronal Maul|sort base 1 Dagger:Glass Shank;Skinning Knife;Stiletto;Flaying Knife;Poignard;Trisula;Gutting Knife;Ambusher;Sai;Ethereal Blade|sort base 1 Rune Dagger:Carving Knife;Boot Knife;Copper Kris;Skean;Butcher Knife;Boot Blade;Golden Kris;Royal Skean;Slaughter Knife;Platinum Kris;Imperial Skean;Flickerflame Blade;Flashfire Blade;Infernal Blade|sort base 1 Claw:Nailed Fist;Awl;Cat's Paw;Blinder;Gouger;Tiger's Paw;Gut Ripper;Throat Stabber;Hellion's Paw;Eye Gouger;Shadow Fangs;Malign Fangs;Void Fangs|sort base 1 One Hand Axe:Rusted Hatchet;Jade Hatchet;Cleaver;Etched Hatchet;Tomahawk;Wrist Chopper;Chest Splitter;Engraved Hatchet;Vaal Hatchet;Runic Hatchet|sort base 1 One Hand Sword:Golden Blade;Sabre;Dusk Blade;Variscite Blade;Cutlass;Baselard;Twilight Blade;Grappler;Gladius;Vaal Blade;Midnight Blade;Tiger Hook;Fickle Spiritblade;Capricious Spiritblade;Anarchic Spiritblade;Ghostflame Blade|sort base 1 Thrusting Sword:Rusted Spike;Whalebone Rapier;Battered Foil;Basket Rapier;Jagged Foil;Antique Rapier;Elegant Foil;Thorn Rapier;Smallsword;Wyrmbone Rapier;Burnished Foil;Estoc;Serrated Foil;Primeval Rapier;Fancy Foil;Apex Rapier;Dragonbone Rapier;Tempered Foil;Pecoraro;Spiraled Foil;Vaal Rapier;Jewelled Foil;Harpy Rapier|sort base 1 One Hand Mace:Driftwood Club;Tribal Club;Spiked Club;Stone Hammer;War Hammer;Petrified Club;Barbed Club;Rock Breaker;Battle Hammer;Ancestral Club;Tenderizer;Gavel;Legion Hammer;Pernach|sort base 1 Sceptre:Grinning Fetish;Sekhem;Tyrant's Sekhem|sort base 1 Staff:Gnarled Branch;Quarterstaff;Lathi|sort base 1 Warstaff:Iron Staff;Coiled Staff;Vile Staff;Military Staff;Serpentine Staff;Foul Staff;Ezomyte Staff;Maelstrom Staff;Judgement Staff;Capacity Rod;Potentiality Rod;Eventuality Rod|sort base 1 Two Hand Axe:Jade Chopper;Woodsplitter;Poleaxe;Jasper Chopper;Labrys;Karui Chopper;Fleshripper;Prime Cleaver;Honed Cleaver;Apex Cleaver|sort base 1 Two Hand Sword:Corroded Blade;Longsword;Etched Greatsword;Curved Blade;Highland Blade;Engraved Greatsword;Lithe Blade;Ezomyte Blade;Vaal Greatsword;Exquisite Blade;Rebuking Blade;Blasting Blade;Banishing Blade;Keyblade|sort base 1 Two Hand Mace:Driftwood Maul;Tribal Maul;Mallet;Sledgehammer;Jagged Maul;Brass Maul;Fright Maul;Morning Star;Totemic Maul;Great Mallet;Steelhead;Spiny Maul;Plated Maul;Dread Maul;Solar Maul;Karui Maul;Colossus Mallet;Piledriver;Meatgrinder;Imperial Maul;Terror Maul;Coronal Maul;Blunt Force Condenser;Crushing Force Magnifier;Impact Force Propagator|sort base 1 Amulet:Black Maw Talisman;Bonespire Talisman;Ashscale Talisman;Lone Antler Talisman;Deep One Talisman;Breakrib Talisman;Deadhand Talisman;Undying Flesh Talisman;Rot Head Talisman;Mandible Talisman;Chrysalis Talisman;Writhing Talisman;Hexclaw Talisman;Primal Skull Talisman;Wereclaw Talisman;Splitnewt Talisman;Clutching Talisman;Avian Twins Talisman;Fangjaw Talisman;Horned Talisman;Spinefuse Talisman;Three Rat Talisman;Monkey Twins Talisman;Longtooth Talisman;Rotfeather Talisman;Monkey Paw Talisman;Three Hands Talisman;Greatwolf Talisman;Chieftain Talisman;Gargantuan Talisman;Goliath Talisman;Rhoa Talisman;Blood Viper Talisman;Chimeral Talisman;Squid Talisman;Sand Spitter Talisman;Shield Crab Talisman;Goatman Talisman;Devourer Talisman;Plagued Arachnid Talisman;Watcher Talisman;Savage Crab Talisman;Flame Hellion Talisman;Frost Hellion Talisman;Lynx Talisman;Ape Talisman;Wolf Alpha Talisman;Magma Hound Talisman;Pitbull Talisman;Ursa Talisman;Taurus Talisman;Retch Talisman;Cobra Talisman;Carrion Queen Talisman;Scrabbler Talisman;Black Widow Talisman;Scorpion Talisman;Tiger Talisman;Vulture Talisman;Rhex Talisman;Hybrid Arachnid Talisman;Octopus Talisman;Spider Crab Talisman;Great Maw Talisman;Croaker Talisman;Craicic Talisman;Fenumal Talisman;Saqawine Talisman;Farric Talisman|sort base 1 Belt:Rustic Sash;Stygian Vise;Golden Obi|sort base 1 Shield:Goathide Buckler;Pine Buckler;Painted Buckler;Hammered Buckler;War Buckler;Gilded Buckler;Oak Buckler;Enameled Buckler;Corrugated Buckler;Battle Buckler;Golden Buckler;Ironwood Buckler;Lacquered Buckler;Vaal Buckler;Crusader Buckler;Imperial Buckler;Endothermic Buckler;Polar Buckler;Cold-attuned Buckler;Spiked Bundle;Golden Flame|sort base 1 Helmet:Iron Hat;Ezomyte Burgonet;Royal Burgonet;Eternal Burgonet;Leather Cap;Tricorne;Leather Hood;Wolf Pelt;Hunter Hood;Noble Tricorne;Ursine Pelt;Silken Hood;Sinner Tricorne;Lion Pelt;Dire Pelt;Grizzly Pelt;Majestic Pelt;Vine Circlet;Iron Circlet;Torture Cage;Tribal Circlet;Bone Circlet;Lunaris Circlet;Steel Circlet;Necromancer Circlet;Solaris Circlet;Mind Cage;Hubris Circlet;Moonlit Circlet;Sunfire Circlet;Lich's Circlet;Battered Helm;Sallet;Visored Sallet;Gilded Sallet;Secutor Helm;Fencer Helm;Fluted Bascinet;Pig-Faced Bascinet;Nightmare Bascinet;Knight Helm;Haunted Bascinet;Sorrow Mask;Atonement Mask;Penitent Mask;Rusted Coif;Great Crown;Magistrate Crown;Prophet Crown;Praetor Crown;Paladin Crown;Divine Crown;Imp Crown;Demon Crown;Archdemon Crown;Scare Mask;Plague Mask;Iron Mask;Festival Mask;Golden Mask;Raven Mask;Callous Mask;Regicide Mask;Harlequin Mask;Vaal Mask;Deicide Mask;Jester Mask;Ancient Mask;Torturer's Mask;Gale Crown;Winter Crown;Blizzard Crown;Runic Helm;Runic Crest;Runic Crown;Golden Wreath;Golden Visage|sort base 1 Body Armour:Plate Vest;Chestplate;Copper Plate;War Plate;Full Plate;Arena Plate;Lordly Plate;Bronze Plate;Battle Plate;Sun Plate;Colosseum Plate;Majestic Plate;Golden Plate;Crusader Plate;Astral Plate;Gladiator Plate;Glorious Plate;Titan Plate;Legion Plate;Royal Plate;Shabby Jerkin;Strapped Leather;Buckskin Tunic;Wild Leather;Full Leather;Sun Leather;Thief's Garb;Eelskin Tunic;Frontier Leather;Glorious Leather;Coronal Leather;Cutthroat's Garb;Sharkskin Tunic;Destiny Leather;Exquisite Leather;Zodiac Leather;Assassin's Garb;Supreme Leather;Astral Leather;Syndicate's Garb;Simple Robe;Silken Vest;Scholar's Robe;Silken Garb;Mage's Vestment;Silk Robe;Cabalist Regalia;Sage's Robe;Silken Wrap;Conjurer's Vestment;Spidersilk Robe;Destroyer Regalia;Savant's Robe;Necromancer Silks;Occultist's Vestment;Widowsilk Robe;Vaal Regalia;Arcane Vestment;Nightweave Robe;Twilight Regalia;Scale Vest;Light Brigandine;Scale Doublet;Infantry Brigandine;Full Scale Armour;Soldier's Brigandine;Field Lamellar;Wyrmscale Doublet;Hussar Brigandine;Full Wyrmscale;Commander's Brigandine;Battle Lamellar;Dragonscale Doublet;Desert Brigandine;Full Dragonscale;General's Brigandine;Triumphant Lamellar;Full Wyvernscale;Marshall's Brigandine;Conquest Lamellar;Chainmail Vest;Chainmail Tunic;Ringmail Coat;Chainmail Doublet;Full Ringmail;Full Chainmail;Holy Chainmail;Latticed Ringmail;Crusader Chainmail;Ornate Ringmail;Chain Hauberk;Devout Chainmail;Loricated Ringmail;Conquest Chainmail;Elegant Ringmail;Saint's Hauberk;Saintly Chainmail;Grand Ringmail;Paladin's Hauberk;Sacred Chainmail;Padded Vest;Oiled Vest;Padded Jacket;Oiled Coat;Scarlet Raiment;Waxed Garb;Bone Armour;Quilted Jacket;Sleek Coat;Crimson Raiment;Lacquered Garb;Crypt Armour;Sentinel Jacket;Varnished Coat;Blood Raiment;Sadist Garb;Carnal Armour;Sanguine Raiment;Torturer Garb;Necrotic Armour;Sacrificial Garb;Grasping Mail;Golden Mantle|sort base 1 Boots:Iron Greaves;Steel Greaves;Plated Greaves;Reinforced Greaves;Antique Greaves;Ancient Greaves;Goliath Greaves;Vaal Greaves;Titan Greaves;Precursor Greaves;Leviathan Greaves;Basemetal Treads;Darksteel Treads;Brimstone Treads;Wool Shoes;Velvet Slippers;Silk Slippers;Satin Slippers;Samite Slippers;Arcanist Slippers;Sage Slippers;Duskwalk Slippers;Nightwind Slippers;Dreamquest Slippers;Avian Slippers;Runic Greaves;Runic Sollerets;Runic Sabatons;Golden Caligae|sort base 1 Gloves:Iron Gauntlets;Plated Gauntlets;Bronze Gauntlets;Steel Gauntlets;Antique Gauntlets;Ancient Gauntlets;Goliath Gauntlets;Vaal Gauntlets;Titan Gauntlets;Precursor Gauntlets;Leviathan Gauntlets;Preserving Gauntlets;Guarding Gauntlets;Thwarting Gauntlets;Fishscale Gauntlets;Ironscale Gauntlets;Bronzescale Gauntlets;Steelscale Gauntlets;Serpentscale Gauntlets;Wyrmscale Gauntlets;Hydrascale Gauntlets;Dragonscale Gauntlets;Chimerascale Gauntlets;Wyvernscale Gauntlets;Wrapped Mitts;Strapped Mitts;Clasped Mitts;Trapper Mitts;Ambush Mitts;Carnal Mitts;Assassin's Mitts;Murder Mitts;Infiltrator Mitts;Phantom Mitts;Runic Gages;Runic Gauntlets;Golden Bracers|sort base 1 Ring:Golden Hoop|land place 1 Urban:Lookout;Alleyways;Pen;Cage;The Cage;Port;Arcade;City Square;Relic Chambers;Courthouse;Chateau;Conservatory;Haunted Mansion;Channel;Ancient City;Mausoleum;Fields;Academy;Wharf;Residence;Ramparts;Bazaar;Laboratory;Armoury;Courtyard;Moon Temple;Tower;Vault;Temple;Arena;Siege;Shipyard;Belfry;Precinct;Pier;Promenade;Colonnade;Waterways;Factory;Pit;Defiled Cathedral;Villa;Primordial Blocks;Ghetto;Park;Terrace;Arsenal;Colosseum;Palace;Basilica;Pit of the Chimera;Crimson Township;Sanctuary;Citadel;Ziggurat;Courtyard of Wasting;Chambers of Impurity;Theatre of Lies|land place 1 Beach:Beach;Leyline;Strand;Coral Ruins;Dunes;Shore;Coves;Desert Spring;Lava Lake;Reef;The Beachhead;Infused Beachhead;Dry Sea|land place 1 Temple:Graveyard;Relic Chambers;Chateau;Conservatory;Maze;Ancient City;Ivory Temple;Mausoleum;Academy;Cemetery;Residence;Bone Crypt;Laboratory;Overgrown Ruin;Moon Temple;Temple;Museum;Scriptorium;Defiled Cathedral;Overgrown Shrine;Villa;Primordial Blocks;Shrine;Crimson Temple;Plaza;Palace;Basilica;Sunken City;The Shaper's Realm;Vaal Temple;Foundry;Sanctuary;Citadel;Ziggurat;Chambers of Impurity;Theatre of Lies|land place 1 Swamp:Graveyard;Arid Lake;Marshes;Fungal Hollow;Leyline;Burial Chambers;Toxic Sewer;Coral Ruins;Gardens;Courtyard;Mud Geyser;Mineral Pools;Waste Pool;Estuary;Precinct;Bog;Primordial Pool;Coves;Ghetto;Acid Caverns;Plaza;Reef;Carcass;Lair of the Hydra;Abomination|land place 1 Dungeon:Dungeon;Pen;Cage;The Cage;Burial Chambers;Cells;Relic Chambers;Courthouse;Chateau;Maze;Toxic Sewer;Mausoleum;Academy;Lava Chamber;Residence;Bone Crypt;Vaal Pyramid;Sepulchre;Waste Pool;Museum;Cursed Crypt;Defiled Cathedral;Villa;Primordial Blocks;Necropolis;The Necropolis;Shrine;Arsenal;Palace;Basilica;Sunken City;Lair of the Hydra;Forge of the Phoenix;Vaal Temple;Silo;Sanctuary;Citadel;Fortress;Ziggurat;Theatre of Lies|land place 1 Cave:Desert;Flooded Mine;Fungal Hollow;Excavation;Burial Chambers;Grotto;Glacier;Volcano;Spider Lair;Phantasmagoria;Underground Sea;Crater;Underground River;Arachnid Nest;Geode;Mineral Pools;Scriptorium;Arachnid Tomb;The Arachnid Tomb;Wasteland;Mesa;Crystal Ore;Caldera;Malformation;Core;Acid Caverns;Carcass;Maze of the Minotaur;Frozen Cabins;Abomination|land place 1 Mountain:Desert;Iceberg;Excavation;Glacier;Volcano;Lighthouse;Canyon;Sulphur Vents;Phantasmagoria;Atoll;Crater;Geode;Mineral Pools;Plateau;Estuary;Wasteland;Mesa;Summit;Caldera;Malformation;Core;Acid Caverns;Dig;Carcass;Bramble Valley;Grave Trough;Forking River;Abomination|land place 1 Forest:Fungal Hollow;Peninsula;Burial Chambers;Spider Lair;Barrows;Fields;Jungle Valley;Thicket;Ashen Wood;Ramparts;Gardens;Infested Valley;Courtyard;Tropical Island;Orchard;Lair;Spider Forest;Castle Ruins;Park;Desert Spring;Dark Forest;Plaza;Lava Lake;Stagnation;Forbidden Woods|sort base 2 One Hand Sword:Golden Blade;Shortsword;Broadsword;Scimitar;Charred Shortsword;Slaughter Blade;Treasured Blade;Cutlass;Runic Shortsword;Kopis;Falchion;Dark Blade;Sabre;Molten Shortsword;Messer;Machete;Kalguuran Shortsword;Temporal Blade|sort base 2 Dagger:Ethereal Blade;Glass Shank;Crone Knife;Skinning Knife;Engraved Knife;Mail Breaker;Phantom Kris;Charged Dirk;Cinquedea;Hexed Blade;Ornate Knife;Midnight Dirk;Plate Piercer;Spectral Kris|people base 2 Ezomyte:Shortsword;Broadsword;Sanctuary Sword;Corroded Longsword;Bastard Sword;Vampiric Longsword;Dull Hatchet;Hook Axe;Bearded Axe;Splitting Greataxe;Light Halberd;Executioner Greataxe;Wooden Club;Smithing Hammer;Slim Mace;Felled Greatclub;Oak Greathammer;Forge Maul;Hardwood Spear;Ironhead Spear;Hunting Spear;Crude Claw;Pict Claw;Wolfbone Claw;Glass Shank;Crone Knife;Simple Dagger;Hexed Blade;Honed Dagger;Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Splintered Flail;Chain Flail;Holy Flail;Crude Bow;Shortbow;Warden Bow;Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Basket Trap;Clay Trap;Clamping Trap;Jaw Trap;Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Rusted Cuirass;Fur Plate;Iron Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Chain Mail;Rogue Armour;Pilgrim Vestments;Pelt Mantle;Hermit Garb;Waxed Jacket;Rusted Greathelm;Soldier Greathelm;Shabby Hood;Felt Cap;Twig Circlet;Wicker Tiara;Brimmed Helm;Guarded Helm;Iron Crown;Horned Crown;Hewn Mask;Face Mask;Stocky Mitts;Riveted Mitts;Suede Bracers;Firm Bracers;Torn Gloves;Sombre Gloves;Ringmail Gauntlets;Rope Cuffs;Gauze Wraps;Rough Greaves;Iron Greaves;Rawhide Boots;Laced Boots;Straw Sandals;Wrapped Sandals;Mail Sabatons;Padded Leggings;Frayed Shoes;Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Hardwood Targe;Pelage Targe;Blazon Crest Shield;Sigil Crest Shield;Leather Buckler;Wooden Buckler;Plated Buckler;Twig Focus;Woven Focus;Antler Focus;Orichalcum Spear;Stalking Spear;Spiny Talisman;Ashbark Talisman|people base 2 Maraketh:Scimitar;Charred Shortsword;Sickle Sword;Rippled Longsword;Ritual Sword;Arced Blade;Extended Cleaver;Bandit Hatchet;Crescent Axe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Spiked Club;Warpick;Plated Mace;Studded Greatclub;Cultist Greathammer;Temple Maul;Winged Spear;War Spear;Forked Spear;Forked Claw;Plated Claw;Edged Claw;Skinning Knife;Moon Dagger;Engraved Knife;Crescent Dagger;Ornate Knife;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Iron Flail;Twin Flail;Slender Flail;Recurve Bow;Composite Bow;Dualstring Bow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Urn Trap;Brazier Trap;Bladed Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Familial Talisman;Frenzied Talisman;Primal Talisman;Raider Plate;Maraketh Cuirass;Steel Plate;Shrouded Vest;Rhoahide Coat;Studded Vest;Bone Raiment;Silk Robe;Keth Raiment;Vagabond Armour;Cloaked Mail;Mail Vestments;Shaman Mantle;Marabout Garb;Wayfarer Jacket;Wrapped Greathelm;Spired Greathelm;Lace Hood;Swathed Cap;Beaded Circlet;Chain Tiara;Visored Helm;Cowled Helm;Cultist Crown;Martyr Crown;Hooded Mask;Veiled Mask;Tempered Mitts;Bolstered Mitts;Bound Bracers;Sectioned Bracers;Stitched Gloves;Jewelled Gloves;Layered Gauntlets;Aged Cuffs;Linen Wraps;Bronze Greaves;Trimmed Greaves;Embossed Boots;Studded Boots;Lattice Sandals;Silk Slippers;Braced Sabatons;Secured Leggings;Threaded Shoes;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Studded Targe;Crescent Targe;Emblem Crest Shield;Jingling Crest Shield;Iron Buckler;Ridged Buckler;Spiked Buckler;Engraved Focus;Tonal Focus;Crystal Focus;Howling Talisman;Intricate Crossbow;Conscripted Instrument;Soaring Spear;Pronged Spear;Flying Spear;Fang Talisman;Fungal Talisman;Alpha Talisman|people base 2 Vaal:Slaughter Blade;Treasured Blade;Flourished Longsword;Saw Blade;Carving Hatchet;Sacrificial Axe;Rending Halberd;Jagged Greataxe;Brigand Mace;Construct Hammer;Leaden Greathammer;Crumbling Maul;Barbed Spear;Broad Spear;Arced Claw;Hooked Claw;Obsidian Dagger;Bloodletting Dagger;Midnight Dirk;Ritual Dagger;Slicing Quarterstaff;Barrier Quarterstaff;Stone Flail;Ring Flail;Cultist Bow;Zealot Bow;Bombard Crossbow;Construct Crossbow;Spike Trap;Conduit Trap;Voltaic Trap;Rabid Talisman;Vicious Talisman;Full Plate;Vaal Cuirass;Scout's Vest;Serpentscale Coat;Votive Raiment;Altar Robe;Explorer Armour;Scale Mail;Ironclad Vestments;Sacrificial Mantle;Anchorite Garb;Scalper's Jacket;Elite Greathelm;Warrior Greathelm;Hunter Hood;Viper Cap;Feathered Tiara;Gold Circlet;Shielded Helm;Heavy Crown;Tribal Mask;Moulded Mitts;Spined Bracers;Intricate Gloves;Doubled Gauntlets;Goldcast Cuffs;Spiral Wraps;Stone Greaves;Lizardscale Boots;Feathered Sandals;Stacked Sabatons;Pelt Leggings;Hunting Shoes;Heraldric Tower Shield;Stone Tower Shield;Chiseled Targe;Feathered Targe;Sectarian Crest Shield;Omen Crest Shield;Ringed Buckler;Edged Buckler;Voodoo Focus;Plumed Focus;Fury Talisman;Cruel Talisman;Grand Spear;Spiked Spear;Maji Talisman;Wildwood Talisman|people base 2 Karui:Cutlass;Runic Shortsword;Kopis;Kalguuran Shortsword;Arming Longsword;Chieftain Sword;Claymore;Ancestral Sword;Boarding Hatchet;Fury Cleaver;Reaver Glaive;Ember Greataxe;Morning Star;Jade Club;Pointed Maul;Totemic Greatclub;Crossblade Spear;Seaglass Spear;Mail Breaker;Phantom Kris;Plate Piercer;Spectral Kris;Hefty Quarterstaff;Smooth Quarterstaff;Guarded Flail;Icicle Flail;Artillery Bow;Tribal Bow;Blackfire Crossbow;Piercing Crossbow;Snare Trap;Lead Trap;Hook Trap;Heavy Trap;Voltfang Talisman;Lumbering Talisman;Juggernaut Plate;Chieftain Cuirass;Corsair Vest;Smuggler Coat;Elementalist Robe;Mystic Raiment;Knight Armour;Ancestral Mail;Cleric Vestments;Tideseer Mantle;Scoundrel Jacket;Ascetic Garb;Commander Greathelm;Fierce Greathelm;Corsair Cap;Leatherbound Hood;Vermeil Circlet;Jade Tiara;Closed Helm;Spiritbone Crown;Solid Mask;Detailed Mitts;Fine Bracers;Pauascale Gloves;Plate Gauntlets;Kalguuran Cuffs;Buckled Wraps;Reefsteel Greaves;Flared Boots;Flax Sandals;Covered Sabatons;Weaver Leggings;Steelpoint Shoes;Crucible Tower Shield;Ancestor Tower Shield;Stratified Targe;Carved Targe;Wayward Crest Shield;Seer Crest Shield;Laminate Buckler;Pearl Buckler;Runed Focus;Whorl Focus;Warlord Cuirass;Corsair Coat;Feathered Raiment;Thane Mail;Seastorm Mantle;Austere Garb;Imperial Greathelm;Freebooter Cap;Ancestral Tiara;Gladiatorial Helm;Cryptic Crown;Grinning Mask;Massive Mitts;Polished Bracers;Sirenscale Gloves;Blacksteel Gauntlets;Adherent Cuffs;Tethering Bands;Secured Wraps;Tasalian Greaves;Drakeskin Boots;Sekhema Sandals;Blacksteel Sabatons;Cryptic Leggings;Daggerfoot Shoes;Tawhoan Tower Shield;Golden Targe;Venerable Defender;Blacksteel Crest Shield;Desert Buckler;Tasalian Focus;Akoyan Club;Tawhoan Greatclub;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Obliterator Bow;Chieftain Bow;Infernal Crossbow;Elegant Crossbow;Guardian Spear;Akoyan Spear;Thunder Talisman;Jade Talisman;Runemastered Verisium Cuffs|people base 2 Oriath:Commander Sword;Falchion;Twilight Longsword;Regalia Longsword;Ornate Longsword;Holy Longsword;Battle Axe;Profane Cleaver;Ceremonial Halberd;Monument Greataxe;Lumen Mace;Execratus Hammer;Greatmace;Precise Greathammer;Bladed Spear;Striking Spear;Parrying Dagger;Charged Dirk;Storm Dagger;Anima Quarterstaff;Graceful Quarterstaff;Tearing Flail;Great Flail;Double Limb Bow;Greatbow;Cumbrous Crossbow;Dedalian Crossbow;Medallion Trap;Clockwork Trap;Mechanised Trap;Roaring Talisman;Wingbeat Talisman;Colosseum Plate;Champion Cuirass;Strider Vest;Hardleather Coat;Imperial Robe;Scholar's Raiment;Lamellar Mail;Gladiator Armour;Gilded Vestments;Venerated Mantle;Clandestine Jacket;Monastic Garb;Sentinel Greathelm;Goliath Greathelm;Noble Circlet;Twilight Tiara;Decorated Helm;Lavish Crown;Shaded Mask;Titan Mitts;Hardened Bracers;Embroidered Gloves;Burnished Gauntlets;Righteous Cuffs;Furtive Wraps;Monument Greaves;Leatherplate Boots;Studded Sandals;Flexile Sabatons;Gilt Leggings;Velour Shoes;Phalanx Tower Shield;Defiant Tower Shield;Mosaic Targe;Aureate Targe;Stoic Crest Shield;Empyreal Crest Shield;Ornate Buckler;Array Buckler;Attuned Focus;Radiant Focus;Pious Quarterstaff;Warbow;Temple Spear|sort base 2 Two Hand Sword:Corroded Longsword;Vampiric Longsword;Rippled Longsword;Arced Blade;Flourished Longsword;Saw Blade;Arming Longsword;Claymore;Twilight Longsword;Montante;Regalia Longsword;Dread Longsword;Greatsword;Khanda;Flamberge;Hungering Longsword;Lithe Blade;Balanced Longsword;Ornate Longsword;Holy Longsword;Tyrant Blade;Covetous Blade;Cursed Blade;Primordial Blade;Keyblade|sort base 2 One Hand Axe:Dull Hatchet;Extended Cleaver;Bandit Hatchet;Carving Hatchet;Boarding Hatchet;Fury Cleaver;Profane Cleaver;Dread Hatchet|sort base 2 Two Hand Axe:Splitting Greataxe;Light Halberd;Executioner Greataxe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Rending Halberd;Jagged Greataxe;Reaver Glaive;Ember Greataxe;Ceremonial Halberd;Monument Greataxe;Vile Greataxe|sort base 2 One Hand Mace:Wooden Club;Smithing Hammer;Spiked Club;Warpick;Construct Hammer;Morning Star;Jade Club;Execratus Hammer;Torment Club;Kalguuran Forgehammer;Calescent Hammer;Battle Pick;Structured Hammer;Molten Hammer;Strife Pick;Fortified Hammer;Akoyan Club|sort base 2 Two Hand Mace:Felled Greatclub;Oak Greathammer;Forge Maul;Studded Greatclub;Cultist Greathammer;Temple Maul;Leaden Greathammer;Crumbling Maul;Pointed Maul;Totemic Greatclub;Greatmace;Precise Greathammer;Giant Maul;Snakewood Greathammer;Blacksmith Maul;Zealot Greathammer;Solemn Maul;Heavy Greathammer;Disintegrating Maul;Anvil Maul;Sacred Maul;Ironwood Greathammer;Fanatic Greathammer;Ruination Maul;Massive Greathammer;Tawhoan Greatclub;Aberrant Sledge|sort base 2 Wand:Runic Fork|sort base 2 Staff:Rotwood Oar|sort base 2 Bow:Shortbow;Greatbow;Snakewood Shortbow;Ironwood Shortbow;Warbow;Heartwood Shortbow|sort base 2 Body Armour:Rusted Cuirass;Fur Plate;Iron Cuirass;Raider Plate;Maraketh Cuirass;Steel Plate;Full Plate;Vaal Cuirass;Juggernaut Plate;Chieftain Cuirass;Colosseum Plate;Champion Cuirass;Glorious Plate;Conqueror Plate;Abyssal Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Shrouded Vest;Rhoahide Coat;Studded Vest;Scout's Vest;Serpentscale Coat;Corsair Vest;Smuggler Coat;Strider Vest;Hardleather Coat;Exquisite Vest;Belted Coat;Adorned Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Bone Raiment;Silk Robe;Keth Raiment;Votive Raiment;Altar Robe;Elementalist Robe;Mystic Raiment;Imperial Robe;Scholar's Raiment;Havoc Raiment;Arcane Raiment;Enlightened Robe;Chain Mail;Rogue Armour;Vagabond Armour;Cloaked Mail;Explorer Armour;Scale Mail;Knight Armour;Ancestral Mail;Lamellar Mail;Gladiator Armour;Heroic Armour;Tournament Mail;Overclad Armour;Pilgrim Vestments;Pelt Mantle;Mail Vestments;Shaman Mantle;Ironclad Vestments;Sacrificial Mantle;Cleric Vestments;Tideseer Mantle;Gilded Vestments;Venerated Mantle;Revered Vestments;Corvus Mantle;Zenith Vestments;Ornate Ringmail;Ancient Mail;Hermit Garb;Waxed Jacket;Marabout Garb;Wayfarer Jacket;Anchorite Garb;Scalper's Jacket;Scoundrel Jacket;Ascetic Garb;Clandestine Jacket;Monastic Garb;Reckoner Jacket;Umbral Garb;Assassin Garb;Garment;Grand Regalia;Sacrificial Regalia;Grasping Mail;Runefather's Grasping Mail;Golden Plate;Barbarian Plate;Rugged Cuirass;Sandsworn Cuirass;Elegant Plate;Heavy Plate;Stone Cuirass;Patchwork Vest;Hunting Coat;Riding Coat;Layered Vest;Runner Vest;Lizardscale Coat;Avian Robe;Cursespeaker's Robe;Luxurious Robe;River Raiment;Adherent's Raiment;Ceremonial Robe;Ring Mail;Scoundrel Armour;Wanderer Armour;Mantled Mail;Trailblazer Armour;Golden Mail;Templar Vestments;Bearskin Mantle;Chain Vestments;Occultist Mantle;Plated Vestments;Heartcarver Mantle;Oiled Jacket;Evangelist Garb;Itinerant Jacket;Hatungo Garb;Hawker's Jacket;Soldier Cuirass;Ornate Plate;Utzaal Cuirass;Warlord Cuirass;Swiftstalker Coat;Slipstrike Vest;Wyrmscale Coat;Corsair Coat;Vile Robe;Flowing Raiment;Sacramental Robe;Feathered Raiment;Dastard Armour;Shrouded Mail;Death Mail;Thane Mail;Maji Platemail;Wolfskin Mantle;Conjurer Mantle;Death Mantle;Seastorm Mantle;Sleek Jacket;Rambler Jacket;Falconer's Jacket;Austere Garb;Primal Markings;Runemastered Torment Jacket;Golden Mantle|sort base 2 Helmet:Rusted Greathelm;Soldier Greathelm;Wrapped Greathelm;Spired Greathelm;Elite Greathelm;Warrior Greathelm;Commander Greathelm;Fierce Greathelm;Sentinel Greathelm;Goliath Greathelm;Guardian Greathelm;Shabby Hood;Felt Cap;Lace Hood;Swathed Cap;Hunter Hood;Viper Cap;Corsair Cap;Leatherbound Hood;Velvet Cap;Covert Hood;Plumed Cap;Twig Circlet;Wicker Tiara;Beaded Circlet;Chain Tiara;Feathered Tiara;Gold Circlet;Vermeil Circlet;Jade Tiara;Noble Circlet;Twilight Tiara;Magus Tiara;Brimmed Helm;Guarded Helm;Visored Helm;Cowled Helm;Shielded Helm;Closed Helm;Decorated Helm;Gallant Helm;Ancient Visor;Iron Crown;Horned Crown;Cultist Crown;Martyr Crown;Heavy Crown;Spiritbone Crown;Lavish Crown;Archon Crown;Tenebrous Crown;Hewn Mask;Face Mask;Hooded Mask;Veiled Mask;Tribal Mask;Solid Mask;Shaded Mask;Death Mask;Grand Visage;Golden Visage;Corroded Greathelm;Mercenary Greathelm;Homeguard Greathelm;Elegant Greathelm;Noble Greathelm;Rotted Hood;Wool Cap;Narrow Hood;Wrapped Cap;Deerstalker Hood;Druidic Circlet;Avian Tiara;Desert Circlet;Sandsworn Tiara;Jungle Tiara;Domed Helm;Engraved Helm;Soldier Helm;Cabalist Helm;Cassis Helm;Mailed Crown;Forest Crown;Zealot Crown;Hallowed Crown;Inquisitor Crown;Oak Mask;Bandit Mask;Skulking Mask;Pariah Mask;Avian Mask;Warmonger Greathelm;Masked Greathelm;Paragon Greathelm;Imperial Greathelm;Woven Cap;Desert Cap;Trapper Hood;Freebooter Cap;Skycrown Tiara;Sorcerous Tiara;Kamasan Tiara;Ancestral Tiara;Warded Helm;Cryptic Helm;Champion Helm;Gladiatorial Helm;Druidic Crown;Saintly Crown;Divine Crown;Cryptic Crown;Brigand Mask;Faridun Mask;Soaring Mask;Grinning Mask;Golden Wreath|sort base 2 Gloves:Stocky Mitts;Riveted Mitts;Tempered Mitts;Bolstered Mitts;Moulded Mitts;Detailed Mitts;Titan Mitts;Destroyer Mitts;Suede Bracers;Firm Bracers;Bound Bracers;Sectioned Bracers;Spined Bracers;Fine Bracers;Hardened Bracers;Engraved Bracers;Ringmail Gauntlets;Layered Gauntlets;Doubled Gauntlets;Plate Gauntlets;Burnished Gauntlets;Ornate Gauntlets;Ancient Gauntlets;Rope Cuffs;Aged Cuffs;Goldcast Cuffs;Kalguuran Cuffs;Righteous Cuffs;Signet Cuffs;Gauze Wraps;Linen Wraps;Spiral Wraps;Buckled Wraps;Furtive Wraps;Utility Wraps;Grand Manchettes;Golden Bracers;Plated Mitts;Elegant Mitts;Ancient Mitts;Feathered Mitts;Hunting Bracers;Swift Bracers;Refined Bracers;Spiked Bracers;Ironmail Gauntlets;Captain Gauntlets;Zealot Gauntlets;Braided Cuffs;Heirloom Cuffs;Ornate Cuffs;Bandage Wraps;Cambric Wraps;Adorned Wraps;Knightly Mitts;Ornate Mitts;Vaal Mitts;Massive Mitts;Stalking Bracers;Grand Bracers;Barbed Bracers;Polished Bracers;Steelmail Gauntlets;Commander Gauntlets;Cultist Gauntlets;Blacksteel Gauntlets;Bound Cuffs;Ancient Cuffs;Gleaming Cuffs;Adherent Cuffs;Tethering Bands;War Wraps;Elegant Wraps;Vaal Wraps;Secured Wraps;Fists of Stone;Runemastered Verisium Cuffs|sort base 2 Boots:Rough Greaves;Iron Greaves;Bronze Greaves;Trimmed Greaves;Stone Greaves;Reefsteel Greaves;Monument Greaves;Totemic Greaves;Straw Sandals;Wrapped Sandals;Lattice Sandals;Silk Slippers;Feathered Sandals;Flax Sandals;Studded Sandals;Elaborate Sandals;Mail Sabatons;Braced Sabatons;Stacked Sabatons;Covered Sabatons;Flexile Sabatons;Bold Sabatons;Padded Leggings;Secured Leggings;Pelt Leggings;Weaver Leggings;Gilt Leggings;Pious Leggings;Ancient Leggings;Frayed Shoes;Threaded Shoes;Hunting Shoes;Steelpoint Shoes;Velour Shoes;Bladed Shoes;Grand Cuisses;Golden Greaves;Plated Greaves;Lionheart Greaves;Elegant Greaves;Carved Greaves;Laced Sandals;Bangled Sandals;Elegant Slippers;Dunerunner Sandals;Soldiering Sabatons;Goldwork Sabatons;Bastion Sabatons;Adherent Leggings;Bound Leggings;Shamanistic Leggings;Wayfarer Shoes;Silverbuckled Shoes;Treerunner Shoes;Bulwark Greaves;Ornate Greaves;Vaal Greaves;Tasalian Greaves;Bound Sandals;Luxurious Slippers;Sandsworn Sandals;Sekhema Sandals;Veteran Sabatons;Noble Sabatons;Fortress Sabatons;Blacksteel Sabatons;Faithful Leggings;Apostle Leggings;Warlock Leggings;Cryptic Leggings;Wanderer Shoes;Charmed Shoes;Quickslip Shoes;Daggerfoot Shoes;Golden Caligae|sort base 2 Amulet:Veridical Chain;Scarlet Pendant|sort base 2 Ring:Abyssal Signet;Golden Hoop|sort base 2 Shield:Glacial Fortress;Golden Flame|sort base 2 Targe:Venerable Defender|sort base 2 Crossbow:Trarthan Cannon;Conscripted Instrument|sort base 2 Belt:Golden Obi|people monster 1 Templar:Temple Scholar;Temple Justicar;Twisted Justicar;Depraved Justicar;Bloodsoaked Executioner;Truth Extractor;Confession Extractor;Defiled Extractor;Corrupted Extractor;Blackguard Stalker;Prayer Guard;Resolute Guard;Solar Elemental;Solar Guard;Kiln Mother;Oriath Enforcer;Enthralled Enforcer;Depraved Enforcer;Orphaned Ward;Orphaned Guardian;Slave Catcher;Deranged Slaver;Depraved Slaver;Indoctrinated Slave;Deformed Slave;Slave Driver;Crazed Driver;Temple Adjudicator;Temple Ward;Temple Guard;Temple Guardian;Baranite Sister;Baranite Preacher;Baranite Templar;Baranite Inquisitor;Baranite Cleric;Syndicate Operative;Flame Mother;Flame Creator;Blessed Sister;Syndicate Assassin;Syndicate Agent;Syndicate Silencer;Syndicate Muscle;Syndicate Beheader;Syndicate Enforcer;Apostle of Holy Fire;Ascended Sentinel of Absolution;Effigy of Vulcanism;Effigy of the Slavemaster;Sentinel of Absolution|people monster 1 Bandits:Oak's Sniper;Alira's Deadeye;Oak's Devoted;Kraityn's Sentry;Imperial Vanguard;Callow Sniper;Kraityn's Scout;Shadow Archer;Alira's Blood Hand;Kraityn's Stalwart;Guard Stalwart;Oak's Fist;Oak's Guardian;Treacherous Deserter;Guard Archer;Kraityn's High Guard;Alira's Souleye;Doedre's Fanatic;Alira's Martyr;Alira's Blood Guard;Callow Thug;Shadow Stalker;Heartless Deserter;Kraityn's Thrall;Highwayman;Kraityn's Aspirant;Oak's Brute;Ryslatha's Devoted;Ryslatha's Brute;Devoted Bandit;Enterprising Bandit;Wolfpack Ranger;Wolfpack Guard;Stag Acolyte;Ralakesh's Horn;Bear Acolyte;Ralakesh's Claw;Boar Acolyte;Ralakesh's Tusk;Rotting Stalwart;Hired Ruffian;Hired Thug;Imperial Legionaire;Imperial Archer;Fairgraves' Corsair;Savvy Mariner;Deadly Buccaneer;Lost Corsair;Lost Mariner;Lost Buccaneer;Fairgraves' Purser;Corrupted Deadeye;Corrupted Thug;Dockhand Wraith;Effigy of the Wilderness;Lord of the Bow|people monster 1 Cultists:Wailing Widow;Shrieking Witch;Forged Herald;Handmaiden;Primal Feasting Horror;Primal Blisterlord;Warped Regurgitator;Risen Vaal Fanatic;Risen Vaal Advocate;Vaal Zealot;Vaal Fanatic;Vaal Advocate;Chaos Fanatic;Risen Vaal Zealot;Kitava Zealot;Maddened Fanatic;Feast Attendant;Kitava's Herald;Desecrated Thrall;Orphaned Zealot;Orphaned Adjudicator;Heretical Adjudicator;Heretical Ward;Heretical Guardian;Sanguine Sister;Caustic Demon;Bloated Monstrosity|people monster 1 Gladiators:Fighting Bull;Avalanche Rider;Grazing Taurus;Rooster Fiend;Rooster Demon;Talon Archer;Talon Demon;Feral Fowl;War Fowl;Guard Fowl;Loyal Militant;Bone Chewer;Shackled Hellion;Mad Gladiator;Pitbull Demon;Vicious Hound;Pit Butcher;Imperfect Forest Warrior;Forest Warrior;Perfect Forest Warrior;Argus;Gehennix;Ossified Gargoyle|people monster 1 Karui:Kaom's Chosen;Tukohama's Vanguard;Bloodbound Warrior;Frenzymonger;Honoured Sage;Hinekora's Horn;Death's Guide;Sunset Sage;Warcaller;Riptide;Trawler;Moon Dancer;Tidecaller;Firebreather;Storm Guard;Tawhoa Shaman;Autumnal Archer;Jadecrafter;Fieldmaster;Blackbark Demolisher;Spearfisher;Mystic Prophet;Storm Conduit;Goliath of Night;Jade Shaman;Jade Spirit;Spear Dancer;Hyrri's Sister;Hyrri's Ambusher;Chosen Loyal;Lavianga's Acolyte;Tukohama's Scout;Tukohama's Warrior;Forgotten Warrior;Imperfect Druidic Alchemist;Druidic Alchemist;Perfect Druidic Alchemist;Honoured Warrior;Inua Totem;Rakango;Vakali Totem|people boss 1 Karui:Riptide;Forgotten Warrior;Forest of Flames;Torchoak Grove;Triskeriaki|people boss 2 Karui:Harano, the Meat Carver|people monster 2 Cultists:Cultist Archer;Cultist Daggerdancer;Cultist Witch;Lost Men Necromancer;Lost Men Zealot;Lost Men Subjugator;Lost Men Brute;Blood Priest;Blood Priestess;Cultist Warrior;Cultist Brute;Blood Zealot;Chaotic Zealot;Gelid Zealot;Fiery Zealot;Powered Zealot;Bannerbearing Zealot;Surgical Experimentalist;Vaal Formshifter;Bloodrite Guard;Bloodrite Priest;Chaos Zealot;Righteous Axewielder;Faithful Warrior;Twilight Order Oathsworn;Twilight Order Priest;Bloodbound Archer;Bloodbound Axewielder;Bloodbound Officer;Bloodbound Priest;Bloodbound Soldier;Derelict of Kitava;Execratus Poisoner;Execratus Poleaxe;Execratus Twilight Thug;Gemling Mage;Malcontent of Kitava;Sanguar Acolyte;Sanguar Chimera;Scion of Kitava;Twilight Dogmatist;Twilight Order Attendant;Twilight Order Crusader;Twilight Order Scholar;Twilight Overseer;Twisted Brute;Twisted Faithful;Twisted Sanguimancer;Wyvern Bat|people monster 2 Vaal:Pale-stitched Stalker;Adorned Miscreation;Stone Sentinel;Gold-Melted Sentinel;Rusted Reconstructor;Reconstructor;Shockblade Construct;Rusted Dyna Golem;Crawler Sentinel;Undead Vaal Bladedancer;Undead Vaal Guard;Warrior Transcendent;Bladelash Transcendent;Constructed Monkey;Constructed Monkey Head;Archer Transcendent;Skitter Mine|people boss 2 Cultists:Priest of the Sun;Heldra of the Black Pyre;Missionary Lorandis|people monster 2 Karui:Ancestral Channeler;Firebreather;Blackbark Demolisher;Spearfisher;Riptide;Tasalio Trawler;Blood-fevered Brew-breather;Blood-fevered Hookman;Blood-fevered Spearman;Blood-fevered Axeman;Blood-fevered Warrior;Blood-fevered Maceman;Blood-fevered Wisewoman;Blood-fevered Plaguespreader;Righteous Axewielder;Faithful Warrior;Faithful Archer;Tawhoa's Boar;Tawhoa's Tuatara;Tawhoa Mystic;Ancestral Jadecaster;Ancestral Mask;Ancestral Warhorn;Blood-fevered Arsonist;Carved Hook Dancer;Fossilised Juggernaut;Honoured Warmaster;Jade Spearwoman;Jade Warrior;Ngamahu Ravager;Preserved Warmaster;Unbound Ancestor|people boss 1 Templar:Apostle of Holy Fire;Justicar Casticus;The Risen Matriarch;The Rotten Matriarch|people boss 1 Bandits:Aulen Greychain;Borboss the Bruiser;Enticer of Rot;Sumter the Twisted;The Animal Pack|people boss 1 Gladiators:Avatar of Thunder;Barkhul;Bringer of Blood;Eyepecker;Mevia;Shredder of Gladiators;Steelchaw|people boss 1 Cultists:Plaguewing;The Unending Feast|people monster 2 Gladiators:Bleating Butcher;Bleating Crusher;Bleating Gladiator;Bleating Smasher;Chained Chimera;Faceless Gladiator;Flamehorn Gladiator;Pit Hound;Rageful Minotaur|people monster 2 Templar:Execratus Poleaxe;Execratus Twilight Thug;Gemling Alchemist;Gemling Lieutenant;Gemling Militant;Gemling Pikeman;Gemling Shieldbearer;Gemling Sniper;Twilight Dogmatist;Twilight Order Arbalest;Twilight Order Crusader";
+window.NOE_FACTS = "sort base 1 Wand:Goat's Horn;Faun's Horn;Demon's Horn|people base 1 Maraketh:Pagan Wand;Heathen Wand;Profane Wand;Prong Dagger;Trisula;Sai;Double Claw;Twin Claw;Gemini Claw;Etched Hatchet;Engraved Hatchet;Runic Hatchet;Hook Sword;Grappler;Tiger Hook;Smallsword;Courtesan Sword;Dragoon Sword;Wyrm Mace;Dragon Mace;Behemoth Mace;Horned Sceptre;Stag Sceptre;Sambar Sceptre;Reflex Bow;Steelwood Bow;Maraketh Bow;Crescent Staff;Moon Staff;Eclipse Staff;Dagger Axe;Talon Axe;Fleshripper;Curved Blade;Lithe Blade;Exquisite Blade;Morning Star;Solar Maul;Coronal Maul|sort base 1 Dagger:Glass Shank;Skinning Knife;Stiletto;Flaying Knife;Poignard;Trisula;Gutting Knife;Ambusher;Sai;Ethereal Blade|sort base 1 Rune Dagger:Carving Knife;Boot Knife;Copper Kris;Skean;Butcher Knife;Boot Blade;Golden Kris;Royal Skean;Slaughter Knife;Platinum Kris;Imperial Skean;Flickerflame Blade;Flashfire Blade;Infernal Blade|sort base 1 Claw:Nailed Fist;Awl;Cat's Paw;Blinder;Gouger;Tiger's Paw;Gut Ripper;Throat Stabber;Hellion's Paw;Eye Gouger;Shadow Fangs;Malign Fangs;Void Fangs|sort base 1 One Hand Axe:Rusted Hatchet;Jade Hatchet;Cleaver;Etched Hatchet;Tomahawk;Wrist Chopper;Chest Splitter;Engraved Hatchet;Vaal Hatchet;Runic Hatchet|sort base 1 One Hand Sword:Golden Blade;Sabre;Dusk Blade;Variscite Blade;Cutlass;Baselard;Twilight Blade;Grappler;Gladius;Vaal Blade;Midnight Blade;Tiger Hook;Fickle Spiritblade;Capricious Spiritblade;Anarchic Spiritblade;Ghostflame Blade|sort base 1 Thrusting Sword:Rusted Spike;Whalebone Rapier;Battered Foil;Basket Rapier;Jagged Foil;Antique Rapier;Elegant Foil;Thorn Rapier;Smallsword;Wyrmbone Rapier;Burnished Foil;Estoc;Serrated Foil;Primeval Rapier;Fancy Foil;Apex Rapier;Dragonbone Rapier;Tempered Foil;Pecoraro;Spiraled Foil;Vaal Rapier;Jewelled Foil;Harpy Rapier|sort base 1 One Hand Mace:Driftwood Club;Tribal Club;Spiked Club;Stone Hammer;War Hammer;Petrified Club;Barbed Club;Rock Breaker;Battle Hammer;Ancestral Club;Tenderizer;Gavel;Legion Hammer;Pernach|sort base 1 Sceptre:Grinning Fetish;Sekhem;Tyrant's Sekhem|sort base 1 Staff:Gnarled Branch;Quarterstaff;Lathi|sort base 1 Warstaff:Iron Staff;Coiled Staff;Vile Staff;Military Staff;Serpentine Staff;Foul Staff;Ezomyte Staff;Maelstrom Staff;Judgement Staff;Capacity Rod;Potentiality Rod;Eventuality Rod|sort base 1 Two Hand Axe:Jade Chopper;Woodsplitter;Poleaxe;Jasper Chopper;Labrys;Karui Chopper;Fleshripper;Prime Cleaver;Honed Cleaver;Apex Cleaver|sort base 1 Two Hand Sword:Corroded Blade;Longsword;Etched Greatsword;Curved Blade;Highland Blade;Engraved Greatsword;Lithe Blade;Ezomyte Blade;Vaal Greatsword;Exquisite Blade;Rebuking Blade;Blasting Blade;Banishing Blade;Keyblade|sort base 1 Two Hand Mace:Driftwood Maul;Tribal Maul;Mallet;Sledgehammer;Jagged Maul;Brass Maul;Fright Maul;Morning Star;Totemic Maul;Great Mallet;Steelhead;Spiny Maul;Plated Maul;Dread Maul;Solar Maul;Karui Maul;Colossus Mallet;Piledriver;Meatgrinder;Imperial Maul;Terror Maul;Coronal Maul;Blunt Force Condenser;Crushing Force Magnifier;Impact Force Propagator|sort base 1 Amulet:Black Maw Talisman;Bonespire Talisman;Ashscale Talisman;Lone Antler Talisman;Deep One Talisman;Breakrib Talisman;Deadhand Talisman;Undying Flesh Talisman;Rot Head Talisman;Mandible Talisman;Chrysalis Talisman;Writhing Talisman;Hexclaw Talisman;Primal Skull Talisman;Wereclaw Talisman;Splitnewt Talisman;Clutching Talisman;Avian Twins Talisman;Fangjaw Talisman;Horned Talisman;Spinefuse Talisman;Three Rat Talisman;Monkey Twins Talisman;Longtooth Talisman;Rotfeather Talisman;Monkey Paw Talisman;Three Hands Talisman;Greatwolf Talisman;Chieftain Talisman;Gargantuan Talisman;Goliath Talisman;Rhoa Talisman;Blood Viper Talisman;Chimeral Talisman;Squid Talisman;Sand Spitter Talisman;Shield Crab Talisman;Goatman Talisman;Devourer Talisman;Plagued Arachnid Talisman;Watcher Talisman;Savage Crab Talisman;Flame Hellion Talisman;Frost Hellion Talisman;Lynx Talisman;Ape Talisman;Wolf Alpha Talisman;Magma Hound Talisman;Pitbull Talisman;Ursa Talisman;Taurus Talisman;Retch Talisman;Cobra Talisman;Carrion Queen Talisman;Scrabbler Talisman;Black Widow Talisman;Scorpion Talisman;Tiger Talisman;Vulture Talisman;Rhex Talisman;Hybrid Arachnid Talisman;Octopus Talisman;Spider Crab Talisman;Great Maw Talisman;Croaker Talisman;Craicic Talisman;Fenumal Talisman;Saqawine Talisman;Farric Talisman|sort base 1 Belt:Rustic Sash;Stygian Vise;Golden Obi|sort base 1 Shield:Goathide Buckler;Pine Buckler;Painted Buckler;Hammered Buckler;War Buckler;Gilded Buckler;Oak Buckler;Enameled Buckler;Corrugated Buckler;Battle Buckler;Golden Buckler;Ironwood Buckler;Lacquered Buckler;Vaal Buckler;Crusader Buckler;Imperial Buckler;Endothermic Buckler;Polar Buckler;Cold-attuned Buckler;Spiked Bundle;Golden Flame|sort base 1 Helmet:Iron Hat;Ezomyte Burgonet;Royal Burgonet;Eternal Burgonet;Leather Cap;Tricorne;Leather Hood;Wolf Pelt;Hunter Hood;Noble Tricorne;Ursine Pelt;Silken Hood;Sinner Tricorne;Lion Pelt;Dire Pelt;Grizzly Pelt;Majestic Pelt;Vine Circlet;Iron Circlet;Torture Cage;Tribal Circlet;Bone Circlet;Lunaris Circlet;Steel Circlet;Necromancer Circlet;Solaris Circlet;Mind Cage;Hubris Circlet;Moonlit Circlet;Sunfire Circlet;Lich's Circlet;Battered Helm;Sallet;Visored Sallet;Gilded Sallet;Secutor Helm;Fencer Helm;Fluted Bascinet;Pig-Faced Bascinet;Nightmare Bascinet;Knight Helm;Haunted Bascinet;Sorrow Mask;Atonement Mask;Penitent Mask;Rusted Coif;Great Crown;Magistrate Crown;Prophet Crown;Praetor Crown;Paladin Crown;Divine Crown;Imp Crown;Demon Crown;Archdemon Crown;Scare Mask;Plague Mask;Iron Mask;Festival Mask;Golden Mask;Raven Mask;Callous Mask;Regicide Mask;Harlequin Mask;Vaal Mask;Deicide Mask;Jester Mask;Ancient Mask;Torturer's Mask;Gale Crown;Winter Crown;Blizzard Crown;Runic Helm;Runic Crest;Runic Crown;Golden Wreath;Golden Visage|sort base 1 Body Armour:Plate Vest;Chestplate;Copper Plate;War Plate;Full Plate;Arena Plate;Lordly Plate;Bronze Plate;Battle Plate;Sun Plate;Colosseum Plate;Majestic Plate;Golden Plate;Crusader Plate;Astral Plate;Gladiator Plate;Glorious Plate;Titan Plate;Legion Plate;Royal Plate;Shabby Jerkin;Strapped Leather;Buckskin Tunic;Wild Leather;Full Leather;Sun Leather;Thief's Garb;Eelskin Tunic;Frontier Leather;Glorious Leather;Coronal Leather;Cutthroat's Garb;Sharkskin Tunic;Destiny Leather;Exquisite Leather;Zodiac Leather;Assassin's Garb;Supreme Leather;Astral Leather;Syndicate's Garb;Simple Robe;Silken Vest;Scholar's Robe;Silken Garb;Mage's Vestment;Silk Robe;Cabalist Regalia;Sage's Robe;Silken Wrap;Conjurer's Vestment;Spidersilk Robe;Destroyer Regalia;Savant's Robe;Necromancer Silks;Occultist's Vestment;Widowsilk Robe;Vaal Regalia;Arcane Vestment;Nightweave Robe;Twilight Regalia;Scale Vest;Light Brigandine;Scale Doublet;Infantry Brigandine;Full Scale Armour;Soldier's Brigandine;Field Lamellar;Wyrmscale Doublet;Hussar Brigandine;Full Wyrmscale;Commander's Brigandine;Battle Lamellar;Dragonscale Doublet;Desert Brigandine;Full Dragonscale;General's Brigandine;Triumphant Lamellar;Full Wyvernscale;Marshall's Brigandine;Conquest Lamellar;Chainmail Vest;Chainmail Tunic;Ringmail Coat;Chainmail Doublet;Full Ringmail;Full Chainmail;Holy Chainmail;Latticed Ringmail;Crusader Chainmail;Ornate Ringmail;Chain Hauberk;Devout Chainmail;Loricated Ringmail;Conquest Chainmail;Elegant Ringmail;Saint's Hauberk;Saintly Chainmail;Grand Ringmail;Paladin's Hauberk;Sacred Chainmail;Padded Vest;Oiled Vest;Padded Jacket;Oiled Coat;Scarlet Raiment;Waxed Garb;Bone Armour;Quilted Jacket;Sleek Coat;Crimson Raiment;Lacquered Garb;Crypt Armour;Sentinel Jacket;Varnished Coat;Blood Raiment;Sadist Garb;Carnal Armour;Sanguine Raiment;Torturer Garb;Necrotic Armour;Sacrificial Garb;Grasping Mail;Golden Mantle|sort base 1 Boots:Iron Greaves;Steel Greaves;Plated Greaves;Reinforced Greaves;Antique Greaves;Ancient Greaves;Goliath Greaves;Vaal Greaves;Titan Greaves;Precursor Greaves;Leviathan Greaves;Basemetal Treads;Darksteel Treads;Brimstone Treads;Wool Shoes;Velvet Slippers;Silk Slippers;Satin Slippers;Samite Slippers;Arcanist Slippers;Sage Slippers;Duskwalk Slippers;Nightwind Slippers;Dreamquest Slippers;Avian Slippers;Runic Greaves;Runic Sollerets;Runic Sabatons;Golden Caligae|sort base 1 Gloves:Iron Gauntlets;Plated Gauntlets;Bronze Gauntlets;Steel Gauntlets;Antique Gauntlets;Ancient Gauntlets;Goliath Gauntlets;Vaal Gauntlets;Titan Gauntlets;Precursor Gauntlets;Leviathan Gauntlets;Preserving Gauntlets;Guarding Gauntlets;Thwarting Gauntlets;Fishscale Gauntlets;Ironscale Gauntlets;Bronzescale Gauntlets;Steelscale Gauntlets;Serpentscale Gauntlets;Wyrmscale Gauntlets;Hydrascale Gauntlets;Dragonscale Gauntlets;Chimerascale Gauntlets;Wyvernscale Gauntlets;Wrapped Mitts;Strapped Mitts;Clasped Mitts;Trapper Mitts;Ambush Mitts;Carnal Mitts;Assassin's Mitts;Murder Mitts;Infiltrator Mitts;Phantom Mitts;Runic Gages;Runic Gauntlets;Golden Bracers|sort base 1 Ring:Golden Hoop|land place 1 Urban:Lookout;Alleyways;Pen;Cage;The Cage;Port;Arcade;City Square;Relic Chambers;Courthouse;Chateau;Conservatory;Haunted Mansion;Channel;Ancient City;Mausoleum;Fields;Academy;Wharf;Residence;Ramparts;Bazaar;Laboratory;Armoury;Courtyard;Moon Temple;Tower;Vault;Temple;Arena;Siege;Shipyard;Belfry;Precinct;Pier;Promenade;Colonnade;Waterways;Factory;Pit;Defiled Cathedral;Villa;Primordial Blocks;Ghetto;Park;Terrace;Arsenal;Colosseum;Palace;Basilica;Pit of the Chimera;Crimson Township;Sanctuary;Citadel;Ziggurat;Courtyard of Wasting;Chambers of Impurity;Theatre of Lies|land place 1 Beach:Beach;Leyline;Strand;Coral Ruins;Dunes;Shore;Coves;Desert Spring;Lava Lake;Reef;The Beachhead;Infused Beachhead;Dry Sea|land place 1 Temple:Graveyard;Relic Chambers;Chateau;Conservatory;Maze;Ancient City;Ivory Temple;Mausoleum;Academy;Cemetery;Residence;Bone Crypt;Laboratory;Overgrown Ruin;Moon Temple;Temple;Museum;Scriptorium;Defiled Cathedral;Overgrown Shrine;Villa;Primordial Blocks;Shrine;Crimson Temple;Plaza;Palace;Basilica;Sunken City;The Shaper's Realm;Vaal Temple;Foundry;Sanctuary;Citadel;Ziggurat;Chambers of Impurity;Theatre of Lies|land place 1 Swamp:Graveyard;Arid Lake;Marshes;Fungal Hollow;Leyline;Burial Chambers;Toxic Sewer;Coral Ruins;Gardens;Courtyard;Mud Geyser;Mineral Pools;Waste Pool;Estuary;Precinct;Bog;Primordial Pool;Coves;Ghetto;Acid Caverns;Plaza;Reef;Carcass;Lair of the Hydra;Abomination|land place 1 Dungeon:Dungeon;Pen;Cage;The Cage;Burial Chambers;Cells;Relic Chambers;Courthouse;Chateau;Maze;Toxic Sewer;Mausoleum;Academy;Lava Chamber;Residence;Bone Crypt;Vaal Pyramid;Sepulchre;Waste Pool;Museum;Cursed Crypt;Defiled Cathedral;Villa;Primordial Blocks;Necropolis;The Necropolis;Shrine;Arsenal;Palace;Basilica;Sunken City;Lair of the Hydra;Forge of the Phoenix;Vaal Temple;Silo;Sanctuary;Citadel;Fortress;Ziggurat;Theatre of Lies|land place 1 Cave:Desert;Flooded Mine;Fungal Hollow;Excavation;Burial Chambers;Grotto;Glacier;Volcano;Spider Lair;Phantasmagoria;Underground Sea;Crater;Underground River;Arachnid Nest;Geode;Mineral Pools;Scriptorium;Arachnid Tomb;The Arachnid Tomb;Wasteland;Mesa;Crystal Ore;Caldera;Malformation;Core;Acid Caverns;Carcass;Maze of the Minotaur;Frozen Cabins;Abomination|land place 1 Mountain:Desert;Iceberg;Excavation;Glacier;Volcano;Lighthouse;Canyon;Sulphur Vents;Phantasmagoria;Atoll;Crater;Geode;Mineral Pools;Plateau;Estuary;Wasteland;Mesa;Summit;Caldera;Malformation;Core;Acid Caverns;Dig;Carcass;Bramble Valley;Grave Trough;Forking River;Abomination|land place 1 Forest:Fungal Hollow;Peninsula;Burial Chambers;Spider Lair;Barrows;Fields;Jungle Valley;Thicket;Ashen Wood;Ramparts;Gardens;Infested Valley;Courtyard;Tropical Island;Orchard;Lair;Spider Forest;Castle Ruins;Park;Desert Spring;Dark Forest;Plaza;Lava Lake;Stagnation;Forbidden Woods|sort base 2 One Hand Sword:Golden Blade;Shortsword;Broadsword;Scimitar;Charred Shortsword;Slaughter Blade;Treasured Blade;Cutlass;Runic Shortsword;Kopis;Falchion;Dark Blade;Sabre;Molten Shortsword;Messer;Machete;Kalguuran Shortsword;Temporal Blade|sort base 2 Dagger:Ethereal Blade;Glass Shank;Crone Knife;Skinning Knife;Engraved Knife;Mail Breaker;Phantom Kris;Charged Dirk;Cinquedea;Hexed Blade;Ornate Knife;Midnight Dirk;Plate Piercer;Spectral Kris|people base 2 Ezomyte:Shortsword;Broadsword;Sanctuary Sword;Corroded Longsword;Bastard Sword;Vampiric Longsword;Dull Hatchet;Hook Axe;Bearded Axe;Splitting Greataxe;Light Halberd;Executioner Greataxe;Wooden Club;Smithing Hammer;Slim Mace;Felled Greatclub;Oak Greathammer;Forge Maul;Hardwood Spear;Ironhead Spear;Hunting Spear;Crude Claw;Pict Claw;Wolfbone Claw;Glass Shank;Crone Knife;Simple Dagger;Hexed Blade;Honed Dagger;Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Splintered Flail;Chain Flail;Holy Flail;Crude Bow;Shortbow;Warden Bow;Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Basket Trap;Clay Trap;Clamping Trap;Jaw Trap;Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Rusted Cuirass;Fur Plate;Iron Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Chain Mail;Rogue Armour;Pilgrim Vestments;Pelt Mantle;Hermit Garb;Waxed Jacket;Rusted Greathelm;Soldier Greathelm;Shabby Hood;Felt Cap;Twig Circlet;Wicker Tiara;Brimmed Helm;Guarded Helm;Iron Crown;Horned Crown;Hewn Mask;Face Mask;Stocky Mitts;Riveted Mitts;Suede Bracers;Firm Bracers;Torn Gloves;Sombre Gloves;Ringmail Gauntlets;Rope Cuffs;Gauze Wraps;Rough Greaves;Iron Greaves;Rawhide Boots;Laced Boots;Straw Sandals;Wrapped Sandals;Mail Sabatons;Padded Leggings;Frayed Shoes;Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Hardwood Targe;Pelage Targe;Blazon Crest Shield;Sigil Crest Shield;Leather Buckler;Wooden Buckler;Plated Buckler;Twig Focus;Woven Focus;Antler Focus;Orichalcum Spear;Stalking Spear;Spiny Talisman;Ashbark Talisman|people base 2 Maraketh:Scimitar;Charred Shortsword;Sickle Sword;Rippled Longsword;Ritual Sword;Arced Blade;Extended Cleaver;Bandit Hatchet;Crescent Axe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Spiked Club;Warpick;Plated Mace;Studded Greatclub;Cultist Greathammer;Temple Maul;Winged Spear;War Spear;Forked Spear;Forked Claw;Plated Claw;Edged Claw;Skinning Knife;Moon Dagger;Engraved Knife;Crescent Dagger;Ornate Knife;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Iron Flail;Twin Flail;Slender Flail;Recurve Bow;Composite Bow;Dualstring Bow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Urn Trap;Brazier Trap;Bladed Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Familial Talisman;Frenzied Talisman;Primal Talisman;Raider Plate;Maraketh Cuirass;Steel Plate;Shrouded Vest;Rhoahide Coat;Studded Vest;Bone Raiment;Silk Robe;Keth Raiment;Vagabond Armour;Cloaked Mail;Mail Vestments;Shaman Mantle;Marabout Garb;Wayfarer Jacket;Wrapped Greathelm;Spired Greathelm;Lace Hood;Swathed Cap;Beaded Circlet;Chain Tiara;Visored Helm;Cowled Helm;Cultist Crown;Martyr Crown;Hooded Mask;Veiled Mask;Tempered Mitts;Bolstered Mitts;Bound Bracers;Sectioned Bracers;Stitched Gloves;Jewelled Gloves;Layered Gauntlets;Aged Cuffs;Linen Wraps;Bronze Greaves;Trimmed Greaves;Embossed Boots;Studded Boots;Lattice Sandals;Silk Slippers;Braced Sabatons;Secured Leggings;Threaded Shoes;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Studded Targe;Crescent Targe;Emblem Crest Shield;Jingling Crest Shield;Iron Buckler;Ridged Buckler;Spiked Buckler;Engraved Focus;Tonal Focus;Crystal Focus;Howling Talisman;Intricate Crossbow;Conscripted Instrument;Soaring Spear;Pronged Spear;Flying Spear;Fang Talisman;Fungal Talisman;Alpha Talisman|people base 2 Vaal:Slaughter Blade;Treasured Blade;Flourished Longsword;Saw Blade;Carving Hatchet;Sacrificial Axe;Rending Halberd;Jagged Greataxe;Brigand Mace;Construct Hammer;Leaden Greathammer;Crumbling Maul;Barbed Spear;Broad Spear;Arced Claw;Hooked Claw;Obsidian Dagger;Bloodletting Dagger;Midnight Dirk;Ritual Dagger;Slicing Quarterstaff;Barrier Quarterstaff;Stone Flail;Ring Flail;Cultist Bow;Zealot Bow;Bombard Crossbow;Construct Crossbow;Spike Trap;Conduit Trap;Voltaic Trap;Rabid Talisman;Vicious Talisman;Full Plate;Vaal Cuirass;Scout's Vest;Serpentscale Coat;Votive Raiment;Altar Robe;Explorer Armour;Scale Mail;Ironclad Vestments;Sacrificial Mantle;Anchorite Garb;Scalper's Jacket;Elite Greathelm;Warrior Greathelm;Hunter Hood;Viper Cap;Feathered Tiara;Gold Circlet;Shielded Helm;Heavy Crown;Tribal Mask;Moulded Mitts;Spined Bracers;Intricate Gloves;Doubled Gauntlets;Goldcast Cuffs;Spiral Wraps;Stone Greaves;Lizardscale Boots;Feathered Sandals;Stacked Sabatons;Pelt Leggings;Hunting Shoes;Heraldric Tower Shield;Stone Tower Shield;Chiseled Targe;Feathered Targe;Sectarian Crest Shield;Omen Crest Shield;Ringed Buckler;Edged Buckler;Voodoo Focus;Plumed Focus;Fury Talisman;Cruel Talisman;Grand Spear;Spiked Spear;Maji Talisman;Wildwood Talisman|people base 2 Karui:Cutlass;Runic Shortsword;Kopis;Kalguuran Shortsword;Arming Longsword;Chieftain Sword;Claymore;Ancestral Sword;Boarding Hatchet;Fury Cleaver;Reaver Glaive;Ember Greataxe;Morning Star;Jade Club;Pointed Maul;Totemic Greatclub;Crossblade Spear;Seaglass Spear;Mail Breaker;Phantom Kris;Plate Piercer;Spectral Kris;Hefty Quarterstaff;Smooth Quarterstaff;Guarded Flail;Icicle Flail;Artillery Bow;Tribal Bow;Blackfire Crossbow;Piercing Crossbow;Snare Trap;Lead Trap;Hook Trap;Heavy Trap;Voltfang Talisman;Lumbering Talisman;Juggernaut Plate;Chieftain Cuirass;Corsair Vest;Smuggler Coat;Elementalist Robe;Mystic Raiment;Knight Armour;Ancestral Mail;Cleric Vestments;Tideseer Mantle;Scoundrel Jacket;Ascetic Garb;Commander Greathelm;Fierce Greathelm;Corsair Cap;Leatherbound Hood;Vermeil Circlet;Jade Tiara;Closed Helm;Spiritbone Crown;Solid Mask;Detailed Mitts;Fine Bracers;Pauascale Gloves;Plate Gauntlets;Kalguuran Cuffs;Buckled Wraps;Reefsteel Greaves;Flared Boots;Flax Sandals;Covered Sabatons;Weaver Leggings;Steelpoint Shoes;Crucible Tower Shield;Ancestor Tower Shield;Stratified Targe;Carved Targe;Wayward Crest Shield;Seer Crest Shield;Laminate Buckler;Pearl Buckler;Runed Focus;Whorl Focus;Warlord Cuirass;Corsair Coat;Feathered Raiment;Thane Mail;Seastorm Mantle;Austere Garb;Imperial Greathelm;Freebooter Cap;Ancestral Tiara;Gladiatorial Helm;Cryptic Crown;Grinning Mask;Massive Mitts;Polished Bracers;Sirenscale Gloves;Blacksteel Gauntlets;Adherent Cuffs;Tethering Bands;Secured Wraps;Tasalian Greaves;Drakeskin Boots;Sekhema Sandals;Blacksteel Sabatons;Cryptic Leggings;Daggerfoot Shoes;Tawhoan Tower Shield;Golden Targe;Venerable Defender;Blacksteel Crest Shield;Desert Buckler;Tasalian Focus;Akoyan Club;Tawhoan Greatclub;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Obliterator Bow;Chieftain Bow;Infernal Crossbow;Elegant Crossbow;Guardian Spear;Akoyan Spear;Thunder Talisman;Jade Talisman;Runemastered Verisium Cuffs|people base 2 Oriath:Commander Sword;Falchion;Twilight Longsword;Regalia Longsword;Ornate Longsword;Holy Longsword;Battle Axe;Profane Cleaver;Ceremonial Halberd;Monument Greataxe;Lumen Mace;Execratus Hammer;Greatmace;Precise Greathammer;Bladed Spear;Striking Spear;Parrying Dagger;Charged Dirk;Storm Dagger;Anima Quarterstaff;Graceful Quarterstaff;Tearing Flail;Great Flail;Double Limb Bow;Greatbow;Cumbrous Crossbow;Dedalian Crossbow;Medallion Trap;Clockwork Trap;Mechanised Trap;Roaring Talisman;Wingbeat Talisman;Colosseum Plate;Champion Cuirass;Strider Vest;Hardleather Coat;Imperial Robe;Scholar's Raiment;Lamellar Mail;Gladiator Armour;Gilded Vestments;Venerated Mantle;Clandestine Jacket;Monastic Garb;Sentinel Greathelm;Goliath Greathelm;Noble Circlet;Twilight Tiara;Decorated Helm;Lavish Crown;Shaded Mask;Titan Mitts;Hardened Bracers;Embroidered Gloves;Burnished Gauntlets;Righteous Cuffs;Furtive Wraps;Monument Greaves;Leatherplate Boots;Studded Sandals;Flexile Sabatons;Gilt Leggings;Velour Shoes;Phalanx Tower Shield;Defiant Tower Shield;Mosaic Targe;Aureate Targe;Stoic Crest Shield;Empyreal Crest Shield;Ornate Buckler;Array Buckler;Attuned Focus;Radiant Focus;Pious Quarterstaff;Warbow;Temple Spear|sort base 2 Two Hand Sword:Corroded Longsword;Vampiric Longsword;Rippled Longsword;Arced Blade;Flourished Longsword;Saw Blade;Arming Longsword;Claymore;Twilight Longsword;Montante;Regalia Longsword;Dread Longsword;Greatsword;Khanda;Flamberge;Hungering Longsword;Lithe Blade;Balanced Longsword;Ornate Longsword;Holy Longsword;Tyrant Blade;Covetous Blade;Cursed Blade;Primordial Blade;Keyblade|sort base 2 One Hand Axe:Dull Hatchet;Extended Cleaver;Bandit Hatchet;Carving Hatchet;Boarding Hatchet;Fury Cleaver;Profane Cleaver;Dread Hatchet|sort base 2 Two Hand Axe:Splitting Greataxe;Light Halberd;Executioner Greataxe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Rending Halberd;Jagged Greataxe;Reaver Glaive;Ember Greataxe;Ceremonial Halberd;Monument Greataxe;Vile Greataxe|sort base 2 One Hand Mace:Wooden Club;Smithing Hammer;Spiked Club;Warpick;Construct Hammer;Morning Star;Jade Club;Execratus Hammer;Torment Club;Kalguuran Forgehammer;Calescent Hammer;Battle Pick;Structured Hammer;Molten Hammer;Strife Pick;Fortified Hammer;Akoyan Club|sort base 2 Two Hand Mace:Felled Greatclub;Oak Greathammer;Forge Maul;Studded Greatclub;Cultist Greathammer;Temple Maul;Leaden Greathammer;Crumbling Maul;Pointed Maul;Totemic Greatclub;Greatmace;Precise Greathammer;Giant Maul;Snakewood Greathammer;Blacksmith Maul;Zealot Greathammer;Solemn Maul;Heavy Greathammer;Disintegrating Maul;Anvil Maul;Sacred Maul;Ironwood Greathammer;Fanatic Greathammer;Ruination Maul;Massive Greathammer;Tawhoan Greatclub;Aberrant Sledge|sort base 2 Wand:Runic Fork|sort base 2 Staff:Rotwood Oar|sort base 2 Bow:Shortbow;Greatbow;Snakewood Shortbow;Ironwood Shortbow;Warbow;Heartwood Shortbow|sort base 2 Body Armour:Rusted Cuirass;Fur Plate;Iron Cuirass;Raider Plate;Maraketh Cuirass;Steel Plate;Full Plate;Vaal Cuirass;Juggernaut Plate;Chieftain Cuirass;Colosseum Plate;Champion Cuirass;Glorious Plate;Conqueror Plate;Abyssal Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Shrouded Vest;Rhoahide Coat;Studded Vest;Scout's Vest;Serpentscale Coat;Corsair Vest;Smuggler Coat;Strider Vest;Hardleather Coat;Exquisite Vest;Belted Coat;Adorned Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Bone Raiment;Silk Robe;Keth Raiment;Votive Raiment;Altar Robe;Elementalist Robe;Mystic Raiment;Imperial Robe;Scholar's Raiment;Havoc Raiment;Arcane Raiment;Enlightened Robe;Chain Mail;Rogue Armour;Vagabond Armour;Cloaked Mail;Explorer Armour;Scale Mail;Knight Armour;Ancestral Mail;Lamellar Mail;Gladiator Armour;Heroic Armour;Tournament Mail;Overclad Armour;Pilgrim Vestments;Pelt Mantle;Mail Vestments;Shaman Mantle;Ironclad Vestments;Sacrificial Mantle;Cleric Vestments;Tideseer Mantle;Gilded Vestments;Venerated Mantle;Revered Vestments;Corvus Mantle;Zenith Vestments;Ornate Ringmail;Ancient Mail;Hermit Garb;Waxed Jacket;Marabout Garb;Wayfarer Jacket;Anchorite Garb;Scalper's Jacket;Scoundrel Jacket;Ascetic Garb;Clandestine Jacket;Monastic Garb;Reckoner Jacket;Umbral Garb;Assassin Garb;Garment;Grand Regalia;Sacrificial Regalia;Grasping Mail;Runefather's Grasping Mail;Golden Plate;Barbarian Plate;Rugged Cuirass;Sandsworn Cuirass;Elegant Plate;Heavy Plate;Stone Cuirass;Patchwork Vest;Hunting Coat;Riding Coat;Layered Vest;Runner Vest;Lizardscale Coat;Avian Robe;Cursespeaker's Robe;Luxurious Robe;River Raiment;Adherent's Raiment;Ceremonial Robe;Ring Mail;Scoundrel Armour;Wanderer Armour;Mantled Mail;Trailblazer Armour;Golden Mail;Templar Vestments;Bearskin Mantle;Chain Vestments;Occultist Mantle;Plated Vestments;Heartcarver Mantle;Oiled Jacket;Evangelist Garb;Itinerant Jacket;Hatungo Garb;Hawker's Jacket;Soldier Cuirass;Ornate Plate;Utzaal Cuirass;Warlord Cuirass;Swiftstalker Coat;Slipstrike Vest;Wyrmscale Coat;Corsair Coat;Vile Robe;Flowing Raiment;Sacramental Robe;Feathered Raiment;Dastard Armour;Shrouded Mail;Death Mail;Thane Mail;Maji Platemail;Wolfskin Mantle;Conjurer Mantle;Death Mantle;Seastorm Mantle;Sleek Jacket;Rambler Jacket;Falconer's Jacket;Austere Garb;Primal Markings;Golden Mantle;Torment Jacket|sort base 2 Helmet:Rusted Greathelm;Soldier Greathelm;Wrapped Greathelm;Spired Greathelm;Elite Greathelm;Warrior Greathelm;Commander Greathelm;Fierce Greathelm;Sentinel Greathelm;Goliath Greathelm;Guardian Greathelm;Shabby Hood;Felt Cap;Lace Hood;Swathed Cap;Hunter Hood;Viper Cap;Corsair Cap;Leatherbound Hood;Velvet Cap;Covert Hood;Plumed Cap;Twig Circlet;Wicker Tiara;Beaded Circlet;Chain Tiara;Feathered Tiara;Gold Circlet;Vermeil Circlet;Jade Tiara;Noble Circlet;Twilight Tiara;Magus Tiara;Brimmed Helm;Guarded Helm;Visored Helm;Cowled Helm;Shielded Helm;Closed Helm;Decorated Helm;Gallant Helm;Ancient Visor;Iron Crown;Horned Crown;Cultist Crown;Martyr Crown;Heavy Crown;Spiritbone Crown;Lavish Crown;Archon Crown;Tenebrous Crown;Hewn Mask;Face Mask;Hooded Mask;Veiled Mask;Tribal Mask;Solid Mask;Shaded Mask;Death Mask;Grand Visage;Golden Visage;Corroded Greathelm;Mercenary Greathelm;Homeguard Greathelm;Elegant Greathelm;Noble Greathelm;Rotted Hood;Wool Cap;Narrow Hood;Wrapped Cap;Deerstalker Hood;Druidic Circlet;Avian Tiara;Desert Circlet;Sandsworn Tiara;Jungle Tiara;Domed Helm;Engraved Helm;Soldier Helm;Cabalist Helm;Cassis Helm;Mailed Crown;Forest Crown;Zealot Crown;Hallowed Crown;Inquisitor Crown;Oak Mask;Bandit Mask;Skulking Mask;Pariah Mask;Avian Mask;Warmonger Greathelm;Masked Greathelm;Paragon Greathelm;Imperial Greathelm;Woven Cap;Desert Cap;Trapper Hood;Freebooter Cap;Skycrown Tiara;Sorcerous Tiara;Kamasan Tiara;Ancestral Tiara;Warded Helm;Cryptic Helm;Champion Helm;Gladiatorial Helm;Druidic Crown;Saintly Crown;Divine Crown;Cryptic Crown;Brigand Mask;Faridun Mask;Soaring Mask;Grinning Mask;Golden Wreath|sort base 2 Gloves:Stocky Mitts;Riveted Mitts;Tempered Mitts;Bolstered Mitts;Moulded Mitts;Detailed Mitts;Titan Mitts;Destroyer Mitts;Suede Bracers;Firm Bracers;Bound Bracers;Sectioned Bracers;Spined Bracers;Fine Bracers;Hardened Bracers;Engraved Bracers;Ringmail Gauntlets;Layered Gauntlets;Doubled Gauntlets;Plate Gauntlets;Burnished Gauntlets;Ornate Gauntlets;Ancient Gauntlets;Rope Cuffs;Aged Cuffs;Goldcast Cuffs;Kalguuran Cuffs;Righteous Cuffs;Signet Cuffs;Gauze Wraps;Linen Wraps;Spiral Wraps;Buckled Wraps;Furtive Wraps;Utility Wraps;Grand Manchettes;Golden Bracers;Plated Mitts;Elegant Mitts;Ancient Mitts;Feathered Mitts;Hunting Bracers;Swift Bracers;Refined Bracers;Spiked Bracers;Ironmail Gauntlets;Captain Gauntlets;Zealot Gauntlets;Braided Cuffs;Heirloom Cuffs;Ornate Cuffs;Bandage Wraps;Cambric Wraps;Adorned Wraps;Knightly Mitts;Ornate Mitts;Vaal Mitts;Massive Mitts;Stalking Bracers;Grand Bracers;Barbed Bracers;Polished Bracers;Steelmail Gauntlets;Commander Gauntlets;Cultist Gauntlets;Blacksteel Gauntlets;Bound Cuffs;Ancient Cuffs;Gleaming Cuffs;Adherent Cuffs;Tethering Bands;War Wraps;Elegant Wraps;Vaal Wraps;Secured Wraps;Fists of Stone;Runemastered Verisium Cuffs|sort base 2 Boots:Rough Greaves;Iron Greaves;Bronze Greaves;Trimmed Greaves;Stone Greaves;Reefsteel Greaves;Monument Greaves;Totemic Greaves;Straw Sandals;Wrapped Sandals;Lattice Sandals;Silk Slippers;Feathered Sandals;Flax Sandals;Studded Sandals;Elaborate Sandals;Mail Sabatons;Braced Sabatons;Stacked Sabatons;Covered Sabatons;Flexile Sabatons;Bold Sabatons;Padded Leggings;Secured Leggings;Pelt Leggings;Weaver Leggings;Gilt Leggings;Pious Leggings;Ancient Leggings;Frayed Shoes;Threaded Shoes;Hunting Shoes;Steelpoint Shoes;Velour Shoes;Bladed Shoes;Grand Cuisses;Golden Greaves;Plated Greaves;Lionheart Greaves;Elegant Greaves;Carved Greaves;Laced Sandals;Bangled Sandals;Elegant Slippers;Dunerunner Sandals;Soldiering Sabatons;Goldwork Sabatons;Bastion Sabatons;Adherent Leggings;Bound Leggings;Shamanistic Leggings;Wayfarer Shoes;Silverbuckled Shoes;Treerunner Shoes;Bulwark Greaves;Ornate Greaves;Vaal Greaves;Tasalian Greaves;Bound Sandals;Luxurious Slippers;Sandsworn Sandals;Sekhema Sandals;Veteran Sabatons;Noble Sabatons;Fortress Sabatons;Blacksteel Sabatons;Faithful Leggings;Apostle Leggings;Warlock Leggings;Cryptic Leggings;Wanderer Shoes;Charmed Shoes;Quickslip Shoes;Daggerfoot Shoes;Golden Caligae|sort base 2 Amulet:Veridical Chain;Scarlet Pendant|sort base 2 Ring:Abyssal Signet;Golden Hoop|sort base 2 Shield:Glacial Fortress;Golden Flame|sort base 2 Targe:Venerable Defender|sort base 2 Crossbow:Trarthan Cannon;Conscripted Instrument|sort base 2 Belt:Golden Obi|people monster 1 Templar:Temple Scholar;Temple Justicar;Twisted Justicar;Depraved Justicar;Bloodsoaked Executioner;Truth Extractor;Confession Extractor;Defiled Extractor;Corrupted Extractor;Blackguard Stalker;Prayer Guard;Resolute Guard;Solar Elemental;Solar Guard;Kiln Mother;Oriath Enforcer;Enthralled Enforcer;Depraved Enforcer;Orphaned Ward;Orphaned Guardian;Slave Catcher;Deranged Slaver;Depraved Slaver;Indoctrinated Slave;Deformed Slave;Slave Driver;Crazed Driver;Temple Adjudicator;Temple Ward;Temple Guard;Temple Guardian;Baranite Sister;Baranite Preacher;Baranite Templar;Baranite Inquisitor;Baranite Cleric;Syndicate Operative;Flame Mother;Flame Creator;Blessed Sister;Syndicate Assassin;Syndicate Agent;Syndicate Silencer;Syndicate Muscle;Syndicate Beheader;Syndicate Enforcer;Apostle of Holy Fire;Ascended Sentinel of Absolution;Effigy of Vulcanism;Effigy of the Slavemaster;Sentinel of Absolution|people monster 1 Bandits:Oak's Sniper;Alira's Deadeye;Oak's Devoted;Kraityn's Sentry;Imperial Vanguard;Callow Sniper;Kraityn's Scout;Shadow Archer;Alira's Blood Hand;Kraityn's Stalwart;Guard Stalwart;Oak's Fist;Oak's Guardian;Treacherous Deserter;Guard Archer;Kraityn's High Guard;Alira's Souleye;Doedre's Fanatic;Alira's Martyr;Alira's Blood Guard;Callow Thug;Shadow Stalker;Heartless Deserter;Kraityn's Thrall;Highwayman;Kraityn's Aspirant;Oak's Brute;Ryslatha's Devoted;Ryslatha's Brute;Devoted Bandit;Enterprising Bandit;Wolfpack Ranger;Wolfpack Guard;Stag Acolyte;Ralakesh's Horn;Bear Acolyte;Ralakesh's Claw;Boar Acolyte;Ralakesh's Tusk;Rotting Stalwart;Hired Ruffian;Hired Thug;Imperial Legionaire;Imperial Archer;Fairgraves' Corsair;Savvy Mariner;Deadly Buccaneer;Lost Corsair;Lost Mariner;Lost Buccaneer;Fairgraves' Purser;Corrupted Deadeye;Corrupted Thug;Dockhand Wraith;Effigy of the Wilderness;Lord of the Bow|people monster 1 Cultists:Wailing Widow;Shrieking Witch;Forged Herald;Handmaiden;Primal Feasting Horror;Primal Blisterlord;Warped Regurgitator;Risen Vaal Fanatic;Risen Vaal Advocate;Vaal Zealot;Vaal Fanatic;Vaal Advocate;Chaos Fanatic;Risen Vaal Zealot;Kitava Zealot;Maddened Fanatic;Feast Attendant;Kitava's Herald;Desecrated Thrall;Orphaned Zealot;Orphaned Adjudicator;Heretical Adjudicator;Heretical Ward;Heretical Guardian;Sanguine Sister;Caustic Demon;Bloated Monstrosity|people monster 1 Gladiators:Fighting Bull;Avalanche Rider;Grazing Taurus;Rooster Fiend;Rooster Demon;Talon Archer;Talon Demon;Feral Fowl;War Fowl;Guard Fowl;Loyal Militant;Bone Chewer;Shackled Hellion;Mad Gladiator;Pitbull Demon;Vicious Hound;Pit Butcher;Imperfect Forest Warrior;Forest Warrior;Perfect Forest Warrior;Argus;Gehennix;Ossified Gargoyle|people monster 1 Karui:Kaom's Chosen;Tukohama's Vanguard;Bloodbound Warrior;Frenzymonger;Honoured Sage;Hinekora's Horn;Death's Guide;Sunset Sage;Warcaller;Riptide;Trawler;Moon Dancer;Tidecaller;Firebreather;Storm Guard;Tawhoa Shaman;Autumnal Archer;Jadecrafter;Fieldmaster;Blackbark Demolisher;Spearfisher;Mystic Prophet;Storm Conduit;Goliath of Night;Jade Shaman;Jade Spirit;Spear Dancer;Hyrri's Sister;Hyrri's Ambusher;Chosen Loyal;Lavianga's Acolyte;Tukohama's Scout;Tukohama's Warrior;Forgotten Warrior;Imperfect Druidic Alchemist;Druidic Alchemist;Perfect Druidic Alchemist;Honoured Warrior;Inua Totem;Rakango;Vakali Totem|people boss 1 Karui:Riptide;Forgotten Warrior;Forest of Flames;Torchoak Grove;Triskeriaki|people boss 2 Karui:Harano, the Meat Carver|people monster 2 Cultists:Cultist Archer;Cultist Daggerdancer;Cultist Witch;Lost Men Necromancer;Lost Men Zealot;Lost Men Subjugator;Lost Men Brute;Blood Priest;Blood Priestess;Cultist Warrior;Cultist Brute;Blood Zealot;Chaotic Zealot;Gelid Zealot;Fiery Zealot;Powered Zealot;Bannerbearing Zealot;Surgical Experimentalist;Vaal Formshifter;Bloodrite Guard;Bloodrite Priest;Chaos Zealot;Righteous Axewielder;Faithful Warrior;Twilight Order Oathsworn;Twilight Order Priest;Bloodbound Archer;Bloodbound Axewielder;Bloodbound Officer;Bloodbound Priest;Bloodbound Soldier;Derelict of Kitava;Execratus Poisoner;Execratus Poleaxe;Execratus Twilight Thug;Gemling Mage;Malcontent of Kitava;Sanguar Acolyte;Sanguar Chimera;Scion of Kitava;Twilight Dogmatist;Twilight Order Attendant;Twilight Order Crusader;Twilight Order Scholar;Twilight Overseer;Twisted Brute;Twisted Faithful;Twisted Sanguimancer;Wyvern Bat|people monster 2 Vaal:Pale-stitched Stalker;Adorned Miscreation;Stone Sentinel;Gold-Melted Sentinel;Rusted Reconstructor;Reconstructor;Shockblade Construct;Rusted Dyna Golem;Crawler Sentinel;Undead Vaal Bladedancer;Undead Vaal Guard;Warrior Transcendent;Bladelash Transcendent;Constructed Monkey;Constructed Monkey Head;Archer Transcendent;Skitter Mine|people boss 2 Cultists:Priest of the Sun;Heldra of the Black Pyre;Missionary Lorandis|people monster 2 Karui:Ancestral Channeler;Firebreather;Blackbark Demolisher;Spearfisher;Riptide;Tasalio Trawler;Blood-fevered Brew-breather;Blood-fevered Hookman;Blood-fevered Spearman;Blood-fevered Axeman;Blood-fevered Warrior;Blood-fevered Maceman;Blood-fevered Wisewoman;Blood-fevered Plaguespreader;Righteous Axewielder;Faithful Warrior;Faithful Archer;Tawhoa's Boar;Tawhoa's Tuatara;Tawhoa Mystic;Ancestral Jadecaster;Ancestral Mask;Ancestral Warhorn;Blood-fevered Arsonist;Carved Hook Dancer;Fossilised Juggernaut;Honoured Warmaster;Jade Spearwoman;Jade Warrior;Ngamahu Ravager;Preserved Warmaster;Unbound Ancestor|people boss 1 Templar:Apostle of Holy Fire;Justicar Casticus;The Risen Matriarch;The Rotten Matriarch|people boss 1 Bandits:Aulen Greychain;Borboss the Bruiser;Enticer of Rot;Sumter the Twisted;The Animal Pack|people boss 1 Gladiators:Avatar of Thunder;Barkhul;Bringer of Blood;Eyepecker;Mevia;Shredder of Gladiators;Steelchaw|people boss 1 Cultists:Plaguewing;The Unending Feast|people monster 2 Gladiators:Bleating Butcher;Bleating Crusher;Bleating Gladiator;Bleating Smasher;Chained Chimera;Faceless Gladiator;Flamehorn Gladiator;Pit Hound;Rageful Minotaur|people monster 2 Templar:Execratus Poleaxe;Execratus Twilight Thug;Gemling Alchemist;Gemling Lieutenant;Gemling Militant;Gemling Pikeman;Gemling Shieldbearer;Gemling Sniper;Twilight Dogmatist;Twilight Order Arbalest;Twilight Order Crusader";
 window.NOE_BODIES = "squid:Corpse Thief;Soulless Watcher;Drifting Eye;Cavern Drifter;Sewer Drifter;Infected Watcher;Brine Vassal;Swarthy Mollusc;Eyeless Watcher;Strangledrift;Man o' War;Skittering Jellycrab|demon:Lightless Terror;Deep Stalker;Lightless Nightmare;Nameless Thing;Changeling;It That Lashes;It That Hates;It That Hunts;It That Shreds;It That Controls;It That Grasps;It That Watches;It That Creeps;It That Stalks;Chayula's Perfected;Uul-Netol's Trophy;Uul-Netol's Pet;It of Tul;It That Waits;It That Whispers;Chayula's Ideal;It That Reaches;Brutal Incarcerator;Forged Stalker;Forged Grappler;Forged Piercer Demon;Forged Beast;Forged Axebearer;Forged Deepspawn;Forged Static Witch;Forged Necromancer;Forged Rage Demon;Forged Crowned Demon;Forged Whip Demon;Forged Demon Herder;Forged Berserker Beast;Forged Herald;Void Skulker;Void Flayer;Molten Wretch;Consuming Bearer;Consuming Thrall;Grotesque Cavedweller;Grotesque Mangler;Druidic Dire Familiar;Boiled Dead;Gut Spiker;Handmaiden;Wild Thornmaw;Primal Blisterlord;Lunaris Concubine;Shadow Lurker;Shavronne's Gemling;Augmented Grappler;Warped Regurgitator;Gut Flayer;Corrupted Wretch;Corrupted Incinerator;Corrupted Daughter;Kaom's Chosen;Tukohama's Vanguard;Loyal Militant;Primordial Creation;Voidbearer;Wide-eyed Assemblage;Pain Witness;Doedre's Sight;Nightbearer;Maligaro's Passion;Maligaro's Cruelty;Twisted Effigy;Saintly Evangelist;Student of Brutality;Shavronne's Envy;Shavronne's Greed;Lightning Tamer;Abhorred Elitist;Fiery Attendant;Eternal Servant;Rime Servant;Cinder Servant;Skulking Dweller;Wicker Man;The Wickerman;Flickershade;Traitorous Incinerator;Pale Angel;Demon Herder;Shavronne's Student;Augmented Dead;Shavronne's Legacy;Student of Pain;Shocking Mistress;Student of Torture;Caustic Demon;Pale Seraphim;Ravenous Misshapen;Ravenous Bloodshaper;They of Tul;Forged Frostbearer;Wretched Defiler;Demon Imp;Demon Beast;Ravenous Digester;Ravenous Macerator;Pale Cherubim;Pale Servitor;Pale Virtue;Hyrri's Sister;Hyrri's Ambusher;Chosen Loyal;Lavianga's Acolyte;Tukohama's Scout;Tukohama's Warrior;Forgotten Warrior;Noxious Scavenger;Stitched Reliquarian;Lurid Angel;Fathom Screamer;Slimy Nemesis;Broodling;Imperfect Pain Artist;Pain Artist;Perfect Pain Artist;Imperfect Sanguimancer Demon;Sanguimancer Demon;Perfect Sanguimancer Demon;Imperfect Shadow Berserker;Shadow Berserker;Perfect Shadow Berserker;Imperfect Blood Demon;Blood Demon;Perfect Blood Demon;Blackblooded Cretin;Abyssal Walker;Abyssal Strangler;Blackblooded Proboscite;Fungoid of the Pit;Strider of the Pit;Blackblooded Blisterboil;Blackblooded Tarhulk;Primordium of the Pit;Argus;Blood of Haast;Brood Child;Chaos Disciple;Disciple of Haast;Effigy of Artifice;Effigy of the Depths;Effigy of the Wretched;Fanatic of Ephij;Gehennix;Mouth of Ephij;Rakango;Reliquarian;Servant of Haast;Worshipper of Bameth;Zealot of Tzteosh;A'alai;Alal the Terrifying;Amalgam of Nightmares;Ancient Sculptor;Avatar of Pain;Avatar of Thunder;Barkhul;Corruptor Eedaiak;Doedre Darktongue;Doedre the Vile;Erythrophagia;Harbinger;Hatespitter;He of Many Pieces;Headmistress Braeta;It That Fled;It That Was Esh;It That Was Tul;K'aj A'alai;K'aj Q'ura;K'aj Y'ara'az;Kali the Crazed;Lady Stormflay;Lady of the Brood;Liantra;Loathe;Mistress Hyseria;Nightmare Manifest;Nightmare of Lycia;Nightmare of Uhtred;Nightmare of the Depraved Trinity;Nightmare's Omen;Orcus the Reaver;Plaguewing;Prodigy of Darkness;Prodigy of Hexes;Prodigy of Pain;Q'ura;Rancor;Riftwalker;Shavronne of Umbra;Shavronne the Returned;Stranglecrawl;Stranglecreep;Takatax Brittlethorn;The Broken Prince;The Depraved Trinity;The Duchess;The Fallen Queen;The Hallowed Husk;The Hollow Lady;The Incarnation of Agony;The Shipyard Terror;The Unending Feast;The White Death;Thraxia;Tormented Temptress;Triskeriaki;Vilenta;Visceris;Y'ara'az;Atziri's Pride;Penitentiary Incarcerator;Spinecrack;Fire and Fury;Bazur;Lightless Moray;Lightless Vengewing;Blackblooded Elite;Bloodbilge;Fettered Hook;Fettered Scythe;Fettered Grasper;Iron Enforcer;Iron Sharpshooter;Iron Spearman;Iron Guard;Hungering Stalker;Blood Carrier;Blood Cretin;Blood Collector;Forgotten Stalker;Forgotten Crawler;Saurian Servant;Starlit Bladeflesh;Starlit Pincerflesh;Starlit Reaperflesh;Starlit Faceless;Starlit Grotesque;Starlit Statuesque;Rage;Spite;Disgust;Malice;Fury;Turmoil;Aperture of Nightmare;Bestial Worshipper;Boneflesh Ravager;Colossal Eyeball;Convulsing Marble;Corrupted Mutilator;Distended Quarry;Emergent Scrutiny;Faith-crazed Guardian;Flayed Fledgeling;Forgotten Brutaliser;Forgotten Cloven;Forgotten Eviscerator;Forgotten Medusine;Gleaming Delusion;Horned Bloodweaver;Husk of Fervour;It That Claws;It That Suspects;Malformed Fleshmass;Malignant Ridgeshell;Martyr of Mercy;Melded Thought;Mindless Guardian;Mother of Utopia;Oozing Monument;Overgrown Grub;Persistent Hunger;Putrescence;Remnant of Dogma;Restless Screamer;Sentient Carapace;Seraph of Blind Faith;Shepherd of the Pit;Sightless Devotee;Tangible Impulse;Thrashing Facsimile;Transcended Thaumaturge;Tumourous Lasher;Twisted Faithful;Twisted Sanguimancer;Unrealised Vision;Wretched Adherent;Ailith;The Bodach;The Heinous Violation;The Immured Fury;The Skittermind;Vessel of Kulemak|bat:Wellwing;Wellwing Matriarch;Shrieker;Howler;Screecher;Voidscream;Vesper Bat;Feral Bat;Cerberic Bat|skeleton:Thresher;Skullslinger;Ribrattle;Tremorbones;Spinesnatcher;Treant Dryad;Treant Hookhorror;Imperial Vanguard;Imperial Legionaire;Imperial Archer;Bone Stalker;Sandworn Slaves;Forged Skeleton;Decayed Skeleton;Forged Cage Mauler;Forged Void Crawler;Electric Executor;Black Scythe Arbalist;Priest of the Chalice;Order Ostiary;Cursed Captain;Ethereal Captain;Corrupted Ashweaver;Corrupted Iceweaver;Corrupted Bonestalker;Corrupted Bonereaver;Corrupted Fireshot;Brittle Miner;Rattling Slave;Knitted Horror;Timeless Horror;Tangled Remains;Bleached Horror;Necrotic Bones;Rattling Recruit;Brittle Bleeder;Brittle Poacher;Colossal Bonestalker;Flayed Archer;Frost Harbinger;Incinerated Mage;Plagued Bowman;Restless Archer;Sin Archer;Sparking Mage;Desecrated Saint;Vexing Archer;Enhanced Vaal Fallen;Vaal Slayer;Bone Husk;Unearthed Skeletal Swordsman;Unearthed Skeletal Warrior;Unearthed Skeletal Archer;Charred Skeleton;Reanimated Skeleton;Risen Legionnaire;Risen Archer;Risen Battlemage;Raging Spirit;Cinder Claimant;Burnt Claimant;Frost Claimant;Rime Claimant;Thundrous Claimant;Storm Claimant;Bitter Deceiver;Seething Deceiver;Fulminating Deceiver;Ancient Contender;Ancient Combatant;Maze Crusher;Undead Guardian;Fated Archer;Ancient Archer;Restless Skeletal Archer;Timeless Hunter;Brittle Lookout;Brittle Born-again;Sandy Lookout;Burning Bowman;Restless Skeletal Burning Bowman;Weathered Watchman;Vault Hunter;Brittle Archer;Restless Skeletal Split Shooter;Sandworn Poacher;Thunder Thrall;Unresting Bleeder;Disbanded Dead;Bonewarped Archer;Bloodstained Archer;Bone Archer;Axiom Frostguard;Restless Skeletal Frost Mage;Frost Archmage;Frost Bishop;Frost Priest;Frost Keeper;Frost Preacher;Frost Rattler;Malachai's Enlightened;Gleaming Saint;Desecrated Sage;Brittle Arsonist;Restless Skeletal Fire Mage;Flame Archmage;Flame Bishop;Smouldering Embermage;Flame Priest;Flame Harbinger;Smouldering Infernomage;Flame Rattler;Flame Preacher;Axiom Thunderguard;Restless Skeletal Lightning Mage;Servant of Rukuku;Thunder Archmage;Thunder Bishop;Thunder Harbinger;Thunder Priest;Thunder Keeper;Thunder Preacher;Thunder Champion;Thunder Rattler;Ancient Bonestalker;Restless Skeleton;Brittle Cleric;Brittle Thief;Rattling Bones;Unresting Bones;Vault Guardian;Timeless Wanderer;Sandworn Watchman;Ash Harvester;Angered Remains;Risen Saint;Sandy Guardian;Ancient Worker;Brittle Gladiator;Risen Gladiator;Brittle Bandit;Brittle Farmer;Smouldering Farmer;Nightmarish Farmer;Bonewarped Warrior;Bloodstained Warrior;Ancient Convict;Restless Skeletal Colossal;Awoken Giant;Frost Guardian;Frost Champion;Frost Relicguard;Volkuur's Frostguard;Flame Guardian;Flame Champion;Flame Relicguard;Volkuur's Flameguard;Fairgraves' Crewman;Lost Crewman;Pirate Lord's Crewman;Bone Warden;Sparking Bones;Thunder Guardian;Thunder Relicguard;Volkuur's Stormguard;Shavronne's Admirer;Skeleton Engineer;Undead Engineer;Cinder Bones;Icy Bones;Crackling Bones;Brittle Flametosser;Brittle Chillcaller;Brittle Stormtouched;Scarecrow;Crow Keeper;Flayed Warrior;Restless Labourer;Scorched Guard;Scorched Mage;Enlightened Vicar;Bleak Aspirant;Crackling Acolyte;Bleak Vicar;Crackling Vicar;Voll's Fallen;Eternal Woe;Fallen Horror;Digested Bones;Impure Soldier;Crystallised Fallen;Sun Bleached Fallen;Bloodstained Fallen;Bloodstained Conjuror;Impure Archer;Voll's Vanguard;Crystallised Sentry;Sun Bleached Vanguard;Bloodstained Vanguard;Bloodsoaked Vanguard;Forgotten Marksman;Forgotten Emperor;Corrupted Elite;Primeval Watcher;Brittle Longshoreman;Brittle Corsair;Desecrated Thrall;Molten Skeleton;Unearthly Skeleton;Desecrated Bonestalker;Frozen Supplicant;Storming Supplicant;Vaal Fallen;Colossal Vaal Fallen;Vaal Thunderguard;Rattling Condemned;Sandworn Chattel;Dreadwheel;Rattling Experiment;Clattering Experiment;Vaal Automaton;Enhanced Vaal Automaton;Flayed Vanguard;Flayed Lookout;Creeping Tangle;Ravager Maw;Razor Halo;Vaal Gargantuan;Vaal Frost Guardian;Vaal Flame Guardian;Vaal Bone Warden;Vaal Arsonist;Vaal Frostguard;Imperfect Blasphemer;Blasphemer;Perfect Blasphemer;Imperfect Runic Skeleton;Runic Skeleton;Perfect Runic Skeleton;Imperfect Dark Reaper;Dark Reaper;Perfect Dark Reaper;Astral Lich;Imperfect Astral Lich;Perfect Astral Lich;Clattering Bones;Effigy of Death;Effigy of Fiery Undeath;Effigy of Virulent Undeath;Effigy of Whirling Undeath;Effigy of Wintry Undeath;Ember Claimant;Essence Spirit;Forgotten Rattler;Grave Spirit;Raven;Summoned Arbalist;Summoned Skeleton;Summoned Skeleton Archer;Summoned Skeleton Caster;Summoned Skeleton Soldier;Vaal Memory;Aspect of Undeath;Blightblade;Bundle of Woe;Calxipher;Droolmaw;Effigy of Fear;Fleetfreak;General Adus;Lieutenant of the Bow;Lieutenant of the Mace;Murderer's Row;Nightsight;The Forgotten Daughter;The Spiritless;Archbishop Geofri the Abashed;Bravalo;Captain Fairgraves;Champion of Frost;Chatters;Ironpoint the Forsaken;Nightwane;Pagan Bishop of Agony;Steelpoint the Avenger;Thunderskull;The Brittle Emperor;Glassmaul;Grath;Harbinger of Elements;Black Scythe Arabalist;Bloodsoaked Fallen;Splinter Liege;Vaal Skeletal Archer;Vaal Skeletal Warrior;Vaal Skeletal Priest;Vaal Skeletal Squire;Fungal Rattler;Wretched Rattler;Risen Maraketh;Rust Skeleton;Ancient Ezomyte;Risen Rattler;Risen Arbalest;Black Scythe Arbalest;Dread Servant;Desiccated Lich;Sandflesh Skeleton;Sandflesh Warrior;Sandflesh Mage;Ill-fated Explorer;Gold-Melted Shambler;Drowned Spectre;Forgotten Satyr;Forgotten Stag;Walking Goliath;Eternal Knight;Knight-Gaunt;Drowned Explorer;Rotting Cannoneer;Rotting Demolitionist;Scavenged Skeleton;Rattling Gibbet;Prowling Skeleton;Coral-crowned Skeleton;Searot Skeleton;Searot Harpooner;Searot Ensnarer;Searot Sniper;Gold-melted Bonemass;The Punished;Carrion Reaper;Malformed Streetcrawler;Offering Spike;Restless Mariner;Lady Elswyth|spider:Bloodtainter Arachnid;Whipleg Arachnid;Crawling Infestation;Forged Spider;Forged Hatchling;Forged Razorleg;Forged Whipleg;Arachnid Familiar;Vivid Arachnid;Vivid Thornweaver;Vivid Razorleg;Vivid Striketail;Vivid Nestback;Vivid Whipleg;Vivid Abberarach;Corrupted Tarantula;Corrupted Spider;Gilded Arach;Lurking Venom;Cell Crawler;Leaping Spider;Deadly Tarantula;Vaal Recluse;Noxious Tarantula;Arakaali's Daughter;Webbed Spider;Virulent Spider;Ink Spinner;Cave Arach;Corrupted Arach;Crypt Spinner;Crypt Weaver;Mutant Arach;Crypt Ambusher;Corrupted Spitter;Cave Skitterer;Spindle Spider;Hatchling;Adolescent Arachnid;Mature Arachnid;Brooding Tarantula;Buried Tarantula;Maligaro's Inspiration;Enraptured Arachnid;Plagued Arachnid;Diseased Arachnid;Maligaro's Muse;Noxious Crawler;Arakaali's Acolyte;Arakaali's Horror;Arakaali's Monstrosity;Hybrid Arachnid;Plated Arachnid;Scalding Arachnid;Spiderling;Crypt Arachnid;Rotting Weaver;Azurite Widow;Nest Widow;Maze Webspinner;Maze Hatchling;Putrid Weaver;Sickly Spinner;Unholy Aberration;Skitterling;Unbound Arachnid;Wart Arach;Needle Arach;Young Needle Arach;Imperfect Spider Matriarch;Spider Matriarch;Perfect Spider Matriarch;Arakaali's Own;Bloodsucker Arachnid;Bramble Burrower;Effigy of Venom;Fenumal Hybrid Arachnid;Fenumal Plagued Arachnid;Fenumal Widow;Nesting Spider;Spider Minion;The Noxious Matriarch;Black Death;Dav'nalleous;Queen of the Great Tangle;Pewterfang;Fettered Spider;Vault Lurker;Cinder Spider;Nameless Burrower;Krell Throatgnasher;Black Strider;Ashen Arachnid;Bloated Crawler;Boneflesh Crawler;Cask Crawler;Congealed Crawler;Krell Skullcrawler;Skullbearer;Slab-clotted Crawler;Soot Weaver;Spire Burrower;Viscid Crawler;Wicked Amalgam;Writhing Terror|bear:Nameless Puca;Cave Beast;Grizzly Beast;Enraptured Beast;Primal Beast;The Alpha Beast;Bone Cruncher;Thicket Hulk;Skeletal Beast;Corrupted Beast;Charred Beast;Doomed Hibernator;Forest Beast;Infected Beast;Shaggy Monstrosity;Armour Cruncher;Hairy Bonecruncher;Forged Skeletal Bear;Grizzled Bear;Infected Ambusher;Wild Ursaling;Wild Bristlebeast;Wild Bristle Matron;Apex Monstrosity;Unbound Beast;Unbound Ursa;Plummeting Ursa;Tunnelfiend;Infested Tunnelfiend;Woods Ursa;Infested Ursa;Birthed Ursa;Farric Gargantuan;Farric Ursa;Summoned Ursa;Beast of the Pits;Mammothcage;Marrowcrush;Melur Thornmaul;Primordius;The Great White Beast;Tyrannursus Maximus;Q'uru;It That Fell|ape:Nameless Ape;Carnage Chieftain;Host Chieftain;Blood Ape;Dread Primate;Stygian Ape;Shadow Ape;Infested Ape;Blood Chieftain;Stygian Silverback;Aboriginal Chieftain;Prime Ape;Carnage Ape;Barrow Ape;Primitive Ape;Crazed Chieftain;Forged Monkey;Forged Ape;Wild Ape;Wild Chieftain;Wild Brambleback;Azure Ape;Unbound Primate Chieftain;Unbound Primate;Trial Ape;Trial Horror;Trial Chieftain;Effigy of Barbarism;Farric Ape;Farric Chieftain;Blood Progenitor;The Primal One;Aidan the Frenzied;Nadia the Soothing;Soul of Summer;Soul of Winter;Blood Morpher;Blood Stasis;Junglemare;Quadrilla;Feral Primate;Alpha Primate;Bramble Ape;Scorpion Monkey;Stoneclad Gorilla;Experimental Primate;Mighty Silverfist;The Frostborn Fiend;Primitive Instinct;The Abominable Yeti|insect:Bloody Burrower;Blood Swarm;Fungal Reaver;Wildwood Wasp;It That Crawls;Necromancer;Mother of Rot;Carrion Minion;Carrion Swarmer;Carrion Burrower;Carrion Raider;Scum Crawler;Explosive Crawler;Explosive Horror;Nightmarish Carrion;Nightmarish Crawler;Rabid Broodqueen;Rabid Minion;Wild Hatchling;Wild Infestation Queen;Vivid Weta;Vivid Leech;Vivid Sapsucker;Vivid Parasite;Primal Dustspitter;Primal Scrabbler;Corrupted Crawler;Corrupted Swarmer;Scion of Corruption;Corrupted Skullbearer;Carrion Queen;Cave Weta;Unstable Weta;Ravenous Parasite;Broodspawn Parasite;Vicious Parasite;Poisonous Parasite;Plated Parasite;Spitting Parasite;Carrion Wasp;Plague Wasp;Accursed Deceiver;Sin Lord;Thunder Whisperer;Diabolist;Ash Prophet;Death Bishop;Defiler;Sin Master;Fated Necromancer;Grand Necromancer;Eternal Reanimator;Dust Scrabbler;Dirt Scrabbler;Infested Skitterer;Lowlands Hopper;Sand Skitterer;Sand Leaper;Echo of the Verdant;Gravel Eater;Fossil Eater;Colossal Spitter;Sand Spitter;Scrabbling Spitter;Granite Eater;Rock Spitter;Crustacean Sniper;Crustacean Pelter;Infested Sniper;Obsidian Eater;Sewage Crawler;Toxic Crawler;Shock Spitter;Scale of Esh;Devourer;Unstable Devourer;Captive Devourer;Ancient Devourer;Elder Devourer;Ichorous Pest;Corpse-Knit Beetle;Corpse-Grown Pest;Corpse-Grown Beetle;Flesh Manipulator;Unbound Gazer;Flesh Larva;Agnerax;Agnerix;Agony Crawler;Craicic Sand Spitter;Craicic Watcher;Effigy of Ensnarement;Effigy of the Devourer;Eye of Tzteosh;Fenumal Devourer;Fenumal Queen;Fenumal Scrabbler;Flesh of Bameth;Forged Devourer;Forgotten Sinner;The Broodmother;Blinkflame;Effulgent Blightworm;Quetzerxi;Rose;The Encephalophage;Thorn;Tunnelworm;Wrigglechaw;Kadavrus the Defiler;Tunneltrap;Gargantuan Larva;Adorned Beetle;Tarnished Beetle;Tarnished Scarab;Adorned Scarab;Fettered Writher;Crag Leaper;Rasp Scavenger;Plague Swarm;Plague Nymph;Plague Harvester;Mantis Rat;Bloodthief Wasp;Nettle Ant;Cultivated Grove;Treant Fungalreaver;Nameless Hulk;Gargantuan Wasp;Swarming Wasp;Dezzic Soldier;Dezzic Bombardier;Dezzic Burstbug;Dezzic Nettler;Krell Fleshgouger;Starlit Harvester;Starlit Nymph;Armoured Parasite;Nymph Wasp;Ant Roach;Beastskin Crawler;Beastskin Skitterer;Blighted Corpsepincer;Blightmother;Bloodgulp;Bloodthief Queen;Boulder Ant;Corpse Beetle;Fleshpierce;Furious Broodmother;Ghastly Imitator;Giant Cockroach;Gilded Beetle;Ravenous Mimic;Serrated Vermin;Sporebearer;Testling;The Carnivorous Queen;The Ninth Treasure of Keth;Volatile Scarab;Worm-King;Blighted Revulsion;Precursor Extractor;Precursor Separator;Ravaging Blightfiend|corpse:Infested Corpse;Putrid Corpse;Unearthed Zombie;Unearthed Rampager;Unearthed Crawler;Unearthed Urchin;Black Scythe Mercenary;Gilded Soldier;Gilded Smith;Rotting Corrupted;Primeval Hunter;Noble Dead;Experimented Dead;Foreman;Tunneler;Crawler;The Crawler;Pusbag;Rotting Hulk;Reassembled Dead;Skulking Wretch;Risen Lackey;Hungry Corpse;Alira's Dearest;Volatile Awakened;Drowned;Unthinking;Unstable Drowned;Drowned Champion;Dripping Dead;Sleepy Dead;Darktongue Thrall;Darktongue Servant;Darktongue Slave;Darktongue Risen;Pale Husk;Shambling Cadaver;Devout Dead;Rotting Damned;Withered Husk;Fetid Shambler;Oozing Dead;Wrapped Nobleman;Dessicated Maraketh;Rotten Gladiator;Rotten Veteran Gladiator;Flesh Puppet;Pale Blackguard;Thrall of Lunaris;Pale Commander;Putrescent Contender;Rotting Claimant;Rotting Contender;Risen Jaeger;Rotting Meatsack;Imperfect Restless Knight;Restless Knight;Perfect Restless Knight;Seaclaimed Sniper;Drowned Crawler;Sea Hag;Drowned Crewman;Bloated Crewman;Lost Boatswain;Ceaseless Flesh;Crimson Archbishop;Crimson Priest;Desiccated Zombie;Dismembered Thrall;Raised Zombie;Breaker Toruul;Commander of Flesh;Hammerstorm;The Walking Waste;Tolman;Curator Miem;Gemling Legionnaire;Perpetus;Rhys of Abram;The Arbiter of Knowledge;The Blacksmith;Ancient Architect;The Reaver;Excellis Aurafix;The Bolt Juggler;The Book Burner;The Firestarter;Wonderwalker;Fungal Zombie;Fungal Proliferator;Lumbering Dead;Courtesan;Decrepit Mercenary;Undertaker;Burdened Wretch;Bearer of Penitence;Risen Farmhand;Burning Dead;Sandscoured Dead;Maraketh Undead;Bogfelled Slave;Bogfelled Commoner;Undead Vaal Guard;Vaal Embalmed Axeman;Vaal Embalmed Spearman;Vaal Embalmed Rogue;Vaal Embalmed Archer;Vaal Embalmed Bearer;Faridun Crawler;Forsaken Miner;Risen Tale-woman;Rotting Guard;Drowned Bearer;Rotting Soulcatcher;Eternal Torturer;Spined Necromancer;Eternal Prisoner;Pale Tidecrasher;Pale Brinesplitter;Pale Waterwalker;Eternal Guard;Pale Abductor;Bloated Anchorman;Vaal Embalmed Warrior;Callous Mother;Decrepit Corsair;Decrepit Harpooner;Decrepit Roustabout;Faceless Gladiator;Fallen Quartermaster;Faridun Corpse Strider;Flamehorn Gladiator;Malevolent Newborn;Risen Magi;Slumborn Urchin;Strider of Lelag Leng;Thane Wulfric;The Bloated Miller;The Prisoner;The Rotten Druid|rat:Starved Plague Rat;Impaling Abomination;Wild Spikeback;Porcupine Goliath;Spined Goliath;Thistleback Goliath;Chrome-touched Goliath;Chrome-infused Goliath;Maze Needleback;Infected Spiker;Vicious Memory;Wrought Reaver;Wrought Decapitator;Farric Goliath;Lab Rat;Bladeback Guardian;Thistlesage;Rotted Rat;Druidic Familiar;Nameless Vermin;Eaten Rat;Sewer Rat|human:Blackguard Arcmage;Lunarsworn Wintermage;Mortality Experimenter;Flesh Sculptor;Reanimator;Blackguard Stormmage;Blackguard Firemage;Blackguard Chaplain;Blackguard Elite;Solaris Elite;Lunaris Elite;Captain Arteri;Blackguard of Hatred;Blackguard of Wrath;Temple Scholar;Temple Justicar;Twisted Justicar;Depraved Justicar;Truth Extractor;Confession Extractor;Defiled Extractor;Corrupted Extractor;Blackguard Stalker;Oak's Devoted;Kraityn's Stalwart;Oak's Fist;Oak's Guardian;Treacherous Deserter;Alira's Souleye;Alira's Martyr;Shadow Stalker;Heartless Deserter;Kraityn's Thrall;Highwayman;Kraityn's Aspirant;Ralakesh's Horn;Ralakesh's Claw;Ralakesh's Tusk;Hired Ruffian;Captive Agent;It That Guards;Fire Frenzy;Arsonist;Harbinger Worshipper;Harbinger Puppet;Druid of the Broken Circle;Arch-Druid of the Broken Circle;Savvy Mariner;Lost Mariner;Fairgraves' Purser;Corrupted Experimenter;Corrupted Blackguard;Risen Vaal Advocate;Vaal Advocate;Feast Attendant;Snowcaller;Kiln Mother;Frightened Citizen;Orphaned Adjudicator;Orphaned Ward;Orphaned Guardian;Slave Catcher;Deranged Slaver;Depraved Slaver;Karui Rebel;Indoctrinated Slave;Deformed Slave;Slave Driver;Crazed Driver;Temple Adjudicator;Heretical Adjudicator;Temple Ward;Temple Guardian;Heretical Ward;Heretical Guardian;Rhexback Raider;Rhexback Spearman;Syndicate Operative;Violator;Flame Mother;Flame Creator;Trial Galecaller;Trial Windchaser;Arena Master;Frenzymonger;Honoured Sage;Hinekora's Horn;Death's Guide;Sunset Sage;Warcaller;Riptide;Trawler;Moon Dancer;Tidecaller;Firebreather;Jadecrafter;Fieldmaster;Blackbark Demolisher;Spearfisher;Mystic Prophet;Storm Conduit;Spear Dancer;Disruptor;Heretech;Necroscientist;Senior Heretech;Senior Scientist;Senior Necroscientist;Cruel Arsonist;Malicious Bruiser;Twisted Firestarter;Elite Mercenary;Afarud Bladedancer;Afarud Shieldbearer;Cleansing Guardian;Syndicate Agent;Syndicate Silencer;Syndicate Conduit;Syndicate Fabricator;Syndicate Muscle;Syndicate Beheader;Trial Grunt;Trial Stormchaser;Trial Sparkcaller;Trial Flamechaser;Trial Embercaller;Trial Scalper;Trial Lurker;Trial Machinist;Trial Invoker;Undead Vaal Bladedancer;Undead Vaal Commander;Imperfect Druidic Alchemist;Druidic Alchemist;Perfect Druidic Alchemist;Adherent of Zarokh;Imperfect Adherent of Zarokh;Perfect Adherent of Zarokh;Brinerot Whaler;Astral Warden;Aureate Guardian;Brinerot Raider;Brinerot Soothsayer;Brinerot Stormhand;Darktongue Broodwitch;Darktongue Matron;Deadly Bladedancer;Dread Crone;Dread Underling;Effigy of Ire;Effigy of Vulcanism;Effigy of the Imperium;Effigy of the Slavemaster;Effigy of the Wilderness;Entombing Warden;Forgotten Afarud Commander;Harbinger of Solaris;Masked Combatant;Mutewind Hexbinder;Mutewind Snow-singer;Mutewind Wildrunner;Redblade Flamelord;Redblade Skullbreaker;Redblade Warmonger;Rotheld Warden;Unwilling Thrall;Admiral Darnaw;Admiral Valerius;Ahuana;Akoya;Alira Darktongue;Aulen Greychain;Avatar of the Forge;Avatar of the Huntress;Avatar of the Skies;Borboss the Bruiser;Cameria the Coldblooded;Cassia;Dannig;Darbel LePage;Dimachaeri Cassius;Divinia;Docere Incarnatis;Enticer of Rot;Faustus;General Gravicius;Gianna;God's Chosen;Guardian of the East;Guardian of the North;Guardian of the South;Guardian of the West;Guff \"Tiny\" Grenn;Gwennen;Huck;Huitepa the Blind;Ikiaho;Isla;Izaro;Janus Perandus;Justicar Casticus;Kahuturoa;Kalandra;Kaom;Karst;Kiloava;Korell Goya;Lussi \"Rotmother\" Roth;Maata;Mevia;Mevion;Mistress of Flame;Musky \"Two-Eyes\" Grenn;Nenet;Nightbringer Lucius;Nightmare of Catarina;Niles;Oshabi;Piety the Empyrean;Rakiata;Riker Maloney;Rin Yuushu;Rog;Rudiarius Felix;Sanctum Guardian;Stalker of the Endless Dunes;Sumter the Twisted;Tawhanuku;Terror of the Infinite Drifts;Thane Jorgin;The Animal Pack;The Blade of Lunaris;The Neglected Flame;The Risen Matriarch;The Rotten Matriarch;The Sword of Solaris;The Trialmaster;Tibbs;Tujen;Tullina;Tyrant;Uruk Baleh;Utula;Vic Vox;Vinderi;Vinny Vox;Warmonger;Armios Bell;Ash Lessard;Eoin Greyfur;Guard Captain;Jonah Unchained;Minara Anemina;The Matriarch;Thena Moga;Torr Olgosso;Damoi Tui;Orra Greengate;Augustina Solaria;Wilorin Demontamer;Ailentia Rac;Ainsley Varrich;Antalie Napora;Antonio Bravadi;Aria Vindicia;Aurelio Voidsinger;Baracus Phraxisanct;Dena Lorenni;Doven Falsetongue;Haki Karukaru;Jarek Irontrap;Kirmes Olli;Lael Furia;Magnus Stonethorn;Ohne Trix;Oyra Ona;Sevet Tetherein;Silva Fearsting;Thom Imperial;Tinevin Highdove;Ultima Thule;Ulysses Morvant;Vanth Agiel;Vickas Giantbone;Xandro Blooddrinker;Zacharie Desmarais;Guard;The Wicked One;Faridun Neophyte;Faridun Fledgling;Faridun Heavy Infantry;Faridun Wind-slicer;Faridun Bladedancer;Faridun Javelineer;Faridun Spearwoman;Faridun Infantry;Iron Thaumaturgist;Faridun Plaguebringer;Lost Men Subjugator;Orok Fleshstabber;Orok Throatcutter;Azak Stalker;Azak Spearthrower;Azak Fleshstabber;Azak Mongrelmaster;Azak Throatcutter;Azak Fledgling;Azak Torchbearer;Vaal Excoriator;Vaal Overseer;Surgical Experimentalist;Vaal Formshifter;Vaal Researcher;Ancestral Guardian;Ancestral Headtaker;Tasalio Trawler;Blood-fevered Brew-breather;Blood-fevered Hookman;Blood-fevered Wisewoman;Ancestral Hornbearer;Blood-fevered Plaguespreader;Righteous Axewielder;Twilight Order Oathsworn;Tawhoa Mystic;Ancestral Jadecaster;Ancestral Warhorn;Blood-fevered Arsonist;Bloodbound Axewielder;Bound Flayed;Emal;Execratus Poisoner;Execratus Poleaxe;Ezomyte Cleaver;Flesh Rider;Flesh Scrapers;Flesh Servant;Fleshbound Pair;Fossilised Juggernaut;Gemling Alchemist;Gemling Host;Gemling Lieutenant;Gemling Militant;Gemling Pikeman;Gemling Shieldbearer;Jade Spearwoman;Locustmaster of Lelag Leng;Madam Valora;Maraketh Blade;Orok Stalker;Rector Austerus;Spiteful Porter;Subservant;Tanim;Twilight Dogmatist;Twilight Order Attendant;Twilight Order Crusader;Twilight Order Scholar;Twilight Overseer;Twilight Spellblade;Twisted Mistress;Alva;Ange;Cedrus;Delwyn;Doryani;Elwynian;Farrow;Gwendolyn Albright;Heldra of the Black Pyre;Incarnation of Death;Jado;Lachlann the Lost;Makoru;Missionary Lorandis;Oswald;Sebastian Carroway;Sekhema Asala;Servi;The Hooded One;Una|ghost:Wailing Widow;Shrieking Witch;Spectral Bowman;Cursed Mariner;Spectral Scoundrel;Spectral Corsair;Ashen Buccaneer;Charmed Buccaneer;Forgotten Buccaneer;Spectral Swashbuckler;Phantom Occultist;Grave Corsair;Soulless Mariner;Deathless Buccaneer;Charging Corsair;Spectral Mage;Spectral Buccaneer;Spectral Captain;Spectral Artisan;Spectral Soldier;Ethereal Soldier;Spectral Warrior;Spectral Officer;Ethereal Officer;Spectral Legionnaire;Ethereal Legionnaire;Spectral Tactician;Bound Reaver;Bound Seeker;Flame Sentinel;Frost Sentinel;Galvanic Ribbon;Ancient Construct;Ancient Sentry Apparatus;Cairn Annihilator;Vaal Construct;Archaic Construct;Hunting Party;Flame Beast;Infernal Sentinel;Assault Ribbon;Rime Sentinel;Soulseeker;Primeval Phantasm;Undying Dreg;Frigid Attendant;Voltaic Attendant;Wraith;Doedre's Suffering;Doedre's Torment;Chaos Caller;Ancient Suffering;Ancient Wraith;Sentry Shard;Temporal Bladesoul;Temporal Warlock;Astral Instrument;Stalking Geist;Spectral Leader;Enslaved Spirit;Enslaved Geist;Remembered Construct;Imperfect Judgemental Spirit;Judgemental Spirit;Perfect Judgemental Spirit;Imperfect Primal Demiurge;Primal Demiurge;Perfect Primal Demiurge;Azure Wraith;Cold Relic;Dialla's Anger;Dialla's Hatred;Dialla's Wrath;Effigy of Peril;Effigy of the Buccaneer;Fire Relic;Forgotten Phantasm;Forgotten Wraith;Greater Wraith;Harrowed Wraith;Holy Armament;Holy Relic;Lightning Orb;Lightning Relic;Maven's Orb;Priest of the Blood Covenant;The Revenant;Revenant;Shackled Phantasm;Silver Orb;Summoned Phantasm;The Uncreated;The Unshaped;Tormented Deserter;Doedre the Defiler;Herald of Ash;Maligaro the Mutilator;Shavronne the Sickening;Spiralling Doom;The Callous Mask;The Capricious Mask;The Deceitful God;The Furious Mask;The Infernal Seal;The Raging Mask;The Steel Soul;The Teetering Mask;The Voltaic Seal;The Wailing Lament;Vision of Justice;Banner of Action;Banner of Knowledge;Banner of Passion;Herald of Thunder;Vaal Flesh Merchant;Herald of Ashes;Droolscar;Prowling Shade;Sand Spirit;Priest of the Sun;Ancestral Channeler;Ancestral Mask;Captured Soul;Scorned Wraith;Unbound Ancestor;Vril Apparition|wolf:Xoph's Loyal;Wild Thornwolf;Wild Snap Hound;Bone Chewer;Freezing Wolf;Wolf;Arctic Wolf;Snow Wolf;Dire Wolf;Adolescent Wolf;Snow Cub;Xoph's Favoured;Fury Hound;War Hound;Pitbull Demon;Vicious Hound;Pit Butcher;Purge Hound;Feral Memory;Surgefiend;Surgefiend Alpha;Farric Magma Hound;Farric Pit Hound;Farric Wolf Alpha;Spectral Wolf Companion;Steelchaw;Winterfang;Voracious Werewolf;Pack Werewolf;Werewolf Prowler;Tendril Prowler;Hungry Wolf;Rotten Wolf;Fungal Wolf;Hyena Demon;Sun Clan Scavenger;Chaw Mongrel;Mangy Dog;Rathbreaker;Rabid Dog;Cackling Companion;Frost Werewolf;Werewolf Companion|bird:Rooster Fiend;Rooster Demon;Talon Archer;Talon Demon;Feral Fowl;Molten Imp;Consuming Arthropod;Vivid Vulture;Primal Rhoa;Corrupted Gull;Gluttonous Gull;War Fowl;Guard Fowl;Wild Rhex;Maternal Rhex;Adolescent Rhex;Escaped Rhex;Snow Rhex;Thunderbird;Infernal Harpy;Unbound Rhoa;Unbound Retch;Mindless Scavenger;Mindless Thrall;Scavenging Vulture;Rotting Vulture;Infested Vulture;Soaring Death;Imperfect Primal Thunderbird;Primal Thunderbird;Perfect Primal Thunderbird;Saqawine Retch;Saqawine Rhoa;Saqawine Vulture;Vassal of Inti;Deathflutter;Eyepecker;Inti of the Blood Moon;Orvi Acidbeak;The Winged Death;The Hundred Foot Shadow;Rotting Crow;Regurgitating Vulture;Goliath Shrike;Manshrike;Raven Shrike;Gull Shrike;Scourge of the Skies|crab:Coconut Crab;Bleached Coconut Crab;Graceful Kelp Crab;Bleached Kelp Crab;Nimble Spray Crab;Bleached Spray Crab;Spider Crab;Bleached Spider Crab;Kelp Crab;Shore Crab;Cave Crab;Savage Crab;Enraptured Crab;Infested Crab;Bleached Crawler;Fused Crawler;Forged Crab;Forged Lumbering Crab;Consuming Parasite;Primal Crushclaw;Sulphurspawn;Flesh Louse;Scuttler;Quillshell;Cave Crustacean;Craicic Savage Crab;Craicic Shield Crab;Craicic Spider Crab;Deep Crustacean;Infested Crawler;Reefrend;Scrabbling Menace;Shield Crab;Brinecrack;Captainsbane;Shivershell;Porcupine Crab;Quill Crab;Venomous Crab;Venomous Crab Matriarch;Brimstone Crab;Caustic Crab;Spiked Scuttler;Clawcrunch;Cecaelian Angler;Cecaelian Crab;Ylth Grabber;Cecaelian Ravager;Verisium Comet-Spawn|cat:Crazed Flamebeast;Void Jaguar;Wild Hellion;Wild Hellion Alpha;Dune Hellion;Highland Hellion;Demonic Hellion;Hellion;Mountain Hellion;Chilling Hellion;Mountain Hellion Alpha;Ruins Hellion;Enslaved Hellion;Shackled Hellion;Flame Hellion;Mountain Lynx;Unbound Hellion;Harbinger's Panthera;Imperfect Forest Tiger;Forest Tiger;Perfect Forest Tiger;Farric Flame Hellion Alpha;Farric Frost Hellion Alpha;Farric Lynx Alpha;Farric Tiger Alpha;Mutewind Lynx;Spectral Tiger Companion;Elida Blisterclaw;Shredder of Gladiators;Winter's Fang;The Burning Menace;Bladetooth;Prowling Chimeral;Scute Lizard|frog:Chimeric Croaker;Prized Croaker;Vaulting Croaker;Chrome-touched Croaker;Chrome-infused Croaker;Primal Maw;Fetid Maw;Murk Fiend;Filth Maw;Bestial Maw;Great Maw;Infested Maw;Rabid Maw;Craicic Croaker;Craicic Maw;Effigy of Revulsion;Giant Ugly Toad;Genesis Paradisae;Spinesnap;Maw Demon;Amphibious Prowler|machine:Walking Forge;Forged Shard Elemental;Unearthed Runecaster;Unearthed Soldier;Knight of the Sun;Runed Knight;Crystalline Brawler;Protoguard;Refinery Shocker;Shavronne's Vision;Lightning Protector;Aurate Warrior;Aurate Archer;Embezzler's Own;Auric Champion;Ashblessed Warden;Firebuzz;Clockwork Crawler;Tireless Sentry;Auto-Enforcer;Marionette;Despair Remnant;Pain Remnant;Twisted Recollection;Eternal Regret;Screaming Loneliness;Mangled Sculpture;Imperfect Dark Marionette;Dark Marionette;Perfect Dark Marionette;Imperfect Dancing Sword;Dancing Sword;Perfect Dancing Sword;Imperfect Escaped Prototype;Escaped Prototype;Perfect Escaped Prototype;Aggravated Wound;Blood Elemental;Boiling Ambusher;Broodwitch Puppet;Cavern Strider;Clearwater Strider;Endless Hazard;Endless Pain;Forged Elemental;Forged Orb Elemental;Holy Water;Icy Manifestation;Immolator;Invisible;Jik'shah;Living Azurite;Mother Phyia;Pulsing Heart;Pure Water;Seething Brine;Tide Strider;Volatile Ice;Window Shard;Asphyxia;Avatar of Apocalypse;Avatar of the Tempest;Bubbling Gold;Fated Coagulate;Font of Elements;Font of Fragility;Font of Lethargy;Fragment of Winter;Freezing Essence;Mirageblast;Nucleus of the Maven;Shadow of Vengeance;Shadow of the Vaal;Stranglecharm;Stygian Spire;The Apex Assembly;The Sanguine Wave;Torrent of Fear;Vaal Oversoul;Vessel of the Vaal;Terracotta Soldier;Living Sand;Death Knight;Kinarha;Gold-melted Blacksmith;Flame Sentry;Brutal Transcendent;Shielded Transcendent;Fused Swordsman;Doryani's Elite;Warrior Transcendent;Bladelash Transcendent;Urnwalker;Cannon Transcendent;Blasting Transcendent;Precursor Driller;Precursor Refractor;Precursor Spherator;Precursor Fabricator;Precursor Relocater;Animated Weapon;Archer Transcendent;Carved Hook Dancer;Catapult;Mercenary Companion;Skittering Stone;Slithering Roots;Core of the Blight;Doryani's Triumph;Heart of the Blight;Imitation Triumph;Precursor Displacer;Precursor Refiner;The Brambleghast|eldritch:Molten Golem;Imperfect Hydra;Hydra;Perfect Hydra;Imperfect Serpent Warrior;Serpent Warrior;Perfect Serpent Warrior|goat:Goatman;Bearded Devil;Goatman Shaman;Goatman Fire-raiser;Bearded Shaman;Colossus Crusher;Alpine Shaman;Goatman Stomper;Alpine Devil;World Shatterer;Goatman Magus;Bearded Bolter;Bearded Skycaller;Hill Devil;Charged Colossus;Primal Cystcaller;Farric Goatman;Gavuum Goldhoof;Kul'gul Mortalbane;Venmur the Bloodgrin;Ungulath;Guardian of the Mound|rhoa:Rhoa Mare;Adolescent Rhoa;Primordial Rhoa;The First Rhoa;Tercel Rhoa;Murk Runner;Bone Rhoa;Restless Bone Rhoa;Corrupted Rhoa;Bone Scavenger;Restless Small Bone Rhoa;Zombie Rhoa;Infested Rhoa;Infected Rhoa;Rabid Rhoa;Bone Bird;Great Rhoa;Rhoa Scavenger;Summoned Rhoa;Oozeback Bloom;Skullbeak;Ghostram;Bramble Rhoa;Stoneback Rhoa;Captive Stoneback Rhoa|reptile:Primal Cleaveling;Primal Rhex;Primal Chimeral;Primal Rhex Matriarch;Plumed Chimeral;Chrome-infused Chimeral;Vibrant Chimeral;Feral Chimeral;Chrome-touched Chimeral;Molten Chimeral;Wild Chimeral;Clutch Queen;Putrid Chimeral;Man-Tracker;Exotic Chimeral;Titanic Shell;Camouflaged Tuatara;Hooked Tuatara;Craicic Vassal;Effigy of Constriction;Effigy of Menace;Saqawine Chimeral;Saqawine Rhex;Tattooed Tuatara;Alpha Paradisae;Paradisae Venenum;The Gorgon;Rhex;Armoured Rhex;Constricted Spitter;Guardian Lizard;Tawhoa's Tuatara|stone:Primal Reborn;Prayer Guard;Resolute Guard;Solar Elemental;Solar Guard;Stoneskin Flayer;Stoneskin Warrior;Stoneskin Dancer;Aspect of Glory;Aspect of Grace;Aspect of Might;Pocked Lanternbearer;Pocked Illuminator;Pocked Miner;Pocked Mason;Pocked Plunderer;Pocked Flamebringer;Cinder Elemental;Animated Stone;Hill Shard;Hill Fragment;Hill Remnant;Animated Glacier;Molten Shaker;Stalag Nightmare;Mountain Fragment;Rubble Golem;Stormstruck Golem;Molten Soul;Flame Scuttler;Frost Scuttler;Storm Scuttler;Flame Salvager;Frost Salvager;Storm Salvager;Forge Crawler;Living Fury;Towering Figment;Archer Statue;Fencer Statue;Maul Statue;Brittle Fencer;Brittle Maul Statue;Figment of Swords;Figment of Destruction;Figment of Winds;Idolised Saint;Giant Gladiator Statue;Overgrown Colossus;Martial Statue;Giant Statue;Majestic Statue;Soulmourn;Burning Faith;Vibrant Gargoyle;Arctic Golem;Rusty Crusher;Dune Warrior;Igneous Gargoyle;Mindweave Sentinel;Mindweave Guardian;Mindweave Razor;Filimite;Wrought Flamecore;Wrought Wintercore;Wrought Stormcore;Wrought Voidcore;Wrought Strider;Living Coral;Apostle of Holy Fire;Aureate Gargoyle;Carrion Golem;Chaos Golem;Chaos Guardian;Chaos Sentinel;Chilling Skitterbot;Disturbed Sulphite;Flame Golem;Fractal Golem;Fractal Pelter;Fractal Perforator;Fractal Suppressor;Harmonised Locus;Inua Totem;Lightning Golem;Magma Golem;Scorching Skitterbot;Shocking Skitterbot;Stone Golem;Totem;Vakali Totem;Volatile Poison;Volcanic Golem;Avatar of Undoing;Bluntslag;Boka;Calderus;Defiled Proclamation;Forest of Flames;Gneiss;Guardian of the Vault;Hatestorm;Jikeji;Messenger of the Hollows;Muruk the Awakened;Nightmare of the Unbreakable;Pikerivet;Rua;Stone of the Currents;Stoneshamble;Suncaller Asha;The Burning Man;The Dreadstone;The Unbreakable;The Vaal Omnitect;Torchoak Grove;Void Anomaly;Wha;Burning Essence;Crackling Essence;Harbinger of Disorder;Hatebeat;Marceus the Defaced;The Goddess of Purity;Volcanus;The Eroding One;Granitecrush;Disturbed Geodite;Disturbed Magmite;Disturbed Voidite;Mud Simulacrum;Gargoyle Demon;Stone Sentinel;Gold-Melted Sentinel;Rusted Reconstructor;Reconstructor;Shockblade Construct;Rusted Dyna Golem;Crawler Sentinel;Crazed Guard;Skitter Mine;Terracotta Fanatic;Godwin of the Shattered Creed;Hadi of the Flaming River;Rafiq of the Frozen Spring;Sigbert of the Sullied Oath|snake:Bramble Cobra;Barb Serpent;Night Adder;Host Adder;Serpentine Construct;Spine Construct;Host Cobra;Acid Slitherer;Crypt Stalker;Glade Mamba;Spine Serpent;Infested Serpent;Sand Serpent;Sanguine Serpent;Maze Slitherer;Tunnel Asp;Infected Adder;Surging Adder;Putrid Serpent;Slitherskin;Summoned Cobra;Razorleaf;Bramblemist;Seleslatha;Tailsinger;Serpent Shaman;Bloom Serpent;Serpent Clan;Entwined Hulk;Snakethroat Shambler;Entrailhome Shambler;Slitherspitter;Snake|worm:Blood Worm;Writhing Worm;Wriggling Toad;The Conqueror Wurm;Dune Lurker;The Brood Queen|thief:Alira;Kraityn;Massier;Master of the Blade;Oak;Oak the Mighty;Balus Stoneskull;Kall Foxfly;Alira's Blood Guard;Alira's Deadeye;Callow Sniper;Callow Thug;Kraityn's High Guard;Kraityn's Scout;Kraityn's Sentry;Lord of the Bow;Martyr's Devoted;Oak's Sniper;Shadow Archer|mage:Blightraise;Infector of Dreams;Necribrae;Sawbones;Corpsestitch|brawler:Captain Aurelianus;Compulsor Octavia Sparkfist;Draconarius Wilhelm Flamebrand;Fire Fury;Hailrake;Imperator Stantinus Bitterblade;Perquil the Lucky;Legius Garhall;Glace;Oriath's Vengeance;Oriath's Vigil;Oriath's Virtue;Megaera;Blackguard Avenger;Blackguard Tempest;Corrector Draconides;Evocata Apocalyptica;Graveblood;Nighteater;Blackguard Mage;Blackguard Scout;Blackguard Soldier;Cannibal;Elite Guard;Gravicius Elite Guard;Mage Mercenary;Praetorian Guard|tree:Bramble Hulk;Skeleton Spriggan;Treant;Dredge Fiend;Bane Sapling;Rootdredge|boar:Volatile Boar|turtle:Guardian Turtle|fish:Angler Maw;Spiked Ray|elephant:Elephant Tortoise|scorpion:Spinemaw Terror";
-window.NOE_ASKS = "sort base 1 Wand:Driftwood Wand;Goat's Horn;Carved Wand;Quartz Wand;Spiraled Wand;Sage Wand;Pagan Wand;Faun's Horn;Engraved Wand;Crystal Wand;Coiled Wand;Omen Wand;Heathen Wand;Demon's Horn;Imbued Wand;Opal Wand;Tornado Wand;Prophecy Wand;Profane Wand;Assembler Wand;Congregator Wand;Accumulator Wand;Somatic Wand;Blasting Wand;Kinetic Wand;Calling Wand;Convening Wand;Convoking Wand|people base 1 Maraketh:Pagan Wand;Heathen Wand;Profane Wand;Prong Dagger;Trisula;Sai;Double Claw;Twin Claw;Gemini Claw;Etched Hatchet;Engraved Hatchet;Runic Hatchet;Hook Sword;Grappler;Tiger Hook;Smallsword;Courtesan Sword;Dragoon Sword;Wyrm Mace;Dragon Mace;Behemoth Mace;Horned Sceptre;Stag Sceptre;Sambar Sceptre;Reflex Bow;Steelwood Bow;Maraketh Bow;Crescent Staff;Moon Staff;Eclipse Staff;Dagger Axe;Talon Axe;Fleshripper;Curved Blade;Lithe Blade;Exquisite Blade;Morning Star;Solar Maul;Coronal Maul|sort base 1 Dagger:Glass Shank;Skinning Knife;Stiletto;Prong Dagger;Flaying Knife;Poignard;Trisula;Gutting Knife;Ambusher;Sai;Hollowpoint Dagger;Pressurised Dagger;Pneumatic Dagger;Ethereal Blade|sort base 1 Rune Dagger:Carving Knife;Boot Knife;Copper Kris;Skean;Imp Dagger;Butcher Knife;Boot Blade;Golden Kris;Royal Skean;Fiend Dagger;Slaughter Knife;Ezomyte Dagger;Platinum Kris;Imperial Skean;Demon Dagger;Flickerflame Blade;Flashfire Blade;Infernal Blade|sort base 1 Claw:Nailed Fist;Sharktooth Claw;Awl;Cat's Paw;Blinder;Timeworn Claw;Sparkling Claw;Fright Claw;Double Claw;Thresher Claw;Gouger;Tiger's Paw;Gut Ripper;Prehistoric Claw;Noble Claw;Eagle Claw;Twin Claw;Great White Claw;Throat Stabber;Hellion's Paw;Eye Gouger;Vaal Claw;Imperial Claw;Terror Claw;Gemini Claw;Shadow Fangs;Malign Fangs;Void Fangs|sort base 1 One Hand Axe:Rusted Hatchet;Jade Hatchet;Boarding Axe;Cleaver;Broad Axe;Arming Axe;Decorative Axe;Spectral Axe;Etched Hatchet;Jasper Axe;Tomahawk;Wrist Chopper;War Axe;Chest Splitter;Ceremonial Axe;Wraith Axe;Engraved Hatchet;Karui Axe;Siege Axe;Reaver Axe;Butcher Axe;Vaal Hatchet;Royal Axe;Infernal Axe;Runic Hatchet;Maltreatment Axe;Disapprobation Axe;Psychotic Axe|sort base 1 One Hand Sword:Golden Blade;Rusted Sword;Copper Sword;Sabre;Broad Sword;War Sword;Ancient Sword;Elegant Sword;Dusk Blade;Hook Sword;Variscite Blade;Cutlass;Baselard;Battle Sword;Elder Sword;Graceful Sword;Twilight Blade;Grappler;Gemstone Sword;Corsair Sword;Gladius;Legion Sword;Vaal Blade;Eternal Sword;Midnight Blade;Tiger Hook;Fickle Spiritblade;Capricious Spiritblade;Anarchic Spiritblade;Ghostflame Blade;Charan's Sword|sort base 1 Thrusting Sword:Rusted Spike;Whalebone Rapier;Battered Foil;Basket Rapier;Jagged Foil;Antique Rapier;Elegant Foil;Thorn Rapier;Smallsword;Wyrmbone Rapier;Burnished Foil;Estoc;Serrated Foil;Primeval Rapier;Fancy Foil;Apex Rapier;Courtesan Sword;Dragonbone Rapier;Tempered Foil;Pecoraro;Spiraled Foil;Vaal Rapier;Jewelled Foil;Harpy Rapier;Dragoon Sword|sort base 1 One Hand Mace:Driftwood Club;Tribal Club;Spiked Club;Stone Hammer;War Hammer;Bladed Mace;Ceremonial Mace;Dream Mace;Wyrm Mace;Petrified Club;Barbed Club;Rock Breaker;Battle Hammer;Flanged Mace;Ornate Mace;Phantom Mace;Dragon Mace;Ancestral Club;Tenderizer;Gavel;Legion Hammer;Pernach;Auric Mace;Nightmare Mace;Behemoth Mace;Flare Mace;Crack Mace;Boom Mace|sort base 1 Sceptre:Driftwood Sceptre;Darkwood Sceptre;Bronze Sceptre;Quartz Sceptre;Iron Sceptre;Ochre Sceptre;Ritual Sceptre;Shadow Sceptre;Horned Sceptre;Grinning Fetish;Sekhem;Crystal Sceptre;Lead Sceptre;Blood Sceptre;Royal Sceptre;Abyssal Sceptre;Stag Sceptre;Karui Sceptre;Tyrant's Sekhem;Opal Sceptre;Platinum Sceptre;Vaal Sceptre;Carnal Sceptre;Void Sceptre;Sambar Sceptre;Oscillating Sceptre;Stabilising Sceptre;Alternating Sceptre|sort base 1 Bow:Crude Bow;Short Bow;Long Bow;Composite Bow;Recurve Bow;Bone Bow;Royal Bow;Death Bow;Reflex Bow;Grove Bow;Decurve Bow;Compound Bow;Sniper Bow;Ivory Bow;Highborn Bow;Decimation Bow;Steelwood Bow;Thicket Bow;Citadel Bow;Ranger Bow;Assassin Bow;Spine Bow;Imperial Bow;Harbinger Bow;Maraketh Bow;Hedron Bow;Foundry Bow;Solarine Bow;Ethereal Bow|sort base 1 Staff:Gnarled Branch;Primitive Staff;Long Staff;Royal Staff;Crescent Staff;Woodful Staff;Quarterstaff;Highborn Staff;Moon Staff;Primordial Staff;Lathi;Imperial Staff;Eclipse Staff;Transformer Staff;Reciprocation Staff;Battery Staff|sort base 1 Warstaff:Iron Staff;Coiled Staff;Vile Staff;Military Staff;Serpentine Staff;Foul Staff;Ezomyte Staff;Maelstrom Staff;Judgement Staff;Capacity Rod;Potentiality Rod;Eventuality Rod|sort base 1 Two Hand Axe:Stone Axe;Jade Chopper;Woodsplitter;Poleaxe;Double Axe;Gilded Axe;Shadow Axe;Dagger Axe;Jasper Chopper;Timber Axe;Headsman Axe;Labrys;Noble Axe;Abyssal Axe;Talon Axe;Karui Chopper;Sundering Axe;Ezomyte Axe;Vaal Axe;Despot Axe;Void Axe;Fleshripper;Prime Cleaver;Honed Cleaver;Apex Cleaver|sort base 1 Two Hand Sword:Corroded Blade;Longsword;Bastard Sword;Two-Handed Sword;Etched Greatsword;Ornate Sword;Spectral Sword;Curved Blade;Butcher Sword;Footman Sword;Highland Blade;Engraved Greatsword;Tiger Sword;Wraith Sword;Lithe Blade;Headman's Sword;Reaver Sword;Ezomyte Blade;Vaal Greatsword;Lion Sword;Infernal Sword;Exquisite Blade;Rebuking Blade;Blasting Blade;Banishing Blade;Keyblade|sort base 1 Two Hand Mace:Driftwood Maul;Tribal Maul;Mallet;Sledgehammer;Jagged Maul;Brass Maul;Fright Maul;Morning Star;Totemic Maul;Great Mallet;Steelhead;Spiny Maul;Plated Maul;Dread Maul;Solar Maul;Karui Maul;Colossus Mallet;Piledriver;Meatgrinder;Imperial Maul;Terror Maul;Coronal Maul;Blunt Force Condenser;Crushing Force Magnifier;Impact Force Propagator|sort base 1 Fishing Rod:Fishing Rod|sort base 1 Ring:Iron Ring;Coral Ring;Paua Ring;Gold Ring;Topaz Ring;Sapphire Ring;Ruby Ring;Prismatic Ring;Moonstone Ring;Amethyst Ring;Diamond Ring;Two-Stone Ring;Unset Ring;Bone Ring;Cryonic Ring;Enthalpic Ring;Synaptic Ring;Organic Ring;Fugitive Ring;Formless Ring;Cogwork Ring;Geodesic Ring;Composite Ring;Manifold Ring;Ratcheting Ring;Helical Ring;Dusk Ring;Penumbra Ring;Gloam Ring;Tenebrous Ring;Shadowed Ring;Nameless Ring;Steel Ring;Opal Ring;Vermillion Ring;Cerulean Ring;Iolite Ring;Ring;Breach Ring;Golden Hoop;Jet Ring|sort base 1 Amulet:Paua Amulet;Coral Amulet;Amber Amulet;Jade Amulet;Lapis Amulet;Gold Amulet;Onyx Amulet;Turquoise Amulet;Agate Amulet;Citrine Amulet;Unset Amulet;Pearlescent Amulet;Astrolabe Amulet;Simplex Amulet;Focused Amulet;Blue Pearl Amulet;Marble Amulet;Seaglass Amulet;Black Maw Talisman;Bonespire Talisman;Ashscale Talisman;Lone Antler Talisman;Deep One Talisman;Breakrib Talisman;Deadhand Talisman;Undying Flesh Talisman;Rot Head Talisman;Mandible Talisman;Chrysalis Talisman;Writhing Talisman;Hexclaw Talisman;Primal Skull Talisman;Wereclaw Talisman;Splitnewt Talisman;Clutching Talisman;Avian Twins Talisman;Fangjaw Talisman;Horned Talisman;Spinefuse Talisman;Three Rat Talisman;Monkey Twins Talisman;Longtooth Talisman;Rotfeather Talisman;Monkey Paw Talisman;Three Hands Talisman;Greatwolf Talisman;Chieftain Talisman;Gargantuan Talisman;Goliath Talisman;Rhoa Talisman;Blood Viper Talisman;Chimeral Talisman;Squid Talisman;Sand Spitter Talisman;Shield Crab Talisman;Goatman Talisman;Devourer Talisman;Plagued Arachnid Talisman;Watcher Talisman;Savage Crab Talisman;Flame Hellion Talisman;Frost Hellion Talisman;Lynx Talisman;Ape Talisman;Wolf Alpha Talisman;Magma Hound Talisman;Pitbull Talisman;Ursa Talisman;Taurus Talisman;Retch Talisman;Cobra Talisman;Carrion Queen Talisman;Scrabbler Talisman;Black Widow Talisman;Scorpion Talisman;Tiger Talisman;Vulture Talisman;Rhex Talisman;Hybrid Arachnid Talisman;Octopus Talisman;Spider Crab Talisman;Great Maw Talisman;Croaker Talisman;Craicic Talisman;Fenumal Talisman;Saqawine Talisman;Farric Talisman;Ruby Amulet;Jet Amulet|sort base 1 Belt:Rustic Sash;Chain Belt;Leather Belt;Heavy Belt;Cloth Belt;Studded Belt;Micro-Distillery Belt;Mechalarm Belt;Mechanical Belt;Vanguard Belt;Crystal Belt;Stygian Vise;Cord Belt;Golden Obi|sort base 1 Shield:Splintered Tower Shield;Corroded Tower Shield;Rawhide Tower Shield;Cedar Tower Shield;Copper Tower Shield;Reinforced Tower Shield;Painted Tower Shield;Buckskin Tower Shield;Mahogany Tower Shield;Bronze Tower Shield;Girded Tower Shield;Crested Tower Shield;Shagreen Tower Shield;Ebony Tower Shield;Ezomyte Tower Shield;Colossal Tower Shield;Pinnacle Tower Shield;Exothermic Tower Shield;Magmatic Tower Shield;Heat-attuned Tower Shield;Goathide Buckler;Pine Buckler;Painted Buckler;Hammered Buckler;War Buckler;Gilded Buckler;Oak Buckler;Enameled Buckler;Corrugated Buckler;Battle Buckler;Golden Buckler;Ironwood Buckler;Lacquered Buckler;Vaal Buckler;Crusader Buckler;Imperial Buckler;Endothermic Buckler;Polar Buckler;Cold-attuned Buckler;Twig Spirit Shield;Yew Spirit Shield;Bone Spirit Shield;Tarnished Spirit Shield;Jingling Spirit Shield;Brass Spirit Shield;Walnut Spirit Shield;Ivory Spirit Shield;Ancient Spirit Shield;Chiming Spirit Shield;Thorium Spirit Shield;Lacewood Spirit Shield;Fossilised Spirit Shield;Vaal Spirit Shield;Harmonic Spirit Shield;Titanium Spirit Shield;Exhausting Spirit Shield;Subsuming Spirit Shield;Transfer-attuned Spirit Shield;Rotted Round Shield;Fir Round Shield;Studded Round Shield;Scarlet Round Shield;Splendid Round Shield;Maple Round Shield;Spiked Round Shield;Crimson Round Shield;Baroque Round Shield;Teak Round Shield;Spiny Round Shield;Cardinal Round Shield;Elegant Round Shield;Plank Kite Shield;Linden Kite Shield;Reinforced Kite Shield;Layered Kite Shield;Ceremonial Kite Shield;Etched Kite Shield;Steel Kite Shield;Laminated Kite Shield;Angelic Kite Shield;Branded Kite Shield;Champion Kite Shield;Mosaic Kite Shield;Archon Kite Shield;Spiked Bundle;Driftwood Spiked Shield;Alloyed Spiked Shield;Burnished Spiked Shield;Ornate Spiked Shield;Redwood Spiked Shield;Compound Spiked Shield;Polished Spiked Shield;Sovereign Spiked Shield;Alder Spiked Shield;Ezomyte Spiked Shield;Mirrored Spiked Shield;Supreme Spiked Shield;Golden Flame|sort base 1 Helmet:Iron Hat;Cone Helmet;Barbute Helmet;Close Helmet;Gladiator Helmet;Reaver Helmet;Siege Helmet;Samnite Helmet;Ezomyte Burgonet;Royal Burgonet;Eternal Burgonet;General's Helmet;Conqueror's Helmet;Giantslayer Helmet;Leather Cap;Tricorne;Leather Hood;Wolf Pelt;Hunter Hood;Noble Tricorne;Ursine Pelt;Silken Hood;Sinner Tricorne;Lion Pelt;Dire Pelt;Grizzly Pelt;Majestic Pelt;Vine Circlet;Iron Circlet;Torture Cage;Tribal Circlet;Bone Circlet;Lunaris Circlet;Steel Circlet;Necromancer Circlet;Solaris Circlet;Mind Cage;Hubris Circlet;Moonlit Circlet;Sunfire Circlet;Lich's Circlet;Battered Helm;Sallet;Visored Sallet;Gilded Sallet;Secutor Helm;Fencer Helm;Lacquered Helmet;Fluted Bascinet;Pig-Faced Bascinet;Nightmare Bascinet;Knight Helm;Conquest Helmet;Haunted Bascinet;Sorrow Mask;Atonement Mask;Penitent Mask;Rusted Coif;Soldier Helmet;Great Helmet;Crusader Helmet;Aventail Helmet;Zealot Helmet;Great Crown;Magistrate Crown;Prophet Crown;Praetor Crown;Faithful Helmet;Paladin Crown;Divine Crown;Imp Crown;Demon Crown;Archdemon Crown;Scare Mask;Plague Mask;Iron Mask;Festival Mask;Golden Mask;Raven Mask;Callous Mask;Regicide Mask;Harlequin Mask;Vaal Mask;Deicide Mask;Jester Mask;Ancient Mask;Torturer's Mask;Gale Crown;Winter Crown;Blizzard Crown;Bone Helmet;Runic Helm;Runic Crest;Runic Crown;Golden Wreath;Golden Visage|sort base 1 Body Armour:Plate Vest;Chestplate;Copper Plate;War Plate;Full Plate;Arena Plate;Lordly Plate;Bronze Plate;Battle Plate;Sun Plate;Colosseum Plate;Majestic Plate;Golden Plate;Crusader Plate;Astral Plate;Gladiator Plate;Glorious Plate;Titan Plate;Legion Plate;Royal Plate;Shabby Jerkin;Strapped Leather;Buckskin Tunic;Wild Leather;Full Leather;Sun Leather;Thief's Garb;Eelskin Tunic;Frontier Leather;Glorious Leather;Coronal Leather;Cutthroat's Garb;Sharkskin Tunic;Destiny Leather;Exquisite Leather;Zodiac Leather;Assassin's Garb;Supreme Leather;Astral Leather;Syndicate's Garb;Simple Robe;Silken Vest;Scholar's Robe;Silken Garb;Mage's Vestment;Silk Robe;Cabalist Regalia;Sage's Robe;Silken Wrap;Conjurer's Vestment;Spidersilk Robe;Destroyer Regalia;Savant's Robe;Necromancer Silks;Occultist's Vestment;Widowsilk Robe;Vaal Regalia;Arcane Vestment;Nightweave Robe;Twilight Regalia;Scale Vest;Light Brigandine;Scale Doublet;Infantry Brigandine;Full Scale Armour;Soldier's Brigandine;Field Lamellar;Wyrmscale Doublet;Hussar Brigandine;Full Wyrmscale;Commander's Brigandine;Battle Lamellar;Dragonscale Doublet;Desert Brigandine;Full Dragonscale;General's Brigandine;Triumphant Lamellar;Full Wyvernscale;Marshall's Brigandine;Conquest Lamellar;Chainmail Vest;Chainmail Tunic;Ringmail Coat;Chainmail Doublet;Full Ringmail;Full Chainmail;Holy Chainmail;Latticed Ringmail;Crusader Chainmail;Ornate Ringmail;Chain Hauberk;Devout Chainmail;Loricated Ringmail;Conquest Chainmail;Elegant Ringmail;Saint's Hauberk;Saintly Chainmail;Grand Ringmail;Paladin's Hauberk;Sacred Chainmail;Padded Vest;Oiled Vest;Padded Jacket;Oiled Coat;Scarlet Raiment;Waxed Garb;Bone Armour;Quilted Jacket;Sleek Coat;Crimson Raiment;Lacquered Garb;Crypt Armour;Sentinel Jacket;Varnished Coat;Blood Raiment;Sadist Garb;Carnal Armour;Sanguine Raiment;Torturer Garb;Necrotic Armour;Sacrificial Garb;Grasping Mail;Golden Mantle|sort base 1 Boots:Iron Greaves;Steel Greaves;Plated Greaves;Reinforced Greaves;Antique Greaves;Ancient Greaves;Goliath Greaves;Vaal Greaves;Titan Greaves;Precursor Greaves;Leviathan Greaves;Basemetal Treads;Darksteel Treads;Brimstone Treads;Rawhide Boots;Goathide Boots;Deerskin Boots;Nubuck Boots;Eelskin Boots;Sharkskin Boots;Shagreen Boots;Stealth Boots;Slink Boots;Harpyskin Boots;Velour Boots;Cloudwhisper Boots;Windbreak Boots;Stormrider Boots;Wool Shoes;Velvet Slippers;Silk Slippers;Scholar Boots;Satin Slippers;Samite Slippers;Conjurer Boots;Arcanist Slippers;Sorcerer Boots;Sage Slippers;Warlock Boots;Duskwalk Slippers;Nightwind Slippers;Dreamquest Slippers;Leatherscale Boots;Ironscale Boots;Bronzescale Boots;Steelscale Boots;Serpentscale Boots;Wyrmscale Boots;Hydrascale Boots;Dragonscale Boots;Chimerascale Boots;Wyvernscale Boots;Chain Boots;Ringmail Boots;Mesh Boots;Riveted Boots;Zealot Boots;Soldier Boots;Legion Boots;Crusader Boots;Martyr Boots;Paladin Boots;Wrapped Boots;Strapped Boots;Clasped Boots;Shackled Boots;Trapper Boots;Ambush Boots;Carnal Boots;Assassin's Boots;Murder Boots;Infiltrator Boots;Phantom Boots;Avian Slippers;Two-Toned Boots;Fugitive Boots;Runic Greaves;Runic Sollerets;Runic Sabatons;Golden Caligae|sort base 1 Gloves:Iron Gauntlets;Plated Gauntlets;Bronze Gauntlets;Steel Gauntlets;Antique Gauntlets;Ancient Gauntlets;Goliath Gauntlets;Vaal Gauntlets;Titan Gauntlets;Precursor Gauntlets;Leviathan Gauntlets;Preserving Gauntlets;Guarding Gauntlets;Thwarting Gauntlets;Rawhide Gloves;Goathide Gloves;Deerskin Gloves;Nubuck Gloves;Eelskin Gloves;Sharkskin Gloves;Shagreen Gloves;Stealth Gloves;Slink Gloves;Harpyskin Gloves;Velour Gloves;Tinker Gloves;Apprentice Gloves;Trapsetter Gloves;Wool Gloves;Velvet Gloves;Silk Gloves;Embroidered Gloves;Satin Gloves;Samite Gloves;Conjurer Gloves;Arcanist Gloves;Sorcerer Gloves;Sage Gloves;Warlock Gloves;Leyline Gloves;Aetherwind Gloves;Nexus Gloves;Fishscale Gauntlets;Ironscale Gauntlets;Bronzescale Gauntlets;Steelscale Gauntlets;Serpentscale Gauntlets;Wyrmscale Gauntlets;Hydrascale Gauntlets;Dragonscale Gauntlets;Chimerascale Gauntlets;Wyvernscale Gauntlets;Chain Gloves;Ringmail Gloves;Mesh Gloves;Riveted Gloves;Zealot Gloves;Soldier Gloves;Legion Gloves;Crusader Gloves;Martyr Gloves;Paladin Gloves;Wrapped Mitts;Strapped Mitts;Clasped Mitts;Trapper Mitts;Ambush Mitts;Carnal Mitts;Assassin's Mitts;Murder Mitts;Infiltrator Mitts;Phantom Mitts;Spiked Gloves;Gripped Gloves;Fingerless Silk Gloves;Apothecary's Gloves;Runic Gloves;Runic Gages;Runic Gauntlets;Golden Bracers|sort base 1 Life Flask:Small Life Flask;Medium Life Flask;Large Life Flask;Greater Life Flask;Grand Life Flask;Giant Life Flask;Colossal Life Flask;Sacred Life Flask;Hallowed Life Flask;Sanctified Life Flask;Divine Life Flask;Eternal Life Flask|sort base 1 Mana Flask:Small Mana Flask;Medium Mana Flask;Large Mana Flask;Greater Mana Flask;Grand Mana Flask;Giant Mana Flask;Colossal Mana Flask;Sacred Mana Flask;Hallowed Mana Flask;Sanctified Mana Flask;Divine Mana Flask;Eternal Mana Flask|sort base 1 Hybrid Flask:Small Hybrid Flask;Medium Hybrid Flask;Large Hybrid Flask;Colossal Hybrid Flask;Sacred Hybrid Flask;Hallowed Hybrid Flask|sort base 1 Utility Flask:Diamond Flask;Ruby Flask;Sapphire Flask;Topaz Flask;Granite Flask;Quicksilver Flask;Amethyst Flask;Quartz Flask;Jade Flask;Basalt Flask;Aquamarine Flask;Stibnite Flask;Sulphur Flask;Silver Flask;Bismuth Flask;Gold Flask;Corundum Flask;Iron Flask|sort base 1 Quiver:Serrated Arrow Quiver;Two-Point Arrow Quiver;Sharktooth Arrow Quiver;Blunt Arrow Quiver;Fire Arrow Quiver;Broadhead Arrow Quiver;Penetrating Arrow Quiver;Spike-Point Arrow Quiver;Feathered Arrow Quiver;Blazing Arrow Quiver;Vile Arrow Quiver;Heavy Arrow Quiver;Primal Arrow Quiver;Artillery Quiver;Cured Quiver;Rugged Quiver;Conductive Quiver;Heavy Quiver;Light Quiver;Ornate Quiver|sort base 1 Jewel:Crimson Jewel;Viridian Jewel;Cobalt Jewel;Large Cluster Jewel;Medium Cluster Jewel;Small Cluster Jewel;Mycelium Core;Prismatic Jewel;Timeless Jewel|sort base 1 Abyss Jewel:Murderous Eye Jewel;Searching Eye Jewel;Hypnotic Eye Jewel;Ghastly Eye Jewel;Assembled Eye Jewel|sort base 1 Relic:Censer Relic;Processional Relic;Candlestick Relic;Urn Relic;Coffer Relic;Tome Relic;Papyrus Relic|sort base 1 Sanctum Relic:Sanctified Relic|sort base 1 Tincture:Ironwood Tincture;Ashbark Tincture;Fulgurite Tincture;Poisonberry Tincture;Rosethorn Tincture;Oakbranch Tincture;Borealwood Tincture;Blood Sap Tincture;Prismatic Tincture;Sporebloom Tincture|sort base 1 Charm:Ursine Charm;Lupine Charm;Corvine Charm|sort base 2 One Hand Sword:Golden Blade;Shortsword;Broadsword;Sanctuary Sword;Scimitar;Charred Shortsword;Sickle Sword;Slaughter Blade;Treasured Blade;Cutlass;Runic Shortsword;Kopis;Commander Sword;Falchion;Gothic Sword;Dark Blade;Mortuary Sword;Sabre;Molten Shortsword;Messer;Machete;Kalguuran Shortsword;Imperial Sword;Vampiric Sword;Temporal Blade|sort base 2 Fishing Rod:Fishing Rod|sort base 2 Jewel:Ruby;Emerald;Sapphire;Diamond;Time-Lost Ruby;Time-Lost Emerald;Time-Lost Sapphire;Time-Lost Diamond;Timeless Jewel|sort base 2 Dagger:Ethereal Blade;Glass Shank;Crone Knife;Simple Dagger;Skinning Knife;Moon Dagger;Engraved Knife;Obsidian Dagger;Bloodletting Dagger;Mail Breaker;Phantom Kris;Parrying Dagger;Charged Dirk;Cinquedea;Hexed Blade;Honed Dagger;Crescent Dagger;Ornate Knife;Midnight Dirk;Ritual Dagger;Plate Piercer;Spectral Kris;Storm Dagger;Winged Dagger|people base 2 Ezomyte:Shortsword;Broadsword;Sanctuary Sword;Corroded Longsword;Bastard Sword;Vampiric Longsword;Dull Hatchet;Hook Axe;Bearded Axe;Splitting Greataxe;Light Halberd;Executioner Greataxe;Wooden Club;Smithing Hammer;Slim Mace;Felled Greatclub;Oak Greathammer;Forge Maul;Hardwood Spear;Ironhead Spear;Hunting Spear;Crude Claw;Pict Claw;Wolfbone Claw;Glass Shank;Crone Knife;Simple Dagger;Hexed Blade;Honed Dagger;Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Splintered Flail;Chain Flail;Holy Flail;Crude Bow;Shortbow;Warden Bow;Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Basket Trap;Clay Trap;Clamping Trap;Jaw Trap;Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Rusted Cuirass;Fur Plate;Iron Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Chain Mail;Rogue Armour;Pilgrim Vestments;Pelt Mantle;Hermit Garb;Waxed Jacket;Rusted Greathelm;Soldier Greathelm;Shabby Hood;Felt Cap;Twig Circlet;Wicker Tiara;Brimmed Helm;Guarded Helm;Iron Crown;Horned Crown;Hewn Mask;Face Mask;Stocky Mitts;Riveted Mitts;Suede Bracers;Firm Bracers;Torn Gloves;Sombre Gloves;Ringmail Gauntlets;Rope Cuffs;Gauze Wraps;Rough Greaves;Iron Greaves;Rawhide Boots;Laced Boots;Straw Sandals;Wrapped Sandals;Mail Sabatons;Padded Leggings;Frayed Shoes;Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Hardwood Targe;Pelage Targe;Blazon Crest Shield;Sigil Crest Shield;Leather Buckler;Wooden Buckler;Plated Buckler;Twig Focus;Woven Focus;Antler Focus;Orichalcum Spear;Stalking Spear;Spiny Talisman;Ashbark Talisman|people base 2 Maraketh:Scimitar;Charred Shortsword;Sickle Sword;Rippled Longsword;Ritual Sword;Arced Blade;Extended Cleaver;Bandit Hatchet;Crescent Axe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Spiked Club;Warpick;Plated Mace;Studded Greatclub;Cultist Greathammer;Temple Maul;Winged Spear;War Spear;Forked Spear;Forked Claw;Plated Claw;Edged Claw;Skinning Knife;Moon Dagger;Engraved Knife;Crescent Dagger;Ornate Knife;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Iron Flail;Twin Flail;Slender Flail;Recurve Bow;Composite Bow;Dualstring Bow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Urn Trap;Brazier Trap;Bladed Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Familial Talisman;Frenzied Talisman;Primal Talisman;Raider Plate;Maraketh Cuirass;Steel Plate;Shrouded Vest;Rhoahide Coat;Studded Vest;Bone Raiment;Silk Robe;Keth Raiment;Vagabond Armour;Cloaked Mail;Mail Vestments;Shaman Mantle;Marabout Garb;Wayfarer Jacket;Wrapped Greathelm;Spired Greathelm;Lace Hood;Swathed Cap;Beaded Circlet;Chain Tiara;Visored Helm;Cowled Helm;Cultist Crown;Martyr Crown;Hooded Mask;Veiled Mask;Tempered Mitts;Bolstered Mitts;Bound Bracers;Sectioned Bracers;Stitched Gloves;Jewelled Gloves;Layered Gauntlets;Aged Cuffs;Linen Wraps;Bronze Greaves;Trimmed Greaves;Embossed Boots;Studded Boots;Lattice Sandals;Silk Slippers;Braced Sabatons;Secured Leggings;Threaded Shoes;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Studded Targe;Crescent Targe;Emblem Crest Shield;Jingling Crest Shield;Iron Buckler;Ridged Buckler;Spiked Buckler;Engraved Focus;Tonal Focus;Crystal Focus;Howling Talisman;Intricate Crossbow;Conscripted Instrument;Soaring Spear;Pronged Spear;Flying Spear;Fang Talisman;Fungal Talisman;Alpha Talisman|people base 2 Vaal:Slaughter Blade;Treasured Blade;Flourished Longsword;Saw Blade;Carving Hatchet;Sacrificial Axe;Rending Halberd;Jagged Greataxe;Brigand Mace;Construct Hammer;Leaden Greathammer;Crumbling Maul;Barbed Spear;Broad Spear;Arced Claw;Hooked Claw;Obsidian Dagger;Bloodletting Dagger;Midnight Dirk;Ritual Dagger;Slicing Quarterstaff;Barrier Quarterstaff;Stone Flail;Ring Flail;Cultist Bow;Zealot Bow;Bombard Crossbow;Construct Crossbow;Spike Trap;Conduit Trap;Voltaic Trap;Rabid Talisman;Vicious Talisman;Full Plate;Vaal Cuirass;Scout's Vest;Serpentscale Coat;Votive Raiment;Altar Robe;Explorer Armour;Scale Mail;Ironclad Vestments;Sacrificial Mantle;Anchorite Garb;Scalper's Jacket;Elite Greathelm;Warrior Greathelm;Hunter Hood;Viper Cap;Feathered Tiara;Gold Circlet;Shielded Helm;Heavy Crown;Tribal Mask;Moulded Mitts;Spined Bracers;Intricate Gloves;Doubled Gauntlets;Goldcast Cuffs;Spiral Wraps;Stone Greaves;Lizardscale Boots;Feathered Sandals;Stacked Sabatons;Pelt Leggings;Hunting Shoes;Heraldric Tower Shield;Stone Tower Shield;Chiseled Targe;Feathered Targe;Sectarian Crest Shield;Omen Crest Shield;Ringed Buckler;Edged Buckler;Voodoo Focus;Plumed Focus;Fury Talisman;Cruel Talisman;Grand Spear;Spiked Spear;Maji Talisman;Wildwood Talisman|people base 2 Karui:Cutlass;Runic Shortsword;Kopis;Kalguuran Shortsword;Arming Longsword;Chieftain Sword;Claymore;Ancestral Sword;Boarding Hatchet;Fury Cleaver;Reaver Glaive;Ember Greataxe;Morning Star;Jade Club;Pointed Maul;Totemic Greatclub;Crossblade Spear;Seaglass Spear;Mail Breaker;Phantom Kris;Plate Piercer;Spectral Kris;Hefty Quarterstaff;Smooth Quarterstaff;Guarded Flail;Icicle Flail;Artillery Bow;Tribal Bow;Blackfire Crossbow;Piercing Crossbow;Snare Trap;Lead Trap;Hook Trap;Heavy Trap;Voltfang Talisman;Lumbering Talisman;Juggernaut Plate;Chieftain Cuirass;Corsair Vest;Smuggler Coat;Elementalist Robe;Mystic Raiment;Knight Armour;Ancestral Mail;Cleric Vestments;Tideseer Mantle;Scoundrel Jacket;Ascetic Garb;Commander Greathelm;Fierce Greathelm;Corsair Cap;Leatherbound Hood;Vermeil Circlet;Jade Tiara;Closed Helm;Spiritbone Crown;Solid Mask;Detailed Mitts;Fine Bracers;Pauascale Gloves;Plate Gauntlets;Kalguuran Cuffs;Buckled Wraps;Reefsteel Greaves;Flared Boots;Flax Sandals;Covered Sabatons;Weaver Leggings;Steelpoint Shoes;Crucible Tower Shield;Ancestor Tower Shield;Stratified Targe;Carved Targe;Wayward Crest Shield;Seer Crest Shield;Laminate Buckler;Pearl Buckler;Runed Focus;Whorl Focus;Warlord Cuirass;Corsair Coat;Feathered Raiment;Thane Mail;Seastorm Mantle;Austere Garb;Imperial Greathelm;Freebooter Cap;Ancestral Tiara;Gladiatorial Helm;Cryptic Crown;Grinning Mask;Massive Mitts;Polished Bracers;Sirenscale Gloves;Blacksteel Gauntlets;Adherent Cuffs;Tethering Bands;Secured Wraps;Tasalian Greaves;Drakeskin Boots;Sekhema Sandals;Blacksteel Sabatons;Cryptic Leggings;Daggerfoot Shoes;Tawhoan Tower Shield;Golden Targe;Venerable Defender;Blacksteel Crest Shield;Desert Buckler;Tasalian Focus;Akoyan Club;Tawhoan Greatclub;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Obliterator Bow;Chieftain Bow;Infernal Crossbow;Elegant Crossbow;Guardian Spear;Akoyan Spear;Thunder Talisman;Jade Talisman;Runemastered Verisium Cuffs|people base 2 Oriath:Commander Sword;Falchion;Twilight Longsword;Regalia Longsword;Ornate Longsword;Holy Longsword;Battle Axe;Profane Cleaver;Ceremonial Halberd;Monument Greataxe;Lumen Mace;Execratus Hammer;Greatmace;Precise Greathammer;Bladed Spear;Striking Spear;Parrying Dagger;Charged Dirk;Storm Dagger;Anima Quarterstaff;Graceful Quarterstaff;Tearing Flail;Great Flail;Double Limb Bow;Greatbow;Cumbrous Crossbow;Dedalian Crossbow;Medallion Trap;Clockwork Trap;Mechanised Trap;Roaring Talisman;Wingbeat Talisman;Colosseum Plate;Champion Cuirass;Strider Vest;Hardleather Coat;Imperial Robe;Scholar's Raiment;Lamellar Mail;Gladiator Armour;Gilded Vestments;Venerated Mantle;Clandestine Jacket;Monastic Garb;Sentinel Greathelm;Goliath Greathelm;Noble Circlet;Twilight Tiara;Decorated Helm;Lavish Crown;Shaded Mask;Titan Mitts;Hardened Bracers;Embroidered Gloves;Burnished Gauntlets;Righteous Cuffs;Furtive Wraps;Monument Greaves;Leatherplate Boots;Studded Sandals;Flexile Sabatons;Gilt Leggings;Velour Shoes;Phalanx Tower Shield;Defiant Tower Shield;Mosaic Targe;Aureate Targe;Stoic Crest Shield;Empyreal Crest Shield;Ornate Buckler;Array Buckler;Attuned Focus;Radiant Focus;Pious Quarterstaff;Warbow;Temple Spear|sort base 2 Two Hand Sword:Corroded Longsword;Bastard Sword;Vampiric Longsword;Rippled Longsword;Ritual Sword;Arced Blade;Flourished Longsword;Saw Blade;Arming Longsword;Chieftain Sword;Claymore;Twilight Longsword;Montante;Regalia Longsword;Dread Longsword;Greatsword;Khanda;Flamberge;Hungering Longsword;Lithe Blade;Balanced Longsword;Ancestral Sword;Ornate Longsword;Holy Longsword;Tyrant Blade;Covetous Blade;Cursed Blade;Primordial Blade;Keyblade|sort base 2 One Hand Axe:Dull Hatchet;Hook Axe;Bearded Axe;Extended Cleaver;Bandit Hatchet;Crescent Axe;Carving Hatchet;Sacrificial Axe;Boarding Hatchet;Fury Cleaver;Battle Axe;Profane Cleaver;Dread Hatchet|sort base 2 Two Hand Axe:Splitting Greataxe;Light Halberd;Executioner Greataxe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Rending Halberd;Jagged Greataxe;Reaver Glaive;Ember Greataxe;Ceremonial Halberd;Monument Greataxe;Vile Greataxe|sort base 2 One Hand Mace:Wooden Club;Smithing Hammer;Slim Mace;Spiked Club;Warpick;Plated Mace;Brigand Mace;Construct Hammer;Morning Star;Jade Club;Lumen Mace;Execratus Hammer;Torment Club;Kalguuran Forgehammer;Calescent Hammer;Flared Mace;Battle Pick;Marching Mace;Bandit Mace;Structured Hammer;Flanged Mace;Crown Mace;Molten Hammer;Strife Pick;Fortified Hammer;Marauding Mace;Akoyan Club|sort base 2 Two Hand Mace:Felled Greatclub;Oak Greathammer;Forge Maul;Studded Greatclub;Cultist Greathammer;Temple Maul;Leaden Greathammer;Crumbling Maul;Pointed Maul;Totemic Greatclub;Greatmace;Precise Greathammer;Giant Maul;Snakewood Greathammer;Blacksmith Maul;Zealot Greathammer;Solemn Maul;Heavy Greathammer;Disintegrating Maul;Anvil Maul;Sacred Maul;Ironwood Greathammer;Fanatic Greathammer;Ruination Maul;Massive Greathammer;Tawhoan Greatclub;Aberrant Sledge|sort base 2 Spear:Hardwood Spear;Ironhead Spear;Hunting Spear;Winged Spear;War Spear;Forked Spear;Barbed Spear;Broad Spear;Crossblade Spear;Seaglass Spear;Bladed Spear;Striking Spear;Helix Spear;Steelhead Spear;Coursing Spear;Swift Spear;Branched Spear;Jagged Spear;Massive Spear;Orichalcum Spear;Soaring Spear;Pronged Spear;Stalking Spear;Flying Spear;Grand Spear;Spiked Spear;Guardian Spear;Akoyan Spear;Temple Spear|sort base 2 Claw:Crude Claw;Pict Claw;Wolfbone Claw;Forked Claw;Plated Claw;Edged Claw;Arced Claw;Hooked Claw;Razorglass Claw;Sharktooth Claw;Armoured Claw;Piercing Claw;Talon Claw|sort base 2 Quarterstaff:Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Slicing Quarterstaff;Barrier Quarterstaff;Hefty Quarterstaff;Smooth Quarterstaff;Anima Quarterstaff;Graceful Quarterstaff;Aeonic Quarterstaff;Reaching Quarterstaff;Barbarous Quarterstaff;Arcing Quarterstaff;Waxing Quarterstaff;Bladed Quarterstaff;Guardian Quarterstaff;Sinister Quarterstaff;Lunar Quarterstaff;Striking Quarterstaff;Bolting Quarterstaff;Aegis Quarterstaff;Razor Quarterstaff;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Pious Quarterstaff;Warding Quarterstaff|sort base 2 Flail:Splintered Flail;Chain Flail;Holy Flail;Iron Flail;Twin Flail;Slender Flail;Stone Flail;Ring Flail;Guarded Flail;Icicle Flail;Tearing Flail;Great Flail;Abyssal Flail|sort base 2 Wand:Withered Wand;Bone Wand;Attuned Wand;Siphoning Wand;Volatile Wand;Galvanic Wand;Acrid Wand;Offering Wand;Frigid Wand;Searing Wand;Torture Wand;Critical Wand;Primordial Wand;Dueling Wand;Twisted Wand;Runic Fork|sort base 2 Staff:Ashen Staff;Gelid Staff;Voltaic Staff;Druidic Staff;Pyrophyte Staff;Chiming Staff;Rending Staff;Reaping Staff;Icicle Staff;Roaring Staff;Paralysing Staff;Sanctified Staff;Dark Staff;Ravenous Staff;Permafrost Staff;Reflecting Staff;Perching Staff;Rotwood Oar|sort base 2 Bow:Crude Bow;Shortbow;Warden Bow;Recurve Bow;Composite Bow;Dualstring Bow;Cultist Bow;Zealot Bow;Artillery Bow;Tribal Bow;Double Limb Bow;Greatbow;Heavy Bow;Snakewood Shortbow;Protector Bow;Rider Bow;Twin Bow;Adherent Bow;Militant Bow;Ironwood Shortbow;Cavalry Bow;Guardian Bow;Gemini Bow;Fanatic Bow;Warmonger Bow;Obliterator Bow;Chieftain Bow;Warbow;Heartwood Shortbow|sort base 2 Crossbow:Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Bombard Crossbow;Construct Crossbow;Blackfire Crossbow;Piercing Crossbow;Cumbrous Crossbow;Dedalian Crossbow;Esoteric Crossbow;Taut Crossbow;Robust Crossbow;Painted Crossbow;Twin Crossbow;Cannonade Crossbow;Bleak Crossbow;Stout Crossbow;Engraved Crossbow;Flexed Crossbow;Gemini Crossbow;Intricate Crossbow;Siege Crossbow;Desolate Crossbow;Infernal Crossbow;Elegant Crossbow;Extravagant Crossbow;Trarthan Cannon;Conscripted Instrument|sort base 2 Sceptre:Rattling Sceptre;Stoic Sceptre;Lupine Sceptre;Omen Sceptre;Ochre Sceptre;Shrine Sceptre;Devouring Sceptre;Clasped Sceptre;Devotional Sceptre;Wrath Sceptre;Aromatic Sceptre;Chronal Sceptre;Hallowed Sceptre|sort base 2 Trap:Basket Trap;Clay Trap;Clamping Trap;Urn Trap;Brazier Trap;Bladed Trap;Spike Trap;Conduit Trap;Snare Trap;Lead Trap;Medallion Trap;Clockwork Trap;Refined Trap;Jaw Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Voltaic Trap;Hook Trap;Heavy Trap;Mechanised Trap;Masterwork Trap|sort base 2 Talisman:Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Familial Talisman;Frenzied Talisman;Primal Talisman;Rabid Talisman;Vicious Talisman;Voltfang Talisman;Lumbering Talisman;Roaring Talisman;Wingbeat Talisman;Condemned Talisman;Howling Talisman;Fury Talisman;Cruel Talisman;Spiny Talisman;Ashbark Talisman;Fang Talisman;Fungal Talisman;Alpha Talisman;Maji Talisman;Wildwood Talisman;Thunder Talisman;Jade Talisman|sort base 2 Body Armour:Rusted Cuirass;Fur Plate;Iron Cuirass;Raider Plate;Maraketh Cuirass;Steel Plate;Full Plate;Vaal Cuirass;Juggernaut Plate;Chieftain Cuirass;Colosseum Plate;Champion Cuirass;Glorious Plate;Conqueror Plate;Abyssal Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Shrouded Vest;Rhoahide Coat;Studded Vest;Scout's Vest;Serpentscale Coat;Corsair Vest;Smuggler Coat;Strider Vest;Hardleather Coat;Exquisite Vest;Belted Coat;Adorned Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Bone Raiment;Silk Robe;Keth Raiment;Votive Raiment;Altar Robe;Elementalist Robe;Mystic Raiment;Imperial Robe;Scholar's Raiment;Havoc Raiment;Arcane Raiment;Enlightened Robe;Chain Mail;Rogue Armour;Vagabond Armour;Cloaked Mail;Explorer Armour;Scale Mail;Knight Armour;Ancestral Mail;Lamellar Mail;Gladiator Armour;Heroic Armour;Tournament Mail;Overclad Armour;Pilgrim Vestments;Pelt Mantle;Mail Vestments;Shaman Mantle;Ironclad Vestments;Sacrificial Mantle;Cleric Vestments;Tideseer Mantle;Gilded Vestments;Venerated Mantle;Revered Vestments;Corvus Mantle;Zenith Vestments;Ornate Ringmail;Ancient Mail;Hermit Garb;Waxed Jacket;Marabout Garb;Wayfarer Jacket;Anchorite Garb;Scalper's Jacket;Scoundrel Jacket;Ascetic Garb;Clandestine Jacket;Monastic Garb;Reckoner Jacket;Umbral Garb;Assassin Garb;Garment;Grand Regalia;Sacrificial Regalia;Grasping Mail;Runefather's Grasping Mail;Golden Plate;Barbarian Plate;Rugged Cuirass;Sandsworn Cuirass;Elegant Plate;Heavy Plate;Stone Cuirass;Patchwork Vest;Hunting Coat;Riding Coat;Layered Vest;Runner Vest;Lizardscale Coat;Avian Robe;Cursespeaker's Robe;Luxurious Robe;River Raiment;Adherent's Raiment;Ceremonial Robe;Ring Mail;Scoundrel Armour;Wanderer Armour;Mantled Mail;Trailblazer Armour;Golden Mail;Templar Vestments;Bearskin Mantle;Chain Vestments;Occultist Mantle;Plated Vestments;Heartcarver Mantle;Oiled Jacket;Evangelist Garb;Itinerant Jacket;Hatungo Garb;Hawker's Jacket;Soldier Cuirass;Ornate Plate;Utzaal Cuirass;Warlord Cuirass;Swiftstalker Coat;Slipstrike Vest;Wyrmscale Coat;Corsair Coat;Vile Robe;Flowing Raiment;Sacramental Robe;Feathered Raiment;Dastard Armour;Shrouded Mail;Death Mail;Thane Mail;Maji Platemail;Wolfskin Mantle;Conjurer Mantle;Death Mantle;Seastorm Mantle;Sleek Jacket;Rambler Jacket;Falconer's Jacket;Austere Garb;Primal Markings;Runemastered Torment Jacket;Golden Mantle|sort base 2 Helmet:Rusted Greathelm;Soldier Greathelm;Wrapped Greathelm;Spired Greathelm;Elite Greathelm;Warrior Greathelm;Commander Greathelm;Fierce Greathelm;Sentinel Greathelm;Goliath Greathelm;Guardian Greathelm;Shabby Hood;Felt Cap;Lace Hood;Swathed Cap;Hunter Hood;Viper Cap;Corsair Cap;Leatherbound Hood;Velvet Cap;Covert Hood;Plumed Cap;Twig Circlet;Wicker Tiara;Beaded Circlet;Chain Tiara;Feathered Tiara;Gold Circlet;Vermeil Circlet;Jade Tiara;Noble Circlet;Twilight Tiara;Magus Tiara;Brimmed Helm;Guarded Helm;Visored Helm;Cowled Helm;Shielded Helm;Closed Helm;Decorated Helm;Gallant Helm;Ancient Visor;Iron Crown;Horned Crown;Cultist Crown;Martyr Crown;Heavy Crown;Spiritbone Crown;Lavish Crown;Archon Crown;Tenebrous Crown;Hewn Mask;Face Mask;Hooded Mask;Veiled Mask;Tribal Mask;Solid Mask;Shaded Mask;Death Mask;Grand Visage;Golden Visage;Corroded Greathelm;Mercenary Greathelm;Homeguard Greathelm;Elegant Greathelm;Noble Greathelm;Rotted Hood;Wool Cap;Narrow Hood;Wrapped Cap;Deerstalker Hood;Druidic Circlet;Avian Tiara;Desert Circlet;Sandsworn Tiara;Jungle Tiara;Domed Helm;Engraved Helm;Soldier Helm;Cabalist Helm;Cassis Helm;Mailed Crown;Forest Crown;Zealot Crown;Hallowed Crown;Inquisitor Crown;Oak Mask;Bandit Mask;Skulking Mask;Pariah Mask;Avian Mask;Warmonger Greathelm;Masked Greathelm;Paragon Greathelm;Imperial Greathelm;Woven Cap;Desert Cap;Trapper Hood;Freebooter Cap;Skycrown Tiara;Sorcerous Tiara;Kamasan Tiara;Ancestral Tiara;Warded Helm;Cryptic Helm;Champion Helm;Gladiatorial Helm;Druidic Crown;Saintly Crown;Divine Crown;Cryptic Crown;Brigand Mask;Faridun Mask;Soaring Mask;Grinning Mask;Golden Wreath|sort base 2 Gloves:Stocky Mitts;Riveted Mitts;Tempered Mitts;Bolstered Mitts;Moulded Mitts;Detailed Mitts;Titan Mitts;Destroyer Mitts;Suede Bracers;Firm Bracers;Bound Bracers;Sectioned Bracers;Spined Bracers;Fine Bracers;Hardened Bracers;Engraved Bracers;Torn Gloves;Sombre Gloves;Stitched Gloves;Jewelled Gloves;Intricate Gloves;Pauascale Gloves;Embroidered Gloves;Adorned Gloves;Ringmail Gauntlets;Layered Gauntlets;Doubled Gauntlets;Plate Gauntlets;Burnished Gauntlets;Ornate Gauntlets;Ancient Gauntlets;Rope Cuffs;Aged Cuffs;Goldcast Cuffs;Kalguuran Cuffs;Righteous Cuffs;Signet Cuffs;Gauze Wraps;Linen Wraps;Spiral Wraps;Buckled Wraps;Furtive Wraps;Utility Wraps;Grand Manchettes;Golden Bracers;Plated Mitts;Elegant Mitts;Ancient Mitts;Feathered Mitts;Hunting Bracers;Swift Bracers;Refined Bracers;Spiked Bracers;Ominous Gloves;Embellished Gloves;Baroque Gloves;Gold Gloves;Ironmail Gauntlets;Captain Gauntlets;Zealot Gauntlets;Braided Cuffs;Heirloom Cuffs;Ornate Cuffs;Bandage Wraps;Cambric Wraps;Adorned Wraps;Knightly Mitts;Ornate Mitts;Vaal Mitts;Massive Mitts;Stalking Bracers;Grand Bracers;Barbed Bracers;Polished Bracers;Grim Gloves;Opulent Gloves;Vaal Gloves;Sirenscale Gloves;Steelmail Gauntlets;Commander Gauntlets;Cultist Gauntlets;Blacksteel Gauntlets;Bound Cuffs;Ancient Cuffs;Gleaming Cuffs;Adherent Cuffs;Tethering Bands;War Wraps;Elegant Wraps;Vaal Wraps;Secured Wraps;Fists of Stone;Runemastered Verisium Cuffs|sort base 2 Boots:Rough Greaves;Iron Greaves;Bronze Greaves;Trimmed Greaves;Stone Greaves;Reefsteel Greaves;Monument Greaves;Totemic Greaves;Rawhide Boots;Laced Boots;Embossed Boots;Studded Boots;Lizardscale Boots;Flared Boots;Leatherplate Boots;Embroidered Boots;Featherweight Boots;Straw Sandals;Wrapped Sandals;Lattice Sandals;Silk Slippers;Feathered Sandals;Flax Sandals;Studded Sandals;Elaborate Sandals;Mail Sabatons;Braced Sabatons;Stacked Sabatons;Covered Sabatons;Flexile Sabatons;Bold Sabatons;Padded Leggings;Secured Leggings;Pelt Leggings;Weaver Leggings;Gilt Leggings;Pious Leggings;Ancient Leggings;Frayed Shoes;Threaded Shoes;Hunting Shoes;Steelpoint Shoes;Velour Shoes;Bladed Shoes;Grand Cuisses;Golden Greaves;Plated Greaves;Lionheart Greaves;Elegant Greaves;Carved Greaves;Bound Boots;Sleek Boots;Serpentscale Boots;Laced Sandals;Bangled Sandals;Elegant Slippers;Dunerunner Sandals;Soldiering Sabatons;Goldwork Sabatons;Bastion Sabatons;Adherent Leggings;Bound Leggings;Shamanistic Leggings;Wayfarer Shoes;Silverbuckled Shoes;Treerunner Shoes;Bulwark Greaves;Ornate Greaves;Vaal Greaves;Tasalian Greaves;Cinched Boots;Cavalry Boots;Dragonscale Boots;Drakeskin Boots;Bound Sandals;Luxurious Slippers;Sandsworn Sandals;Sekhema Sandals;Veteran Sabatons;Noble Sabatons;Fortress Sabatons;Blacksteel Sabatons;Faithful Leggings;Apostle Leggings;Warlock Leggings;Cryptic Leggings;Wanderer Shoes;Charmed Shoes;Quickslip Shoes;Daggerfoot Shoes;Golden Caligae|sort base 2 Shield:Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Heraldric Tower Shield;Stone Tower Shield;Crucible Tower Shield;Ancestor Tower Shield;Phalanx Tower Shield;Defiant Tower Shield;Blacksteel Tower Shield;Golden Shield;Aged Tower Shield;Metalworked Tower Shield;Cultist Tower Shield;Bulwark Tower Shield;Noble Tower Shield;Goldworked Tower Shield;Royal Tower Shield;Fortress Tower Shield;Vaal Tower Shield;Tawhoan Tower Shield;Glacial Fortress;Golden Flame|sort base 2 Targe:Hardwood Targe;Pelage Targe;Studded Targe;Crescent Targe;Chiseled Targe;Feathered Targe;Stratified Targe;Carved Targe;Mosaic Targe;Aureate Targe;Grand Targe;Ironwood Targe;Fur-lined Targe;Mercenary Targe;Polished Targe;Stone Targe;Avian Targe;Mammoth Targe;Baroque Targe;Soaring Targe;Golden Targe;Venerable Defender|sort base 2 Crest Shield:Blazon Crest Shield;Sigil Crest Shield;Emblem Crest Shield;Jingling Crest Shield;Sectarian Crest Shield;Omen Crest Shield;Wayward Crest Shield;Seer Crest Shield;Stoic Crest Shield;Empyreal Crest Shield;Deified Crest Shield;Painted Crest Shield;Engraved Crest Shield;Descry Crest Shield;Dekharan Crest Shield;Quartered Crest Shield;Glowering Crest Shield;Intricate Crest Shield;Sekheman Crest Shield;Vaal Crest Shield;Blacksteel Crest Shield|sort base 2 Buckler:Leather Buckler;Wooden Buckler;Plated Buckler;Iron Buckler;Ridged Buckler;Spiked Buckler;Ringed Buckler;Edged Buckler;Laminate Buckler;Pearl Buckler;Ornate Buckler;Array Buckler;Aegis Buckler;Oak Buckler;Painted Buckler;Coiled Buckler;Spikeward Buckler;Jingling Buckler;Bladeguard Buckler;Gutspike Buckler;Ancient Buckler;Desert Buckler|sort base 2 Focus:Twig Focus;Woven Focus;Antler Focus;Engraved Focus;Tonal Focus;Crystal Focus;Voodoo Focus;Plumed Focus;Runed Focus;Whorl Focus;Attuned Focus;Radiant Focus;Oracular Focus;Wreath Focus;Staghorn Focus;Jingling Focus;Arrayed Focus;Cultist Focus;Hallowed Focus;Druidic Focus;Leyline Focus;Sacred Focus;Tasalian Focus;Runeforged Elegant Focus;Runeforged Magus Focus|sort base 2 Quiver:Broadhead Quiver;Fire Quiver;Sacral Quiver;Two-Point Quiver;Blunt Quiver;Toxic Quiver;Serrated Quiver;Primed Quiver;Penetrating Quiver;Volant Quiver;Visceral Quiver|sort base 2 Amulet:Crimson Amulet;Azure Amulet;Amber Amulet;Jade Amulet;Lapis Amulet;Lunar Amulet;Bloodstone Amulet;Stellar Amulet;Solar Amulet;Gold Amulet;Pearlescent Amulet;Veridical Chain;Scarlet Pendant;Lament Amulet;Portent Amulet;Absent Amulet;Corona Amulet;Dusk Amulet;Gloam Amulet;Penumbra Amulet;Tenebrous Amulet;Twisted Amulet;Distorted Amulet|sort base 2 Ring:Iron Ring;Lazuli Ring;Ruby Ring;Sapphire Ring;Topaz Ring;Amethyst Ring;Emerald Ring;Pearl Ring;Prismatic Ring;Gold Ring;Unset Ring;Abyssal Signet;Two-Stone Ring;Biostatic Ring;Vitalic Ring;Mnemonic Ring;Kinetic Ring;Oneiric Ring;Grasping Ring;Ring;Dusk Ring;Gloam Ring;Penumbra Ring;Tenebrous Ring;Breach Ring;Refined Breach Ring;Golden Hoop|sort base 2 Belt:Rawhide Belt;Linen Belt;Wide Belt;Long Belt;Plate Belt;Ornate Belt;Mail Belt;Double Belt;Heavy Belt;Utility Belt;Fine Belt;Loaded Belt;Stalking Belt;Invoking Belt;Sinew Belt;Forking Belt;Golden Obi|sort base 2 Life Flask:Lesser Life Flask;Medium Life Flask;Greater Life Flask;Grand Life Flask;Giant Life Flask;Colossal Life Flask;Gargantuan Life Flask;Transcendent Life Flask;Ultimate Life Flask|sort base 2 Mana Flask:Lesser Mana Flask;Medium Mana Flask;Greater Mana Flask;Grand Mana Flask;Giant Mana Flask;Colossal Mana Flask;Gargantuan Mana Flask;Transcendent Mana Flask;Ultimate Mana Flask;Anemic Flask|sort base 2 Charm:Thawing Charm;Staunching Charm;Antidote Charm;Dousing Charm;Grounding Charm;Stone Charm;Silver Charm;Ruby Charm;Sapphire Charm;Topaz Charm;Amethyst Charm;Golden Charm;Cleansing Charm|sort base 2 Vaal Limb:Guarding Arm;Combat Arm;Caster Arm;Decrepifying Arm;Deflective Arm;Commanding Arm;Evasive Leg;Sprinters Leg;Sturdy Leg;Surefooted Leg;Calm Leg;Restorative Leg|sort base 2 Assassin Coin:Prospero's Coin|people monster 1 Templar:Temple Scholar;Temple Justicar;Twisted Justicar;Depraved Justicar;Bloodsoaked Executioner;Truth Extractor;Confession Extractor;Defiled Extractor;Corrupted Extractor;Blackguard Stalker;Prayer Guard;Resolute Guard;Solar Elemental;Solar Guard;Kiln Mother;Oriath Enforcer;Enthralled Enforcer;Depraved Enforcer;Orphaned Ward;Orphaned Guardian;Slave Catcher;Deranged Slaver;Depraved Slaver;Indoctrinated Slave;Deformed Slave;Slave Driver;Crazed Driver;Temple Adjudicator;Temple Ward;Temple Guard;Temple Guardian;Baranite Sister;Baranite Preacher;Baranite Templar;Baranite Inquisitor;Baranite Cleric;Syndicate Operative;Flame Mother;Flame Creator;Blessed Sister;Syndicate Assassin;Syndicate Agent;Syndicate Silencer;Syndicate Muscle;Syndicate Beheader;Syndicate Enforcer;Apostle of Holy Fire;Ascended Sentinel of Absolution;Effigy of Vulcanism;Effigy of the Slavemaster;Sentinel of Absolution|people monster 1 Bandits:Oak's Sniper;Alira's Deadeye;Oak's Devoted;Kraityn's Sentry;Imperial Vanguard;Callow Sniper;Kraityn's Scout;Shadow Archer;Alira's Blood Hand;Kraityn's Stalwart;Guard Stalwart;Oak's Fist;Oak's Guardian;Treacherous Deserter;Guard Archer;Kraityn's High Guard;Alira's Souleye;Doedre's Fanatic;Alira's Martyr;Alira's Blood Guard;Callow Thug;Shadow Stalker;Heartless Deserter;Kraityn's Thrall;Highwayman;Kraityn's Aspirant;Oak's Brute;Ryslatha's Devoted;Ryslatha's Brute;Devoted Bandit;Enterprising Bandit;Wolfpack Ranger;Wolfpack Guard;Stag Acolyte;Ralakesh's Horn;Bear Acolyte;Ralakesh's Claw;Boar Acolyte;Ralakesh's Tusk;Rotting Stalwart;Hired Ruffian;Hired Thug;Imperial Legionaire;Imperial Archer;Fairgraves' Corsair;Savvy Mariner;Deadly Buccaneer;Lost Corsair;Lost Mariner;Lost Buccaneer;Fairgraves' Purser;Corrupted Deadeye;Corrupted Thug;Dockhand Wraith;Effigy of the Wilderness;Lord of the Bow|people monster 1 Cultists:Wailing Widow;Shrieking Witch;Forged Herald;Handmaiden;Primal Feasting Horror;Primal Blisterlord;Warped Regurgitator;Risen Vaal Fanatic;Risen Vaal Advocate;Vaal Zealot;Vaal Fanatic;Vaal Advocate;Chaos Fanatic;Risen Vaal Zealot;Kitava Zealot;Maddened Fanatic;Feast Attendant;Kitava's Herald;Desecrated Thrall;Orphaned Zealot;Orphaned Adjudicator;Heretical Adjudicator;Heretical Ward;Heretical Guardian;Sanguine Sister;Caustic Demon;Bloated Monstrosity|people monster 1 Gladiators:Fighting Bull;Avalanche Rider;Grazing Taurus;Rooster Fiend;Rooster Demon;Talon Archer;Talon Demon;Feral Fowl;War Fowl;Guard Fowl;Loyal Militant;Bone Chewer;Shackled Hellion;Mad Gladiator;Pitbull Demon;Vicious Hound;Pit Butcher;Imperfect Forest Warrior;Forest Warrior;Perfect Forest Warrior;Argus;Gehennix;Ossified Gargoyle|people monster 1 Karui:Kaom's Chosen;Tukohama's Vanguard;Bloodbound Warrior;Frenzymonger;Honoured Sage;Hinekora's Horn;Death's Guide;Sunset Sage;Warcaller;Riptide;Trawler;Moon Dancer;Tidecaller;Firebreather;Storm Guard;Tawhoa Shaman;Autumnal Archer;Jadecrafter;Fieldmaster;Blackbark Demolisher;Spearfisher;Mystic Prophet;Storm Conduit;Goliath of Night;Jade Shaman;Jade Spirit;Spear Dancer;Hyrri's Sister;Hyrri's Ambusher;Chosen Loyal;Lavianga's Acolyte;Tukohama's Scout;Tukohama's Warrior;Forgotten Warrior;Imperfect Druidic Alchemist;Druidic Alchemist;Perfect Druidic Alchemist;Honoured Warrior;Inua Totem;Rakango;Vakali Totem|people boss 1 Karui:Riptide;Forgotten Warrior;Forest of Flames;Torchoak Grove;Triskeriaki|people beast 1 Gladiators:Vicious Hound;Farric Pit Hound;Farric Taurus|people boss 2 Karui:Harano, the Meat Carver|people monster 2 Cultists:Cultist Archer;Cultist Daggerdancer;Cultist Witch;Lost Men Necromancer;Lost Men Zealot;Lost Men Subjugator;Lost Men Brute;Blood Priest;Blood Priestess;Cultist Warrior;Cultist Brute;Blood Zealot;Chaotic Zealot;Gelid Zealot;Fiery Zealot;Powered Zealot;Bannerbearing Zealot;Surgical Experimentalist;Vaal Formshifter;Bloodrite Guard;Bloodrite Priest;Chaos Zealot;Righteous Axewielder;Faithful Warrior;Twilight Order Oathsworn;Twilight Order Priest;Bloodbound Archer;Bloodbound Axewielder;Bloodbound Officer;Bloodbound Priest;Bloodbound Soldier;Derelict of Kitava;Execratus Poisoner;Execratus Poleaxe;Execratus Twilight Thug;Gemling Mage;Malcontent of Kitava;Sanguar Acolyte;Sanguar Chimera;Scion of Kitava;Twilight Dogmatist;Twilight Order Attendant;Twilight Order Crusader;Twilight Order Scholar;Twilight Overseer;Twisted Brute;Twisted Faithful;Twisted Sanguimancer;Wyvern Bat|people monster 2 Vaal:Pale-stitched Stalker;Adorned Miscreation;Stone Sentinel;Gold-Melted Sentinel;Rusted Reconstructor;Reconstructor;Shockblade Construct;Rusted Dyna Golem;Crawler Sentinel;Undead Vaal Bladedancer;Undead Vaal Guard;Warrior Transcendent;Bladelash Transcendent;Constructed Monkey;Constructed Monkey Head;Archer Transcendent;Skitter Mine|people boss 2 Cultists:Priest of the Sun;Heldra of the Black Pyre;Missionary Lorandis|people monster 2 Karui:Ancestral Channeler;Firebreather;Blackbark Demolisher;Spearfisher;Riptide;Tasalio Trawler;Blood-fevered Brew-breather;Blood-fevered Hookman;Blood-fevered Spearman;Blood-fevered Axeman;Blood-fevered Warrior;Blood-fevered Maceman;Blood-fevered Wisewoman;Blood-fevered Plaguespreader;Righteous Axewielder;Faithful Warrior;Faithful Archer;Tawhoa's Boar;Tawhoa's Tuatara;Tawhoa Mystic;Ancestral Jadecaster;Ancestral Mask;Ancestral Warhorn;Blood-fevered Arsonist;Carved Hook Dancer;Fossilised Juggernaut;Honoured Warmaster;Jade Spearwoman;Jade Warrior;Ngamahu Ravager;Preserved Warmaster;Unbound Ancestor|people boss 1 Templar:Apostle of Holy Fire;Justicar Casticus;The Risen Matriarch;The Rotten Matriarch|people boss 1 Bandits:Aulen Greychain;Borboss the Bruiser;Enticer of Rot;Sumter the Twisted;The Animal Pack|people boss 1 Gladiators:Avatar of Thunder;Barkhul;Bringer of Blood;Eyepecker;Mevia;Shredder of Gladiators;Steelchaw|people boss 1 Cultists:Plaguewing;The Unending Feast|people monster 2 Gladiators:Bleating Butcher;Bleating Crusher;Bleating Gladiator;Bleating Smasher;Chained Chimera;Faceless Gladiator;Flamehorn Gladiator;Pit Hound;Rageful Minotaur|people monster 2 Templar:Execratus Poleaxe;Execratus Twilight Thug;Gemling Alchemist;Gemling Lieutenant;Gemling Militant;Gemling Pikeman;Gemling Shieldbearer;Gemling Sniper;Twilight Dogmatist;Twilight Order Arbalest;Twilight Order Crusader|sort boss 1 Story Boss:Hillock;Rhys of Abram;Fire Fury;Raihara, Tukohama's Loyal;Hailrake;Riptide;Oozeback Bloom;The Dishonoured Queen;Forgotten Warrior;Kadavrus the Defiler;The Dweller of the Deep;Brood Princess;Kuduku, the False God;The Faun;Ironpoint the Forsaken;Chatters;Murderer's Row;Sawbones;Brutus, Lord Incarcerator;Ungulath;Abberath, the Cloven One;Captain Fairgraves;Stranglecharm;Amarissa, Daughter of Merveil;Ambrosia, Daughter of Merveil;Merveil, the Siren;Brinecrack;Calaf, Headstaver;Hollowskull, the Willing Host;Gneiss;The Great White Beast;The Great White Bones;The Bone Sculptor;Bravalo;The Animal Pack;Targoth, Undying Goliath;Archbishop Geofri the Abashed;Black Death;The Noxious Matriarch;Fidelitas, the Mourning;Plague Retch;Kraityn, Scarbearer;Stoneshamble;Targa, Beast Poacher;Seleslatha;Tunnelworm;Alira Darktongue;Captain Arteri;Defiled Proclamation;The Weaver;Icali, Vaal Overseer;Oak, Skullbreaker;Ryslatha, the Puppet Mistress;Gruthkul, Mother of Despair;The Dreadstone;Q'uru;Vaal Oversoul;The Forgotten Daughter;Bundle of Woe;Guard Captain;Perpetus;Hatebeat;Piety;Marceus the Defaced;The Black Phantom;Captain Aurelianus;The Infernal Seal;The Voltaic Seal;The Sword of Solaris;The Goddess of Purity;Dawn, Harbinger of Solaris;The Shipyard Terror;Lecius, the Woebegone;General Gravicius;Fleshrend, Grand Inquisitor;Kole;The Blade of Lunaris;Spinecrack;Dusk, Harbinger of Lunaris;Thistlesage;The Conqueror Wurm;Tyrannursus Maximus;Trinian, Intellectus Prime;Caliga, Imperatrix;Paradisae Venenum;Dominus, High Templar;Draconarius Wilhelm Flamebrand;Imperator Stantinus Bitterblade;Compulsor Octavia Sparkfist;The Hundred Foot Shadow;Voll, Emperor of Purity;Nightwane;Pikerivet;Hammerstorm;Voidscream;The Burning Man;Torchoak Grove;Triskeriaki;King Kaom;Barkhul;Eyepecker;Steelchaw;Daresso, King of Swords;Rudiarius Felix;Mevion;Dimachaeri Cassius;The Bone Queen;Piety, the Abomination;Malachai, The Nightmare;Doedre Darktongue;Maligaro, The Inquisitor;Shavronne of Umbra;The White Death;Overseer Krow;Justicar Casticus;Vilenta;The Matriarch;Utula, Stone and Steel;The Risen Matriarch;Apostle of Holy Fire;Cato, Scholar of Light;Claudius, Corrupted Templar;High Templar Avarius;Osseous Abomination;Aspect of Undeath;Tacitus, Fallen Archivist;Signeus, Grim Visage;Kitava, the Insatiable;Plaguewing;Tukohama, Karui God of War;Fleetfreak;Shavronne the Returned;Reassembled Brutus;Valeria, Warrior Effigy;Tsoagoth, The Brine King;The Wailing Lament;Maligaro, the Artist;Black Death, Pain Unending;Fidelitas, Loyalty Undying;Greust, Lord of the Forest;Quetzal, Champion of Yore;Spiralling Doom;Blightblade;Arakaali, Spinner of Shadows;The Broodmother;Lingering Aberration;Doedre the Vile;Ondar, the Betrayer;Yugul, Reflection of Terror;Hector Titucius, Eternal Servant;Nightbringer Lucius;Tolman;Gemling Legionnaire;Gemling Captain;Effigy of Fear;Regulus, Sun's Herald;Lunaris, Eternal Moon;Solaris, Eternal Sun;Barnabas, Marooned Buccaneer;Fleshbane, Ichor of Death;Winter's Fang;Lamina, the Sand-scoured;Shakari, Queen of the Sands;Boulderback;The Basilisk;Muruk the Awakened;Garukhan, Queen of the Winds;General Adus;Droolmaw;The Depraved Trinity;Doedre, Darksoul;Maligaro, The Broken;Shavronne, Unbound;The Rotten Matriarch;Avarius, Reassembled;The Unending Feast|sort boss 1 Map Boss:Atziri, Queen of the Vaal;Ahuatotli, the Blind;Kurgal, the Blackblooded;Aul, the Crystal King;Venarius;Izaro;Vessel of the Vaal;Q'ura;Y'ara'az;A'alai;Uul-Netol, Unburdened Flesh;Chayula, Who Dreamt;Xoph, Dark Embers;Tul, Creeping Avalanche;Esh, Forked Thought;The Grey Plague;Glace;Thunderskull;Steelpoint the Avenger;Champion of Frost;Penitentiary Incarcerator;Calderus;Arwyn, the Houndmaster;Preethi, Eye-Pecker;Drought Maddened Rhoa;The Eroding One;Tore, Towering Ancient;Yorishi, Aurora-Sage;Jeinei Yuushu;Otesha, the Giantslayer;Executioner Bloodwing;Aulen Greychain;Shrieker Eihal;Breaker Toruul;Mirage of Bones;Titan of the Grove;Unravelling Horror;Witch of the Cauldron;Shavronne the Sickening;Herald of Ashes;Herald of Thunder;Carius, the Unnatural;Pileah, Corpse Burner;Pileah, Burning Corpse;Litanius, the Black Prayer;Bolt Brownfur, Earth Churner;Thena Moga, the Crimson Storm;Ion Darkshroud, the Hungering Blade;Master of the Blade;Massier;Tormented Temptress;Hephaeus, The Hammer;Void Anomaly;Rek'tar, the Breaker;Forest of Flames;Uruk Baleh;El'Abin, Bloodeater;Leli Goya, Daughter of Ash;Bin'aia, Crimson Rain;Gnar, Eater of Carrion;Stonebeak, Battle Fowl;The Forgotten Soldier;The Gorgon;Barthol, the Pure;Barthol, the Corruptor;Shadow of the Vaal;The Apex Assembly;The Winged Death;Arachnoxia;Legius Garhall;Sanctum Enforcer;Sanctum Guardian;Thraxia;Beast of the Pits;Tolman, the Exhumer;Drek, Apex Hunter;Queen of the Great Tangle;Erythrophagia;The Arbiter of Knowledge;The Primal One;Stone of the Currents;Lord of the Ashen Arrow;Puruna, the Challenger;Merveil, the Reflection;Merveil, the Returned;Erebix, Light's Bane;Maker of Mires;Megaera;Captain Tanner Lightfoot;Fire and Fury;Excellis Aurafix;The Reaver;The Blacksmith;Talin, Faithbreaker;Xixic, High Necromancer;Olmec, the All Stone;It That Fell;Sallazzang;Spinner of False Hope;Ancient Sculptor;Riftwalker;Gorulis, Will-Thief;Visceris;The Broken Prince;The Fallen Queen;The Hollow Lady;Avatar of Undoing;Warmonger;Oriath's Virtue;Oriath's Vengeance;Oriath's Vigil;Avatar of Thunder;Tunneltrap;Belcer, the Pirate Lord;Fairgraves, Never Dying;Blood Progenitor;Prime Ape;Colossal Spitter;The First Rhoa;Great Maw;Clutch Queen;Elder Devourer;Shock and Horror;Sebbert, Crescent's Point;Helial, the Day Unending;Selenia, the Endless Night;Doedre the Defiler;Liantra;Bazur;Portentia, the Foul;Poporo, the Highest Spire;Sumter the Twisted;Guardian of the Vault;Jorus, Sky's Edge;Mistress Hyseria;Avatar of the Huntress;Avatar of the Skies;Avatar of the Forge;He of Many Pieces;Headmistress Braeta;Gisale, Thought Thief;Tahsin, Warmaker;Musky \"Two-Eyes\" Grenn;Susara, Siren of Pondium;Lussi \"Rotmother\" Roth;Lord of the Grey;Hybrid Widow;The Brittle Emperor;Orra Greengate;Torr Olgosso;Damoi Tui;Eoin Greyfur;Wilorin Demontamer;Augustina Solaria;Igna Phoenix;Skullbeak;Ancient Architect;Pagan Bishop of Agony;Infector of Dreams;Vision of Justice;Blackguard Avenger;Blackguard Tempest;Lycius, Midnight's Howl;Tyrant;Nightmare's Omen;Enticer of Rot;Telvar, the Inebriated;Fragment of Winter;Pesquin, the Mad Baron;Oak the Mighty;Olof, Son of the Headsman;Darbel LePage;Woad, Mockery of Man;Mephod, the Earth Scorcher;Maligaro the Mutilator;Rose;Thorn;Leif, the Swift-Handed;Lord of the Hollows;Messenger of the Hollows;Champion of the Hollows;The High Templar;High Lithomancer;Burtok, Conjurer of Bones;Avatar of Apocalypse;Shredder of Gladiators;Crusher of Gladiators;Bringer of Blood;The Infernal King;Lady Stormflay;Suncaller Asha;Nightmare Manifest;Varhesh, Shimmering Aberration;Piety the Empyrean;The Steel Soul;Terror of the Infinite Drifts;Eater of Souls;Ambrius, Legion Slayer;Rama, The Kinslayer;Kalria, The Fallen;Invari, The Bloodshaper;Lokan, The Deceiver;Marchak, The Betrayer;Berrots, The Breaker;Vessider, The Unrivaled;Morgrants, The Deafening;The Cursed King;The Sanguine Siren;Stalker of the Endless Dunes;God's Chosen;The Hallowed Husk;Kitava, The Destroyer;Konley, the Unrepentant;Armala, the Widow;Nassar, Lion of the Seas;Amalgam of Nightmares;Guardian of the Chimera;Guardian of the Hydra;Guardian of the Phoenix;Guardian of the Minotaur;The Shaper;The Elder;K'aj Q'ura;K'aj Y'ara'az;K'aj A'alai;Gazuul, Droughtspawn;Murgeth Bogsong;Melur Thornmaul;Elida Blisterclaw;Orvi Acidbeak;Captain Clayborne, The Accursed;The Restless Shade;Kadaris, Crimson Mayor;Ormud, Fiend of the Flood;Ciergan, Shadow Alchemist;Ara, Sister of Light;Khor, Sister of Shadows;Skictis, Frostkeeper;Takatax Brittlethorn;Corruptor Eedaiak;Renkarr, The Kiln Keeper;Nightmare of Lycia;Nightmare of Uhtred;Nightmare of the Unbreakable;Nightmare of Maligaro;Nightmare of Shavronne;Nightmare of Doedre;Nightmare of the Depraved Trinity;Nightmare of Catarina;The Neglected Flame;The Cardinal of Fear;The Deceitful God;The Enslaver;The Purifier;The Eradicator;The Constrictor;The Infinite Hunger;The Black Star;The Searing Exarch;The Eater of Worlds;Incarnation of Fear;Incarnation of Neglect;Incarnation of Dread;Stygian Spire;Ulaman, Sovereign of the Well;Amanamu, Liege of the Lightless;Zorath, Vile Assembled;Farrul, First of the Plains;Craiceann, First of the Deep;Fenumus, First of the Night;Saqawine Cobra Spirit;Saqawine Retch Spirit;Saqawine Chimeral Spirit;Saqawal, First of the Sky;Baran, The Crusader;Veritania, The Redeemer;Al-Hezmin, The Hunter;Drox, The Warlord;Sirus, Awakener of Worlds;Admiral Darnaw;Friedrich Tarollo, Slave Merchant;Jamanra, The Great;Nashta, The Usurper;Vic Vox;Vinny Vox;The Unbreakable;The Maven;Nucleus of the Maven;The Trialmaster;Uhtred, Covetous Traitor;Olroth, Origin of the Fall;Edryd, the Second Seer;Llyr, Loyal Familiar;The King in the Mists;The Black Knight;Admiral Valerius;Sasan, the Bandit Lord;Prodigy of Darkness;Prodigy of Hexes;Prodigy of Pain;Gavuum Goldhoof;Mortimus the Other One;Venmur the Bloodgrin;Kul'gul Mortalbane;Sanctum Guard;Winterbite;Guardian of the North;Guardian of the East;Guardian of the South;Guardian of the West|sort boss 2 Story Boss:The Bloated Miller;Beira of the Rotten Pack;The Brambleghast;The Rust King;The Rotten Druid;Lachlann of Endless Lament;Draven, the Eternal Praetor;Asinia, the Praetor's Consort;The Executioner;Candlemass, the Living Rite;Count Geonor;Balbala, the Traitor;Jamanra, the Risen King;Kabala, Constrictor Queen;Azarian, the Forsaken Son;Ekbab, Ancient Steed;Zalmarath, the Colossus;Tor Gul, the Defiler;Rudja, the Dread Engineer;Jamanra, the Abomination;Rootdredge;Xyclucian, the Chimera;Blackjaw, the Remnant;Zicoatl, Warden of the Core;Ignagduk, the Bog Witch;Mektul, the Forgemaster;Uxmal, the Beastlord;Chetza, the Feathered Plague;Bahlak, the Sky Seer;The Trialmaster;The Queen of Filth;Ketzuli, High Priest of the Sun;Viper Napuatzi;Doryani, Royal Thaumaturge;Doryani's Triumph;The Blind Beast;Krutog, Lord of Kin;Captain Hartlin;Yama The White;The Prisoner;Scourge of the Skies;Torvian, Hand of the Saviour;Benedictus, First Herald of Utopia;Tavakai, the Chieftain;Odyg, the Watch Sergeant;Ursea, Matron of the Slumborn;The Vermin Lord;Armando, the Showman;The Profane Colossus;Thrax, Cyclops of Trarthus;Phanos, Last Disciple of Auria;Caelus, Blighted Knight;Heart of the Blight;Siro, the Tortured Beast;Paulius, Protector of the Nine;Nero, Pontifex of Utopia;Magnus, Gavel of the Saviour;Lumerius, the Saviour;Asala, the Divine Sekhema;Doryani, the Prodigium;Tavakai, the Ngakuramakoi;Oriana, the Fractured;The Beast|sort boss 2 Map Boss:Torrek of the Drowned Fleet;Caedron, the Hyena Lord;Pirasha, the Forgotten Prisoner;Incarnation of Death;Vastweld, the Colossal Guardian;The Bone Colossus;Lord of the Pit;Riona, Winter's Cackle;Murtagh, the Engorged;Colm, the Rancorous;Brakka, the Withered Crone;Connal, the Tormented;Hask, the Fallen Son;Oloton, the Remorseless;Tycho, the Black Praetor;Meltwax, Mockery of Faith;Manassa, the Serpent Queen;The Fungus Behemoth;Zekoa, the Headcrusher;Gozen, Rebellious Rustlord;Vorrik, The Infernal Engineer;Rootgrasp, the Hateful Forest;Zar Wali, the Bone Tyrant;Gorian, the Moving Earth;Tetzcatl, the Blazing Guardian;Ignatia, the Flame-Sworn;Gelida, the Frost-Tongue;Gressor-Kul, the Apex;Veynar, the Frostbane;Tierney, the Hateful;Volkhar, the Emberborn;Saphira, The Dread Consort;Ishtaroth, the Perennial;Brughor, the Insatiable;Geonor, the Putrid Wolf;Yaota, the Loathsome;Grudgelash, Vile Thorn;Tonqui, Seer of the Sun;Gulzal, the Living Furnace;Karash, The Dune Dweller;Morwyn, the Kinslayer;Thraeven, Wing of Winter;Manoki, the Chosen;Manoki, the Fevered;Manoki, the Defiled;Zahmir, the Blade Sovereign;Varloch, the Ashen Lord;Avelyne, the Withered Rose;Ytzara, Blood Oracle;Maztli, Flesh-Shaper;The Shackled Horror;Brakkus, the Juggernaut;Malgor, the Nautilord;It That Was Tul;It That Was Esh;Precursor Separator;Precursor Refiner;Arbiter of Divinity;Phyx, Sentinel of the Spark;Phya, Sentinel of the Cradle;Arbiter of Ash;Thariel, the Umbral Wraith;Akthi, the Final Sting;Anundr, the Sandworm;Serath, the Scaled One;The Aberration;The Bodach;Vessel of Kulemak;Medved, the Fallen Seer;Vorana, Last to Fall;Uhtred, the Stardrinker;Olroth, Origin of the Fall;Precursor Displacer;Precursor Extractor;The King in the Mists;Aurelian, the Grand Adjudicator;Elvara, the Savage Flame;Rael, the Frost Hand;Syvora, Daughter of the Deep;Micata, the Remade;Morvak, the Infernal;Sigbert of the Sullied Oath;Godwin of the Shattered Creed;Oswin, the Dread Warden;Meslar, the Time Sworn;Ihemod, the Rattling King;Ryaldon, the Flaming Tyrant;Amatili, the Blood Boiler;Apokito, the Skin Flayer;Crizar, the Glacial Screech;Vasya, the Mistbound;Rek Tak Por, the Vile Tongued;Avalius, the Faithless;Bodom, the Scorned Axe;Paron, the Suffering;Eldra, Warlord of Rathmire;Rithva, Warlord of Lazarin;Laukoto, Warlord of Morukoa;Sevira, Sovereign of Silas;The Rabid King;Remius, Auria's Chosen Son;Core of the Blight;Margot, the Castrator;Valentino, the Bohemian;Ultor, Reckoning's Hammer;Trividon, the One-Eyed;Acheron, Priest of the Damned;Netor, the Gem-Crusted;The Heinous Violation;Ravaging Blightfiend;Raynor, the Subjugator;Rattlecage, the Earthbreaker;Styrn, Fallen Knight of Aldur;Tasgul, Swallower of Light;Vandroth, Blackblooded Enslaver;Stormgore;Xesht, We That Are One;Atziri, the Red Queen|league mechanic 1 Abyss:Abyssal Bloodline;Abyssal Weaving|league mechanic 1 Breach:Breachlord Bloodline|league mechanic 1 Delirium:Delirious Bloodline|league mechanic 1 Lake of Kalandra:Reflection of Flame;Reflection of Frost;Reflection of the Storm;Reflection of Brutality;Reflection of Chaos;Reflection of Torment;Reflection of Possession;Reflection of Guilt;Reflection of Ambush;Reflection of Entrapment;Reflection of the Trove;Reflection of Domination;Reflection of Occultism;Reflection of Perverted Faith;Reflection of Essence;Reflection of Imprisonment;Reflection of Thralldom;Reflection of Breach;Reflection of the Dream;Reflection of the Breachlord;Reflection of Legion;Reflection of Stasis;Reflection of the Monolith;Reflection of the Harbingers;Reflection of Fractured Dimensions;Reflection of Phaaryl;Reflection of Delve;Reflection of Sulphite;Reflection of Azurite;Reflection of Demonfire;Reflection of Delirium;Reflection of Paradise;Reflection of Angling;Reflection of Kalandra;Reflection of Conflict;Reflection of Power;Reflection of Tyranny;Reflection of Catalysis;Reflection of Experimentation|league mechanic 1 Crucible:Crucible Forge|league mechanic 1 Settlers of Kalguur:Ore Deposit;Lost Shipment;Crimson Iron Ore;Bismuth Ore;Orichalcum Ore;Petrified Amber Ore;Verisium Ore;Smelted Bars;Smelting;Runesmithing;Disenchanting;Thaumaturgic Dust;Shipping;Farming;Recruitment;Orgourd;Blue Zanthimum;Pumpkin;Recombinator;Currency Exchange|league mechanic 1 Mirage:Wish for Foes;Wish for Troves;Wish for Wealth;Wish for Treasures;Wish for Jewels;Wish for Rust;Wish for Knowledge;Wish for Elements;Wish for Betrayal;Wish for Skittering;Wish for Strange Horizons;Wish for Foreknowledge;Wish for Horizons;Wish for Hordes;Wish for Titans;Wish for Meddling;Wish for Prosperity;Wish for Hindrance;Wish for Oases;Wish for Providence;Wish for Reflection;Wish for Godhood;Wish for Wisps;Wish for Phantoms;Wish for Augury;Wish for Craftsmanship;Wish for Glittering;Wish for Scarabs;Wish for Gold;Wish for Risk;Wish for Pursuit;Wish for Power;Wish for Momentum;Wish for Souls;Wish for Glyphs;Wish for Trinkets;Wish for Avarice;Wish for Fortune;Wish for Distant Horizons;Wish for Fishes;Wish for Threads;Wish for Strands;Wish for Rebirth;Wish for Uncertainty;Wish for Croaks;Wish for Terror;Wish for Eminence;Wish for Binding;Wish for Regency;Wish for Connections;Wish for Ancient Protection;Wish for Ancient Armaments;Wish for Ancient Curios;Wish for Mosaics;Wish for Swiftness;Wish for Helms;Wish for Mitts;Wish for Protection;Wish for Blades;Wish for Missiles;Wish for Bastions;Wish for Flame;Wish for Tides;Wish for Sands;Astral Chain;Astral Realm;Astral Cache;Astral Anomaly;Fountain of Wealth;Golden Volatile;Oasis Ground;Blessing of the Storm;Djinn Coin;Djinn's Cache;Afarud Shrine;Thaumaturgic Hourglass;Opalescent Strongbox;Astral-Touched;Wish|league mechanic 1 Sanctum:Pact Afflictions;Pact Boons;Relic Altar|league mechanic 1 Blight:Salvageable Towers;Blighted Strongbox;Fungal Growth;Scout Tower;Chilling Tower;Seismic Tower;Fireball Tower;Meteor Tower;Empowering Tower;Shock Nova Tower;Summoning Tower|league mechanic 1 Essence:Calcified Monsters|league mechanic 1 Onslaught:Mycotic Lanes|league mechanic 1 Beyond:Evocator of Beidat;Evocator of Ghorr;Evocator of K'Tash|league mechanic 2 Delirium:Monster Modifiers;Fracturing Mirror Shards;Liquid Emotions;Grand Mirror;Delirium Fog;Simulacrum|league mechanic 2 Expedition:Runic Monsters;Naturally Spawning Monsters;Basic Maps;Vaal Relics;Grand Expedition;Knights of the Sun;Black Scythe Mercenaries;Druids of the Broken Circle;Order of the Chalice|league mechanic 2 Onslaught:Soaring Ground|league mechanic 2 Ritual:Free Rerolls;Foretold Bounty;Tribute;Ritual Altar|league mechanic 2 Legion:Room Upgrades|league mechanic 2 Essence:Additional Rare Monsters|league mechanic 2 Breach:Dreamer's Sight;Dreamer's Inspiration;Dreamer's Gift|league mechanic 1 Ultimatum:Glint of Blood;Full Pockets;Catalysed Combat;Fountainous Wealth;Sluggish Foes;Weakened Foes;Splintershot;Expansive Reach;Rapid Reactions;Refracting Assault;Protective Barrier;Deadly Monsters;Drought;Hindering Flasks;Lessened Reach;Limited Arena;Occasional Impotence;Profane Monsters;Prismatic Monsters;Ruin;Shattered Shield;Siphoned Charges;Stormcaller Runes;Totem of Costly Potency;Treacherous Auras;Unlucky Criticals;Unstoppable Monsters;Quicksand;Putrid Monsters;Waning Spirit;Impurity;Unhallowed Ground;Trials of Chaos;Chaotic Whims;Conquer The Stones;Face The Ultimatum;Protect The Altar;Slaughter Them All;Survive The Assault;Worthy of the Future;Worthy of the Past;Worthy of the Present;Wrack and Ruin|league mechanic 2 Conquerors of Wraeclast:Forgemark;Bloodmark;Bloodmoon|league mechanic 2 Abyss:Abyssal Fissure;Abyssal Strongbox;Abyssal Armoury;Abyssal Arsenal;Abyssal Cache;Abyssal Coffer;Abyssal Trove|league mechanic 1 Betrayal:Immortal Syndicate|league mechanic 1 Bestiary:Aspect of the Cat;Aspect of the Avian;Aspect of the Crab;Aspect of the Spider|league mechanic 1 Delve:Darkness Resistance;Light Radius|league mechanic 1 Heist:Grand Heist;Lockdown;Lockpicking;Demolition;Counter Thaumaturgy;Trap Disarmament;Deception;Brute Force;Heist Contract;Heist Blueprint|league mechanic 1 Expedition:Knights of the Sun;Black Scythe Mercenaries;Druids of the Broken Circle;Order of the Chalice|league mechanic 1 Legion:Timeless Monolith|league mechanic 1 Ritual:Ritual Altar|league mechanic 1 Nemesis:Volatile Flameblood;Soul Conduit;Apparition;Fractured;Corrupting Blood;Inner Treasure;Blessing of Elements;Berserk Fury;Bringer of Bones;Proximity Shield;Vile Touch;Bringer of Weakness;Bringer of Fragility;Chronophage;Hexfont;Ancestral Power;Storm Herald;Camouflaged Predator;Vine Snare;Final Gasp;Light Bolt;Inferno Bolt;Lightning Mirage;Snow Bolt;Benevolent Guardian|league mechanic 1 Archnemesis:Toxic;Chaosweaver;Frostweaver;Flameweaver;Arcane Buffer;Echoist;Bonebreaker;Bloodletter;Steel-infused;Gargantuan;Opulent;Malediction;Consecrator;Frenzied;Heralding Minions;Empowering Minions;Hexer;Drought Bringer;Entangler;Treant Horde;Frost Strider;Ice Prison;Flame Strider;Corpse Detonator;Mirror Image;Storm Strider;Mana Siphoner;Corrupter;Crystal-skinned;Empowered Elements;Lunaris-touched;Solaris-touched;Arakaali-touched;Brine King-touched;Tukohama-touched;Abberath-touched;Shakari-touched;Innocence-touched;Kitava-touched;Heralds of the Obelisk;Spirit Walkers;Voidspawn of Abaxoth;Splinterer|league boss 1 Blight:Effulgent Blightworm|sort boss 2 Rogue Exile:Taua, the Ruthless;Raok, the Bloodthirsty;Bronnach, the Manhunter;Adrienne, the Malignant Rose;Vasa, of the Death Akhara;Ciara, the Curse Weaver;Nyassa, the Flaming Hand;Hesperia, the Arcane Tempest;Ulfred, the Afflicted;Drusian, the Artillerist;Sondar, the Stormbinder;Doran, the Deft|league boss 1 Scourge:The Last to Die|league boss 1 Crucible:Autonomir, Reaver of Drones;Exodos, the Lich Hunter;Agnosia, Arbiter of the Hollow;Lakhos, Champion of the Fissure;Khroma, Warden of the Vents;Therion, Beast of the Caverns;Ikhnos, Crusher of Abysses;Ataxia, Forged in the Fissure;Ankhona, Runner of the Hollow;Metallon, Banisher of Darkness;Drakhaina, Sentinel of the Sands;Knepha, Crawler of the Caverns|league boss 1 Affliction:The Incarnation of Agony;Witch of the Woods|league boss 1 Delve:Blackhowl, Prime Stalker|league boss 1 Mirage:Ridan, Afarud Commander;Rukh, of the Afarud;Batoor, of the Afarud;Toryal, of the Afarud;Sak, of the Afarud;Rashi, Grand Daiyata;Kelari;Navira;Ruzhan;Varashta|league boss 1 Bestiary:Einhar, Exilehunter|league boss 2 Conquerors of Wraeclast:Athela;Relamas;Laukoto, Warlord of Morukoa|league boss 1 Incursion:Xipocado, Architect to the Queen;Opiloti, Architect of Strife;Zantipi, Architect of Concealment;Mazcotl, Architect of Ceremonies|league boss 2 Incursion:Opiloti, Architect of Strife;Zantipi, Architect of Concealment|sort boss 1 Master:Alva Valai;Jun Ortoi;Einhar Frey|league boss 2 Mirage:Varashta|league boss 1 Betrayal:The Mastermind;It That Fled|league boss 1 Warbands:Lussi \"Rotmother\" Roth;Musky \"Two-Eyes\" Grenn|league boss 1 Invasion:Alpha Paradisae;Avatar of Pain;Balus Stoneskull;Bladeback Guardian;Bladetooth;Blinkflame;Blood Morpher;Blood Stasis;Bluntslag;Corpsestitch;Corrector Draconides;Deathflutter;Docere Incarnatis;Droolscar;Evocata Apocalyptica;Genesis Paradisae;Ghostram;Glassmaul;Granitecrush;Grath;Graveblood;Guardian of the Mound;Harbinger of Elements;Hatespitter;Jikeji;Judgement Apparatus;Junglemare;Kall Foxfly;Mammothcage;Marrowcrush;Mirageblast;Mother of the Swarm;Nighteater;Nightsight;Pewterfang;Rancor;Razorleaf;Shivershell;Spinesnap;Stranglecrawl;Stranglecreep;Strangledrift;Tailsinger;The Bolt Juggler;The Book Burner;The Cadaver Bull;The Callous Mask;The Capricious Mask;The Duchess;The Firestarter;The Furious Mask;The Raging Mask;The Revenant;The Sanguine Wave;The Spiritless;The Teetering Mask;The Walking Waste;Wonderwalker;Wrigglechaw|league boss 1 Anarchy:Ailentia Rac;Ainsley Varrich;Antalie Napora;Antonio Bravadi;Aria Vindicia;Aurelio Voidsinger;Baracus Phraxisanct;Dena Lorenni;Doven Falsetongue;Haki Karukaru;Jarek Irontrap;Kirmes Olli;Lael Furia;Magnus Stonethorn;Mevia;Ohne Trix;Oyra Ona;Sevet Tetherein;Silva Fearsting;Thom Imperial;Tinevin Highdove;Ultima Thule;Ulysses Morvant;Vanth Agiel;Vickas Giantbone;Xandro Blooddrinker;Zacharie Desmarais|league boss 1 Heist:Julius Farrow|league mechitem 1 Sanctum:The Original Scripture;Forbidden Tome;Aureus Coin;Sanctum Archives Research;Sanctum Vaults Research;Sanctum Cathedral Research;Sanctum Necropolis Research|league mechitem 1 Scourge:Blood Crucible;Dream Furnace;Viscera Cauldron|league mechitem 1 Metamorph:Metamorph Brain;Metamorph Eye;Metamorph Heart;Metamorph Liver;Metamorph Lung|league mechitem 2 Ritual:Omen of Refreshment;Omen of Amelioration;Omen;Ritualistic Book of Knowledge|league mechitem 1 Settlers of Kalguur:Gold|league mechitem 2 Breach:Breachstone;Otherworldly Book of Knowledge|league mechitem 2 Delirium:Mirror of Delirium;Deranging Book of Knowledge|league mechitem 2 Expedition:Expedition Logbook;Verisium Remnant;Makoru's Logbook;Vorana's Logbook;Uhtred's Logbook;Olroth's Logbook;Runic Book of Knowledge|league mechitem 1 Mirage:Sigil of Kelari;Sigil of Navira;Sigil of Ruzhan;Crystallised Rancour;Sinistral Catalyst;Dextral Catalyst;Volatile Vaal Orb;Refracting Fog;The Black Barya;Honoured Incubator;Sacred Incubator;Miraged Incubator;Coin of Power;Coin of Skill;Coin of Knowledge|league mechitem 1 Harvest:Lifeforce|league mechitem 1 Delve:Voltaxic Sulphite;Azurite;Resonator;Flare;Dynamite;Primitive Chaotic Resonator;Potent Chaotic Resonator;Powerful Chaotic Resonator;Prime Chaotic Resonator|league mechitem 1 Incursion:Lapidary Lens;Stone of Passage;Flashpowder Keg|league mechitem 1 Expedition:Expedition Logbook|league mechitem 1 Breach:Breachstone;Breach Splinter;Xoph's Charged Breachstone;Xoph's Enriched Breachstone;Xoph's Pure Breachstone;Xoph's Flawless Breachstone;Tul's Charged Breachstone;Tul's Enriched Breachstone;Tul's Pure Breachstone;Tul's Flawless Breachstone;Esh's Charged Breachstone;Esh's Enriched Breachstone;Esh's Pure Breachstone;Esh's Flawless Breachstone;Uul-Netol's Charged Breachstone;Uul-Netol's Enriched Breachstone;Uul-Netol's Pure Breachstone;Uul-Netol's Flawless Breachstone;Chayula's Charged Breachstone;Chayula's Enriched Breachstone;Chayula's Pure Breachstone;Chayula's Flawless Breachstone;Growing Wombgift;Fleshgraft|league mechitem 1 Legion:Timeless Splinter;Timeless Emblem;Incubator|league mechitem 1 Blight:Anointment;Blighted Map;Blight-ravaged Map|league mechitem 1 Delirium:Cluster Jewel|league mechitem 1 Legacy:Breach Leaguestone;Perandus Leaguestone;Nemesis Leaguestone;Ambush Leaguestone;Bloodlines Leaguestone;Anarchy Leaguestone;Beyond Leaguestone;Essence Leaguestone;Warbands Leaguestone;Onslaught Leaguestone;Invasion Leaguestone;Domination Leaguestone;Talisman Leaguestone;Rampage Leaguestone;Prophecy Leaguestone;Torment Leaguestone;Tempest Leaguestone|league mechitem 2 Dawn of the Hunt:Twilight Reliquary Key;Xesht's Reliquary Key;The Trialmaster's Reliquary Key;Ritualistic Reliquary Key;Tangmazu's Reliquary Key;Olroth's Reliquary Key;The Arbiter's Reliquary Key|league mechitem 2 Forbidden Rites:Sacred Bloom|league mechitem 2 Runes of Aldur:The Triskelion Reforged|league mechitem 1 Ultimatum:Engraved Ultimatum|league mechitem 1 Heist:Lockpicking Contract;Brute Force Contract;Perception Contract;Demolition Contract;Counter-Thaumaturgy Contract;Trap Disarmament Contract;Agility Contract;Deception Contract;Engineering Contract;Forbidden Contract;Preventative Contract;Familial Contract;Vigilante Contract;Naval Contract;Vengeful Contract;Blueprint;Thief's Trinket|league mechitem 1 Curse of the Allflame:Allflame;Velka's Allflame|league monster 1 Lake of Kalandra:Effigy of the Wilderness;Effigy of the Imperium;Effigy of the Lunar Warrior;Effigy of Barbarism;Effigy of Ire;Effigy of Whirling Undeath;Effigy of Death;Effigy of the Wretched;Effigy of Peril;Effigy of Revulsion;Effigy of the Buccaneer;Effigy of Artifice;Effigy of the Chieftain;Effigy of Vulcanism;Effigy of Constriction;Effigy of the Devourer;Effigy of Ensnarement;Effigy of Iridescence;Effigy of the Depths;Effigy of Wintry Undeath;Effigy of Virulent Undeath;Effigy of Fiery Undeath;Effigy of Menace;Effigy of Venom;Effigy of the Slavemaster|league monster 1 Crucible:Forged Elemental;Forged Orb Elemental;Forged Titan Snake;Forged Devourer|league monster 1 Ancestor:Tattooed Tuatara;Honoured Warrior|league monster 1 Affliction:Troll Shaman;Shamanic Vine;Wildwood Abomination;Giant Ugly Toad|league monster 1 Synthesis:Fractal Suppressor;Fractal Watcher;Fractal Pelter;Fractal Perforator;Fractal Gargantuan;Fractal Titan;Fractal Giant;Fractal Golem;Synthete Masterpiece;Synthete Nightmare;Undying Acolyte;Undying Student;Forgotten Sinner;Forgotten Phantasm;Forgotten Rattler;Forgotten Wraith|league monster 1 Sanctum:Skulking Wretch;Greater Wraith;Crimson Archbishop;Crimson Priest;Colossal Lithomancer;Aureate Guardian;Ossified Gargoyle;Aureate Gargoyle;Azure Wraith;Harrowed Wraith;Deathly Archmage;Azure Assassin;Obsidian Sentinel;Entombing Warden;Undying Archmage;Deadly Bladedancer;Crimson Archmage;Masked Combatant|league monster 1 Ultimatum:Pulsing Heart;Heart Eater;Chaos Disciple;Harmonised Locus|league monster 1 Delve:Flesh of Bameth;Blood of Haast;Eye of Tzteosh;Hand of Na'em;Worshipper of Bameth;Hound of Tzteosh;Servant of Haast;Mouth of Ephij;Fanatic of Ephij;Disciple of Haast;Zealot of Tzteosh;Living Azurite;Lion of the Tunnels;Priest of the Blood Covenant|league monster 1 Heist:Unwilling Thrall;Oscillotron;Labra-tomaton;Labora-dor;Lab Rat;Clockwork Sentry;Head Enforcer|league monster 1 Sentinel:Stalker Sentinel;Pandemonium Sentinel;Apex Sentinel|league monster 1 Settlers of Kalguur:Corrupted Growth|league monster 1 Mirage:Tormented Deserter;Rotheld Warden;Forgotten Afarud Commander|league monster 1 Bestiary:Craicic Croaker|league monster 1 Harvest:Sacred Flora|league monster 2 Conquerors of Wraeclast:Court Guard;Pale Sovereign|league monster 1 Warbands:Brinerot Raider;Brinerot Soothsayer;Brinerot Stormhand;Mutewind Hexbinder;Mutewind Lynx;Mutewind Snow-singer;Mutewind Wildrunner;Redblade Flamelord;Redblade Skullbreaker;Redblade Warmonger|league place 2 Conquerors of Wraeclast:Iron Hall;Mage Academy;Archery Range;Ritual Site;Blood Basin|league place 1 Delve:Primeval Ruins;Abyssal City|league place 1 Incursion:Cradle of Creation|league place 1 Betrayal:Syndicate Safehouse|league place 1 Bestiary:The Blood Altar|league place 1 Heist:Curio Display|league boss 1 Abyss:Kulemak|league boss 2 Abyss:Kulemak|league boss 1 Synthesis:Cavas|league mechanic 1 Talisman:Fish Bite Sensitivity|sort base 1 Graft:Aegis Tulgraft;Battering Uulgraft;Draining Eshgraft;Erupting Xophgraft;Flamecaller Xophgraft;Freezing Tulgraft;Hardening Uulgraft;Impaling Uulgraft;Jolting Eshgraft;Molten Xophgraft;Replicating Eshgraft;Spiking Uulgraft;Squalling Tulgraft;Stoking Xophgraft;Storming Eshgraft;Summoning Tulgraft|sort boss 1 Someone You Meet:Adiyah;Varashta;Ange;Silk;Raulf;Sonja;Whakano;Dannig;Faustus;Helena;Lani;Nessa;Tarkleigh;Bestel;Greust;Yeena;Eramir;Clarissa;Hargan;Grigor;Maramoa;Petarus;Vanja;Tasuni;Oyun;Kira;Irasha;Lilly Roth;Bannon;Karst;Tibbs;Tullina;Nenet;Vinderi;Gianna;Isla;Niles;Huck;Kurai;Cadiro Perandus;Rog;Tujen;Gwennen;Alva;Cassia;Einhar;Jun;Kirac;Navali;Niko;Zana;Krillson, Master Fisherman|sort boss 2 Someone You Meet:Varashta;Cedrus;Elwynian;Makoru;Ange;Oswald;Rhodri;Dannig;Finn;Leitis;Servi;Risu;Zarka;Shambrin;Cadiro Perandus;Rog;Tujen;Gwennen;Alva;Renly;Una;Zana|about * 0 Boat League:Heist;Settlers of Kalguur;Kingsmarch;Curse of the Allflame;Valerie, the Corsair|about * 0 Scuba League:Curse of the Allflame;Valerie, the Corsair;Vesper;The Sovereign;The Fathomless Depths;Bathysphere;Allflame Lantern|about * 0 Boots:Movement Speed|about * 0 Holten Files:Holten;Fate of the Vaal;Atziri's Temple;Energised Crystal;Waypoint|about * 0 Path of Temple:Fate of the Vaal;Atziri's Temple|about * 0 Meaningful Combat:Dawn of the Hunt|about * 0 Tornado Bird:The Trial of Chaos;Bahlak, the Sky Seer|about * 0 The Monkey:Mighty Silverfist;Jungle Ruins|about * 0 Rune Math:Runes of Aldur|about * 0 Team Bear:Druid|about * 0 Team Wolf:Druid|about * 0 Heist Main:Heist|about * 0 Mole People:Delve;Azurite Mine|about * 0 Conspiracy Board:Betrayal;Immortal Syndicate|about * 0 Remnant Reader:Expedition;Rog|about * 0 Gardener:Harvest|about * 0 Tower Defence:Blight|about * 0 Slot Machine:Ritual|about * 0 Streamer Client:Ultimatum|about * 0 Fishing Secrets:Fishing Rod;Krillson, Master Fisherman";
+window.NOE_ASKS = "sort base 1 Wand:Driftwood Wand;Goat's Horn;Carved Wand;Quartz Wand;Spiraled Wand;Sage Wand;Pagan Wand;Faun's Horn;Engraved Wand;Crystal Wand;Coiled Wand;Omen Wand;Heathen Wand;Demon's Horn;Imbued Wand;Opal Wand;Tornado Wand;Prophecy Wand;Profane Wand;Assembler Wand;Congregator Wand;Accumulator Wand;Somatic Wand;Blasting Wand;Kinetic Wand;Calling Wand;Convening Wand;Convoking Wand|people base 1 Maraketh:Pagan Wand;Heathen Wand;Profane Wand;Prong Dagger;Trisula;Sai;Double Claw;Twin Claw;Gemini Claw;Etched Hatchet;Engraved Hatchet;Runic Hatchet;Hook Sword;Grappler;Tiger Hook;Smallsword;Courtesan Sword;Dragoon Sword;Wyrm Mace;Dragon Mace;Behemoth Mace;Horned Sceptre;Stag Sceptre;Sambar Sceptre;Reflex Bow;Steelwood Bow;Maraketh Bow;Crescent Staff;Moon Staff;Eclipse Staff;Dagger Axe;Talon Axe;Fleshripper;Curved Blade;Lithe Blade;Exquisite Blade;Morning Star;Solar Maul;Coronal Maul|sort base 1 Dagger:Glass Shank;Skinning Knife;Stiletto;Prong Dagger;Flaying Knife;Poignard;Trisula;Gutting Knife;Ambusher;Sai;Hollowpoint Dagger;Pressurised Dagger;Pneumatic Dagger;Ethereal Blade|sort base 1 Rune Dagger:Carving Knife;Boot Knife;Copper Kris;Skean;Imp Dagger;Butcher Knife;Boot Blade;Golden Kris;Royal Skean;Fiend Dagger;Slaughter Knife;Ezomyte Dagger;Platinum Kris;Imperial Skean;Demon Dagger;Flickerflame Blade;Flashfire Blade;Infernal Blade|sort base 1 Claw:Nailed Fist;Sharktooth Claw;Awl;Cat's Paw;Blinder;Timeworn Claw;Sparkling Claw;Fright Claw;Double Claw;Thresher Claw;Gouger;Tiger's Paw;Gut Ripper;Prehistoric Claw;Noble Claw;Eagle Claw;Twin Claw;Great White Claw;Throat Stabber;Hellion's Paw;Eye Gouger;Vaal Claw;Imperial Claw;Terror Claw;Gemini Claw;Shadow Fangs;Malign Fangs;Void Fangs|sort base 1 One Hand Axe:Rusted Hatchet;Jade Hatchet;Boarding Axe;Cleaver;Broad Axe;Arming Axe;Decorative Axe;Spectral Axe;Etched Hatchet;Jasper Axe;Tomahawk;Wrist Chopper;War Axe;Chest Splitter;Ceremonial Axe;Wraith Axe;Engraved Hatchet;Karui Axe;Siege Axe;Reaver Axe;Butcher Axe;Vaal Hatchet;Royal Axe;Infernal Axe;Runic Hatchet;Maltreatment Axe;Disapprobation Axe;Psychotic Axe|sort base 1 One Hand Sword:Golden Blade;Rusted Sword;Copper Sword;Sabre;Broad Sword;War Sword;Ancient Sword;Elegant Sword;Dusk Blade;Hook Sword;Variscite Blade;Cutlass;Baselard;Battle Sword;Elder Sword;Graceful Sword;Twilight Blade;Grappler;Gemstone Sword;Corsair Sword;Gladius;Legion Sword;Vaal Blade;Eternal Sword;Midnight Blade;Tiger Hook;Fickle Spiritblade;Capricious Spiritblade;Anarchic Spiritblade;Ghostflame Blade;Charan's Sword|sort base 1 Thrusting Sword:Rusted Spike;Whalebone Rapier;Battered Foil;Basket Rapier;Jagged Foil;Antique Rapier;Elegant Foil;Thorn Rapier;Smallsword;Wyrmbone Rapier;Burnished Foil;Estoc;Serrated Foil;Primeval Rapier;Fancy Foil;Apex Rapier;Courtesan Sword;Dragonbone Rapier;Tempered Foil;Pecoraro;Spiraled Foil;Vaal Rapier;Jewelled Foil;Harpy Rapier;Dragoon Sword|sort base 1 One Hand Mace:Driftwood Club;Tribal Club;Spiked Club;Stone Hammer;War Hammer;Bladed Mace;Ceremonial Mace;Dream Mace;Wyrm Mace;Petrified Club;Barbed Club;Rock Breaker;Battle Hammer;Flanged Mace;Ornate Mace;Phantom Mace;Dragon Mace;Ancestral Club;Tenderizer;Gavel;Legion Hammer;Pernach;Auric Mace;Nightmare Mace;Behemoth Mace;Flare Mace;Crack Mace;Boom Mace|sort base 1 Sceptre:Driftwood Sceptre;Darkwood Sceptre;Bronze Sceptre;Quartz Sceptre;Iron Sceptre;Ochre Sceptre;Ritual Sceptre;Shadow Sceptre;Horned Sceptre;Grinning Fetish;Sekhem;Crystal Sceptre;Lead Sceptre;Blood Sceptre;Royal Sceptre;Abyssal Sceptre;Stag Sceptre;Karui Sceptre;Tyrant's Sekhem;Opal Sceptre;Platinum Sceptre;Vaal Sceptre;Carnal Sceptre;Void Sceptre;Sambar Sceptre;Oscillating Sceptre;Stabilising Sceptre;Alternating Sceptre|sort base 1 Bow:Crude Bow;Short Bow;Long Bow;Composite Bow;Recurve Bow;Bone Bow;Royal Bow;Death Bow;Reflex Bow;Grove Bow;Decurve Bow;Compound Bow;Sniper Bow;Ivory Bow;Highborn Bow;Decimation Bow;Steelwood Bow;Thicket Bow;Citadel Bow;Ranger Bow;Assassin Bow;Spine Bow;Imperial Bow;Harbinger Bow;Maraketh Bow;Hedron Bow;Foundry Bow;Solarine Bow;Ethereal Bow|sort base 1 Staff:Gnarled Branch;Primitive Staff;Long Staff;Royal Staff;Crescent Staff;Woodful Staff;Quarterstaff;Highborn Staff;Moon Staff;Primordial Staff;Lathi;Imperial Staff;Eclipse Staff;Transformer Staff;Reciprocation Staff;Battery Staff|sort base 1 Warstaff:Iron Staff;Coiled Staff;Vile Staff;Military Staff;Serpentine Staff;Foul Staff;Ezomyte Staff;Maelstrom Staff;Judgement Staff;Capacity Rod;Potentiality Rod;Eventuality Rod|sort base 1 Two Hand Axe:Stone Axe;Jade Chopper;Woodsplitter;Poleaxe;Double Axe;Gilded Axe;Shadow Axe;Dagger Axe;Jasper Chopper;Timber Axe;Headsman Axe;Labrys;Noble Axe;Abyssal Axe;Talon Axe;Karui Chopper;Sundering Axe;Ezomyte Axe;Vaal Axe;Despot Axe;Void Axe;Fleshripper;Prime Cleaver;Honed Cleaver;Apex Cleaver|sort base 1 Two Hand Sword:Corroded Blade;Longsword;Bastard Sword;Two-Handed Sword;Etched Greatsword;Ornate Sword;Spectral Sword;Curved Blade;Butcher Sword;Footman Sword;Highland Blade;Engraved Greatsword;Tiger Sword;Wraith Sword;Lithe Blade;Headman's Sword;Reaver Sword;Ezomyte Blade;Vaal Greatsword;Lion Sword;Infernal Sword;Exquisite Blade;Rebuking Blade;Blasting Blade;Banishing Blade;Keyblade|sort base 1 Two Hand Mace:Driftwood Maul;Tribal Maul;Mallet;Sledgehammer;Jagged Maul;Brass Maul;Fright Maul;Morning Star;Totemic Maul;Great Mallet;Steelhead;Spiny Maul;Plated Maul;Dread Maul;Solar Maul;Karui Maul;Colossus Mallet;Piledriver;Meatgrinder;Imperial Maul;Terror Maul;Coronal Maul;Blunt Force Condenser;Crushing Force Magnifier;Impact Force Propagator|sort base 1 Fishing Rod:Fishing Rod|sort base 1 Ring:Iron Ring;Coral Ring;Paua Ring;Gold Ring;Topaz Ring;Sapphire Ring;Ruby Ring;Prismatic Ring;Moonstone Ring;Amethyst Ring;Diamond Ring;Two-Stone Ring;Unset Ring;Bone Ring;Cryonic Ring;Enthalpic Ring;Synaptic Ring;Organic Ring;Fugitive Ring;Formless Ring;Cogwork Ring;Geodesic Ring;Composite Ring;Manifold Ring;Ratcheting Ring;Helical Ring;Dusk Ring;Penumbra Ring;Gloam Ring;Tenebrous Ring;Shadowed Ring;Nameless Ring;Steel Ring;Opal Ring;Vermillion Ring;Cerulean Ring;Iolite Ring;Ring;Breach Ring;Golden Hoop;Jet Ring|sort base 1 Amulet:Paua Amulet;Coral Amulet;Amber Amulet;Jade Amulet;Lapis Amulet;Gold Amulet;Onyx Amulet;Turquoise Amulet;Agate Amulet;Citrine Amulet;Unset Amulet;Pearlescent Amulet;Astrolabe Amulet;Simplex Amulet;Focused Amulet;Blue Pearl Amulet;Marble Amulet;Seaglass Amulet;Black Maw Talisman;Bonespire Talisman;Ashscale Talisman;Lone Antler Talisman;Deep One Talisman;Breakrib Talisman;Deadhand Talisman;Undying Flesh Talisman;Rot Head Talisman;Mandible Talisman;Chrysalis Talisman;Writhing Talisman;Hexclaw Talisman;Primal Skull Talisman;Wereclaw Talisman;Splitnewt Talisman;Clutching Talisman;Avian Twins Talisman;Fangjaw Talisman;Horned Talisman;Spinefuse Talisman;Three Rat Talisman;Monkey Twins Talisman;Longtooth Talisman;Rotfeather Talisman;Monkey Paw Talisman;Three Hands Talisman;Greatwolf Talisman;Chieftain Talisman;Gargantuan Talisman;Goliath Talisman;Rhoa Talisman;Blood Viper Talisman;Chimeral Talisman;Squid Talisman;Sand Spitter Talisman;Shield Crab Talisman;Goatman Talisman;Devourer Talisman;Plagued Arachnid Talisman;Watcher Talisman;Savage Crab Talisman;Flame Hellion Talisman;Frost Hellion Talisman;Lynx Talisman;Ape Talisman;Wolf Alpha Talisman;Magma Hound Talisman;Pitbull Talisman;Ursa Talisman;Taurus Talisman;Retch Talisman;Cobra Talisman;Carrion Queen Talisman;Scrabbler Talisman;Black Widow Talisman;Scorpion Talisman;Tiger Talisman;Vulture Talisman;Rhex Talisman;Hybrid Arachnid Talisman;Octopus Talisman;Spider Crab Talisman;Great Maw Talisman;Croaker Talisman;Craicic Talisman;Fenumal Talisman;Saqawine Talisman;Farric Talisman;Ruby Amulet;Jet Amulet|sort base 1 Belt:Rustic Sash;Chain Belt;Leather Belt;Heavy Belt;Cloth Belt;Studded Belt;Micro-Distillery Belt;Mechalarm Belt;Mechanical Belt;Vanguard Belt;Crystal Belt;Stygian Vise;Cord Belt;Golden Obi|sort base 1 Shield:Splintered Tower Shield;Corroded Tower Shield;Rawhide Tower Shield;Cedar Tower Shield;Copper Tower Shield;Reinforced Tower Shield;Painted Tower Shield;Buckskin Tower Shield;Mahogany Tower Shield;Bronze Tower Shield;Girded Tower Shield;Crested Tower Shield;Shagreen Tower Shield;Ebony Tower Shield;Ezomyte Tower Shield;Colossal Tower Shield;Pinnacle Tower Shield;Exothermic Tower Shield;Magmatic Tower Shield;Heat-attuned Tower Shield;Goathide Buckler;Pine Buckler;Painted Buckler;Hammered Buckler;War Buckler;Gilded Buckler;Oak Buckler;Enameled Buckler;Corrugated Buckler;Battle Buckler;Golden Buckler;Ironwood Buckler;Lacquered Buckler;Vaal Buckler;Crusader Buckler;Imperial Buckler;Endothermic Buckler;Polar Buckler;Cold-attuned Buckler;Twig Spirit Shield;Yew Spirit Shield;Bone Spirit Shield;Tarnished Spirit Shield;Jingling Spirit Shield;Brass Spirit Shield;Walnut Spirit Shield;Ivory Spirit Shield;Ancient Spirit Shield;Chiming Spirit Shield;Thorium Spirit Shield;Lacewood Spirit Shield;Fossilised Spirit Shield;Vaal Spirit Shield;Harmonic Spirit Shield;Titanium Spirit Shield;Exhausting Spirit Shield;Subsuming Spirit Shield;Transfer-attuned Spirit Shield;Rotted Round Shield;Fir Round Shield;Studded Round Shield;Scarlet Round Shield;Splendid Round Shield;Maple Round Shield;Spiked Round Shield;Crimson Round Shield;Baroque Round Shield;Teak Round Shield;Spiny Round Shield;Cardinal Round Shield;Elegant Round Shield;Plank Kite Shield;Linden Kite Shield;Reinforced Kite Shield;Layered Kite Shield;Ceremonial Kite Shield;Etched Kite Shield;Steel Kite Shield;Laminated Kite Shield;Angelic Kite Shield;Branded Kite Shield;Champion Kite Shield;Mosaic Kite Shield;Archon Kite Shield;Spiked Bundle;Driftwood Spiked Shield;Alloyed Spiked Shield;Burnished Spiked Shield;Ornate Spiked Shield;Redwood Spiked Shield;Compound Spiked Shield;Polished Spiked Shield;Sovereign Spiked Shield;Alder Spiked Shield;Ezomyte Spiked Shield;Mirrored Spiked Shield;Supreme Spiked Shield;Golden Flame|sort base 1 Helmet:Iron Hat;Cone Helmet;Barbute Helmet;Close Helmet;Gladiator Helmet;Reaver Helmet;Siege Helmet;Samnite Helmet;Ezomyte Burgonet;Royal Burgonet;Eternal Burgonet;General's Helmet;Conqueror's Helmet;Giantslayer Helmet;Leather Cap;Tricorne;Leather Hood;Wolf Pelt;Hunter Hood;Noble Tricorne;Ursine Pelt;Silken Hood;Sinner Tricorne;Lion Pelt;Dire Pelt;Grizzly Pelt;Majestic Pelt;Vine Circlet;Iron Circlet;Torture Cage;Tribal Circlet;Bone Circlet;Lunaris Circlet;Steel Circlet;Necromancer Circlet;Solaris Circlet;Mind Cage;Hubris Circlet;Moonlit Circlet;Sunfire Circlet;Lich's Circlet;Battered Helm;Sallet;Visored Sallet;Gilded Sallet;Secutor Helm;Fencer Helm;Lacquered Helmet;Fluted Bascinet;Pig-Faced Bascinet;Nightmare Bascinet;Knight Helm;Conquest Helmet;Haunted Bascinet;Sorrow Mask;Atonement Mask;Penitent Mask;Rusted Coif;Soldier Helmet;Great Helmet;Crusader Helmet;Aventail Helmet;Zealot Helmet;Great Crown;Magistrate Crown;Prophet Crown;Praetor Crown;Faithful Helmet;Paladin Crown;Divine Crown;Imp Crown;Demon Crown;Archdemon Crown;Scare Mask;Plague Mask;Iron Mask;Festival Mask;Golden Mask;Raven Mask;Callous Mask;Regicide Mask;Harlequin Mask;Vaal Mask;Deicide Mask;Jester Mask;Ancient Mask;Torturer's Mask;Gale Crown;Winter Crown;Blizzard Crown;Bone Helmet;Runic Helm;Runic Crest;Runic Crown;Golden Wreath;Golden Visage|sort base 1 Body Armour:Plate Vest;Chestplate;Copper Plate;War Plate;Full Plate;Arena Plate;Lordly Plate;Bronze Plate;Battle Plate;Sun Plate;Colosseum Plate;Majestic Plate;Golden Plate;Crusader Plate;Astral Plate;Gladiator Plate;Glorious Plate;Titan Plate;Legion Plate;Royal Plate;Shabby Jerkin;Strapped Leather;Buckskin Tunic;Wild Leather;Full Leather;Sun Leather;Thief's Garb;Eelskin Tunic;Frontier Leather;Glorious Leather;Coronal Leather;Cutthroat's Garb;Sharkskin Tunic;Destiny Leather;Exquisite Leather;Zodiac Leather;Assassin's Garb;Supreme Leather;Astral Leather;Syndicate's Garb;Simple Robe;Silken Vest;Scholar's Robe;Silken Garb;Mage's Vestment;Silk Robe;Cabalist Regalia;Sage's Robe;Silken Wrap;Conjurer's Vestment;Spidersilk Robe;Destroyer Regalia;Savant's Robe;Necromancer Silks;Occultist's Vestment;Widowsilk Robe;Vaal Regalia;Arcane Vestment;Nightweave Robe;Twilight Regalia;Scale Vest;Light Brigandine;Scale Doublet;Infantry Brigandine;Full Scale Armour;Soldier's Brigandine;Field Lamellar;Wyrmscale Doublet;Hussar Brigandine;Full Wyrmscale;Commander's Brigandine;Battle Lamellar;Dragonscale Doublet;Desert Brigandine;Full Dragonscale;General's Brigandine;Triumphant Lamellar;Full Wyvernscale;Marshall's Brigandine;Conquest Lamellar;Chainmail Vest;Chainmail Tunic;Ringmail Coat;Chainmail Doublet;Full Ringmail;Full Chainmail;Holy Chainmail;Latticed Ringmail;Crusader Chainmail;Ornate Ringmail;Chain Hauberk;Devout Chainmail;Loricated Ringmail;Conquest Chainmail;Elegant Ringmail;Saint's Hauberk;Saintly Chainmail;Grand Ringmail;Paladin's Hauberk;Sacred Chainmail;Padded Vest;Oiled Vest;Padded Jacket;Oiled Coat;Scarlet Raiment;Waxed Garb;Bone Armour;Quilted Jacket;Sleek Coat;Crimson Raiment;Lacquered Garb;Crypt Armour;Sentinel Jacket;Varnished Coat;Blood Raiment;Sadist Garb;Carnal Armour;Sanguine Raiment;Torturer Garb;Necrotic Armour;Sacrificial Garb;Grasping Mail;Golden Mantle|sort base 1 Boots:Iron Greaves;Steel Greaves;Plated Greaves;Reinforced Greaves;Antique Greaves;Ancient Greaves;Goliath Greaves;Vaal Greaves;Titan Greaves;Precursor Greaves;Leviathan Greaves;Basemetal Treads;Darksteel Treads;Brimstone Treads;Rawhide Boots;Goathide Boots;Deerskin Boots;Nubuck Boots;Eelskin Boots;Sharkskin Boots;Shagreen Boots;Stealth Boots;Slink Boots;Harpyskin Boots;Velour Boots;Cloudwhisper Boots;Windbreak Boots;Stormrider Boots;Wool Shoes;Velvet Slippers;Silk Slippers;Scholar Boots;Satin Slippers;Samite Slippers;Conjurer Boots;Arcanist Slippers;Sorcerer Boots;Sage Slippers;Warlock Boots;Duskwalk Slippers;Nightwind Slippers;Dreamquest Slippers;Leatherscale Boots;Ironscale Boots;Bronzescale Boots;Steelscale Boots;Serpentscale Boots;Wyrmscale Boots;Hydrascale Boots;Dragonscale Boots;Chimerascale Boots;Wyvernscale Boots;Chain Boots;Ringmail Boots;Mesh Boots;Riveted Boots;Zealot Boots;Soldier Boots;Legion Boots;Crusader Boots;Martyr Boots;Paladin Boots;Wrapped Boots;Strapped Boots;Clasped Boots;Shackled Boots;Trapper Boots;Ambush Boots;Carnal Boots;Assassin's Boots;Murder Boots;Infiltrator Boots;Phantom Boots;Avian Slippers;Two-Toned Boots;Fugitive Boots;Runic Greaves;Runic Sollerets;Runic Sabatons;Golden Caligae|sort base 1 Gloves:Iron Gauntlets;Plated Gauntlets;Bronze Gauntlets;Steel Gauntlets;Antique Gauntlets;Ancient Gauntlets;Goliath Gauntlets;Vaal Gauntlets;Titan Gauntlets;Precursor Gauntlets;Leviathan Gauntlets;Preserving Gauntlets;Guarding Gauntlets;Thwarting Gauntlets;Rawhide Gloves;Goathide Gloves;Deerskin Gloves;Nubuck Gloves;Eelskin Gloves;Sharkskin Gloves;Shagreen Gloves;Stealth Gloves;Slink Gloves;Harpyskin Gloves;Velour Gloves;Tinker Gloves;Apprentice Gloves;Trapsetter Gloves;Wool Gloves;Velvet Gloves;Silk Gloves;Embroidered Gloves;Satin Gloves;Samite Gloves;Conjurer Gloves;Arcanist Gloves;Sorcerer Gloves;Sage Gloves;Warlock Gloves;Leyline Gloves;Aetherwind Gloves;Nexus Gloves;Fishscale Gauntlets;Ironscale Gauntlets;Bronzescale Gauntlets;Steelscale Gauntlets;Serpentscale Gauntlets;Wyrmscale Gauntlets;Hydrascale Gauntlets;Dragonscale Gauntlets;Chimerascale Gauntlets;Wyvernscale Gauntlets;Chain Gloves;Ringmail Gloves;Mesh Gloves;Riveted Gloves;Zealot Gloves;Soldier Gloves;Legion Gloves;Crusader Gloves;Martyr Gloves;Paladin Gloves;Wrapped Mitts;Strapped Mitts;Clasped Mitts;Trapper Mitts;Ambush Mitts;Carnal Mitts;Assassin's Mitts;Murder Mitts;Infiltrator Mitts;Phantom Mitts;Spiked Gloves;Gripped Gloves;Fingerless Silk Gloves;Apothecary's Gloves;Runic Gloves;Runic Gages;Runic Gauntlets;Golden Bracers|sort base 1 Life Flask:Small Life Flask;Medium Life Flask;Large Life Flask;Greater Life Flask;Grand Life Flask;Giant Life Flask;Colossal Life Flask;Sacred Life Flask;Hallowed Life Flask;Sanctified Life Flask;Divine Life Flask;Eternal Life Flask|sort base 1 Mana Flask:Small Mana Flask;Medium Mana Flask;Large Mana Flask;Greater Mana Flask;Grand Mana Flask;Giant Mana Flask;Colossal Mana Flask;Sacred Mana Flask;Hallowed Mana Flask;Sanctified Mana Flask;Divine Mana Flask;Eternal Mana Flask|sort base 1 Hybrid Flask:Small Hybrid Flask;Medium Hybrid Flask;Large Hybrid Flask;Colossal Hybrid Flask;Sacred Hybrid Flask;Hallowed Hybrid Flask|sort base 1 Utility Flask:Diamond Flask;Ruby Flask;Sapphire Flask;Topaz Flask;Granite Flask;Quicksilver Flask;Amethyst Flask;Quartz Flask;Jade Flask;Basalt Flask;Aquamarine Flask;Stibnite Flask;Sulphur Flask;Silver Flask;Bismuth Flask;Gold Flask;Corundum Flask;Iron Flask|sort base 1 Quiver:Serrated Arrow Quiver;Two-Point Arrow Quiver;Sharktooth Arrow Quiver;Blunt Arrow Quiver;Fire Arrow Quiver;Broadhead Arrow Quiver;Penetrating Arrow Quiver;Spike-Point Arrow Quiver;Feathered Arrow Quiver;Blazing Arrow Quiver;Vile Arrow Quiver;Heavy Arrow Quiver;Primal Arrow Quiver;Artillery Quiver;Cured Quiver;Rugged Quiver;Conductive Quiver;Heavy Quiver;Light Quiver;Ornate Quiver|sort base 1 Jewel:Crimson Jewel;Viridian Jewel;Cobalt Jewel;Large Cluster Jewel;Medium Cluster Jewel;Small Cluster Jewel;Mycelium Core;Prismatic Jewel;Timeless Jewel|sort base 1 Abyss Jewel:Murderous Eye Jewel;Searching Eye Jewel;Hypnotic Eye Jewel;Ghastly Eye Jewel;Assembled Eye Jewel|sort base 1 Unique Fragment:Vaal Aspect;Primordial Fragment|sort base 1 Relic:Censer Relic;Processional Relic;Candlestick Relic;Urn Relic;Coffer Relic;Tome Relic;Papyrus Relic|sort base 1 Sanctum Relic:Sanctified Relic|sort base 1 Tincture:Ironwood Tincture;Ashbark Tincture;Fulgurite Tincture;Poisonberry Tincture;Rosethorn Tincture;Oakbranch Tincture;Borealwood Tincture;Blood Sap Tincture;Prismatic Tincture;Sporebloom Tincture|sort base 1 Charm:Ursine Charm;Lupine Charm;Corvine Charm|sort base 2 One Hand Sword:Golden Blade;Shortsword;Broadsword;Sanctuary Sword;Scimitar;Charred Shortsword;Sickle Sword;Slaughter Blade;Treasured Blade;Cutlass;Runic Shortsword;Kopis;Commander Sword;Falchion;Gothic Sword;Dark Blade;Mortuary Sword;Sabre;Molten Shortsword;Messer;Machete;Kalguuran Shortsword;Imperial Sword;Vampiric Sword;Temporal Blade|sort base 2 Fishing Rod:Fishing Rod|sort base 2 Jewel:Ruby;Emerald;Sapphire;Diamond;Time-Lost Ruby;Time-Lost Emerald;Time-Lost Sapphire;Time-Lost Diamond;Timeless Jewel|sort base 2 Dagger:Ethereal Blade;Glass Shank;Crone Knife;Simple Dagger;Skinning Knife;Moon Dagger;Engraved Knife;Obsidian Dagger;Bloodletting Dagger;Mail Breaker;Phantom Kris;Parrying Dagger;Charged Dirk;Cinquedea;Hexed Blade;Honed Dagger;Crescent Dagger;Ornate Knife;Midnight Dirk;Ritual Dagger;Plate Piercer;Spectral Kris;Storm Dagger;Winged Dagger|people base 2 Ezomyte:Shortsword;Broadsword;Sanctuary Sword;Corroded Longsword;Bastard Sword;Vampiric Longsword;Dull Hatchet;Hook Axe;Bearded Axe;Splitting Greataxe;Light Halberd;Executioner Greataxe;Wooden Club;Smithing Hammer;Slim Mace;Felled Greatclub;Oak Greathammer;Forge Maul;Hardwood Spear;Ironhead Spear;Hunting Spear;Crude Claw;Pict Claw;Wolfbone Claw;Glass Shank;Crone Knife;Simple Dagger;Hexed Blade;Honed Dagger;Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Splintered Flail;Chain Flail;Holy Flail;Crude Bow;Shortbow;Warden Bow;Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Basket Trap;Clay Trap;Clamping Trap;Jaw Trap;Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Rusted Cuirass;Fur Plate;Iron Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Chain Mail;Rogue Armour;Pilgrim Vestments;Pelt Mantle;Hermit Garb;Waxed Jacket;Rusted Greathelm;Soldier Greathelm;Shabby Hood;Felt Cap;Twig Circlet;Wicker Tiara;Brimmed Helm;Guarded Helm;Iron Crown;Horned Crown;Hewn Mask;Face Mask;Stocky Mitts;Riveted Mitts;Suede Bracers;Firm Bracers;Torn Gloves;Sombre Gloves;Ringmail Gauntlets;Rope Cuffs;Gauze Wraps;Rough Greaves;Iron Greaves;Rawhide Boots;Laced Boots;Straw Sandals;Wrapped Sandals;Mail Sabatons;Padded Leggings;Frayed Shoes;Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Hardwood Targe;Pelage Targe;Blazon Crest Shield;Sigil Crest Shield;Leather Buckler;Wooden Buckler;Plated Buckler;Twig Focus;Woven Focus;Antler Focus;Orichalcum Spear;Stalking Spear;Spiny Talisman;Ashbark Talisman|people base 2 Maraketh:Scimitar;Charred Shortsword;Sickle Sword;Rippled Longsword;Ritual Sword;Arced Blade;Extended Cleaver;Bandit Hatchet;Crescent Axe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Spiked Club;Warpick;Plated Mace;Studded Greatclub;Cultist Greathammer;Temple Maul;Winged Spear;War Spear;Forked Spear;Forked Claw;Plated Claw;Edged Claw;Skinning Knife;Moon Dagger;Engraved Knife;Crescent Dagger;Ornate Knife;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Iron Flail;Twin Flail;Slender Flail;Recurve Bow;Composite Bow;Dualstring Bow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Urn Trap;Brazier Trap;Bladed Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Familial Talisman;Frenzied Talisman;Primal Talisman;Raider Plate;Maraketh Cuirass;Steel Plate;Shrouded Vest;Rhoahide Coat;Studded Vest;Bone Raiment;Silk Robe;Keth Raiment;Vagabond Armour;Cloaked Mail;Mail Vestments;Shaman Mantle;Marabout Garb;Wayfarer Jacket;Wrapped Greathelm;Spired Greathelm;Lace Hood;Swathed Cap;Beaded Circlet;Chain Tiara;Visored Helm;Cowled Helm;Cultist Crown;Martyr Crown;Hooded Mask;Veiled Mask;Tempered Mitts;Bolstered Mitts;Bound Bracers;Sectioned Bracers;Stitched Gloves;Jewelled Gloves;Layered Gauntlets;Aged Cuffs;Linen Wraps;Bronze Greaves;Trimmed Greaves;Embossed Boots;Studded Boots;Lattice Sandals;Silk Slippers;Braced Sabatons;Secured Leggings;Threaded Shoes;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Studded Targe;Crescent Targe;Emblem Crest Shield;Jingling Crest Shield;Iron Buckler;Ridged Buckler;Spiked Buckler;Engraved Focus;Tonal Focus;Crystal Focus;Howling Talisman;Intricate Crossbow;Conscripted Instrument;Soaring Spear;Pronged Spear;Flying Spear;Fang Talisman;Fungal Talisman;Alpha Talisman|people base 2 Vaal:Slaughter Blade;Treasured Blade;Flourished Longsword;Saw Blade;Carving Hatchet;Sacrificial Axe;Rending Halberd;Jagged Greataxe;Brigand Mace;Construct Hammer;Leaden Greathammer;Crumbling Maul;Barbed Spear;Broad Spear;Arced Claw;Hooked Claw;Obsidian Dagger;Bloodletting Dagger;Midnight Dirk;Ritual Dagger;Slicing Quarterstaff;Barrier Quarterstaff;Stone Flail;Ring Flail;Cultist Bow;Zealot Bow;Bombard Crossbow;Construct Crossbow;Spike Trap;Conduit Trap;Voltaic Trap;Rabid Talisman;Vicious Talisman;Full Plate;Vaal Cuirass;Scout's Vest;Serpentscale Coat;Votive Raiment;Altar Robe;Explorer Armour;Scale Mail;Ironclad Vestments;Sacrificial Mantle;Anchorite Garb;Scalper's Jacket;Elite Greathelm;Warrior Greathelm;Hunter Hood;Viper Cap;Feathered Tiara;Gold Circlet;Shielded Helm;Heavy Crown;Tribal Mask;Moulded Mitts;Spined Bracers;Intricate Gloves;Doubled Gauntlets;Goldcast Cuffs;Spiral Wraps;Stone Greaves;Lizardscale Boots;Feathered Sandals;Stacked Sabatons;Pelt Leggings;Hunting Shoes;Heraldric Tower Shield;Stone Tower Shield;Chiseled Targe;Feathered Targe;Sectarian Crest Shield;Omen Crest Shield;Ringed Buckler;Edged Buckler;Voodoo Focus;Plumed Focus;Fury Talisman;Cruel Talisman;Grand Spear;Spiked Spear;Maji Talisman;Wildwood Talisman|people base 2 Karui:Cutlass;Runic Shortsword;Kopis;Kalguuran Shortsword;Arming Longsword;Chieftain Sword;Claymore;Ancestral Sword;Boarding Hatchet;Fury Cleaver;Reaver Glaive;Ember Greataxe;Morning Star;Jade Club;Pointed Maul;Totemic Greatclub;Crossblade Spear;Seaglass Spear;Mail Breaker;Phantom Kris;Plate Piercer;Spectral Kris;Hefty Quarterstaff;Smooth Quarterstaff;Guarded Flail;Icicle Flail;Artillery Bow;Tribal Bow;Blackfire Crossbow;Piercing Crossbow;Snare Trap;Lead Trap;Hook Trap;Heavy Trap;Voltfang Talisman;Lumbering Talisman;Juggernaut Plate;Chieftain Cuirass;Corsair Vest;Smuggler Coat;Elementalist Robe;Mystic Raiment;Knight Armour;Ancestral Mail;Cleric Vestments;Tideseer Mantle;Scoundrel Jacket;Ascetic Garb;Commander Greathelm;Fierce Greathelm;Corsair Cap;Leatherbound Hood;Vermeil Circlet;Jade Tiara;Closed Helm;Spiritbone Crown;Solid Mask;Detailed Mitts;Fine Bracers;Pauascale Gloves;Plate Gauntlets;Kalguuran Cuffs;Buckled Wraps;Reefsteel Greaves;Flared Boots;Flax Sandals;Covered Sabatons;Weaver Leggings;Steelpoint Shoes;Crucible Tower Shield;Ancestor Tower Shield;Stratified Targe;Carved Targe;Wayward Crest Shield;Seer Crest Shield;Laminate Buckler;Pearl Buckler;Runed Focus;Whorl Focus;Warlord Cuirass;Corsair Coat;Feathered Raiment;Thane Mail;Seastorm Mantle;Austere Garb;Imperial Greathelm;Freebooter Cap;Ancestral Tiara;Gladiatorial Helm;Cryptic Crown;Grinning Mask;Massive Mitts;Polished Bracers;Sirenscale Gloves;Blacksteel Gauntlets;Adherent Cuffs;Tethering Bands;Secured Wraps;Tasalian Greaves;Drakeskin Boots;Sekhema Sandals;Blacksteel Sabatons;Cryptic Leggings;Daggerfoot Shoes;Tawhoan Tower Shield;Golden Targe;Venerable Defender;Blacksteel Crest Shield;Desert Buckler;Tasalian Focus;Akoyan Club;Tawhoan Greatclub;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Obliterator Bow;Chieftain Bow;Infernal Crossbow;Elegant Crossbow;Guardian Spear;Akoyan Spear;Thunder Talisman;Jade Talisman;Runemastered Verisium Cuffs|people base 2 Oriath:Commander Sword;Falchion;Twilight Longsword;Regalia Longsword;Ornate Longsword;Holy Longsword;Battle Axe;Profane Cleaver;Ceremonial Halberd;Monument Greataxe;Lumen Mace;Execratus Hammer;Greatmace;Precise Greathammer;Bladed Spear;Striking Spear;Parrying Dagger;Charged Dirk;Storm Dagger;Anima Quarterstaff;Graceful Quarterstaff;Tearing Flail;Great Flail;Double Limb Bow;Greatbow;Cumbrous Crossbow;Dedalian Crossbow;Medallion Trap;Clockwork Trap;Mechanised Trap;Roaring Talisman;Wingbeat Talisman;Colosseum Plate;Champion Cuirass;Strider Vest;Hardleather Coat;Imperial Robe;Scholar's Raiment;Lamellar Mail;Gladiator Armour;Gilded Vestments;Venerated Mantle;Clandestine Jacket;Monastic Garb;Sentinel Greathelm;Goliath Greathelm;Noble Circlet;Twilight Tiara;Decorated Helm;Lavish Crown;Shaded Mask;Titan Mitts;Hardened Bracers;Embroidered Gloves;Burnished Gauntlets;Righteous Cuffs;Furtive Wraps;Monument Greaves;Leatherplate Boots;Studded Sandals;Flexile Sabatons;Gilt Leggings;Velour Shoes;Phalanx Tower Shield;Defiant Tower Shield;Mosaic Targe;Aureate Targe;Stoic Crest Shield;Empyreal Crest Shield;Ornate Buckler;Array Buckler;Attuned Focus;Radiant Focus;Pious Quarterstaff;Warbow;Temple Spear|sort base 2 Two Hand Sword:Corroded Longsword;Bastard Sword;Vampiric Longsword;Rippled Longsword;Ritual Sword;Arced Blade;Flourished Longsword;Saw Blade;Arming Longsword;Chieftain Sword;Claymore;Twilight Longsword;Montante;Regalia Longsword;Dread Longsword;Greatsword;Khanda;Flamberge;Hungering Longsword;Lithe Blade;Balanced Longsword;Ancestral Sword;Ornate Longsword;Holy Longsword;Tyrant Blade;Covetous Blade;Cursed Blade;Primordial Blade;Keyblade|sort base 2 One Hand Axe:Dull Hatchet;Hook Axe;Bearded Axe;Extended Cleaver;Bandit Hatchet;Crescent Axe;Carving Hatchet;Sacrificial Axe;Boarding Hatchet;Fury Cleaver;Battle Axe;Profane Cleaver;Dread Hatchet|sort base 2 Two Hand Axe:Splitting Greataxe;Light Halberd;Executioner Greataxe;Arched Greataxe;Elegant Glaive;Savage Greataxe;Rending Halberd;Jagged Greataxe;Reaver Glaive;Ember Greataxe;Ceremonial Halberd;Monument Greataxe;Vile Greataxe|sort base 2 One Hand Mace:Wooden Club;Smithing Hammer;Slim Mace;Spiked Club;Warpick;Plated Mace;Brigand Mace;Construct Hammer;Morning Star;Jade Club;Lumen Mace;Execratus Hammer;Torment Club;Kalguuran Forgehammer;Calescent Hammer;Flared Mace;Battle Pick;Marching Mace;Bandit Mace;Structured Hammer;Flanged Mace;Crown Mace;Molten Hammer;Strife Pick;Fortified Hammer;Marauding Mace;Akoyan Club|sort base 2 Two Hand Mace:Felled Greatclub;Oak Greathammer;Forge Maul;Studded Greatclub;Cultist Greathammer;Temple Maul;Leaden Greathammer;Crumbling Maul;Pointed Maul;Totemic Greatclub;Greatmace;Precise Greathammer;Giant Maul;Snakewood Greathammer;Blacksmith Maul;Zealot Greathammer;Solemn Maul;Heavy Greathammer;Disintegrating Maul;Anvil Maul;Sacred Maul;Ironwood Greathammer;Fanatic Greathammer;Ruination Maul;Massive Greathammer;Tawhoan Greatclub;Aberrant Sledge|sort base 2 Spear:Hardwood Spear;Ironhead Spear;Hunting Spear;Winged Spear;War Spear;Forked Spear;Barbed Spear;Broad Spear;Crossblade Spear;Seaglass Spear;Bladed Spear;Striking Spear;Helix Spear;Steelhead Spear;Coursing Spear;Swift Spear;Branched Spear;Jagged Spear;Massive Spear;Orichalcum Spear;Soaring Spear;Pronged Spear;Stalking Spear;Flying Spear;Grand Spear;Spiked Spear;Guardian Spear;Akoyan Spear;Temple Spear|sort base 2 Claw:Crude Claw;Pict Claw;Wolfbone Claw;Forked Claw;Plated Claw;Edged Claw;Arced Claw;Hooked Claw;Razorglass Claw;Sharktooth Claw;Armoured Claw;Piercing Claw;Talon Claw|sort base 2 Quarterstaff:Wrapped Quarterstaff;Long Quarterstaff;Gothic Quarterstaff;Crackling Quarterstaff;Crescent Quarterstaff;Steelpoint Quarterstaff;Slicing Quarterstaff;Barrier Quarterstaff;Hefty Quarterstaff;Smooth Quarterstaff;Anima Quarterstaff;Graceful Quarterstaff;Aeonic Quarterstaff;Reaching Quarterstaff;Barbarous Quarterstaff;Arcing Quarterstaff;Waxing Quarterstaff;Bladed Quarterstaff;Guardian Quarterstaff;Sinister Quarterstaff;Lunar Quarterstaff;Striking Quarterstaff;Bolting Quarterstaff;Aegis Quarterstaff;Razor Quarterstaff;Skullcrusher Quarterstaff;Dreaming Quarterstaff;Pious Quarterstaff;Warding Quarterstaff|sort base 2 Flail:Splintered Flail;Chain Flail;Holy Flail;Iron Flail;Twin Flail;Slender Flail;Stone Flail;Ring Flail;Guarded Flail;Icicle Flail;Tearing Flail;Great Flail;Abyssal Flail|sort base 2 Wand:Withered Wand;Bone Wand;Attuned Wand;Siphoning Wand;Volatile Wand;Galvanic Wand;Acrid Wand;Offering Wand;Frigid Wand;Searing Wand;Torture Wand;Critical Wand;Primordial Wand;Dueling Wand;Twisted Wand;Runic Fork|sort base 2 Staff:Ashen Staff;Gelid Staff;Voltaic Staff;Druidic Staff;Pyrophyte Staff;Chiming Staff;Rending Staff;Reaping Staff;Icicle Staff;Roaring Staff;Paralysing Staff;Sanctified Staff;Dark Staff;Ravenous Staff;Permafrost Staff;Reflecting Staff;Perching Staff;Rotwood Oar;Crystal Staff|sort base 2 Bow:Crude Bow;Shortbow;Warden Bow;Recurve Bow;Composite Bow;Dualstring Bow;Cultist Bow;Zealot Bow;Artillery Bow;Tribal Bow;Double Limb Bow;Greatbow;Heavy Bow;Snakewood Shortbow;Protector Bow;Rider Bow;Twin Bow;Adherent Bow;Militant Bow;Ironwood Shortbow;Cavalry Bow;Guardian Bow;Gemini Bow;Fanatic Bow;Warmonger Bow;Obliterator Bow;Chieftain Bow;Warbow;Heartwood Shortbow|sort base 2 Crossbow:Makeshift Crossbow;Tense Crossbow;Sturdy Crossbow;Varnished Crossbow;Dyad Crossbow;Alloy Crossbow;Bombard Crossbow;Construct Crossbow;Blackfire Crossbow;Piercing Crossbow;Cumbrous Crossbow;Dedalian Crossbow;Esoteric Crossbow;Taut Crossbow;Robust Crossbow;Painted Crossbow;Twin Crossbow;Cannonade Crossbow;Bleak Crossbow;Stout Crossbow;Engraved Crossbow;Flexed Crossbow;Gemini Crossbow;Intricate Crossbow;Siege Crossbow;Desolate Crossbow;Infernal Crossbow;Elegant Crossbow;Extravagant Crossbow;Trarthan Cannon;Conscripted Instrument|sort base 2 Sceptre:Rattling Sceptre;Stoic Sceptre;Lupine Sceptre;Omen Sceptre;Ochre Sceptre;Shrine Sceptre;Devouring Sceptre;Clasped Sceptre;Devotional Sceptre;Wrath Sceptre;Aromatic Sceptre;Chronal Sceptre;Hallowed Sceptre|sort base 2 Trap:Basket Trap;Clay Trap;Clamping Trap;Urn Trap;Brazier Trap;Bladed Trap;Spike Trap;Conduit Trap;Snare Trap;Lead Trap;Medallion Trap;Clockwork Trap;Refined Trap;Jaw Trap;Amphora Trap;Arsonist's Trap;Lethal Trap;Voltaic Trap;Hook Trap;Heavy Trap;Mechanised Trap;Masterwork Trap|sort base 2 Talisman:Changeling Talisman;Nettle Talisman;Cinderbark Talisman;Familial Talisman;Frenzied Talisman;Primal Talisman;Rabid Talisman;Vicious Talisman;Voltfang Talisman;Lumbering Talisman;Roaring Talisman;Wingbeat Talisman;Condemned Talisman;Howling Talisman;Fury Talisman;Cruel Talisman;Spiny Talisman;Ashbark Talisman;Fang Talisman;Fungal Talisman;Alpha Talisman;Maji Talisman;Wildwood Talisman;Thunder Talisman;Jade Talisman|sort base 2 Body Armour:Rusted Cuirass;Fur Plate;Iron Cuirass;Raider Plate;Maraketh Cuirass;Steel Plate;Full Plate;Vaal Cuirass;Juggernaut Plate;Chieftain Cuirass;Colosseum Plate;Champion Cuirass;Glorious Plate;Conqueror Plate;Abyssal Cuirass;Leather Vest;Quilted Vest;Pathfinder Coat;Shrouded Vest;Rhoahide Coat;Studded Vest;Scout's Vest;Serpentscale Coat;Corsair Vest;Smuggler Coat;Strider Vest;Hardleather Coat;Exquisite Vest;Belted Coat;Adorned Coat;Tattered Robe;Feathered Robe;Hexer's Robe;Bone Raiment;Silk Robe;Keth Raiment;Votive Raiment;Altar Robe;Elementalist Robe;Mystic Raiment;Imperial Robe;Scholar's Raiment;Havoc Raiment;Arcane Raiment;Enlightened Robe;Chain Mail;Rogue Armour;Vagabond Armour;Cloaked Mail;Explorer Armour;Scale Mail;Knight Armour;Ancestral Mail;Lamellar Mail;Gladiator Armour;Heroic Armour;Tournament Mail;Overclad Armour;Pilgrim Vestments;Pelt Mantle;Mail Vestments;Shaman Mantle;Ironclad Vestments;Sacrificial Mantle;Cleric Vestments;Tideseer Mantle;Gilded Vestments;Venerated Mantle;Revered Vestments;Corvus Mantle;Zenith Vestments;Ornate Ringmail;Ancient Mail;Hermit Garb;Waxed Jacket;Marabout Garb;Wayfarer Jacket;Anchorite Garb;Scalper's Jacket;Scoundrel Jacket;Ascetic Garb;Clandestine Jacket;Monastic Garb;Reckoner Jacket;Umbral Garb;Assassin Garb;Garment;Grand Regalia;Sacrificial Regalia;Grasping Mail;Runefather's Grasping Mail;Golden Plate;Barbarian Plate;Rugged Cuirass;Sandsworn Cuirass;Elegant Plate;Heavy Plate;Stone Cuirass;Patchwork Vest;Hunting Coat;Riding Coat;Layered Vest;Runner Vest;Lizardscale Coat;Avian Robe;Cursespeaker's Robe;Luxurious Robe;River Raiment;Adherent's Raiment;Ceremonial Robe;Ring Mail;Scoundrel Armour;Wanderer Armour;Mantled Mail;Trailblazer Armour;Golden Mail;Templar Vestments;Bearskin Mantle;Chain Vestments;Occultist Mantle;Plated Vestments;Heartcarver Mantle;Oiled Jacket;Evangelist Garb;Itinerant Jacket;Hatungo Garb;Hawker's Jacket;Soldier Cuirass;Ornate Plate;Utzaal Cuirass;Warlord Cuirass;Swiftstalker Coat;Slipstrike Vest;Wyrmscale Coat;Corsair Coat;Vile Robe;Flowing Raiment;Sacramental Robe;Feathered Raiment;Dastard Armour;Shrouded Mail;Death Mail;Thane Mail;Maji Platemail;Wolfskin Mantle;Conjurer Mantle;Death Mantle;Seastorm Mantle;Sleek Jacket;Rambler Jacket;Falconer's Jacket;Austere Garb;Primal Markings;Golden Mantle;Torment Jacket|sort base 2 Helmet:Rusted Greathelm;Soldier Greathelm;Wrapped Greathelm;Spired Greathelm;Elite Greathelm;Warrior Greathelm;Commander Greathelm;Fierce Greathelm;Sentinel Greathelm;Goliath Greathelm;Guardian Greathelm;Shabby Hood;Felt Cap;Lace Hood;Swathed Cap;Hunter Hood;Viper Cap;Corsair Cap;Leatherbound Hood;Velvet Cap;Covert Hood;Plumed Cap;Twig Circlet;Wicker Tiara;Beaded Circlet;Chain Tiara;Feathered Tiara;Gold Circlet;Vermeil Circlet;Jade Tiara;Noble Circlet;Twilight Tiara;Magus Tiara;Brimmed Helm;Guarded Helm;Visored Helm;Cowled Helm;Shielded Helm;Closed Helm;Decorated Helm;Gallant Helm;Ancient Visor;Iron Crown;Horned Crown;Cultist Crown;Martyr Crown;Heavy Crown;Spiritbone Crown;Lavish Crown;Archon Crown;Tenebrous Crown;Hewn Mask;Face Mask;Hooded Mask;Veiled Mask;Tribal Mask;Solid Mask;Shaded Mask;Death Mask;Grand Visage;Golden Visage;Corroded Greathelm;Mercenary Greathelm;Homeguard Greathelm;Elegant Greathelm;Noble Greathelm;Rotted Hood;Wool Cap;Narrow Hood;Wrapped Cap;Deerstalker Hood;Druidic Circlet;Avian Tiara;Desert Circlet;Sandsworn Tiara;Jungle Tiara;Domed Helm;Engraved Helm;Soldier Helm;Cabalist Helm;Cassis Helm;Mailed Crown;Forest Crown;Zealot Crown;Hallowed Crown;Inquisitor Crown;Oak Mask;Bandit Mask;Skulking Mask;Pariah Mask;Avian Mask;Warmonger Greathelm;Masked Greathelm;Paragon Greathelm;Imperial Greathelm;Woven Cap;Desert Cap;Trapper Hood;Freebooter Cap;Skycrown Tiara;Sorcerous Tiara;Kamasan Tiara;Ancestral Tiara;Warded Helm;Cryptic Helm;Champion Helm;Gladiatorial Helm;Druidic Crown;Saintly Crown;Divine Crown;Cryptic Crown;Brigand Mask;Faridun Mask;Soaring Mask;Grinning Mask;Golden Wreath|sort base 2 Gloves:Stocky Mitts;Riveted Mitts;Tempered Mitts;Bolstered Mitts;Moulded Mitts;Detailed Mitts;Titan Mitts;Destroyer Mitts;Suede Bracers;Firm Bracers;Bound Bracers;Sectioned Bracers;Spined Bracers;Fine Bracers;Hardened Bracers;Engraved Bracers;Torn Gloves;Sombre Gloves;Stitched Gloves;Jewelled Gloves;Intricate Gloves;Pauascale Gloves;Embroidered Gloves;Adorned Gloves;Ringmail Gauntlets;Layered Gauntlets;Doubled Gauntlets;Plate Gauntlets;Burnished Gauntlets;Ornate Gauntlets;Ancient Gauntlets;Rope Cuffs;Aged Cuffs;Goldcast Cuffs;Kalguuran Cuffs;Righteous Cuffs;Signet Cuffs;Gauze Wraps;Linen Wraps;Spiral Wraps;Buckled Wraps;Furtive Wraps;Utility Wraps;Grand Manchettes;Golden Bracers;Plated Mitts;Elegant Mitts;Ancient Mitts;Feathered Mitts;Hunting Bracers;Swift Bracers;Refined Bracers;Spiked Bracers;Ominous Gloves;Embellished Gloves;Baroque Gloves;Gold Gloves;Ironmail Gauntlets;Captain Gauntlets;Zealot Gauntlets;Braided Cuffs;Heirloom Cuffs;Ornate Cuffs;Bandage Wraps;Cambric Wraps;Adorned Wraps;Knightly Mitts;Ornate Mitts;Vaal Mitts;Massive Mitts;Stalking Bracers;Grand Bracers;Barbed Bracers;Polished Bracers;Grim Gloves;Opulent Gloves;Vaal Gloves;Sirenscale Gloves;Steelmail Gauntlets;Commander Gauntlets;Cultist Gauntlets;Blacksteel Gauntlets;Bound Cuffs;Ancient Cuffs;Gleaming Cuffs;Adherent Cuffs;Tethering Bands;War Wraps;Elegant Wraps;Vaal Wraps;Secured Wraps;Fists of Stone;Runemastered Verisium Cuffs|sort base 2 Boots:Rough Greaves;Iron Greaves;Bronze Greaves;Trimmed Greaves;Stone Greaves;Reefsteel Greaves;Monument Greaves;Totemic Greaves;Rawhide Boots;Laced Boots;Embossed Boots;Studded Boots;Lizardscale Boots;Flared Boots;Leatherplate Boots;Embroidered Boots;Featherweight Boots;Straw Sandals;Wrapped Sandals;Lattice Sandals;Silk Slippers;Feathered Sandals;Flax Sandals;Studded Sandals;Elaborate Sandals;Mail Sabatons;Braced Sabatons;Stacked Sabatons;Covered Sabatons;Flexile Sabatons;Bold Sabatons;Padded Leggings;Secured Leggings;Pelt Leggings;Weaver Leggings;Gilt Leggings;Pious Leggings;Ancient Leggings;Frayed Shoes;Threaded Shoes;Hunting Shoes;Steelpoint Shoes;Velour Shoes;Bladed Shoes;Grand Cuisses;Golden Greaves;Plated Greaves;Lionheart Greaves;Elegant Greaves;Carved Greaves;Bound Boots;Sleek Boots;Serpentscale Boots;Laced Sandals;Bangled Sandals;Elegant Slippers;Dunerunner Sandals;Soldiering Sabatons;Goldwork Sabatons;Bastion Sabatons;Adherent Leggings;Bound Leggings;Shamanistic Leggings;Wayfarer Shoes;Silverbuckled Shoes;Treerunner Shoes;Bulwark Greaves;Ornate Greaves;Vaal Greaves;Tasalian Greaves;Cinched Boots;Cavalry Boots;Dragonscale Boots;Drakeskin Boots;Bound Sandals;Luxurious Slippers;Sandsworn Sandals;Sekhema Sandals;Veteran Sabatons;Noble Sabatons;Fortress Sabatons;Blacksteel Sabatons;Faithful Leggings;Apostle Leggings;Warlock Leggings;Cryptic Leggings;Wanderer Shoes;Charmed Shoes;Quickslip Shoes;Daggerfoot Shoes;Golden Caligae|sort base 2 Shield:Splintered Tower Shield;Painted Tower Shield;Braced Tower Shield;Barricade Tower Shield;Effigial Tower Shield;Rampart Tower Shield;Heraldric Tower Shield;Stone Tower Shield;Crucible Tower Shield;Ancestor Tower Shield;Phalanx Tower Shield;Defiant Tower Shield;Blacksteel Tower Shield;Golden Shield;Aged Tower Shield;Metalworked Tower Shield;Cultist Tower Shield;Bulwark Tower Shield;Noble Tower Shield;Goldworked Tower Shield;Royal Tower Shield;Fortress Tower Shield;Vaal Tower Shield;Tawhoan Tower Shield;Glacial Fortress;Golden Flame|sort base 2 Targe:Hardwood Targe;Pelage Targe;Studded Targe;Crescent Targe;Chiseled Targe;Feathered Targe;Stratified Targe;Carved Targe;Mosaic Targe;Aureate Targe;Grand Targe;Ironwood Targe;Fur-lined Targe;Mercenary Targe;Polished Targe;Stone Targe;Avian Targe;Mammoth Targe;Baroque Targe;Soaring Targe;Golden Targe;Venerable Defender|sort base 2 Crest Shield:Blazon Crest Shield;Sigil Crest Shield;Emblem Crest Shield;Jingling Crest Shield;Sectarian Crest Shield;Omen Crest Shield;Wayward Crest Shield;Seer Crest Shield;Stoic Crest Shield;Empyreal Crest Shield;Deified Crest Shield;Painted Crest Shield;Engraved Crest Shield;Descry Crest Shield;Dekharan Crest Shield;Quartered Crest Shield;Glowering Crest Shield;Intricate Crest Shield;Sekheman Crest Shield;Vaal Crest Shield;Blacksteel Crest Shield|sort base 2 Buckler:Leather Buckler;Wooden Buckler;Plated Buckler;Iron Buckler;Ridged Buckler;Spiked Buckler;Ringed Buckler;Edged Buckler;Laminate Buckler;Pearl Buckler;Ornate Buckler;Array Buckler;Aegis Buckler;Oak Buckler;Painted Buckler;Coiled Buckler;Spikeward Buckler;Jingling Buckler;Bladeguard Buckler;Gutspike Buckler;Ancient Buckler;Desert Buckler|sort base 2 Focus:Twig Focus;Woven Focus;Antler Focus;Engraved Focus;Tonal Focus;Crystal Focus;Voodoo Focus;Plumed Focus;Runed Focus;Whorl Focus;Attuned Focus;Radiant Focus;Oracular Focus;Wreath Focus;Staghorn Focus;Jingling Focus;Arrayed Focus;Cultist Focus;Hallowed Focus;Druidic Focus;Leyline Focus;Sacred Focus;Tasalian Focus;Runeforged Elegant Focus;Runeforged Magus Focus|sort base 2 Quiver:Broadhead Quiver;Fire Quiver;Sacral Quiver;Two-Point Quiver;Blunt Quiver;Toxic Quiver;Serrated Quiver;Primed Quiver;Penetrating Quiver;Volant Quiver;Visceral Quiver|sort base 2 Amulet:Crimson Amulet;Azure Amulet;Amber Amulet;Jade Amulet;Lapis Amulet;Lunar Amulet;Bloodstone Amulet;Stellar Amulet;Solar Amulet;Gold Amulet;Pearlescent Amulet;Veridical Chain;Scarlet Pendant;Lament Amulet;Portent Amulet;Absent Amulet;Corona Amulet;Dusk Amulet;Gloam Amulet;Penumbra Amulet;Tenebrous Amulet;Twisted Amulet;Distorted Amulet;Enriched Bloodstone Amulet;Enriched Crimson Amulet|sort base 2 Ring:Iron Ring;Lazuli Ring;Ruby Ring;Sapphire Ring;Topaz Ring;Amethyst Ring;Emerald Ring;Pearl Ring;Prismatic Ring;Gold Ring;Unset Ring;Abyssal Signet;Two-Stone Ring;Biostatic Ring;Vitalic Ring;Mnemonic Ring;Kinetic Ring;Oneiric Ring;Grasping Ring;Ring;Dusk Ring;Gloam Ring;Penumbra Ring;Tenebrous Ring;Breach Ring;Refined Breach Ring;Golden Hoop|sort base 2 Belt:Rawhide Belt;Linen Belt;Wide Belt;Long Belt;Plate Belt;Ornate Belt;Mail Belt;Double Belt;Heavy Belt;Utility Belt;Fine Belt;Loaded Belt;Stalking Belt;Invoking Belt;Sinew Belt;Forking Belt;Golden Obi|sort base 2 Life Flask:Lesser Life Flask;Medium Life Flask;Greater Life Flask;Grand Life Flask;Giant Life Flask;Colossal Life Flask;Gargantuan Life Flask;Transcendent Life Flask;Ultimate Life Flask|sort base 2 Mana Flask:Lesser Mana Flask;Medium Mana Flask;Greater Mana Flask;Grand Mana Flask;Giant Mana Flask;Colossal Mana Flask;Gargantuan Mana Flask;Transcendent Mana Flask;Ultimate Mana Flask;Anemic Flask|sort base 2 Charm:Thawing Charm;Staunching Charm;Antidote Charm;Dousing Charm;Grounding Charm;Stone Charm;Silver Charm;Ruby Charm;Sapphire Charm;Topaz Charm;Amethyst Charm;Golden Charm;Cleansing Charm|sort base 2 Vaal Limb:Guarding Arm;Combat Arm;Caster Arm;Decrepifying Arm;Deflective Arm;Commanding Arm;Evasive Leg;Sprinters Leg;Sturdy Leg;Surefooted Leg;Calm Leg;Restorative Leg|sort base 2 Assassin Coin:Prospero's Coin|people monster 1 Templar:Temple Scholar;Temple Justicar;Twisted Justicar;Depraved Justicar;Bloodsoaked Executioner;Truth Extractor;Confession Extractor;Defiled Extractor;Corrupted Extractor;Blackguard Stalker;Prayer Guard;Resolute Guard;Solar Elemental;Solar Guard;Kiln Mother;Oriath Enforcer;Enthralled Enforcer;Depraved Enforcer;Orphaned Ward;Orphaned Guardian;Slave Catcher;Deranged Slaver;Depraved Slaver;Indoctrinated Slave;Deformed Slave;Slave Driver;Crazed Driver;Temple Adjudicator;Temple Ward;Temple Guard;Temple Guardian;Baranite Sister;Baranite Preacher;Baranite Templar;Baranite Inquisitor;Baranite Cleric;Syndicate Operative;Flame Mother;Flame Creator;Blessed Sister;Syndicate Assassin;Syndicate Agent;Syndicate Silencer;Syndicate Muscle;Syndicate Beheader;Syndicate Enforcer;Apostle of Holy Fire;Ascended Sentinel of Absolution;Effigy of Vulcanism;Effigy of the Slavemaster;Sentinel of Absolution|people monster 1 Bandits:Oak's Sniper;Alira's Deadeye;Oak's Devoted;Kraityn's Sentry;Imperial Vanguard;Callow Sniper;Kraityn's Scout;Shadow Archer;Alira's Blood Hand;Kraityn's Stalwart;Guard Stalwart;Oak's Fist;Oak's Guardian;Treacherous Deserter;Guard Archer;Kraityn's High Guard;Alira's Souleye;Doedre's Fanatic;Alira's Martyr;Alira's Blood Guard;Callow Thug;Shadow Stalker;Heartless Deserter;Kraityn's Thrall;Highwayman;Kraityn's Aspirant;Oak's Brute;Ryslatha's Devoted;Ryslatha's Brute;Devoted Bandit;Enterprising Bandit;Wolfpack Ranger;Wolfpack Guard;Stag Acolyte;Ralakesh's Horn;Bear Acolyte;Ralakesh's Claw;Boar Acolyte;Ralakesh's Tusk;Rotting Stalwart;Hired Ruffian;Hired Thug;Imperial Legionaire;Imperial Archer;Fairgraves' Corsair;Savvy Mariner;Deadly Buccaneer;Lost Corsair;Lost Mariner;Lost Buccaneer;Fairgraves' Purser;Corrupted Deadeye;Corrupted Thug;Dockhand Wraith;Effigy of the Wilderness;Lord of the Bow|people monster 1 Cultists:Wailing Widow;Shrieking Witch;Forged Herald;Handmaiden;Primal Feasting Horror;Primal Blisterlord;Warped Regurgitator;Risen Vaal Fanatic;Risen Vaal Advocate;Vaal Zealot;Vaal Fanatic;Vaal Advocate;Chaos Fanatic;Risen Vaal Zealot;Kitava Zealot;Maddened Fanatic;Feast Attendant;Kitava's Herald;Desecrated Thrall;Orphaned Zealot;Orphaned Adjudicator;Heretical Adjudicator;Heretical Ward;Heretical Guardian;Sanguine Sister;Caustic Demon;Bloated Monstrosity|people monster 1 Gladiators:Fighting Bull;Avalanche Rider;Grazing Taurus;Rooster Fiend;Rooster Demon;Talon Archer;Talon Demon;Feral Fowl;War Fowl;Guard Fowl;Loyal Militant;Bone Chewer;Shackled Hellion;Mad Gladiator;Pitbull Demon;Vicious Hound;Pit Butcher;Imperfect Forest Warrior;Forest Warrior;Perfect Forest Warrior;Argus;Gehennix;Ossified Gargoyle|people monster 1 Karui:Kaom's Chosen;Tukohama's Vanguard;Bloodbound Warrior;Frenzymonger;Honoured Sage;Hinekora's Horn;Death's Guide;Sunset Sage;Warcaller;Riptide;Trawler;Moon Dancer;Tidecaller;Firebreather;Storm Guard;Tawhoa Shaman;Autumnal Archer;Jadecrafter;Fieldmaster;Blackbark Demolisher;Spearfisher;Mystic Prophet;Storm Conduit;Goliath of Night;Jade Shaman;Jade Spirit;Spear Dancer;Hyrri's Sister;Hyrri's Ambusher;Chosen Loyal;Lavianga's Acolyte;Tukohama's Scout;Tukohama's Warrior;Forgotten Warrior;Imperfect Druidic Alchemist;Druidic Alchemist;Perfect Druidic Alchemist;Honoured Warrior;Inua Totem;Rakango;Vakali Totem|people boss 1 Karui:Riptide;Forgotten Warrior;Forest of Flames;Torchoak Grove;Triskeriaki|people beast 1 Gladiators:Vicious Hound;Farric Pit Hound;Farric Taurus|people boss 2 Karui:Harano, the Meat Carver|people monster 2 Cultists:Cultist Archer;Cultist Daggerdancer;Cultist Witch;Lost Men Necromancer;Lost Men Zealot;Lost Men Subjugator;Lost Men Brute;Blood Priest;Blood Priestess;Cultist Warrior;Cultist Brute;Blood Zealot;Chaotic Zealot;Gelid Zealot;Fiery Zealot;Powered Zealot;Bannerbearing Zealot;Surgical Experimentalist;Vaal Formshifter;Bloodrite Guard;Bloodrite Priest;Chaos Zealot;Righteous Axewielder;Faithful Warrior;Twilight Order Oathsworn;Twilight Order Priest;Bloodbound Archer;Bloodbound Axewielder;Bloodbound Officer;Bloodbound Priest;Bloodbound Soldier;Derelict of Kitava;Execratus Poisoner;Execratus Poleaxe;Execratus Twilight Thug;Gemling Mage;Malcontent of Kitava;Sanguar Acolyte;Sanguar Chimera;Scion of Kitava;Twilight Dogmatist;Twilight Order Attendant;Twilight Order Crusader;Twilight Order Scholar;Twilight Overseer;Twisted Brute;Twisted Faithful;Twisted Sanguimancer;Wyvern Bat|people monster 2 Vaal:Pale-stitched Stalker;Adorned Miscreation;Stone Sentinel;Gold-Melted Sentinel;Rusted Reconstructor;Reconstructor;Shockblade Construct;Rusted Dyna Golem;Crawler Sentinel;Undead Vaal Bladedancer;Undead Vaal Guard;Warrior Transcendent;Bladelash Transcendent;Constructed Monkey;Constructed Monkey Head;Archer Transcendent;Skitter Mine|people boss 2 Cultists:Priest of the Sun;Heldra of the Black Pyre;Missionary Lorandis|people monster 2 Karui:Ancestral Channeler;Firebreather;Blackbark Demolisher;Spearfisher;Riptide;Tasalio Trawler;Blood-fevered Brew-breather;Blood-fevered Hookman;Blood-fevered Spearman;Blood-fevered Axeman;Blood-fevered Warrior;Blood-fevered Maceman;Blood-fevered Wisewoman;Blood-fevered Plaguespreader;Righteous Axewielder;Faithful Warrior;Faithful Archer;Tawhoa's Boar;Tawhoa's Tuatara;Tawhoa Mystic;Ancestral Jadecaster;Ancestral Mask;Ancestral Warhorn;Blood-fevered Arsonist;Carved Hook Dancer;Fossilised Juggernaut;Honoured Warmaster;Jade Spearwoman;Jade Warrior;Ngamahu Ravager;Preserved Warmaster;Unbound Ancestor|people boss 1 Templar:Apostle of Holy Fire;Justicar Casticus;The Risen Matriarch;The Rotten Matriarch|people boss 1 Bandits:Aulen Greychain;Borboss the Bruiser;Enticer of Rot;Sumter the Twisted;The Animal Pack|people boss 1 Gladiators:Avatar of Thunder;Barkhul;Bringer of Blood;Eyepecker;Mevia;Shredder of Gladiators;Steelchaw|people boss 1 Cultists:Plaguewing;The Unending Feast|people monster 2 Gladiators:Bleating Butcher;Bleating Crusher;Bleating Gladiator;Bleating Smasher;Chained Chimera;Faceless Gladiator;Flamehorn Gladiator;Pit Hound;Rageful Minotaur|people monster 2 Templar:Execratus Poleaxe;Execratus Twilight Thug;Gemling Alchemist;Gemling Lieutenant;Gemling Militant;Gemling Pikeman;Gemling Shieldbearer;Gemling Sniper;Twilight Dogmatist;Twilight Order Arbalest;Twilight Order Crusader|sort base 1 Captured Soul:Captured Soul|sort boss 1 Story Boss:Hillock;Rhys of Abram;Fire Fury;Raihara, Tukohama's Loyal;Hailrake;Riptide;Oozeback Bloom;The Dishonoured Queen;Forgotten Warrior;Kadavrus the Defiler;The Dweller of the Deep;Brood Princess;Kuduku, the False God;The Faun;Ironpoint the Forsaken;Chatters;Murderer's Row;Sawbones;Brutus, Lord Incarcerator;Ungulath;Abberath, the Cloven One;Captain Fairgraves;Stranglecharm;Amarissa, Daughter of Merveil;Ambrosia, Daughter of Merveil;Merveil, the Siren;Brinecrack;Calaf, Headstaver;Hollowskull, the Willing Host;Gneiss;The Great White Beast;The Great White Bones;The Bone Sculptor;Bravalo;The Animal Pack;Targoth, Undying Goliath;Archbishop Geofri the Abashed;Black Death;The Noxious Matriarch;Fidelitas, the Mourning;Plague Retch;Kraityn, Scarbearer;Stoneshamble;Targa, Beast Poacher;Seleslatha;Tunnelworm;Alira Darktongue;Captain Arteri;Defiled Proclamation;The Weaver;Icali, Vaal Overseer;Oak, Skullbreaker;Ryslatha, the Puppet Mistress;Gruthkul, Mother of Despair;The Dreadstone;Q'uru;Vaal Oversoul;The Forgotten Daughter;Bundle of Woe;Guard Captain;Perpetus;Hatebeat;Piety;Marceus the Defaced;The Black Phantom;Captain Aurelianus;The Infernal Seal;The Voltaic Seal;The Sword of Solaris;The Goddess of Purity;Dawn, Harbinger of Solaris;The Shipyard Terror;Lecius, the Woebegone;General Gravicius;Fleshrend, Grand Inquisitor;Kole;The Blade of Lunaris;Spinecrack;Dusk, Harbinger of Lunaris;Thistlesage;The Conqueror Wurm;Tyrannursus Maximus;Trinian, Intellectus Prime;Caliga, Imperatrix;Paradisae Venenum;Dominus, High Templar;Draconarius Wilhelm Flamebrand;Imperator Stantinus Bitterblade;Compulsor Octavia Sparkfist;The Hundred Foot Shadow;Voll, Emperor of Purity;Nightwane;Pikerivet;Hammerstorm;Voidscream;The Burning Man;Torchoak Grove;Triskeriaki;King Kaom;Barkhul;Eyepecker;Steelchaw;Daresso, King of Swords;Rudiarius Felix;Mevion;Dimachaeri Cassius;The Bone Queen;Piety, the Abomination;Malachai, The Nightmare;Doedre Darktongue;Maligaro, The Inquisitor;Shavronne of Umbra;The White Death;Overseer Krow;Justicar Casticus;Vilenta;The Matriarch;Utula, Stone and Steel;The Risen Matriarch;Apostle of Holy Fire;Cato, Scholar of Light;Claudius, Corrupted Templar;High Templar Avarius;Osseous Abomination;Aspect of Undeath;Tacitus, Fallen Archivist;Signeus, Grim Visage;Kitava, the Insatiable;Plaguewing;Tukohama, Karui God of War;Fleetfreak;Shavronne the Returned;Reassembled Brutus;Valeria, Warrior Effigy;Tsoagoth, The Brine King;The Wailing Lament;Maligaro, the Artist;Black Death, Pain Unending;Fidelitas, Loyalty Undying;Greust, Lord of the Forest;Quetzal, Champion of Yore;Spiralling Doom;Blightblade;Arakaali, Spinner of Shadows;The Broodmother;Lingering Aberration;Doedre the Vile;Ondar, the Betrayer;Yugul, Reflection of Terror;Hector Titucius, Eternal Servant;Nightbringer Lucius;Tolman;Gemling Legionnaire;Gemling Captain;Effigy of Fear;Regulus, Sun's Herald;Lunaris, Eternal Moon;Solaris, Eternal Sun;Barnabas, Marooned Buccaneer;Fleshbane, Ichor of Death;Winter's Fang;Lamina, the Sand-scoured;Shakari, Queen of the Sands;Boulderback;The Basilisk;Muruk the Awakened;Garukhan, Queen of the Winds;General Adus;Droolmaw;The Depraved Trinity;Doedre, Darksoul;Maligaro, The Broken;Shavronne, Unbound;The Rotten Matriarch;Avarius, Reassembled;The Unending Feast|sort boss 1 Map Boss:Atziri, Queen of the Vaal;Ahuatotli, the Blind;Kurgal, the Blackblooded;Aul, the Crystal King;Venarius;Izaro;Vessel of the Vaal;Q'ura;Y'ara'az;A'alai;Uul-Netol, Unburdened Flesh;Chayula, Who Dreamt;Xoph, Dark Embers;Tul, Creeping Avalanche;Esh, Forked Thought;The Grey Plague;Glace;Thunderskull;Steelpoint the Avenger;Champion of Frost;Penitentiary Incarcerator;Calderus;Arwyn, the Houndmaster;Preethi, Eye-Pecker;Drought Maddened Rhoa;The Eroding One;Tore, Towering Ancient;Yorishi, Aurora-Sage;Jeinei Yuushu;Otesha, the Giantslayer;Executioner Bloodwing;Aulen Greychain;Shrieker Eihal;Breaker Toruul;Mirage of Bones;Titan of the Grove;Unravelling Horror;Witch of the Cauldron;Shavronne the Sickening;Herald of Ashes;Herald of Thunder;Carius, the Unnatural;Pileah, Corpse Burner;Pileah, Burning Corpse;Litanius, the Black Prayer;Bolt Brownfur, Earth Churner;Thena Moga, the Crimson Storm;Ion Darkshroud, the Hungering Blade;Master of the Blade;Massier;Tormented Temptress;Hephaeus, The Hammer;Void Anomaly;Rek'tar, the Breaker;Forest of Flames;Uruk Baleh;El'Abin, Bloodeater;Leli Goya, Daughter of Ash;Bin'aia, Crimson Rain;Gnar, Eater of Carrion;Stonebeak, Battle Fowl;The Forgotten Soldier;The Gorgon;Barthol, the Pure;Barthol, the Corruptor;Shadow of the Vaal;The Apex Assembly;The Winged Death;Arachnoxia;Legius Garhall;Sanctum Enforcer;Sanctum Guardian;Thraxia;Beast of the Pits;Tolman, the Exhumer;Drek, Apex Hunter;Queen of the Great Tangle;Erythrophagia;The Arbiter of Knowledge;The Primal One;Stone of the Currents;Lord of the Ashen Arrow;Puruna, the Challenger;Merveil, the Reflection;Merveil, the Returned;Erebix, Light's Bane;Maker of Mires;Megaera;Captain Tanner Lightfoot;Fire and Fury;Excellis Aurafix;The Reaver;The Blacksmith;Talin, Faithbreaker;Xixic, High Necromancer;Olmec, the All Stone;It That Fell;Sallazzang;Spinner of False Hope;Ancient Sculptor;Riftwalker;Gorulis, Will-Thief;Visceris;The Broken Prince;The Fallen Queen;The Hollow Lady;Avatar of Undoing;Warmonger;Oriath's Virtue;Oriath's Vengeance;Oriath's Vigil;Avatar of Thunder;Tunneltrap;Belcer, the Pirate Lord;Fairgraves, Never Dying;Blood Progenitor;Prime Ape;Colossal Spitter;The First Rhoa;Great Maw;Clutch Queen;Elder Devourer;Shock and Horror;Sebbert, Crescent's Point;Helial, the Day Unending;Selenia, the Endless Night;Doedre the Defiler;Liantra;Bazur;Portentia, the Foul;Poporo, the Highest Spire;Sumter the Twisted;Guardian of the Vault;Jorus, Sky's Edge;Mistress Hyseria;Avatar of the Huntress;Avatar of the Skies;Avatar of the Forge;He of Many Pieces;Headmistress Braeta;Gisale, Thought Thief;Tahsin, Warmaker;Musky \"Two-Eyes\" Grenn;Susara, Siren of Pondium;Lussi \"Rotmother\" Roth;Lord of the Grey;Hybrid Widow;The Brittle Emperor;Orra Greengate;Torr Olgosso;Damoi Tui;Eoin Greyfur;Wilorin Demontamer;Augustina Solaria;Igna Phoenix;Skullbeak;Ancient Architect;Pagan Bishop of Agony;Infector of Dreams;Vision of Justice;Blackguard Avenger;Blackguard Tempest;Lycius, Midnight's Howl;Tyrant;Nightmare's Omen;Enticer of Rot;Telvar, the Inebriated;Fragment of Winter;Pesquin, the Mad Baron;Oak the Mighty;Olof, Son of the Headsman;Darbel LePage;Woad, Mockery of Man;Mephod, the Earth Scorcher;Maligaro the Mutilator;Rose;Thorn;Leif, the Swift-Handed;Lord of the Hollows;Messenger of the Hollows;Champion of the Hollows;The High Templar;High Lithomancer;Burtok, Conjurer of Bones;Avatar of Apocalypse;Shredder of Gladiators;Crusher of Gladiators;Bringer of Blood;The Infernal King;Lady Stormflay;Suncaller Asha;Nightmare Manifest;Varhesh, Shimmering Aberration;Piety the Empyrean;The Steel Soul;Terror of the Infinite Drifts;Eater of Souls;Ambrius, Legion Slayer;Rama, The Kinslayer;Kalria, The Fallen;Invari, The Bloodshaper;Lokan, The Deceiver;Marchak, The Betrayer;Berrots, The Breaker;Vessider, The Unrivaled;Morgrants, The Deafening;The Cursed King;The Sanguine Siren;Stalker of the Endless Dunes;God's Chosen;The Hallowed Husk;Kitava, The Destroyer;Konley, the Unrepentant;Armala, the Widow;Nassar, Lion of the Seas;Amalgam of Nightmares;Guardian of the Chimera;Guardian of the Hydra;Guardian of the Phoenix;Guardian of the Minotaur;The Shaper;The Elder;K'aj Q'ura;K'aj Y'ara'az;K'aj A'alai;Gazuul, Droughtspawn;Murgeth Bogsong;Melur Thornmaul;Elida Blisterclaw;Orvi Acidbeak;Captain Clayborne, The Accursed;The Restless Shade;Kadaris, Crimson Mayor;Ormud, Fiend of the Flood;Ciergan, Shadow Alchemist;Ara, Sister of Light;Khor, Sister of Shadows;Skictis, Frostkeeper;Takatax Brittlethorn;Corruptor Eedaiak;Renkarr, The Kiln Keeper;Nightmare of Lycia;Nightmare of Uhtred;Nightmare of the Unbreakable;Nightmare of Maligaro;Nightmare of Shavronne;Nightmare of Doedre;Nightmare of the Depraved Trinity;Nightmare of Catarina;The Neglected Flame;The Cardinal of Fear;The Deceitful God;The Enslaver;The Purifier;The Eradicator;The Constrictor;The Infinite Hunger;The Black Star;The Searing Exarch;The Eater of Worlds;Incarnation of Fear;Incarnation of Neglect;Incarnation of Dread;Stygian Spire;Ulaman, Sovereign of the Well;Amanamu, Liege of the Lightless;Zorath, Vile Assembled;Farrul, First of the Plains;Craiceann, First of the Deep;Fenumus, First of the Night;Saqawine Cobra Spirit;Saqawine Retch Spirit;Saqawine Chimeral Spirit;Saqawal, First of the Sky;Baran, The Crusader;Veritania, The Redeemer;Al-Hezmin, The Hunter;Drox, The Warlord;Sirus, Awakener of Worlds;Admiral Darnaw;Friedrich Tarollo, Slave Merchant;Jamanra, The Great;Nashta, The Usurper;Vic Vox;Vinny Vox;The Unbreakable;The Maven;Nucleus of the Maven;The Trialmaster;Uhtred, Covetous Traitor;Olroth, Origin of the Fall;Edryd, the Second Seer;Llyr, Loyal Familiar;The King in the Mists;The Black Knight;Admiral Valerius;Sasan, the Bandit Lord;Prodigy of Darkness;Prodigy of Hexes;Prodigy of Pain;Gavuum Goldhoof;Mortimus the Other One;Venmur the Bloodgrin;Kul'gul Mortalbane;Sanctum Guard;Winterbite;Guardian of the North;Guardian of the East;Guardian of the South;Guardian of the West|sort boss 2 Story Boss:The Bloated Miller;Beira of the Rotten Pack;The Brambleghast;The Rust King;The Rotten Druid;Lachlann of Endless Lament;Draven, the Eternal Praetor;Asinia, the Praetor's Consort;The Executioner;Candlemass, the Living Rite;Count Geonor;Balbala, the Traitor;Jamanra, the Risen King;Kabala, Constrictor Queen;Azarian, the Forsaken Son;Ekbab, Ancient Steed;Zalmarath, the Colossus;Tor Gul, the Defiler;Rudja, the Dread Engineer;Jamanra, the Abomination;Rootdredge;Xyclucian, the Chimera;Blackjaw, the Remnant;Zicoatl, Warden of the Core;Ignagduk, the Bog Witch;Mektul, the Forgemaster;Uxmal, the Beastlord;Chetza, the Feathered Plague;Bahlak, the Sky Seer;The Trialmaster;The Queen of Filth;Ketzuli, High Priest of the Sun;Viper Napuatzi;Doryani, Royal Thaumaturge;Doryani's Triumph;The Blind Beast;Krutog, Lord of Kin;Captain Hartlin;Yama The White;The Prisoner;Scourge of the Skies;Torvian, Hand of the Saviour;Benedictus, First Herald of Utopia;Tavakai, the Chieftain;Odyg, the Watch Sergeant;Ursea, Matron of the Slumborn;The Vermin Lord;Armando, the Showman;The Profane Colossus;Thrax, Cyclops of Trarthus;Phanos, Last Disciple of Auria;Caelus, Blighted Knight;Heart of the Blight;Siro, the Tortured Beast;Paulius, Protector of the Nine;Nero, Pontifex of Utopia;Magnus, Gavel of the Saviour;Lumerius, the Saviour;Asala, the Divine Sekhema;Doryani, the Prodigium;Tavakai, the Ngakuramakoi;Oriana, the Fractured;The Beast|sort boss 2 Map Boss:Torrek of the Drowned Fleet;Caedron, the Hyena Lord;Pirasha, the Forgotten Prisoner;Incarnation of Death;Vastweld, the Colossal Guardian;The Bone Colossus;Lord of the Pit;Riona, Winter's Cackle;Murtagh, the Engorged;Colm, the Rancorous;Brakka, the Withered Crone;Connal, the Tormented;Hask, the Fallen Son;Oloton, the Remorseless;Tycho, the Black Praetor;Meltwax, Mockery of Faith;Manassa, the Serpent Queen;The Fungus Behemoth;Zekoa, the Headcrusher;Gozen, Rebellious Rustlord;Vorrik, The Infernal Engineer;Rootgrasp, the Hateful Forest;Zar Wali, the Bone Tyrant;Gorian, the Moving Earth;Tetzcatl, the Blazing Guardian;Ignatia, the Flame-Sworn;Gelida, the Frost-Tongue;Gressor-Kul, the Apex;Veynar, the Frostbane;Tierney, the Hateful;Volkhar, the Emberborn;Saphira, The Dread Consort;Ishtaroth, the Perennial;Brughor, the Insatiable;Geonor, the Putrid Wolf;Yaota, the Loathsome;Grudgelash, Vile Thorn;Tonqui, Seer of the Sun;Gulzal, the Living Furnace;Karash, The Dune Dweller;Morwyn, the Kinslayer;Thraeven, Wing of Winter;Manoki, the Chosen;Manoki, the Fevered;Manoki, the Defiled;Zahmir, the Blade Sovereign;Varloch, the Ashen Lord;Avelyne, the Withered Rose;Ytzara, Blood Oracle;Maztli, Flesh-Shaper;The Shackled Horror;Brakkus, the Juggernaut;Malgor, the Nautilord;It That Was Tul;It That Was Esh;Precursor Separator;Precursor Refiner;Arbiter of Divinity;Phyx, Sentinel of the Spark;Phya, Sentinel of the Cradle;Arbiter of Ash;Thariel, the Umbral Wraith;Akthi, the Final Sting;Anundr, the Sandworm;Serath, the Scaled One;The Aberration;The Bodach;Vessel of Kulemak;Medved, the Fallen Seer;Vorana, Last to Fall;Uhtred, the Stardrinker;Olroth, Origin of the Fall;Precursor Displacer;Precursor Extractor;The King in the Mists;Aurelian, the Grand Adjudicator;Elvara, the Savage Flame;Rael, the Frost Hand;Syvora, Daughter of the Deep;Micata, the Remade;Morvak, the Infernal;Sigbert of the Sullied Oath;Godwin of the Shattered Creed;Oswin, the Dread Warden;Meslar, the Time Sworn;Ihemod, the Rattling King;Ryaldon, the Flaming Tyrant;Amatili, the Blood Boiler;Apokito, the Skin Flayer;Crizar, the Glacial Screech;Vasya, the Mistbound;Rek Tak Por, the Vile Tongued;Avalius, the Faithless;Bodom, the Scorned Axe;Paron, the Suffering;Eldra, Warlord of Rathmire;Rithva, Warlord of Lazarin;Laukoto, Warlord of Morukoa;Sevira, Sovereign of Silas;The Rabid King;Remius, Auria's Chosen Son;Core of the Blight;Margot, the Castrator;Valentino, the Bohemian;Ultor, Reckoning's Hammer;Trividon, the One-Eyed;Acheron, Priest of the Damned;Netor, the Gem-Crusted;The Heinous Violation;Ravaging Blightfiend;Raynor, the Subjugator;Rattlecage, the Earthbreaker;Styrn, Fallen Knight of Aldur;Tasgul, Swallower of Light;Vandroth, Blackblooded Enslaver;Stormgore;Xesht, We That Are One;Atziri, the Red Queen|league mechanic 1 Abyss:Abyssal Bloodline;Abyssal Weaving|league mechanic 1 Breach:Breachlord Bloodline|league mechanic 1 Delirium:Delirious Bloodline|league mechanic 1 Lake of Kalandra:Reflection of Flame;Reflection of Frost;Reflection of the Storm;Reflection of Brutality;Reflection of Chaos;Reflection of Torment;Reflection of Possession;Reflection of Guilt;Reflection of Ambush;Reflection of Entrapment;Reflection of the Trove;Reflection of Domination;Reflection of Occultism;Reflection of Perverted Faith;Reflection of Essence;Reflection of Imprisonment;Reflection of Thralldom;Reflection of Breach;Reflection of the Dream;Reflection of the Breachlord;Reflection of Legion;Reflection of Stasis;Reflection of the Monolith;Reflection of the Harbingers;Reflection of Fractured Dimensions;Reflection of Phaaryl;Reflection of Delve;Reflection of Sulphite;Reflection of Azurite;Reflection of Demonfire;Reflection of Delirium;Reflection of Paradise;Reflection of Angling;Reflection of Kalandra;Reflection of Conflict;Reflection of Power;Reflection of Tyranny;Reflection of Catalysis;Reflection of Experimentation|league mechanic 1 Crucible:Crucible Forge|league mechanic 1 Settlers of Kalguur:Ore Deposit;Lost Shipment;Crimson Iron Ore;Bismuth Ore;Orichalcum Ore;Petrified Amber Ore;Verisium Ore;Smelted Bars;Smelting;Runesmithing;Disenchanting;Thaumaturgic Dust;Shipping;Farming;Recruitment;Orgourd;Blue Zanthimum;Pumpkin;Recombinator;Currency Exchange|league mechanic 1 Mirage:Wish for Foes;Wish for Troves;Wish for Wealth;Wish for Treasures;Wish for Jewels;Wish for Rust;Wish for Knowledge;Wish for Elements;Wish for Betrayal;Wish for Skittering;Wish for Strange Horizons;Wish for Foreknowledge;Wish for Horizons;Wish for Hordes;Wish for Titans;Wish for Meddling;Wish for Prosperity;Wish for Hindrance;Wish for Oases;Wish for Providence;Wish for Reflection;Wish for Godhood;Wish for Wisps;Wish for Phantoms;Wish for Augury;Wish for Craftsmanship;Wish for Glittering;Wish for Scarabs;Wish for Gold;Wish for Risk;Wish for Pursuit;Wish for Power;Wish for Momentum;Wish for Souls;Wish for Glyphs;Wish for Trinkets;Wish for Avarice;Wish for Fortune;Wish for Distant Horizons;Wish for Fishes;Wish for Threads;Wish for Strands;Wish for Rebirth;Wish for Uncertainty;Wish for Croaks;Wish for Terror;Wish for Eminence;Wish for Binding;Wish for Regency;Wish for Connections;Wish for Ancient Protection;Wish for Ancient Armaments;Wish for Ancient Curios;Wish for Mosaics;Wish for Swiftness;Wish for Helms;Wish for Mitts;Wish for Protection;Wish for Blades;Wish for Missiles;Wish for Bastions;Wish for Flame;Wish for Tides;Wish for Sands;Astral Chain;Astral Realm;Astral Cache;Astral Anomaly;Fountain of Wealth;Golden Volatile;Oasis Ground;Blessing of the Storm;Djinn Coin;Djinn's Cache;Afarud Shrine;Thaumaturgic Hourglass;Opalescent Strongbox;Astral-Touched;Wish|league mechanic 1 Sanctum:Pact Afflictions;Pact Boons;Relic Altar|league mechanic 1 Blight:Salvageable Towers;Blighted Strongbox;Fungal Growth;Scout Tower;Chilling Tower;Seismic Tower;Fireball Tower;Meteor Tower;Empowering Tower;Shock Nova Tower;Summoning Tower|league mechanic 1 Essence:Calcified Monsters|league mechanic 1 Onslaught:Mycotic Lanes|league mechanic 1 Beyond:Evocator of Beidat;Evocator of Ghorr;Evocator of K'Tash|league mechanic 2 Delirium:Monster Modifiers;Fracturing Mirror Shards;Liquid Emotions;Grand Mirror;Delirium Fog;Simulacrum|league mechanic 2 Expedition:Runic Monsters;Naturally Spawning Monsters;Basic Maps;Vaal Relics;Grand Expedition;Knights of the Sun;Black Scythe Mercenaries;Druids of the Broken Circle;Order of the Chalice|league mechanic 2 Onslaught:Soaring Ground|league mechanic 2 Ritual:Free Rerolls;Foretold Bounty;Tribute;Ritual Altar|league mechanic 2 Legion:Room Upgrades|league mechanic 2 Essence:Additional Rare Monsters|league mechanic 2 Breach:Dreamer's Sight;Dreamer's Inspiration;Dreamer's Gift|league mechanic 1 Ultimatum:Glint of Blood;Full Pockets;Catalysed Combat;Fountainous Wealth;Sluggish Foes;Weakened Foes;Splintershot;Expansive Reach;Rapid Reactions;Refracting Assault;Protective Barrier;Deadly Monsters;Drought;Hindering Flasks;Lessened Reach;Limited Arena;Occasional Impotence;Profane Monsters;Prismatic Monsters;Ruin;Shattered Shield;Siphoned Charges;Stormcaller Runes;Totem of Costly Potency;Treacherous Auras;Unlucky Criticals;Unstoppable Monsters;Quicksand;Putrid Monsters;Waning Spirit;Impurity;Unhallowed Ground;Trials of Chaos;Chaotic Whims;Conquer The Stones;Face The Ultimatum;Protect The Altar;Slaughter Them All;Survive The Assault;Worthy of the Future;Worthy of the Past;Worthy of the Present;Wrack and Ruin|league mechanic 2 Conquerors of Wraeclast:Forgemark;Bloodmark;Bloodmoon|league mechanic 2 Abyss:Abyssal Fissure;Abyssal Strongbox;Abyssal Armoury;Abyssal Arsenal;Abyssal Cache;Abyssal Coffer;Abyssal Trove|league mechanic 1 Betrayal:Immortal Syndicate|league mechanic 1 Bestiary:Aspect of the Cat;Aspect of the Avian;Aspect of the Crab;Aspect of the Spider|league mechanic 1 Delve:Darkness Resistance;Light Radius|league mechanic 1 Heist:Grand Heist;Lockdown;Lockpicking;Demolition;Counter Thaumaturgy;Trap Disarmament;Deception;Brute Force;Heist Contract;Heist Blueprint|league mechanic 1 Expedition:Knights of the Sun;Black Scythe Mercenaries;Druids of the Broken Circle;Order of the Chalice|league mechanic 1 Legion:Timeless Monolith|league mechanic 1 Ritual:Ritual Altar|league mechanic 1 Nemesis:Volatile Flameblood;Soul Conduit;Apparition;Fractured;Corrupting Blood;Inner Treasure;Blessing of Elements;Berserk Fury;Bringer of Bones;Proximity Shield;Vile Touch;Bringer of Weakness;Bringer of Fragility;Chronophage;Hexfont;Ancestral Power;Storm Herald;Camouflaged Predator;Vine Snare;Final Gasp;Light Bolt;Inferno Bolt;Lightning Mirage;Snow Bolt;Benevolent Guardian|league mechanic 1 Archnemesis:Toxic;Chaosweaver;Frostweaver;Flameweaver;Arcane Buffer;Echoist;Bonebreaker;Bloodletter;Steel-infused;Gargantuan;Opulent;Malediction;Consecrator;Frenzied;Heralding Minions;Empowering Minions;Hexer;Drought Bringer;Entangler;Treant Horde;Frost Strider;Ice Prison;Flame Strider;Corpse Detonator;Mirror Image;Storm Strider;Mana Siphoner;Corrupter;Crystal-skinned;Empowered Elements;Lunaris-touched;Solaris-touched;Arakaali-touched;Brine King-touched;Tukohama-touched;Abberath-touched;Shakari-touched;Innocence-touched;Kitava-touched;Heralds of the Obelisk;Spirit Walkers;Voidspawn of Abaxoth;Splinterer|league boss 1 Blight:Effulgent Blightworm|sort boss 2 Rogue Exile:Taua, the Ruthless;Raok, the Bloodthirsty;Bronnach, the Manhunter;Adrienne, the Malignant Rose;Vasa, of the Death Akhara;Ciara, the Curse Weaver;Nyassa, the Flaming Hand;Hesperia, the Arcane Tempest;Ulfred, the Afflicted;Drusian, the Artillerist;Sondar, the Stormbinder;Doran, the Deft|league boss 1 Scourge:The Last to Die|league boss 1 Crucible:Autonomir, Reaver of Drones;Exodos, the Lich Hunter;Agnosia, Arbiter of the Hollow;Lakhos, Champion of the Fissure;Khroma, Warden of the Vents;Therion, Beast of the Caverns;Ikhnos, Crusher of Abysses;Ataxia, Forged in the Fissure;Ankhona, Runner of the Hollow;Metallon, Banisher of Darkness;Drakhaina, Sentinel of the Sands;Knepha, Crawler of the Caverns|league boss 1 Affliction:The Incarnation of Agony;Witch of the Woods|league boss 1 Delve:Blackhowl, Prime Stalker|league boss 1 Mirage:Ridan, Afarud Commander;Rukh, of the Afarud;Batoor, of the Afarud;Toryal, of the Afarud;Sak, of the Afarud;Rashi, Grand Daiyata;Kelari;Navira;Ruzhan;Varashta|league boss 1 Bestiary:Einhar, Exilehunter|league boss 2 Conquerors of Wraeclast:Athela;Relamas;Laukoto, Warlord of Morukoa|league boss 1 Incursion:Xipocado, Architect to the Queen;Opiloti, Architect of Strife;Zantipi, Architect of Concealment;Mazcotl, Architect of Ceremonies|league boss 2 Incursion:Opiloti, Architect of Strife;Zantipi, Architect of Concealment|sort boss 1 Master:Alva Valai;Jun Ortoi;Einhar Frey|league boss 2 Mirage:Varashta|league boss 1 Betrayal:The Mastermind;It That Fled|league boss 1 Warbands:Lussi \"Rotmother\" Roth;Musky \"Two-Eyes\" Grenn|league boss 1 Invasion:Alpha Paradisae;Avatar of Pain;Balus Stoneskull;Bladeback Guardian;Bladetooth;Blinkflame;Blood Morpher;Blood Stasis;Bluntslag;Corpsestitch;Corrector Draconides;Deathflutter;Docere Incarnatis;Droolscar;Evocata Apocalyptica;Genesis Paradisae;Ghostram;Glassmaul;Granitecrush;Grath;Graveblood;Guardian of the Mound;Harbinger of Elements;Hatespitter;Jikeji;Judgement Apparatus;Junglemare;Kall Foxfly;Mammothcage;Marrowcrush;Mirageblast;Mother of the Swarm;Nighteater;Nightsight;Pewterfang;Rancor;Razorleaf;Shivershell;Spinesnap;Stranglecrawl;Stranglecreep;Strangledrift;Tailsinger;The Bolt Juggler;The Book Burner;The Cadaver Bull;The Callous Mask;The Capricious Mask;The Duchess;The Firestarter;The Furious Mask;The Raging Mask;The Revenant;The Sanguine Wave;The Spiritless;The Teetering Mask;The Walking Waste;Wonderwalker;Wrigglechaw|league boss 1 Anarchy:Ailentia Rac;Ainsley Varrich;Antalie Napora;Antonio Bravadi;Aria Vindicia;Aurelio Voidsinger;Baracus Phraxisanct;Dena Lorenni;Doven Falsetongue;Haki Karukaru;Jarek Irontrap;Kirmes Olli;Lael Furia;Magnus Stonethorn;Mevia;Ohne Trix;Oyra Ona;Sevet Tetherein;Silva Fearsting;Thom Imperial;Tinevin Highdove;Ultima Thule;Ulysses Morvant;Vanth Agiel;Vickas Giantbone;Xandro Blooddrinker;Zacharie Desmarais|league boss 1 Heist:Julius Farrow|league mechitem 1 Sanctum:The Original Scripture;Forbidden Tome;Aureus Coin;Sanctum Archives Research;Sanctum Vaults Research;Sanctum Cathedral Research;Sanctum Necropolis Research|league mechitem 1 Scourge:Blood Crucible;Dream Furnace;Viscera Cauldron|league mechitem 1 Metamorph:Metamorph Brain;Metamorph Eye;Metamorph Heart;Metamorph Liver;Metamorph Lung|league mechitem 2 Ritual:Omen of Refreshment;Omen of Amelioration;Omen;Ritualistic Book of Knowledge|league mechitem 1 Settlers of Kalguur:Gold|league mechitem 2 Breach:Breachstone;Otherworldly Book of Knowledge|league mechitem 2 Delirium:Mirror of Delirium;Deranging Book of Knowledge|league mechitem 2 Expedition:Expedition Logbook;Verisium Remnant;Makoru's Logbook;Vorana's Logbook;Uhtred's Logbook;Olroth's Logbook;Runic Book of Knowledge|league mechitem 1 Mirage:Sigil of Kelari;Sigil of Navira;Sigil of Ruzhan;Crystallised Rancour;Sinistral Catalyst;Dextral Catalyst;Volatile Vaal Orb;Refracting Fog;The Black Barya;Honoured Incubator;Sacred Incubator;Miraged Incubator;Coin of Power;Coin of Skill;Coin of Knowledge|league mechitem 1 Harvest:Lifeforce|league mechitem 1 Delve:Voltaxic Sulphite;Azurite;Resonator;Flare;Dynamite;Primitive Chaotic Resonator;Potent Chaotic Resonator;Powerful Chaotic Resonator;Prime Chaotic Resonator|league mechitem 1 Incursion:Lapidary Lens;Stone of Passage;Flashpowder Keg|league mechitem 1 Expedition:Expedition Logbook|league mechitem 1 Breach:Breachstone;Breach Splinter;Xoph's Charged Breachstone;Xoph's Enriched Breachstone;Xoph's Pure Breachstone;Xoph's Flawless Breachstone;Tul's Charged Breachstone;Tul's Enriched Breachstone;Tul's Pure Breachstone;Tul's Flawless Breachstone;Esh's Charged Breachstone;Esh's Enriched Breachstone;Esh's Pure Breachstone;Esh's Flawless Breachstone;Uul-Netol's Charged Breachstone;Uul-Netol's Enriched Breachstone;Uul-Netol's Pure Breachstone;Uul-Netol's Flawless Breachstone;Chayula's Charged Breachstone;Chayula's Enriched Breachstone;Chayula's Pure Breachstone;Chayula's Flawless Breachstone;Growing Wombgift;Fleshgraft|league mechitem 1 Legion:Timeless Splinter;Timeless Emblem;Incubator|league mechitem 1 Blight:Anointment;Blighted Map;Blight-ravaged Map|league mechitem 1 Delirium:Cluster Jewel|league mechitem 1 Legacy:Breach Leaguestone;Perandus Leaguestone;Nemesis Leaguestone;Ambush Leaguestone;Bloodlines Leaguestone;Anarchy Leaguestone;Beyond Leaguestone;Essence Leaguestone;Warbands Leaguestone;Onslaught Leaguestone;Invasion Leaguestone;Domination Leaguestone;Talisman Leaguestone;Rampage Leaguestone;Prophecy Leaguestone;Torment Leaguestone;Tempest Leaguestone|league mechitem 2 Dawn of the Hunt:Twilight Reliquary Key;Xesht's Reliquary Key;The Trialmaster's Reliquary Key;Ritualistic Reliquary Key;Tangmazu's Reliquary Key;Olroth's Reliquary Key;The Arbiter's Reliquary Key|league mechitem 2 Forbidden Rites:Sacred Bloom|league mechitem 2 Runes of Aldur:The Triskelion Reforged|league mechitem 1 Ultimatum:Engraved Ultimatum|league mechitem 1 Heist:Lockpicking Contract;Brute Force Contract;Perception Contract;Demolition Contract;Counter-Thaumaturgy Contract;Trap Disarmament Contract;Agility Contract;Deception Contract;Engineering Contract;Forbidden Contract;Preventative Contract;Familial Contract;Vigilante Contract;Naval Contract;Vengeful Contract;Blueprint;Thief's Trinket|league mechitem 1 Curse of the Allflame:Allflame;Velka's Allflame|league monster 1 Lake of Kalandra:Effigy of the Wilderness;Effigy of the Imperium;Effigy of the Lunar Warrior;Effigy of Barbarism;Effigy of Ire;Effigy of Whirling Undeath;Effigy of Death;Effigy of the Wretched;Effigy of Peril;Effigy of Revulsion;Effigy of the Buccaneer;Effigy of Artifice;Effigy of the Chieftain;Effigy of Vulcanism;Effigy of Constriction;Effigy of the Devourer;Effigy of Ensnarement;Effigy of Iridescence;Effigy of the Depths;Effigy of Wintry Undeath;Effigy of Virulent Undeath;Effigy of Fiery Undeath;Effigy of Menace;Effigy of Venom;Effigy of the Slavemaster|league monster 1 Crucible:Forged Elemental;Forged Orb Elemental;Forged Titan Snake;Forged Devourer|league monster 1 Ancestor:Tattooed Tuatara;Honoured Warrior|league monster 1 Affliction:Troll Shaman;Shamanic Vine;Wildwood Abomination;Giant Ugly Toad|league monster 1 Synthesis:Fractal Suppressor;Fractal Watcher;Fractal Pelter;Fractal Perforator;Fractal Gargantuan;Fractal Titan;Fractal Giant;Fractal Golem;Synthete Masterpiece;Synthete Nightmare;Undying Acolyte;Undying Student;Forgotten Sinner;Forgotten Phantasm;Forgotten Rattler;Forgotten Wraith|league monster 1 Sanctum:Skulking Wretch;Greater Wraith;Crimson Archbishop;Crimson Priest;Colossal Lithomancer;Aureate Guardian;Ossified Gargoyle;Aureate Gargoyle;Azure Wraith;Harrowed Wraith;Deathly Archmage;Azure Assassin;Obsidian Sentinel;Entombing Warden;Undying Archmage;Deadly Bladedancer;Crimson Archmage;Masked Combatant|league monster 1 Ultimatum:Pulsing Heart;Heart Eater;Chaos Disciple;Harmonised Locus|league monster 1 Delve:Flesh of Bameth;Blood of Haast;Eye of Tzteosh;Hand of Na'em;Worshipper of Bameth;Hound of Tzteosh;Servant of Haast;Mouth of Ephij;Fanatic of Ephij;Disciple of Haast;Zealot of Tzteosh;Living Azurite;Lion of the Tunnels;Priest of the Blood Covenant|league monster 1 Heist:Unwilling Thrall;Oscillotron;Labra-tomaton;Labora-dor;Lab Rat;Clockwork Sentry;Head Enforcer|league monster 1 Sentinel:Stalker Sentinel;Pandemonium Sentinel;Apex Sentinel|league monster 1 Settlers of Kalguur:Corrupted Growth|league monster 1 Mirage:Tormented Deserter;Rotheld Warden;Forgotten Afarud Commander|league monster 1 Bestiary:Craicic Croaker|league monster 1 Harvest:Sacred Flora|league monster 2 Conquerors of Wraeclast:Court Guard;Pale Sovereign|league monster 1 Warbands:Brinerot Raider;Brinerot Soothsayer;Brinerot Stormhand;Mutewind Hexbinder;Mutewind Lynx;Mutewind Snow-singer;Mutewind Wildrunner;Redblade Flamelord;Redblade Skullbreaker;Redblade Warmonger|league place 2 Conquerors of Wraeclast:Iron Hall;Mage Academy;Archery Range;Ritual Site;Blood Basin|league place 1 Delve:Primeval Ruins;Abyssal City|league place 1 Incursion:Cradle of Creation|league place 1 Betrayal:Syndicate Safehouse|league place 1 Bestiary:The Blood Altar|league place 1 Heist:Curio Display|league boss 1 Abyss:Kulemak|league boss 2 Abyss:Kulemak|league boss 1 Synthesis:Cavas|league mechanic 1 Talisman:Fish Bite Sensitivity|sort base 1 Graft:Aegis Tulgraft;Battering Uulgraft;Draining Eshgraft;Erupting Xophgraft;Flamecaller Xophgraft;Freezing Tulgraft;Hardening Uulgraft;Impaling Uulgraft;Jolting Eshgraft;Molten Xophgraft;Replicating Eshgraft;Spiking Uulgraft;Squalling Tulgraft;Stoking Xophgraft;Storming Eshgraft;Summoning Tulgraft|sort boss 2 Someone You Meet:Elwynian;Makoru;Varashta;Cedrus;Ange;Oswald;Rhodri;Dannig;Finn;Leitis;Servi;Risu;Zarka;Shambrin;Cadiro Perandus;Rog;Tujen;Gwennen;Alva;Renly;Una;Zana|sort boss 1 Someone You Meet:Adiyah;Varashta;Ange;Silk;Raulf;Sonja;Whakano;Dannig;Faustus;Helena;Lani;Nessa;Tarkleigh;Bestel;Greust;Yeena;Eramir;Clarissa;Hargan;Grigor;Maramoa;Petarus;Vanja;Tasuni;Oyun;Kira;Irasha;Lilly Roth;Bannon;Karst;Tibbs;Tullina;Nenet;Vinderi;Gianna;Isla;Niles;Huck;Kurai;Cadiro Perandus;Rog;Tujen;Gwennen;Alva;Cassia;Einhar;Jun;Kirac;Navali;Niko;Zana;Krillson, Master Fisherman|about * 0 Boat League:Heist;Settlers of Kalguur;Kingsmarch;Curse of the Allflame;Valerie, the Corsair|about * 0 Scuba League:Curse of the Allflame;Valerie, the Corsair;Vesper;The Sovereign;The Fathomless Depths;Bathysphere;Allflame Lantern|about * 0 Boots:Movement Speed|about * 0 Holten Files:Holten;Fate of the Vaal;Atziri's Temple;Energised Crystal;Waypoint|about * 0 Path of Temple:Fate of the Vaal;Atziri's Temple|about * 0 Meaningful Combat:Dawn of the Hunt|about * 0 Tornado Bird:The Trial of Chaos;Bahlak, the Sky Seer|about * 0 The Monkey:Mighty Silverfist;Jungle Ruins|about * 0 Rune Math:Runes of Aldur|about * 0 Team Bear:Druid|about * 0 Team Wolf:Druid|about * 0 Heist Main:Heist|about * 0 Mole People:Delve;Azurite Mine|about * 0 Conspiracy Board:Betrayal;Immortal Syndicate|about * 0 Remnant Reader:Expedition;Rog|about * 0 Gardener:Harvest|about * 0 Tower Defence:Blight|about * 0 Slot Machine:Ritual|about * 0 Streamer Client:Ultimatum|about * 0 Fishing Secrets:Fishing Rod;Krillson, Master Fisherman";
 window.NOE_BASES = "1 sd w:Keyblade,Rusted Hatchet,Jade Hatchet,Boarding Axe,Broad Axe,Arming Axe,Spectral Axe,Etched Hatchet,Jasper Axe,Tomahawk,War Axe,Chest Splitter,Wraith Axe,Engraved Hatchet,Karui Axe,Siege Axe,Butcher Axe,Vaal Hatchet,Infernal Axe,Runic Hatchet,Maltreatment Axe,Disapprobation Axe,Psychotic Axe,Charan's Sword,Golden Blade,Rusted Sword,Copper Sword,Sabre,Broad Sword,War Sword,Ancient Sword,Elegant Sword,Dusk Blade,Hook Sword,Variscite Blade,Cutlass,Baselard,Battle Sword,Elder Sword,Graceful Sword,Twilight Blade,Grappler,Gemstone Sword,Corsair Sword,Gladius,Legion Sword,Vaal Blade,Eternal Sword,Midnight Blade,Tiger Hook,Fickle Spiritblade,Capricious Spiritblade,Anarchic Spiritblade,Ghostflame Blade,Stone Axe,Woodsplitter,Poleaxe,Double Axe,Gilded Axe,Shadow Axe,Dagger Axe,Timber Axe,Headsman Axe,Labrys,Noble Axe,Abyssal Axe,Talon Axe,Sundering Axe,Ezomyte Axe,Vaal Axe,Despot Axe,Void Axe,Fleshripper,Prime Cleaver,Honed Cleaver,Apex Cleaver,Corroded Blade,Longsword,Bastard Sword,Two-Handed Sword,Etched Greatsword,Ornate Sword,Spectral Sword,Curved Blade,Butcher Sword,Footman Sword,Highland Blade,Engraved Greatsword,Tiger Sword,Wraith Sword,Lithe Blade,Headman's Sword,Reaver Sword,Ezomyte Blade,Vaal Greatsword,Lion Sword,Infernal Sword,Exquisite Blade,Rebuking Blade,Blasting Blade,Banishing Blade,Fishing Rod;1 i w:Driftwood Wand,Goat's Horn,Carved Wand,Quartz Wand,Spiraled Wand,Sage Wand,Pagan Wand,Faun's Horn,Engraved Wand,Crystal Wand,Coiled Wand,Omen Wand,Heathen Wand,Demon's Horn,Imbued Wand,Opal Wand,Tornado Wand,Prophecy Wand,Profane Wand,Assembler Wand,Congregator Wand,Accumulator Wand,Somatic Wand,Blasting Wand,Kinetic Wand,Calling Wand,Convening Wand,Convoking Wand;1 di w:Glass Shank,Skinning Knife,Carving Knife,Stiletto,Boot Knife,Copper Kris,Skean,Imp Dagger,Prong Dagger,Flaying Knife,Butcher Knife,Poignard,Boot Blade,Golden Kris,Royal Skean,Fiend Dagger,Trisula,Gutting Knife,Slaughter Knife,Ambusher,Ezomyte Dagger,Platinum Kris,Imperial Skean,Demon Dagger,Sai,Hollowpoint Dagger,Pressurised Dagger,Pneumatic Dagger,Flickerflame Blade,Flashfire Blade,Infernal Blade,Nailed Fist,Sharktooth Claw,Awl,Cat's Paw,Blinder,Timeworn Claw,Sparkling Claw,Fright Claw,Double Claw,Thresher Claw,Gouger,Tiger's Paw,Gut Ripper,Prehistoric Claw,Noble Claw,Eagle Claw,Twin Claw,Great White Claw,Throat Stabber,Hellion's Paw,Eye Gouger,Vaal Claw,Imperial Claw,Terror Claw,Gemini Claw,Shadow Fangs,Malign Fangs,Void Fangs,Ethereal Blade;1 s w:Cleaver,Decorative Axe,Wrist Chopper,Ceremonial Axe,Reaver Axe,Royal Axe,Driftwood Club,Tribal Club,Spiked Club,Stone Hammer,War Hammer,Bladed Mace,Ceremonial Mace,Dream Mace,Wyrm Mace,Petrified Club,Barbed Club,Rock Breaker,Battle Hammer,Flanged Mace,Ornate Mace,Phantom Mace,Dragon Mace,Ancestral Club,Tenderizer,Gavel,Legion Hammer,Pernach,Auric Mace,Nightmare Mace,Behemoth Mace,Flare Mace,Crack Mace,Boom Mace,Jade Chopper,Jasper Chopper,Karui Chopper,Driftwood Maul,Tribal Maul,Mallet,Sledgehammer,Jagged Maul,Brass Maul,Fright Maul,Morning Star,Totemic Maul,Great Mallet,Steelhead,Spiny Maul,Plated Maul,Dread Maul,Solar Maul,Karui Maul,Colossus Mallet,Piledriver,Meatgrinder,Imperial Maul,Terror Maul,Coronal Maul,Blunt Force Condenser,Crushing Force Magnifier,Impact Force Propagator;1 d w:Rusted Spike,Whalebone Rapier,Battered Foil,Basket Rapier,Jagged Foil,Antique Rapier,Elegant Foil,Thorn Rapier,Smallsword,Wyrmbone Rapier,Burnished Foil,Estoc,Serrated Foil,Primeval Rapier,Fancy Foil,Apex Rapier,Courtesan Sword,Dragonbone Rapier,Tempered Foil,Pecoraro,Spiraled Foil,Vaal Rapier,Jewelled Foil,Harpy Rapier,Dragoon Sword,Crude Bow,Short Bow,Long Bow,Composite Bow,Recurve Bow,Bone Bow,Royal Bow,Death Bow,Reflex Bow,Grove Bow,Decurve Bow,Compound Bow,Sniper Bow,Ivory Bow,Highborn Bow,Decimation Bow,Steelwood Bow,Thicket Bow,Citadel Bow,Ranger Bow,Assassin Bow,Spine Bow,Imperial Bow,Harbinger Bow,Maraketh Bow,Hedron Bow,Foundry Bow,Solarine Bow,Ethereal Bow;1 si w:Driftwood Sceptre,Darkwood Sceptre,Bronze Sceptre,Quartz Sceptre,Iron Sceptre,Ochre Sceptre,Ritual Sceptre,Shadow Sceptre,Horned Sceptre,Grinning Fetish,Sekhem,Crystal Sceptre,Lead Sceptre,Blood Sceptre,Royal Sceptre,Abyssal Sceptre,Stag Sceptre,Karui Sceptre,Tyrant's Sekhem,Opal Sceptre,Platinum Sceptre,Vaal Sceptre,Carnal Sceptre,Void Sceptre,Sambar Sceptre,Oscillating Sceptre,Stabilising Sceptre,Alternating Sceptre,Gnarled Branch,Primitive Staff,Long Staff,Iron Staff,Coiled Staff,Royal Staff,Vile Staff,Crescent Staff,Woodful Staff,Quarterstaff,Military Staff,Serpentine Staff,Highborn Staff,Foul Staff,Moon Staff,Primordial Staff,Lathi,Ezomyte Staff,Imperial Staff,Judgement Staff,Eclipse Staff,Transformer Staff,Reciprocation Staff,Battery Staff,Capacity Rod,Potentiality Rod,Eventuality Rod;1 s a:Splintered Tower Shield,Corroded Tower Shield,Rawhide Tower Shield,Cedar Tower Shield,Copper Tower Shield,Reinforced Tower Shield,Painted Tower Shield,Buckskin Tower Shield,Mahogany Tower Shield,Bronze Tower Shield,Girded Tower Shield,Crested Tower Shield,Shagreen Tower Shield,Ebony Tower Shield,Ezomyte Tower Shield,Colossal Tower Shield,Pinnacle Tower Shield,Exothermic Tower Shield,Magmatic Tower Shield,Heat-attuned Tower Shield,Iron Hat,Cone Helmet,Barbute Helmet,Close Helmet,Gladiator Helmet,Reaver Helmet,Siege Helmet,Samnite Helmet,Ezomyte Burgonet,Royal Burgonet,Eternal Burgonet,General's Helmet,Conqueror's Helmet,Giantslayer Helmet,Plate Vest,Chestplate,Copper Plate,War Plate,Full Plate,Arena Plate,Lordly Plate,Bronze Plate,Battle Plate,Sun Plate,Colosseum Plate,Majestic Plate,Golden Plate,Crusader Plate,Astral Plate,Gladiator Plate,Glorious Plate,Titan Plate,Legion Plate,Royal Plate,Iron Greaves,Steel Greaves,Plated Greaves,Reinforced Greaves,Antique Greaves,Ancient Greaves,Goliath Greaves,Vaal Greaves,Titan Greaves,Precursor Greaves,Leviathan Greaves,Basemetal Treads,Darksteel Treads,Brimstone Treads,Iron Gauntlets,Plated Gauntlets,Bronze Gauntlets,Steel Gauntlets,Antique Gauntlets,Ancient Gauntlets,Goliath Gauntlets,Vaal Gauntlets,Titan Gauntlets,Precursor Gauntlets,Leviathan Gauntlets,Preserving Gauntlets,Guarding Gauntlets,Thwarting Gauntlets,Spiked Gloves;1 d a:Goathide Buckler,Pine Buckler,Painted Buckler,Hammered Buckler,War Buckler,Gilded Buckler,Oak Buckler,Enameled Buckler,Corrugated Buckler,Battle Buckler,Golden Buckler,Ironwood Buckler,Lacquered Buckler,Vaal Buckler,Crusader Buckler,Imperial Buckler,Endothermic Buckler,Polar Buckler,Cold-attuned Buckler,Leather Cap,Tricorne,Leather Hood,Wolf Pelt,Hunter Hood,Noble Tricorne,Ursine Pelt,Silken Hood,Sinner Tricorne,Lion Pelt,Dire Pelt,Grizzly Pelt,Majestic Pelt,Shabby Jerkin,Strapped Leather,Buckskin Tunic,Wild Leather,Full Leather,Sun Leather,Thief's Garb,Eelskin Tunic,Frontier Leather,Glorious Leather,Coronal Leather,Cutthroat's Garb,Sharkskin Tunic,Destiny Leather,Exquisite Leather,Zodiac Leather,Assassin's Garb,Supreme Leather,Astral Leather,Syndicate's Garb,Rawhide Boots,Goathide Boots,Deerskin Boots,Nubuck Boots,Eelskin Boots,Sharkskin Boots,Shagreen Boots,Stealth Boots,Slink Boots,Harpyskin Boots,Velour Boots,Cloudwhisper Boots,Windbreak Boots,Stormrider Boots,Rawhide Gloves,Goathide Gloves,Deerskin Gloves,Nubuck Gloves,Eelskin Gloves,Sharkskin Gloves,Shagreen Gloves,Stealth Gloves,Slink Gloves,Harpyskin Gloves,Velour Gloves,Tinker Gloves,Apprentice Gloves,Trapsetter Gloves,Gripped Gloves;1 i a:Twig Spirit Shield,Yew Spirit Shield,Bone Spirit Shield,Tarnished Spirit Shield,Jingling Spirit Shield,Brass Spirit Shield,Walnut Spirit Shield,Ivory Spirit Shield,Ancient Spirit Shield,Chiming Spirit Shield,Thorium Spirit Shield,Lacewood Spirit Shield,Fossilised Spirit Shield,Vaal Spirit Shield,Harmonic Spirit Shield,Titanium Spirit Shield,Exhausting Spirit Shield,Subsuming Spirit Shield,Transfer-attuned Spirit Shield,Vine Circlet,Iron Circlet,Torture Cage,Tribal Circlet,Bone Circlet,Lunaris Circlet,Steel Circlet,Necromancer Circlet,Solaris Circlet,Mind Cage,Hubris Circlet,Moonlit Circlet,Sunfire Circlet,Lich's Circlet,Simple Robe,Silken Vest,Scholar's Robe,Silken Garb,Mage's Vestment,Silk Robe,Cabalist Regalia,Sage's Robe,Silken Wrap,Conjurer's Vestment,Spidersilk Robe,Destroyer Regalia,Savant's Robe,Necromancer Silks,Occultist's Vestment,Widowsilk Robe,Vaal Regalia,Arcane Vestment,Nightweave Robe,Twilight Regalia,Wool Shoes,Velvet Slippers,Silk Slippers,Scholar Boots,Satin Slippers,Samite Slippers,Conjurer Boots,Arcanist Slippers,Sorcerer Boots,Sage Slippers,Warlock Boots,Duskwalk Slippers,Nightwind Slippers,Dreamquest Slippers,Wool Gloves,Velvet Gloves,Silk Gloves,Embroidered Gloves,Satin Gloves,Samite Gloves,Conjurer Gloves,Arcanist Gloves,Sorcerer Gloves,Sage Gloves,Warlock Gloves,Leyline Gloves,Aetherwind Gloves,Nexus Gloves,Fingerless Silk Gloves;1 sd a:Rotted Round Shield,Fir Round Shield,Studded Round Shield,Scarlet Round Shield,Splendid Round Shield,Maple Round Shield,Spiked Round Shield,Crimson Round Shield,Baroque Round Shield,Teak Round Shield,Spiny Round Shield,Cardinal Round Shield,Elegant Round Shield,Battered Helm,Sallet,Visored Sallet,Gilded Sallet,Secutor Helm,Fencer Helm,Lacquered Helmet,Fluted Bascinet,Pig-Faced Bascinet,Nightmare Bascinet,Knight Helm,Conquest Helmet,Haunted Bascinet,Sorrow Mask,Atonement Mask,Penitent Mask,Scale Vest,Light Brigandine,Scale Doublet,Infantry Brigandine,Full Scale Armour,Soldier's Brigandine,Field Lamellar,Wyrmscale Doublet,Hussar Brigandine,Full Wyrmscale,Commander's Brigandine,Battle Lamellar,Dragonscale Doublet,Desert Brigandine,Full Dragonscale,General's Brigandine,Triumphant Lamellar,Full Wyvernscale,Marshall's Brigandine,Conquest Lamellar,Leatherscale Boots,Ironscale Boots,Bronzescale Boots,Steelscale Boots,Serpentscale Boots,Wyrmscale Boots,Hydrascale Boots,Dragonscale Boots,Chimerascale Boots,Wyvernscale Boots,Fishscale Gauntlets,Ironscale Gauntlets,Bronzescale Gauntlets,Steelscale Gauntlets,Serpentscale Gauntlets,Wyrmscale Gauntlets,Hydrascale Gauntlets,Dragonscale Gauntlets,Chimerascale Gauntlets,Wyvernscale Gauntlets;1 si a:Plank Kite Shield,Linden Kite Shield,Reinforced Kite Shield,Layered Kite Shield,Ceremonial Kite Shield,Etched Kite Shield,Steel Kite Shield,Laminated Kite Shield,Angelic Kite Shield,Branded Kite Shield,Champion Kite Shield,Mosaic Kite Shield,Archon Kite Shield,Rusted Coif,Soldier Helmet,Great Helmet,Crusader Helmet,Aventail Helmet,Zealot Helmet,Great Crown,Magistrate Crown,Prophet Crown,Praetor Crown,Faithful Helmet,Paladin Crown,Divine Crown,Imp Crown,Demon Crown,Archdemon Crown,Bone Helmet,Chainmail Vest,Chainmail Tunic,Ringmail Coat,Chainmail Doublet,Full Ringmail,Full Chainmail,Holy Chainmail,Latticed Ringmail,Crusader Chainmail,Ornate Ringmail,Chain Hauberk,Devout Chainmail,Loricated Ringmail,Conquest Chainmail,Elegant Ringmail,Saint's Hauberk,Saintly Chainmail,Grand Ringmail,Paladin's Hauberk,Sacred Chainmail,Chain Boots,Ringmail Boots,Mesh Boots,Riveted Boots,Zealot Boots,Soldier Boots,Legion Boots,Crusader Boots,Martyr Boots,Paladin Boots,Chain Gloves,Ringmail Gloves,Mesh Gloves,Riveted Gloves,Zealot Gloves,Soldier Gloves,Legion Gloves,Crusader Gloves,Martyr Gloves,Paladin Gloves,Apothecary's Gloves;1 di a:Spiked Bundle,Driftwood Spiked Shield,Alloyed Spiked Shield,Burnished Spiked Shield,Ornate Spiked Shield,Redwood Spiked Shield,Compound Spiked Shield,Polished Spiked Shield,Sovereign Spiked Shield,Alder Spiked Shield,Ezomyte Spiked Shield,Mirrored Spiked Shield,Supreme Spiked Shield,Scare Mask,Plague Mask,Iron Mask,Festival Mask,Golden Mask,Raven Mask,Callous Mask,Regicide Mask,Harlequin Mask,Vaal Mask,Deicide Mask,Jester Mask,Ancient Mask,Torturer's Mask,Gale Crown,Winter Crown,Blizzard Crown,Padded Vest,Oiled Vest,Padded Jacket,Oiled Coat,Scarlet Raiment,Waxed Garb,Bone Armour,Quilted Jacket,Sleek Coat,Crimson Raiment,Lacquered Garb,Crypt Armour,Sentinel Jacket,Varnished Coat,Blood Raiment,Sadist Garb,Carnal Armour,Sanguine Raiment,Torturer Garb,Necrotic Armour,Wrapped Boots,Strapped Boots,Clasped Boots,Shackled Boots,Trapper Boots,Ambush Boots,Carnal Boots,Assassin's Boots,Murder Boots,Infiltrator Boots,Phantom Boots,Two-Toned Boots,Fugitive Boots,Wrapped Mitts,Strapped Mitts,Clasped Mitts,Trapper Mitts,Ambush Mitts,Carnal Mitts,Assassin's Mitts,Murder Mitts,Infiltrator Mitts,Phantom Mitts;1 sdi a:Runic Helm,Runic Crest,Runic Crown,Sacrificial Garb,Golden Mantle,Grasping Mail,Runic Greaves,Runic Sollerets,Runic Sabatons,Runic Gloves,Runic Gages,Runic Gauntlets;2 sdi a:Golden Mantle,Grand Regalia,Sacrificial Regalia,Grasping Mail,Runefather's Grasping Mail,Grand Visage,Grand Manchettes,Grand Cuisses;2 sd w:Broadsword,Sanctuary Sword,Scimitar,Charred Shortsword,Sickle Sword,Slaughter Blade,Treasured Blade,Cutlass,Runic Shortsword,Kopis,Commander Sword,Falchion,Gothic Sword,Dark Blade,Mortuary Sword,Sabre,Molten Shortsword,Messer,Machete,Kalguuran Shortsword,Imperial Sword,Vampiric Sword,Bastard Sword,Vampiric Longsword,Rippled Longsword,Ritual Sword,Arced Blade,Flourished Longsword,Saw Blade,Arming Longsword,Chieftain Sword,Claymore,Twilight Longsword,Montante,Regalia Longsword,Dread Longsword,Khanda,Flamberge,Hungering Longsword,Lithe Blade,Balanced Longsword,Ancestral Sword,Ornate Longsword,Holy Longsword,Tyrant Blade,Covetous Blade,Cursed Blade,Primordial Blade,Bearded Axe,Extended Cleaver,Bandit Hatchet,Crescent Axe,Carving Hatchet,Sacrificial Axe,Boarding Hatchet,Fury Cleaver,Battle Axe,Profane Cleaver,Dread Hatchet,Executioner Greataxe,Arched Greataxe,Elegant Glaive,Savage Greataxe,Rending Halberd,Jagged Greataxe,Reaver Glaive,Ember Greataxe,Ceremonial Halberd,Monument Greataxe,Vile Greataxe,Hunting Spear,Winged Spear,War Spear,Forked Spear,Barbed Spear,Broad Spear,Crossblade Spear,Bladed Spear,Striking Spear,Helix Spear,Greatbow,Tense Crossbow,Sturdy Crossbow,Varnished Crossbow,Dyad Crossbow,Alloy Crossbow,Bombard Crossbow,Construct Crossbow,Blackfire Crossbow,Piercing Crossbow,Cumbrous Crossbow,Dedalian Crossbow,Esoteric Crossbow,Pelage Targe,Studded Targe,Crescent Targe,Chiseled Targe,Feathered Targe,Stratified Targe,Carved Targe,Mosaic Targe,Aureate Targe,Grand Targe,Taut Crossbow,Robust Crossbow,Painted Crossbow,Twin Crossbow,Cannonade Crossbow,Bleak Crossbow,Steelhead Spear,Coursing Spear,Swift Spear,Branched Spear,Jagged Spear,Massive Spear,Ironwood Targe,Fur-lined Targe,Mercenary Targe,Polished Targe,Stone Targe,Avian Targe,Mammoth Targe,Baroque Targe,Soaring Targe,Golden Targe,Venerable Defender,Stout Crossbow,Engraved Crossbow,Flexed Crossbow,Gemini Crossbow,Intricate Crossbow,Siege Crossbow,Desolate Crossbow,Infernal Crossbow,Elegant Crossbow,Trarthan Cannon,Conscripted Instrument,Pronged Spear,Grand Spear;2 s w:Greatsword,Hook Axe,Light Halberd,Smithing Hammer,Slim Mace,Spiked Club,Warpick,Plated Mace,Brigand Mace,Construct Hammer,Morning Star,Jade Club,Lumen Mace,Execratus Hammer,Torment Club,Oak Greathammer,Forge Maul,Studded Greatclub,Cultist Greathammer,Temple Maul,Leaden Greathammer,Crumbling Maul,Pointed Maul,Totemic Greatclub,Greatmace,Precise Greathammer,Giant Maul,Chain Flail,Calescent Hammer,Flared Mace,Battle Pick,Marching Mace,Bandit Mace,Structured Hammer,Snakewood Greathammer,Blacksmith Maul,Zealot Greathammer,Solemn Maul,Heavy Greathammer,Disintegrating Maul,Flanged Mace,Crown Mace,Molten Hammer,Strife Pick,Fortified Hammer,Marauding Mace,Akoyan Club,Anvil Maul,Sacred Maul,Ironwood Greathammer,Fanatic Greathammer,Ruination Maul,Massive Greathammer,Tawhoan Greatclub,Aberrant Sledge;2 d w:Ironhead Spear,Pict Claw,Wolfbone Claw,Forked Claw,Plated Claw,Edged Claw,Arced Claw,Hooked Claw,Razorglass Claw,Sharktooth Claw,Armoured Claw,Piercing Claw,Talon Claw,Long Quarterstaff,Shortbow,Warden Bow,Recurve Bow,Composite Bow,Dualstring Bow,Cultist Bow,Zealot Bow,Artillery Bow,Tribal Bow,Double Limb Bow,Heavy Bow,Snakewood Shortbow,Protector Bow,Rider Bow,Twin Bow,Adherent Bow,Militant Bow,Sinister Quarterstaff,Striking Quarterstaff,Bolting Quarterstaff,Aegis Quarterstaff,Razor Quarterstaff,Skullcrusher Quarterstaff,Dreaming Quarterstaff,Warding Quarterstaff,Ironwood Shortbow,Cavalry Bow,Guardian Bow,Gemini Bow,Fanatic Bow,Warmonger Bow,Obliterator Bow,Chieftain Bow,Warbow,Heartwood Shortbow,Orichalcum Spear,Soaring Spear,Stalking Spear,Flying Spear,Spiked Spear,Guardian Spear;2 sdi w:Seaglass Spear,Extravagant Crossbow;2 di w:Crone Knife,Simple Dagger,Skinning Knife,Moon Dagger,Engraved Knife,Obsidian Dagger,Bloodletting Dagger,Mail Breaker,Phantom Kris,Parrying Dagger,Charged Dirk,Cinquedea,Hexed Blade,Honed Dagger,Crescent Dagger,Ornate Knife,Midnight Dirk,Ritual Dagger,Plate Piercer,Spectral Kris,Storm Dagger,Winged Dagger,Gothic Quarterstaff,Crackling Quarterstaff,Crescent Quarterstaff,Steelpoint Quarterstaff,Slicing Quarterstaff,Barrier Quarterstaff,Hefty Quarterstaff,Smooth Quarterstaff,Anima Quarterstaff,Graceful Quarterstaff,Aeonic Quarterstaff,Clay Trap,Clamping Trap,Urn Trap,Brazier Trap,Bladed Trap,Spike Trap,Conduit Trap,Snare Trap,Lead Trap,Medallion Trap,Clockwork Trap,Refined Trap,Jaw Trap,Amphora Trap,Arsonist's Trap,Lethal Trap,Voltaic Trap,Hook Trap,Heavy Trap,Mechanised Trap,Masterwork Trap,Reaching Quarterstaff,Barbarous Quarterstaff,Arcing Quarterstaff,Waxing Quarterstaff,Bladed Quarterstaff,Guardian Quarterstaff,Lunar Quarterstaff,Pious Quarterstaff,Akoyan Spear,Temple Spear;2 si w:Holy Flail,Iron Flail,Twin Flail,Slender Flail,Stone Flail,Ring Flail,Guarded Flail,Icicle Flail,Tearing Flail,Great Flail,Abyssal Flail,Omen Sceptre,Shrine Sceptre,Devotional Sceptre,Nettle Talisman,Cinderbark Talisman,Familial Talisman,Frenzied Talisman,Primal Talisman,Rabid Talisman,Vicious Talisman,Voltfang Talisman,Lumbering Talisman,Roaring Talisman,Wingbeat Talisman,Condemned Talisman,Howling Talisman,Fury Talisman,Cruel Talisman,Spiny Talisman,Ashbark Talisman,Fang Talisman,Fungal Talisman,Alpha Talisman,Maji Talisman,Wildwood Talisman,Thunder Talisman,Jade Talisman;2 i w:Siphoning Wand,Volatile Wand,Galvanic Wand,Acrid Wand,Offering Wand,Frigid Wand,Searing Wand,Torture Wand,Critical Wand,Primordial Wand,Dueling Wand,Twisted Wand,Runic Fork,Druidic Staff,Pyrophyte Staff,Chiming Staff,Rending Staff,Reaping Staff,Icicle Staff,Roaring Staff,Paralysing Staff,Sanctified Staff,Dark Staff,Ravenous Staff,Permafrost Staff,Reflecting Staff,Perching Staff,Rotwood Oar,Stoic Sceptre,Lupine Sceptre,Ochre Sceptre,Devouring Sceptre,Clasped Sceptre,Wrath Sceptre,Aromatic Sceptre,Chronal Sceptre,Hallowed Sceptre;2 s a:Rusted Cuirass,Fur Plate,Iron Cuirass,Raider Plate,Maraketh Cuirass,Steel Plate,Full Plate,Vaal Cuirass,Juggernaut Plate,Chieftain Cuirass,Colosseum Plate,Champion Cuirass,Glorious Plate,Conqueror Plate,Abyssal Cuirass,Rusted Greathelm,Soldier Greathelm,Wrapped Greathelm,Spired Greathelm,Elite Greathelm,Warrior Greathelm,Commander Greathelm,Fierce Greathelm,Sentinel Greathelm,Goliath Greathelm,Guardian Greathelm,Stocky Mitts,Riveted Mitts,Tempered Mitts,Bolstered Mitts,Moulded Mitts,Detailed Mitts,Titan Mitts,Destroyer Mitts,Rough Greaves,Iron Greaves,Bronze Greaves,Trimmed Greaves,Stone Greaves,Reefsteel Greaves,Monument Greaves,Totemic Greaves,Splintered Tower Shield,Painted Tower Shield,Braced Tower Shield,Barricade Tower Shield,Effigial Tower Shield,Rampart Tower Shield,Heraldric Tower Shield,Stone Tower Shield,Crucible Tower Shield,Ancestor Tower Shield,Phalanx Tower Shield,Defiant Tower Shield,Blacksteel Tower Shield,Barbarian Plate,Rugged Cuirass,Sandsworn Cuirass,Elegant Plate,Heavy Plate,Stone Cuirass,Corroded Greathelm,Mercenary Greathelm,Homeguard Greathelm,Elegant Greathelm,Noble Greathelm,Plated Mitts,Elegant Mitts,Ancient Mitts,Feathered Mitts,Plated Greaves,Lionheart Greaves,Elegant Greaves,Carved Greaves,Aged Tower Shield,Metalworked Tower Shield,Cultist Tower Shield,Bulwark Tower Shield,Noble Tower Shield,Goldworked Tower Shield,Soldier Cuirass,Ornate Plate,Utzaal Cuirass,Warlord Cuirass,Warmonger Greathelm,Masked Greathelm,Paragon Greathelm,Imperial Greathelm,Knightly Mitts,Ornate Mitts,Vaal Mitts,Massive Mitts,Bulwark Greaves,Ornate Greaves,Vaal Greaves,Tasalian Greaves,Royal Tower Shield,Fortress Tower Shield,Vaal Tower Shield,Tawhoan Tower Shield,Glacial Fortress;2 d a:Leather Vest,Quilted Vest,Pathfinder Coat,Shrouded Vest,Rhoahide Coat,Studded Vest,Scout's Vest,Serpentscale Coat,Corsair Vest,Smuggler Coat,Strider Vest,Hardleather Coat,Exquisite Vest,Belted Coat,Adorned Coat,Shabby Hood,Felt Cap,Lace Hood,Swathed Cap,Hunter Hood,Viper Cap,Corsair Cap,Leatherbound Hood,Velvet Cap,Covert Hood,Plumed Cap,Suede Bracers,Firm Bracers,Bound Bracers,Sectioned Bracers,Spined Bracers,Fine Bracers,Hardened Bracers,Engraved Bracers,Rawhide Boots,Laced Boots,Embossed Boots,Studded Boots,Lizardscale Boots,Flared Boots,Leatherplate Boots,Embroidered Boots,Leather Buckler,Wooden Buckler,Plated Buckler,Iron Buckler,Ridged Buckler,Spiked Buckler,Ringed Buckler,Edged Buckler,Laminate Buckler,Pearl Buckler,Ornate Buckler,Array Buckler,Aegis Buckler,Patchwork Vest,Hunting Coat,Riding Coat,Layered Vest,Runner Vest,Lizardscale Coat,Rotted Hood,Wool Cap,Narrow Hood,Wrapped Cap,Deerstalker Hood,Hunting Bracers,Swift Bracers,Refined Bracers,Spiked Bracers,Bound Boots,Sleek Boots,Serpentscale Boots,Oak Buckler,Painted Buckler,Coiled Buckler,Spikeward Buckler,Jingling Buckler,Bladeguard Buckler,Swiftstalker Coat,Slipstrike Vest,Wyrmscale Coat,Corsair Coat,Woven Cap,Desert Cap,Trapper Hood,Freebooter Cap,Stalking Bracers,Grand Bracers,Barbed Bracers,Polished Bracers,Cinched Boots,Cavalry Boots,Dragonscale Boots,Drakeskin Boots,Gutspike Buckler,Ancient Buckler,Desert Buckler;2 i a:Tattered Robe,Feathered Robe,Hexer's Robe,Bone Raiment,Silk Robe,Keth Raiment,Votive Raiment,Altar Robe,Elementalist Robe,Mystic Raiment,Imperial Robe,Scholar's Raiment,Havoc Raiment,Arcane Raiment,Enlightened Robe,Twig Circlet,Wicker Tiara,Beaded Circlet,Chain Tiara,Feathered Tiara,Gold Circlet,Vermeil Circlet,Jade Tiara,Noble Circlet,Twilight Tiara,Magus Tiara,Torn Gloves,Sombre Gloves,Stitched Gloves,Jewelled Gloves,Intricate Gloves,Pauascale Gloves,Embroidered Gloves,Adorned Gloves,Straw Sandals,Wrapped Sandals,Lattice Sandals,Silk Slippers,Feathered Sandals,Flax Sandals,Studded Sandals,Elaborate Sandals,Twig Focus,Woven Focus,Antler Focus,Engraved Focus,Tonal Focus,Crystal Focus,Voodoo Focus,Plumed Focus,Runed Focus,Whorl Focus,Attuned Focus,Radiant Focus,Oracular Focus,Avian Robe,Cursespeaker's Robe,Luxurious Robe,River Raiment,Adherent's Raiment,Ceremonial Robe,Druidic Circlet,Avian Tiara,Desert Circlet,Sandsworn Tiara,Jungle Tiara,Ominous Gloves,Embellished Gloves,Baroque Gloves,Gold Gloves,Laced Sandals,Bangled Sandals,Elegant Slippers,Dunerunner Sandals,Wreath Focus,Staghorn Focus,Jingling Focus,Arrayed Focus,Cultist Focus,Hallowed Focus,Vile Robe,Flowing Raiment,Sacramental Robe,Feathered Raiment,Skycrown Tiara,Sorcerous Tiara,Kamasan Tiara,Ancestral Tiara,Grim Gloves,Opulent Gloves,Vaal Gloves,Sirenscale Gloves,Bound Sandals,Luxurious Slippers,Sandsworn Sandals,Sekhema Sandals,Druidic Focus,Leyline Focus,Sacred Focus,Tasalian Focus;2 sd a:Chain Mail,Rogue Armour,Vagabond Armour,Cloaked Mail,Explorer Armour,Scale Mail,Knight Armour,Ancestral Mail,Lamellar Mail,Gladiator Armour,Heroic Armour,Tournament Mail,Overclad Armour,Brimmed Helm,Guarded Helm,Visored Helm,Cowled Helm,Shielded Helm,Closed Helm,Decorated Helm,Gallant Helm,Ancient Visor,Ringmail Gauntlets,Layered Gauntlets,Doubled Gauntlets,Plate Gauntlets,Burnished Gauntlets,Ornate Gauntlets,Ancient Gauntlets,Mail Sabatons,Braced Sabatons,Stacked Sabatons,Covered Sabatons,Flexile Sabatons,Bold Sabatons,Ring Mail,Scoundrel Armour,Wanderer Armour,Mantled Mail,Trailblazer Armour,Golden Mail,Domed Helm,Engraved Helm,Soldier Helm,Cabalist Helm,Cassis Helm,Ironmail Gauntlets,Captain Gauntlets,Zealot Gauntlets,Soldiering Sabatons,Goldwork Sabatons,Bastion Sabatons,Dastard Armour,Shrouded Mail,Death Mail,Thane Mail,Maji Platemail,Warded Helm,Cryptic Helm,Champion Helm,Gladiatorial Helm,Steelmail Gauntlets,Commander Gauntlets,Cultist Gauntlets,Blacksteel Gauntlets,Veteran Sabatons,Noble Sabatons,Fortress Sabatons,Blacksteel Sabatons;2 si a:Pilgrim Vestments,Pelt Mantle,Mail Vestments,Shaman Mantle,Ironclad Vestments,Sacrificial Mantle,Cleric Vestments,Tideseer Mantle,Gilded Vestments,Venerated Mantle,Revered Vestments,Corvus Mantle,Zenith Vestments,Ornate Ringmail,Ancient Mail,Iron Crown,Horned Crown,Cultist Crown,Martyr Crown,Heavy Crown,Spiritbone Crown,Lavish Crown,Archon Crown,Tenebrous Crown,Rope Cuffs,Aged Cuffs,Goldcast Cuffs,Kalguuran Cuffs,Righteous Cuffs,Signet Cuffs,Padded Leggings,Secured Leggings,Pelt Leggings,Weaver Leggings,Gilt Leggings,Pious Leggings,Ancient Leggings,Blazon Crest Shield,Sigil Crest Shield,Emblem Crest Shield,Jingling Crest Shield,Sectarian Crest Shield,Omen Crest Shield,Wayward Crest Shield,Seer Crest Shield,Stoic Crest Shield,Empyreal Crest Shield,Deified Crest Shield,Templar Vestments,Bearskin Mantle,Chain Vestments,Occultist Mantle,Plated Vestments,Heartcarver Mantle,Mailed Crown,Forest Crown,Zealot Crown,Hallowed Crown,Inquisitor Crown,Braided Cuffs,Heirloom Cuffs,Ornate Cuffs,Adherent Leggings,Bound Leggings,Shamanistic Leggings,Painted Crest Shield,Engraved Crest Shield,Descry Crest Shield,Dekharan Crest Shield,Quartered Crest Shield,Glowering Crest Shield,Wolfskin Mantle,Conjurer Mantle,Death Mantle,Seastorm Mantle,Druidic Crown,Saintly Crown,Divine Crown,Cryptic Crown,Bound Cuffs,Ancient Cuffs,Gleaming Cuffs,Adherent Cuffs,Tethering Bands,Faithful Leggings,Apostle Leggings,Warlock Leggings,Cryptic Leggings,Intricate Crest Shield,Sekheman Crest Shield,Vaal Crest Shield,Blacksteel Crest Shield;2 di a:Hermit Garb,Waxed Jacket,Marabout Garb,Wayfarer Jacket,Anchorite Garb,Scalper's Jacket,Scoundrel Jacket,Ascetic Garb,Clandestine Jacket,Monastic Garb,Reckoner Jacket,Umbral Garb,Assassin Garb,Hewn Mask,Face Mask,Hooded Mask,Veiled Mask,Tribal Mask,Solid Mask,Shaded Mask,Death Mask,Gauze Wraps,Linen Wraps,Spiral Wraps,Buckled Wraps,Furtive Wraps,Utility Wraps,Frayed Shoes,Threaded Shoes,Hunting Shoes,Steelpoint Shoes,Velour Shoes,Bladed Shoes,Oiled Jacket,Evangelist Garb,Itinerant Jacket,Hatungo Garb,Hawker's Jacket,Oak Mask,Bandit Mask,Skulking Mask,Pariah Mask,Avian Mask,Bandage Wraps,Cambric Wraps,Adorned Wraps,Wayfarer Shoes,Silverbuckled Shoes,Treerunner Shoes,Sleek Jacket,Rambler Jacket,Falconer's Jacket,Austere Garb,Primal Markings,Brigand Mask,Faridun Mask,Soaring Mask,Grinning Mask,War Wraps,Elegant Wraps,Vaal Wraps,Secured Wraps,Wanderer Shoes,Charmed Shoes,Quickslip Shoes,Daggerfoot Shoes";
 window.NOE_TRAITS = "unique 1 0:Astramentis,Darkness Enthroned,Skin of the Loyal,Tabula Rasa,Widowhail,Olroth's Resolve,Thrillsteel,Voices,The Adorned,Heroic Tragedy,Kalandra's Touch,Mahuxotl's Machination;unique 2 0:Astramentis,Tabula Rasa,Widowhail,Olroth's Resolve,Thrillsteel,The Adorned,Split Personality,Voices,Heroic Tragedy,Kalandra's Touch;unique 1 PASB:The Anvil,The Iron Fortress;unique 1 xHSK:Bloodsoaked Medallion;unique 1 fHV:Araku Tiki;unique 1 FfHV:Ngamahu Tiki;unique 1 R:The Ascetic,Bisco's Collar,Eye of Chayula,Divination Distillate,The Bandit Lord's Band;unique 1 M:Atziri's Foible,Replica Shroud of the Lightless,Clear Mind,Spirited Response,Healthy Mind,Praxis;unique 1 H:Replica Atziri's Foible,Cyclopean Coil,Leash of Oblation,Umbilicus Immortalis,Kaom's Heart,Perfidy,Kaom's Roots,Blood of the Karui,Oriath's End,Winds of Change,Curtain Call,Anatomical Knowledge,Bloodnotch,Fragile Bloom,Replica Fragile Bloom,Primordial Harmony,Primordial Might,Replica Primordial Might,Replica Unstable Payload,Emperor's Mastery;unique 1 HEAVSDIKB:Aul's Uprising;unique 1 HMSIG:The Aylardex;unique 1 xMSIG:Eternal Damnation;unique 1 DIG:Badge of the Brotherhood,Replica Badge of the Brotherhood;unique 1 flE:Blightwell;unique 1 XxS:Blood of Corruption;unique 1 PH:Bloodgrip,Bear's Girdle,Bramblejack,Great Old One's Tentacles,Kaom's Command;unique 1 rHh:Carnage Heart;unique 1 r:Crystallised Omniscience,Medved's Challenge;unique 1 fcSDW:Daresso's Salute;unique 1 fclHM:Defiance of Destiny;unique 1 LrMIKG:The Ephemeral Bond;unique 1 rHMR:The Untouched Soul;unique 1 FCLrIU:Doedre's Tongue;unique 1 HSI:Extractor Mentis;unique 1 xHER:Presence of Chayula;unique 1 FSDh:Eye of Innocence;unique 1 FfCcLlXPHMAKWNUG:Eyes of the Greatwolf;unique 1 SDITU:The Felbog Fang;unique 1 rVDI:Fury Valve;unique 1 XMh:Gloomfang;unique 1 CcD:The Halcyon,The Pandemonius,Circle of Fear,The Will of Tul;unique 1 V:Hinekora's Sight,Assailum;unique 1 A:Replica Hinekora's Sight,Hateforge,Empire's Grasp,The Vigil;unique 1 DK:Hyrri's Truth,Replica Hyrri's Truth;unique 1 FfVR:The Ignomon;unique 1 FfVDR:The Effigon;unique 1 HM:Ikiaho's Promise,Solstice Vigil,Honoured Alliance;unique 1 FfCcLlXxPHMEAB:Impresence;unique 1 SDW:Karui Ward;unique 1 DIW:Replica Karui Ward;unique 1 SDTW:Karui Charge;unique 1 MI:Khatal's Geyser,Perandus Signet;unique 1 HI:Khatal's Weeping;unique 1 fcl:Leadership's Price,Malachai's Artifice,Replica Malachai's Artifice;unique 1 XHDIG:Maligaro's Cruelty;unique 1 xSDIU:The Jinxed Juju;unique 1 VIK:Marylene's Fallacy;unique 1 FCLXP:Natural Hierarchy;unique 1 X:Night's Hold,Wreath of Phrecia,Eldritch Knowledge,Growing Agony,Spreading Rot,Weight of Sin;unique 1 LDWR:Perquil's Toe;unique 1 HW:The Primordial Chain,Dawnstrider,Bubonic Trail;unique 1 FCLHMD:Rashkaldor's Patience;unique 1 SDG:Retaliation Charm;unique 1 KT:Rigwald's Curse,Piscator's Vigil;unique 1 fclxr:Rotmother's Mutiny;unique 1 FCLMWG:Sacrificial Heart;unique 1 FCLXM:Zerphi's Heart;unique 1 HMSI:Shaper's Seed;unique 1 CcPHMN:Sidhebreath;unique 1 fCrU:Star of Wraeclast;unique 1 MITB:Stone of Lazhwar;unique 1 XxHIN:Tavukai;unique 1 XHSh:Tainted Pact;unique 1 rHI:Tear of Purity;unique 1 HMDIKB:Ungil's Harmony;unique 1 TR:The Utmost;unique 1 fclxA:Uul-Netol's Vow;unique 1 lxDIG:Victario's Acuity;unique 1 LMIK:Voice of the Storm;unique 1 lMIK:Choir of the Storm;unique 1 rHESIG:Voll's Devotion;unique 1 DITW:Warped Timepiece;unique 1 cDT:Willowgift;unique 1 cHDR:Winterheart;unique 1 LlEDR:Replica Winterheart;unique 1 FfHS:Xoph's Heart,Enmity's Embrace;unique 1 fHS:Xoph's Blood;unique 1 fcLl:Yoke of Suffering;unique 1 SDIKW:The Eternal Struggle;unique 1 XME:Whispers of Infinity;unique 1 N:Bonemeld,Amanamu's Gaze,Spirit Guards,Unending Hunger,Violent Dead;unique 1 HEDI:Haunting Memories;unique 1 PK:Actum,Starcaller,Roth's Reach,Slivertongue,Facebreaker,Hiltless;unique 1 FfPTWU:Dreadarc;unique 1 FfPTW:Dreadsurge;unique 1 FCT:Dyadus;unique 1 PHW:The Screaming Eagle,The Gryphon;unique 1 P:Uul-Netol's Embrace,Lion's Roar,Lord of Steel,Collateral Damage,Overwhelming Odds,Ring of Blades,Weight of the Empire,Gorebreaker,Cadigan's Authority,Marohi Erqi,Craghead,Cragfall,Triumvirate Authority,The Redblade,Varunastra;unique 1 LPK:Moonbender's Wing;unique 1 CPh:Relentless Fury,Shiversting;unique 1 PT:Rigwald's Savagery,Atziri's Disfavour,Reach of the Council,Silverbranch,Silverbough,Izaro's Dilemma,Last Resort,Replica Last Resort,Clayshaper,Jorrhast's Blacksteel,Ichimonji,The Iron Mass,Lakishu's Blade,The Poet's Pen;unique 1 CcPT:Soul Taker;unique 1 CcPK:Replica Soul Taker;unique 1 FH:The Grey Wind;unique 1 PHh:The Blood Reaper,Kitava's Feast,Bloodseeker;unique 1 CW:Debeon's Dirge;unique 1 PKh:The Harvest,Replica Harvest,Widowmaker,Kondo's Pride;unique 1 PTh:Hezmana's Bloodlust,Replica Allure,Flesh-Eater,Voidhome;unique 1 FP:Kaom's Primacy,Xoph's Inception,Nycta's Lantern,Quecholli;unique 1 PKTR:Kingmaker;unique 1 LPS:Limbsplit;unique 1 FLPS:The Cauteriser;unique 1 FfPT:Ngamahu's Flame;unique 1 PWR:Reaper's Pursuit;unique 1 PTG:Sinvicta's Mettle;unique 1 PKTN:Spinesnatch;unique 1 PU:Uul-Netol's Kiss;unique 1 PS:Wideswing,Tawhoa's Felling;unique 1 PKTB:Replica Wings of Entropy;unique 1 FXPB:Wings of Entropy;unique 1 fHAGB:Arn's Anguish;unique 1 rEVW:Ascent From Flesh;unique 1 CMEGh:Auxium;unique 1 XHE:The Burden of Truth;unique 1 EI:Bated Breath,Fenumus' Shroud,Faithguard;unique 1 ER:Replica Bated Breath;unique 1 rPHSK:Belt of the Deceiver;unique 1 cSR:Bisco's Leash;unique 1 HDIKB:Bound Fate;unique 1 xHEU:Chains of Emancipation;unique 1 EWU:Coward's Chains,Coward's Legacy;unique 1 FfCcLlPASh:Doryani's Invitation;unique 1 B:The Druggery,Rumi's Concoction,Immutable Force,The Annihilating Light,Tremor Rod,Witchhunter's Judgment,Cane of Kulemak;unique 1 FfCcPHSh:Dyadian Dawn;unique 1 cXP:Faminebind;unique 1 PHMh:Feastbind;unique 1 ETB:The Flow Untethered,The Torrent's Reclamation;unique 1 PHEAU:Gluttony;unique 1 lMEGB:Graven's Secret;unique 1 HSD:Headhunter,Replica Headhunter;unique 1 fCclxHESDIK:Hyperboreus;unique 1 FLHMA:Immortal Flesh;unique 1 FPAS:Kaom's Binding;unique 1 rS:The Magnate;unique 1 rPSD:The Nomad;unique 1 rPSIK:The Tactician;unique 1 fcSD:Mageblood;unique 1 LEW:Maligaro's Restraint;unique 1 cPHS:Meginord's Girdle;unique 1 cHSN:Mother's Embrace;unique 1 DB:Nevalius Inheritance;unique 1 cVWGB:Olesya's Delight;unique 1 fRB:Perandus Blazon;unique 1 MDB:Ceinture of Benevolence;unique 1 PHEB:Chain of Endurance;unique 1 cHAV:Perseverance,Vaal Caress;unique 1 FCLrP:Prismweave,Replica Prismweave;unique 1 FLPHVD:Pyroshock Clasp;unique 1 cXPHWh:The Retch;unique 1 PHS:Ryslatha's Coil,Haemophilia;unique 1 XxE:Saresh's Darkness,Servant of Decay;unique 1 CLxHI:Screams of the Desiccated;unique 1 FfE:Solerai's Radiance;unique 1 XxHESN:Siegebreaker;unique 1 FfHESN:Replica Siegebreaker;unique 1 HEIB:Soul Tether;unique 1 HESB:Replica Soul Tether;unique 1 rHB:Soulthirst,The Unshattered Will,The Immortal Will;unique 1 rHESDIKTWR:String of Servitude;unique 1 fB:Sunblast;unique 1 HAS:Survivor's Guilt;unique 1 AV:The Tides of Time,Crest of Desire,The Fledgling;unique 1 lxHTB:Unholy Accomplice;unique 1 cHMSIh:Wurm's Molt;unique 1 fcHAV:Ynda's Stand;unique 1 HAVK:Binds of Bloody Vengeance;unique 1 DIB:The Arkhon's Tools;unique 1 rA:Blunderbore;unique 1 PHA:Wall of Brambles,Ezomyte Hold,Echoes of Creation;unique 1 HAK:The Brass Dome;unique 1 fcHA:Craiceann's Carapace;unique 1 XrHATh:Death's Oath;unique 1 cR:Greed's Embrace;unique 1 LM:Replica Kaom's Heart,Manastorm;unique 1 HAh:Lioneye's Vision,Trolltimber Spire;unique 1 PAB:Iron Heart,Rearguard;unique 1 MA:Pragmatism;unique 1 XEAS:Solaris Lorica;unique 1 HAB:Utula's Hunger,The Anticipation,The Surrender,Lioneye's Remorse,Redblade Banner,Titucius' Span,Cowards' Wail;unique 1 fPV:Ashrend;unique 1 cVD:Briskwrap;unique 1 cVDTW:Wildwrap;unique 1 VTW:Bronn's Lithe;unique 1 XxVWU:Cospri's Will;unique 1 VDW:Foxshade;unique 1 PVDW:Fox's Fortune;unique 1 CVD:Hyrri's Ire;unique 1 LVI:Replica Hyrri's Ire;unique 1 fV:Kintsugi;unique 1 fclHVW:Queen of the Forest;unique 1 FPHVW:The Rat Cage;unique 1 HAVD:The Snowblind Grace;unique 1 cV:The Perfect Form,Cowl of the Cryophile;unique 1 cVB:Replica Perfect Form;unique 1 XPHVKWN:Yriel's Fostering;unique 1 rHEAS:The Apostate;unique 1 E:The Beast Fur Shawl,The Coming Calamity,Mantle of Dreams,Wellwater Phylactery,The Sorrow of the Divine,Replica Sorrow of the Divine,Allelopathy,Black Zenith,Brittle Barrier,Energy From Within;unique 1 FfP:Cloak of Flame;unique 1 ENh:Cloak of Tawm'r Isley;unique 1 XHEI:The Covenant;unique 1 CHEI:Replica Covenant;unique 1 EIU:Doedre's Skin;unique 1 XxHEN:Fleshcrafter;unique 1 ESI:Garb of the Ephemeral;unique 1 FXEK:Infernal Mantle;unique 1 LlXE:Shavronne's Wrappings;unique 1 EU:Soul Mantle;unique 1 FfCcLlHMEV:Thousand Ribbons;unique 1 XHMEN:Vis Mortis;unique 1 LxEB:Zahndethus' Cassock;unique 1 xHE:Ghostwrithe;unique 1 rHA:Belly of the Beast;unique 1 XHAVh:Cherrubim's Maleficence;unique 1 HAVGh:Daresso's Defiance;unique 1 HAVG:Farrul's Fur,Replica Farrul's Fur,Wyrmsign;unique 1 PHAV:Gruthkul's Pelt,Farrul's Pounce;unique 1 LPHAV:Lightning Coil;unique 1 cXHAVW:Viper's Scales;unique 1 HAVTWN:Rigwald's Hunt;unique 1 rHEAKG:Ambu's Charge;unique 1 rHEAG:Replica Ambu's Charge;unique 1 HEAN:Chains of Command;unique 1 LlHEA:Doryani's Prototype;unique 1 XxPHEA:The Fourth Vow;unique 1 rHEA:Geofri's Sanctuary,Invictus Solaris,Springleaf,The Oak;unique 1 CcEASI:Icetomb;unique 1 FCcPEASI:Crystal Vault;unique 1 XHEAh:Incandescent Heart;unique 1 XMEI:The Ivory Tower;unique 1 HMEAG:Kingsguard;unique 1 XPEAB:Lightbane Raiment;unique 1 PHMEKR:Loreweave,Replica Loreweave;unique 1 HEA:Rotting Legion,Crown of the Inward Eye,Mask of the Spirit Drinker;unique 1 XxHEA:Sporeguard;unique 1 EAKG:Voll's Protector;unique 1 xHU:Waxen Soul;unique 1 HEVN:Bloodbond;unique 1 rHEV:Carcass Jack,The Tempest's Binding,The Tempest's Liberation;unique 1 MEV:Cloak of Defiance,Stasis Prison;unique 1 XrEV:Dendrobate;unique 1 XxHEV:The Eternity Shroud;unique 1 XxPHEV:Replica Eternity Shroud;unique 1 CHEV:Expedition's End;unique 1 LH:Inpulsa's Broken Heart;unique 1 HMEVWG:The Restless Ward,Replica Restless Ward;unique 1 lEV:Saqawal's Nest;unique 1 HMEV:Shroud of the Lightless;unique 1 HEVG:Tinkerskin;unique 1 EVU:Victario's Influence,Hand of the Lords,Heretic's Veil;unique 1 EVKTW:Seven Teachings;unique 1 FCLrEVI:The Admiral;unique 1 rHEAV:Atziri's Splendour;unique 1 HEAV:Shadowstitch,Magna Eclipsis;unique 1 HE:The Queen's Hunger,Hale Negator,Dissolution of the Flesh,Replica Blood Sacrifice,Zeel's Amplifier;unique 1 CcVT:Hide of the Vendigo;unique 1 cPHAW:Craiceann's Tracks;unique 1 FCLHAWVE:Doryani's Delusion;unique 1 PW:The Infinite Pursuit,The Bane of Hope;unique 1 PHAWG:The Red Trail;unique 1 XxHAWG:Replica Red Trail;unique 1 AB:Kahuturoa's Certainty;unique 1 FfPHAW:Redblade Tramplers;unique 1 LlW:Stormcharger;unique 1 AW:The Tempest Rising;unique 1 FHAW:Torchoak Step;unique 1 rAWU:Windscream,Windshriek;unique 1 FSW:Abberath's Hooves;unique 1 HVW:Atziri's Step;unique 1 DWG:The Blood Dance;unique 1 VW:Deerstalker,Orbala's Stand;unique 1 PHVW:Farrul's Chase;unique 1 fMWR:Goldwyrm;unique 1 FCLHVDW:Garukhan's Flight;unique 1 W:Seven-League Step,Olroth's Charge,Tempered Spirit,Transcendent Spirit;unique 1 EVDIW:Sin Trek;unique 1 XxVW:Temptation Step;unique 1 HVDW:Three-step Assault,Replica Three-step Assault;unique 1 VDIW:Victario's Flight;unique 1 HMEW:Bones of Ullr,Replica Bones of Ullr;unique 1 HIWG:Inya's Epiphany,Replica Inya's Epiphany;unique 1 rMWB:Rainbowstride;unique 1 EIWB:Shavronne's Pace;unique 1 EDIWB:Shavronne's Gambit;unique 1 HMEKWG:Skyforth;unique 1 FCLHEW:Steppan Eard;unique 1 MEDW:Wanderlust;unique 1 ESDIWR:Wondertrap,Greedtrap;unique 1 rMITW:Scornflux;unique 1 FfCcLlXEAVW:Beacon of Madness;unique 1 lAVWG:Darkray Vectors;unique 1 XxAVW:Dusktoe;unique 1 XxHAVWB:Duskblight;unique 1 FAVW:Legacy of Fury,Annihilation's Approach;unique 1 lAVDW:Gamblesprint;unique 1 FSDW:Lioneye's Paws;unique 1 XSDW:Replica Lioneye's Paws;unique 1 CcVKW:Mutewind Whispersteps;unique 1 HMAVW:Saqawal's Talons;unique 1 XxASW:Alberon's Warpath,Replica Alberon's Warpath;unique 1 rEASWG:Death's Door;unique 1 FfEAW:Gang's Momentum;unique 1 rEAW:March of the Legion;unique 1 cxWG:Ralakesh's Impatience;unique 1 LEAW:Wake of Destruction;unique 1 LlPEW:Brinerot Whalers;unique 1 HEVW:Corpsewalker;unique 1 lMW:Dance of the Offered;unique 1 lMVW:Omeyocan;unique 1 lxEVW:Fenumus' Spinnerets;unique 1 XxHKW:Inextricable Fate;unique 1 cEVDW:Nomic's Storm;unique 1 MEVWB:The Stampede,Replica Stampede;unique 1 fVTWR:Sundance;unique 1 FfHEVTWR:Sunspite;unique 1 xEVW:Veruso's Ambition;unique 1 EVDW:Voidwalker,Replica Voidwalker;unique 1 PVKTW:Arborix;unique 1 FPDKT:Chin Sol;unique 1 PKW:The Crimson Storm;unique 1 XPKT:Darkscorn,Mortem Morsu,The Wasp Nest;unique 1 PKT:Death's Harp,Death's Opus,Iron Commander,Replica Iron Commander,The Living Blade,The Saviour,The Sword of Ages,Twyzel,Replica Twyzel;unique 1 PMT:Doomfletch,Doomfletch's Prism,Lioneye's Glare;unique 1 FfTW:The Flame of Hope;unique 1 PKTG:The Gluttonous Tide,Goblinedge;unique 1 CTWGh:Hopeshredder;unique 1 PDKW:Infractem,Replica Infractem;unique 1 XxTN:Null's Inclination;unique 1 CKT:Nuro's Harp,Cospri's Malice;unique 1 PDT:Quill Rain,Replica Quill Rain;unique 1 LT:Storm Cloud,The Tempest;unique 1 LXxT:Voltaxic Rift;unique 1 CLKTR:Windripper;unique 1 CLEKT:Replica Windripper;unique 1 FPH:Xoph's Nurture,Mon'tregul's Grasp,Panquetzaliztli,Razor of the Seventh Sun;unique 1 CXT:Wing of the Wyvern;unique 1 PHEVB:Advancing Fortress;unique 1 FPHB:Replica Advancing Fortress;unique 1 PTWh:Allure;unique 1 XPHh:Al Dhih;unique 1 MTB:Cybil's Paw;unique 1 LETh:Essentia Sanguis;unique 1 LHDIK:Hand of Thought and Motion;unique 1 LDITh:Hand of Wisdom and Action;unique 1 KTh:Law of the Wilds;unique 1 PTB:Ornament of the East,The Monastery Bell,Legacy of the Rose;unique 1 Ph:Rive;unique 1 PTNh:The Scourge;unique 1 CPKG:Touch of Anguish,Daresso's Passion;unique 1 PSDT:Wildslash;unique 1 XPKGh:The Covetous Dark;unique 1 XPK:Arakaali's Fang,Fleshrender;unique 1 XxPHK:Bino's Kitchen Knife;unique 1 PDKT:Bloodplay;unique 1 PSK:Replica Bloodplay,Mightflay;unique 1 K:Cold Iron Point,Divinarius,Bottled Faith,Soul Catcher,Stormblood,Apex Mode,Replica Cheap Construction,Rational Doctrine,Nadir Mode,Transcendent Flesh,Might and Influence,Soul's Wick,Vaal Sentencing,Trypanon,Replica Trypanon,Paradoxica,Replica Paradoxica,Relic of the Pact;unique 1 CK:Replica Cold Iron Point;unique 1 FXIK:The Consuming Dark;unique 1 PDK:Goredrill,Sanguine Gambol,The Hidden Blade;unique 1 MEK:Heartbreaker;unique 1 HEK:Replica Heartbreaker;unique 1 XPKB:Mark of the Doubting Knight,The Winds of Fate;unique 1 XPKTh:Taproot;unique 1 LPDKTB:Ungil's Gauche;unique 1 CLDKTB:Replica Ungil's Gauche;unique 1 FPAK:Vulconus;unique 1 CVKT:White Wind;unique 1 XKB:Festering Resentment,Duskdawn,Replica Duskdawn;unique 1 XHEG:Doedre's Elixir;unique 1 T:Replica Lavianga's Spirit,Tombfist,Martial Artistry,Timeclasp,Mystic Refractor;unique 1 XPh:Atziri's Promise,Replica Innsbury Edge;unique 1 XK:Coralito's Signature,Shade of Solaris;unique 1 XE:Coruscating Elixir,Dead Reckoning,Apep's Slumber;unique 1 FPHMERUh:Cinderswallow Urn;unique 1 XH:Forbidden Taste;unique 1 CU:Kiara's Determination;unique 1 KG:Rotgut;unique 1 GB:Replica Rumi's Concoction;unique 1 F:Sin's Rebirth,Divine Inferno,Fireborn,Inevitability,Pitch Darkness,Rolling Flames,Sudden Ignition,Wildfire,Combustibles,Ashcaller;unique 1 CLP:Taste of Hate;unique 1 LlPh:Vessel of Vinktar;unique 1 U:Witchfire Brew,Replica Witchfire Brew,Self-Flagellation,Conqueror's Potency,Mark of Submission;unique 1 HG:Elixir of the Unbroken Circle;unique 1 AT:Admiral's Arrogance,The Celestial Brace,Primordial Eminence;unique 1 HAIKh:Atziri's Acuity;unique 1 HAIK:Replica Atziri's Acuity;unique 1 PAVG:Ceaseless Feast,Surgebinders;unique 1 fHA:Craiceann's Pincers;unique 1 fHh:Kaom's Spirit;unique 1 LE:Doryani's Fist;unique 1 PAS:Giantsbane,The Will of Uul-Netol;unique 1 TG:Lochtonial Caress;unique 1 AS:Meginord's Vise,Howlcrack;unique 1 ATWG:Veruso's Battering Rams;unique 1 ETUh:Vixen's Entrapment;unique 1 PAT:The Caged Mammoth,Replica Dreamfeather,Grelwood Shank;unique 1 CcPVS:Hrimsorrow;unique 1 FCcPVS:Hrimburn;unique 1 VDKT:Maligaro's Virtuosity;unique 1 VTU:Mercenary's Lot;unique 1 HKU:Oskarm;unique 1 FCLVK:Painseeker;unique 1 CE:Replica Allelopathy;unique 1 PHMIU:Asenath's Gentle Touch;unique 1 HET:Demon Stitcher;unique 1 I:Doedre's Tenure,Kurgal's Gaze,Brute Force Solution,Fertile Mind,Fevered Mind,Amplification Rod;unique 1 XEI:Doedre's Malevolence;unique 1 CcPHSWN:Grip of the Council;unique 1 FfPHSN:Replica Grip of the Council;unique 1 HEIK:Kalisa's Grace;unique 1 HEI:Replica Kalisa's Grace;unique 1 FLER:Sadima's Touch;unique 1 EK:Voidbringer,Plume of Pursuit,Seething Fury;unique 1 rAVR:Aurseize;unique 1 rMAVTN:Breathstealer;unique 1 HAVT:Flesh and Spirit,Worldcarver;unique 1 xAV:Gravebind;unique 1 VDTh:Slitherpinch;unique 1 AVTh:Tanu Ahi;unique 1 HTN:Command of the Pit;unique 1 rEAU:The Hand of Phrecia;unique 1 PHEA:Hand of the Fervent;unique 1 flHEA:Hands of the High Templar;unique 1 PHMEAS:Null and Void;unique 1 EATh:Offering to the Serpent;unique 1 EAS:Repentance,Ravenous Passion;unique 1 CcLlHEA:Saqawal's Winds;unique 1 UGB:Shackles of the Wretched;unique 1 PEAV:Shaper's Touch;unique 1 CcH:Southbound;unique 1 FCLXPEAN:Triad Grip;unique 1 FfCcLlXH:Volkuur's Guidance;unique 1 FXxH:Replica Volkuur's Guidance;unique 1 HEAK:Hand of Heresy;unique 1 XEVT:Abhorrent Interrogation;unique 1 CLMEh:Stormseeker;unique 1 CcLlE:Algor Mortis;unique 1 HEVDT:Aukuna's Will;unique 1 EVDT:Architect's Hand;unique 1 EVDTG:Slavedriver's Hand;unique 1 HEVD:Blasphemer's Grasp;unique 1 XxH:The Embalmer;unique 1 XHEVT:Fenumus' Weave;unique 1 xEV:Soul Ascension,The Vertex;unique 1 HEVGh:Machina Mitts;unique 1 LTW:Ondar's Clasp,Singularity;unique 1 HEV:Malachai's Mark;unique 1 EVKh:Shadows and Dust;unique 1 XHVTG:Snakebite;unique 1 LlEV:Storm's Gift;unique 1 LEVT:Thunderfist;unique 1 EVK:Entropic Devastation;unique 1 Xx:Nightgrip,Circle of Nostalgia,Original Sin,The Sundered Will;unique 1 PAK:Abyssus;unique 1 FCLAK:Replica Abyssus;unique 1 HNh:The Baron;unique 1 HA:Ezomyte Peak,Tukohama's Fortress;unique 1 fA:The Formless Flame,Cowl of the Thermophile;unique 1 fHN:The Formless Inferno;unique 1 FCcHA:Hrimnor's Resolve;unique 1 PAKG:Usurper's Penance;unique 1 HB:Blood Price,Svalinn;unique 1 xPA:Refuge in Isolation;unique 1 rAN:The Hallowed Monarch;unique 1 CcV:Alpha's Howl,Tasalio's Sign,Replica Tasalio's Sign;unique 1 XxV:Replica Alpha's Howl;unique 1 ClV:Fairgraves' Tricorne;unique 1 rPVR:Goldrim;unique 1 FfCcMV:Heatshiver;unique 1 CcLlMV:Replica Heatshiver;unique 1 fcMV:Frostferno;unique 1 HV:Obscurantis,Elevore;unique 1 VKTWR:Rat's Nest;unique 1 lHVW:Saqawal's Flock;unique 1 HVDKT:Starkonja's Head;unique 1 MET:Asenath's Mark,Timetwist,Brinerot Flag;unique 1 METWB:Asenath's Chant;unique 1 lE:Cowl of the Ceraunophile,Thundersight;unique 1 rMS:Chitus' Apex;unique 1 Eh:Crown of Eyes;unique 1 PE:Crown of Thorns,Martyr's Crown;unique 1 fclxPHMEVSDIKTN:The Devouring Diadem;unique 1 ET:Wilma's Requital;unique 1 XEIU:Doedre's Scorn;unique 1 XMEB:Eber's Unification;unique 1 XEG:Fenumus' Toxins;unique 1 EKT:Sandstorm Visage,Ordered Fate;unique 1 fE:Flamesight;unique 1 cE:Galesight;unique 1 HME:Indigon,The Dark Seer;unique 1 FE:Mark of the Red Covenant;unique 1 XHEK:Maw of Conquest;unique 1 CME:Rime Gaze;unique 1 PM:Scold's Bridle;unique 1 ME:Sudden Dawn,Mindspiral,Blood Sacrifice;unique 1 EN:Wraithlord;unique 1 LlEU:Ylfeban's Trickery;unique 1 xEN:The Dark Monarch;unique 1 ASDI:Black Sun Crest;unique 1 PHAVGB:The Bringer of Rain;unique 1 ASD:Deidbell;unique 1 PASDW:Deidbellow;unique 1 xAVDTW:Devoto's Devotion;unique 1 AVING:The Devourer of Minds;unique 1 lAVWRh:The Peregrine;unique 1 rHAVNB:Skullhead;unique 1 AVSDR:El'Abin's Visage;unique 1 FCLAV:The Trickster's Smile;unique 1 XPHEAKG:Ahn's Contempt;unique 1 HEAKWNG:Ancient Skull;unique 1 CcHEA:The Brine Crown;unique 1 xEA:The Broken Crown;unique 1 HEAB:Craiceann's Chitin;unique 1 FCLXH:Crown of the Tyrant;unique 1 fclxEA:Geofri's Crest,Geofri's Legacy;unique 1 LEAR:Honourhome;unique 1 MEA:Kitava's Thirst;unique 1 rPH:Lightpoacher;unique 1 clXME:Malachai's Vision;unique 1 HMEI:Mask of the Stitched Demon;unique 1 EAKTB:Mask of the Tribunal;unique 1 HN:Maw of Mischief;unique 1 fMEA:Memory Vault;unique 1 FDTWN:Speaker's Wreath;unique 1 LB:Veil of the Night,Replica Veil of the Night;unique 1 fxHA:Voll's Vision;unique 1 h:Akoya's Gaze;unique 1 PHEVh:Crown of the Pale King;unique 1 fcEV:Eye of Malice;unique 1 cEVK:Farrul's Bite;unique 1 HEVDK:Fractal Thoughts;unique 1 fclxHMERUG:Glimpse of Chaos;unique 1 PHET:Gorgon's Gaze;unique 1 cHEV:The Gull;unique 1 HMD:Leer Cast,Replica Leer Cast;unique 1 lS:Malachai's Simula;unique 1 FCLrS:Malachai's Awakening;unique 1 LMEV:Mind of the Council;unique 1 FCLr:The Three Dragons,The Taming;unique 1 PEVD:The Unblinking Eye;unique 1 rEAKU:Viridi's Veil;unique 1 EVGB:Willclash;unique 1 HEVK:Veil of Flesh,Qotra's Regulator;unique 1 WN:Apparitions;unique 1 LlXrG:The Blue Dream;unique 1 LlXrB:The Blue Nightmare;unique 1 SD:Brawn;unique 1 XP:Coated Shrapnel,Breath of the Council,Edge of Madness;unique 1 CP:Cold Steel,The Long Winter,Winter Burial,Callinellus Malleus,Geofri's Baptism;unique 1 KNGrH:Grand Spectrum;unique 1 CcXrG:The Green Dream;unique 1 CcXr:The Green Nightmare;unique 1 FTW:Hotheaded;unique 1 CTW:Replica Hotheaded;unique 1 FC:Izaro's Turmoil;unique 1 FCLXxPHMEAVK:The Light of Meaning,The Perandus Pact;unique 1 DI:Might in All Forms;unique 1 Ff:Firesong;unique 1 Ll:Stormshroud;unique 1 IU:Witchbane,Rotblood Promise;unique 1 PV:Pugilist;unique 1 MKWh:Pure Talent;unique 1 HTB:Replica Pure Talent;unique 1 FLB:Replica Reckless Defence;unique 1 FfXrG:The Red Dream;unique 1 FfXrB:The Red Nightmare;unique 1 L:Static Electricity,Hazardous Research;unique 1 HMEAVSDI:Split Personality;unique 1 SK:Tecrod's Gaze;unique 1 D:Ulaman's Gaze,Ancestral Vision,Careful Planning,Fluid Motion,Emperor's Cunning;unique 1 CSIFDL:Combat Focus;unique 1 Cc:Fight for Survival,Ahuana's Bite,Call of the Void;unique 1 C:First Snow,Omen on the Winds,Bitterdream;unique 1 PG:Rapid Expansion,The Warden's Brand;unique 1 CR:Shattered Chains;unique 1 CG:Winter's Bounty;unique 1 XPE:Corrupted Energy,Apep's Supremacy;unique 1 S:Efficient Training,Inertia,Emperor's Might;unique 1 EA:Energised Armour;unique 1 NB:Fortress Covenant;unique 1 G:Replica Fragility,Replica Pacifism,Replica Powerlessness,Yaomac's Accord;unique 1 Xh:Hungry Abyss;unique 1 TWN:Quickening Covenant,To Dust;unique 1 KB:Reckless Defence,Atziri's Rule;unique 1 XxPA:The Golden Rule;unique 1 MTW:Assassin's Haste;unique 1 IK:Emperor's Wit;unique 1 rTNU:Militant Faith;unique 1 flPKT:Brightbeak;unique 1 CPKR:Cameria's Maul,Cameria's Avarice;unique 1 XPKh:The Desecrated Chalice;unique 1 fCPT:Frostbreath;unique 1 CXxT:Replica Frostbreath;unique 1 PHM:Lavianga's Wisdom;unique 1 lT:Nebulis,Replica Nebulis;unique 1 FxPAG:Nebuloch;unique 1 FCLPK:The Sacred Chalice;unique 1 LPKT:Augyre;unique 1 FCLKT:Axiom Perpetuum;unique 1 HMT:Balefire,Lifesprig;unique 1 MITN:The Black Cane;unique 1 FPKT:Brutus' Lead Sprinkler;unique 1 EAVTBh:Cerberus Limb;unique 1 PKG:Death's Hand,Ahn's Might;unique 1 MAST:Doon Cuebiyari;unique 1 PKTh:Doryani's Catalyst;unique 1 FHN:Earendel's Embrace,Replica Earendel's Embrace;unique 1 ITWN:Replica Maata's Teaching;unique 1 IKN:Maata's Teaching;unique 1 MT:The Sands of Time,Soulbound;unique 1 SI:Sign of the Sin Eater;unique 1 CPT:Spine of the First Claimant,The Princess;unique 1 PIT:The Supreme Truth;unique 1 LlPTW:Brain Rattler;unique 1 PHMN:Chober Chaber,Chaber Cairn;unique 1 CPU:Geofri's Devotion;unique 1 PSh:Hrimnor's Hymn;unique 1 CPSh:Hrimnor's Dirge;unique 1 rPK:Kongor's Undying Rage,Aurumvorax;unique 1 rPEK:Replica Kongor's Undying Rage;unique 1 PSD:Serle's Masterwork,Woespike;unique 1 PSIG:Tidebreaker;unique 1 CcPTU:Asphyxia's Wrath;unique 1 FPMVT:Blackgleam,The Signal Fire;unique 1 PHVT:Drillneck;unique 1 FfCcPSD:The Fracturing Spinner,The Shattered Divinity;unique 1 CSDIT:Hyrri's Bite;unique 1 FCLT:Hyrri's Demise;unique 1 HT:Maloney's Mechanism,Replica Maloney's Mechanism,Maligaro's Lens,Corpse Rose;unique 1 XxPHT:Maloney's Nightfall;unique 1 l:Rigwald's Quills;unique 1 LlHDT:Saemus' Gift;unique 1 PHVDT:Scorpion's Call;unique 1 MIh:Skirmish;unique 1 PAVT:Steelworm;unique 1 XEDKT:Soul Strike;unique 1 PHDKTh:Replica Soul Strike;unique 1 CcE:Voidfletcher;unique 1 FfCcLl:The Poised Prism;unique 1 FCLXPHMEAVDITN:Spinehail;unique 1 fHES:Ahkeli's Meadow,Ahkeli's Mountain,Ahkeli's Valley;unique 1 DR:Andvarius;unique 1 lI:Astral Projector;unique 1 CcLlHEh:Berek's Grip;unique 1 FfCcEA:Berek's Pass;unique 1 FfLlM:Berek's Respite,Stormfire;unique 1 FfXx:Blackflame;unique 1 XPH:Blackheart,Voidheart,Obliteration;unique 1 FcHW:Bloodboil;unique 1 FCcHW:Winterweave;unique 1 lHE:Brinerot Mark;unique 1 CcLlMI:Call of the Brotherhood;unique 1 FfCcLlXxrP:Circle of Ambition;unique 1 FfS:Circle of Anguish,The Will of Xoph;unique 1 PA:Circle of Guilt;unique 1 LlI:Circle of Regret,Storm Secret,The Will of Esh;unique 1 xH:Death Rush;unique 1 rMIU:Doedre's Damning,Replica Doedre's Damning;unique 1 cM:Dream Fragments;unique 1 FfT:Emberwake,Replica Emberwake;unique 1 MITU:Fated End;unique 1 KRB:Gifts from Above;unique 1 KR:Replica Gifts from Above;unique 1 HEKT:Grattus Signet;unique 1 xHTU:The Hateful Accuser;unique 1 PHMTN:Heartbound Loop;unique 1 FXrHMEAVKTR:Ixchel's Temptation;unique 1 ITUG:Anathema;unique 1 HWRGh:The Highwayman;unique 1 CXPD:Icefang Orbit;unique 1 HSG:Kaom's Sign,Kaom's Way;unique 1 lHM:Kikazaru;unique 1 lD:Nimis;unique 1 rPR:Le Heup of All;unique 1 xrW:Lori's Lantern;unique 1 CPHE:Mark of the Elder;unique 1 LHE:Mark of the Shaper;unique 1 XxP:Ming's Heart;unique 1 FfcT:Mokou's Embrace;unique 1 PTW:Mutewind Seal,The Dancing Dervish,The Dancing Duo,Rigwald's Charge;unique 1 FfHAS:Ngamahu's Sign;unique 1 HMETR:The Pariah;unique 1 FfCcK:Polaric Devastation;unique 1 CcLlU:Profane Proxy;unique 1 lHEI:Putembo's Meadow,Putembo's Mountain,Putembo's Valley;unique 1 FfCc:Pyre;unique 1 xMT:The Queller of Minds;unique 1 FHSN:Redblade Band;unique 1 fcM:Rigwald's Crest;unique 1 MKGh:Romira's Banquet;unique 1 xET:The Selfish Shepherd;unique 1 MEIT:Shavronne's Revelation;unique 1 FPHN:Sibyl's Lament;unique 1 cT:Snakepit;unique 1 FCLMET:Tawhanuku's Timing;unique 1 rR:Thief's Torment;unique 1 cHED:Uzaza's Meadow,Uzaza's Mountain,Uzaza's Valley;unique 1 LlMh:Valako's Sign;unique 1 fET:Valyrium;unique 1 CPS:Venopuncture;unique 1 fclHR:Ventor's Gamble;unique 1 fcLlxHSDIG:Vivinsect;unique 1 fS:Warrior's Legacy;unique 1 XxPDW:Betrayal's Sting;unique 1 xU:Coiling Whisper;unique 1 PHASB:Prospero's Protection;unique 1 xr:Lost Unity;unique 1 fclT:The Unseen Hue;unique 1 FCLrHMEKT:Zana's Ingenuity;unique 1 rEAVDN:Unwilling Embrace;unique 1 HAGB:Ahn's Heritage;unique 1 FfPHAU:Chernobog's Pillar;unique 1 FCLPHAB:Dawnbreaker;unique 1 CHAB:Lycosidae;unique 1 HK:Replica Tukohama's Fortress;unique 1 rVIWUB:Atziri's Mirror;unique 1 rEVIWU:Atziri's Reflection;unique 1 XEVWUB:Chalice of Horrors;unique 1 HEVWUBh:Thirst for Horrors;unique 1 lHWBh:Crest of Perandus;unique 1 PHTWB:Great Old One's Ward;unique 1 CcPVWB:Kaltenhalt;unique 1 FCcPVWB:Kaltensoul;unique 1 VWB:Kiloava's Bluster;unique 1 fcVWB:Mistwall;unique 1 fcPVWB:Replica Mistwall;unique 1 cVW:Mutewind Pennant;unique 1 PHVWBh:Thousand Teeth Temu;unique 1 FCLHEAK:Bitterbind Point;unique 1 FHB:The Draugur's Lantern;unique 1 LlEI:Esh's Mirror;unique 1 LlXxHE:Esh's Visage;unique 1 xHG:The Eternal Apple;unique 1 FEI:Kongming's Stratagem;unique 1 CEKB:Light of Lunaris;unique 1 LEG:Malachai's Loop;unique 1 MENUB:Matua Tupuna;unique 1 HMENUB:Whakatutuki o Matua;unique 1 HEKB:Rathpith Globe;unique 1 FLHME:The Scales of Justice;unique 1 IUB:Sentari's Answer;unique 1 PAVB:The Flawed Refuge,Bitter Instinct;unique 1 rAVB:Daresso's Courage;unique 1 fCPAVUB:The Deep One's Hide;unique 1 PAVKTB:The Ghastly Theatre;unique 1 AVB:The Oppressor,The Squire;unique 1 cAVB:Seablister;unique 1 HAVB:Shattershard;unique 1 HAV:Vix Lunaris;unique 1 lAVRUB:Wheel of the Stormsail;unique 1 crEAB:Aegis Aurora;unique 1 XrEAh:Broken Faith;unique 1 EAB:Emperor's Vigilance;unique 1 rD:Prism Guardian;unique 1 FfrHEAW:Rise of the Phoenix;unique 1 rB:Saffell's Frame,Sire of Shards;unique 1 frHKT:Unyielding Flame;unique 1 lxrHG:Victario's Charity;unique 1 lxrHUG:Replica Victario's Charity;unique 1 FCLMEV:Font of Thunder;unique 1 FHEVR:Glitterdisc;unique 1 PHG:Jaws of Agony;unique 1 HEVB:Leper's Alms;unique 1 MEVTW:Perepiteia;unique 1 HWB:Azadi Crest;unique 1 LlSIB:Agnerod East,Agnerod North,Agnerod South,Agnerod West;unique 1 PTUB:The Blood Thorn;unique 1 FTUB:Replica Blood Thorn;unique 1 XPHNB:The Broken Elegy;unique 1 XMTGB:Cane of Unravelling;unique 1 WB:The Crustacean's Call;unique 1 XPBh:Disintegrator;unique 1 MTUB:Dying Breath;unique 1 PKB:The Enmity Divine,The Yielding Mortality,Scaeva;unique 1 MTNB:Femurs of the Saints;unique 1 HMB:Fencoil,Replica Fencoil,Mirebough;unique 1 XHTB:The Burden of Shadows;unique 1 FCLPB:The Fulcrum;unique 1 TB:The Grey Spire,Pillar of the Caged God;unique 1 PKTGB:Hegemony's Era;unique 1 LIB:Jiquani's Potential;unique 1 FfCB:Martyr of Innocence;unique 1 MB:Pledge of Hands;unique 1 FCB:Realmshaper,Realm Ender;unique 1 FTB:The Searing Touch;unique 1 PHMTNB:Soulwrest;unique 1 CLPKB:The Stormheart,The Stormwall;unique 1 CTB:Taryn's Shiver;unique 1 ITB:The Whispering Ice;unique 1 MKB:The Geomantic Gyre;unique 1 LEB:Xirgil's Crank;unique 1 FB:Bane of the Apostate;unique 1 PVT:Beltimber Blade;unique 1 PVTW:Dreamfeather;unique 1 LEIK:Ephemeral Edge;unique 1 FfPK:The Goddess Scorned;unique 1 FCPKW:The Goddess Unleashed;unique 1 LTG:Hyaon's Fury;unique 1 XPTh:Innsbury Edge;unique 1 FPHEK:Oni-Goroshi;unique 1 PTBh:Prismatic Eclipse;unique 1 FCLXPT:Rebuke of the Vaal;unique 1 PHT:Redbeak,Dreadbeak;unique 1 PB:Rigwald's Command;unique 1 LP:The Rippling Thoughts,The Surging Thoughts;unique 1 FPK:Skysunder;unique 1 XxKN:Severed in Sleep;unique 1 XxHN:United in Dream;unique 1 FCLPT:Story of the Vaal,Fate of the Vaal;unique 1 FLPT:The Tempestuous Steel;unique 1 FLPKT:Replica Tempestuous Steel;unique 1 PMSKW:Chitus' Needle;unique 1 LKT:Ewar's Mirage,Fidelitas' Spike;unique 1 Kh:Nametaker;unique 1 FPVKTW:The Goddess Bound;unique 1 FPSDT:Doomsower;unique 1 LXH:Echoforge;unique 1 PMSDKT:The Golden Charlatan;unique 1 FPTG:Oro's Sacrifice;unique 1 CPTG:Replica Oro's Sacrifice;unique 1 HSN:Queen's Decree;unique 1 HSWN:Queen's Escape;unique 1 CLT:Rakiata's Dance;unique 1 LPHT:Starforge,Voidforge;unique 1 PKTWG:Terminus Est;unique 1 FK:Abberath's Horn;unique 1 XxT:Apep's Rage;unique 1 FKT:Eclipse Solaris,Corona Solaris;unique 1 FCLP:Grace of the Goddess;unique 1 IWN:Midnight Bargain,Replica Midnight Bargain;unique 1 LPIT:Moonsorrow;unique 1 LI:Reverberation Rod;unique 1 LKGB:Shimmeron;unique 1 LPMG:Storm Prison;unique 1 CcG:Tulborn;unique 1 CTG:Tulfall,Replica Tulfall;unique 1 XT:Unlight Extant;unique 1 MKTG:Void Battery;unique 2 ARNB:Bonemeld;unique 2 PHA:Dreadroar,Reins of the Lord,Blood Price;unique 2 FLG:Fellflight;unique 2 CcPHEW:Nighthowl;unique 2 HAB:The Anvil,The Surrender;unique 2 MK:Beacon of Azis;unique 2 rSh:Carnage Heart;unique 2 lDK:Choir of the Storm;unique 2 HMSD:Defiance of Destiny;unique 2 HME:The Everlasting Gaze;unique 2 cHIK:Eventide Petals;unique 2 R:Eye of Chayula,Crown of the Victor;unique 2 FMR:Fireflower;unique 2 HKT:Fixation of Yix;unique 2 VK:Hinekora's Sight;unique 2 HD:Idol of Uldurn;unique 2 fHM:Igniferis;unique 2 E:Immaculate Adherence,Nascent Hope,Crown of Eyes,Crown of Thorns;unique 2 HEI:Ligurium Talisman;unique 2 CcI:The Pandemonius;unique 2 HS:Revered Resin;unique 2 EK:Rondel of Fragility;unique 2 xMR:Serpent's Egg;unique 2 MITB:Stone of Lazhwar;unique 2 HVD:Surefooted Sigil,Elevore;unique 2 HMK:Ungil's Harmony;unique 2 XIG:Vile Communion;unique 2 FfHS:Xoph's Blood;unique 2 rH:Yoke of Suffering;unique 2 AVSD:Belmund's Bandolier,Daresso's Defiance;unique 2 MD:Bijouborne;unique 2 A:Birthright Buckle,Darkness Enthroned,Edyrn's Tusks,The Wanderer,For Utopia,Hateforge,The Wailing Wall;unique 2 clHM:Byrnabas;unique 2 H:Cat O' Nine Tails,Ryslatha's Coil,Kaom's Heart,Kaom's Roots,Cradle of Blood,Constricting Command,Veil of the Night;unique 2 DWU:Coward's Legacy;unique 2 HSN:Siegebreaker;unique 2 FfA:Solerai's Radiance;unique 2 xH:The Gnashing Sash;unique 2 PHAS:Goregirdle;unique 2 HSD:Headhunter;unique 2 FfPAS:Molten Tenet,Wylund's Stake;unique 2 fclxrAVKTWR:Mageblood;unique 2 cS:Meginord's Girdle;unique 2 rM:Midnight Braid,Nocturne;unique 2 EI:Shavronne's Satchel,Silks of Veneration,Deathrattle,Doedre's Tenure;unique 2 EIh:Soul Tether;unique 2 HIN:Umbilicus Immortalis;unique 2 HM:Waistgate,Serpent's Lesson;unique 2 S:Zerphi's Genesis;unique 2 rEAV:Atziri's Splendour;unique 2 rASI:Blackbraid;unique 2 PH:Bramblejack,Penance;unique 2 AK:The Brass Dome,Dreadfist;unique 2 rHEAU:Geofri's Sanctuary;unique 2 fASR:Greed's Embrace;unique 2 fclAG:The Leviathan;unique 2 flPH:The Road Warrior;unique 2 rHAG:The Biting Gale;unique 2 HAS:Titanrot Cataphract;unique 2 PMAS:Wandering Reliquary;unique 2 fHS:Ashrend;unique 2 HAV:The Auspex,Belly of the Beast,Pariah's Embrace,Obern's Bastion,The Vile Knight;unique 2 cVDG:Briskwrap;unique 2 HK:Bristleboar;unique 2 cMEV:Dustbloom;unique 2 VDW:Foxshade;unique 2 CPVD:Hyrri's Ire;unique 2 xHV:Quatl's Molt;unique 2 clVW:Queen of the Forest;unique 2 FPHV:The Rat Cage;unique 2 fMVDI:Sands of Silk;unique 2 HVU:Yriel's Fostering;unique 2 ME:Bitterbloom,Cloak of Defiance,Threaded Light,Indigon;unique 2 cHMEI:The Black Doubt;unique 2 FfPE:Cloak of Flame;unique 2 HEh:The Covenant;unique 2 xHE:Ghostwrithe;unique 2 cE:Gloamgown,Forbidden Gaze;unique 2 xHMEN:Necromantle;unique 2 lEI:Prayers for Rain;unique 2 rE:Temporalis;unique 2 xESI:Tetzlapokal's Desire;unique 2 HMEN:Vis Mortis,Carrion Call;unique 2 cAV:The Barrow Dweller,Eyes of the Runefather;unique 2 PHAV:Coat of Red,The Sunken Vessel;unique 2 r:The Coming Calamity;unique 2 LlHAV:Doryani's Prototype;unique 2 HMAVSD:The Fallen Formation;unique 2 AVS:Irongrasp;unique 2 LPHAVD:Lightning Coil;unique 2 FCLXPAV:Perfidy;unique 2 xrAV:Pragmatism;unique 2 xHAV:Widow's Reign;unique 2 HEAh:Couture of Crimson;unique 2 xHEASI:Decree of Loyalty;unique 2 rEA:Enfolding Dawn;unique 2 xEA:Reverie;unique 2 cMEASI:Icetomb;unique 2 HEA:The Mutable Star,Bronzebeard;unique 2 xEASIN:Sacrosanctum;unique 2 EASIU:Soul Mantle,The Unleashed;unique 2 xEAKG:Voll's Protector;unique 2 fcMEA:Waveshaper;unique 2 PHEVD:Apron of Emiran;unique 2 XxEVU:Cospri's Will;unique 2 EAVDK:Sorrowshroud;unique 2 lEV:Vow of Naoma;unique 2 HEVD:Forgotten Warden;unique 2 fEVD:Gloomform;unique 2 LlMEVG:Redflare Conduit;unique 2 ClEV:Sierran Inheritance;unique 2 HEV:Zerphi's Serape;unique 2 xrHMEAVKR:Morior Invictus;unique 2 fclxrEAV:Skin of the Loyal;unique 2 HVW:Atziri's Step;unique 2 FfHAW:Birth of Fury,Torchoak Step;unique 2 ASW:Corpsewade;unique 2 HAKW:The Infinite Pursuit;unique 2 AWB:Legionstride;unique 2 AW:Trampletoe;unique 2 HKW:Briarpatch;unique 2 PVDW:Bushwhack;unique 2 lVDWR:Gamblesprint;unique 2 W:Seven-League Step;unique 2 lVDW:Thunderstep;unique 2 HMEWN:Bones of Ullr;unique 2 EIW:Luminous Pace;unique 2 EDW:Wanderlust;unique 2 EITWU:Windscream;unique 2 ESDIWR:Wondertrap;unique 2 lAVWG:Darkray Vectors;unique 2 XAVW:Duskblight;unique 2 AVW:The Knight-errant;unique 2 fAVR:Shankgonne;unique 2 EAW:Decree of Flight;unique 2 LEAW:Wake of Destruction;unique 2 PEVW:Beetlebite;unique 2 xMEVW:Ghostmarch;unique 2 EVW:Nightwalker;unique 2 EVIWG:Powertread;unique 2 EAVW:Ab Aeterno;unique 2 K:Death's Harp,Enezun's Charge;unique 2 PMD:Doomfletch;unique 2 F:Fairgraves' Curse,Ngamahu's Chosen,Ashcaller;unique 2 PATB:Ironbound;unique 2 FCLT:Periphery;unique 2 PDTU:Lioneye's Glare;unique 2 DT:Quill Rain;unique 2 PKh:Slivertongue;unique 2 P:Splinterheart,Ancestral Arbalest,Sanguis Heroum,Marohi Erqi,Nazir's Judgement,Sanguine Diviner;unique 2 FXT:The Flame of Hope;unique 2 LXT:Voltaxic Rift;unique 2 CcLlPT:Windripper;unique 2 PK:Double Vision,Redemption,Viper's Pledge,Quecholli;unique 2 PTh:The Last Lament;unique 2 C:Mist Whisper,Winter's Bite;unique 2 PT:Rampart Raptor,Shyaba,Chainsting,Ervig's Cane,Edge of Confluence,The Flesh Poppet;unique 2 PHK:Belmund's Bane;unique 2 PMK:Seske's Spoon;unique 2 X:Melting Maelstrom,Forsaken Bangle,Palm of the Dreamer;unique 2 M:Uhtred's Chalice,Glowswarm;unique 2 XHM:Arakaali's Gift;unique 2 FH:Beira's Anguish,Sacred Flame;unique 2 L:The Black Cat;unique 2 CG:Breath of the Mountains;unique 2 LG:Valako's Roar;unique 2 XE:Apep's Supremacy;unique 2 xEIK:Effigy of Cruelty;unique 2 lME:The Eternal Spark;unique 2 HEK:Rathpith Globe;unique 2 PHAh:Atziri's Acuity;unique 2 LPA:Caged Mammoth;unique 2 PA:Facebreaker;unique 2 HA:Lochtonial Caress,Ezomyte Peak;unique 2 AS:Empire's Grasp;unique 2 PAB:The Celestial Brace,Rearguard;unique 2 PAS:Treefingers,Deidbell,Surge of the Tide;unique 2 CcV:Grip of Winter;unique 2 XVDT:Horror's Flight;unique 2 MEVI:Idle Hands;unique 2 VDKT:Maligaro's Virtuosity;unique 2 PVK:Northpaw;unique 2 XxHV:Snakebite;unique 2 FfE:Candlemaker;unique 2 HET:Demon Stitcher;unique 2 LlEVIh:Essentia Sanguis;unique 2 LED:Kitoko's Current;unique 2 MER:Leopold's Applause;unique 2 cMEIK:Nightscale;unique 2 FCL:Painter's Servant;unique 2 PAVT:Pledge of Absolution;unique 2 HAVR:Aurseize;unique 2 xHAVT:Death Articulated;unique 2 AVT:Deathblow;unique 2 PHAVT:Jarngreipr;unique 2 FLlAVSDT:Valako's Vice;unique 2 FfCcEA:Blueflame Bracers;unique 2 cEAR:Gravebind;unique 2 HEAI:The Master's Reach;unique 2 lHEA:The Prisoner's Manacles;unique 2 EAU:Shackles of the Wretched;unique 2 FLEVK:Blessed Bonds;unique 2 EVTU:Dreamer's Benediction;unique 2 LDIT:Hand of Wisdom and Action;unique 2 HEVK:Killjoy;unique 2 XEVT:Plaguefinger;unique 2 LlEVKT:Thunderfist;unique 2 EAV:Sine Aequo;unique 2 PAK:Abyssus;unique 2 ASDI:Black Sun Crest;unique 2 FfPHAh:Corona of the Red Sun;unique 2 ASR:Horns of Brynden;unique 2 ADR:Wings of Caelyn;unique 2 cV:Alpha's Howl;unique 2 lVKR:The Black Insignia;unique 2 rVR:Goldrim;unique 2 FfCcMV:Heatshiver;unique 2 cxMV:Innsmouth;unique 2 MV:Myris Uxor;unique 2 FfHV:Radiant Grief;unique 2 VDK:Starkonja's Head;unique 2 HMER:Atziri's Disdain;unique 2 xHEI:The Devouring Diadem;unique 2 xE:Mask of the Stitched Demon;unique 2 EDK:Sandstorm Visage;unique 2 PME:Scold's Bridle;unique 2 lEKR:Visage of Ayah;unique 2 AVK:Assailum;unique 2 HAVK:The Bringer of Rain;unique 2 AVD:Decree of Acuity;unique 2 fclHMEAVSDIKR:Erian's Cobble;unique 2 SDI:Greymake;unique 2 lHMAV:Ironride;unique 2 xHAVKW:The Honoured Dead;unique 2 PAVK:The Smiling Knight;unique 2 IR:Cornathaum;unique 2 HEAR:Crown of the Pale King;unique 2 xHEA:The Deepest Tower;unique 2 HMEA:Keeper of the Arc;unique 2 rEAN:The Hallowed Monarch;unique 2 CPEASI:Vestige of Darkness;unique 2 XEVDIK:Atsak's Sight;unique 2 EVDIU:Fidelio;unique 2 fclxHM:Glimpse of Chaos;unique 2 xPH:The Hollow Mask;unique 2 HMD:Leer Cast;unique 2 EVSIK:Mask of the Sanguimancer;unique 2 LlMEV:Mind of the Council;unique 2 FCLrEV:The Three Dragons;unique 2 xEVK:The Vertex;unique 2 MEAV:Solus Ipse;unique 2 Hr:Grand Spectrum;unique 2 U:Pale Sovereign's Demand;unique 2 FPAST:Brutus' Lead Sprinkler;unique 2 PS:Brynhand's Mark,Serle's Grit,Prized Pain,Tyranny's Grip,The Blood Thorn;unique 2 CPK:Frostbreath,Shattered Moon;unique 2 XPKG:Nebuloch;unique 2 LT:Olrovasara,Brain Rattler,Skysliver;unique 2 PKT:Sadist's Mercy,Trephina,Duality,Bluetongue,Redbeak;unique 2 PAKT:Sculpted Suffering;unique 2 CLT:Seeing Stars;unique 2 PTN:Trenchtimbre;unique 2 PMN:Chober Chaber;unique 2 Ph:The Empty Roar;unique 2 rPM:The Hammer of Faith;unique 2 PSK:Hoghunt;unique 2 LPS:Hrimnor's Hymn;unique 2 CPI:Tidebreaker;unique 2 FCPMK:Twisted Empyrean;unique 2 CcPT:Asphyxia's Wrath;unique 2 CXPK:Beyond Reach;unique 2 FM:Blackgleam,Dusk Vigil;unique 2 T:Cadiro's Gambit,Snakepit,Pillar of the Caged God;unique 2 HVKT:Drillneck;unique 2 PN:Spinehail;unique 2 PHT:The Lethal Draw,Hiltless;unique 2 XP:Murkshaft,Splinter of Lorrata;unique 2 LPMTh:The Thaumic Draw;unique 2 DR:Andvarius;unique 2 CcLlDIK:Berek's Grip;unique 2 FfCcHSI:Berek's Pass;unique 2 FfLlSDK:Berek's Respite;unique 2 FXxM:Blackflame;unique 2 XPHA:Blackheart;unique 2 FfPH:Blistering Bond;unique 2 LlM:The Burrower,Levinstone;unique 2 xPHR:Bursting Decay;unique 2 CLlMI:Call of the Brotherhood;unique 2 FfHM:Cracklecreep;unique 2 Vh:Death Rush;unique 2 rMU:Doedre's Damning;unique 2 cM:Dream Fragments;unique 2 fclR:Eshtera's Path,Safrin's Resolve,Zaida's Longevity;unique 2 XMT:Evergrasping Ring;unique 2 rKR:Gifts from Above;unique 2 PHMTN:Heartbound Loop;unique 2 CXPD:Icefang Orbit;unique 2 Xx:Ming's Heart,Original Sin;unique 2 MR:Perandus Seal;unique 2 CcMS:Polcirkeln;unique 2 xMK:Seed of Cataclysm;unique 2 FCLr:The Taming;unique 2 rR:Thief's Torment;unique 2 xMIU:Veilpiercer;unique 2 CPS:Venopuncture;unique 2 fclHR:Ventor's Gamble;unique 2 VDR:Vigilant View;unique 2 CcLMD:Whisper of the Brotherhood;unique 2 CHN:Death's Hand;unique 2 PHENG:Hand of Weeping Black;unique 2 XMIN:The Dark Defiler;unique 2 Mh:Font of Power;unique 2 FCLH:Guiding Palm;unique 2 CHI:Guiding Palm of the Eye;unique 2 FHS:Guiding Palm of the Heart;unique 2 LHD:Guiding Palm of the Mind;unique 2 HU:Sylvan's Effigy;unique 2 MT:The Sands of Time,Cursecarver;unique 2 FfxAB:Chernobog's Pillar;unique 2 HASB:Dionadair;unique 2 xAB:Doomgate;unique 2 XAB:Lycosidae;unique 2 FCcLAB:Nightfall;unique 2 ASB:Redblade Banner;unique 2 AB:Svalinn;unique 2 rMA:Window to Paradise;unique 2 HSB:Wulfsbane;unique 2 xPHB:Bloodbarrier;unique 2 MAVI:Calgyra's Arc;unique 2 VB:Dunkelhalt;unique 2 CcPV:Kaltenhalt;unique 2 HVDUB:Rondel de Ezo;unique 2 rVK:Silverthorne;unique 2 rEV:Stalwart Ode;unique 2 fclV:Sunsplinter;unique 2 HMAV:Arvil's Wheel;unique 2 fcSD:Feathered Fortress;unique 2 AVB:Merit of Service;unique 2 crEAB:Aegis Aurora;unique 2 MEAB:Alkem Eira;unique 2 MEAI:Crest of Ardura;unique 2 EA:Mahuxotl's Machination;unique 2 xHEAB:Oaksworn;unique 2 rHEAD:Prism Guardian;unique 2 fH:Rise of the Phoenix;unique 2 fclB:Saffell's Frame;unique 2 FLPT:Atziri's Contempt;unique 2 PVT:Daevata's Wind;unique 2 CDK:Riptide;unique 2 LPKh:The Ordained;unique 2 FP:Saitha's Spear;unique 2 XPTh:Spire of Ire;unique 2 PIK:Tangletongue;unique 2 PHIT:Atziri's Rule;unique 2 I:Screamcatcher,The Whispering Ice;unique 2 XT:The Burden of Shadows;unique 2 LMT:Earthbound;unique 2 ITN:The Raven's Flock;unique 2 FT:The Searing Touch;unique 2 rT:Sire of Shards;unique 2 CT:Taryn's Shiver;unique 2 rPHMKTNU:The Watcher in the Dark;unique 2 PB:Ako's Answer;unique 2 KU:Collapsing Horizon;unique 2 CLMKT:Matsya;unique 2 Ff:The Sentry;unique 2 XxPHMTUB:The Unborn Lich;unique 2 FXK:Benevolence;unique 2 PAT:Elysium;unique 2 PDT:Greentusk;unique 2 CcPKh:Agnar;unique 2 XPT:Makoto;unique 2 FTG:Oro's Sacrifice;unique 2 PSDTh:Sable Edge;unique 2 CPh:Shiversting;unique 2 PI:Amor Mandragora;unique 2 FPS:Fury of the King;unique 2 PSIWN:Hysseg's Claw;unique 2 PST:Spiteful Floret;unique 2 MTG:Adonia's Ego;unique 2 HTN:Grasp of Undeath;unique 2 HMT:Lifesprig;unique 2 XPTU:Liminal Coil;unique 2 XxM:The Wicked Quill;suffix 1 S:of the Brute,of the Wrestler,of the Bear,of the Lion,of the Gorilla,of the Goliath,of the Titan,of the Gods,of the Godslayer,of Strength;suffix 1 Sl:of the Leviathan;suffix 1 SDIhTHMKBFCLWNxXPGU:of the Essence;suffix 1 D:of the Mongoose,of the Fox,of the Panther,of the Leopard,of the Jaguar,of the Phantom,of the Wind,of the Blur,of Dexterity;suffix 1 DW:of the Lynx;suffix 1 DT:of the Falcon;suffix 1 I:of the Pupil,of the Student,of the Prodigy,of the Augur,of the Philosopher,of the Sage,of the Savant,of the Virtuoso,of the Genius,of the Polymath,of Intelligence;prefix 1 H:Hale,Healthy,Sanguine,Stalwart,Stout,Robust,Rotund,Virile,Athlete's,Fecund,Vigorous,Rapturous,Prime,Restoring,Recovering,Renewing,Refreshing,Rejuvenating,Regenerating,Annest's,Owen's,Gwayne's,Cadigan's,Vivid,Prudent,Prepared,Wary,Careful,Cautious,Startled,Frightened,Alarmed,Terrified,Panicked,Aged,Fermented,Congealed,Turbid,Caustic;prefix 1 HMEPFCLhAVWNlfcXGB:Essences;prefix 1 HE:Guatelitzi's,Monk's,Prior's,Abbot's,Exarch's,Faithful;prefix 1 M:Beryl,Cobalt,Azure,Sapphire,Cerulean,Aqua,Opalescent,Gentian,Chalybeous,Mazarine,Blue,Zaffre,Ultramarine,Xopec's,Mage's,Wizard's,Caster's,Conjuror's,Warlock's,Archmage's,Lich's,Learned,Energetic,Impairing,Dizzying,Depleting,Vitiating,Sapping;prefix 1 E:Shining,Glimmering,Glittering,Glowing,Radiating,Pulsing,Seething,Blazing,Scintillating,Incandescent,Resplendent,Dazzling,Protective,Strong-Willed,Resolute,Fearless,Dauntless,Indomitable,Unassailable,Unfaltering,Shimmering,Serene,Fevered;prefix 1 P:Glinting,Burnished,Polished,Honed,Gleaming,Annealed,Razor-sharp,Tempered,Flaring,Squire's,Journeyman's,Reaver's,Mercenary's,Champion's,Conqueror's,Emperor's,Dictator's,Heavy,Serrated,Wicked,Vicious,Bloodthirsty,Cruel,Tyrannical,Merciless,Thorny,Spiny,Barbed,Jagged,Tora's,Seeping,Spilling,Phlebotomising,Hemorrhaging,Exsanguinating,Brawling,Sharpened;prefix 1 F:Heated,Smouldering,Smoking,Burning,Flaming,Scorching,Blasting,Cremating,Carbonising,Ravaging,Searing,Sizzling,Blistering,Cauterising,Volcanic,Magmatic,Pyroclastic,Earnest,Fervid,Ardent,Zealous,Fanatical,Combusting,Soultorched;prefix 1 FK:Incinerating;prefix 1 C:Frosted,Chilled,Icy,Frigid,Freezing,Frozen,Glaciated,Polar,Entombing,Crystalising,Bitter,Biting,Alpine,Snowy,Hailing,Crystalline,Cryomancer's,Inclement,Bleak,Boreal,Gelid,Heartstopping,Chilling;prefix 1 L:Humming,Buzzing,Snapping,Crackling,Sparking,Arcing,Shocking,Discharging,Electrocuting,Vapourising,Charged,Hissing,Bolting,Coursing,Striking,Smiting,Ionising;prefix 1 X:Malicious,Waning,Wasting,Deteriorating,Atrophying,Disintegrating,Chaotic;prefix 1 FPCLfcl:Topotante's;prefix 1 h:Remora's,Lamprey's,Vampire's,Thirsty,Parched,Hungering,Thirsting,Transfusing,Siphoning;suffix 1 h:of the Remora,of the Lamprey,of the Vampire,of Thirst,of Parching,of Hungering,of Thirsting,of Gluttony,of Craving,of Bloodshed,of Gore,of Carnage,of Butchery;prefix 1 XP:Tacati's,Pernicious,Inimical,Baleful;prefix 1 A:Reinforced,Layered,Lobstered,Buttressed,Thickened,Girded,Impregnable,Impenetrable,Lacquered,Studded,Ribbed,Fortified,Plated,Carapaced,Encased,Enveloped,Abating,Unmoving,Impervious,Armoured;prefix 1 V:Shade's,Ghost's,Spectre's,Wraith's,Nightmare's,Mirage's,Illusion's,Agile,Dancer's,Acrobat's,Fleet,Blurred,Phased,Vaporous,Elusory,Adroit,Lissome,Fugitive,Evasive;prefix 1 VE:Phantasm's;prefix 1 EA:Infixed,Ingrained,Instilled,Infused,Inculcated,Interpolated,Inspired,Interpermeated,Blessed,Anointed,Sanctified,Hallowed,Beatified,Consecrated,Saintly,Godly,Paladin's;prefix 1 AV:Scrapper's,Brawler's,Fencer's,Gladiator's,Duelist's,Hero's,Legend's,Victor's,Supple,Pliant,Flexible,Durable,Sturdy,Resilient,Adaptable,Versatile,Fighter's;prefix 1 EVA:Shadowy,Ethereal,Unworldly,Ephemeral,Evanescent,Unreal,Incorporeal;prefix 1 EV:Illusory,Will-o-wisp's,Nymph's,Sylph's,Cherub's,Spirit's,Eidolon's,Apparition's,Rogue's;prefix 1 EBA:Pixie's,Gremlin's,Boggart's,Naga's,Djinn's,Seraphim's;prefix 1 ABV:Beetle's,Crab's,Armadillo's,Rhino's,Elephant's,Mammoth's;prefix 1 AB:Reliable,Unfailing;prefix 1 VBEA:Mosquito's,Moth's,Butterfly's,Wasp's,Dragonfly's,Hummingbird's;prefix 1 HAV:Rhoa's,Rhex's,Chimeral's,Bull's;prefix 1 HEA:Coelacanth's,Swordfish's,Shark's,Whale's;prefix 1 HEV:Vulture's,Kingfisher's,Owl's,Eagle's;prefix 1 HA:Oyster's,Urchin's,Nautilus's,Crocodile's;prefix 1 HV:Flea's,Fawn's,Ram's,Ibex's;prefix 1 ME:Acolyte's,Deacon's,Priest's,Bishop's,Wise;prefix 1 W:Runner's,Sprinter's,Stallion's,Gazelle's,Cheetah's,Hellion's;prefix 1 WPX:Matatl's;prefix 1 N:Citaqualotl's,Reanimator's,Summoner's,Necromancer's,Taskmaster's,Overseer's,Baroness's,Viscountess's,Marchioness's,Countess's,Duchess's,Princess's,Queen's,Empress's,Martinet's,Leadership;suffix 1 TN:of Citaqualotl,of Motivation,of Coercion,of Incitation,of Agitation,of Instigation,of Provocation,of Infuriation;prefix 1 FfA:Xoph's;prefix 1 CGcV:Tul's;prefix 1 LXE:Esh's;suffix 1 R:of Collecting,of Gathering,of Hoarding,of Amassment,of Plunder,of Raiding,of Archaeology,of Excavation;prefix 1 R:Magpie's,Pirate's,Dragon's,Perandus',Brinerot;suffix 1 T:of Talent,of Nimbleness,of Expertise,of Legerdemain,of Prestidigitation,of Sortilege,of Finesse,of Casting,of Skill,of Ease,of Mastery,of Renown,of Acclaim,of Fame,of Infamy,of Celebration,of Grandmastery,of Zeal,of Fervour,of Haste,of Berserking,of Enchanting,of the Eagle,of the Dove,of the Albatross,of the Hummingbird,of the Horsefly;suffix 1 XTx:of Tacati;suffix 1 H:of the Newt,of Guatelitzi,of Esprit,of Perpetuity,of Vivification,of Youth,of Everlasting,of Abundance,of Plenty,of Incessance,of Perenniality;suffix 1 P:of the Lizard,of Agony,of Torment,of Bleeding,of Flaying,of Hemorrhaging,of Haemophilia,of Exsanguination,of Dampening,of Numbing,of the Watchman,of the Sentry,of the Keeper,of the Protector,of the Conservator,of Seeping,of Spilling,of Phlebotomising,of Exsanguinating,of Staunching,of Sealing,of Alleviation,of Assuaging,of the Skink,of the Iguana;suffix 1 F:of the Starfish,of Embers,of Coals,of Cinders,of Flames,of Immolation,of Ashes,of Ignition,of Combustion,of Conflagration,of Burning,of Combusting,of Conflagrating,of the Earnest,of the Fervid,of the Ardent,of the Zealous,of the Fanatical,of Xoph,of Unerring,of Zealousness,of Dousing,of the Guppy,of the Goldfish,of the Carp,of the Catfish,of the Sunfish,of Damping,of Quashing,of Quelling,of Quenching,of the Urchin,of the Mussel;suffix 1 f:of the Phoenix,of the Whelpling,of the Salamander,of the Drake,of the Kiln,of the Furnace,of the Volcano,of the Magma,of Tzteosh,of the Bushfire,of the Molten Core,of the Solar Storm,of the Dragon;suffix 1 M:of Excitement,of Joy,of Elation,of Bliss,of Euphoria,of Nirvana;suffix 1 K:of Needling,of Stinging,of Piercing,of Rupturing,of Penetrating,of Incision,of Rending,of Ire,of Anger,of Rage,of Fury,of Ferocity,of Destruction,of Menace,of Havoc,of Disaster,of Calamity,of Ruin,of Unmaking,of Puncturing,of Dulling,of Deadening,of Deadliness,of Potency,of Weight,of Annihilation,of the Apocalypse,of Demolishing,of the Elements;suffix 1 c:of the Inuit,of the Yeti,of the Polar Bear,of the Ice,of Haast,of Furs,of the Tundra,of the Mammoth,of the Beast,of the Kraken;suffix 1 cC:of the Seal,of the Penguin,of the Walrus;suffix 1 l:of the Cloud,of the Squall,of the Thunderhead,of the Tempest,of the Maelstrom,of the Lightning,of Ephij,of Impedance,of Shockproofing,of the Lightning Rod;suffix 1 lL:of the Storm,of Grounding;suffix 1 FfPCcLlhK:of Puhuarte;suffix 1 x:of the Lost,of Banishment,of Eviction,of Expulsion,of Exile,of Bameth,of Regularity,of Concord,of Order;suffix 1 r:of the Crystal,of the Prism,of the Kaleidoscope,of Variegation,of the Rainbow,of the Span,of Runes,of Resistance;suffix 1 B:of Thick Skin,of Stone Skin,of Iron Skin,of Steel Skin,of Adamantite Skin,of Corundum Skin,of Renewal,of Revitalization,of Intercepting,of Walling,of Blocking,of the Stalwart,of the Buttress,of the Citadel,of Deflection,of Protection,of Cover,of Asylum,of Refuge,of Sanctuary,of Repairing,of Resurgence,of Revival,of Rebounding,of Redirection,of Transformation,of Conservation,of Utilisation,of the Barrier,of the Bulwark,of the Barricade,of the Bastion,of the Mystic,of the Clairvoyant,of the Enigmatic,of the Enlightened,of the Seer,of the Oracle,of the Zealot,of the Militant,of the Radical,of the Devotee,of the Idealogue,of the Sectarian,of Recovery,of Stiffness,of Bracing,of Ballast,of Counterpoise,of Stabilisation;suffix 1 C:of Snow,of Sleet,of Ice,of Rime,of Floe,of Glaciation,of Freezing,of Bleakness,of the Hyperboreal,of the Inclement,of the Bleak,of the Boreal,of the Gelid,of Heartstopping,of Entropy,of the Glacier,of Gelidity,of Heat,of the Orca,of the Sea Lion,of the Narwhal,of the Beluga,of Convection,of Thermodynamics,of Thawing,of the Deer;suffix 1 L:of Sparks,of Static,of Electricity,of Voltage,of Discharge,of Arcing,of Shocking,of Zapping,of Electrocution,of Tree Moss,of Turf Moss,of Tooth Moss,of Plume Moss,of Bog Moss,of Earthing,of the Dielectric,of the Conger,of the Moray,of the Eel;suffix 1 E:of Diffusion,of Vibrance,of Exuberance,of Dispersal,of Buffering,of Ardour,of Enlivening,of Zest,of Galvanising,of Vigour,of Second Wind,of Focus;suffix 1 BNUFLC:of the Sentinel;prefix 1 FP:Redblade;suffix 1 RH:of Bounty;prefix 1 B:Steadfast,Unrelenting,Adamant,Warded,Unwavering,Enduring,Unyielding,Mystic,Clairvoyant,Enigmatic,Seer's,Oracle's,Uul-Netol's,Improved,Enhanced,Bolstered,Elegant,Exquisite,Masterwork,Parrying,Shielding,Deflecting,Dissipating,Thwarting,Halting;prefix 1 BM:Enlightened;prefix 1 Hh:Vorici's;prefix 1 l:Turncoat's;prefix 1 f:Betrayer's;prefix 1 c:Deceiver's;suffix 1 X:of Rot,of Putrefaction,of Poisoning,of Toxins,of Death,of Poison,of Venom,of Virulence,of Waning,of Wasting,of Deteriorating,of Atrophying,of Disintegrating,of Atrophy,of Curing,of the Antitoxin,of the Remedy,of the Cure,of the Antidote,of the Skunk,of the Hedgehog,of the Opossum;suffix 1 Ph:of Bloodletting;suffix 1 EP:of Allaying;suffix 1 KW:of Interference,of Obstruction;suffix 1 xWN:of Harmony;suffix 1 TXPBKFHSDhUrxGCL:of the Elder;suffix 1 TKMEIRChLBGUWHFXVP:of Shaping;prefix 1 LGMNHFPXhACfBK:The Elder's;prefix 1 CFhGLPNMWEKAclX:The Shaper's;prefix 1 FX:Acidic,Dissolving,Corrosive;prefix 1 CX:Atrophic,Festering,Mortifying;prefix 1 LX:Agonizing,Harrowing,Excruciating;prefix 1 MN:Baron's,Viscount's,Marquess's,Count's,Duke's,Prince's,King's;suffix 1 HN:of the Administrator,of the Rector,of the Overseer,of the Taskmaster,of the Slavedriver,of the Despot;suffix 1 WN:of Coordination,of Collaboration,of Integration,of Orchestration;suffix 1 rN:of Adjustment,of Acclimatisation,of Adaptation,of Evolution,of Metamorphosis,of Resilience;suffix 1 N:of the Instructor,of the Tutor,of the Commander,of the Magnate,of the Ruler,of the Monarch,of Impermeability,of Countervailing,of Imperviousness,of Training,of the Novice,of the Acolyte,of the Summoner,of the Conjurer,of the Necromancer;suffix 1 PN:of the Guard,of the Brigade,of the Phalanx;suffix 1 KN:of Luck,of Fortune,of Providence,of Serendipity,of Determinism,of Destiny,of the Foray,of the Horde,of the Throng,of the Swarm,of the Invasion,of the Legion;prefix 1 LfPcFChElMHBKG:Crusader's;suffix 1 fFLcEhKlBIGCHUPT:of the Crusade;suffix 1 cFCLMDGUBPThEW:of Redemption;prefix 1 FGPNfAKhET:Warlord's;suffix 1 FCLPBfKMHNrSGUhET:of the Conquest;prefix 1 CGPKFLNcEVh:Redeemer's;prefix 1 FCLPXHUxWKNEh:Hunter's;suffix 1 SXPKFDCxILGBTWUh:of the Hunt;prefix 1 FXCLHE:Chayula's;suffix 1 PU:of Uul-Netol;suffix 1 GCA:of Tul;suffix 1 TLlK:of Esh;suffix 1 XN:of Chayula;prefix 1 CPLNMGhF:Elevated Shaper's;prefix 1 FPNHMXGL:Elevated Elder's;suffix 1 HSDKFBPTX:of the Elevated Elder;suffix 1 MEIRKTCF:of Elevated Shaping;prefix 1 MLPHlcFChEf:Elevated Crusader's;suffix 1 IKGElBAFLcf:of the Elevated Crusade;prefix 1 FPNG:Elevated Warlord's;suffix 1 rSGHfKMNBFCcLlPA:of the Elevated Conquest;prefix 1 CPNGKFL:Elevated Redeemer's;suffix 1 DWGMUcFCLT:of Elevated Redemption;prefix 1 HXxPUFCL:Elevated Hunter's;suffix 1 KxIFCLDXPTS:of the Elevated Hunt;prefix 1 GFCL:Sentinel's;suffix 1 U:of Curses,of Warding;suffix 2 S:of the Brute,of the Wrestler,of the Bear,of the Lion,of the Gorilla,of the Goliath,of the Titan,of the Gods;suffix 2 Sl:of the Leviathan;suffix 2 D:of the Mongoose,of the Lynx,of the Fox,of the Falcon,of the Panther,of the Leopard,of the Jaguar,of the Phantom,of the Wind;suffix 2 I:of the Pupil,of the Student,of the Prodigy,of the Augur,of the Philosopher,of the Sage,of the Savant,of the Virtuoso,of the Genius;suffix 2 f:of the Whelpling,of the Salamander,of the Drake,of the Kiln,of the Furnace,of the Volcano,of Magma,of Tzteosh,of the Bushfire,of the Molten Core,of the Solar Storm;suffix 2 c:of the Seal,of the Penguin,of the Narwhal,of the Yeti,of the Walrus,of the Polar Bear,of the Ice,of Haast,of Furs,of the Tundra,of the Mammoth,of the Kraken;suffix 2 l:of the Cloud,of the Squall,of the Storm,of the Thunderhead,of the Tempest,of the Maelstrom,of the Lightning,of Ephij,of Impedance,of Shockproofing,of the Lightning Rod;suffix 2 r:of the Crystal,of the Prism,of the Kaleidoscope,of Variegation,of the Rainbow,of the Span,of Adjustment,of Evolution,of Progression,of Metamorphosis;suffix 2 rN:of Acclimatisation,of Adaptation,of Numbness,of Dullness,of Desensitisation,of Conditioning;suffix 2 x:of the Lost,of Banishment,of Eviction,of Expulsion,of Exile,of Bameth,of Regularity,of Concord,of Harmony;prefix 2 H:Hale,Healthy,Sanguine,Stalwart,Stout,Robust,Rotund,Virile,Athlete's,Fecund,Vigorous,Rapturous,Prime,Hopeful,Optimistic,Confident,Restoring,Recovering,Renewing,Refreshing,Rejuvenating,Regenerating,Sacrificial,Prudent,Kindred,Prepared,Wary,Careful,Cautious,Aged,Fermented,Congealed,Turbid,Caustic;prefix 2 M:Beryl,Cobalt,Azure,Teal,Cerulean,Aqua,Opalescent,Gentian,Chalybeous,Mazarine,Blue,Zaffre,Ultramarine,Sapphire,Cognizant,Perceptive,Mnemonic,Caster's,Conjuror's,Wizard's,Warlock's,Mage's,Archmage's,Lich's,Advisor's,Counselor's,Emissary's,Minister's,Envoy's,Diplomat's,Chancellor's,Sustained,Tenacious,Persistent,Persevering,Prolonged,Impairing,Dizzying,Depleting,Vitiating,Sapping;prefix 2 AEV:Lacquered,Studded,Ribbed,Fortified,Plated,Carapaced,Encased,Reinforced,Layered,Lobstered,Buttressed,Thickened,Girded,Impregnable;prefix 2 A:Enveloped,Abating,Unmoving,Impervious,Impenetrable,Beetle's,Crab's,Armadillo's,Rhino's,Elephant's,Mammoth's,Abalone's,Snail's,Tortoise's,Pangolin's,Shelled,Hardened,Vorana's,Armoured,Shattering,Exploiting;prefix 2 VE:Agile,Dancer's,Acrobat's,Fleet,Blurred,Phased,Vaporous,Shade's,Ghost's,Spectre's,Wraith's,Phantasm's,Nightmare's,Mirage's;prefix 2 V:Elusory,Adroit,Lissome,Fugitive,Illusion's,Mosquito's,Moth's,Butterfly's,Wasp's,Dragonfly's,Hummingbird's,Impala's,Buck's,Moose's,Deer's,Caribou's,Antelope's,Evasive;prefix 2 EV:Shining,Glimmering,Glittering,Glowing,Radiating,Pulsing,Blazing,Protective,Strong-Willed,Resolute,Fearless,Dauntless,Indomitable,Unassailable,Will-o-wisp's,Nymph's,Sylph's,Cherub's,Spirit's,Eidolon's,Apparition's,Banshee's,Illusory,Intuitive,Psychic,Telepath's,Illusionist's,Mentalist's,Trickster's,Pursuer's,Tracker's,Chaser's,Phantom's,Rogue's,Stalker's;prefix 2 E:Dazzling,Scintillating,Incandescent,Resplendent,Unfaltering,Pixie's,Gremlin's,Boggart's,Naga's,Djinn's,Seraphim's,Deacon's,Cardinal's,Priest's,High Priest's,Archon's,Divine,Shimmering,Fevered,Focusing;prefix 2 AVE:Supple,Pliant,Flexible,Durable,Scrapper's,Brawler's,Fencer's,Gladiator's,Duelist's,Hero's,Legend's;prefix 2 AV:Sturdy,Resilient,Adaptable,Versatile,Victor's,Captain's,Commander's,Magnate's,Marshal's,General's,Warlord's,Swordsman's,Fighter's,Veteran's,Warrior's,Knight's,Centurion's;prefix 2 EAV:Blessed,Anointed,Sanctified,Hallowed,Infixed,Ingrained,Instilled,Infused,Inculcated,Interpolated,Inspired,Ascendant,Shielding;prefix 2 EA:Beatified,Consecrated,Saintly,Godly,Interpermeated,Defender's,Protector's,Keeper's,Guardian's,Warden's,Sentinel's,Faithful,Noble's,Inquisitor's,Crusader's,Paladin's,Grand;prefix 2 EVA:Shadowy,Ethereal,Unworldly,Ephemeral,Evanescent,Unreal,Incorporeal;prefix 2 HAE:Oyster's,Lobster's,Urchin's,Nautilus',Octopus',Crocodile's;prefix 2 HVE:Flea's,Fawn's,Mouflon's,Ram's,Ibex's,Stag's;prefix 2 HE:Monk's,Prior's,Abbot's,Bishop's,Exarch's,Pope's;prefix 2 HAVE:Bully's,Thug's,Brute's,Assailant's,Aggressor's,Predator's;prefix 2 HEA:Augur's,Auspex's,Druid's,Haruspex's,Visionary's,Prophet's;prefix 2 HEV:Poet's,Musician's,Troubadour's,Bard's,Minstrel's,Maestro's;prefix 2 MA:Imposing,Venerable,Regal,Colossal,Chieftain's,Ancestral;prefix 2 MV:Nomad's,Drifter's,Traveller's,Explorer's,Wayfarer's,Wanderer's;prefix 2 ME:Imbued,Serene,Sacred,Celestial,Heavenly,Angel's;prefix 2 MAV:Rhoa's,Rhex's,Chimeral's,Bull's,Minotaur's,Cerberus';prefix 2 MEA:Coelacanth's,Swordfish's,Shark's,Dolphin's,Orca's,Whale's;prefix 2 MEV:Vulture's,Kingfisher's,Owl's,Hawk's,Eagle's,Falcon's;prefix 2 W:Runner's,Sprinter's,Stallion's,Gazelle's,Cheetah's,Hellion's,Uhtred's;prefix 2 P:Glinting,Burnished,Polished,Honed,Gleaming,Annealed,Razor-sharp,Tempered,Flaring,Heavy,Serrated,Wicked,Vicious,Bloodthirsty,Cruel,Tyrannical,Merciless,Squire's,Journeyman's,Reaver's,Mercenary's,Champion's,Conqueror's,Emperor's,Dictator's,Punishing,Unforgiving,Vengeful,Sadistic,Pitiless,Agonising,Oppressor's,Torturer's,Bleeding,Sharpened,Haemorrhaging;prefix 2 F:Heated,Smouldering,Smoking,Burning,Flaming,Scorching,Incinerating,Blasting,Cremating,Carbonising,Sizzling,Blistering,Cauterising,Magmatic,Volcanic,Pyromancer's,Infernal,Fervent,Ardent,Fanatic's,Zealot's,Flamebound,Fire Breather's,Erupting;prefix 2 C:Frosted,Chilled,Icy,Frigid,Freezing,Frozen,Glaciated,Polar,Entombing,Crystalising,Bitter,Biting,Alpine,Snowy,Hailing,Arctic,Crystalline,Cryomancer's,Glacial,Pernicious,Destructive,Ruthless,Frostbound,Tempest Rider's,Chilling;prefix 2 L:Humming,Buzzing,Snapping,Crackling,Sparking,Arcing,Shocking,Discharging,Electrocuting,Vapourising,Charged,Hissing,Bolting,Coursing,Striking,Smiting,Ionising,Electromancer's,Deadly,Lethal,Fatal,Vorpal,Electrifying,Stormbound,Storm Chaser's,Energising,Jolting;prefix 2 Ff:Searing;prefix 2 X:Impure,Tainted,Clouded,Darkened,Vile,Twisted,Malevolent,Chaotic,Soul Stealer's,Baleful,Pestilent,Venomous,Withering;prefix 2 XC:Malignant;suffix 2 X:of Turmoil,of the Antitoxin,of Entropy,of Rot,of Putrefaction,of Tacati,of Poisoning,of Infection,of the Skunk;suffix 2 K:of Ruin,of Havoc,of Rejuvenation,of Restoration,of Regrowth,of Nourishment,of Menace,of Disaster,of Calamity,of Unmaking,of Ire,of Anger,of Rage,of Fury,of Ferocity,of Destruction,of Dulling,of Deadening,of Interference,of Obstruction,of the Bastion,of Xoph,of Deadliness,of Demolishing,of Annihilation,of Potency,of Backstabbing,of Thrashing,of Hunting,of Annihilating;suffix 2 FCL:of Suffering;suffix 2 U:of Torment,of Affliction,of the Abyss,of Chanting,of Continuation,of Targeting,of Tracking,of Warding;prefix 2 N:Taskmaster's,Despot's,Overseer's,Slavedriver's,Stirring,Contaminating,Instructor's,Monstrous,Hustler's,Conniver's,Schemer's,Plotter's,Conspirator's,Exploiter's,Manipulator's,Puppeteer's,Rousing,Waking,Restless,Guide's,Lookout's,Watcher's,Sentry's,Shepherd's,Custodian's,Training,Companion,Authoritative,Novice's,Acolyte's,Summoner's,Conjurer's,Necromancer's;suffix 2 N:of the Taskmaster,of the Despot,of the Overseer,of the Slavedriver,of the Tyrant,of Snaring,of Scattering,of Multitudes,of Punctuality,of Invigoration,of Coherence,of Ravaging,of Binding,of Clutching,of Grasping,of Grappling,of Seizing,of Scurrying,of Bustling,of Trampling,of Storming,of Stampeding;suffix 2 H:of the Newt,of the Flatworm,of the Starfish,of the Hydra,of the Troll,of Convalescence,of Recuperation,of Immortality,of Success,of Victory,of Triumph,of Conquest,of Vanquishing,of Valour,of Glory,of Legend,of Regeneration;suffix 2 HP:of the Lizard;suffix 2 HB:of Resurgence;suffix 2 Hf:of the Phoenix;suffix 2 ME:of Excitement;suffix 2 M:of Joy,of Elation,of Bliss,of Euphoria,of Nirvana,of Absorption,of Osmosis,of Infusion,of Enveloping,of Consumption,of Siphoning,of Devouring,of Assimilation,of Warmth,of Kindling,of the Hearth,of Energy;suffix 2 hP:of the Parasite,of the Locust,of the Remora,of the Lamprey,of the Vampire,of the Thirsty,of the Parched,of the Arid,of the Drought,of the Desperate;suffix 2 T:of Skill,of Ease,of Mastery,of Renown,of Acclaim,of Fame,of Infamy,of Celebration,of Talent,of Nimbleness,of Expertise,of Sortilege,of Legerdemain,of Prestidigitation,of Finesse,of Rapidity,of Alacrity,of Zeal,of Fervour,of Haste,of Hurrying,of Quickening,of Hastening,of Accelerating,of Cleaving,of Nocking,of Enchanting,of Slicing,of Sequencing,of Spearing,of Fencing,of Jabbing;suffix 2 R:of Plunder,of Raiding,of Archaeology,of Excavation,of Windfall,of Bounty;prefix 2 R:Magpie's,Collector's,Hoarder's,Pirate's,Dragon's;prefix 2 B:Steadfast,Unrelenting,Adamant,Warded,Unwavering,Enduring,Unyielding,Protecting;suffix 2 P:of Sealing,of the Watchman,of the Custodian,of the Sentry,of the Protector,of the Conservator,of Haemophilia;suffix 2 F:of Damping,of the Urchin;suffix 2 KN:of Quashing,of Piercing,of Puncturing,of Pricking,of Stinging,of Gouging,of Lacinating,of Purging,of Elimination,of Devastation,of Eradication,of Extinction,of Marshalling;suffix 2 L:of Earthing,of Shocking,of Zapping,of Electrocution,of Voltages,of the Thunderbolt,of Tremors,of the Earthquake,of Paralyzing,of the Conger;suffix 2 C:of Convection,of Freezing,of Bleakness,of the Glacier,of the Hyperboreal,of the Arctic,of Frost,of Snowbreathing,of Glaciers,of the Deer;suffix 2 E:of Enlivening,of Diffusion,of Dispersal,of Buffering,of Ardour,of Suffusion,of Impatience,of Restlessness,of Fretfulness,of Motivation,of Anticipation,of Barriers,of Inuring;suffix 2 Ar:of Covering,of Sheathing,of Lining,of Padding,of Furring;suffix 2 A:of Thermokryptance,of Cracking,of Shattering,of Resonating;suffix 2 V:of Deflecting,of Bending,of Curvation,of Diversion,of Flexure,of Warping;prefix 2 CX:Malicious;suffix 2 TN:of Direction,of Guidance,of Management,of Control,of Orchestration;suffix 2 HN:of the Mentor,of the Tutor,of the Director,of the Headmaster,of the Administrator,of the Rector;suffix 2 G:of Endurance,of Power;suffix 2 Gh:of Frenzy;suffix 2 W:of Speed;suffix 2 LBFxXhTKWPNGCMUSDI:of the Essence;prefix 2 Ux:Abyssal;prefix 2 HPlfchFCLXGMEAV:Essences;prefix 2 FP:Redblade;suffix 2 B:of Deflection,of Protection,of Cover,of Asylum,of Refuge,of Sanctuary,of Repairing,of Renewal,of Rebounding,of Revitalization,of Redirection,of Transformation,of Conservation,of Utilisation;suffix 2 BN:of Revival;prefix 2 l:Turncoat's,Surging;prefix 2 f:Betrayer's;prefix 2 c:Deceiver's,Numbing;suffix 2 XP:of the Elder;suffix 2 CF:of Shaping;prefix 2 CP:Tul's;prefix 2 PAN:Scratching;prefix 2 FMTKCLX:Verisium;suffix 2 BTNCPFLUGKr:of the Stars;suffix 2 lxSDKXPT:of Ulaman;suffix 2 fxSIUCPHh:of Amanamu;suffix 2 cxDIKGT:of Kurgal;prefix 2 FHPX:Katla's;suffix 2 hVxUX:of Decay;prefix 2 KUG:Kolr's;suffix 2 KU:of the Hunt;suffix 2 WN:of Persuasion,of Pressure,of Coercion,of Compulsion;prefix 2 HN:Bearing,Bracing,Toughening,Reinforcing,Bolstering,Fortifying,Fortuitous;suffix 2 NK:of Gripping;prefix 2 U:Hexing,Condemning,Maledicting,Dooming,Expanding,Marking;suffix 2 xKfcl:of the Soul;prefix 2 HMAVE:Medved's;suffix 2 HA:of the Berserker;prefix 2 K:Thrud's,Rancorous;prefix 1 T:Beating,Cleaving,Fencing,Volleying,Ripping,Slicing,Jinxing,Blunt,Bandit's,Warrior's,Harmonic,Resonant,Charging,Warding,Wright's,Furious,Pyromantic,Cryomantic,Electromantic,Withering;suffix 1 TU:of Blasphemy;suffix 1 SD:of Athletics;suffix 1 SI:of Spirit;suffix 1 DI:of Cunning;prefix 1 HM:Determined,Passionate;prefix 1 K:Harming,Sundering,Technical,Inescapable,Crippling,Avalanching,Thundering,Obliterating,Piercing,Rupturing,Puncturing,Debilitating,Incapacitating,Infernal,Arctic,Surging,Surgeon's,Medic's,Physician's,Doctor's,Specialist's,Avenger's;suffix 1 fc:of the Hearth;suffix 1 flL:of Insulation;suffix 1 cl:of Shelter;suffix 1 G:of Endurance,of Frenzy,of Power;suffix 1 NB:of the Wall;prefix 1 HN:Master's;prefix 1 fFhcClLPxXHN:Subterranean;suffix 1 fclPUxXHAVEhBTMGWNK:of the Underground;suffix 2 h:of Thirsting;suffix 2 xN:of Righteousness;suffix 2 PN:of Confidence;prefix 2 FL:Anger,Wrath;prefix 2 CL:Hatred;suffix 2 fclx:of Delirium;suffix 1 A:of the Abalone,of the Tortoise,of the Pangolin,of the Armadillo;suffix 1 V:of the Gazelle,of the Antelope,of the Ibex,of the Impala;suffix 1 W:of the Hare,of the Cheetah,of Occlusion,of Restraint;suffix 1 Eh:of Diverting,of Depletion,of Tapping,of Siphoning,of Draining;suffix 1 FCL:of Foisting,of Imposing,of Wreaking,of Infliction;socket 2 CA:Hayoxi's Soul Core of Heatproofing;socket 2 LA:Zalatl's Soul Core of Insulation;socket 2 FA:Topotante's Soul Core of Dampening;socket 2 EA:Atmohua's Soul Core of Retreat,Legacy of The Unleashed;socket 2 XU:Uromoti's Soul Core of Attenuation;socket 2 G:Opiloti's Soul Core of Assault,Guatelitzi's Soul Core of Endurance,Xopec's Soul Core of Power,Ancient Rune of Prowess,Idol of Eramir;socket 2 xU:Tacati's Soul Core of Affliction;socket 2 X:Citaqualotl's Soul Core of Foulness,Betrayal of Aldur,Ancient Rune of Decay;socket 2 N:Xipocado's Soul Core of Dominion,Warding Rune of Bodyguards,Fox Idol;socket 2 U:Jiquani's Soul Core of Malediction,Jiquani's Soul Core of Targeting,Craiceann's Rune of Warding,Ancient Rune of Witchcraft,Kolr's Hunt,Idol of Egrin,Carved Cunning;socket 2 H:Atziri's Soul Core of Vitality,Soul Core of Jiquani,Warding Rune of Reinforcement,Warding Rune of Heart,Warding Rune of Hollowing,Legacy of Bristleboar,Legacy of Greymake,Legacy of Oaksworn,Legacy of Redbeak,Boar Idol,Idol of the Martyr;socket 2 x:Atziri's Soul Core of Inoculation;socket 2 K:Soul Core of Vizoma,Soul Core of Ticaba,Warding Rune of Equinox,Rune of Consistency,Legacy of Northpaw,Legacy of Briarpatch,Legacy of Hoghunt,Legacy of Seske's Spoon,Cat Idol;socket 2 Xx:Soul Core of Tacati,Fenumus' Rune of Draining,Emergent Possibility;socket 2 P:Soul Core of Opiloti,Tempered Rune,The Greatwolf's Rune of Claws,Warding Rune of Annihilation,Legacy of Deidbell,Legacy of Trampletoe,Legacy of Brynhand's Mark,Bear Idol;socket 2 M:Soul Core of Zalatl,Rune of Reach,Legacy of Keeper of the Arc,Legacy of Runeseeker's Call,Legacy of Bluetongue;socket 2 r:Soul Core of Citaqualotl,Saqawal's Rune of Memory,Rune of the Prism,Thrud's Might;socket 2 Ff:Soul Core of Puhuarte,Thane Myrk's Rune of Summer,Legacy of The Sentry;socket 2 Cc:Soul Core of Tzamoto,Lady Hestra's Rune of Winter;socket 2 Ll:Soul Core of Xopec,Thane Leld's Rune of Spring;socket 2 T:Soul Core of Quipolatl,Fenumus' Rune of Spinning,Warding Rune of Armature,Legacy of Quill Rain,Owl Idol;socket 2 S:Soul Core of Atmohua,Legacy of Spiteful Floret;socket 2 D:Soul Core of Cholotl;socket 2 I:Soul Core of Zantipi;socket 2 PHAW:Guatelitzi's Thesis;socket 2 HN:Citaqualotl's Thesis,Warding Rune of Salvaging,Primate Idol;socket 2 MEAW:Jiquani's Thesis;socket 2 XEANU:Quipolatl's Thesis;socket 2 AW:Amanamu's Gaze;socket 2 HM:Kurgal's Gaze,Inspiration Rune,Medved's Tending,Legacy of The Fallen Formation;socket 2 HW:Tecrod's Gaze;socket 2 VK:Ulaman's Gaze;socket 2 FfHM:Desert Rune;socket 2 CcHM:Glacial Rune;socket 2 LlHM:Storm Rune;socket 2 PHMEAV:Iron Rune;socket 2 PHMEh:Body Rune;socket 2 PHMh:Mind Rune;socket 2 HME:Rebirth Rune,Stone Rune;socket 2 HMK:Vision Rune;socket 2 FPHMAS:Robust Rune;socket 2 LPHMVD:Adept Rune;socket 2 CPHMEI:Resolve Rune;socket 2 LrPN:Greater Rune of Leadership;socket 2 XP:Fenumus' Rune of Agony,Idol of Thruldana;socket 2 W:Farrul's Rune of the Chase,Rune of the Hunt,Legacy of Wings of Caelyn,Legacy of Wanderlust;socket 2 E:Craiceann's Rune of Recovery,Warding Rune of Symbiosis;socket 2 HE:The Greatwolf's Rune of Willpower;socket 2 EAV:Ward Rune;socket 2 A:Warding Rune of Disintegration,Ancient Rune of Shattering,Rune of Liberation,Ancient Rune of Extraction,Legacy of Horns of Brynden,Legacy of Facebreaker;socket 2 AV:Warding Rune of Courage;socket 2 F:Passion of Aldur,Rune of Vital Flame,Legacy of Candlemaker;socket 2 C:Breath of Aldur,Legacy of Winter's Bite,Legacy of Shiversting;socket 2 L:Ire of Aldur,Ancient Rune of the Titan,Legacy of Hrimnor's Hymn,Stag Idol;socket 2 B:Ancient Rune of Dueling,Legacy of Legionstride,Legacy of Dionadair,Legacy of Alkem Eira,Legacy of Svalinn,Idol of Silk;socket 2 TWN:Ancient Rune of the Horde;socket 2 TB:Ancient Rune of Retaliation;socket 2 HBh:Rune of Vitality;socket 2 PT:Rune of Culmination;socket 2 CHM:Rune of Accumulation;socket 2 HMEAV:Rune of Foundations;socket 2 PH:Legacy of Bramblejack;socket 2 rA:Legacy of Blackbraid;socket 2 HG:Legacy of Kingsguard,Emergent Protection;socket 2 VW:Legacy of Foxshade;socket 2 f:Legacy of Ashrend;socket 2 V:Legacy of Briskwrap,Legacy of Starkonja's Head;socket 2 rHMEAVKR:Legacy of Erian's Cobble;socket 2 PK:Legacy of The Smiling Knight,Legacy of The Blood Thorn,Wolf Idol;socket 2 PD:Legacy of Bushwhack;socket 2 SB:Legacy of Wulfsbane;socket 2 FxB:Legacy of Chernobog's Pillar;socket 2 UB:Legacy of Rondel de Ezo;socket 2 TN:Legacy of Trenchtimbre;socket 2 CM:Legacy of Twisted Empyrean;socket 2 l:Legacy of Brain Rattler;socket 2 Hh:Legacy of Lifesprig;socket 2 MG:Legacy of Adonia's Ego;socket 2 MU:Legacy of Cursecarver;socket 2 FP:Legacy of Dusk Vigil;socket 2 PAB:Legacy of Ironbound;socket 2 LT:Legacy of Olrovasara;socket 2 c:Legacy of Eyes of the Runefather;socket 2 EB:Legacy of Aegis Aurora;socket 2 LP:Legacy of Gatecrasher;socket 2 HEASK:Emergent Vigour;socket 2 HA:Emergent Instinct;socket 2 TW:Idol of Sirrius;socket 2 HEAVN:Idol of Ralakesh;socket 2 TU:Snake Idol;socket 2 rAB:Ox Idol;socket 2 RN:Rabbit Idol;socket 2 HAVN:Idol of Greust;socket 2 AG:Idol of Oak;socket 2 EG:Idol of Alira;socket 2 VG:Idol of Kraityn;socket 2 Xxr:Idol of the Sycophant;socket 2 PN:Idol of the Pharisee;socket 2 XxPAN:Panther Idol;socket 2 cT:Hawk Idol;socket 2 lHE:Stoat Idol;socket 2 HWNU:Carved Majesty;socket 2 HB:Carved Mischief;socket 2 HKW:Carved Tenacity;socket 1 HME:Ancestral Tattoo of Bloodlines;socket 1 cG:Honoured Tattoo of the Barbarian;socket 1 x:Honoured Tattoo of the Dove,Tattoo of the Hinekora Storyteller;socket 1 U:Honoured Tattoo of the Flock,Runegraft of Blasphemy,Runegraft of the Novamark,Tattoo of the Hinekora Makanga,Tattoo of the Tasalio Scout;socket 1 fG:Honoured Tattoo of the Mountain;socket 1 H:Honoured Tattoo of the Oak,Journey Tattoo of the Body,Runegraft of Quaffing,Runegraft of Resurgence,Runegraft of the River,Tattoo of the Kitava Heart Eater,Tattoo of the Tukohama Makanga;socket 1 R:Honoured Tattoo of the Pillager;socket 1 r:Honoured Tattoo of the Sky;socket 1 lG:Honoured Tattoo of the Storm;socket 1 M:Journey Tattoo of the Mind,Runegraft of Consecration,Tattoo of the Hinekora Shaman;socket 1 E:Journey Tattoo of the Soul,Loyalty Tattoo of Tawhanuku,Tattoo of the Hinekora Warrior;socket 1 K:Loyalty Tattoo of Kahuturoa,Runegraft of Restitching,Runegraft of the Angler,Tattoo of the Rongokurai Turtle;socket 1 B:Loyalty Tattoo of Kiloava,Tattoo of the Valako Shieldbearer;socket 1 KU:Loyalty Tattoo of Rakiata;socket 1 N:Runegraft of Loyalty;socket 1 XP:Runegraft of Rotblood;socket 1 T:Runegraft of the Sinistral;socket 1 P:Runegraft of the Spellbound,Tattoo of the Kitava Rebel,Tattoo of the Kitava Shaman,Tattoo of the Kitava Warrior;socket 1 XH:Runegraft of the Witchmark;socket 1 c:Tattoo of the Arohongui Makanga,Tattoo of the Arohongui Moonwarden;socket 1 C:Tattoo of the Arohongui Scout,Tattoo of the Arohongui Warmonger,Tattoo of the Arohongui Warrior;socket 1 HN:Tattoo of the Hinekora Warmonger;socket 1 h:Tattoo of the Kitava Blood Drinker,Tattoo of the Kitava Makanga;socket 1 f:Tattoo of the Ngamahu Firewalker,Tattoo of the Ngamahu Makanga;socket 1 F:Tattoo of the Ngamahu Warmonger,Tattoo of the Ngamahu Warrior;socket 1 W:Tattoo of the Ramako Fleetfoot;socket 1 V:Tattoo of the Ramako Scout;socket 1 A:Tattoo of the Rongokurai Makanga,Tattoo of the Rongokurai Warrior;socket 1 X:Tattoo of the Tawhoa Scout,Tattoo of the Tawhoa Shaman,Tattoo of the Tawhoa Warrior;socket 1 l:Tattoo of the Valako Makanga,Tattoo of the Valako Stormrider;socket 1 L:Tattoo of the Valako Shaman,Tattoo of the Valako Warrior;currency 1 Cc:Whispering Essence of Hatred,Muttering Essence of Hatred,Weeping Essence of Hatred,Wailing Essence of Hatred,Screaming Essence of Hatred,Shrieking Essence of Hatred,Deafening Essence of Hatred;currency 1 E:Whispering Essence of Woe,Muttering Essence of Woe,Weeping Essence of Woe,Wailing Essence of Woe,Screaming Essence of Woe,Shrieking Essence of Woe,Deafening Essence of Woe;currency 1 Hh:Whispering Essence of Greed,Muttering Essence of Greed,Weeping Essence of Greed,Wailing Essence of Greed,Screaming Essence of Greed,Shrieking Essence of Greed,Deafening Essence of Greed;currency 1 P:Whispering Essence of Contempt,Muttering Essence of Contempt,Weeping Essence of Contempt,Wailing Essence of Contempt,Screaming Essence of Contempt,Shrieking Essence of Contempt,Deafening Essence of Contempt,Jagged Fossil;currency 1 Dc:Muttering Essence of Sorrow,Weeping Essence of Sorrow,Wailing Essence of Sorrow,Screaming Essence of Sorrow,Shrieking Essence of Sorrow,Deafening Essence of Sorrow;currency 1 Ff:Muttering Essence of Anger,Weeping Essence of Anger,Wailing Essence of Anger,Screaming Essence of Anger,Shrieking Essence of Anger,Deafening Essence of Anger;currency 1 L:Muttering Essence of Torment,Weeping Essence of Torment,Wailing Essence of Torment,Screaming Essence of Torment,Shrieking Essence of Torment,Deafening Essence of Torment,Metallic Fossil;currency 1 N:Muttering Essence of Fear,Weeping Essence of Fear,Wailing Essence of Fear,Screaming Essence of Fear,Shrieking Essence of Fear,Deafening Essence of Fear;currency 1 C:Weeping Essence of Suffering,Wailing Essence of Suffering,Screaming Essence of Suffering,Shrieking Essence of Suffering,Deafening Essence of Suffering,Frigid Fossil;currency 1 Sf:Weeping Essence of Rage,Wailing Essence of Rage,Screaming Essence of Rage,Shrieking Essence of Rage,Deafening Essence of Rage;currency 1 Ll:Weeping Essence of Wrath,Wailing Essence of Wrath,Screaming Essence of Wrath,Shrieking Essence of Wrath,Deafening Essence of Wrath;currency 1 V:Weeping Essence of Doubt,Wailing Essence of Doubt,Screaming Essence of Doubt,Shrieking Essence of Doubt,Deafening Essence of Doubt;currency 1 F:Wailing Essence of Anguish,Screaming Essence of Anguish,Shrieking Essence of Anguish,Deafening Essence of Anguish,Scorched Fossil;currency 1 K:Wailing Essence of Loathing,Screaming Essence of Loathing,Shrieking Essence of Loathing,Deafening Essence of Loathing,Screaming Essence of Scorn,Shrieking Essence of Scorn,Deafening Essence of Scorn,Deft Fossil,Unstable Catalyst;currency 1 Il:Wailing Essence of Spite,Screaming Essence of Spite,Shrieking Essence of Spite,Deafening Essence of Spite;currency 1 T:Wailing Essence of Zeal,Screaming Essence of Zeal,Shrieking Essence of Zeal,Deafening Essence of Zeal,Shuddering Fossil,Accelerating Catalyst;currency 1 MT:Screaming Essence of Misery,Shrieking Essence of Misery,Deafening Essence of Misery;currency 1 A:Screaming Essence of Dread,Shrieking Essence of Dread,Deafening Essence of Dread;currency 1 Xx:Screaming Essence of Envy,Shrieking Essence of Envy,Deafening Essence of Envy;currency 1 G:Essence of Horror;currency 1 X:Essence of Delirium,Aberrant Fossil;currency 2 P:Essence of Abrasion,Greater Essence of Abrasion,Lesser Essence of Abrasion,Perfect Essence of Abrasion,Uul-Netol's Catalyst,Refined Uul-Netol's Catalyst;currency 2 T:Essence of Alacrity,Essence of Haste,Greater Essence of Alacrity,Greater Essence of Haste,Lesser Essence of Alacrity,Lesser Essence of Haste,Perfect Essence of Alacrity,Perfect Essence of Haste,Skittering Catalyst,Refined Skittering Catalyst;currency 2 N:Essence of Command,Greater Essence of Command,Lesser Essence of Command,Perfect Essence of Command,Necrotic Catalyst,Refined Necrotic Catalyst;currency 2 L:Essence of Electricity,Greater Essence of Electricity,Lesser Essence of Electricity,Perfect Essence of Electricity,Esh's Catalyst,Refined Esh's Catalyst;currency 2 AVE:Essence of Enhancement,Greater Essence of Enhancement,Lesser Essence of Enhancement,Perfect Essence of Enhancement;currency 2 F:Essence of Flames,Greater Essence of Flames,Lesser Essence of Flames,Perfect Essence of Flames,Xoph's Catalyst,Refined Xoph's Catalyst;currency 2 l:Essence of Grounding,Greater Essence of Grounding,Lesser Essence of Grounding,Perfect Essence of Grounding;currency 2 C:Essence of Ice,Greater Essence of Ice,Lesser Essence of Ice,Perfect Essence of Ice,Tul's Catalyst,Refined Tul's Catalyst;currency 2 f:Essence of Insulation,Greater Essence of Insulation,Lesser Essence of Insulation,Perfect Essence of Insulation;currency 2 R:Essence of Opulence,Greater Essence of Opulence,Lesser Essence of Opulence,Perfect Essence of Opulence;currency 2 x:Essence of Ruin,Greater Essence of Ruin,Lesser Essence of Ruin,Perfect Essence of Ruin;currency 2 K:Essence of Seeking,Greater Essence of Seeking,Lesser Essence of Seeking,Perfect Essence of Seeking;currency 2 c:Essence of Thawing,Greater Essence of Thawing,Lesser Essence of Thawing,Perfect Essence of Thawing;currency 2 H:Essence of the Body,Greater Essence of the Body,Lesser Essence of the Body,Perfect Essence of the Body,Flesh Catalyst,Refined Flesh Catalyst;currency 2 SDI:Essence of the Infinite,Greater Essence of the Infinite,Lesser Essence of the Infinite,Perfect Essence of the Infinite,Adaptive Catalyst,Refined Adaptive Catalyst;currency 2 M:Essence of the Mind,Greater Essence of the Mind,Lesser Essence of the Mind,Perfect Essence of the Mind,Neural Catalyst,Refined Neural Catalyst;currency 1 H:Pristine Fossil;currency 1 AVE:Dense Fossil,Tempering Catalyst;currency 1 PX:Corroded Fossil,Noxious Catalyst;currency 1 M:Lucent Fossil;currency 1 NU:Bound Fossil;currency 1 SDI:Fundamental Fossil,Intrinsic Catalyst;currency 1 HM:Fertile Catalyst;currency 1 r:Prismatic Catalyst;currency 2 X:Chayula's Catalyst,Refined Chayula's Catalyst;base 1 M:Paua Amulet,Blue Pearl Amulet,Bonespire Talisman,Carnal Armour,Paua Ring,Cerulean Ring;base 1 H:Coral Amulet,Primal Skull Talisman,Fangjaw Talisman,Leather Belt,Golden Bracers,Coral Ring,Vermillion Ring,Corroded Tower Shield,Rawhide Tower Shield,Cedar Tower Shield,Copper Tower Shield,Reinforced Tower Shield,Painted Tower Shield,Buckskin Tower Shield,Mahogany Tower Shield,Bronze Tower Shield,Girded Tower Shield,Crested Tower Shield,Shagreen Tower Shield,Ebony Tower Shield,Ezomyte Tower Shield,Colossal Tower Shield,Pinnacle Tower Shield;base 1 S:Amber Amulet,Heavy Belt,Imperial Maul;base 1 D:Jade Amulet,Light Quiver;base 1 I:Lapis Amulet;base 1 R:Gold Amulet,Golden Obi,Gold Ring;base 1 DI:Turquoise Amulet;base 1 SI:Agate Amulet;base 1 SD:Citrine Amulet,Lion Sword;base 1 f:Ruby Amulet,Ruby Ring,Enthalpic Ring;base 1 r:Pearlescent Amulet,Jet Amulet,Astral Plate,Golden Mantle,Golden Caligae,Aegis Tulgraft,Prismatic Ring,Plank Kite Shield,Linden Kite Shield,Layered Kite Shield,Ceremonial Kite Shield,Etched Kite Shield,Laminated Kite Shield,Angelic Kite Shield,Branded Kite Shield,Mosaic Kite Shield,Archon Kite Shield;base 1 E:Seaglass Amulet,Chain Belt,Crystal Belt,Transformer Staff,Reciprocation Staff,Battery Staff;base 1 F:Ashscale Talisman,Hedron Bow,Foundry Bow,Solarine Bow,Cured Quiver,Fire Arrow Quiver,Blazing Arrow Quiver,Ashbark Tincture,Goat's Horn,Faun's Horn;base 1 L:Lone Antler Talisman,Cloudwhisper Boots,Windbreak Boots,Stormrider Boots,Storming Eshgraft,Conductive Quiver,Fulgurite Tincture,Spiraled Wand,Coiled Wand;base 1 C:Deep One Talisman,Aquamarine Flask,Freezing Tulgraft,Rugged Quiver,Borealwood Tincture,Quartz Wand,Crystal Wand;base 1 P:Breakrib Talisman,Longtooth Talisman,Three Hands Talisman,Etched Hatchet,Engraved Hatchet,Runic Hatchet,Sundering Axe,Prime Cleaver,Honed Cleaver,Apex Cleaver,Rustic Sash,Spiking Uulgraft,Hardening Uulgraft,Heavy Quiver,Serrated Arrow Quiver,Blunt Arrow Quiver,Heavy Arrow Quiver,Iron Ring,Steel Ring,Organic Ring,Fickle Spiritblade,Capricious Spiritblade,Anarchic Spiritblade,Smallsword,Courtesan Sword,Dragoon Sword,Blood Sap Tincture;base 1 X:Deadhand Talisman,Shadow Fangs,Malign Fangs,Void Fangs,Hollowpoint Dagger,Pressurised Dagger,Pneumatic Dagger,Iolite Ring,Poisonberry Tincture;base 1 T:Mandible Talisman,Wyrm Mace,Dragon Mace,Behemoth Mace,Moonstone Ring,Pagan Wand,Heathen Wand,Profane Wand;base 1 K:Hexclaw Talisman,Wereclaw Talisman,Dagger Axe,Talon Axe,Fleshripper,Recurve Bow,Death Bow,Sniper Bow,Decimation Bow,Assassin Bow,Harbinger Bow,Glass Shank,Skinning Knife,Stiletto,Flaying Knife,Poignard,Gutting Knife,Ambusher,Carving Knife,Boot Knife,Copper Kris,Skean,Imp Dagger,Butcher Knife,Boot Blade,Golden Kris,Royal Skean,Fiend Dagger,Slaughter Knife,Ezomyte Dagger,Platinum Kris,Imperial Skean,Demon Dagger,Jolting Eshgraft,Spike-Point Arrow Quiver,Diamond Ring,Crescent Staff,Moon Staff,Eclipse Staff,Rusted Spike,Whalebone Rapier,Battered Foil,Basket Rapier,Jagged Foil,Antique Rapier,Elegant Foil,Thorn Rapier,Wyrmbone Rapier,Burnished Foil,Estoc,Serrated Foil,Primeval Rapier,Fancy Foil,Apex Rapier,Dragonbone Rapier,Tempered Foil,Pecoraro,Spiraled Foil,Vaal Rapier,Jewelled Foil,Harpy Rapier,Curved Blade,Lithe Blade,Ezomyte Blade,Exquisite Blade,Rebuking Blade,Blasting Blade,Banishing Blade,Rosethorn Tincture;base 1 FCL:Splitnewt Talisman,Avian Twins Talisman,Shadowed Ring;base 1 G:Monkey Paw Talisman,Capacity Rod,Potentiality Rod,Eventuality Rod,Assembler Wand,Congregator Wand,Accumulator Wand;base 1 B:Cloth Belt,Basemetal Treads,Darksteel Treads,Brimstone Treads,Prong Dagger,Trisula,Sai,Preserving Gauntlets,Guarding Gauntlets,Thwarting Gauntlets,Exothermic Tower Shield,Magmatic Tower Shield,Heat-attuned Tower Shield,Endothermic Buckler,Polar Buckler,Cold-attuned Buckler,Exhausting Spirit Shield,Subsuming Spirit Shield,Transfer-attuned Spirit Shield,Rotted Round Shield,Fir Round Shield,Studded Round Shield,Splendid Round Shield,Maple Round Shield,Spiked Round Shield,Baroque Round Shield,Teak Round Shield,Spiny Round Shield,Elegant Round Shield,Gnarled Branch,Primitive Staff,Long Staff,Royal Staff,Woodful Staff,Quarterstaff,Highborn Staff,Primordial Staff,Lathi,Imperial Staff,Iron Staff,Coiled Staff,Vile Staff,Military Staff,Serpentine Staff,Foul Staff,Ezomyte Staff,Maelstrom Staff,Judgement Staff;base 1 AV:Vanguard Belt;base 1 W:Assassin's Garb,Reflex Bow,Steelwood Bow,Maraketh Bow,Replicating Eshgraft,Goathide Buckler,Pine Buckler,Painted Buckler,Hammered Buckler,War Buckler,Gilded Buckler,Oak Buckler,Enameled Buckler,Corrugated Buckler,Battle Buckler,Golden Buckler,Ironwood Buckler,Lacquered Buckler,Vaal Buckler,Crusader Buckler,Imperial Buckler;base 1 x:Fugitive Boots,Sorrow Mask,Atonement Mask,Penitent Mask,Amethyst Ring,Fugitive Ring,Golden Flame;base 1 h:Tiger's Paw,Prehistoric Claw,Eagle Claw,Hellion's Paw,Vaal Claw,Terror Claw;base 1 A:Molten Xophgraft;base 1 TN:Summoning Tulgraft;base 1 N:Bone Helmet,Gloam Ring,Bone Spirit Shield,Ivory Spirit Shield,Fossilised Spirit Shield,Convoking Wand,Calling Wand,Convening Wand;base 1 Cc:Gale Crown,Winter Crown,Blizzard Crown;base 1 PT:Broadhead Arrow Quiver;base 1 XP:Vile Arrow Quiver;base 1 l:Topaz Ring,Synaptic Ring;base 1 c:Sapphire Ring,Cryonic Ring;base 1 flc:Two-Stone Ring;base 1 rN:Bone Ring;base 1 U:Penumbra Ring;notable 1 K:Twin Terrors,Dazzling Strikes,Fatal Blade,Mystical Infusion,Eagle Eye,Overwhelming Malice,Instruments of Justice,Arcing Shot,Backstabbing,Dire Torment,Calculated Risk,Cruel Retort,Claws of the Hawk,Overwhelm,Surprise Sabotage,Savage Response,Assassination,Mistwalker,Explosive Runes,True Strike,Careful Conservationist,Titanic Impacts,Provocateur,Huntleader,Dismembering,Pressure Points,Counterweight,Opportunistic Fusilade,Lethality,Basics of Pain,Shaman's Dominion,Successive Detonations,Arcane Potency,Throatseeker,Depth Perception,Inevitable Judgement,King of the Hill,Feller of Foes,Annihilation,Precise Focus,Claws of the Falcon,Haemorrhage,Blade of Cunning,Disemboweling,Magnifier,Surefooted Striker,Doom Cast,Skullbreaker,Blunt Trauma,Heartseeker,Self-Fulfilling Prophecy;notable 1 FU:Lord of Drought;notable 1 T:Martial Prowess,Surveillance,From the Shadows,Martial Momentum,Berserking,Retaliation,Ambidexterity,Arcane Adept,Fusillade,Runesmith,Wandslinger,Crave the Slaughter,Ribcage Crusher,Spiked Concoction,Hatchet Master,Life Raker,Ancestral Echo,Practiced Caster,Flaying,Quick and Deadly,Undeniable,Farsight,Wrecking Ball,Acuity,Hasty Demise,Repeater,Remarkable,Sleight of Hand,Totemic Zeal,Prism Weave,Aspect of the Eagle;notable 1 HN:Hulking Corpses,Bodyguards,Righteous Army,Lord of the Dead,Sacrifice,Blessed Rebirth,Mindless Aggression,Renewal,Life from Death;notable 1 Ff:Cooked Alive,Non-Flammable,Holy Fire,Lava Lash,Heart of Flame;notable 1 XT:Poisonous Fangs,Unholy Grace,Swift Venoms,Septic Spells;notable 1 NU:Foul Pact;notable 1 B:Conjured Wall,More Than Skill,Flexible Sentry,Fiery Aegis,Enigmatic Defence,Determined Survivor,Confident Combatant,Strike Leader,Sanctuary,Stoic Focus,Bastion of Hope,As The Mountain,Prodigious Defence,Arcane Sanctuary,Defiance,Blade Barrier,Command of Steel,Careful Counterattack,Riot Queller;notable 1 GB:Aggressive Bastion,Enduring Ward,Deflection,Mage Bane,Mage Hunter,Powerful Ward,Swagger,Whirling Barrier,Brutal Blade,Enigmatic Reach;notable 1 M:Divine Guidance,Clarity of Purpose,Battle Rouse,Crusader,Prodigal Perfection,Dreamer,Mindfulness,Openness,Arcane Chemistry,Dynamo,Forethought,Self-Control,Righteous Decree,Mind Drinker,Thrill Killer,Arcane Capacitor,Druidic Rite,Burst of Energy,Soul Siphon,Essence Extraction,Mastermind of Discord;notable 1 PT:Furious Assault,Slaughter,Blade Master,Destroyer;notable 1 KG:Wind-up,Unstable Infusion,High Explosives,Devastating Devices,Pain Forger,Smashing Strikes;notable 1 H:Golem's Blood,Bloodless,Peak Vigour,Growth and Decay,Vampirism,Bound Flesh,Unfaltering,Thick Skin,Surging Vitality,Herbalism,Undertaker,Blood Drinker,Surge of Vigour,Hearty,Robust,Ritual of Awakening,Flow of Life,Gladiator's Fortitude,Devotion,Discipline and Training,Profane Chemistry,Special Reserve,Hired Killer,Tenacity,Fettle,Ancestral Guidance,Constitution,Primordial Bond,Brink of Death,Towering Threat,Tireless,Heart of Oak;notable 1 AV:Rampart,Graceful Assault,Courage;notable 1 E:Knowledge Barrier,Foresight,Tranquility,Energy From Naught,Essence Infusion,Instinct,Nine Lives,Spellbreaker,Savour the Moment,Inspiring Bond,Essence Surge,Spring Back,Vile Reinvigoration;notable 1 h:Spirit Void,Doryani's Lesson,Clever Thief,Spirit of War,Gore Dancer,Vitality Void,Drive the Destruction,Illuminated Devotion,Wild Hunger,Taste for Blood;notable 1 KB:Deadly Repartee,Serpent Stance,Precise Retaliation;notable 1 XH:Unspeakable Gifts;notable 1 X:Master Toxicist,Hunter's Gambit,Eternal Suffering,Toxic Strikes,Infused Toxins,Corruption,Wicked Pall,Low Tolerance,Unwaveringly Evil,Nature's Reprisal,Touch of Cruelty,Unlight Silhouette,Atrophy,Disease Vector,Harness the Void;notable 1 FH:Invigorating Blaze;notable 1 G:Unflinching,Vigour,Master Sapper,Disciple of the Forbidden,Endurance,Defiant Stand,Masterful Form,Instability,Savagery,Infused,Conviction of Power,Mob Mentality,Swift Killer,Overcharge,Stamina,Elder Power,Frenetic,Avidity,Enduring Focus,Overcharged,Fervour,Disciple of the Slaughter,Forbidden Power,Unyielding,Vast Power,Disciple of the Unyielding;notable 1 F:Arsonist,Wrapped in Flame,Breath of Flames,Smoking Remains,Concussive Force,Explosive Impact,Blowback,Oath of Summer,Searing Heat,Fire Attunement,Fan the Flames,Burning Bright,Cremator;notable 1 W:Quickstep,Fasting,Unstoppable,Darting Movements,Watchtowers,Guerilla Tactics,Potent Connections;notable 1 rP:Master the Fundamentals;notable 1 C:Season of Ice,Oath of Winter,Flash Freeze,Deep Chill,Hibernator,Breath of Rime,Blast-Freeze,Shaper of Winter,Winter's Embrace,Frigid Wake,Cold to the Core,Fingers of Frost,Chilling Presence,Glacial Cage;notable 1 TW:Headsman,Combat Rhythm,Harrier,Umbral Army;notable 1 VW:Fleetfoot,Avatar of the Hunt;keystone 1 N:Lone Messenger,Necromantic Aegis;notable 1 LP:Marshal of Divinity,Storm's Hand,Tempest Blast;notable 1 ME:Essence Glutton,Sanctuary of Thought,Will Shaper,Insightfulness;notable 1 HS:Wall of Muscle,Blood Siphon,Heart of the Warrior;notable 1 P:Force Multiplier,Cleaving,Spinecruncher,Harvester of Foes,Rend,Wicked Blade,Jagged Technique,Skull Cracking,Devastator,Savage Wounds,Bloodletting,Vanquisher,Iron Breaker,Vicious Skewering,Shadowed Blood,Master of Wounds,Razor's Edge,Kinetic Impacts,Compound Injury,Awe and Terror,Bone Breaker,Mender's Wellspring,Disorienting Wounds,Heavy Draw,Cannibalised Faith,Run Through,Wound Aggravation,Ironwood,Aspect of Stone,Bastion Breaker;notable 1 HMN:Farewell to Flesh;notable 1 N:Spiritual Aid,Pure Agony,Enduring Bond,Plaguebringer,Rotten Claws,Cult-Leader,Prolonged Servitude,Disciples,Legendary Arms,Afarud Ritual,Unnatural Strength;notable 1 S:Weight Advantage,Might,Physique,Beef,Warrior's Blood,Rattling Bellow,Utmost Might,Prowess,Fury Bolts;notable 1 x:Asylum,Force of Darkness,Student of Decay,Mortifying Aspect,Born of Chaos,Cleansed Thoughts,Exposure Therapy;notable 1 PHh:Vivid Hues,Martial Experience;notable 1 MG:Liquid Inspiration;notable 1 rHAW:Oath of the Maji;notable 1 FP:Magmatic Strikes,Shaper of Flames;notable 1 U:Focal Point,Charisma,Wish for Death,Hound's Mark,Inspirational,Influence,Master of Fear,Skittering Runes,Doedre's Apathy,Whispers of Doom,Expert Hunter,Unholy Authority,The Vivid Cat,Mark the Prey,Sovereignty,Champion of the Cause,Malicious Intent,Doedre's Gluttony,Marked for Death,Evil Eye,Master of the Maelstrom,Powerful Bond,Steeped in the Profane,Bestowed Knighthood,Forbidden Words,Replenishing Presence,Leadership;notable 1 DIT:Coordination;notable 1 XPK:Master Distiller;notable 1 DT:Precision,Finesse;notable 1 Cc:Blanketed Snow,Heart of Ice,Tul of the Blizzard,Fangs of Frost;notable 1 lI:Esh of the Storm;notable 1 Ll:Arcing Blows,Insulated,Heart of Thunder;notable 1 FPN:Raze and Pillage;notable 1 EB:Arcane Guarding,Safeguard,Vile Bastion;notable 1 TB:Weapon Artistry,Dervish,Dark Arts;notable 1 A:Warning Call,Adaptive Steel,Enhanced Starlight,Soul of Steel,Vengeance,Prismatic Carapace;notable 1 LT:Crackling Speed;notable 1 rSD:Practical Application;notable 1 PV:Readiness;notable 1 PS:Blood Artist,Master of Blades;notable 1 MT:Mental Rapidity,Improvisor,Mysticism;notable 1 Eh:Light Eater,Conservation of Energy,Thaumophage,Ethereal Feast,Soul Drinker;notable 1 KT:Nimbleness;notable 1 Hh:Brutal Fervour,Feast of Flesh,Hematophagy;notable 1 lM:Sage,Scintillating Idea,Wizardry;notable 1 XxP:Tolerance;notable 1 PA:Spiked Bulwark,Master of Metal,Adamant;keystone 1 AV:Iron Reflexes;keystone 1 h:Vaal Pact;notable 1 HGB:Rote Reinforcement;notable 1 IT:Arcanist's Dominion,Arcane Conservation;keystone 1 XH:Chaos Inoculation;notable 1 XP:Skeletal Atrophy,Grim Oath,Explosive Force,Steady Torment;notable 1 L:Breath of Lightning,Capacitor,Static Blows,Shaper of Storms,Overshock,Oath of Spring,Paralysis;keystone 1 C:Bitter Frost;notable 1 PAS:Path of the Warrior;notable 1 DIW:Versatility;keystone 1 HM:Disciple of Kitava;notable 1 FfAh:Blacksmith;notable 1 EU:Misery Everlasting;notable 1 fA:Dragon Hunter;notable 1 ST:Martial Mastery;notable 1 Th:Fuel the Fight,Feed the Fury,Lust for Carnage,Gladiator's Perseverance;notable 1 PHENh:Bone Barrier;notable 1 PST:Butchery,Strong Arm,Born to Fight;notable 1 LlP:Divine Wrath;notable 1 MU:Revelry;notable 1 TN:Redemption,Spiritual Command,Primal Roar;notable 1 Mh:Daring Ideas,Essence Sap;notable 1 VDW:Freedom of Movement;notable 1 rK:One With Nature;notable 1 FLH:Pyromaniac;notable 1 r:Prismatic Heart,Weathered Hunter,Sublime Form,Rallying Icon,Diamond Skin;notable 1 V:Silent Steps,Untouchable,Prismatic Dance,Reflexes;notable 1 LU:Tempt the Storm;notable 1 SB:Pure Might;keystone 1 P:Crimson Dance,Kineticism;notable 1 PH:Untiring,Gratuitous Violence,Relentless,Veteran Soldier;notable 1 I:Hard Knocks,Wisdom of the Glade,Ancestral Knowledge,Utmost Intellect,Thief's Craft;notable 1 MB:Mystic Bulwark,Conjured Barrier;notable 1 WB:Feline Swiftness,Perfectionist;notable 1 PK:Phlebotomist,Will of Blades,Cornered Prey,Blacksmith's Clout;notable 1 KU:Doedre's Spite;keystone 1 FN:Minion Instability;notable 1 HES:Written in Blood;notable 1 HE:Melding,Brush with Death,Pious Path,Resourcefulness,Sublime Sensation;notable 1 rAV:Sentinel,Cloth and Chain;notable 1 D:Path of the Hunter,Aerialist,Pure Guile,Expertise,Alacrity,Proficiency,Ballistics,Agility,Utmost Swiftness;notable 1 XK:Toxic Delivery,Adder's Touch;keystone 1 HE:The Agnostic,Zealot's Oath;notable 1 LM:Inspired Oppression;notable 1 HM:Careful Handling,Quick Recovery,Holistic Health,Heart and Soul,Shaper;notable 1 HEA:Crimson Power;notable 1 HA:Combat Stamina,Juggernaut,Heart of Iron,Peace Amidst Chaos,Militarism;keystone 1 E:Eternal Youth,Wicked Ward,Eldritch Battery,Solipsism;notable 1 Xx:Antivenom,Withering Presence,Fatal Toxins,Wasting,Heart of Darkness,Serpentine Spellslinger;notable 1 rH:Cruel Preparation;notable 1 HNB:Decay Ward;keystone 1 K:Elemental Overload,Perfect Agony,Secrets of Suffering;notable 1 HNh:Feasting Fiends;notable 1 LlEh:Storm Drinker;notable 1 CH:Cold-Blooded Killer;notable 1 TG:Insatiable Killer,Claws of the Magpie;notable 1 KTW:Quick Getaway;keystone 1 G:Conduit;notable 1 CLT:Corpse Pact;notable 1 MI:Coldhearted Calculation,Deep Thoughts,Arcane Will,Path of the Savant,Mana Flows,Genius;notable 1 crV:Survivalist;keystone 1 Eh:Ghost Reaver;keystone 1 A:Imbalanced Guard;notable 1 MSI:Primal Spirit;notable 1 rPN:Indomitable Army;notable 1 CL:Cold Conduction,Storm Weaver,Snowstorm,Cryogenesis;notable 1 TWU:Relentless Pursuit;notable 1 CU:Blizzard Caller;notable 1 HEASI:Sanctity;notable 1 cxH:Void Beacon;notable 1 EAK:Sanctum of Thought;notable 1 xN:Gravepact;notable 1 MEI:Deep Wisdom,Mystic Talents;notable 1 xE:Rot-Resistant;notable 1 WN:Ravenous Horde,Invigorating Portents;notable 1 EAV:Escape Artist;notable 1 LlT:Lightning Walker;notable 1 SIK:Divine Fervour,Righteous Providence,Light of Divinity;notable 1 KW:Aspect of the Lynx;notable 1 MA:Stubborn Student;keystone 1 rP:Veteran's Awareness;notable 1 EV:Soul Thief,Void Barrier;notable 1 fcl:;notable 1 ETh:Essence Rush;notable 1 AB:Wall of Steel,Steelwood Stance,Second Skin;notable 1 FCLr:Holy Dominion;notable 1 c:Antifreeze,Winter Prowler;notable 1 AVT:Unstoppable Hero;notable 1 PHS:Master of the Arena;notable 1 EBh:Mystical Ward;notable 1 PTh:Endless Hunger;notable 1 FfT:Fire Walker;keystone 1 EV:Ghost Dance;notable 1 LK:Thunderstruck,High Voltage,Supercharge;notable 1 KN:Fearsome Force,Vicious Bite;notable 1 AW:Advance Guard;notable 1 DIK:Trickery;notable 1 rEA:Faith and Steel;notable 1 EAVK:Gladiatorial Combat;notable 1 SD:Lead By Example;notable 1 FT:Burning Brutality;notable 1 XHNU:Profane Bloom;notable 1 CLG:Stormrider;notable 1 HV:Intuition,Revenge of the Hunted,Natural Vigour;notable 1 HAS:Way of the Warrior;keystone 1 B:Glancing Blows,Versatile Combatant;notable 1 CLTU:Defiled Forces;keystone 1 L:Roiling Tempest;notable 1 XM:Dark Ideation,Eldritch Inspiration;notable 1 HTh:Adrenaline;notable 1 Kh:Jagged Wounds,Weapon Master,Nightstalker;notable 1 HVD:Deadly Inclinations;notable 1 FCL:Calamitous,Sadist,Avatar of the Wilds,Agent of Destruction;notable 1 EA:Radiant Faith;notable 1 HU:Exploit Weakness,Last Rites,Time of Need;notable 1 MEU:Sap Psyche;notable 1 FC:Snowforged;notable 1 DIKT:Graceful Execution;notable 1 EI:Arcane Focus,Pure Aptitude;notable 1 TU:Victim Maker,Hex Breaker;notable 1 CP:Winter Spirit;keystone 1 U:Hex Master;notable 1 HB:Testudo,One with the Shield;notable 1 FfP:Divine Fury;keystone 1 FL:Avatar of Fire;notable 1 CcT:Frost Walker;notable 1 HEB:Trial of the Faith;notable 1 CT:Unrestrained Focus;notable 1 VD:Shifting Shadow;notable 1 XPDW:Fangs of the Viper;notable 1 FCLX:Sinner Saint;notable 1 KUGh:Deathmarked;notable 1 HAV:Bravery;notable 1 Ffcl:;notable 1 fH:Molten One's Mark,Barbarism;notable 1 ADT:Art of the Gladiator;notable 1 SITN:Retribution;keystone 1 M:Supreme Ego;notable 1 lE:Unnatural Calm;notable 1 FS:;notable 1 FK:Eye of the Storm;notable 1 IK:Disintegration;notable 1 PAV:Battle-Hardened;notable 1 XA:Unbreakable;notable 1 AG:Inexorable,Enduring Composure;notable 1 XPT:Force Shaper;keystone 1 V:Arrow Dancing,Magebane;notable 1 TWN:Call to the Slaughter;notable 1 xPHWN:Dread March;notable 1 HME:Polymath;notable 1 xrP:Ancestral Preservation;notable 1 PG:Unrelenting;keystone 1 H:Blood Magic,Precise Technique;notable 1 FLX:Searing Purity;notable 1 xHE:Purity of Flesh;keystone 1 PE:Divine Shield;notable 1 cT:Alchemist;notable 1 Bh:Vicious Guard;keystone 1 PT:Hollow Palm Technique;notable 1 f:;notable 1 xHEN:Grave Intentions;keystone 1 F:Voracious Flame;notable 1 xHM:Blessed;notable 2 V:Sustainable Practices,Afterimage,Escape Strategy,Agile Sprinter,Careful Consideration,Catlike Agility,High Alert,Staunch Deflection,Enduring Deflection,Freedom of Movement,Hale Traveller,Reflex Action,Effortless Grace;keystone 2 E:Zealot's Oath,Embrace the Night,Eternal Youth;notable 2 U:Incessant Cacophony,Draiocht Cleansing,Eternal Agony,Decrepifying Curse,Lingering Whispers,Marked for Death,Impending Doom,Master of Hexes,Warding Potions,Unsight,Blighted Barbs,Marked for Sickness;notable 2 M:Efficient Killing,Blackened Heart,Raw Mana,Teachings of the Brotherhood,Lunar Boon,Ether Flow,Efficient Casting,Mind Phylacteries,Arcane Intensity,Mental Toughness,Necromantic Conduit,Refocus,Ancestral Boon,Archon of the Storm,Flow State,Conservative Casting,Investing Energies,Furious Wellspring,Mind Eraser,Arcane Remnants,Altered Brain Chemistry,Spring Well,Nurturing Nature,Celestial Concoction,Thicket Warding,Sturdy Mind,Open Mind,Mana Blessing;notable 2 AK:Internal Layer,Sundering,Rongokurai's Grace,Brush Off;notable 2 MEI:Insightfulness;notable 2 FX:Blackfire Brew,Dread Engineer's Concoction,Weaving Fire;notable 2 X:Toxic Sludge,Toxic Tolerance,Blighted Blade,First Sting,Ceremonial Ablution,Relinquish Your Life,Building Toxins,Dark Entropy,Lethal Venom,Viridi's Boon,Overwhelming Toxicity,Instilled Venom,Bond of the Viper,Escalating Toxins,Festering Wounds,Low Tolerance,Crippling Toxins,Wither Away,Commandments of Silence,Pure Chaos,Necrosectomy,Lingering Horror,Night's Bite,Lasting Toxins,Stacking Toxins,Entropy;notable 2 cl:Storm Swell,Storm Surge;notable 2 FA:Heatproof;notable 2 PH:Rivers of Blood,Emergency Cork,Zealous Inquisition,Thrill of the Hunt,Wildwood Persistence;notable 2 G:Lust for Power,Price of Power,Endurance,One with the Storm,Short Temper,Prospero's Due,Grit,Fervour,Thrilling Chase,Combat Prowess,Prize of the Hunt,Avidity,Thirst for Power,Frenetic,Strength of the Deep,Gift of the Plains,Infusion of Power,Thirst for Endurance,Savagery,Cranial Impact,Overflowing Power,Steward of Kulemak;notable 2 HM:Urgent Call,Mechanical Genius,Bounty Hunter,Beidat's Gaze,Azmeri Brew,Waters of Life,Symbol of Defiance,Sanguimantic Rituals;notable 2 H:Unbending,Wellspring,Witchbane,Flip the Script,Dissimulation,Stand Ground,Ancestral Blockade,Life from Death,Trusted Partner,Heartstopping Presence,Necromantic Ward,Mysterious Lineage,Give Up Your Essence,Resilient Soul,A Thirst for More,Invigorating Hate,Succour,Mass Rejuvenation,In the Thick of It,Chakra of Life,Reinvigoration,Thickened Arteries,Heart Tissue,Nourishing Ally,Taste for Blood,Chakra of Stability,Substitution,Beidat's Will,Stigmata,Quick Recovery,Blood Transfusion,Hard to Kill,Vampiric Transfusion,Sanguinic Corruption,Desperate Times,Rough Carapace,Infused Flesh,Titan's Determination,Vigorous Remnants,Reaping;notable 2 W:Bond of the Cat,Battle Dance,Tactical Retreat,The Quick Fox,Kite Runner,In for the Kill,Limitless Pursuit,The Natural Order,Acceleration,Cross Strike,Light on your Feet,Lucky Rabbit Foot,Pin and Run,Marathon Runner;notable 2 L:Clawed Hammer,Strike Twice,Echoing Thunder,I am the Thunder,Endless Circuit,The Storm Lord,Spreading Shocks,Stormwalker,Split the Earth,Power Conduction,Embodiment of Lightning,Echoes of Ferocity,Valako's Tempest,Blade Capacitor,Tawhoa's Overgrowth,Giants Bellow,Electrifying Nature,The Catha's Guidance,Pure Power,Electrified Claw,Essence of the Storm,Earthbreaker,Lightning Rod,Sigil of Lightning,Stormkeeper,Blade Transistor,Aftershocks,Brain Storm,Coursing Energy,Cataclysm,Groundbreaking,Mountain Splitter,Kaom's Roar,Tsoatha's Blessing,Thunderstruck,Innate Rune,Impact Force;notable 2 EAW:Spiral into Depression;notable 2 E:Storm Driven,Illuminated Crown,Melding,Shimmering Mirage,Abasement,Dampening Shield,Mending Deflection,Dreamcatcher,Asceticism,Crystalline Phylactery,Rapid Recharge,Glazed Flesh,Heavy Buffer,Hallowed,Energising Deflection,Convalescence,Archon of the Blizzard,Energising Archon,Self Mortification,The Fourth Teaching,Soul Bloom,Eldritch Empowerment,Patient Barrier,Mystic Stance;notable 2 A:Knight of Tarcus,Revenge,Splinters,Smith's Masterwork,Punctured Lung,Unbreakable,Flowing Metal,Kitavan Imprint,Heart of the Brave,Tempered Defences,Projectile Bulwark,Spiked Plates,Breakage,Irreparable,Tribute to Utula,Stone Skin,Heatproofing,Polished Iron,Sturdy Metal,Crushing Judgement,Imploding Impacts,Runic Meridians,Spiked Armour,Exposed Wounds,Momentum,Honourless,Pile On,Vengeful Fury,Anvil's Weight,Heavy Armour,Reverberating Impact,Prism Guard,Impenetrable Shell;notable 2 DK:Martial Artistry;notable 2 XEAV:Spiral into Insanity;notable 2 EI:Pure Energy,Essence Infusion;notable 2 T:Blade Flurry,Ancestral Alacrity,Final Barrage,Bond of the Wolf,Stimulants,Rapid Strike,Overzealous,Unyielding,Precision Salvo,Dekhara Swiftness,Sand in the Eyes,Thrill of Battle,Harsh Winter,Rustle of the Leaves,Mass Hysteria,Chakra of Rhythm,Chakra of Thought,Falcon Technique,Effervescent,Practiced Signs,Kept at Bay,Stormcharged,Deep Trance,Ball and Chain,Casting Cascade,Hastening Barrier,Arcane Mixtures,Imbibed Power,Ripping Blade,Roll and Strike,Equilibrium,Ramako's Solstice,Infinite Incantation;notable 2 DU:The Noble Wolf;notable 2 F:Engineered Blaze,Burning Nature,Arsonist,Molten Offering,Self Immolation,Fulmination,Blazing Arms,Total Incineration,From the Ashes,Slow Burn,Ichlotl's Inferno,Pyromantic Pact,Burnout,Molten Claw,Demolitionist,Searing Heat,Melting Flames,Flamekeeper,Smoke Inhalation,Stopping Power,Extinguishing Exhalation,Echoing Flames,Incendiary,Flamewalker,Sigil of Fire,Danger Close,Intense Flames;notable 2 XPAV:Tolerant Equipment;notable 2 C:Perpetual Freeze,Heavy Frost,Echoing Frost,Embodiment of Frost,Warm the Heart,Rhythm of Ice,Gelid Fangs,Thin Ice,Frozen Claw,Slippery Ice,Chilled to the Bone,I am the Blizzard,Cold Nature,Hoarfrost,Essence of the Mountain,Cold Coat,Mountain's Favour,Biting Frost,Sigil of Ice,Tasalio's Torrent,Hail,Inescapable Cold,Shattering,Frostwalker,One with Winter,Specialty Sapper,Ultimate Command,Heavy Snows;notable 2 Ph:Mystic Harvest;notable 2 XxU:Void;notable 2 r:Elemental Force,Inspiring Leader,All Natural;notable 2 HE:Eldritch Will,Beidat's Hand,Enhanced Barrier;notable 2 PA:Vale Dweller,Material Solidification,Cruel Methods,Made to Last,Passthrough Rounds;notable 2 CE:Icebreaker;notable 2 SDT:Versatile Arms;notable 2 I:Distilled Power,Mental Perseverance,Conjurer's Catalyst,Ingenuity,Arcane Alchemy,The Howling Primate,Raw Power,Lucidity;notable 2 fr:Unnatural Resilience;notable 2 c:Unbothering Cold,Embracing Frost,Exposed to the Cosmos;notable 2 FC:Climate Change,Desert's Scorn;notable 2 S:Hulking Smash,Brutal,Sturdy Ally,Splitting Ground,Beef,Staunching,Heavy Weaponry,Colossal Weapon,The Great Boar,Titanic;notable 2 K:Near Sighted,Shredding Force,Critical Overload,Stand and Deliver,Power Shots,Rapier,Touch of the Grave,Planned Departure,Death from Afar,Critical Strike,Greatsword,Javelin,Exhaust All Power,Sniper,Tempest Caller,Moment of Truth,Decisive Retreat,Cruel Fate,Calculated Hunter,Preemptive Strike,Direct Approach,Sunder the Flesh,Bone Spike,Stolen Sight,Explosives Expert,Desensitisation,Frantic Swings,Deadly Invocations,Cut to the Bone,Crashing Wave,The Lesser Harm,Apocalypse,Evocational Practitioner,Shatter Palm,Thornhide,Headshot,Deadly Flourish,And Scatter Them to the Winds,Forced Outcome,Throatseeker,Cooked,Overwhelming Strike,Trained Turrets,Integrated Efficiency,Dispatch Foes,Finish the Job,Sunder my Enemies,Stomped,Pefected Priming;notable 2 Cc:Deep Chalice,Deep Freeze,Brain Freeze,Glaciation;notable 2 xE:Dependable Ward;notable 2 FCL:Crystallised Immunities,Coming Calamity,Exploit;notable 2 LH:Behemoth;notable 2 x:Hinekora's Protection,Crypt Acolyte;notable 2 CA:Chillproof;notable 2 EA:Ancient Aegis,Bhatair's Storm,Ruinic Helm,Cirel of Tarth's Light,Iron Slippers,Insulating Hide,Barrier of Venarius,Dominus' Providence,Natural Essence;notable 2 KWN:Deadly Swarm;notable 2 B:Core of the Guardian,Retaliation,Mighty Tower,Defensive Stance,Favourable Odds,Vigilance,Renly's Training,Unstoppable Barrier,Shield Expertise,Bastion of Light,Lay Siege,Defensive Reflexes,Wide Barrier,Turtle Charm,Righteous Bastion,Defender's Resolve,Flashy Parrying;notable 2 h:Vial of Blood,Readied Recovery,Fuel the Fight,Brother in Arms,Vengeance,Savoured Blood,Vitality Siphon,Sanguine Tides;notable 2 FP:Burning Strikes,Molten Being,Cremating Cries,Ngamahu's Scorching,Overheating Blow;notable 2 P:Aggravation,Dangerous Blossom,Coagulation,Bestial Rage,Might of the Ossuary,Endured Suffering,Perforation,Her Final Bite,Bleeding Out,Barbed Head,Initiative,Autumn Forest,Catalysis,Slicing Stance,Bone Armour,Deadly Thorns,Non Lethal,Staggering Palm,Vastiri Storm,Penetrate,Quick Sand,Practised Hunter,Warcaller's Bellow,Forcewave,Taut Flesh,Blistering Sandstorm,Constricting,Bloodletting,Swift Flight,Ossification,Embodiment of Death,Staggering Wounds,Sharpened Claw,Battle Fever,Bleeding Concoction,Primal Spirit,Jagged Shards;notable 2 SI:Relentless Vindicator,Guardian of the Wilds;notable 2 LP:Electrocuting Exposure,Electrifying Daze,Unquenchable Iron;notable 2 HAS:Relentless;notable 2 CLD:Wild Storm;notable 2 DG:The Fabled Stag;notable 2 EAV:Lead me through Grace,Fortified Aegis,Captivating Companionship,Spectral Ward,Spiked Shield,Resolution,Colossal Shield,Traveller's Wisdom;notable 2 N:Empowering Remains,Growing Swarm,Regenerative Flesh,Pack Encouragement,Lust for Sacrifice,Lord of the Squall,Lifelong Friend,Long Distance Relationship,Lord of Horrors,Emboldening Lead,At your Command,Self Sacrificing,Restless Dead,Gigantic Following,Expendable Army,Bringer of Order,Comradery,Known by All,Friend to Many,Unwilling Offering,Umbral Well;notable 2 HA:Leather Bindings,Unmoving Craiceann,Kitavan Engraving;notable 2 FLHMA:Flesh Withstands;notable 2 PAS:Tempered Mind,Stylebender;notable 2 XN:Right Hand of Darkness,Forbidden Path;keystone 2 P:Crimson Assault;notable 2 cI:Piercing Ice;notable 2 LlAT:Brinerot Ferocity;notable 2 AV:Insulated Treads,Knight of Izaro,Strong Chin,General's Bindings,Greatest Defence,Defiance,Polish That Gear,Feel no Pain,Leather Bound Gauntlets,Fortified Location,Backup Plan,Beastial Skin,Stalking Panther;notable 2 FPA:Molten Symbol;notable 2 PAW:Unfettered;notable 2 KT:Sudden Escalation,Erraticism,Whirling Assault;notable 2 f:Exposed to the Inferno;notable 2 DT:Reaving,Honed Instincts,Viciousness,Primal Instinct;notable 2 AVh:Bloodthirsty,Fortifying Blood;notable 2 Ff:Volcanic Skin,Cremation,Burn Away,Firestarter,Tempered Chalice;notable 2 HKN:Necrotic Touch;notable 2 Ll:Flash Storm,Grounded Chalice,Electric Amplification;notable 2 FCLXP:Cower Before the First Ones;notable 2 EV:Shadow Dancing,Immaterial,Inner Faith,Chakra of Breathing,Subterfuge Mask,Mindful Awareness;notable 2 D:Curved Weapon,Saqawal's Guidance,Spellblade,Proficiency;notable 2 KW:Silent Steps,Gem Studded;notable 2 LT:Lightning Quick,General Electric;notable 2 Xx:Growing Peril,Distant Dreamer;notable 2 FT:Pyromancer;keystone 2 W:Unwavering Stance;notable 2 xT:Spiral into Mania;notable 2 Mh:Siphon;notable 2 MIT:Mental Alacrity;keystone 2 ME:Indomitable Will,Eldritch Battery;notable 2 EB:Shelter from the Rain;notable 2 ASK:Blade Catcher;notable 2 rN:Silent Guardian,Crystalline Flesh,Living Death;notable 2 VT:Spell Haste,Grace of the Ancestors,Blurred Motion,Agile Succession;notable 2 TW:Adrenaline Rush,Swift Interruption;notable 2 VW:Escape Velocity,From the Shadows;notable 2 CcI:Breath of Ice;notable 2 FCLP:Altered Flesh,Avatar of Evolution;notable 2 fclH:Tawhoa's Cultivation;keystone 2 F:Avatar of Fire;notable 2 PD:Strike True;notable 2 fS:Sweeping Flame;notable 2 XxPN:Left Hand of Darkness,Entropic Incarnation;notable 2 WN:Among the Hordes;notable 2 HEN:Fleshcrafting;notable 2 FH:Explosive Impact,Hinekora's Fury,Explosive Empowerment;notable 2 LA:Storm's Rebuke,Shockproof;notable 2 VD:The Wild Cat,Enhanced Reflexes;notable 2 PK:Tainted Strike,Perfectly Placed Knife;notable 2 HNB:Holy Protector;notable 2 XHU:Rupture the Soul;notable 2 XP:Madness in the Bones,Agonising Calamity,Bond of the Mamba;notable 2 LM:Alternating Current,Frazzled,Rattled;notable 2 CL:Ice Storm,Shaper of Storms,Drenched,Emboldened Avatar,Affliction Enforcer,Lightning Storm,Unbound Forces;notable 2 HI:Immortal Infamy;notable 2 KU:Bullseye;notable 2 LG:Viridi's Will;notable 2 FfS:Breath of Fire;notable 2 VB:Knight of Chitus;keystone 2 G:Resonance;notable 2 XPh:Sap of Nightmares;notable 2 ST:Tenfold Attacks;notable 2 KG:The Power Within;notable 2 SK:Vulgar Methods,The Raging Ox,Barbaric Strength;notable 2 MK:Aspiring Genius,Assassinate;notable 2 HU:Whispers of the Flesh,Fated End;keystone 2 AV:Iron Reflexes;notable 2 FfA:The Molten One's Gift,Molten Carapace,Redblade Discipline;notable 2 EASI:Devoted Protector,Bastion of the Forest;notable 2 FG:Solaris' Wrath,Flare;notable 2 HVN:Dead can Dance;notable 2 KN:Grip of Evil;notable 2 HEA:Crimson Power;notable 2 EU:Warding Fetish;notable 2 HEAB:Voll's Protection;notable 2 HMW:Gem Enthusiast;keystone 2 h:Vaal Pact;notable 2 HME:Soulless Form;notable 2 xr:Unspoken Bond;notable 2 CT:Flurry;notable 2 CEAV:One with the River;notable 2 XW:Spaghettification;notable 2 SG:The Frenzied Bear;notable 2 PEA:Conall the Hunted,Sacred Rituals;notable 2 lAV:Saqawal's Hide;notable 2 VDW:Blur;notable 2 XM:Infused Edge;notable 2 xHN:Vile Mending;notable 2 fcl:Thaumaturgical Infusion,Forged in Flame,Coal Stoker;notable 2 HMT:Full Recovery;notable 2 FL:Rhythm of Fire;notable 2 TN:Mentorship,Commanding Rage,Power of the Dead;keystone 2 N:Necromantic Talisman,Lord of the Wilds;notable 2 LKG:Harmonic Generator;notable 2 l:Exposed to the Storm,Overload,Conductive Embrace,Electric Blood;notable 2 rW:Invigorating Archon;notable 2 HN:Gravedigger,Necrotised Flesh;notable 2 fA:Hide of the Bear,Tantalum Alloy;notable 2 lD:Surging Currents;keystone 2 FX:Blackflame Covenant;notable 2 SD:Remorseless,Guts and Glory;notable 2 WU:Marked Agility,Zone of Control;notable 2 Th:Voracious;notable 2 HG:Guts;notable 2 Hh:Goring;keystone 2 U:Whispers of Doom;notable 2 MDIW:Step Like Mist;notable 2 PN:Armed Force;notable 2 cHh:Blood of the Wolf;notable 2 DI:Flow Like Water,Nimble Hands;notable 2 AS:Support Straps;notable 2 clEV:First Principle of the Hollow;keystone 2 PE:Scarred Faith;notable 2 CcAW:Mutewind Agility;notable 2 XxA:Path of the Renegade;notable 2 Eh:Immortal Thirst;notable 2 XHE:Event Horizon;notable 2 CI:Bond of the Owl;notable 2 EVN:The Soul Meridian;notable 2 FS:Immolation;notable 2 VI:The Winter Owl;notable 2 EAVB:Towering Shield;notable 2 CG:Lunaris' Despair;notable 2 EVW:Shimmering;keystone 2 K:Pain Attunement;notable 2 TWN:Relentless Fallen;notable 2 HMN:Licking Wounds;keystone 2 XPH:Chaos Inoculation;notable 2 WB:Swift Blocking;notable 2 HB:Hunker Down;notable 2 MKG:Well of Power;keystone 2 X:Withering Disintegration;notable 2 fxEV:First Teachings of the Keeper;notable 2 XxP:Chayula's Gift;notable 2 PKW:Scent of Blood;notable 2 lE:Scales of the Wyvern;notable 2 LlD:Breath of Lightning;notable 2 cAV:Saqawal's Talon;notable 2 PT:Strike Fast;notable 2 CLP:Chakra of Elements;notable 2 XH:Leeching Toxins;notable 2 CP:Shattering Daze;keystone 2 PEAVKT:Hollow Palm Technique;notable 2 XA:Dedication to Kitava;notable 2 PAV:And Protect me from Harm;notable 2 PHU:Rupture the Flesh;notable 2 ASDB:Untouchable;notable 2 CX:Weaving Cold;notable 2 LX:Weaving Lightning";
 window.NOE_WORN = "1 Amber Amulet:The Anvil,Bloodsoaked Medallion,Blood of Corruption,Xoph's Heart,Xoph's Blood;1 Coral Amulet:Araku Tiki,Ngamahu Tiki,Ikiaho's Promise,The Primordial Chain,Tavukai,Tainted Pact;1 Gold Amulet:The Ascetic,Bisco's Collar,The Untouched Soul,The Ignomon,The Effigon,Perquil's Toe,The Utmost,Winterheart,Replica Winterheart;1 Onyx Amulet:Ashes of the Stars,Astramentis,Aul's Uprising,Carnage Heart,Crystallised Omniscience,Eye of Chayula,Presence of Chayula,Hinekora's Sight,Replica Hinekora's Sight,Impresence,Leadership's Price,Solstice Vigil,Stranglegasp,Yoke of Suffering,The Eternal Struggle;1 Paua Amulet:Atziri's Foible,Replica Atziri's Foible,Defiance of Destiny,Sacrificial Heart,Zerphi's Heart,Sidhebreath;1 Agate Amulet:The Aylardex,Eternal Damnation,Extractor Mentis,Shaper's Seed,Voll's Devotion;1 Turquoise Amulet:Badge of the Brotherhood,Replica Badge of the Brotherhood,Fury Valve,Maligaro's Cruelty,Ungil's Harmony,Victario's Acuity,Warped Timepiece,Haunting Memories;1 Shield Crab Talisman:Blightwell;1 Marble Amulet:Bloodgrip,Bonemeld;1 Citrine Amulet:Daresso's Salute,Eye of Innocence,The Felbog Fang,The Jinxed Juju,Retaliation Charm;1 Lapis Amulet:The Ephemeral Bond,Doedre's Tongue,Khatal's Geyser,Khatal's Weeping,Marylene's Fallacy,Stone of Lazhwar,Tear of Purity,Voice of the Storm,Choir of the Storm;1 Greatwolf Talisman:Eyes of the Greatwolf;1 Blue Pearl Amulet:Gloomfang;1 Jade Amulet:The Halcyon,The Pandemonius,Hyrri's Truth,Replica Hyrri's Truth,Karui Ward,Replica Karui Ward,Karui Charge,Rashkaldor's Patience,Willowgift;1 Rhex Talisman:Natural Hierarchy;1 Black Maw Talisman:Night's Hold;1 Wolf Alpha Talisman:Rigwald's Curse;1 Pearlescent Amulet:Rotmother's Mutiny;1 Ruby Amulet:Star of Wraeclast;1 Unset Amulet:Uul-Netol's Vow;1 Astrolabe Amulet:Venarius' Astrolabe;1 Seaglass Amulet:Whispers of Infinity;1 Butcher Axe:Actum;1 Cleaver:Dreadarc,Dreadsurge;1 Infernal Axe:Dyadus;1 Jade Hatchet:The Screaming Eagle,The Gryphon;1 Vaal Hatchet:Jack¸ the Axe;1 Tomahawk:Moonbender's Wing;1 Decorative Axe:Relentless Fury;1 Royal Axe:Rigwald's Savagery;1 Siege Axe:Soul Taker,Replica Soul Taker;1 Abyssal Axe:Starcaller,Ngamahu's Flame;1 Spectral Axe:The Grey Wind;1 Vaal Axe:Atziri's Disfavour,Hezmana's Bloodlust,Uul-Netol's Kiss,Uul-Netol's Embrace;1 Headsman Axe:The Blood Reaper;1 Despot Axe:Debeon's Dirge,Kingmaker;1 Jasper Chopper:The Harvest,Replica Harvest;1 Karui Chopper:Kaom's Primacy;1 Void Axe:Kitava's Feast;1 Woodsplitter:Limbsplit,The Cauteriser;1 Shadow Axe:Reaper's Pursuit;1 Ezomyte Axe:Sinvicta's Mettle,Replica Wings of Entropy,Wings of Entropy;1 Fleshripper:Spinesnatch;1 Poleaxe:Wideswing;1 Cloth Belt:Arn's Anguish,Bound Fate,The Druggery,The Flow Untethered,The Torrent's Reclamation,Graven's Secret,Nevalius Inheritance,Olesya's Delight,Perandus Blazon,Ceinture of Benevolence,Soul Tether,Replica Soul Tether,Soulthirst,Sunblast,Unholy Accomplice,The Arkhon's Tools;1 Chain Belt:Ascent From Flesh,Bated Breath,Replica Bated Breath,Chains of Emancipation,Coward's Chains,Coward's Legacy,Maligaro's Restraint,Chain of Endurance,Saresh's Darkness,Solerai's Radiance;1 Crystal Belt:Auxium,The Burden of Truth;1 Leather Belt:Bear's Girdle,Cyclopean Coil,Gluttony,Headhunter,Replica Headhunter,Hyperboreus,Immortal Flesh,Leash of Oblation,Pyroshock Clasp,Screams of the Desiccated,Umbilicus Immortalis,Wurm's Molt;1 Heavy Belt:Belt of the Deceiver,Bisco's Leash,Doryani's Invitation,Dyadian Dawn,Kaom's Binding,Mageblood,Meginord's Girdle,Mother's Embrace,Siegebreaker,Replica Siegebreaker,String of Servitude,Survivor's Guilt;1 Stygian Vise:Darkness Enthroned;1 Rustic Sash:Faminebind,Feastbind,Prismweave,Replica Prismweave,The Retch;1 Studded Belt:The Magnate,The Nomad,The Tactician,Ryslatha's Coil,Ynda's Stand;1 Vanguard Belt:Perseverance,The Tides of Time,Binds of Bloody Vengeance;1 Astral Plate:Blunderbore,Death's Oath;1 Plate Vest:Bramblejack,Wall of Brambles;1 Gladiator Plate:The Brass Dome;1 Golden Plate:Craiceann's Carapace,Greed's Embrace;1 Glorious Plate:Kaom's Heart,Replica Kaom's Heart,Perfidy;1 Crusader Plate:Lioneye's Vision,Iron Heart,The Iron Fortress;1 Colosseum Plate:Pragmatism;1 Copper Plate:Solaris Lorica;1 Majestic Plate:Utula's Hunger;1 Buckskin Tunic:Ashrend;1 Sun Leather:Briskwrap;1 Strapped Leather:Wildwrap;1 Cutthroat's Garb:Bronn's Lithe;1 Assassin's Garb:Cospri's Will;1 Wild Leather:Foxshade,Fox's Fortune;1 Zodiac Leather:Hyrri's Ire,Replica Hyrri's Ire,The Snowblind Grace,The Perfect Form,Replica Perfect Form;1 Exquisite Leather:Kintsugi,Yriel's Fostering,Hide of the Vendigo;1 Destiny Leather:Queen of the Forest;1 Sharkskin Tunic:The Rat Cage;1 Cabalist Regalia:The Apostate;1 Vaal Regalia:The Beast Fur Shawl,The Queen's Hunger;1 Scholar's Robe:Cloak of Flame;1 Savant's Robe:Cloak of Tawm'r Isley,Garb of the Ephemeral;1 Destroyer Regalia:The Coming Calamity;1 Spidersilk Robe:The Covenant,Replica Covenant,Soul Mantle;1 Sage's Robe:Dialla's Malefaction,Zahndethus' Cassock;1 Widowsilk Robe:Doedre's Skin,Fenumus' Shroud,Infernal Mantle;1 Necromancer Silks:Fleshcrafter,Vis Mortis;1 Occultist's Vestment:Shavronne's Wrappings;1 Simple Robe:Skin of the Loyal,Tabula Rasa,Thousand Ribbons;1 Silken Vest:Ghostwrithe;1 Full Wyrmscale:Belly of the Beast;1 Triumphant Lamellar:Cherrubim's Maleficence,Farrul's Fur,Replica Farrul's Fur;1 Full Dragonscale:Daresso's Defiance;1 Wyrmscale Doublet:Gruthkul's Pelt;1 Desert Brigandine:Lightning Coil;1 Full Scale Armour:Viper's Scales;1 General's Brigandine:Rigwald's Hunt;1 Crusader Chainmail:Ambu's Charge,Replica Ambu's Charge;1 Saintly Chainmail:Chains of Command,Incandescent Heart;1 Saint's Hauberk:Doryani's Prototype,The Ivory Tower,Sporeguard,Waxen Soul;1 Devout Chainmail:The Fourth Vow;1 Elegant Ringmail:Geofri's Sanctuary,Loreweave,Replica Loreweave;1 Latticed Ringmail:Icetomb,Crystal Vault;1 Conquest Chainmail:Kingsguard;1 Ornate Ringmail:Lightbane Raiment;1 Loricated Ringmail:Rotting Legion;1 Holy Chainmail:Voll's Protector;1 Bone Armour:Bloodbond;1 Varnished Coat:Carcass Jack,The Admiral;1 Lacquered Garb:Cloak of Defiance,Victario's Influence;1 Sentinel Jacket:Dendrobate,Expedition's End;1 Blood Raiment:The Eternity Shroud,Replica Eternity Shroud,Saqawal's Nest;1 Sadist Garb:Inpulsa's Broken Heart,Tinkerskin;1 Carnal Armour:The Restless Ward,Replica Restless Ward,Shroud of the Lightless,Replica Shroud of the Lightless,Stasis Prison;1 Torturer Garb:Servant of Decay;1 Waxed Garb:Seven Teachings;1 Sacrificial Garb:Atziri's Splendour,Shadowstitch;1 Twilight Regalia:Mantle of Dreams;1 Goliath Greaves:Craiceann's Tracks,The Tempest Rising;1 Leviathan Greaves:Doryani's Delusion;1 Titan Greaves:The Infinite Pursuit,The Red Trail,Replica Red Trail,Kaom's Roots;1 Ancient Greaves:Kahuturoa's Certainty,Redblade Tramplers;1 Plated Greaves:Stormcharger;1 Antique Greaves:Torchoak Step;1 Reinforced Greaves:Windscream,Windshriek;1 Vaal Greaves:Dawnstrider;1 Goathide Boots:Abberath's Hooves,Victario's Flight;1 Slink Boots:Atziri's Step,Farrul's Chase;1 Sharkskin Boots:The Blood Dance;1 Deerskin Boots:Deerstalker;1 Eelskin Boots:Orbala's Stand;1 Velour Boots:Doryani's Delusion;1 Nubuck Boots:Goldwyrm;1 Stealth Boots:Garukhan's Flight,Sin Trek;1 Rawhide Boots:Seven-League Step;1 Shagreen Boots:Temptation Step,Three-step Assault,Replica Three-step Assault;1 Silk Slippers:Bones of Ullr,Replica Bones of Ullr;1 Warlock Boots:Doryani's Delusion;1 Arcanist Slippers:Inya's Epiphany,Replica Inya's Epiphany;1 Conjurer Boots:Rainbowstride;1 Scholar Boots:Shavronne's Pace,Shavronne's Gambit;1 Sorcerer Boots:Skyforth,Steppan Eard;1 Wool Shoes:Wanderlust;1 Velvet Slippers:Wondertrap,Greedtrap;1 Satin Slippers:Scornflux;1 Two-Toned Boots:Beacon of Madness;1 Dragonscale Boots:Darkray Vectors,Annihilation's Approach;1 Ironscale Boots:Dusktoe,Duskblight;1 Wyrmscale Boots:Legacy of Fury;1 Hydrascale Boots:Gamblesprint,Saqawal's Talons;1 Bronzescale Boots:Lioneye's Paws,Replica Lioneye's Paws;1 Serpentscale Boots:Mutewind Whispersteps;1 Soldier Boots:Alberon's Warpath,Replica Alberon's Warpath;1 Crusader Boots:Death's Door;1 Legion Boots:Gang's Momentum,March of the Legion;1 Riveted Boots:Ralakesh's Impatience;1 Mesh Boots:Wake of Destruction;1 Trapper Boots:Brinerot Whalers;1 Murder Boots:Bubonic Trail,Voidwalker,Replica Voidwalker;1 Carnal Boots:Corpsewalker,Dance of the Offered,Omeyocan;1 Assassin's Boots:Fenumus' Spinnerets,The Stampede,Replica Stampede;1 Fugitive Boots:Inextricable Fate;1 Strapped Boots:Nomic's Storm;1 Clasped Boots:Sundance,Sunspite;1 Shackled Boots:Veruso's Ambition;1 Runic Sollerets:Olroth's Charge;1 Assassin Bow:Arborix,Chin Sol,Darkscorn;1 Maraketh Bow:The Bane of Hope,The Flame of Hope;1 Steelwood Bow:The Crimson Storm;1 Death Bow:Death's Harp,Death's Opus,Iron Commander,Replica Iron Commander;1 Royal Bow:Doomfletch,Doomfletch's Prism;1 Citadel Bow:The Gluttonous Tide,Xoph's Inception,Xoph's Nurture;1 Ranger Bow:Hopeshredder,Null's Inclination;1 Decimation Bow:Infractem,Replica Infractem;1 Imperial Bow:Lioneye's Glare,Windripper,Replica Windripper,Wing of the Wyvern;1 Harbinger Bow:Nuro's Harp,Slivertongue;1 Short Bow:Quill Rain,Replica Quill Rain;1 Spine Bow:Reach of the Council,Voltaxic Rift;1 Recurve Bow:Roth's Reach;1 Crude Bow:Silverbranch,Silverbough,Widowhail;1 Long Bow:Storm Cloud,The Tempest;1 Gut Ripper:Advancing Fortress,Replica Advancing Fortress,Ornament of the East;1 Vaal Claw:Allure,Replica Allure,Essentia Sanguis;1 Timeworn Claw:Al Dhih;1 Hellion's Paw:Bloodseeker,Law of the Wilds;1 Thresher Claw:Cybil's Paw;1 Imperial Claw:Hand of Thought and Motion,Hand of Wisdom and Action,Izaro's Dilemma,Touch of Anguish;1 Nailed Fist:Last Resort,Replica Last Resort;1 Fright Claw:Mortem Morsu;1 Terror Claw:Rive,The Scourge;1 Throat Stabber:The Wasp Nest;1 Awl:Wildslash;1 Eye Gouger:The Covetous Dark;1 Fiend Dagger:Arakaali's Fang,The Consuming Dark;1 Slaughter Knife:Bino's Kitchen Knife;1 Stiletto:Bloodplay,Replica Bloodplay;1 Ezomyte Dagger:Cold Iron Point,Replica Cold Iron Point;1 Imperial Skean:Divinarius,White Wind;1 Skinning Knife:Goredrill,Sanguine Gambol;1 Ambusher:Goblinedge,The Hidden Blade,Taproot;1 Royal Skean:Heartbreaker,Replica Heartbreaker;1 Platinum Kris:Mark of the Doubting Knight;1 Flaying Knife:Mightflay;1 Boot Knife:Ungil's Gauche,Replica Ungil's Gauche;1 Demon Dagger:Vulconus,Festering Resentment;1 Boot Blade:Widowmaker;1 Sanctified Life Flask:Blood of the Karui;1 Greater Mana Flask:Doedre's Elixir;1 Sanctified Mana Flask:Lavianga's Spirit,Replica Lavianga's Spirit;1 Grand Mana Flask:Zerphi's Last Breath;1 Colossal Mana Flask:Wellwater Phylactery;1 Large Hybrid Flask:Divination Distillate;1 Hallowed Hybrid Flask:The Writhing Jar;1 Amethyst Flask:Atziri's Promise,Progenesis;1 Sulphur Flask:Bottled Faith,The Sorrow of the Divine,Replica Sorrow of the Divine,The Overflowing Chalice;1 Diamond Flask:Coralito's Signature;1 Ruby Flask:Coruscating Elixir,Dying Sun;1 Silver Flask:Cinderswallow Urn,Kiara's Determination;1 Quartz Flask:Forbidden Taste,Soul Catcher,Soul Ripper;1 Granite Flask:Lion's Roar,Rumi's Concoction,Replica Rumi's Concoction;1 Quicksilver Flask:Rotgut;1 Stibnite Flask:Sin's Rebirth,Witchfire Brew,Replica Witchfire Brew;1 Sapphire Flask:Stormblood,Taste of Hate;1 Topaz Flask:Stormblood,Vessel of Vinktar;1 Bismuth Flask:The Wise Oak,Oriath's End;1 Gold Flask:Wine of the Prophet;1 Iron Flask:Elixir of the Unbroken Circle,Olroth's Resolve,Starlight Chalice,Vorana's Preparation;1 Basalt Flask:Dreadmaidens' Sacrament;1 Antique Gauntlets:Admiral's Arrogance,The Caged Mammoth;1 Vaal Gauntlets:Atziri's Acuity,Replica Atziri's Acuity,Doryani's Fist;1 Spiked Gloves:Ceaseless Feast;1 Goliath Gauntlets:The Celestial Brace,Empire's Grasp;1 Titan Gauntlets:Craiceann's Pincers,Kaom's Spirit,Veruso's Battering Rams;1 Ancient Gauntlets:Hateforge,Winds of Change;1 Bronze Gauntlets:Giantsbane;1 Iron Gauntlets:Lochtonial Caress;1 Steel Gauntlets:Meginord's Vise;1 Embroidered Gloves:Vixen's Entrapment;1 Eelskin Gloves:Great Old One's Tentacles;1 Goathide Gloves:Hrimsorrow,Hrimburn;1 Deerskin Gloves:Maligaro's Virtuosity;1 Slink Gloves:Mercenary's Lot;1 Nubuck Gloves:Oskarm;1 Shagreen Gloves:Painseeker;1 Carnal Mitts:Hand of the Lords,Algor Mortis,The Embalmer,Fenumus' Weave,Soul Ascension;1 Satin Gloves:Allelopathy,Replica Allelopathy,Demon Stitcher;1 Silk Gloves:Asenath's Gentle Touch;1 Fingerless Silk Gloves:Black Zenith;1 Velvet Gloves:Doedre's Tenure,Doedre's Malevolence;1 Arcanist Gloves:Grip of the Council,Replica Grip of the Council;1 Samite Gloves:Kalisa's Grace,Replica Kalisa's Grace;1 Wool Gloves:Sadima's Touch;1 Conjurer Gloves:Voidbringer;1 Steelscale Gauntlets:Aurseize,Tombfist;1 Hydrascale Gauntlets:Breathstealer,Farrul's Pounce,Gravebind;1 Ironscale Gauntlets:Flesh and Spirit;1 Serpentscale Gauntlets:Haemophilia;1 Bronzescale Gauntlets:Slitherpinch,Vaal Caress;1 Dragonscale Gauntlets:Surgebinders,Worldcarver;1 Wyrmscale Gauntlets:Wyrmsign,Tanu Ahi;1 Riveted Gloves:Command of the Pit;1 Mesh Gloves:The Hand of Phrecia,Triad Grip;1 Zealot Gloves:Hand of the Fervent,Volkuur's Guidance,Replica Volkuur's Guidance;1 Crusader Gloves:Hands of the High Templar,Repentance,Shaper's Touch;1 Legion Gloves:Null and Void,Offering to the Serpent;1 Soldier Gloves:Saqawal's Winds,Southbound;1 Chain Gloves:Shackles of the Wretched;1 Martyr Gloves:Hand of Heresy;1 Ambush Mitts:Abhorrent Interrogation,Stormseeker,Architect's Hand,Slavedriver's Hand;1 Clasped Mitts:Aukuna's Will,Shadows and Dust;1 Assassin's Mitts:Blasphemer's Grasp,Snakebite,Storm's Gift,Entropic Devastation;1 Strapped Mitts:Facebreaker;1 Murder Mitts:Machina Mitts,Malachai's Mark,Thunderfist;1 Wrapped Mitts:Ondar's Clasp;1 Runic Gauntlets:Medved's Challenge;1 Runic Gages:Nightgrip;1 Ezomyte Burgonet:Abyssus,Replica Abyssus,Howlcrack,Cowl of the Thermophile;1 Close Helmet:The Baron;1 Iron Hat:Ezomyte Peak,Ezomyte Hold;1 Royal Burgonet:The Formless Flame,The Formless Inferno;1 Samnite Helmet:Hrimnor's Resolve;1 Siege Helmet:Kaom's Command;1 Eternal Burgonet:Usurper's Penance;1 Barbute Helmet:Thrillsteel;1 Reaver Helmet:Blood Price;1 Paladin Crown:Refuge in Isolation;1 Faithful Helmet:The Hallowed Monarch,Subsume the Source;1 Sinner Tricorne:Alpha's Howl,Replica Alpha's Howl,Assailum;1 Tricorne:Fairgraves' Tricorne;1 Leather Cap:Goldrim;1 Leather Hood:Heatshiver,Replica Heatshiver,Frostferno;1 Lion Pelt:Obscurantis;1 Wolf Pelt:Elevore;1 Ursine Pelt:Rat's Nest;1 Silken Hood:Saqawal's Flock,Starkonja's Head,Cowl of the Cryophile;1 Iron Circlet:Asenath's Mark,Asenath's Chant,Wreath of Phrecia;1 Solaris Circlet:Cowl of the Ceraunophile,Wilma's Requital,Flamesight,Galesight,Thundersight;1 Necromancer Circlet:Chitus' Apex,The Devouring Diadem,Fenumus' Toxins,Sandstorm Visage;1 Hubris Circlet:Crown of Eyes,Eber's Unification,Indigon,Ylfeban's Trickery;1 Vine Circlet:Crown of Thorns,Martyr's Crown;1 Lunaris Circlet:Doedre's Scorn;1 Mind Cage:Hale Negator,Rime Gaze,Scold's Bridle;1 Tribal Circlet:Mark of the Red Covenant;1 Steel Circlet:Maw of Conquest,Sudden Dawn;1 Bone Circlet:Plume of Pursuit,Wraithlord;1 Lich's Circlet:The Dark Monarch;1 Lacquered Helmet:Black Sun Crest,The Fledgling;1 Nightmare Bascinet:The Bringer of Rain,Devoto's Devotion;1 Fluted Bascinet:Crest of Desire;1 Gilded Sallet:Deidbell,Deidbellow;1 Pig-Faced Bascinet:The Devourer of Minds;1 Visored Sallet:The Peregrine,The Trickster's Smile;1 Secutor Helm:Skullhead;1 Fencer Helm:El'Abin's Visage;1 Praetor Crown:Ahn's Contempt,Malachai's Vision,Memory Vault,Voll's Vision,Viridi's Veil;1 Bone Helmet:Ancient Skull,Maw of Mischief;1 Prophet Crown:The Brine Crown,The Broken Crown,Crown of the Inward Eye,Speaker's Wreath;1 Magistrate Crown:Craiceann's Chitin,Crown of the Tyrant,Mask of the Spirit Drinker,Mask of the Stitched Demon,Mask of the Tribunal;1 Great Crown:Geofri's Crest,Geofri's Legacy,Lightpoacher;1 Soldier Helmet:Honourhome;1 Zealot Helmet:Kitava's Thirst,Ravenous Passion;1 Aventail Helmet:Mindspiral;1 Great Helmet:Veil of the Night,Replica Veil of the Night;1 Regicide Mask:Akoya's Gaze,Crown of the Pale King;1 Plague Mask:Curtain Call;1 Callous Mask:Eye of Malice,The Tempest's Binding,The Tempest's Liberation,Veil of Flesh;1 Harlequin Mask:Farrul's Bite,Mind of the Council,The Unblinking Eye;1 Vaal Mask:Fractal Thoughts,Glimpse of Chaos,The Vertex;1 Raven Mask:The Gull;1 Deicide Mask:Heretic's Veil;1 Festival Mask:Leer Cast,Replica Leer Cast;1 Iron Mask:Malachai's Simula,Malachai's Awakening;1 Golden Mask:The Three Dragons,Willclash;1 Runic Helm:Faithguard;1 Runic Crown:Cadigan's Crown;1 Cobalt Jewel:Anatomical Knowledge,Apex Mode,The Blue Dream,The Blue Nightmare,Clear Mind,Eldritch Knowledge,Endless Misery,From Dust,Grand Spectrum,Malicious Intent,Melding of the Flesh,Witchbane,Rational Doctrine,Nadir Mode,Primordial Harmony,Replica Reckless Defence,Tempered Mind,Transcendent Mind,Unstable Payload,Replica Unstable Payload,Combat Focus,Dead Reckoning,First Snow,Frozen Trail,Hazardous Research,Inevitability,The Long Winter,Rolling Flames,Spirited Response,Spreading Rot,Unending Hunger,Violent Dead,Winter's Bounty,Brute Force Solution,Brittle Barrier,Corrupted Energy,Energy From Within,Fertile Mind,Fevered Mind,Fortress Covenant,Healthy Mind,Mutated Growth,Powerlessness,Replica Powerlessness,Reckless Defence,Soul's Wick,To Dust,Vaal Sentencing,Assassin's Haste,Conqueror's Potency,Survival Secrets,Emperor's Wit;1 Prismatic Jewel:The Anima Stone,The Light of Meaning,The Perandus Pact,Emperor's Mastery;1 Viridian Jewel:Apparitions,Cheap Construction,Replica Cheap Construction,Cold Steel,Grand Spectrum,The Green Dream,The Green Nightmare,Hair Trigger,Hotheaded,Replica Hotheaded,Intuitive Leap,Lioneye's Fall,Lord of Steel,Stormshroud,Primordial Eminence,Pugilist,Pure Talent,Replica Pure Talent,Static Electricity,Tempered Spirit,Transcendent Spirit,Unnatural Instinct,Combat Focus,Collateral Damage,Fight for Survival,Growing Agony,Might and Influence,Omen on the Winds,Pitch Darkness,Ring of Blades,Spirit Guards,Steel Spirit,Sudden Ignition,Volley Fire,Ancestral Vision,Careful Planning,Chill of Corruption,Fluid Motion,Hidden Potential,Hungry Abyss,Pacifism,Replica Pacifism,Quickening Covenant,Sacrificial Harvest,Seething Fury,Self-Flagellation,The Golden Rule,Weight of Sin,Conqueror's Longevity,Poacher's Aim,Survival Instincts,Emperor's Cunning;1 Crimson Jewel:Brawn,Bloodnotch,Coated Shrapnel,Dissolution of the Flesh,Divine Inferno,Fireborn,Fragile Bloom,Replica Fragile Bloom,Grand Spectrum,Inspired Learning,Izaro's Turmoil,Mantra of Flames,Martial Artistry,Might in All Forms,Might of the Meek,Immutable Force,Firesong,Primordial Might,Replica Primordial Might,The Red Dream,The Red Nightmare,Spire of Stone,Tempered Flesh,Transcendent Flesh,Thread of Hope,Split Personality,Warrior's Tale,Combat Focus,Overwhelming Odds,Rapid Expansion,Shattered Chains,The Vigil,Weight of the Empire,Wildfire,Winter Burial,Ancient Waystones,Atziri's Reign,Blood Sacrifice,Replica Blood Sacrifice,Combustibles,Efficient Training,Energised Armour,Fragility,Replica Fragility,Inertia,Rain of Splinters,Conqueror's Efficiency,Replica Conqueror's Efficiency,Survival Skills,Warlord's Reach,The Adorned,Emperor's Might;1 Small Cluster Jewel:Calamitous Visions,The Front Line,The Interrogation,Kitava's Teachings,Natural Affinity,One With Nothing,The Siege;1 Large Cluster Jewel:Voices;1 Ghastly Eye Jewel:Amanamu's Gaze,Destructive Aspiration;1 Hypnotic Eye Jewel:Kurgal's Gaze,Baleful Dominion;1 Murderous Eye Jewel:Tecrod's Gaze,Festering Vengeance;1 Searching Eye Jewel:Ulaman's Gaze,Extinguishing Grasp;1 Timeless Jewel:Brutal Restraint,Elegant Hubris,Glorious Vanity,Heroic Tragedy,Lethal Pride,Militant Faith;1 Assembled Eye Jewel:Reclaimed Malevolence;1 Mycelium Core:Putrid Seed;1 War Hammer:Brightbeak,Lavianga's Wisdom;1 Auric Mace:Callinellus Malleus;1 Gavel:Cameria's Maul,Cameria's Avarice;1 Rock Breaker:Clayshaper;1 Coronal Maul:The Desecrated Chalice,The Sacred Chalice;1 Dream Mace:Flesh-Eater,The Monastery Bell;1 Ornate Mace:Frostbreath,Replica Frostbreath;1 Spiked Club:Gorebreaker;1 Void Sceptre:Nebulis,Replica Nebulis,Augyre,Mon'tregul's Grasp;1 Nightmare Mace:Nebuloch;1 Bronze Sceptre:Axiom Perpetuum;1 Opal Sceptre:Balefire;1 Shadow Sceptre:Bitterdream,Replica Bitterdream,The Dark Seer;1 Royal Sceptre:The Black Cane;1 Carnal Sceptre:Breath of the Council;1 Ritual Sceptre:Brutus' Lead Sprinkler;1 Blood Sceptre:Cerberus Limb;1 Karui Sceptre:Death's Hand,Replica Maata's Teaching,Maata's Teaching;1 Vaal Sceptre:Doon Cuebiyari,Doryani's Catalyst,Yaomac's Accord;1 Grinning Fetish:Earendel's Embrace,Replica Earendel's Embrace;1 Crystal Sceptre:Nycta's Lantern,The Supreme Truth;1 Tyrant's Sekhem:The Sands of Time,Sign of the Sin Eater;1 Platinum Sceptre:Singularity,Cadigan's Authority;1 Iron Sceptre:Spine of the First Claimant;1 Meatgrinder:Brain Rattler;1 Great Mallet:Chober Chaber,Chaber Cairn,Trypanon,Replica Trypanon;1 Brass Maul:Geofri's Baptism,Geofri's Devotion;1 Sledgehammer:Hrimnor's Hymn,Hrimnor's Dirge;1 Steelhead:Jorrhast's Blacksteel;1 Terror Maul:Kongor's Undying Rage,Replica Kongor's Undying Rage;1 Karui Maul:Marohi Erqi;1 Jagged Maul:Quecholli,Panquetzaliztli;1 Phantom Mace:Serle's Masterwork;1 Piledriver:Tawhoa's Felling;1 Imperial Maul:Tidebreaker;1 Dread Maul:Voidhome;1 Sharktooth Arrow Quiver:Ahuana's Bite,Hyrri's Bite,Hyrri's Demise;1 Feathered Arrow Quiver:Asphyxia's Wrath,Saemus' Gift;1 Blazing Arrow Quiver:Blackgleam,The Signal Fire;1 Serrated Arrow Quiver:Craghead,Cragfall;1 Penetrating Arrow Quiver:Drillneck;1 Blunt Arrow Quiver:The Fracturing Spinner,The Shattered Divinity,Rearguard;1 Ornate Quiver:Maloney's Mechanism,Replica Maloney's Mechanism,Voidfletcher;1 Vile Arrow Quiver:Maloney's Nightfall,Spinehail;1 Two-Point Arrow Quiver:Rigwald's Quills,Skirmish;1 Heavy Arrow Quiver:Scorpion's Call;1 Broadhead Arrow Quiver:Steelworm;1 Spike-Point Arrow Quiver:Soul Strike,Replica Soul Strike;1 Primal Arrow Quiver:The Poised Prism;1 Ruby Ring:Ahkeli's Meadow,Ahkeli's Mountain,Ahkeli's Valley,Circle of Anguish,Emberwake,Replica Emberwake,Mokou's Embrace,Ngamahu's Sign,Warrior's Legacy;1 Gold Ring:Andvarius,The Bandit Lord's Band,Ixchel's Temptation,The Highwayman,Ventor's Gamble;1 Topaz Ring:Astral Projector,Circle of Regret,Kikazaru,Nimis,Putembo's Meadow,Putembo's Mountain,Putembo's Valley,Storm Secret,Valako's Sign;1 Two-Stone Ring:Berek's Grip,Berek's Pass,Berek's Respite,Call of the Brotherhood,Rigwald's Crest;1 Amethyst Ring:Blackflame,Circle of Nostalgia,Death Rush,Ming's Heart,Original Sin,Coiling Whisper;1 Iron Ring:Blackheart,Voidheart,Circle of Guilt,Icefang Orbit,Le Heup of All,Venopuncture,The Warden's Brand,Prospero's Protection;1 Coral Ring:Bloodboil,Winterweave,Honoured Alliance,Kaom's Sign,Kaom's Way,Sibyl's Lament;1 Unset Ring:Brinerot Mark,Essence Worm,The Hungry Loop,Malachai's Artifice,Replica Malachai's Artifice,Mark of Submission,Mutewind Seal,The Pariah,Profane Proxy,Redblade Band,Rotblood Promise,Triumvirate Authority,Vivinsect,Voideye,Replica Voideye,Squirming Terror;1 Prismatic Ring:Circle of Ambition,Lori's Lantern,The Taming,Thief's Torment,Zana's Ingenuity;1 Sapphire Ring:Circle of Fear,Dream Fragments,Pyre,Snakepit,Tasalio's Sign,Replica Tasalio's Sign,Uzaza's Meadow,Uzaza's Mountain,Uzaza's Valley,Call of the Void;1 Paua Ring:Doedre's Damning,Replica Doedre's Damning,Fated End,Perandus Signet,Praxis,Soulbound;1 Diamond Ring:Gifts from Above,Grattus Signet,Romira's Banquet;1 Nameless Ring:The Hateful Accuser,The Queller of Minds,The Selfish Shepherd;1 Moonstone Ring:Heartbound Loop,Anathema,Shavronne's Revelation,Tawhanuku's Timing,Timeclasp,Timetwist,Valyrium;1 Steel Ring:Mark of the Elder,Betrayal's Sting,Woespike;1 Opal Ring:Mark of the Shaper,Polaric Devastation,Stormfire,The Unseen Hue;1 Ring:Kalandra's Touch;1 Vermillion Ring:Enmity's Embrace;1 Formless Ring:Lost Unity;1 Fugitive Ring:The Sundered Will;1 Synaptic Ring:The Will of Esh;1 Cryonic Ring:The Will of Tul;1 Organic Ring:The Will of Uul-Netol;1 Enthalpic Ring:The Will of Xoph;1 Bone Ring:Unwilling Embrace;1 Colossal Tower Shield:Ahn's Heritage,Dawnbreaker;1 Ezomyte Tower Shield:The Anticipation,The Surrender,Cowards' Wail;1 Ebony Tower Shield:Chernobog's Pillar,Tukohama's Fortress,Replica Tukohama's Fortress;1 Pinnacle Tower Shield:Lioneye's Remorse,Magna Eclipsis;1 Rawhide Tower Shield:Lycosidae;1 Painted Tower Shield:Redblade Banner;1 Girded Tower Shield:Svalinn;1 Reinforced Tower Shield:Titucius' Span;1 Cedar Tower Shield:Trolltimber Spire;1 Golden Buckler:Atziri's Mirror,Atziri's Reflection;1 War Buckler:Chalice of Horrors,Thirst for Horrors;1 Pine Buckler:Crest of Perandus;1 Corrugated Buckler:Great Old One's Ward;1 Painted Buckler:Kaltenhalt,Kaltensoul;1 Ironwood Buckler:Kiloava's Bluster;1 Lacquered Buckler:Mistwall,Replica Mistwall,Azadi Crest;1 Enameled Buckler:Mutewind Pennant;1 Vaal Buckler:Thousand Teeth Temu;1 Vaal Spirit Shield:Apep's Slumber,Apep's Supremacy,Esh's Mirror,Esh's Visage;1 Titanium Spirit Shield:Bitterbind Point,Rathpith Globe;1 Tarnished Spirit Shield:Brinerot Flag,Matua Tupuna,Whakatutuki o Matua;1 Ancient Spirit Shield:The Draugur's Lantern,Kongming's Stratagem;1 Chiming Spirit Shield:The Eternal Apple,The Scales of Justice;1 Jingling Spirit Shield:Light of Lunaris;1 Harmonic Spirit Shield:Malachai's Loop;1 Lacewood Spirit Shield:Manastorm;1 Brass Spirit Shield:Sentari's Answer;1 Maple Round Shield:The Flawed Refuge;1 Baroque Round Shield:Daresso's Courage;1 Studded Round Shield:The Deep One's Hide;1 Teak Round Shield:The Ghastly Theatre;1 Elegant Round Shield:The Oppressor,The Squire;1 Spiny Round Shield:Seablister,Bitter Instinct;1 Crimson Round Shield:Shattershard;1 Cardinal Round Shield:Vix Lunaris;1 Rotted Round Shield:Wheel of the Stormsail;1 Champion Kite Shield:Aegis Aurora;1 Archon Kite Shield:Broken Faith,Invictus Solaris,Prism Guardian,The Unshattered Will,The Immortal Will,Unyielding Flame;1 Steel Kite Shield:Emperor's Vigilance,Mahuxotl's Machination;1 Mosaic Kite Shield:Rise of the Phoenix;1 Branded Kite Shield:Saffell's Frame;1 Plank Kite Shield:Springleaf,The Oak;1 Laminated Kite Shield:Victario's Charity,Replica Victario's Charity;1 Mirrored Spiked Shield:Font of Thunder,Leper's Alms;1 Burnished Spiked Shield:Glitterdisc;1 Supreme Spiked Shield:Jaws of Agony;1 Compound Spiked Shield:Maligaro's Lens;1 Ezomyte Spiked Shield:Perepiteia;1 Sovereign Spiked Shield:Qotra's Regulator;1 Polished Spiked Shield:Zeel's Amplifier;1 Walnut Spirit Shield:Ordered Fate;1 Imperial Staff:Agnerod East,Agnerod North,Agnerod South,Agnerod West,The Enmity Divine,The Yielding Mortality,Jiquani's Potential;1 Quarterstaff:The Annihilating Light;1 Judgement Staff:Atziri's Rule,The Grey Spire,Hegemony's Era,Legacy of the Rose,Pledge of Hands,Bane of the Apostate;1 Foul Staff:The Winds of Fate,The Broken Elegy;1 Gnarled Branch:The Blood Thorn,Replica Blood Thorn,Fencoil,Replica Fencoil,Mirebough;1 Ezomyte Staff:Cane of Unravelling,The Fulcrum,Soulwrest;1 Primordial Staff:The Crustacean's Call,Femurs of the Saints,The Burden of Shadows;1 Maelstrom Staff:Disintegrator;1 Iron Staff:Dying Breath,Pillar of the Caged God,Realmshaper,Realm Ender;1 Highborn Staff:Martyr of Innocence,Witchhunter's Judgment,The Geomantic Gyre;1 Lathi:The Searing Touch;1 Serpentine Staff:Sire of Shards,Cane of Kulemak;1 Royal Staff:The Stormheart,The Stormwall;1 Military Staff:Tremor Rod;1 Vile Staff:The Whispering Ice;1 Coiled Staff:Xirgil's Crank;1 Midnight Blade:Ahn's Might,Razor of the Seventh Sun,Rigwald's Command;1 Eternal Sword:Beltimber Blade,Dreamfeather,Replica Dreamfeather,The Goddess Unleashed,Grelwood Shank;1 Ghostflame Blade:Dread Captain's Cutlass;1 Dusk Blade:Ephemeral Edge;1 Exquisite Blade:Fleshrender,Skysunder,The Sword of Ages;1 Elegant Sword:The Goddess Scorned,Lakishu's Blade;1 Legion Sword:Hyaon's Fury,The Rippling Thoughts,The Surging Thoughts,The Saviour;1 Corsair Sword:Ichimonji;1 Elder Sword:Innsbury Edge,Replica Innsbury Edge;1 Gladius:The Iron Mass,Scaeva,The Redblade;1 Ezomyte Blade:The Living Blade,Kondo's Pride;1 Charan's Sword:Oni-Goroshi;1 Sabre:The Princess;1 Twilight Blade:Prismatic Eclipse;1 Vaal Blade:Rebuke of the Vaal,Varunastra;1 Rusted Sword:Redbeak,Dreadbeak;1 Cutlass:Severed in Sleep,United in Dream;1 Gemstone Sword:Story of the Vaal,Fate of the Vaal;1 War Sword:The Tempestuous Steel,Replica Tempestuous Steel;1 Basket Rapier:Aurumvorax;1 Elegant Foil:Chitus' Needle;1 Jewelled Foil:Cospri's Malice;1 Estoc:Daresso's Passion;1 Antique Rapier:Ewar's Mirage;1 Jagged Foil:Fidelitas' Spike;1 Graceful Sword:Nametaker;1 Whalebone Rapier:The Goddess Bound;1 Reaver Sword:The Dancing Dervish,The Dancing Duo,Hiltless;1 Lion Sword:Doomsower,The Golden Charlatan;1 Infernal Sword:Echoforge,Oro's Sacrifice,Replica Oro's Sacrifice,Starforge,Voidforge;1 Etched Greatsword:Edge of Madness;1 Ornate Sword:Queen's Decree,Queen's Escape;1 Engraved Greatsword:Rakiata's Dance;1 Highland Blade:Rigwald's Charge;1 Bastard Sword:Shiversting;1 Tiger Sword:Terminus Est;1 Vaal Rapier:Paradoxica,Replica Paradoxica;1 Goat's Horn:Abberath's Horn,Ashcaller;1 Omen Wand:Apep's Rage,Obliteration;1 Faun's Horn:Eclipse Solaris;1 Crystal Wand:Corona Solaris;1 Prophecy Wand:Grace of the Goddess,Void Battery;1 Driftwood Wand:Lifesprig;1 Calling Wand:Midnight Bargain,Replica Midnight Bargain;1 Kinetic Wand:Moonsorrow,Piscator's Vigil;1 Pagan Wand:Mystic Refractor;1 Somatic Wand:The Poet's Pen;1 Spiraled Wand:Reverberation Rod,Amplification Rod,Storm Prison;1 Sage Wand:Relic of the Pact,Shade of Solaris,Unlight Extant;1 Tornado Wand:Shimmeron;1 Opal Wand:Tulborn,Tulfall,Replica Tulfall;1 Blasting Wand:Twyzel,Replica Twyzel;1 Imbued Wand:Corpse Rose;2 Gold Amulet:Bonemeld,Eye of Chayula,Serpent's Egg;2 Bloodstone Amulet:Dreadroar,The Anvil,Yoke of Suffering;2 Stellar Amulet:Fellflight,Hinekora's Will,Astramentis,Fixation of Yix,Hinekora's Sight,Strugglescream;2 Lunar Amulet:Nighthowl,Rondel of Fragility;2 Scarlet Pendant:Reins of the Lord;2 Solar Amulet:Beacon of Azis,Fireflower,Immaculate Adherence;2 Amber Amulet:Carnage Heart,Revered Resin,Xoph's Blood;2 Jade Amulet:Choir of the Storm,Defiance of Destiny,Surefooted Sigil;2 Azure Amulet:The Everlasting Gaze,Ungil's Harmony;2 Veridical Chain:Eventide Petals;2 Crimson Amulet:Idol of Uldurn,Igniferis;2 Lapis Amulet:Ligurium Talisman,The Pandemonius,Stone of Lazhwar,Vile Communion;2 Loaded Belt:Belmund's Bandolier;2 Double Belt:Bijouborne;2 Wide Belt:Birthright Buckle,Byrnabas,The Gnashing Sash;2 Utility Belt:Cat O' Nine Tails,Ingenuity,Mageblood;2 Mail Belt:Coward's Legacy;2 Fine Belt:Darkness Enthroned,Shavronne's Satchel;2 Ornate Belt:Siegebreaker,Ryslatha's Coil;2 Plate Belt:Solerai's Radiance,Goregirdle,Molten Tenet;2 Heavy Belt:Headhunter,Waistgate,Zerphi's Genesis;2 Linen Belt:Keelhaul,Midnight Braid,Umbilicus Immortalis;2 Rawhide Belt:Meginord's Girdle,Midnight Braid,Umbilicus Immortalis;2 Long Belt:Soul Tether;2 Sacrificial Regalia:Atziri's Splendour;2 Fur Plate:Blackbraid;2 Rusted Cuirass:Bramblejack;2 Champion Cuirass:The Brass Dome;2 Iron Cuirass:Edyrn's Tusks;2 Revered Vestments:Geofri's Sanctuary,The Unleashed;2 Vaal Cuirass:Greed's Embrace;2 Chieftain Cuirass:The Leviathan;2 Raider Plate:The Road Warrior;2 Conqueror Plate:Kaom's Heart;2 Full Plate:The Biting Gale;2 Maraketh Cuirass:Titanrot Cataphract;2 Steel Plate:Wandering Reliquary;2 Pathfinder Coat:Ashrend;2 Exquisite Vest:The Auspex;2 Rhoahide Coat:Briskwrap;2 Leather Vest:Bristleboar,The Wanderer;2 Studded Vest:Dustbloom;2 Quilted Vest:Foxshade;2 Adorned Coat:Hyrri's Ire;2 Serpentscale Coat:Quatl's Molt;2 Smuggler Coat:Queen of the Forest;2 Scout's Vest:The Rat Cage;2 Shrouded Vest:Sands of Silk;2 Strider Vest:Yriel's Fostering;2 Feathered Robe:Bitterbloom;2 Hexer's Robe:The Black Doubt;2 Havoc Raiment:Cloak of Defiance;2 Silk Robe:Cloak of Flame,Temporalis;2 Altar Robe:The Covenant;2 Tattered Robe:Ghostwrithe;2 Elementalist Robe:Gloamgown;2 Bone Raiment:Necromantle;2 Keth Raiment:Prayers for Rain;2 Arcane Raiment:Silks of Veneration;2 Votive Raiment:Tetzlapokal's Desire;2 Scholar's Raiment:Vis Mortis;2 Gladiator Armour:Daresso's Defiance;2 Rogue Armour:The Barrow Dweller;2 Explorer Armour:Belly of the Beast,Pragmatism;2 Chain Mail:Coat of Red;2 Heroic Armour:The Coming Calamity;2 Scale Mail:Doryani's Prototype;2 Lamellar Mail:The Fallen Formation;2 Vagabond Armour:Irongrasp;2 Knight Armour:Irongrasp,Perfidy,The Sunken Vessel,Widow's Reign;2 Ancestral Mail:Lightning Coil;2 Cloaked Mail:Pariah's Embrace;2 Maji Platemail:Pragmatism;2 Gilded Vestments:Couture of Crimson;2 Ancient Mail:Decree of Loyalty;2 Pilgrim Vestments:Enfolding Dawn;2 Shaman Mantle:Reverie;2 Mail Vestments:Icetomb;2 Cleric Vestments:The Mutable Star;2 Corvus Mantle:Sacrosanctum;2 Sacrificial Mantle:Soul Mantle;2 Plated Vestments:Voll's Protector;2 Tideseer Mantle:Waveshaper;2 Hermit Garb:Apron of Emiran;2 Assassin Garb:Cospri's Will;2 Ascetic Garb:Sorrowshroud;2 Wayfarer Jacket:Vow of Naoma;2 Primal Markings:Forgotten Warden;2 Waxed Jacket:Gloomform;2 Anchorite Garb:Redflare Conduit;2 Marabout Garb:Sierran Inheritance;2 Scalper's Jacket:Zerphi's Serape;2 Reckoner Jacket:Zerphi's Serape;2 Grand Regalia:Morior Invictus;2 Garment:Skin of the Loyal,Tabula Rasa;2 Cinched Boots:Atziri's Step;2 Stone Greaves:Birth of Fury;2 Iron Greaves:Corpsewade;2 Monument Greaves:Kaom's Roots;2 Bronze Greaves:The Infinite Pursuit;2 Rough Greaves:Legionstride;2 Reefsteel Greaves:Torchoak Step;2 Trimmed Greaves:Trampletoe;2 Laced Boots:Briarpatch;2 Lizardscale Boots:Bushwhack;2 Embossed Boots:Gamblesprint;2 Featherweight Boots:Seven-League Step;2 Studded Boots:Thunderstep;2 Lattice Sandals:Bones of Ullr;2 Straw Sandals:Luminous Pace;2 Wrapped Sandals:Wanderlust;2 Feathered Sandals:Windscream;2 Silk Slippers:Wondertrap;2 Braced Sabatons:Darkray Vectors;2 Bold Sabatons:Duskblight;2 Mail Sabatons:The Knight-errant;2 Stacked Sabatons:Obern's Bastion;2 Covered Sabatons:Shankgonne;2 Ancient Leggings:Decree of Flight;2 Secured Leggings:Wake of Destruction;2 Velour Shoes:Beetlebite;2 Threaded Shoes:Beetlebite,Ghostmarch;2 Frayed Shoes:Nightwalker;2 Hunting Shoes:Powertread;2 Grand Cuisses:Ab Aeterno;2 Dualstring Bow:Death's Harp;2 Composite Bow:Doomfletch;2 Artillery Bow:Fairgraves' Curse;2 Warden Bow:Ironbound;2 Heartwood Shortbow:Periphery;2 Heavy Bow:Lioneye's Glare;2 Shortbow:Quill Rain;2 Zealot Bow:Slivertongue;2 Recurve Bow:Splinterheart;2 Tribal Bow:The Flame of Hope;2 Fanatic Bow:Voltaxic Rift;2 Crude Bow:Widowhail;2 Greatbow:Windripper;2 Piercing Crossbow:Ancestral Arbalest;2 Dyad Crossbow:Double Vision;2 Desolate Crossbow:The Last Lament;2 Makeshift Crossbow:Mist Whisper;2 Conscripted Instrument:Penance;2 Tense Crossbow:Rampart Raptor;2 Trarthan Cannon:Redemption;2 Winged Dagger:Belmund's Bane;2 Crone Knife:Seske's Spoon;2 Bloodletting Dagger:Viper's Pledge;2 Glass Shank:Winter's Bite;2 Gargantuan Life Flask:Blood of the Warrior;2 Ultimate Life Flask:Olroth's Resolve,Opportunity;2 Anemic Flask:Cradle of Blood;2 Gargantuan Mana Flask:Lavianga's Spirits;2 Ultimate Mana Flask:Melting Maelstrom;2 Transcendent Mana Flask:Uhtred's Chalice;2 Antidote Charm:Arakaali's Gift;2 Dousing Charm:Beira's Anguish;2 Grounding Charm:The Black Cat;2 Sapphire Charm:Breath of the Mountains;2 Silver Charm:The Fall of the Axe;2 Stone Charm:For Utopia;2 Amethyst Charm:Forsaken Bangle;2 Thawing Charm:Nascent Hope;2 Ruby Charm:Ngamahu's Chosen;2 Golden Charm:Rite of Passage;2 Staunching Charm:Sanguis Heroum;2 Topaz Charm:Valako's Roar;2 Voodoo Focus:Apep's Supremacy;2 Engraved Focus:Carrion Call;2 Twig Focus:Deathrattle;2 Antler Focus:Effigy of Cruelty;2 Crystal Focus:The Eternal Spark;2 Sacred Focus:Rathpith Globe;2 Tonal Focus:Serpent's Lesson;2 Woven Focus:Threaded Light;2 Moulded Mitts:Atziri's Acuity,Hateforge;2 Titan Mitts:Caged Mammoth,Empire's Grasp;2 Bolstered Mitts:Dreadfist;2 Stocky Mitts:Facebreaker;2 Tempered Mitts:Lochtonial Caress;2 Destroyer Mitts:The Celestial Brace;2 Riveted Mitts:Treefingers;2 Firm Bracers:Grip of Winter;2 Engraved Bracers:Horror's Flight;2 Sectioned Bracers:Idle Hands;2 Fine Bracers:Maligaro's Virtuosity;2 Suede Bracers:Northpaw;2 Spined Bracers:Snakebite;2 Sombre Gloves:Candlemaker;2 Intricate Gloves:Demon Stitcher;2 Stitched Gloves:Doedre's Tenure;2 Furtive Wraps:Essentia Sanguis;2 Jewelled Gloves:Kitoko's Current;2 Embroidered Gloves:Leopold's Applause;2 Pauascale Gloves:Nightscale;2 Torn Gloves:Painter's Servant;2 Burnished Gauntlets:Pledge of Absolution;2 Layered Gauntlets:Aurseize;2 Ornate Gauntlets:Death Articulated;2 Doubled Gauntlets:Deathblow;2 Ringmail Gauntlets:Jarngreipr;2 Plate Gauntlets:Valako's Vice;2 Goldcast Cuffs:Blueflame Bracers;2 Rope Cuffs:Gravebind;2 Tethering Bands:The Master's Reach;2 Kalguuran Cuffs:The Prisoner's Manacles;2 Aged Cuffs:Shackles of the Wretched;2 Linen Wraps:Blessed Bonds,Killjoy;2 Spiral Wraps:Dreamer's Benediction;2 Buckled Wraps:Killjoy;2 Gauze Wraps:Plaguefinger;2 Utility Wraps:Thunderfist;2 Grand Manchettes:Sine Aequo;2 Goliath Greathelm:Abyssus;2 Wrapped Greathelm:Black Sun Crest;2 Fierce Greathelm:Blood Price;2 Warrior Greathelm:Corona of the Red Sun;2 Elite Greathelm:Deidbell;2 Soldier Greathelm:Ezomyte Peak;2 Rusted Greathelm:Horns of Brynden,Wings of Caelyn;2 Spired Greathelm:Thrillsteel;2 Plumed Cap:Alpha's Howl;2 Corsair Cap:The Black Insignia;2 Viper Cap:Constricting Command;2 Hunter Hood:Elevore;2 Felt Cap:Goldrim;2 Velvet Cap:Heatshiver;2 Shabby Hood:Innsmouth;2 Covert Hood:Myris Uxor;2 Lace Hood:Radiant Grief;2 Leatherbound Hood:Starkonja's Head;2 Gold Circlet:Atziri's Disdain;2 Vermeil Circlet:Crown of Eyes;2 Twig Circlet:Crown of Thorns;2 Wicker Tiara:The Devouring Diadem;2 Chain Tiara:Forbidden Gaze,Sandstorm Visage;2 Magus Tiara:Indigon;2 Feathered Tiara:Mask of the Stitched Demon;2 Jade Tiara:Scold's Bridle;2 Beaded Circlet:Visage of Ayah;2 Closed Helm:Assailum,The Honoured Dead;2 Decorated Helm:The Bringer of Rain;2 Ancient Visor:Decree of Acuity;2 Guarded Helm:Erian's Cobble;2 Brimmed Helm:Greymake;2 Visored Helm:Ironride;2 Cowled Helm:The Smiling Knight;2 Shielded Helm:The Vile Knight;2 Horned Crown:Bronzebeard;2 Heavy Crown:Cornathaum;2 Cultist Crown:Crown of the Pale King;2 Iron Crown:Crown of the Victor;2 Spiritbone Crown:The Deepest Tower,Keeper of the Arc;2 Lavish Crown:The Hallowed Monarch;2 Tenebrous Crown:Vestige of Darkness;2 Martyr Crown:Veil of the Night;2 Veiled Mask:Atsak's Sight;2 Shaded Mask:Fidelio;2 Tribal Mask:Glimpse of Chaos,The Vertex;2 Hewn Mask:The Hollow Mask;2 Hooded Mask:Leer Cast;2 Face Mask:Mask of the Sanguimancer;2 Death Mask:Mind of the Council;2 Solid Mask:The Three Dragons;2 Grand Visage:Solus Ipse;2 Diamond:The Adorned,Controlled Metamorphosis,Pale Sovereign's Demand;2 Ruby:Grand Spectrum,Split Personality;2 Emerald:Grand Spectrum;2 Sapphire:Grand Spectrum,Voices;2 Timeless Jewel:Heroic Tragedy,Undying Hate;2 Morning Star:Brutus' Lead Sprinkler;2 Wooden Club:Brynhand's Mark;2 Slim Mace:Frostbreath;2 Totemic Greatclub:Marohi Erqi;2 Execratus Hammer:Nebuloch;2 Torment Club:Olrovasara;2 Flanged Mace:Sadist's Mercy;2 Warpick:Sculpted Suffering;2 Plated Mace:Seeing Stars;2 Marching Mace:Seeing Stars;2 Spiked Club:Trenchtimbre;2 Smithing Hammer:Wylund's Stake;2 Studded Greatclub:Brain Rattler;2 Leaden Greathammer:Chober Chaber;2 Cultist Greathammer:The Empty Roar;2 Giant Maul:The Hammer of Faith;2 Felled Greatclub:Hoghunt;2 Oak Greathammer:Hrimnor's Hymn;2 Crumbling Maul:Quecholli;2 Kalguuran Forgehammer:Serle's Grit;2 Pointed Maul:Tidebreaker;2 Aberrant Sledge:Twisted Empyrean;2 Forge Maul:Trephina;2 Temple Maul:Shyaba;2 Broadhead Quiver:Asphyxia's Wrath;2 Visceral Quiver:Beyond Reach;2 Fire Quiver:Blackgleam;2 Primed Quiver:Cadiro's Gambit;2 Penetrating Quiver:Drillneck,Spinehail;2 Sacral Quiver:The Lethal Draw;2 Toxic Quiver:Murkshaft;2 Blunt Quiver:Rearguard;2 Volant Quiver:The Thaumic Draw;2 Gold Ring:Andvarius,Perandus Seal,Ventor's Gamble;2 Two-Stone Ring:Berek's Grip,Berek's Pass,Berek's Respite;2 Amethyst Ring:Blackflame,Ming's Heart,Original Sin,Veilpiercer;2 Iron Ring:Blackheart,Icefang Orbit,Prized Pain,Venopuncture;2 Ruby Ring:Blistering Bond,Cracklecreep;2 Topaz Ring:The Burrower,Call of the Brotherhood,Levinstone;2 Unset Ring:Bursting Decay;2 Emerald Ring:Death Rush,Thief's Torment,Vigilant View;2 Lazuli Ring:Doedre's Damning,Glowswarm,Seed of Cataclysm;2 Sapphire Ring:Dream Fragments,Polcirkeln,Whisper of the Brotherhood;2 Ring:Eshtera's Path,Kalandra's Touch,Safrin's Resolve,Zaida's Longevity;2 Pearl Ring:Evergrasping Ring,Heartbound Loop,Snakepit;2 Prismatic Ring:Gifts from Above,The Taming;2 Clasped Sceptre:Death's Hand;2 Rattling Sceptre:Hand of Weeping Black,The Dark Defiler;2 Omen Sceptre:Font of Power;2 Shrine Sceptre:Guiding Palm,Guiding Palm of the Eye,Guiding Palm of the Heart,Guiding Palm of the Mind,Palm of the Dreamer,Sacred Flame;2 Stoic Sceptre:Sylvan's Effigy;2 Chronal Sceptre:The Sands of Time;2 Blacksteel Tower Shield:Chernobog's Pillar;2 Splintered Tower Shield:Dionadair;2 Braced Tower Shield:Doomgate;2 Rampart Tower Shield:Lycosidae;2 Glacial Fortress:Nightfall;2 Heraldric Tower Shield:Redblade Banner;2 Stone Tower Shield:The Surrender;2 Vaal Tower Shield:The Surrender;2 Crucible Tower Shield:Svalinn;2 Effigial Tower Shield:The Wailing Wall;2 Barricade Tower Shield:Window to Paradise;2 Painted Tower Shield:Wulfsbane;2 Iron Buckler:Bloodbarrier;2 Ornate Buckler:Calgyra's Arc;2 Leather Buckler:Dunkelhalt;2 Ridged Buckler:Kaltenhalt;2 Wooden Buckler:Nocturne;2 Plated Buckler:Rondel de Ezo;2 Spiked Buckler:Silverthorne;2 Laminate Buckler:Stalwart Ode;2 Array Buckler:Sunsplinter;2 Hardwood Targe:Arvil's Wheel;2 Venerable Defender:Eyes of the Runefather;2 Crescent Targe:Feathered Fortress;2 Pelage Targe:Merit of Service;2 Deified Crest Shield:Aegis Aurora;2 Blazon Crest Shield:Alkem Eira;2 Jingling Crest Shield:Crest of Ardura;2 Omen Crest Shield:Mahuxotl's Machination,Rise of the Phoenix;2 Intricate Crest Shield:Prism Guardian;2 Emblem Crest Shield:Saffell's Frame;2 Pronged Spear:Atziri's Contempt;2 Hunting Spear:Chainsting;2 War Spear:Daevata's Wind;2 Seaglass Spear:Riptide;2 Grand Spear:The Ordained;2 Barbed Spear:Saitha's Spear;2 Hardwood Spear:Splinter of Lorrata;2 Winged Spear:Skysliver;2 Helix Spear:Spire of Ire;2 Forked Spear:Tangletongue;2 Ironhead Spear:Tyranny's Grip;2 Reflecting Staff:Atziri's Rule;2 Druidic Staff:Ervig's Cane;2 Roaring Staff:Screamcatcher;2 Chiming Staff:The Burden of Shadows,Sire of Shards;2 Ashen Staff:Dusk Vigil;2 Voltaic Staff:Earthbound;2 Perching Staff:The Raven's Flock;2 Pyrophyte Staff:The Searing Touch;2 Gelid Staff:Taryn's Shiver;2 Rotwood Oar:The Watcher in the Dark;2 Permafrost Staff:The Whispering Ice;2 Barrier Quarterstaff:Ako's Answer;2 Wrapped Quarterstaff:The Blood Thorn;2 Aeonic Quarterstaff:Collapsing Horizon;2 Warding Quarterstaff:Duality;2 Crescent Quarterstaff:Matsya;2 Steelpoint Quarterstaff:Nazir's Judgement;2 Gothic Quarterstaff:The Sentry;2 Ravenous Staff:The Unborn Lich;2 Commander Sword:Benevolence;2 Shortsword:Bluetongue,Redbeak;2 Sickle Sword:Elysium;2 Sanctuary Sword:Greentusk;2 Vampiric Longsword:Agnar;2 Arced Blade:Edge of Confluence,Hiltless;2 Cursed Blade:Makoto;2 Twilight Longsword:Oro's Sacrifice;2 Covetous Blade:Sable Edge;2 Bastard Sword:Shiversting;2 Changeling Talisman:Amor Mandragora;2 Vicious Talisman:The Flesh Poppet;2 Ashbark Talisman:Fury of the King;2 Familial Talisman:Hysseg's Claw;2 Nettle Talisman:Spiteful Floret;2 Lumbering Talisman:Surge of the Tide;2 Siphoning Wand:Adonia's Ego;2 Searing Wand:Ashcaller;2 Acrid Wand:Cursecarver;2 Volatile Wand:Enezun's Charge;2 Galvanic Wand:Grasp of Undeath;2 Attuned Wand:Lifesprig;2 Twisted Wand:Liminal Coil;2 Runic Fork:Runeseeker's Call;2 Bone Wand:Sanguine Diviner;2 Frigid Wand:Shattered Moon;2 Withered Wand:The Wicked Quill";
