@@ -524,6 +524,6 @@
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,
       capsule: (who, game) => { const p = THEMES.patronOf(who, game) || { titles: [], images: [] }, w = capsuleWords(who, game); return [...new Set([...p.titles, ...p.images, ...w.a, ...w.n, ...(/^game/.test(who) ? [] : who.split(/[\s-]+/).map(cap).concat([...THEMES.ascLore(game, who).names]))])]; },
       gearOf: (cls, game) => [...new Set(gearTokens(game, cls).map(t => t.w))],
-      wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS,
+      wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS, groups: () => ({ GROUPS, styles: Object.keys(STYLES), SHARES }),
       generate: opts => fitting(agreed(explained(without(() => decent(() => suggest(slangy(generate(opts), opts), opts), opts), opts.never, 200), opts), opts)),
       vaal: (name, opts) => (opts && holdsAny(name, opts.never) ? suggest(vaal(name, opts), opts) : without(() => decent(() => suggest(vaal(name, opts), opts), opts, true), opts && opts.never, 100)) };

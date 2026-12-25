@@ -1,59 +1,86 @@
-    /* How often each way of making a name comes up: the shares of one column, weighed against each other (about 100 together).
-       When a pick has nothing for a style (no flavour text, no story) its share is split over the others. "node tests/run.mjs capsules related" shows what comes out. */
-    const SHARES = {
+    /* What kind of name it is gets settled first, once for each name: every group has its share of all names, and nothing in one group can take from another.
+       A new style or pattern therefore only makes the others of its own group rarer. The shares of a column are 100 together: "node tests/run.mjs groups" shows what comes out and fails when one drifts */
+    const GROUPS = {
       //            with one pick:             two or    no picks:
       //            ascendancy  class  neither  more     ascendancy  class  neither
-      fuse:       [  33,    36,     0,     26,       0,       0,     0],     // CrimsonTusk: a word of the capsule and one of the pick
-      capsule:    [  31,    25,     7,      6,      28,      25,     9],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
-      said:       [  22,    22,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
-      ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
-      company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
-      voice:      [  25,    29,    29,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
-      reuse:      [   4,     4,    12,     12,       8,       8,    10],     // YourFogRunsOut, KingInTheFlames: the shape of any line or name, with words of the pick
-      remix:      [   3,     3,     4,    7.2,     7.7,     8.1,  10.3],     // KingInTheAshes: a real name with a word changed
-      mood:       [  20,    14,    22,      0,       0,       0,     0],     // DrunkenElixir: what the pick is about, without its name
-      mod:        [   3,     3,     4,      0,     0.3,     0.4,   0.5],     // what a unique's mods do
-      state:      [   3,     3,     6,      0,       0,       0,     0],     // EntertainedLycia, DominusCantHideFromMe: a word from the middle of a line or the rest of one, with the pick
-      react:      [   2,     2,     3,      0,     2.9,       3,     0],     // what PoE2's classes say about someone
-      active:     [   2,   2.5,   2.5,      0,       0,       0,     0],     // TheFlameSeared: fire does things
-      broad:      [   2,     2,     3,      0,       0,       0,     0],     // foils and lines for Fire, Life, Greed
-      item:       [   2,     2,   2.5,      0,       0,       0,     0],     // divination cards and lore ties
-      trait:      [   2,     2,   2.5,      0,       0,       0,     0],     // what its stats give
-      base:       [ 2.5,   2.5,     3,      0,     5.1,     5.4,     0],     // what it is made on, and the class's gear
-      kin:        [ 1.5,   1.5,   1.5,      0,       0,       0,     0],     // its relatives
-      branch:     [ 0.5,   0.5,   0.5,      0,       0,       0,     0],     // Strength, Dexterity, Intelligence
-      gear:       [ 0.7,   0.7,     0,      0,       0,       0,     0],     // the pick with the class's gear
-      letter:     [   6,     6,     7,      7,       5,       5,     5],     // KaomsKeenKnife: every word with the same first letter
-      sound:      [   8,     8,     9,      8,       6,       6,     7],     // KingOfKings, BoneThrone, BurnBreakBleed: made for the ear
-      fore:       [  44,    44,    62,      0,      20,      20,    24],     // Dreadfrost: a front piece and a word of the pick
-      melt:       [  36,    36,    46,     24,      15,      15,    18],     // Skelferno: two words run into one
-      clip:       [  12,    12,    16,      0,       0,       0,     0],     // RiteResto, Restorite: a pick by the short form players use
-      rush:       [   7,     7,     8,      0,       4,       4,     5],     // ExarchRush, LabRush, ActSixRush, MavenAnyPercent: straight there, or against the clock
-      farm:       [   6,     6,     7,      0,       2,       2,     3],     // DelveFarmer, FarmerKitava
-      loot:       [   5,     5,     6,      0,       2,       2,     3],     // DelvingForFossils, GrindingForDivs, BreachedWhale
-      goal:       [   5,     5,     5,      0,     2.5,     2.5,     4],     // MirrorGoals, AboutToHit, GodTierDrops
-      quest:      [   4,     0,     5,      0,     2.5,     2.5,     4],     // NoLoveForOldDivs, DearKitava, AnEndToMercy: the shape of a quest's name, about something else
-      vow:        [  16,    16,    14,      0,       0,       0,     0],     // TheKingsBurntBride, KindledByTheMists: somebody, and what is between you
-      flavour:    [   4,     4,     5,      0,       0,       0,     0],     // its own flavour text
-      story:      [ 1.5,   1.5,   1.5,      0,     0.5,     0.6,   0.8],     // what happened to it
-      classStory: [   0,     0,     0,      0,     2.6,     2.7,     0],     // RenlysFoundling: the class's own story
-      tie:        [ 1.5,   1.5,   1.5,      0,       2,     2.1,     0],     // who the class knows
-      patron:     [   0,     0,     0,      0,     7.1,     3.1,     0],     // the ascendancy's patron, and what they say
-      line:       [ 0.5,   0.5,   0.5,      2,       0,       0,     0],     // a line that shares a theme
-      image:      [   0,     0,     0,     16,       0,       0,     0],     // SapphireHeartOfTukohama: a word for each of three (or two and the capsule)
-      tied:       [   0,     0,     0,     22,       0,       0,     0],     // KaomLostTheFrozenHeart: two picks the game ties together
-      shared:     [   0,     0,     0,      9,       0,       0,     0],     // BloodRageVortex: two picks with a word in common
-      lines:      [   0,     0,     0,      7,       0,       0,     0],     // DrownInASeaOfEmbers: a real line with two of yours in it
-      knit:       [   0,     0,     0,     10,       0,       0,     0],     // KingsRubyTuskOfKaom, BoneBloodAndAsh: every pick has its part in the sentence
-      deed:       [   0,     0,     0,     12,       0,       0,     0],     // KitavaTorchedIce: one pick is the verb
-      swap:       [   0,     0,     0,      6,       0,       0,     0],     // BlackheartVortex: a relative for one of them
-      heir:       [   0,     0,     0,      6,       0,       0,     0],     // KaomsAegis: a relative owns the other
-      meet:       [   0,     0,     0,      7,       0,       0,     0],     // RitualTuskOfRaven: the idea they share
-      bond:       [   0,     0,     0,     14,       0,       0,     0],     // PalTheRubyOracle: somebody, what they wear and what they are
-      maker:      [   0,     0,     0,      7,       0,       0,     0],     // StarWrecker: the trade of the other
-      stack:      [   3,     3,     4,      8,       0,       0,     0],     // SilverFeralBismuthPal: a pick's own words, two or three deep
-      patterns:   [  20,    14,    32,     20,      32,      39,    72],     // one of the TEMPLATES, filled in
-      combo:      [   5,     5,     0,     25,       0,       0,     0],     // GiantsTraveller: two picks in one name
+      tied:     [  34,  34,  34,  28,   0,   0,   4],     // TangmazuRush, KitavaAfterUtula: told by what the graph ties it to (byItsKin). More or less by what it is: TIED_LEAN
+      ties:     [   8,   6,  11,   4,   4,   4,   0],     // SirusGuardsTheCrown, TheKingsBurntBride: whom and what the game ties it to
+      lines:    [   9,  12,  24,  21,  29,  26,  27],     // HeSeemsSoGentle, FallBeforeKaom: what somebody said, as it was or with your word in it
+      pick:     [  24,  23,   5,  10,  13,  13,   3],     // TheMistsFearedFlame, CrimsonTusk: what the pick is, does and is made of
+      run:      [  11,  12,  14,   7,  24,  23,  19],     // Dreadfrost, Skelferno: two words run together
+      ear:      [   3,   5,   3,   4,   7,   7,   7],     // KaomsKeenKnife, KingOfKings: made for the ear
+      talk:     [   5,   2,   3,   0,   5,   5,   6],     // LabRush, DelveFarmer: how players talk
+      mix:      [   1,   1,   1,  19,   0,   0,   0],     // SapphireHeartOfTukohama: two picks or more in one name
+      patterns: [   5,   5,   5,   7,  18,  22,  34],     // AllegedlyTanky, WakeNotKitava: the TEMPLATES of 03-patterns.js, the jokes among them
+    };
+    // How a tone, or a meme, leans on a whole group: Epic has little to say in the way players talk, and a meme has patterns of its own
+    const GROUP_LEAN = { epic: { talk: 0.15, run: 0.8 }, meta: { patterns: 3.5, talk: 0.3 } };
+    /* The styles of each group, weighed against each other only. The columns are those of GROUPS */
+    const SHARES = {
+      ties: {
+        ties:       [  15,    14,    26,      0,       0,       0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
+        company:    [   9,     9,    28,     10,       0,       0,     0],     // SirusGuardsTheCrown: the pick and what the game ties it to
+        vow:        [  16,    16,    14,      0,       0,       0,     0],     // TheKingsBurntBride, KindledByTheMists: somebody, and what is between you
+        tie:        [ 1.5,   1.5,   1.5,      0,       2,     2.1,     0],     // who the class knows
+        patron:     [   0,     0,     0,      0,     7.1,     3.1,     0],     // the ascendancy's patron, and what they say
+        story:      [ 1.5,   1.5,   1.5,      0,     0.5,     0.6,   0.8],     // what happened to it
+        classStory: [   0,     0,     0,      0,     2.6,     2.7,     0],     // RenlysFoundling: the class's own story
+        item:       [   2,     2,   2.5,      0,       0,       0,     0],     // divination cards and lore ties
+        kin:        [ 1.5,   1.5,   1.5,      0,       0,       0,     0],     // its relatives
+        tied:       [   0,     0,     0,     22,       0,       0,     0],     // KaomLostTheFrozenHeart: two picks the game ties together
+        heir:       [   0,     0,     0,      6,       0,       0,     0],     // KaomsAegis: a relative owns the other
+      },
+      lines: {
+        said:       [  22,    22,   110,     45,      22,      22,    28],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
+        voice:      [  25,    29,    29,     24,      21,      23,    15],     // FallBeforeKaom: a real line with a word of yours in it
+        reuse:      [   4,     4,    12,     12,       8,       8,    10],     // YourFogRunsOut, KingInTheFlames: the shape of any line or name, with words of the pick
+        react:      [   2,     2,     3,      0,     2.9,       3,     0],     // what PoE2's classes say about someone
+        state:      [   3,     3,     6,      0,       0,       0,     0],     // EntertainedLycia, DominusCantHideFromMe: a word from the middle of a line or the rest of one, with the pick
+        flavour:    [   4,     4,     5,      0,       0,       0,     0],     // its own flavour text
+        line:       [ 0.5,   0.5,   0.5,      2,       0,       0,     0],     // a line that shares a theme
+        lines:      [   0,     0,     0,      7,       0,       0,     0],     // DrownInASeaOfEmbers: a real line with two of yours in it
+        remix:      [   3,     3,     4,    7.2,     7.7,     8.1,  10.3],     // KingInTheAshes: a real name with a word changed
+      },
+      pick: {
+        capsule:    [  31,    25,     7,      6,      28,      25,     9],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
+        fuse:       [  33,    36,     0,     26,       0,       0,     0],     // CrimsonTusk: a word of the capsule and one of the pick
+        mood:       [  20,    14,    22,      0,       0,       0,     0],     // DrunkenElixir: what the pick is about, without its name
+        mod:        [   3,     3,     4,      0,     0.3,     0.4,   0.5],     // what a unique's mods do
+        active:     [   2,   2.5,   2.5,      0,       0,       0,     0],     // TheFlameSeared: fire does things
+        broad:      [   2,     2,     3,      0,       0,       0,     0],     // foils and lines for Fire, Life, Greed
+        trait:      [   2,     2,   2.5,      0,       0,       0,     0],     // what its stats give
+        base:       [ 2.5,   2.5,     3,      0,     5.1,     5.4,     0],     // what it is made on, and the class's gear
+        branch:     [ 0.5,   0.5,   0.5,      0,       0,       0,     0],     // Strength, Dexterity, Intelligence
+        gear:       [ 0.7,   0.7,     0,      0,       0,       0,     0],     // the pick with the class's gear
+      },
+      run: {
+        fore:       [  44,    44,    62,      0,      20,      20,    24],     // Dreadfrost: a front piece and a word of the pick
+        melt:       [  36,    36,    46,     24,      15,      15,    18],     // Skelferno: two words run into one
+        clip:       [  12,    12,    16,      0,       0,       0,     0],     // RiteResto, Restorite: a pick by the short form players use
+      },
+      ear: {
+        letter:     [   6,     6,     7,      7,       5,       5,     5],     // KaomsKeenKnife: every word with the same first letter
+        sound:      [   8,     8,     9,      8,       6,       6,     7],     // KingOfKings, BoneThrone, BurnBreakBleed: made for the ear
+      },
+      talk: {
+        rush:       [   7,     7,     8,      0,       4,       4,     5],     // ExarchRush, LabRush, ActSixRush, MavenAnyPercent: straight there, or against the clock
+        farm:       [   6,     6,     7,      0,       2,       2,     3],     // DelveFarmer, FarmerKitava
+        loot:       [   5,     5,     6,      0,       2,       2,     3],     // DelvingForFossils, GrindingForDivs, BreachedWhale
+        goal:       [   5,     5,     5,      0,     2.5,     2.5,     4],     // MirrorGoals, AboutToHit, GodTierDrops
+        quest:      [   4,     0,     5,      0,     2.5,     2.5,     4],     // NoLoveForOldDivs, DearKitava, AnEndToMercy: the shape of a quest's name, about something else
+      },
+      mix: {
+        image:      [   0,     0,     0,     16,       0,       0,     0],     // SapphireHeartOfTukohama: a word for each of three (or two and the capsule)
+        shared:     [   0,     0,     0,      9,       0,       0,     0],     // BloodRageVortex: two picks with a word in common
+        knit:       [   0,     0,     0,     10,       0,       0,     0],     // KingsRubyTuskOfKaom, BoneBloodAndAsh: every pick has its part in the sentence
+        deed:       [   0,     0,     0,     12,       0,       0,     0],     // KitavaTorchedIce: one pick is the verb
+        swap:       [   0,     0,     0,      6,       0,       0,     0],     // BlackheartVortex: a relative for one of them
+        meet:       [   0,     0,     0,      7,       0,       0,     0],     // RitualTuskOfRaven: the idea they share
+        maker:      [   0,     0,     0,      7,       0,       0,     0],     // StarWrecker: the trade of the other
+        bond:       [   0,     0,     0,     14,       0,       0,     0],     // PalTheRubyOracle: somebody, what they wear and what they are
+        stack:      [   3,     3,     4,      8,       0,       0,     0],     // SilverFeralBismuthPal: a pick's own words, two or three deep
+        combo:      [   5,     5,     0,     25,       0,       0,     0],     // GiantsTraveller: two picks in one name
+      }
     };
     /* Length. Mixed takes the shares as they are, which makes about half the names one or two words. Short is mostly blends, front pieces and the short forms
        players use, Long has none of those. What still comes out at the wrong length is rolled again */
@@ -125,19 +152,31 @@
       stack: { tries: 8, tune: c => (c.picks && c.picks.length > 2 ? 0.6 : 1), make: stackTale },
       combo: { tune: c => (c.picks.length > 1 || c.tone === "silly" ? 1 : 0.2), make: c => c.combo() }
     };
-    // Draws one style by its share. One that has nothing to say drops out, and the draw is repeated without it. null: use a pattern
+    let groupTurn = null;      // settled for one name while it is made: { tied, name: the group, out: those with nothing to say }
+    const columnOf = picks => (!picks ? (curAsc ? 4 : curClass ? 5 : 6) : picks > 1 ? 3 : curAsc ? 0 : curClass ? 1 : 2);
+    // Draws a group by its share, then a style of that group. A style with nothing to say leaves its share to the others of the group, a group with nothing to say to the other groups. null: use a pattern
     function styledName(c, accept, only) {
-      const col = !c.picks ? (curAsc ? 4 : curClass ? 5 : 6) : c.picks.length > 1 ? 3 : curAsc ? 0 : curClass ? 1 : 2;
-      const sized = SIZE_SHARES[curSize] || {}, share = id => (id === "clip" && curSize === "short" && !c.picks ? Math.min(SHORT_CLIP, clippable(c.game).length / 4) : SHARES[id][col]) * (id in sized ? sized[id] : 1);
-      const open = Object.keys(SHARES).filter(id => STYLES[id] && share(id) && (!only || only.includes(id))).map(id => ({ s: STYLES[id], full: share(id), w: share(id) * (STYLES[id].tune ? STYLES[id].tune(c) : 1) }));
-      const rest = share("patterns") + open.reduce((n, x) => n + (x.s.extra ? 0 : Math.max(0, x.full - x.w) / 2), 0) + (only ? 60 : 0);      // what a tone turns down goes to the patterns. An extra is for picks that have it: the others are as they were
+      const col = columnOf(c.picks ? c.picks.length : 0), sized = SIZE_SHARES[curSize] || {}, size = id => (id in sized ? sized[id] : 1), turn = groupTurn || { out: new Set() };
+      const share = (g, id) => (id === "clip" && curSize === "short" && !c.picks ? Math.min(SHORT_CLIP, clippable(c.game).length / 4) : SHARES[g][id][col]) * size(id);
+      const lean = g => ((GROUP_LEAN[c.tone] || {})[g] || 1) * (c.e && c.e.cat === "meta" && GROUP_LEAN.meta[g] || 1);
+      let rest = only ? 90 : GROUPS.patterns[col] * size("patterns") * lean("patterns");
+      const groups = new Map();
+      for (const g of Object.keys(SHARES)) {
+        const ids = Object.keys(SHARES[g]).filter(id => share(g, id) && (!only || only.includes(id))), all = ids.reduce((n, id) => n + SHARES[g][id][col], 0), part = only || !all ? 1 : GROUPS[g][col] / all * lean(g);
+        const l = ids.map(id => { const full = share(g, id) * part, w = full * (STYLES[id].tune ? STYLES[id].tune(c) : 1); if (!STYLES[id].extra) rest += Math.max(0, full - w) / 2; return { s: STYLES[id], w }; }).filter(x => x.w > 0);      // what a tone turns down goes to the patterns. An extra is for picks that have it: the others are as they were
+        if (l.length && !turn.out.has(g)) groups.set(g, { l, w: l.reduce((n, x) => n + x.w, 0) });
+      }
       for (;;) {
-        let r = Math.random() * (rest + open.reduce((n, x) => n + x.w, 0)) - rest;
-        if (r < 0) return null;
-        const at = open.findIndex(x => (r -= x.w) < 0);
-        if (at < 0) return null;
-        const { s } = open.splice(at, 1)[0];
-        for (let k = 0; k < (s.tries || 1); k++) { const t = s.make(c); if (t && accept(t)) return t; }
+        let g = turn.name;
+        if (g !== "patterns" && !groups.has(g)) g = pickWeighted(["patterns", ...groups.keys()], k => (k === "patterns" ? rest : groups.get(k).w));
+        if (!only) turn.name = g;
+        if (g === "patterns") return null;
+        const { l } = groups.get(g);
+        while (l.length) {
+          const x = pickWeighted(l, x => x.w); l.splice(l.indexOf(x), 1);
+          for (let k = 0; k < (x.s.tries || 1); k++) { const t = x.s.make(c); if (t && accept(t)) return { ...t, group: g }; }
+        }
+        groups.delete(g); turn.out.add(g); turn.name = null;
       }
     }
     /* Epic's sense of taste. Several names are rolled and the one with the most to it is kept: words with a mood, words that belong together,
