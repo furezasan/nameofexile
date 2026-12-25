@@ -22,7 +22,8 @@ The first command makes `js/generator.js`, and the page doesn't work without it.
 ## Test it
 
 ```sh
-node tests/run.mjs                # everything: about five minutes on a fast computer
+node tests/run.mjs quick          # about a minute: broken names, search, pages. After a change to data, text or looks
+node tests/run.mjs                # everything, how often each kind of name comes up too. After a change to the generator, and before publishing one
 node tests/run.mjs rush blocked   # only these
 ```
 

@@ -41,7 +41,7 @@ for (const [a, ac, c, v, want] of [["Dominus", "boss", "Shadow", "1", "who exile
 if (/2 huntress:[^;]*Alva/.test(window.NOE_BEATEN)) bad.push("nobody defeats Alva");
 const l = g.entries.filter(e => ["unique", "skill", "keystone", "boss", "support", "base", "notable"].includes(e.cat));
 let n = 0, out = 0, tied = 0, slow = 0;
-while (Date.now() - T0 < 20000) {
+while (Date.now() - T0 < 20000 || out < 200 && Date.now() - T0 < 70000) {      // on a busy computer it takes longer to have enough to judge by
   const e = l[n * 7919 % l.length], game = e.game === "b" ? "1" : e.game, r = g.generate({ game, cls: "any", tone: ["epic", "mixed", "silly"][n++ % 3], chips: [e.id], avoid: [] });
   for (const p of r ? r.parts : []) if (p.source && p.source.id !== e.id && !["quote", "prefix"].includes(p.source.cat)) {
     const t0 = performance.now(), t = g.trace(p.source.id, [e.id], game); slow = Math.max(slow, performance.now() - t0);
