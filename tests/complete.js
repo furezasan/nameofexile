@@ -47,4 +47,19 @@ for (const [w, n] of [["Foulborn", 250], ["Synthesised", 850], ["Runeforged", 50
 // Krillson and the fishing
 { const at = n => G.nodes.findIndex(x => x[0] === n), ties = n => G.links.filter(l => l[0] === at(n) || l[1] === at(n)).length; for (const [n, c] of [["Krillson, Master Fisherman", 15], ["Fishing", 25], ["Fishing Rod", 9], ["Claim Fish Reward", 2]]) if (at(n) < 0 || ties(n) < c) bad.push(n + " has only " + ties(n) + " connections"); }
 
+// Someone you never fight gets no boss words, Krillson gets his tackle, and Hellmaster says nothing about him
+{ const e = g.entries.find(e => /^Krillson,/.test(e.name)), o = []; for (let i = 0; i < 300; i++) { const r = g.generate({ game: "1", cls: "any", asc: null, tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: o.slice(-40) }); if (r) o.push(r.name); }
+  const n = re => o.filter(x => re.test(x)).length; if (n(/Skull|Scar(?![a-z])|Spine|Throat|Nemesis|Tyrant|Slayer/) > 6) bad.push("Krillson gets boss words"); if (n(/^[A-Z][a-z]+master$/) > 9) bad.push("too many bare masters: " + n(/^[A-Z][a-z]+master$/)); if (n(/Hook|Bait|Tackle|Net|Rod|Catch|Harpoon|Angler|Pier|Herring|Fish(?!erman)/) < 15) bad.push("Krillson has no tackle"); if (new Set(o).size < 268) bad.push("Krillson repeats"); }
+
+// Whole lines: all there however long, and phrases of them get into names
+{ const lines = ["1", "2"].map(v => String(window.NOE_LINES[v])).join("\n"); if (lines.length < 3e6) bad.push("lines are missing: " + lines.length); if (!lines.split("\n").some(l => l.length > 600)) bad.push("long lines are cut short");
+  const e = g.entries.find(e => e.name === "Einhar"), o = []; for (let i = 0; i < 150; i++) o.push(g.generate({ game: "1", cls: "any", asc: null, tone: "mixed", chips: [e.id], avoid: o.slice(-30).map(r => r.name) }));
+  if (!o.some(r => r.parts.some(p => p.source && p.source.id >= 100000))) bad.push("no name from a long line"); if (!g.search("Red Herrings annoy", "1", 5).length) bad.push("a long line can't be searched"); }
+
+// General terms: names join them by themselves, and nothing that only looks alike does
+{ const at = n => G.nodes.findIndex(x => x[0] === n && G.cats[x[1]][3] === "term"), of = n => { const i = at(n); return new Set(G.links.filter(l => l[0] === i || l[1] === i).map(l => G.nodes[l[0] === i ? l[1] : l[0]][0])); };
+  if (G.nodes.filter(n => G.cats[n[1]][3] === "term").length < 35) bad.push("general terms are missing");
+  for (const [t, l] of [["Fishing", ["Krillson, Master Fisherman", "The Fishmonger", "Fishing Rod"]], ["Sailing", ["Captain Fairgraves"]], ["Smithing", ["The Anvil"]], ["Execution", ["The Executioner"]]]) for (const n of l) if (!of(t).has(n)) bad.push(n + " is not in " + t);
+  for (const [t, n] of [["Priesthood", "Monkey"], ["Music", "Harpy"], ["Royalty", "Kingsmarch"], ["Witchcraft", "The Covenant"]]) if (of(t).has(n)) bad.push(n + " is in " + t); }
+
 console.log(bad.length ? "FAILED " + bad.join(" | ") : "ok " + core.length + " names from the game files, " + some.length + " searched and on the graph");

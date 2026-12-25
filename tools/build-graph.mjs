@@ -244,10 +244,11 @@ const plainer = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), made = 
 };
 for (const row of window.NOE_WORN.split(";")) { const i = row.indexOf(":"); for (const u of row.slice(i + 1).split(",")) made(exact(u.replace(/\u00b8/g, ","), ["unique"]), row.slice(2, i), row[0]); }
 // Flasks, jewels, maps and prizes: from the list of uniques. A unique the generator writes without its dots (Mjolner) is the same one
-{
+function baseThem() {
   const flat = s => s.normalize("NFD").replace(/^The /, "").replace(/[^a-z]/gi, "").toLowerCase(), has = new Set(links.filter(l => l.type === BASE).flatMap(l => (l.game === "b" ? ["1", "2"] : [l.game]).map(g => g + l.a.name))), byFlat = new Map(nodes.filter(n => n.cat === "unique").map(n => [flat(n.name), n]));
   for (const g of ["1", "2"]) for (const [name, on] of placesOf(g, "uniquebases")) { const u = byFlat.get(flat(name)); if (u && (u.game === g || u.game === "b") && !has.has(g + u.name)) made(u, on, g); }
 }
+baseThem();
 
 // The Kalguur: what their old warriors, kings and orders left on items, who trades for which artefacts, and what leads to the four heroes
 const recipes = [];
@@ -468,9 +469,32 @@ for (const e of entries) {
   link(a, b, KNOWN, "is the " + how + " form of", "has the " + how + " form", e.game);
 }
 
+/* General terms (tools/general-terms.txt): fishing, sailing, the law. A name joins by its own words, an item by its text, somebody by what they keep talking about */
+const GENERAL = 26, general = [];
+{
+  const NOT = new Set(["quote", "concept", "meta", "build", "own", "prefix", "suffix", "mtx", "stat", "class", "league", "expansion"]), rxOf = s => new RegExp("(?<![A-Za-z'])(?:" + s.trim().split(/\s+/).map(w => w.replace(/-/g, "[ -]").replace(/m\?n/g, "m[ae]n").replace(/\*/g, "[a-z]*")).join("|") + ")(?![a-z])", "i");
+  const talkOf = new Map(); for (const v of ["1", "2"]) for (const x of JSON.parse(readFileSync(new URL("raw/repoe" + v + "-npc.json", import.meta.url), "utf8"))) for (const w of x.npcs) { if (!talkOf.has(w)) talkOf.set(w, new Set()); talkOf.get(w).add(x.text); }
+  const speakers = [...talkOf].map(([w, l]) => [who(w), [...l]]).filter(([n, l]) => n && isPerson(n) && l.length > 3), all = entries.filter(e => !NOT.has(e.cat) && !/^(Runeforged|Runemastered|Synthesised|Foulborn) /.test(e.name) && !e.hidden), pairs = new Set(links.flatMap(l => [l.a.name + "|" + l.b.name, l.b.name + "|" + l.a.name])), nodeAt = new Map(nodes.map(n => [(n.was || n.cat) + "|" + n.name, n]));
+  const nodeOf = e => { const k = e.cat + "|" + e.name; let n = exact(e.name, ["faction"]) || nodeAt.get(k); if (!n) { n = { name: e.name, cat: e.cat, game: e.game }; nodes.push(n); nodeAt.set(k, n); call(n.name, n); } return n; };
+  for (const row of readFileSync(new URL("general-terms.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+    if (!row || row[0] === "#") continue;
+    const [name, inName, inText, related] = row.split("|").map(s => s.trim()), rn = rxOf(inName), rt = rxOf(inText || inName);
+    let t = nodes.find(n => n.name === name && n.cat === "mechanic"); if (!t) { t = { name, cat: "term", game: "b", own: true }; nodes.push(t); } else { t.was = t.cat; t.cat = "term"; }
+    const joined = new Map(), join = (n, g) => { if (n !== t) joined.set(n, joined.has(n) && joined.get(n) !== g ? "b" : g); };
+    for (const e of all) if (rn.test(e.name)) join(nodeOf(e), e.game);
+    for (const f of flavour) if (rt.test(f.text)) { const e = all.find(e => e.cat === "unique" && e.name === f.name); if (e) join(nodeOf(e), e.game); }
+    for (const [n, l] of speakers) { const hits = l.filter(x => rt.test(x)).length; if (hits > 2 && hits / l.length >= 0.12) join(n, n.game); }
+    general.push([name, related, [...joined.keys()].map(n => (n.was || n.cat) + "|" + n.name)]);
+    for (const [n, g] of joined) if (!pairs.has(n.name + "|" + t.name)) link(n, t, GENERAL, "has to do with", "has to do with", g);
+    if (process.argv.includes("--terms")) console.log(name + " " + joined.size + ": " + [...joined.keys()].map(n => n.name).slice(0, 400).join(", "));
+  }
+  baseThem();      // the uniques that came in just now
+  console.log({ generalTerms: general.length, joined: general.reduce((s, x) => s + x[2].length, 0) });
+}
+
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
-const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat" };      // the rest as the generator says it
+const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "General Term" };      // the rest as the generator says it
 // The generator files the gods you fight under bosses. Here a god is a god
 const GODS = /^(Kitava|Innocence|Sin|Solaris|Lunaris|Arakaali|Garukhan|Gruthkul|Ryslatha|Shakari|Tsoagoth|Tukohama)(,|$)/;
 for (const n of nodes) if (n.cat === "boss" && GODS.test(n.name)) { n.was = "boss"; n.cat = "god"; }
@@ -495,9 +519,9 @@ const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const t
 const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
-  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|"), rows = use.map(l => [num(ids, call(l.a)), num(ids, call(l.b)), l.type, num(says, l.ab + "|" + l.ba), l.game === "b" ? 0 : l.game].join());
-  writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";") }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
+  writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";"), general }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
   console.log({ tiesForNames: rows.length });
 }
 // Who says a line, and who is named in it, so the page can link them. A lone first or last name counts when only one person has it
@@ -522,7 +546,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && lines[l[6]][1] === "Strange Voice")), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;

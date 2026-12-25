@@ -228,7 +228,7 @@
       else {
       if (other) { put(12, saidBy(other.name)); put(8, lineSlots.from.get(other.name.toLowerCase()) || lineSlots.from.get(other.name) || []); }
       if (e && e.cat !== "own") {
-        put(8, saidBy(e.name)); put(8, lineSlots.from.get(e.name) || lineSlots.from.get(e.name.toLowerCase()) || []);
+        put(/^(?:boss|god)$/.test(e.cat) ? 14 : 8, saidBy(e.name)); put(5, lineSlots.by.get("about " + e.id) || []); put(8, lineSlots.from.get(e.name) || lineSlots.from.get(e.name.toLowerCase()) || []);
         for (const b of bondsOf(e, c.game).filter(b => b.name).slice(0, 4)) put(5, saidBy(b.x.name));
       }
       const about = [...themes].filter(t => lineSlots.theme.has(t));

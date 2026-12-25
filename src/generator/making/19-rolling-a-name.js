@@ -20,6 +20,7 @@
     }
     const classSeen = (r, w) => r.parts.some(p => p.source && !p.kin && p.source.id !== itemTurn.id && (p.source.cat === "class" || w.nodes.has(p.source.id))) || splitCamel(r.name).some(y => w.cls.has(y.toLowerCase()) && !itemTurn.own.some(o => o.includes(y)));
     function rollBest(opts, ok) {
+      listen(opts, opts.game === "2" ? "2" : "1");
       takeTurn(opts, opts.game === "2" ? "2" : "1");
       try { const r = rollTheBest(opts, ok); turnDone(r); return r; } finally { itemTurn = null; }
     }
@@ -347,7 +348,8 @@
       const plain = !scored.length && /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q);        // "Lesser Storm Rune": listed once, as Storm Rune
       if (plain) return search(plain[1], game, limit);
       scored.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
-      return scored.slice(0, limit || 12).map(s => s[1]);
+      const most = limit || 12, l = scored.slice(0, most).map(s => s[1]);
+      return l.length < most ? [...l, ...findLines(q, game, most).filter(e => !l.includes(e))].slice(0, most) : l;      // then the long lines
     }
 
     function fuzzy(text, q) {

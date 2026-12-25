@@ -67,8 +67,9 @@
     }
     const GROUPLESS = new Set(["own", "quote", "class", "expansion", "mtx"]), NAMED_ONLY = new Set(["league", "build", "meta"]), NAMELESS = new Set(["concept", "ailment"]);
     // For names that say nothing by themselves, what sort of thing it is: Saresh is a boss, Qimah somewhere to go
+    const MET = new Set(((typeof window !== "undefined" && window.NOE_MET) || "").split(";"));
     const KIND_WORDS = {
-      boss: "Tyrant Nemesis Throne Slayer Conqueror Arena Reckoning Downfall / Dreaded Feared Unbeaten / WipeSimulator OneShotAgain SixPortalsLater", god: "Shrine Altar Pantheon Worship Prayer Devotee Temple Pilgrim / Worshipped Praised Exalted / PantheonSwap",
+      met: "Story Rumour Gossip Favour Errand Bargain Greeting Stranger Traveller / Friendly Familiar Talkative / SkippedTheDialogue", boss: "Tyrant Nemesis Throne Slayer Conqueror Arena Reckoning Downfall / Dreaded Feared Unbeaten / WipeSimulator OneShotAgain SixPortalsLater", god: "Shrine Altar Pantheon Worship Prayer Devotee Temple Pilgrim / Worshipped Praised Exalted / PantheonSwap",
       place: "Cartographer Waystone Wayfarer Explorer Outpost Trail Frontier Portal / Uncharted Explored Distant / LostAgain WrongPortal BadLayout", card: "Dealer Gambler Ace Joker Shuffle Tarot Deck Oracle / Dealt Shuffled Stacked / FullSetWhen OneCardShort", quest: "Errand Journal Courier Wanderer Objective Bounty Favour Pilgrim / Unfinished Abandoned Fulfilled / SkippedTheDialogue OptionalAnyway ForgotTheReward",
       writing: "Scribe Ink Quill Parchment Page Chronicler Reader Script Scroll / Written Inscribed Unread Torn Faded Sealed / NobodyReadsTheLore DearDiary SkimmedTheLetter",
       base: "Armourer Armoury Forge Whetstone Workbench Blacksmith / Forged Tempered Polished / WhiteItem VendorTrash", mechitem: "Collector Barter Bargain Pouch Trinket Peddler / Traded Bartered Hoarded / StashTabFull", currency: "Merchant Barter Bargain Purse Broker Hoard / Traded Spent Hoarded / StillBroke",
@@ -121,6 +122,12 @@
       return turnSeenGroups.get(key);
     }
     const turnKey = e => (turnOf(e) ? "|" + itemTurn.cell : "");
+    // The general terms it has to do with, and their words (tools/general-terms.txt, by way of the graph)
+    let generalAt = null;
+    function generalOf(e) {
+      if (!generalAt) { const T = typeof window !== "undefined" && window.NOE_TIES; if (!T || !T.general) return []; generalAt = new Map(); for (const [t, words, l] of T.general) { const row = [t, words.split(" ").filter(okWord), l]; for (const k of l) keepIn(generalAt, k, row); if (!generalAt.has("mechanic|" + t)) generalAt.set("mechanic|" + t, [row]); } }
+      return (generalAt.get(e.cat + "|" + e.name) || []).slice(0, 4);
+    }
     function allGroupsOf(e, game) {
       if (GROUPLESS.has(e.cat)) return [];
       const key = game + "|" + e.id;
@@ -151,17 +158,18 @@
         put("made", 4, { n: bases.map(n => n.slice(5)).filter(okWord) });
         put("made", 4, { n: [...new Set(entries.filter(x => x.cat === "unique" && here(x) && worn.has(x.name)).flatMap(x => x.tokens.filter(t => t.pos === "n" && !t.loose && !t.derived && okWord(t.w)).map(t => t.w)))] });
       }
+      const about = generalOf(e); for (const [t, words] of about) put("general", 5 / about.length, { why: t.toLowerCase(), n: words });
       const idea = linksIn(e, game).slice(0, 3).map(k => THEMES.conceptWords(k)).filter(Boolean), th = e.themes.filter(t => /^[a-z]/.test(t) && THEMES.WORDS[t]).slice(0, 3);
       if (NAMED_ONLY.has(e.cat)) { if (e.cat !== "meta") put("kind", 4, kindGroup.get(e.cat)); const all = TABLES[e.cat] ? tableGroups(e, game, out) : out; groupSeen.set(key, all); return all; }
       if (!b && idea.length) put("idea", 4, { n: [...new Set(idea.flatMap(x => x[0]))].filter(okWord), who: [...new Set(idea.flatMap(x => x[1]))].filter(okWord), jokes: idea.flatMap(x => x[2] || []) });
       if (!b) for (const t of th) put("theme", 3, { ...(MOOD_THEME[t] ? moodOf(t) : { n: THEMES.WORDS[t].slice(0, 14).filter(okWord) }) });
       if (/^Wish for /.test(e.name)) put("kind", 2, kindGroup.get("wish"));
-      else if ((!b && !/^Keyword\b/.test(e.desc || "") && out.reduce((s, g) => s + g.n.length + g.a.length, 0) < 6) || e.cat === "god" || e.cat === "boss") put("kind", 3, kindGroup.get(e.cat));
+      else if ((!b && !/^Keyword\b/.test(e.desc || "") && out.reduce((s, g) => s + g.n.length + g.a.length, 0) < 6) || e.cat === "god" || e.cat === "boss") put("kind", MET.has(e.name) ? 1.5 : 3, kindGroup.get(MET.has(e.name) ? "met" : e.cat));
       // An odd word of the rules text now and then, where the theme is the same: Corpserot beside the dead, Bloodwell beside blood
       if (!NAMED_ONLY.has(e.cat) && e.desc !== "Colour") { const near = [...spareWords].filter(([w, o]) => !broadRows.has(w.toLowerCase()) && e.name !== w && (o.game === "b" || o.game === game) && o.themes.some(t => e.themes.includes(t))); if (near.length) put("odd", 2.2, { n: near.filter(([, o]) => o.pos === "n").map(x => x[0]), a: near.filter(([, o]) => o.pos === "a").map(x => x[0]) }); }
       if (groupSeen.size > 400) groupSeen.clear();
       // What it is made of: a crab's pincers, a skeleton's ribs. A crab has no pelt, whatever other beasts have
-      const body = ["monster", "beast", "boss", "god"].includes(e.cat) && THEMES.bodyOf(e.name, e.cat);
+      const body = ["monster", "beast", "boss", "god"].includes(e.cat) && !MET.has(e.name) && THEMES.bodyOf(e.name, e.cat);
       if (body) { const has = new Set(body.parts); for (const g of out) g.n = g.n.filter(w => has.has(w) || !THEMES.BEASTLY.has(w) || e.name.includes(w)); put("body", 5, { why: "body", n: body.parts.filter(okWord) }); if (!TABLES[e.cat] && THEMES.LAIRS[body.kind]) put("lair", 5, { why: "lair", n: THEMES.LAIRS[body.kind].filter(okWord) }); }
       const all = (e.cat === "unique" ? uniqueGroups(e, game, out) : TABLES[e.cat] ? tableGroups(e, game, out) : out).filter(g => g.n.length || g.a.length || g.who.length || g.hues.length || g.jokes.length);
       if (body && /^(?:human|noble)$/.test(body.kind)) for (const g of all) if (g.cell === "body") g.weight *= 0.4;      // everyone has a heart and a hand: it says less about them
@@ -181,7 +189,7 @@
       const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !NODE_DULL.test(w) && !STATS.test(w)))] }), hues = [];
       for (const g of felt) {
         if (g.kind === "mood" && g.hues.length) hues.push(...g.hues.map(w => [w, g.weight]));
-        const cell = g.kind === "piece" ? "name" : g.kind === "theme" ? "about" : g.kind === "kind" ? "kind" : "mods";
+        const cell = g.kind === "piece" ? "name" : /^(?:theme|general)$/.test(g.kind) ? "about" : g.kind === "kind" ? "kind" : "mods";
         if (g.kind !== "idea") put(cell, { ...g, hues: [] }, g.weight, g.kind);
       }
       // what its own words and mods touch on: the kind of item apart from what it does
@@ -212,8 +220,8 @@
       league: { name: 22, about: 18, people: 30, mechanics: 10, rewards: 9, area: 8 }
     };
     // where the word groups every thing already has belong
-    const CELL_FOR = { skill: { piece: "name", theme: "does" }, support: { piece: "name", theme: "does", kind: "other" }, boss: { piece: "name", theme: "about", kind: "other", body: "body" }, notable: { piece: "name", theme: "about", mood: "does" },
-      base: { piece: "name", theme: "material" }, currency: { piece: "name", theme: "does", mood: "does", kind: "other" }, league: { piece: "name", kind: "about" } };
+    const CELL_FOR = { skill: { piece: "name", theme: "does", general: "does" }, support: { piece: "name", theme: "does", general: "does", kind: "other" }, boss: { piece: "name", theme: "about", general: "about", kind: "other", body: "body" }, notable: { piece: "name", theme: "about", general: "about", mood: "does" },
+      base: { piece: "name", theme: "material", general: "material" }, currency: { piece: "name", theme: "does", general: "does", mood: "does", kind: "other" }, league: { piece: "name", kind: "about", general: "about" } };
     Object.assign(CELL_FOR, { god: CELL_FOR.boss, keystone: CELL_FOR.notable, socket: CELL_FOR.currency, mechitem: CELL_FOR.currency });
     const DAMAGE = new Set(["fire", "cold", "lightning", "chaos", "physical", "poison", "blood"]), MATERIALS = [[/leather|hide|pelt|skin|fur|buckskin|suede/i, "Hide Sinew Pelt Tannery Rawhide Stitch Fur Hoof"], [/silk|cloth|linen|satin|wool|cotton|velvet|robe|garb|woven|sash/i, "Silk Thread Velvet Loom Weave Needle Tapestry Hem"], [/bone|skull|ivory|horn|tusk|fang|antler/i, "Bone Ivory Horn Marrow Skull Tusk Rib Antler"],
       [/gold|brass|bronze|copper|silver|gilt/i, "Bronze Copper Silver Ore Ingot Smelter Vein Nugget"], [/wood|oak|driftwood|bark|branch|ash|yew|bow$|staff$|wand$|quarterstaff$/i, "Timber Bark Splinter Grain Root Sapling Oak Heartwood"], [/amber|amethyst|sapphire|ruby|topaz|opal|diamond|moonstone|jade|coral|crystal|prismatic|jewel/i, "Crystal Gemstone Facet Prism Lustre Geode Quartz Shard"], [/iron|steel|chain|mail|plate|ring|sword|axe|mace|blade|maul|claw|dagger/i, "Steel Iron Rivet Alloy Ingot Temper Rust Slag"]];

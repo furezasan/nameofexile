@@ -20,11 +20,11 @@
        One ranking for every pick, and nothing in it is ordered by hand. Each kind of connection has a length, lengths add up along the way, and the longer the way
        the rarer. What a boss of a league drops (1 + 1) comes before an item whose flavour text names that boss (1 + 3). What many things share is worth less to each.
        The connections are those of the Name Graph (js/ties.js, made by tools/build-graph.mjs): what is added there is in the names as well. A new kind needs a length here */
-    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, cameWith: 3, next: 3.5, ours: 4, theme: 4 }, FARTHEST = 6, FADES = 0.45;
+    const FAR = { same: 0.5, inIt: 1, drops: 1, lives: 1.5, opens: 1.5, used: 1.5, named: 1.5, fits: 1.5, story: 2, base: 2, near: 2, wins: 2, says: 3, mention: 3, cameWith: 3, next: 3.5, ours: 4, theme: 4, general: 4 }, FARTHEST = 6, FADES = 0.45;
     // The graph's kinds of connection by number, and how the generator speaks of one from either side
     const TIE_KINDS = { 0: ["story", "kin", "kin"], 1: ["mention", "folk", "kin"], 2: ["says", "kin", "kin"], 3: ["drops", "loot", "drops"], 4: ["wins", "kin", "kin"], 5: ["opens", "content", "content"], 6: ["same", "kin", "kin"], 7: ["ours", "kin", "kin"], 8: ["same", "kin", "kin"],
       9: ["lives", "area", "boss"], 10: ["next", "kin", "kin"], 13: ["mention", "kin", "kin"], 14: ["cameWith", "kin", "kin"], 15: ["inIt", "content", "content"], 17: ["base", "worn", "made"], 18: ["named", "kin", "kin"], 19: ["used", "content", "content"], 21: ["inIt", "kin", "kin"], 23: ["inIt", "kin", "kin"], 24: ["story", "kin", "kin"], 25: ["mention", "folk", "kin"] };
-    const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set(["theme", "ours", "cameWith", "base"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another
+    const HUBS = new Set(["league", "class", "base", "expansion"]), WAY_ENDS = new Set(["theme", "ours", "cameWith", "base", "general"]), PERSON = new Set(["boss", "god"]);      // a way ends at these: half the game came out with one league or another
     let tieAt = null;
     function tiesOf(e, game, to1) {      // to1: is it tied to this one?      // [entry, kind, how it is said from here, rel]
       if (!tieAt) {
@@ -47,6 +47,7 @@
       add("drops", [...new Set(names.flatMap(n => dropsOf.get(n) || []))].filter(n => !dropsElsewhere(o.name, n, game)).map(n => find(n, items)).filter(Boolean), "loot");
       if (!close) return out;
       if (!tagged) groupsOf(entries.find(x => x.cat === "league"), game);      // makes the lists used here
+      for (const [, , l] of generalOf(o)) add("general", l.map(k => { const at = k.indexOf("|"); return find(k.slice(at + 1), [k.slice(0, at)]); }).filter(x => x && x !== o));      // what else has to do with fishing
       add("story", bondedTo(o, game).filter(here));      // told in the stories, with no line in the graph yet
       add("drops", (dropFrom.get(o.name) || []).filter(w => !dropsElsewhere(w, o.name, game)).map(w => find(w, WHO) || find(w.split(",")[0], WHO)).filter(Boolean), "drops");
       const atlas = atlasTied(o, game, true).filter(([x]) => here(x));

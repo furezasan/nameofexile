@@ -2,7 +2,7 @@
     function sidesFor(c) {      // [the word before, the word after]
       const of = e => { const p = { ...knitParts(e, c), e }, t = turnOf(e), l = t ? [...t.words].filter(w => okWord(w) && w.length > 2 && !mixBad(w)) : []; 
         if (l.length) return { ...p, a: [], o: [], w: [], n: l.map(w => ({ w })) };
-        for (const { w } of phraseOf(e)) if (w.length > 3 && w.length < 10 && okWord(w) && !mixBad(w)) (isAdjective(w) ? p.a : p.n).push({ w, named: true }, { w, named: true });      // every word of its name gets its turn
+        for (const { w } of phraseOf(e)) if (!(w === "Master" && e.cat === "boss") && w.length > 3 && w.length < 10 && okWord(w) && !mixBad(w)) (isAdjective(w) ? p.a : p.n).push({ w, named: true }, { w, named: true });      // every word of its name gets its turn
         return p;
       };      // an item by its mods or its text: those words only
       if (c.picks) { const l = c.picks.map(of); if (curClass && l.length < 2) l.push(knitClass(c)); return l.length > 1 ? shuffled(l) : Math.random() < 0.4 ? [l[0], l[0]] : (near => (near ? shuffled([l[0], of(near)]) : [l[0], l[0]]))(pick(bondsOf(c.picks[0], c.game).filter(b => b.name && b.x && b.x.themes && b.x !== c.picks[0]).map(b => b.x))); }

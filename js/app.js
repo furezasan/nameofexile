@@ -28,7 +28,7 @@
   const keyOf = e => e.cat + "|" + e.name;
   let byKey = new Map(gen.entries.map(e => [keyOf(e), e]));
   // The entry for a pick. A word of the player's own is made on the spot: "own|McFly"
-  const entryFor = k => byKey.get(k) || (k.startsWith("own|") ? gen.ownWord(k.slice(4)) : null);
+  const entryFor = k => byKey.get(k) || (k.startsWith("own|") ? gen.ownWord(k.slice(4)) : k.startsWith("quote|") && !loading ? gen.lineNamed(k.slice(6)) : null);
 
   // The same thing in the other box, whatever its kind or capitals
   const sameName = (a, b) => a.slice(a.indexOf("|")).toLowerCase() === b.slice(b.indexOf("|")).toLowerCase();
@@ -169,7 +169,21 @@
     clearTimeout(readyTimer);
     readyTimer = setTimeout(() => { const w = wanted(), key = wantedKey(w); if (!ready || ready.key !== key || ready.gen !== gen) ready = { key, gen, result: make(w) }; }, 400);      // after the name has popped in (0.35s)
   }
+  // The long lines of the game that is on, once the full list is in
+  const linesIn = new Set();
+  function needLines() {
+    if (loading || !gen.addLines) return;
+    for (const g of state.game === "any" ? ["1", "2"] : [state.game]) if (!linesIn.has(g)) {
+      linesIn.add(g);
+      const s = document.createElement("script");
+      s.src = "js/lines" + g + ".game.js"; s.async = true;
+      s.onload = () => { gen.addLines(g, window.NOE_LINES[g]); window.NOE_LINES[g] = ""; };
+      s.onerror = () => linesIn.delete(g);
+      document.body.append(s);
+    }
+  }
   function roll() {
+    needLines();
     undoStack = [];
     rollWhenLoaded = loading && (pendingPicks.length > 0 || state.chips.some(k => !entryFor(k)));   // a pick that is only in the full list
     if (rollWhenLoaded) return;
@@ -590,11 +604,10 @@
 
   // The chosen class's ascendancies. "Any" is the whole class.
   const ascName = a => a.replace(/[@+]/g, " ").trim().replace(/\s+/g, " ");
-  // Its picture behind the name. PoE1 has none of a class by itself, so one of its ascendancies stands for it; the Scion's share one, without a portrait
-  let artNow = null, standIn = {};
+  // Its picture behind the name. With no ascendancy it is the class by itself; the Scion's ascendancies share one, without a portrait
+  let artNow = null;
   function showArt(c) {
-    const one = state.asc || (state.game === "2" ? c && c.name : c && (standIn[c.key] = standIn[c.key] || ascName(c.asc[Math.floor(Math.random() * c.asc.length)])));
-    const src = c ? "img/art/" + state.game + "-" + (c.key === "scion" ? "scion" : slug(one)) + ".webp" : null;
+    const src = c ? "img/art/" + state.game + "-" + (!state.asc ? slug(c.name) : c.key === "scion" ? "scion-ascended" : slug(state.asc)) + ".webp" : null;
     if (src === artNow) return;
     artNow = src;
     const clear = () => { for (const old of el.art.children) { old.className = "out"; setTimeout(() => old.remove(), 380); } };
@@ -937,7 +950,7 @@
     }
     pendingPicks = [];
     renderPicks();
-    if (rollWhenLoaded) roll(); else prepare();
+    if (rollWhenLoaded) roll(); else { needLines(); prepare(); }
     fontsIn.then(reveal);
     pickers.forEach(p => p.refresh());
   }

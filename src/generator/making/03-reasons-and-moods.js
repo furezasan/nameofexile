@@ -4,7 +4,7 @@
     function whyWord(id, word, game) {
       const e = byId.get(id);
       if (!e || GROUPLESS.has(e.cat) || e.full.toLowerCase().includes(word.toLowerCase().replace(/s$/, ""))) return null;
-      const has = g => [g.n, g.a, g.who, g.hues, g.jokes].some(l => l.includes(word)), gs = groupsOf(e, game).filter(has).sort((p, q) => (q.kind === "piece") - (p.kind === "piece") || atlasIds.has(e.id) && !!q.sign - !!p.sign || q.weight - p.weight), g = gs[0];
+      const has = g => [g.n, g.a, g.who, g.hues, g.jokes].some(l => l.includes(word)), gs = groupsOf(e, game).filter(has).sort((p, q) => (q.kind === "piece") - (p.kind === "piece") || (p.kind === "general") - (q.kind === "general") || atlasIds.has(e.id) && !!q.sign - !!p.sign || q.weight - p.weight), g = gs[0];
       if (!g || g.kind === "piece") return null;
       if (g.sign === "legacies") return /^(?:Amethyst|Basalt|Bismuth|Diamond|Gold|Granite|Jade|Quicksilver|Ruby|Sapphire|Silver|Stibnite|Sulphur|Topaz)$/.test(word) ? "Legacy of " + word : "legacies";
       if (g.sign) return SIGN_SAID[g.sign] || "its mods";
@@ -43,7 +43,7 @@
       const forms = of ? ["{x}Of{y}", "{x}Of{y}", "The{x}Of{y}"] : adj ? ["{x}{y}", "The{x}{y}"] : ["{x}{y}", "{x}{y}", "{y}Of{x}", "The{x}{y}"];
       return joinTwo(pick(forms), "x", a, e, "y", b, twinOf(e), recent, "told-echo");
     }
-    const HIDE_MORE = 0.12, MOOD_MUCH = { boss: 1.5, god: 1.4, league: 2.2, build: 2.4, meta: 1.4, place: 1.5, card: 1.6, quest: 1.6, writing: 1.6, mechanic: 1.5, base: 1.5, mechitem: 1.3, keystone: 1.3, notable: 1.3 };      // those that must keep their name need it more
+    const HIDE_MORE = 0.12, MOOD_MUCH = { boss: 1.5, god: 1.4, league: 2.2, build: 2.4, meta: 1.4, place: 2.0, card: 1.6, quest: 1.6, writing: 1.6, mechanic: 1.5, base: 1.5, mechitem: 1.3, keystone: 1.3, notable: 1.3 };      // those that must keep their name need it more
     const HUE_ONE = ["{x}{a}", "The{x}{a}", "{x}{a}"], HUE_TWO = ["{x}{n}", "{x}{n}", "The{x}{n}"], HUE_OF = ["{n}Of{o}", "{n}And{o}", "{n}Before{o}", "The{n}Knew{o}", "Beneath{n}And{o}"];
     const HUE_JOKES = ["Too{x}For{a}", "Slightly{x}{a}", "{x}{n}Andy", "My{n}Is{x}", "Mildly{x}{n}", "{x}{a}Moment", "{x}{n}Enjoyer"];
     // By its mods alone, or with its name: CrimsonNewt, BurningBond, SalamanderAndPulse

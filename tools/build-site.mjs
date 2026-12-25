@@ -16,7 +16,7 @@ for (const name of SITE) await cp(new URL(name, root), new URL(name, dist), { re
 const js = new URL("js/", dist);
 for (const f of await readdir(js)) {
   if (!f.endsWith(".js")) { await rm(new URL(f, js)); continue; }      // nothing half written
-  if (f !== "data.game.js" && f !== "ties.js") await writeFile(new URL(f, js), strip(await readFile(new URL(f, js), "utf8")));      // the long list is data only
+  if (!/^(?:data|lines\d)\.game\.js$/.test(f) && f !== "ties.js") await writeFile(new URL(f, js), strip(await readFile(new URL(f, js), "utf8")));      // the long list is data only
 }
 await writeFile(new URL("graph/graph.js", dist), strip(await readFile(new URL("graph/graph.js", dist), "utf8")));
 console.log("Site files copied to " + fileURLToPath(dist));

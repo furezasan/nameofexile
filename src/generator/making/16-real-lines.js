@@ -12,9 +12,14 @@
         const things = new Set();
         for (const e of entries) if (e.cat !== "quote") for (const t of e.tokens) if (t.pos === "n" && !t.derived && !t.loose && !t.silly && /^[A-Z][a-z]{2,}$/.test(t.w) && !isAdjective(t.w) && !MIX_OUT.has(t.w)) things.add(t.w.toLowerCase());
         lineSlots = { things, by: new Map(), theme: new Map(), from: new Map(), all: [] };
-        for (const q of entries) if (q.cat === "quote" && q.full.length <= MAX_LEN + 8) {
-          const ws = q.name.split(/\s+/), low = ws.map(w => w.toLowerCase().replace(/[^a-z']/g, ""));
-          if (ws.length < 3 || ws.length > 7 || low.some(w => !w) || /^(?:okay so|so confusing|like stepping|locked i)/i.test(q.name) || /[^A-Za-z' ]/.test(q.name) || ws.slice(1).some((w, i) => /^[A-Z]/.test(w) && w !== "I" && !/^I'/.test(w) && low[i + 1] !== "exile" && !THEMES.NAMES.has(w))) continue;       // two sentences run together
+        for (const q of entries) if (q.cat === "quote") slotLine(q);
+      }
+      return lineSlots;
+    }
+    function slotLine(q) {      // where a word of yours could go in this line
+          if (q.full.length > MAX_LEN + 8) return null;
+          const things = lineSlots.things, ws = q.name.split(/\s+/), low = ws.map(w => w.toLowerCase().replace(/[^a-z']/g, ""));
+          if (ws.length < 3 || ws.length > 7 || low.some(w => !w) || /^(?:okay so|so confusing|like stepping|locked i)/i.test(q.name) || /[^A-Za-z' ]/.test(q.name) || ws.slice(1).some((w, i) => /^[A-Z]/.test(w) && w !== "I" && !/^I'/.test(w) && low[i + 1] !== "exile" && !THEMES.NAMES.has(w))) return null;       // two sentences run together
           const spots = [];
           low.forEach((w, i) => {
             if (!i || low.some((x, j) => j !== i && w.length > 3 && x.startsWith(w.slice(0, 4)))) return;      // a deal's a deal
@@ -25,17 +30,15 @@
               spots.push({ i, det: LINE_DET.test(low[i - 1]) ? low[i - 1] : "", many: /[^su]s$/.test(w), themes: THEMES.themesOfWord(cap(w)), thin: low.filter((x, j) => j !== i && !LINE_THIN.test(x.replace(/'/g, ""))).length < 1 });
           });
           for (let i = spots.length; i--;) if (spots[i].thin) spots.splice(i, 1);
-          if (!spots.length || /^(?:and|or|but|nor)$/.test(low[0])) continue;
+          if (!spots.length || /^(?:and|or|but|nor)$/.test(low[0])) return null;
           const s = { q, ws: ws.map(w => cap(lettersOnly(w))), spots, salty: SALTY.test(q.full) || SLANG.test(q.full) };
-          lineSlots.all.push(s);
+          lineSlots.all.push(s); if (slotOf) slotOf.set(q.id, s);
           for (const m of (q.desc || "").matchAll(/([^,]+) line/g)) for (const w of [m[1].trim().toLowerCase(), ...(voiceTies.get(m[1].trim().toLowerCase()) || [])]) keepIn(lineSlots.by, w, s);
           for (const m of (q.desc || "").matchAll(/(?:^|, )From (.+?)(?=, From |, [^,]+ line|$)/g)) keepIn(lineSlots.from, m[1].toLowerCase(), s);
           for (const t of new Set(spots.flatMap(p => p.themes || []))) keepIn(lineSlots.theme, t, s);
-        }
-      }
-      return lineSlots;
+          return s;
     }
-    const saidBy = who => { const L = lineSlots, k = who.toLowerCase(); return L.by.get(k) || L.by.get(k.replace(/^the /, "")) || L.by.get(k.split(",")[0]) || []; };
+    const saidBy = who => { const L = lineSlots, k = who.toLowerCase(); return L.by.get(k) || L.by.get(k.replace(/^the /, "")) || L.by.get(k.split(",")[0]) || (THEMES.NAMES.has(who.split(" ")[0]) && L.by.get(k.split(" ")[0])) || []; };
     /* Real lines are a pattern, not a name: each is cut into who, what they do and the rest, and put together again with a word of the pick or of another line.
        "Your luck runs out" + Fog -> YourFogRunsOut, "Toxic spite" -> ToxicMadness, "You cower in fear" -> CowerInTheFog */
     const CUT_ONE = /^(?:is|was|has|will|shall|must|can|cannot|never|[a-z]{2,}[^su\W]s|[a-z]+(?:ches|shes))$/, CUT_MANY = /^(?:are|were|have|will|shall|must|can|cannot|never|slowly|gather|pile|become|overflow|constrict|fall|rise|burn|bleed|whisper|scream|hunger|wait|watch|sing|weep|howl|march|remember|know|call|grow|feed|return|die|sleep|get|pour|surround|follow)$/, CUT_NOT = /^(?:always|across|towards|afterwards|besides|perhaps|its|his|hers|ours|yours|theirs|was a|this|less|thus|eyes|skies|hands|wings|winds|bones|words|lies|tears|claws|embers|others|ones|[a-z]+ers)$/, CUT_END = /(?:The|A|An|Of|To|For|And|Or|With|By|In|My|Your|His|Her|Their|Is|Are|Was|Who|That|What|As|Than|So|Karui|Exile|Monkeys|Brother|Sister|Friend)$/;
