@@ -2,8 +2,10 @@
 // Used by tools/build-graph.mjs. The same data always gives the same map.
 const PULL = { 0: 3, 1: 1, 3: 1, 5: 1, 8: 6, 9: 0.3 };      // ties between people shape the map; classes speak of everyone, so they stay off it
 // What a region is called, by a name in it. Ours, like the regions themselves
-const REGIONS = { "The Shaper": "The Atlas", Kaom: "The Karui", Doryani: "The Vaal", Chitus: "The Eternal Empire", Dominus: "The Templars", Malachai: "Malachai's Circle", Sin: "Sin And The Beast", Kulemak: "Lords Of Undeath", Einhar: "The First Ones", Lycia: "The Sanctum", Merveil: "The Coast", Varashta: "The Maraketh", Oriana: "The Twilight Order", Dannig: "The Kalguur", Xesht: "The Breach", Solaris: "Sun And Moon", Velka: "The Sovereign" };
+const REGIONS = { "The Shaper": "The Atlas", Kaom: "The Karui", Doryani: "The Vaal", Chitus: "The Eternal Empire", Dominus: "The Templars", Malachai: "Malachai's Circle", Sin: "Sin And The Beast", Kulemak: "Lords Of Undeath", Einhar: "The First Ones", Lycia: "The Sanctum", Merveil: "The Coast", Varashta: "The Maraketh", Oriana: "The Twilight Order", Dannig: "The Kalguur", Xesht: "The Breach", Solaris: "Sun And Moon", Velka: "The Sovereign", Catarina: "The Syndicate" };
 const SMALLEST = 4;
+// How big the graph is taken to be when regions form. Measured by its real size, every tie added anywhere would loosen all the regions, until two that have nothing to do with it become one
+const SCALE = 4900;      // anything from 4600 to 5100 gives the same regions
 
 globalThis.window ??= {}; await import("../graph/settle.js");
 const { step, radius } = window.NOE_SETTLE;
@@ -11,7 +13,7 @@ const { step, radius } = window.NOE_SETTLE;
 export function layOut(nodes, links, isClass) {
   const adj = nodes.map(() => new Map()), tie = (a, b, w) => adj[a].set(b, (adj[a].get(b) || 0) + w);
   for (const [a, b, t] of links) if (PULL[t] && !isClass(a) && !isClass(b)) { tie(a, b, PULL[t]); tie(b, a, PULL[t]); }
-  const all = nodes.map((_, i) => i).filter(i => adj[i].size), deg = adj.map(m => [...m.values()].reduce((s, x) => s + x, 0)), total = deg.reduce((a, b) => a + b, 0);
+  const all = nodes.map((_, i) => i).filter(i => adj[i].size), deg = adj.map(m => [...m.values()].reduce((s, x) => s + x, 0)), total = SCALE;
 
   /* regions: each name joins the neighbours it is tied to more than chance would have it, then the groups do the same (Louvain) */
   let A = new Map(all.map(i => [i, adj[i]])), size = new Map(all.map(i => [i, deg[i]])); const of = new Map(all.map(i => [i, i]));
