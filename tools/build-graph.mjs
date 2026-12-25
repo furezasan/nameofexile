@@ -7,6 +7,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
 import { flavour, plain, sentences, spoken } from "./lore-lines.mjs";
+import { TIES as FISHING, QUEST_NAME } from "./fishing.mjs";
 import { writings } from "./writings.mjs";
 import { AREAS, FOLK, FULL as LONG } from "./league-names.mjs";
 import { buildGenerator } from "./build-generator.mjs";
@@ -452,6 +453,14 @@ for (const e of entries) if (/^Passive mastery/.test(e.desc)) for (const w of e.
   let m = nodes.find(n => n.name === e.name && n.cat === "notable"); if (!m) { nodes.push(m = { name: e.name, cat: "notable", game: "1" }); call(m.name, m); } link(m, s, KNOWN, "is the mastery for", "has the mastery", "1");
 }
 
+// Fishing: Krillson, the quest, the rods, the fish and what is said of them all (tools/fishing.mjs)
+{
+  const TYPE = { T: 0, V: 2, F: 1, U: USED, K: KNOWN, Q: QUEST }, find = name => { const n = nodes.find(n => n.name === name) || (/ /.test(name) ? null : who(name)); if (n) return n; const e = entries.find(e => e.name === name && !["quote", "prefix", "suffix", "mtx"].includes(e.cat)); if (!e) throw new Error("no " + name); const m = { name, cat: e.cat, game: e.game }; nodes.push(m); call(name, m); return m; };
+  const k = person("Krillson", "1"), q = { name: QUEST_NAME, cat: "quest", game: "1", own: true, lines: [] }; nodes.push(q); quests.set("1" + QUEST_NAME, q); if (!/^Krillson, /.test(k.name)) throw new Error("Krillson is " + k.name);
+  says.set(q, placesOf("1", "talk").filter(r => /^Krillson/.test(r.who) && r.topic === "_have_rod").map(r => ["Krillson", r.text, "1"]));
+  for (const [a, how, back, b, type, text, by] of FISHING) link(find(a), find(b), TYPE[type], how, back, "1", text ? line(text, by) : undefined);
+}
+
 // The versions of a base or a unique belong to it
 for (const e of entries) {
   const m = (e.cat === "base" || e.cat === "unique") && /^(Runeforged|Runemastered|Synthesised|Foulborn) (.+)$/.exec(e.name), p = m && entries.find(x => x.cat === e.cat && x.name === m[2]); if (!p) continue;
@@ -525,7 +534,9 @@ data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== 
     for (const [k, q] of quests) if (k[0] === g) put(q.name, at.get(q));
     const story = new Set(links.filter(l => l.type === ACT && l.b.game === g).map(l => l.a));      // The Wetlands you go through, not the map
     for (const n of [...story, ...shown]) if (n.cat === "place" ? story.has(n) || n.game === "b" && !everywhere.has(n.name) || n.game === g && !everywhere.has(n.name) : (n.game === g || n.game === "b") && (isPerson(n) || n.cat === "faction")) { const short = n.name.split(", ")[0], main = isPerson(n) && who(short); put(short, at.get(main && at.has(main) ? main : n)); if (n.short) put(n.short, at.get(n)); }
-    for (const r of placesOf(g, "talk")) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
+    const ofKrillson = g === "1" ? JSON.parse(readFileSync(new URL("raw/repoe1-npc.json", import.meta.url), "utf8")).filter(x => /\bKrillson\b/.test(x.text) && x.npcs[0] !== "Krillson").map(x => ({ topic: "Krillson", who: x.npcs[0], text: x.text })) : [];
+    const topicOf = r => (/^Krillson/.test(r.who) ? (/^(_|Introduction|Claim)/.test(r.topic) ? QUEST_NAME : r.topic.replace(/^FishChat|, Master Cartographer$/g, "")) : r.topic);
+    for (const r of [...placesOf(g, "talk").map(r => ({ ...r, topic: topicOf(r) })), ...ofKrillson]) { const q = (g === "2" ? about(r.topic) : undefined) ?? by.get(key(r.topic)), text = r.text.replace(/[{}]/g, "").trim(); if (q === undefined || !text || /\bDNT\b/.test(text) || had.has(q + text)) continue; had.add(q + text); const w = who(r.who); (talk[q] ||= []).push([at.has(w) ? at.get(w) : -1, r.who, text, +g]); n++; }
   }
   // An item's own text, where no tie shows it already
   const mottos = new Set(flavour.filter(f => f.blood).map(f => f.name));

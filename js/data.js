@@ -77,7 +77,7 @@ window.NOE_CATEGORIES = {
 
 /* What some of them are, where the list they are in says too little: Unholy Might is no debuff and a Breachlord no god.
    The names stay in their lists, so older links still find them. */
-window.NOE_KINDS = "mechanic:Stat=Life on Block,Block Recovery,Stun Chance,Weapon Swap Speed,Deflect Effect,Magnitude,Presence Radius,Average Hit,Damaging Ailment,Non-Damaging Ailment,Leech,Maximum Life,Maximum Mana,Life Regeneration,Mana Regeneration,Life Recoup,Energy Shield Recharge,Block Chance,Spell Block,Evade Chance,Damage Reduction,Elemental Resistance,Maximum Resistance,Damage Taken,Critical Hit Chance,Critical Damage Bonus,Critical Strike Multiplier,Critical Strike Chance,Physical Damage,Fire Damage,Cold Damage,Lightning Damage,Chaos Damage,Elemental Damage,Spell Damage,Attack Damage,Area Damage,Projectile Damage,Projectile Speed,Melee Damage,Minion Damage,Double Damage,Damage Multiplier,Skill Speed,Action Speed,Warcry Speed,Trap Throwing Speed,Totem Placement Speed,Weapon Range,Skill Duration,Cooldown Recovery Rate,Life on Hit,Life on Kill,Mana on Kill,Mana Leech,Mana Cost,Curse Limit,Curse Effect,Aura Effect,Flask Charges,Flask Effect,Utility Flask,Life Flask,Mana Flask,Frenzy Charge,Endurance Charge,Maximum Charges,Rage Effect,Ailment Threshold,Ailment Magnitude,Ignite Duration,Freeze Duration,Freeze Buildup,Shock Effect,Chill Effect,Poison Duration,Bleeding Duration,Damage over Time Multiplier,Exposure Effect,Wither Effect,Blind Effect,Stun Duration,Stun Buildup,Stun Recovery,Hit Chance,Quiver Effect,Deflection Rating,Deflect Chance,Item Rarity,Item Quantity,All Attributes,Attribute Requirements,Gem Level,Global Defences,Omniscience,Devotion,Experience Gain,Strength,Dexterity,Intelligence,Energy Shield,Evasion,Mana,Life,Armour,Block,Life Leech,Critical Strike,Critical Hit,Ward,Runic Ward,Spirit,Spell Suppression,Rage,Accuracy,Attack Speed,Cast Speed,Area of Effect,Resistance,Fire Resistance,Cold Resistance,Lightning Resistance,Chaos Resistance,Penetration,Regeneration,Reservation,Deflect,Presence,Overkill,Toughness,Power Charge,Thorns,Light Radius;ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal;mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline";
+window.NOE_KINDS = "mechanic:Stat=Fishing Line Strength,Fishing Pool Consumption,Fishing Range,Quantity of Fish Caught,Rarity of Fish Caught,Size of Fish Caught,Fish Bite Sensitivity,Reeling Stability,Reeling Speed,Fish School Size,Krillson Affection,Tasalio's Ire,Molten One Confusion,Life on Block,Block Recovery,Stun Chance,Weapon Swap Speed,Deflect Effect,Magnitude,Presence Radius,Average Hit,Damaging Ailment,Non-Damaging Ailment,Leech,Maximum Life,Maximum Mana,Life Regeneration,Mana Regeneration,Life Recoup,Energy Shield Recharge,Block Chance,Spell Block,Evade Chance,Damage Reduction,Elemental Resistance,Maximum Resistance,Damage Taken,Critical Hit Chance,Critical Damage Bonus,Critical Strike Multiplier,Critical Strike Chance,Physical Damage,Fire Damage,Cold Damage,Lightning Damage,Chaos Damage,Elemental Damage,Spell Damage,Attack Damage,Area Damage,Projectile Damage,Projectile Speed,Melee Damage,Minion Damage,Double Damage,Damage Multiplier,Skill Speed,Action Speed,Warcry Speed,Trap Throwing Speed,Totem Placement Speed,Weapon Range,Skill Duration,Cooldown Recovery Rate,Life on Hit,Life on Kill,Mana on Kill,Mana Leech,Mana Cost,Curse Limit,Curse Effect,Aura Effect,Flask Charges,Flask Effect,Utility Flask,Life Flask,Mana Flask,Frenzy Charge,Endurance Charge,Maximum Charges,Rage Effect,Ailment Threshold,Ailment Magnitude,Ignite Duration,Freeze Duration,Freeze Buildup,Shock Effect,Chill Effect,Poison Duration,Bleeding Duration,Damage over Time Multiplier,Exposure Effect,Wither Effect,Blind Effect,Stun Duration,Stun Buildup,Stun Recovery,Hit Chance,Quiver Effect,Deflection Rating,Deflect Chance,Item Rarity,Item Quantity,All Attributes,Attribute Requirements,Gem Level,Global Defences,Omniscience,Devotion,Experience Gain,Strength,Dexterity,Intelligence,Energy Shield,Evasion,Mana,Life,Armour,Block,Life Leech,Critical Strike,Critical Hit,Ward,Runic Ward,Spirit,Spell Suppression,Rage,Accuracy,Attack Speed,Cast Speed,Area of Effect,Resistance,Fire Resistance,Cold Resistance,Lightning Resistance,Chaos Resistance,Penetration,Regeneration,Reservation,Deflect,Presence,Overkill,Toughness,Power Charge,Thorns,Light Radius;ailment:Buff=Unholy Might,Onslaught;ailment:Charge=Frenzy,Endurance;god:Breachlord=Chayula,Esh,Tul,Uul-Netol,Xoph;god:Demon=Beidat,Ghorr;god:Lich=Kurgal;mechanic:Bloodline=Chaos Bloodline,Oshabi Bloodline,Nameless Bloodline,Catarina Bloodline,Aul Bloodline,Lycia Bloodline,Olroth Bloodline,Farrul Bloodline,Delirious Bloodline,Breachlord Bloodline,Saresh Bloodline,Velka Bloodline,Abyssal Bloodline";
 
 window.NOE_DATA = `
 # skill
@@ -1017,7 +1017,7 @@ b @Kalandra
 b @Zana
 2 @Zarokh, the Temporal
 
-1 @Krillson, Master Fisherman | Fishing secrets, fisherman, winding pier
+1 @Krillson, Master Fisherman {sea} | Fishing secrets, fisherman, winding pier
 # monster
 1 Ghastly Fisherman | Fishing
 1 Illegal Fisherman | Tormented spirit, fishing
@@ -1445,6 +1445,7 @@ b ^Vaal
 2 Waystone
 b @Wraeclast
 # quest
+1 Claim Fish Reward {sea} | The fishing quest, Krillson
 1 Enemy at the Gate | Act 1 quest
 1 Mercy Mission | Act 1 quest
 1 Breaking -Some Eggs | Act 1 quest
@@ -2011,6 +2012,32 @@ b Non-Damaging Ailment | Chill, freeze, shock and electrocute
 1 Hallowing Flame {holy} | Buff
 b Aftershock {war} | Slams again
 b Leech {blood} | Life leech, mana leech
+b Fishing {sea} | Fishing rod, Krillson, angling
+1 Exotic Fish {sea} | Fishing, Song of the Sirens
+1 Corrupted Fish {sea,vaal} | Fishing
+1 Foulborn Fish {sea} | Fishing
+1 Abyssal Fish {sea} | Fishing, The Wellhook
+1 Scourged Fish {sea} | Fishing
+1 Divine Fish {sea,holy} | Fishing
+1 Ancient Fish {sea} | Fishing, wishes
+1 Unique Fish {sea} | Fishing, Reefbane
+1 Dead Fish {sea} | Fishing, The Wellhook
+1 Red Herring {sea} | Krillson, fishing
+1 Fishing Hole {sea} | Magmatic, bestiary lures
+1 Ley Fishing Line {sea} | Winding Pier
+b Fishing Line Strength {sea} | How strong the line is
+b Fishing Pool Consumption {sea} | How fast a pool runs dry
+b Fishing Range {sea} | How far you cast
+b Quantity -of Fish Caught {sea} | More fish
+b Rarity -of Fish Caught {sea} | Rarer fish
+1 Size -of Fish Caught {sea} | Bigger fish
+1 Fish Bite Sensitivity {sea} | Talisman
+1 Reeling Stability {sea} | Fishing
+1 Reeling Speed {sea} | Fishing
+1 Fish School Size {sea} | Fishing
+1 @Krillson Affection {sea} | Per fish gifted, Krillson
+1 @Tasalio's Ire {sea,karui} | Per fish caught
+1 Molten One Confusion {sea,fire} | Per fish gifted
 b Overkill {war,physical} | Damage past death
 b Taunt {war} | Makes enemies attack you
 1 Unnerve {madness} | Debuff, more spell damage taken

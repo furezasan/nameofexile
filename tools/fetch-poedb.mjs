@@ -26,7 +26,7 @@ const foulborn = html => [...new Set([...html.matchAll(/<a class="UniqueItems Un
 const plain = t => t.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const linked = html => [...html.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])).filter(n => !/DNT/.test(n)), saying = html => plain((/<div class="FlavourText">([\s\S]*?)<\/div>/.exec(html) || [])[1] || "");
 const areaPage = html => new Map(html.split(/(?=<div class="property">Id: )/).slice(1).map(p => [(/^<div class="property">Id: <span[^>]*>([^<]+)</.exec(p) || [])[1], { bosses: linked((/Boss Fights: ([\s\S]*?)<\/span><\/div>/.exec(p) || [])[1] || ""), says: saying(p) }]));
-const pageOf = name => name.replace(/ /g, "_").replace(/['’,]/g, "").replace("ö", "%C3%B6");
+const pageOf = name => name === "Krillson, Master Fisherman" ? "Krillson%2C_Master_Fisherman" : name.replace(/ /g, "_").replace(/['’,]/g, "").replace("ö", "%C3%B6");
 const areasOf = async game => Object.values(JSON.parse(await get("https://repoe-fork.github.io/" + (game === 2 ? "poe2/" : "") + "world_areas.min.json")));
 
 const only = process.argv[2];
@@ -110,7 +110,7 @@ for (const game of games) {
   }
   if (!only || only === "talk") {
     // What the people in the towns say, each line under its topic. A topic is often a quest
-    const folk = (await readFile(new URL("town-folk.tsv", import.meta.url), "utf8")).split(/\r?\n/).map(l => l.split("\t")).filter(r => r[1] === String(game)).flatMap(r => r[2].split(", ")).map(w => w === "HoodedOne" ? "The Hooded One" : w), rows = [];
+    const folk = (await readFile(new URL("town-folk.tsv", import.meta.url), "utf8")).split(/\r?\n/).map(l => l.split("\t")).filter(r => r[1] === String(game)).flatMap(r => r[2].split(", ")).map(w => w === "HoodedOne" ? "The Hooded One" : w).concat(game === 1 ? "Krillson, Master Fisherman" : []), rows = [];
     // Dialla's page is Lady Dialla's: the name as the game's dialogue has it
     const full = [...new Set(JSON.parse(await readFile(join(OUT, `repoe${game}-npc.json`), "utf8")).flatMap(x => x.npcs || []))];
     for (const who of new Set(folk)) {

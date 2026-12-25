@@ -44,4 +44,7 @@ if (g.entries.filter(e => e.cat === "base").length < 2800) bad.push("item bases 
 
 for (const [w, n] of [["Foulborn", 250], ["Synthesised", 850], ["Runeforged", 500], ["Runemastered", 200]]) { const l = g.entries.filter(e => e.name.startsWith(w + " ") && ["base", "unique"].includes(e.cat)); if (l.length < n) bad.push("only " + l.length + " " + w); }
 
+// Krillson and the fishing
+{ const at = n => G.nodes.findIndex(x => x[0] === n), ties = n => G.links.filter(l => l[0] === at(n) || l[1] === at(n)).length; for (const [n, c] of [["Krillson, Master Fisherman", 15], ["Fishing", 25], ["Fishing Rod", 9], ["Claim Fish Reward", 2]]) if (at(n) < 0 || ties(n) < c) bad.push(n + " has only " + ties(n) + " connections"); }
+
 console.log(bad.length ? "FAILED " + bad.join(" | ") : "ok " + core.length + " names from the game files, " + some.length + " searched and on the graph");
