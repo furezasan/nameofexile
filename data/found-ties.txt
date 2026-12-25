@@ -1290,7 +1290,7 @@ boss b | Faustus; Alva; Tujen; Ange | term:Gambling | takes your gold for | is r
 boss 2 | Finn; Risu; The Hooded One; Sekhema Asala | term:Gambling | takes your gold for | is run by | wiki
 
 # --- Quests: who gives them, where they lead, who waits at the end, and what they give. From each quest's page on the wiki, the wiki's table of the Atlas's landmarks and the game's own quest lines (read 25 Dec 2026)
-# Nothing was found on Back in the Bottle, The Blind Beast and Pinned Down. Siege of Oriath (the interludes) is left out beside The Siege of Oriath (Act 5)
+# Siege of Oriath (the interludes) is left out beside The Siege of Oriath (Act 5)
 quest 2 | Strange Reflection | league:Delirium | is the quest of | has the quest | wiki
 quest 2 | Strange Reflection | boss:Elder Madox | begins with | begins | wiki
 quest 2 | Strange Reflection | place:The Withered Hollow | leads to | is part of | wiki
@@ -1435,16 +1435,333 @@ faction 1 | Brotherhood of Silence | term:Silence |  |  | game
 stat b | Physical Damage; Fire Damage; Cold Damage; Lightning Damage; Chaos Damage; Elemental Damage; Spell Damage; Attack Damage; Area Damage; Projectile Damage; Melee Damage; Minion Damage; Damage Multiplier | term:Damage | is a kind of | takes in | game
 stat b | Damage Reduction; Damage Taken | term:Defence |  |  | ours
 
+# --- Every quest leads to who gives it and where it happens, and through the place to its act and region. From the start, objective and end on each quest's wiki page, and from the game's dialogue
+quest 1 | Enemy at the Gate | place:Lioneye's Watch | leads to | is part of | wiki
+quest 1 | Enemy at the Gate | boss:Tarkleigh | is given by | gives out | wiki
+quest 1 | Mercy Mission | place:The Tidal Island | leads to | is part of | wiki
+quest 1 | Breaking Some Eggs | place:The Mud Flats; place:The Submerged Passage | leads to | is part of | wiki
+quest 1 | The Marooned Mariner | place:The Ship Graveyard; place:The Ship Graveyard Cave | leads to | is part of | wiki
+quest 1 | The Siren's Cadence | place:The Cavern of Anger | leads to | is part of | wiki
+quest 1 | The Siren's Cadence | boss:Nessa | is given by | gives out | wiki
+quest 1 | The Way Forward | place:The Western Forest | leads to | is part of | wiki
+quest 1 | The Way Forward | boss:Captain Arteri | ends with | is met in | wiki
+quest 1 | The Lord's Labyrinth | place:The Lord's Labyrinth | is the way through | is won in | wiki
+quest 1 | Intruders in Black | boss:Greust, Lord of the Forest | is given by | gives out | wiki
+quest 1 | Intruders in Black | boss:Fidelitas, the Mourning | ends with | is met in | wiki
+quest 1 | The Great White Beast | boss:Yeena | is given by | gives out | wiki
+quest 1 | The Great White Beast | place:The Den; place:The Old Fields | leads to | is part of | wiki
+quest 1 | The Bandit Lord Kraityn | place:The Broken Bridge | leads to | is part of | wiki
+quest 1 | The Bandit Lord Alira | place:The Western Forest | leads to | is part of | wiki
+quest 1 | The Bandit Lord Oak | place:The Wetlands | leads to | is part of | wiki
+quest 1 | The Bandit Lord Oak | boss:Oak, Skullbreaker | ends with | is met in | wiki
+quest 1 | Shadow of the Vaal | boss:Yeena | is given by | gives out | wiki
+quest 1 | Shadow of the Vaal | place:The Ancient Pyramid | leads to | is part of | wiki
+quest 1 | The Gemling Queen | boss:Grigor | is given by | gives out | wiki
+quest 1 | The Gemling Queen | boss:Lady Dialla | ends with | is met in | wiki
+quest 1 | Fiery Dust | boss:Lady Dialla | is given by | gives out | wiki
+quest 1 | The Sceptre of God | place:The Sceptre of God | leads to | is part of | wiki
+quest 1 | The Sceptre of God | boss:Dominus, High Templar | ends with | is met in | wiki
+quest 1 | The King of Fury | place:The Crystal Veins; place:Kaom's Stronghold; place:Kaom's Dream | leads to | is part of | wiki
+quest 1 | The King of Desire | place:The Crystal Veins; place:The Grand Arena; place:Daresso's Dream | leads to | is part of | wiki
+quest 1 | Corpus Malachus | place:The Belly of the Beast; place:The Harvest | leads to | is part of | wiki
+quest 1 | The King's Feast | boss:Bannon | is given by | gives out | wiki
+quest 1 | The King's Feast | place:The Ruined Square | leads to | is part of | wiki
+quest 1 | The Brine King | boss:Tarkleigh | is given by | gives out | wiki
+quest 1 | The Brine King | place:The Brine King's Reef | leads to | is part of | wiki
+quest 1 | Essence of Umbra | place:Lioneye's Watch | leads to | is part of | wiki
+quest 1 | Essence of Umbra | boss:Shavronne the Returned | ends with | is met in | wiki
+quest 1 | The Puppet Mistress | place:The Wetlands | leads to | is part of | wiki
+quest 1 | The Master of a Million Faces | boss:Eramir | is given by | gives out | wiki
+quest 1 | Essence of the Artist | place:Maligaro's Sanctum | leads to | is part of | wiki
+quest 1 | Web of Secrets | place:The Bridge Encampment | leads to | is part of | wiki
+quest 1 | The Mother of Spiders | boss:Yeena | is given by | gives out | wiki
+quest 1 | The Mother of Spiders | place:The Temple of Decay | leads to | is part of | wiki
+quest 1 | Lunar Eclipse; Solar Eclipse | boss:Maramoa | is given by | gives out | wiki
+quest 1 | Lunar Eclipse | place:The Lunaris Concourse; place:The Harbour Bridge | leads to | is part of | wiki
+quest 1 | Solar Eclipse | place:The Solaris Concourse; place:The Harbour Bridge | leads to | is part of | wiki
+quest 1 | Lunar Eclipse | boss:Dusk, Harbinger of Lunaris | ends with | is met in | wiki
+quest 1 | Reflection of Terror | place:The High Gardens | leads to | is part of | wiki
+quest 1 | The Wings of Vastiri | place:The Bath House | leads to | is part of | wiki
+quest 1 | Love is Dead | place:The Quay; place:The Sarn Encampment | leads to | is part of | wiki
+quest 1 | The Ruler of Highgate | boss:Irasha; boss:Tasuni | is given by | gives out | wiki
+quest 1 | The Ruler of Highgate | place:The Quarry | leads to | is part of | wiki
+quest 1 | Toward the Future | place:Oriath Docks | leads to | is part of | wiki
+quest 1 | Shattered Past; Into The Nexus; Figments Reforged | boss:Cavas | is given by | gives out | wiki
+quest 1 | Into The Nexus; Figments Reforged | place:Memory Nexus | leads to | is part of | wiki
+quest 1 | Dying for a Fight | mechitem:Silver Coin | begins with a | begins | wiki
+quest 1 | Maiden Voyage; Into the Breach | place:The Mud Flats | leads to | is part of | wiki
+quest 1 | Einhar's Hunt; Einhar's Menagerie | boss:Einhar, Exilehunter | is given by | gives out | wiki
+quest 1 | Einhar's Hunt | place:The Forest Encampment; place:The Riverways | leads to | is part of | wiki
+quest 1 | Einhar's Menagerie | place:The Menagerie | leads to | is part of | wiki
+quest 1 | Strange Growths | boss:Cassia | is given by | gives out | wiki
+quest 1 | Niko's Fuel; Niko's Mine; Niko's Explosives | boss:Niko | is given by | gives out | wiki
+quest 1 | Niko's Mine; Niko's Explosives | place:Azurite Mine Encampment | leads to | is part of | wiki
+quest 1 | Niko's Fuel | mechitem:Voltaxic Sulphite | needs the | is needed for | wiki
+quest 1 | Niko's Mine | mechitem:Azurite | needs the | is needed for | wiki
+quest 1 | The Lost Expedition | boss:Dannig | is given by | gives out | wiki
+quest 1 | Explosive Archaeology | boss:Gwennen | is given by | gives out | game
+quest 1 | The Lost Expedition | mechitem:Triskelion Flame | ends at the | is found at the end of | wiki
+quest 1 | Unearthing the Past | league:Expedition | is the quest of | has the quest | wiki
+quest 1 | No Time like the Present | boss:Alva | is given by | gives out | wiki
+quest 1 | No Time like the Present | place:The Causeway; place:The Temple of Atzoatl | leads to | is part of | wiki
+quest 1 | Sanctum Temptations; Aiding an Archivist; In Search of the Sanctum | boss:Divinia | is given by | gives out | game
+quest 1 | Sanctum Temptations | place:The Bridge Encampment | leads to | is part of | game
+quest 1 | Aiding an Archivist | place:Oriath Docks; place:The Ossuary | leads to | is part of | wiki
+quest 1 | Pound of Flesh | boss:Tane Octavius | is given by | gives out | wiki
+quest 1 | A Choice of Futures | boss:The Trialmaster | is given by | gives out | wiki
+quest 1 | Exploring Kingsmarch; Kingsmarch Prospecting | boss:Johan, the King's Hand | is given by | gives out | wiki
+quest 1 | Exploring Kingsmarch | place:Karui Shores; place:Kingsmarch | leads to | is part of | wiki
+quest 1 | Kingsmarch Prospecting | place:Kingsmarch | leads to | is part of | wiki
+quest 1 | Prisoner of Fate | place:The Climb | leads to | is part of | wiki
+quest 1 | Safe and Sound | place:The Dread Thicket | leads to | is part of | wiki
+quest 1 | The Immortal Syndicate | place:The Vastiri Desert | leads to | is part of | wiki
+quest 1 | The Awakener of Worlds; Brave New Worlds; Chasing a Dream; Lost Voidstones; Threads of the Originator | place:Atlas | leads to | is part of | wiki
+quest 1 | A Glimpse Beyond | league:Scourge | is the quest of | has the quest | wiki
+quest 1 | Twisted Dreams; Altered Flesh | quest:Altered Flesh; quest:Twisted Dreams | begins with the same device as | begins with the same device as | game
+quest 2 | Treacherous Ground | boss:Renly | is given by | gives out | wiki
+quest 2 | Treacherous Ground | monster:The Devourer | ends with | is met in | wiki
+quest 2 | Secrets in the Dark | boss:Una | is given by | gives out | wiki
+quest 2 | Secrets in the Dark | boss:The Hooded One | ends with | is met in | wiki
+quest 2 | Ominous Altars | boss:Finn | is given by | gives out | wiki
+quest 2 | Ominous Altars | boss:The King in the Mists | ends with | is met in | wiki
+quest 2 | The Mad Wolf of Ogham | place:Ogham Manor | leads to | is part of | wiki
+quest 2 | Forged in Blood | place:Mausoleum of the Praetor; place:Clearfell Encampment | leads to | is part of | wiki
+quest 2 | Forged in Blood; What Lies Sealed; Blood Among the Filth; Blood Behind Bars; Blood Beneath the Tombs | league:Conquerors of Wraeclast | is the quest of | has the quest | wiki
+quest 2 | Earning Passage | place:Vastiri Outskirts; place:The Ardura Caravan | leads to | is part of | wiki
+quest 2 | Earning Passage | monster:Rathbreaker | ends with | is met in | wiki
+quest 2 | The City of Seven Waters; A Theft of Ivory; A Crown of Stone | boss:Sekhema Asala | is given by | gives out | wiki
+quest 2 | The City of Seven Waters; A Theft of Ivory; A Crown of Stone | boss:Zarka | ends with | is met in | wiki
+quest 2 | The City of Seven Waters; A Theft of Ivory; A Crown of Stone | place:The Halani Gates; place:The Ardura Caravan | leads to | is part of | wiki
+quest 2 | The City of Seven Waters | mechitem:The Essence of Water | needs the | is needed for | wiki
+quest 2 | A Theft of Ivory | mechitem:Mastodon Tusks | needs the | is needed for | wiki
+quest 2 | A Crown of Stone | mechitem:The Flame Ruby | needs the | is needed for | wiki
+# Zarka asks you to catch Amnaah, the last djinn, in Keth, and gives you a bottle for it
+quest 2 | Back in the Bottle | boss:Zarka | is given by | gives out | game
+quest 2 | Back in the Bottle | place:Keth | leads to | is part of | game
+quest 2 | Back in the Bottle | mtx:Djinn | hunts a | is hunted in | game
+quest 2 | Tradition's Toll | boss:Shambrin | ends with | is met in | wiki
+quest 2 | Ascent to Power | place:Traitor's Passage; place:Trial of the Sekhemas | leads to | is part of | wiki
+quest 2 | The Forgotten Prisoner | boss:Pirasha, the Forgotten Prisoner | shares its name with | shares its name with | ours
+quest 2 | Legacy of the Vaal | place:Sandswept Marsh; place:Jungle Ruins; place:Infested Barrens; place:Chimeral Wetlands; place:Jiquani's Machinarium; place:Jiquani's Sanctum; place:The Matlan Waterways; place:Utzaal | leads to | is part of | wiki
+# The two bosses who drop the key to a trial: Balbala in the second act, Xyclucian in the third
+mechitem 2 | Balbala's Barya | boss:Balbala, the Traitor | is dropped by | drops | wiki
+mechitem 2 | Balbala's Barya | place:Trial of the Sekhemas | opens the | is opened with | wiki
+mechitem 2 | Balbala's Barya | mechitem:Djinn Barya | is a kind of | includes | wiki
+mechitem 2 | Chimeral Inscribed Ultimatum | place:The Trial of Chaos; place:The Temple of Chaos | opens | is opened with | wiki
+mechitem 2 | Chimeral Inscribed Ultimatum | mechitem:Inscribed Ultimatum | is a kind of | includes | wiki
+mechitem 2 | Inscribed Ultimatum | place:The Trial of Chaos | opens | is opened with | wiki
+quest 2 | Ascent to Power | mechitem:Balbala's Barya; mechitem:Djinn Barya | begins with | begins | wiki
+quest 2 | Ascent to Power | boss:Balbala, the Traitor; boss:Shambrin; boss:Zarka | is helped along by | helps in | wiki
+quest 2 | Ascent to Power | mechanic:Ascendancy Class | gives you your | comes from | wiki
+quest 2 | The Trials of Chaos | mechitem:Chimeral Inscribed Ultimatum; mechitem:Inscribed Ultimatum | begins with | begins | wiki
+quest 2 | The Trials of Chaos | boss:Xyclucian, the Chimera | begins with the fall of | starts off | wiki
+quest 2 | Legacy of the Vaal | boss:Xyclucian, the Chimera | has you slay | is slain in | wiki
+quest 2 | The Slithering Dead | place:The Venom Crypts | leads to | is part of | wiki
+quest 2 | The Trials of Chaos | boss:The Trialmaster | ends with | is met in | wiki
+quest 2 | The Blind Beast | boss:The Blind Beast | ends with | is met in | wiki
+quest 2 | The Blind Beast | place:Isle of Kin | leads to | is part of | wiki
+quest 2 | Shrike Island | place:Shrike Island | leads to | is part of | wiki
+quest 2 | Utopia | boss:Missionary Lorandis | is given by | gives out | wiki
+quest 2 | Utopia | place:Kingsmarch; place:Arastas | leads to | is part of | wiki
+quest 2 | Utopia | boss:Servitor Marius | ends with | is met in | wiki
+quest 2 | Tribal Medicine | boss:Kaimana | ends with | is met in | wiki
+quest 2 | Tribal Medicine | place:Whakapanu Island; place:Ngakanu; place:Kingsmarch | leads to | is part of | wiki
+quest 2 | Tribal Medicine | mechitem:Shark Fin; monster:Great White One | needs the fin of the | is needed for | wiki
+quest 2 | Dark Mists | place:Kedge Bay; place:Kingsmarch | leads to | is part of | wiki
+quest 2 | Trial of the Ancestors | god:Hinekora | ends with | is met in | wiki
+quest 2 | Trial of the Ancestors | place:Trial of the Ancestors | leads to | is part of | wiki
+quest 2 | Tawhoa's Test; Tasalio's Test; Ngamahu's Test | place:Halls of the Dead | leads to | is part of | wiki
+quest 2 | Siren Pearl | boss:Rog | is worth something to | would buy what is found in | game
+quest 2 | Restoring the Supply | place:The Hideaway | leads to | is part of | wiki
+quest 2 | Dear Veronica | place:The Grand Arena | leads to | is part of | wiki
+quest 2 | Dear Veronica | boss:Veronica | is about | is looked for in | game
+quest 2 | Pleasure and Pain | boss:Armando, the Showman; term:Pain | ends with | is met in | wiki
+quest 2 | Saving the Sekhema | boss:Asala, the Divine Sekhema | ends with | is met in | wiki
+quest 2 | Saving the Thaumaturge | boss:Doryani, the Prodigium | ends with | is met in | wiki
+quest 2 | Saving the Chieftain | boss:Tavakai, the Ngakuramakoi | ends with | is met in | wiki
+quest 2 | Saving the Sekhema; Saving the Thaumaturge; Saving the Chieftain | place:Corrupted Expanse | leads to | is part of | wiki
+quest 2 | The Trial of Time | place:Confluence | leads to | is part of | wiki
+quest 2 | The Trial of Time | boss:Zarokh, the Temporal | ends with | is met in | wiki
+# Where the rituals of each are, from the page of Forbidden Rites
+quest 2 | Grim Portents | place:Clearfell; place:Mud Burrow; place:The Grelwood; place:The Grim Tangle | leads to | is part of | wiki
+quest 2 | Grave Tidings | place:Cemetery of the Eternals; place:Mausoleum of the Praetor; place:Tomb of the Consort; place:Ogham Village | leads to | is part of | wiki
+quest 2 | Desert Omens | place:Vastiri Outskirts; place:Traitor's Passage; place:The Halani Gates; place:Mawdun Mine | leads to | is part of | wiki
+quest 2 | Ash and Bone | place:Buried Shrines; place:The Bone Pits; place:The Titan Grotto; place:The Spires of Deshar | leads to | is part of | wiki
+quest 2 | Savage Wilds | place:Sandswept Marsh; place:Jungle Ruins; place:Chimeral Wetlands; place:Jiquani's Machinarium | leads to | is part of | wiki
+quest 2 | Blood Offerings | place:The Azak Bog; place:Jiquani's Sanctum; place:Apex of Filth; place:Temple of Kopec | leads to | is part of | wiki
+quest 2 | Blood in the Water | place:Isle of Kin; place:Volcanic Warrens; place:Journey's End; place:Shrike Island | leads to | is part of | wiki
+quest 2 | Tidal Omens | place:Whakapanu Island; place:Singing Caverns; place:Halls of the Dead; place:Solitary Confinement | leads to | is part of | wiki
+quest 2 | Grim Portents; Grave Tidings; Desert Omens; Ash and Bone; Savage Wilds; Blood Offerings; Blood in the Water; Tidal Omens | league:Forbidden Rites | is the quest of | has the quest | wiki
+# Nothing says who gives Pinned Down, The Rat Eater (find the Deranged Man) or The Forgotten Prisoner, or where: only their act
+# Who else in town talks of it
+quest 1 | The Great White Beast | boss:Silk | is spoken of by | speaks of | game
+quest 1 | The Ribbon Spool | boss:Maramoa; boss:Grigor | is spoken of by | speaks of | game
+quest 1 | The King's Feast | boss:Lani | is spoken of by | speaks of | game
+quest 1 | The Brine King | boss:Bestel; boss:Lilly Roth; god:Sin | is spoken of by | speaks of | game
+quest 1 | The Father of War; The Puppet Mistress; The Cloven One; The Master of a Million Faces | god:Sin | is spoken of by | speaks of | game
+quest 2 | The Search | boss:Alva; boss:Servi | is spoken of by | speaks of | game
+
+# --- Names that stood alone, or all but, beside a page they name outright
+boss 2 | Gerung, the Brambleghast | boss:The Brambleghast | is the old name of | used to be called | wiki
+boss 2 | Gerung, the Brambleghast | place:The Grelwood | is met in | is home to | wiki
+boss 2 | Ervig, the Rotten Druid | boss:The Rotten Druid | is another name of | is another name of | game
+boss 2 | Ervig, the Rotten Druid | place:The Grim Tangle | is met in | is home to | wiki
+boss 2 | Mugin, Frost Bringer | place:Deshar | is met in | is home to | wiki
+boss 2 | Magma Twins | place:Isle of Kin | is met in | is home to | wiki
+boss 2 | Krutog, Lord of Kin | place:Isle of Kin | is met in | is home to | wiki
+boss 2 | Tirox, Gemling Commander | place:Fallen Estates | is met in | is home to | wiki
+boss 2 | Kaladi, the Water Priestess | place:Asala's Dream | is met in | is home to | wiki
+boss 2 | Ivory Allegiance | place:Asala's Dream | is met in | is home to | wiki
+boss 2 | Discarded Prototype | place:Doryani's Dream | is met in | is home to | wiki
+boss 2 | Jade Legacy | place:Tavakai's Dream | is met in | is home to | wiki
+boss 2 | Kyros, the Ruptured | place:Oriath | is met in | is home to | wiki
+boss 1 | Thane Jorgin | boss:Jorgin | is another name of | is another name of | game
+boss 1 | Warden of Eaves | boss:The Warden of Eaves | is another name of | is another name of | game
+monster 1 | Captain Arteri | boss:Captain Arteri | is another name of | is another name of | game
+monster 1 | Guard Captain | boss:Guard Captain | is another name of | is another name of | game
+monster 1 | The Sword of Solaris | boss:The Sword of Solaris | is another name of | is another name of | game
+boss 1 | Mayor Ondar | boss:Ondar, the Betrayer | is another name of | is another name of | wiki
+boss 1 | Merveil | boss:Merveil, the Siren | is another name of | is another name of | game
+boss 1 | Brutus | boss:Brutus, Lord Incarcerator | is another name of | is another name of | game
+boss 2 | Ailith | boss:Ailith, First of the Keepers | is another name of | is another name of | game
+boss 2 | The Immured Fury | mechanic:Immured Fury | is another name of | is another name of | game
+mechitem 1 | The Feared | boss:The Feared | is another name of | is another name of | game
+mechitem 1 | The Black Barya | place:The Black Barya | is another name of | is another name of | game
+place 1 | Maelstrom of Chaos | unique:Maelstrom of Chaos | is another name of | is another name of | game
+notable 2 | Cadigan's Masterwork | skill:Cadigan's Masterwork | is another name of | is another name of | game
+unique 1 | Tears of Entropy | unique:Tear of Entropy | is another name of | is another name of | game
+notable 2 | Acidic Concoction | skill:Acidic Concoction | gives you | comes from | wiki
+notable 2 | Explosive Concoction | skill:Explosive Concoction | gives you | comes from | wiki
+notable 2 | Fulminating Concoction | skill:Fulminating Concoction | gives you | comes from | wiki
+notable 2 | Shattering Concoction | skill:Shattering Concoction | gives you | comes from | wiki
+base 2 | Ritual Tablet | mechitem:Ritual Tablet | is another name of | is another name of | game
+base 2 | Breach Tablet | mechitem:Breach Tablet | is another name of | is another name of | game
+base 2 | Delirium Tablet | mechitem:Delirium Tablet | is another name of | is another name of | game
+base 2 | Abyss Tablet | mechitem:Abyss Tablet | is another name of | is another name of | game
+viscera 1 | Al-Hezmin's Head | boss:Al-Hezmin, The Hunter | is taken from | leaves behind | game
+viscera 1 | Baran's Head | boss:Baran, The Crusader | is taken from | leaves behind | game
+viscera 1 | Constrictor's Head | boss:The Constrictor | is taken from | leaves behind | game
+viscera 1 | Eater of Worlds' Head | boss:The Eater of Worlds | is taken from | leaves behind | game
+viscera 1 | Elder's Head | boss:The Elder | is taken from | leaves behind | game
+viscera 1 | Enslaver's Head | boss:The Enslaver | is taken from | leaves behind | game
+viscera 1 | Eradicator's Head | boss:The Eradicator | is taken from | leaves behind | game
+viscera 1 | Incarnation of Dread's Head | boss:Incarnation of Dread | is taken from | leaves behind | game
+viscera 1 | Incarnation of Fear's Head | boss:Incarnation of Fear | is taken from | leaves behind | game
+viscera 1 | Incarnation of Neglect's Cube | boss:Incarnation of Neglect | is taken from | leaves behind | game
+viscera 1 | Maven's Orrery | boss:The Maven | is taken from | leaves behind | game
+viscera 1 | Nightmarish Core of the Unbreakable | boss:The Unbreakable | is taken from | leaves behind | game
+viscera 1 | Nightmarish Head of Uhtred | boss:Uhtred, Covetous Traitor | is taken from | leaves behind | game
+viscera 1 | Nightmarish Wings of Catarina | boss:Catarina, Master of Undeath | is taken from | leaves behind | game
+viscera 1 | Nightmarish Wings of Lycia | boss:Lycia, Herald of the Scourge | is taken from | leaves behind | game
+viscera 1 | Purifier's Head | boss:The Purifier | is taken from | leaves behind | game
+viscera 1 | Searing Exarch's Descry | boss:The Searing Exarch | is taken from | leaves behind | game
+viscera 1 | Shaper's Head | boss:The Shaper | is taken from | leaves behind | game
+viscera 1 | Sirus' Head | boss:Sirus, Awakener of Worlds | is taken from | leaves behind | game
+viscera 1 | Venarius' Scripture | boss:Venarius | is taken from | leaves behind | game
+viscera 1 | Veritania's Head | boss:Veritania, The Redeemer | is taken from | leaves behind | game
+socket 1 | Tattoo of the Arohongui Makanga | god:Arohongui | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Hinekora Makanga | god:Hinekora | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Kitava Makanga | god:Kitava | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Ngamahu Makanga | god:Ngamahu | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Tasalio Makanga | god:Tasalio | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Tawhoa Makanga | god:Tawhoa | bears the name of | gives its name to | game
+socket 1 | Tattoo of the Valako Makanga | god:Valako | bears the name of | gives its name to | game
+mechitem 1 | Ancient Apex Sentinel; Brimstone Apex Sentinel; Bronze Apex Sentinel; Cobalt Apex Sentinel; Cryptic Apex Sentinel; Emberstone Apex Sentinel; Obsidian Apex Sentinel; Primeval Apex Sentinel | monster:Apex Sentinel | calls an | is called by | game
+mechitem 1 | Ancient Pandemonium Sentinel; Brimstone Pandemonium Sentinel; Bronze Pandemonium Sentinel; Cobalt Pandemonium Sentinel; Cryptic Pandemonium Sentinel; Emberstone Pandemonium Sentinel; Obsidian Pandemonium Sentinel; Primeval Pandemonium Sentinel | monster:Pandemonium Sentinel | calls a | is called by | game
+mechitem 1 | Abyssal Delirium Orb; Challenging Delirium Orb; Fossilised Delirium Orb; Fragmented Delirium Orb; Kalguuran Delirium Orb; Obscured Delirium Orb; Primal Delirium Orb; Timeless Delirium Orb | mechitem:Delirium Orb | is a kind of | includes | game
+currency 1 | Fine Delirium Orb | mechitem:Delirium Orb | is a kind of | includes | game
+mechitem 1 | Amplifying Power Core; Augmenting Power Core; Transforming Power Core | mechitem:Power Core | is a kind of | includes | game
+mechitem 1 | Infused Engineer's Orb | mechitem:Engineer's Orb | is a kind of | includes | game
+mechitem 1 | Djinn-Touched Vaal Orb | currency:Vaal Orb | is a kind of | includes | game
+mechitem 1 | Fading Reflecting Mist | currency:Reflecting Mist | is a kind of | includes | game
+mechitem 1 | Broken Mirror of Kalandra | currency:Mirror of Kalandra | is a kind of | includes | game
+currency 1 | Imprinted Bestiary Orb | mechitem:Bestiary Orb | is a kind of | includes | game
+currency 1 | Shaper's Exalted Orb | currency:Exalted Orb | is a kind of | includes | game
+mechitem 2 | Venom Draught of the Sky | mechitem:Venom Draught | is a kind of | includes | game
+mechitem 1 | Lonely Reliquary Key | place:Lonely Reliquary | opens the | is opened with | game
+mechitem 1 | Reverent Reliquary Key | place:Reverent Reliquary | opens the | is opened with | game
+mechitem 1 | Traumatic Reliquary Key | place:Traumatic Reliquary | opens the | is opened with | game
+mechitem 1 | Visceral Reliquary Key | place:Visceral Reliquary | opens the | is opened with | game
+monster 1 | Imperfect Blood Demon; Perfect Blood Demon | monster:Blood Demon | is a kind of | includes | game
+monster 1 | Imperfect Pain Artist; Perfect Pain Artist | monster:Pain Artist | is a kind of | includes | game
+monster 1 | Imperfect Primal Demiurge; Perfect Primal Demiurge | monster:Primal Demiurge | is a kind of | includes | game
+monster 1 | Imperfect Sanguimancer Demon; Perfect Sanguimancer Demon | monster:Sanguimancer Demon | is a kind of | includes | game
+monster 1 | Imperfect Shadow Berserker; Perfect Shadow Berserker | monster:Shadow Berserker | is a kind of | includes | game
+monster 1 | Risen Vaal Advocate | monster:Vaal Advocate | was once a | rises again as | game
+monster 1 | Risen Vaal Fanatic | monster:Vaal Fanatic | was once a | rises again as | game
+monster 1 | Risen Vaal Zealot | monster:Vaal Zealot | was once a | rises again as | game
+monster 1 | Blackguard Scout Commander | monster:Blackguard Scout | is a kind of | includes | game
+monster 1 | Gravicius Elite Guard | monster:Elite Guard | is a kind of | includes | game
+monster 1 | Harbinger of Solaris | boss:Harbinger | shares its name with | shares its name with | ours
+monster 2 | Maraketh Assassin; Maraketh Blade | faction:Maraketh | is of the | has among them | game
+monster 2 | Twilight Order Attendant | faction:Twilight Order | is of the | has among them | game
+mechitem 1 | Golden Matatl Idol | boss:Matatl, Architect of Fortifications | is of | is shown by | game
+mechitem 1 | Golden Napuatzi Idol | boss:Napuatzi | is of | is shown by | game
+mechitem 1 | The Vinderi Bomb | boss:Vinderi | is the work of | is the maker of | game
+mechitem 1 | Brute Force Contract | mechanic:Brute Force | asks for | is asked for by | game
+mechitem 1 | Trap Disarmament Contract | mechanic:Trap Disarmament | asks for | is asked for by | game
+card 1 | Gift of Asenath | boss:Asenath | comes from | gives the | game
+card 1 | Boon of the First Ones; Pride of the First Ones | faction:First Ones | is of the | gives the | game
+card 1 | The Progeny of Lunaris | god:Lunaris, Eternal Moon | is of | gives the | game
+card 1 | The Arena Champion | monster:Arena Champion | shows an | is shown on | game
+card 1 | The Rabid Rhoa | monster:Rabid Rhoa | shows a | is shown on | game
+mechanic 1 | Bone Feeders | monster:Bone Feeder | brings the | comes with | game
+mechanic 1 | Wickerman | boss:The Wickerman | is another name of | is another name of | game
+mechanic 1 | Shaping the Valleys | mechanic:Shaping the Valley | is another name of | is another name of | game
+mechanic 1 | Reflection of the Harbingers | boss:Harbinger | holds a | is held by | game
+mechanic 1 | Afarud Shrine | faction:Afarud | is of the | raises the | game
+mechanic 1 | Exceptional Rogue Exile | mechanic:Rogue Exile | is a kind of | includes | game
+mechanic 1 | Enemy at the Gates | quest:Enemy at the Gate | shares its name with | shares its name with | ours
+mechanic 2 | Powerful Map Boss | mechanic:Map Boss | is a kind of | includes | game
+mechanic 2 | Purple Flame of Chayula | mechanic:Flame of Chayula | is a kind of | includes | game
+mechanic 2 | Ancient Liquid Emotions | mechanic:Liquid Emotions | is a kind of | includes | game
+mechanic 2 | Empowered Periodic Invulnerability Aura | mechanic:Periodic Invulnerability Aura | is a kind of | includes | game
+mechanic 2 | Empowered Monster Minions | mechanic:Monster Minions | is a kind of | includes | game
+mechanic 2 | Elemental Damage Types | mechanic:Damage Types | is a kind of | includes | game
+mechanic 2 | Fracturing Mirror Shards | mechanic:Fracturing Mirror | comes from the | leaves | game
+mechanic 2 | Default Attack Damage | mechanic:Default Attack | is dealt by a | deals | game
+mechanic 2 | Boosted by Blood Ground | mechanic:Blood Ground | needs | helps what is | game
+mechanic 2 | Released Azmeri Spirits | faction:Azmeri | is of the | has the | game
+mechanic 2 | Faster Start of Energy Shield Recharge; Energy Shield Recharge Rate | stat:Energy Shield | is about | has to do with | game
+suffix b | of Craiceann | boss:Craiceann, First of the Deep | bears the name of | gives its name to | game
+suffix b | of Farrul | boss:Farrul, First of the Plains | bears the name of | gives its name to | game
+suffix b | of Fenumus | boss:Fenumus, First of the Night | bears the name of | gives its name to | game
+suffix b | of Saqawal | boss:Saqawal, First of the Sky | bears the name of | gives its name to | game
+suffix 1 | of Citaqualotl | boss:Citaqualotl, Architect of the Swarm | bears the name of | gives its name to | game
+prefix 1 | Harbinger's | boss:Harbinger | bears the name of | gives its name to | game
+prefix 1 | Catarina's | boss:Catarina, Master of Undeath | bears the name of | gives its name to | game
+prefix 2 | Uhtred's | boss:Uhtred, the Stardrinker | bears the name of | gives its name to | game
+skill 1 | The Grey Wind Howls | unique:The Grey Wind | comes from | gives you | game
+writing 1 | The Exquisite Light of Meaning | unique:The Light of Meaning | tells of | is told of in | game
+notable 1 | Night of a Thousand Ribbons | unique:Thousand Ribbons | shares its name with | shares its name with | ours
+base 1 | Flame Hellion Talisman | monster:Flame Hellion | is of the | is worn as the | game
+base 1 | Sand Spitter Talisman | monster:Sand Spitter | is of the | is worn as the | game
+base 1 | Eternal Life Flask; Hallowed Life Flask; Large Life Flask; Sacred Life Flask; Small Life Flask | stat:Life Flask | is a | can be a | game
+base 1 | Eternal Mana Flask; Hallowed Mana Flask; Large Mana Flask; Sacred Mana Flask; Small Mana Flask | stat:Mana Flask | is a | can be a | game
+base b | Colossal Life Flask; Grand Life Flask | stat:Life Flask | is a | can be a | game
+base 2 | Lesser Life Flask; Transcendent Life Flask | stat:Life Flask | is a | can be a | game
+base 2 | Lesser Mana Flask | stat:Mana Flask | is a | can be a | game
+base 2 | Runemastered Verisium Cuffs | mechanic:Gloves | is a kind of | includes | game
+boss 1 | Borboss the Bruiser | term:Thievery |  |  | ours
+monster 1 | Guard Stalwart; Hired Ruffian; Hired Thug | term:Thievery |  |  | ours
+monster 1 | Orphaned Adjudicator; Orphaned Guardian; Orphaned Ward; Orphaned Zealot | term:Priesthood |  |  | ours
+monster 1 | EleReflectopus; PhysReflectopus | mechanic:Reflect | is a test of | is tested by the | game
+monster 1 | DrTestopus | monster:EleReflectopus; monster:PhysReflectopus | is another test beside | is another test beside | game
+boss b | Royale Announcer | place:Path of Exile Royale | calls out in | is called out by the | game
+place 2 | Gothic City | place:The Iron Citadel | is near | is near | wiki
+place 1 | Abandoned Citadel | term:Citadels |  |  | ours
+mtx 1 | Can be used with a Lunar | mtx:Lunar | goes with | goes with what | poedb
+mtx 1 | Tribal | mechanic:Gem | changes the look of a | can look | poedb
+boss b | Sphinx Mystic | mechanic:Hideout | stands in a | can have the | wiki
+
 # --- Nothing found: looked for in the same places, and why nothing is joined to them
-none | meta: all of them | A meme's page tells its joke and names what it is on (data/memes.txt)
-none | habit: Stalling; Twink | A word for how somebody plays, not a thing of the game
+# Memes and what players do are joined by data/memes.txt
 none | mechanic: Nearby; Orb Skills; Nova Skills; Revealing Weaknesses | A word for players or menus; nothing in the game goes by it
-none | boss: Borboss the Bruiser; Gareth; Isi Thavarra; Bertrand; Tiberius; Magma Twins; Ivory Allegiance; Jade Legacy; Gerung, the Brambleghast; Sphinx Mystic; Hasina; Skadi; Royale Announcer | A name in the files, with no line and no place that says who it is
-none | monster: DrTestopus; EleReflectopus; PhysReflectopus | The developers' test monsters
-none | monster: Ravager; Sanctified; Grotesque Maw; Guard Stalwart; Hired Ruffian; Hired Thug; Orphaned Adjudicator; Orphaned Guardian; Orphaned Ward; Orphaned Zealot; Fettered Monstrosity; Flesh Rider; Primal Familiar; Wretch | A monster in the files, with nothing on where it is met
-none | place: The Black Current; Abandoned Citadel; BrambleFall; Path of Exile Royale; Primeval City; Boulevard; Dry Passage; Gothic City | An area in the files, with nothing in it that is known
-none | base: Runeforged Elegant Focus; Runeforged Magus Focus; Runemastered Verisium Cuffs | Versions of a base; their facts lead on where the base has a page
+none | boss: Gareth; Isi Thavarra; Bertrand; Tiberius; Hasina; Skadi | A name in the files, with no line and no place that says who it is
+none | monster: Ravager; Sanctified; Grotesque Maw; Fettered Monstrosity; Flesh Rider; Primal Familiar; Wretch | A monster in the files, with nothing on where it is met
+none | place: The Black Current; BrambleFall; Primeval City; Boulevard; Dry Passage | An area in the files, with nothing in it that is known
+none | base: Runeforged Elegant Focus; Runeforged Magus Focus | Versions of a base; their facts lead on where the base has a page
 none | card: The Master; The Silly Boy | Never given out, and the name fits nothing
-none | mtx: Blue Watchers Wrath; Can be used with a Lunar; Tribal | Goes on anything, or nothing says what it goes with
+none | mtx: Blue Watchers Wrath | Goes on anything, or nothing says what it goes with
 none | notable: Austerity Measures | Its page has no effect
-none | unique: Tears of Entropy | A name in the files with no item behind it
+
