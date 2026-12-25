@@ -10,9 +10,9 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), "raw");
 const UA = "NameOfExile-datafetch/0.1";
 const REPOS = {
   1: { repo: "PathOfBuildingCommunity/PathOfBuilding", branch: "dev", file: "tree.lua",
-       data: ["Gems.lua", "ModExplicit.lua", "ModFlask.lua", "ModJewel.lua", "FlavourText.lua"] },
+       data: ["Gems.lua", "ModExplicit.lua", "ModFlask.lua", "ModJewel.lua", "FlavourText.lua", "Spectres.lua"] },
   2: { repo: "PathOfBuildingCommunity/PathOfBuilding-PoE2", branch: "dev",
-       data: ["Gems.lua", "ModItem.lua", "ModFlask.lua", "ModCharm.lua", "ModJewel.lua", "FlavourText.lua"] }
+       data: ["Gems.lua", "ModItem.lua", "ModFlask.lua", "ModCharm.lua", "ModJewel.lua", "FlavourText.lua", "Spectres.lua"] }
 };
 
 async function get(url, json) {

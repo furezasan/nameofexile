@@ -18,6 +18,8 @@ const CATEGORY = ["Beast", "Undead", "Demon", "Construct", "Humanoid", "Eldritch
 // Which body a monster has (tools/bodies.txt), by the tags the game gives it, or by its family among the game's files. Only sorts that a pair of eyes would tell apart
 const BODY_TAGS = [["crab", "crustacean_beast"], ["spider", "spider"], ["squid", /Squid/], ["scorpion", /Scorpion/], ["bat", /MineBat/], ["rhoa", /Rhoas?$/], ["snake", /^Snake/], ["worm", /Worm$/], ["ape", "primate_beast"], ["bear", "ursine_beast"], ["cat", "feline_beast"], ["wolf", "canine_beast"], ["rat", "rodent_beast"], ["bird", "avian_beast"], ["frog", "amphibian_beast"], ["goat", "goatman"], ["reptile", "reptile_beast"],
   ["insect", "insect"], ["insect", "insect_blood"], ["ghost", "ghost"], ["ghost", "ghost_armour"], ["skeleton", "skeleton"], ["skeleton", "bones"], ["corpse", "zombie"], ["demon", "beyond_demon"], ["demon", "demon"], ["stone", "stone_construct"], ["stone", "golem"], ["stone", "stone_armour"], ["machine", "construct"], ["eldritch", "eldritch"], ["corpse", "undead"], ["human", "human"]];
+// The second game's families say it more plainly than its tags
+const FAMILY2 = [["crab", /Crab/], ["wolf", /^Werewol|^Wolves|^Hyena|Mongrel|FeralDog/], ["snake", /^Serpent|^Snake(?!Flower)|Viper|^SpittingSnake/], ["bird", /^Crow$|^Bird|^Harpy|^VultureRegurgitator|^GullMen|^GullGoliath/], ["ape", /Monkey|Quadrilla|Gorilla/], ["cat", /^WereCat|Jaguar/], ["rat", /^Rat/], ["boar", /Boar$/], ["bat", /TriHeadBat|BatMonster/], ["fish", /Fishman|Stingray/], ["squid", /ManOWar|^Jellfish/], ["turtle", /Tortoise/], ["elephant", /^Elephant/], ["frog", /^Frog/], ["tree", /^Sapling|^BaneSapling|^Twig|^BrambleHulk/], ["worm", /Grub$/]];
 // And by the sort a wiki files it under. Left out: those that are no body (Totem, Ribbon) or could be several
 const BODY_FILED = { skeleton: "skeleton", spider: "spider", zombie: "corpse", undying: "corpse", ghost: "ghost", ape: "ape", goatman: "goat", goatmen: "goat", "rock golem": "stone", golem: "stone", statue: "stone", rhoa: "rhoa", snake: "snake", "sea witch": "siren", hellion: "cat", ursa: "bear", vulture: "bird", bandit: "thief", blackguard: "brawler", cannibal: "brawler", necromancer: "mage", miscreation: "flesh", devourer: "worm", "sand spitter": "crab", "rogue exile": "human" };
 const GOES_ON = [[/Swords|Axes|Maces|Sceptres|Wands|Wand$|Staves|Bows|Daggers|Claws|Spears|Flails|Quarterstaves|Warstaves/, "Weapons"], [/^Body_Armours/, "Body Armours"], [/Helmets|Crown$/, "Helmets"], [/Gloves|Gauntlets/, "Gloves"], [/Boots|Sabatons/, "Boots"], [/Shield|Targes|Bucklers/, "Shields"], [/Foci/, "Foci"], [/Quivers/, "Quivers"], [/Ring/, "Rings"], [/Amulets/, "Amulets"], [/Belts/, "Belts"], [/Jewel|Diamond|Emerald|Sapphire|Ruby/, "Jewels"], [/Flask/, "Flasks"], [/Charms/, "Charms"], [/Tinctures/, "Tinctures"], [/Traps/, "Traps"], [/Contracts|Blueprints|Brooch|Lockpick|Arrowhead|Sharpening|Band/, "Heist Gear"]];
@@ -86,12 +88,15 @@ export function buildFacts() {
     // Leagues: the version they came with
     for (const l of json(`poedb${g}-leagues.json`)) { for (const n of find(g, l.name, new Set(["league"]))) { fact(n, "since", l.version); fact(n, "began", l.from); } for (const n of l.with ? find(g, l.with, new Set(["expansion"])) : []) { fact(n, "since", l.version); fact(n, "began", l.from); } }
   }
-  // Monsters of the first game, with the tags it gives them
-  const family = new Map(), bodyBy = (tags, f) => (BODY_TAGS.find(([, t]) => (typeof t === "string" ? tags.includes('"' + t + '"') : t.test(f))) || [])[0], WHO = [["karui", "Karui"], ["templar", "Templar"], ["bandit", "Bandits"], ["cultist", "Cultists"], ["gladiator", "Gladiators"]];
-  for (const row of text("pob1-spectres.lua").split(/\nminions\[/).slice(1)) {
-    const f = (/^"Metadata\/Monsters\/([^"\/]+)/.exec(row) || [, ""])[1], name = (/\n\s*name = "([^"]+)"/.exec(row) || [])[1], tags = (/monsterTags = \{([^}]*)\}/.exec(row) || [, ""])[1], sort = (/monsterCategory = "([^"]+)"/.exec(row) || [])[1], body = bodyBy(tags, f);
-    if (!family.has(f)) family.set(f, []); family.get(f).push([sort, body]);
-    if (name) for (const n of find("1", name, CREATURES)) { only(n, "creature", sort); if (body && !/[,:|]/.test(name)) only(n, "body", body); for (const [t, w] of WHO) if (tags.includes('"' + t + '"')) fact(n, "people", w); }
+  // A broad tag gives way to a name that says it more closely: a Treant is wood before it is a construct, a Demon Harpy has wings, a Cultist Archer an archer's eye.
+  // Not so for chimerals and rhexes: the game calls them reptiles, whatever they sound like
+  const toldBy = name => { const b = T.bodyOf(name, "monster"); return b && (b.kind === "own" ? b.like : b.kind); }, closer = (name, body) => { if (/Chimeral|Rhex/.test(name)) return false; const t = /^(?:human|demon|corpse|reptile|machine|stone)$/.test(body) && toldBy(name); return t && t !== body && (body === "human" || !OF_BODY.Humanoid.split(" ").includes(t)); };
+  // Monsters, with the tags the game gives them
+  const family = new Map(), bodyBy = (tags, f) => (BODY_TAGS.find(([, t]) => (typeof t === "string" ? tags.includes('"' + t + '"') : t.test(f))) || [])[0], WHO = [["karui", "Karui"], ["templar", "Templar"], ["bandit", "Bandits"], ["cultist", "Cultists"], ["gladiator", "Gladiators"], ["vaal", "Vaal"]];
+  for (const g of ["1", "2"]) for (const row of text(`pob${g}-spectres.lua`).split(/\nminions\[/).slice(1)) {
+    const f = (/^"Metadata\/Monsters\/([^"\/]+)/.exec(row) || [, ""])[1], name = (/\n\s*name = "([^"]+)"/.exec(row) || [])[1], tags = (/monsterTags = \{([^}]*)\}/.exec(row) || [, ""])[1], sort = (/monsterCategory = "([^"]+)"/.exec(row) || [])[1], body = (g === "2" && (FAMILY2.find(([, re]) => re.test(f)) || [])[0]) || bodyBy(tags, f);
+    if (!family.has(g + f)) family.set(g + f, []); family.get(g + f).push([sort, body]);
+    if (name) for (const n of find(g, name, CREATURES)) { only(n, "creature", sort); if (body && !/[,:|]/.test(name) && !closer(name, body)) only(n, "body", body); for (const [t, w] of WHO) if (tags.includes('"' + t + '"')) fact(n, "people", w); }
   }
   const same = (f, i) => { const l = (family.get(f) || []).map(x => x[i]); return l.length && l.every(x => x && x === l[0]) ? l[0] : null; };
 
@@ -113,11 +118,11 @@ export function buildFacts() {
       if (CREATURES.has(n.kind) && p.kind === "monster") {
         const groups = groupsOf.all(p.id).map(r => r.name.toLowerCase()), sorts = [one("type"), one("race"), one("category")].join(" ").toLowerCase(), fam = (/^Metadata\/Monsters\/([^\/]+)/.exec(one("metadata_id")) || [])[1], c = CATEGORY.filter(c => new RegExp(c, "i").test(sorts) || groups.includes(c.toLowerCase() + "s") || groups.includes(c.toLowerCase()));
         only(n, "rarity", /^(Normal|Magic|Rare|Unique|Boss)$/.test(one("rarity")) ? (one("rarity") === "Boss" ? "Unique" : one("rarity")) : "", W);
-        if (c.length === 1) only(n, "creature", c[0], W); else if (fam && same(fam, 0)) only(n, "creature", same(fam, 0));
+        if (c.length === 1) only(n, "creature", c[0], W); else if (fam && same(n.game + fam, 0)) only(n, "creature", same(n.game + fam, 0));
         const filed = [one("type").toLowerCase(), ...groups.flatMap(x => [x, x.replace(/s$/, ""), x.replace(/ies$/, "y")])].map(x => BODY_FILED[x]).filter(Boolean);
         // The name goes first where it says so itself: The Sanguine Siren
-        const told = T.bodyOf(n.name, "monster"), sort = told && (told.kind === "own" ? told.like : told.kind);
-        if (!/[,:|]/.test(n.name) && (!sort || OF_BODY.Humanoid.split(" ").includes(sort))) { if (fam && same(fam, 1)) only(n, "body", same(fam, 1)); if (filed.length) only(n, "body", filed[0], W); }
+        const sort = toldBy(n.name);
+        if (!/[,:|]/.test(n.name) && (!sort || OF_BODY.Humanoid.split(" ").includes(sort))) { if (fam && same(n.game + fam, 1)) only(n, "body", same(n.game + fam, 1)); if (filed.length) only(n, "body", filed[0], W); }
       }
     }
     // The pieces of a cosmetic set: the pages that start with its name

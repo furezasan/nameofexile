@@ -5,7 +5,7 @@
 [creatures]
 hand = hands? handfinger | Hand Finger Palm Fingernail Knuckle Wrist | -
 squid = squid kraken octopus jellyfish cephalopod tentacles? kelpie | Tentacle Beak Sucker Ink Mantle Eye | Deep Tide Undertow Trench
-crab = crabs? lobster sand.spitter crustacean craiceann urchin | Claw Pincer Shell Carapace Feeler Eyestalk Barnacle Gill Husk | Tide Shore Reef Shoal Lagoon Driftwood Brine Undertow
+crab = crabs? lobster sand.spitter crustacean craiceann | Claw Pincer Shell Carapace Feeler Eyestalk Barnacle Gill Husk | Tide Shore Reef Shoal Lagoon Driftwood Brine Undertow
 scorpion = scorpions? shakari | Stinger Pincer Tail Carapace Husk | Dune Desert Burrow Ambush Sand Prey
 spider = spiders? arachnid arachnoxia arach tarantula widow fenumus arakaali spinner weaver broodmother | Fang Silk Mandible Carapace Spinneret Feeler Abdomen Husk Eyes Foreleg | Web Cocoon Lair Brood Snare Weaver Nest Prey
 turtle = turtle tortoise | Shell Beak Flipper Carapace Neck | Tide Shore Reef Lagoon
@@ -25,7 +25,7 @@ goat = goat goatman goatmen ram faun abberath | Horn Hoof Beard Hide Skull Haunc
 bull = bull ox yak bison minotaur taurus auroch | Horn Hoof Hide Nostril Skull Haunch Shank Knee | Herd Charge Stampede Rampage Arena
 elephant = mastodon mammoth elephant walrus | Tusk Trunk Hide Hoof Skull Foot Knee | Herd Tundra Stampede Charge
 dragon = wyvern drake dragon wyrm hydra chimera chimeral thornrunner | Wing Scale Fang Claw Tail Jaw Horn Throat Foot Thigh | Lair Hoard Sky Nest Storm Cliff
-snake = snake serpent viper cobra naga adder asp python lamia constrictor rattler ophidian slitherer | Fang Scale Coil Tongue Tail Skin Venom Hood | Nest Ambush Pit Venom Charmer Burrow
+snake = snake serpent serpentine viper cobra naga adder asp python lamia constrictor rattler ophidian slitherer | Fang Scale Coil Tongue Tail Skin Venom Hood | Nest Ambush Pit Venom Charmer Burrow
 frog = frog toad croaker hextoad retch | Tongue Wart Throat Belly Eye Skin Thigh Foot | Swamp Marsh Pond Bog Croak
 reptile = crocodile lizard basilisk iguana salamander reptile tuatara newt croc | Scale Jaw Tail Tooth Hide Snout Claw | Swamp Marsh Ambush River Nest
 fish = fish spinefish manta shark eel piranha carp angler minnows | Fin Gill Scale Jaw Tail Tooth | River Tide Reef Shoal Hook
