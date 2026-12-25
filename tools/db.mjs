@@ -34,6 +34,8 @@ const TABLES = {
   words: `
     CREATE TABLE stand_in (word TEXT NOT NULL, describes INTEGER NOT NULL, other TEXT NOT NULL, place INTEGER NOT NULL, PRIMARY KEY (word, describes, other));
     -- list: names, words or slang. place 1 is what most players mean by it. used 0: for the search box only
+    -- One word cut short (data/cuts.txt). alone 0: only for running two words into one
+    CREATE TABLE cut (word TEXT NOT NULL, form TEXT NOT NULL, list TEXT NOT NULL, place INTEGER NOT NULL, alone INTEGER NOT NULL, PRIMARY KEY (word, form, list));
     CREATE TABLE short_form (short TEXT NOT NULL, full TEXT NOT NULL, list TEXT NOT NULL, place INTEGER NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (short, full, list));
     CREATE TABLE other_name (name TEXT NOT NULL, other TEXT NOT NULL, PRIMARY KEY (name, other));
     -- The words for what a name is about. sort: idea (what it does), trait (what it is famous for, an atlas passive's topic) or broad (fire, death, luck: data/broad-ideas.txt).

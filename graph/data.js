@@ -64604,6 +64604,7 @@ window.NOE_GRAPH = {"words":[[620,"Edict Decree Law Command Verdict","Lawgiver M
 [1118,"Champ",""],
 [1120,"Inquis",""],
 [1121,"Hiero",""],
+[1122,"Guard",""],
 [1124,"Sin",""],
 [1126,"Sabo",""],
 [1140,"Chrono",""],

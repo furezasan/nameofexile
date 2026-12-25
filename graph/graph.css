@@ -97,6 +97,13 @@
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 .facts dd:focus { outline: none; }
+.used { margin-top: 22px; padding-top: 12px; border-top: 1px solid rgba(226, 189, 116, 0.18); }
+.told summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; color: var(--muted); font-size: 14px; }
+.told summary::-webkit-details-marker { display: none; }
+.told summary .ic { width: 15px; height: 15px; }
+.told details[open] > summary .plus { display: none; }
+.told summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+.told summary:hover, .told details[open] > summary { color: var(--gold-bright); }
 .facts .all { white-space: nowrap; color: var(--gold-bright); }
 .told .words button { color: var(--text); }
 .told ul { list-style: none; margin: 0; padding: 0; }

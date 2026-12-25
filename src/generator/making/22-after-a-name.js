@@ -430,29 +430,63 @@
       if (!seams.has(w)) { let at = 0; for (let i = 4; i <= w.length - 4 && !at; i++) if (realWords.has(w.slice(0, i)) && realWords.has(w.slice(i))) at = i; seams.set(w, at); }
       return seams.get(w);
     };
+    // How the front of a word is cut: by the list (data/cuts.txt), so Guardian is Guard and Deadeye Dead. Only a word that has none there is cut by rule
+    const CUTS = new Map((window.NOE_CUTS || []).map(([w, today, ...forms]) => [w.toLowerCase(), { l: forms.map(f => f.toLowerCase()), today }])), stems = new Map(), stemOf = x => {      // Haunted is Haunt, not Haun; Dreamer is Dream
+      if (!stems.has(x)) { const m = /^([a-z]{4,}?)(?:ed|er|or|ing|ion|al|ful|less|ness|ment|ship)$/.exec(x), s = m && (realWords.has(m[1]) || ["ed", "er", "or", "ing", "ion"].filter(end => realWords.has(m[1] + end)).length > 1 ? m[1] : m[1].at(-1) === m[1].at(-2) && realWords.has(m[1].slice(0, -1)) ? m[1].slice(0, -1) : null); stems.set(x, s && s.length > 3 ? [s] : null); }
+      return stems.get(x);
+    }, cutOf = x => { const c = CUTS.get(x); return c && !(c.today && curTone === "epic") ? c.l : stemOf(x); };
+    const stumble = (p, s) => /[bcdfgkpt]$/.test(p) && /^[dgkt]/.test(s);      // Guardglade: Guar does it better
     // front: the first word stays whole and most of the second is kept, Proto and Delirium -> Protolirium, not Cybervest
     function blendWords(a, b, front) {
       const x = a.toLowerCase(), y = b.toLowerCase();
       if (!/^[a-z]{4,12}$/.test(x) || !/^[a-z]{4,12}$/.test(y) || x.slice(0, 4) === y.slice(0, 4)) return null;
-      const sx = seamOf(x), sy = seamOf(y);
-      let best = null;
+      const sx = seamOf(x), sy = seamOf(y), cut = front ? null : cutOf(x), whole = p => realWords.has(p) || !CUTS.has(x);
+      let best = null, beside = null;
       for (let i = 3; i <= x.length; i++) for (let j = 0; j <= y.length - 4; j++) {
-        const p = x.slice(0, i), s = y.slice(j), wa = i === x.length, wb = j === 0, pv = VOWEL.test(p[i - 1]), sv = VOWEL.test(s[0]), o = p + s;
+        const p = x.slice(0, i), s = y.slice(j), listed = !!cut && cut.includes(p) && (p === cut[0] ? cut.length < 2 || !stumble(p, s) : stumble(cut[0], s)), wa = i === x.length, wb = j === 0, sides = listed && wb && (realWords.has(p) || !(CUTS.get(x) || {}).today), pv = VOWEL.test(p[i - 1]), sv = VOWEL.test(s[0]), o = p + s;
         if (front && (!wa || wb || s.length < 6 || s.length / y.length < 0.7)) continue;
+        if (cut && !wa && !listed) continue;
+        // Guardspark: two words side by side, each as it is
+        if (sides && y.length <= 7 && p.slice(-1) !== s[0] && p.length + s.length <= 12 && !realWords.has(o) && !RUDE.test(o) && beats(o) <= 4) { const score = (whole(p) ? 2.6 : 2.4) + (/[lnrs]$/.test(p) || pv !== sv ? 0.3 : 0) - Math.max(0, o.length - 9) * 0.12; if (!beside || score > beside.score) beside = { w: cap(o), a: cap(p), b: s, score, listed }; continue; }
         if ((wa && wb) || (wa && i > 6) || (wb && y.length > 7) || (pv && sv) || (!sv && !ONSET.test(s)) || (!pv && !sv && !/[lnrs]$/.test(p)) || !VOWEL.test(p)) continue;
         const meet = j && y[j - 1] === p[i - 1];      // a letter they share: Voi(d) and Amb(i)tion
-        if (!wa && (x.length < 6 || (sx && i !== sx) || (i < 4 && !meet) || /s$/.test(x) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(x.slice(i - 1, i + 1)))) continue;
+        if (!wa && !listed && (x.length < 6 || (sx && i !== sx) || (i < 4 && !meet) || /s$/.test(x) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(x.slice(i - 1, i + 1)))) continue;
         if (!wb && (y.length < 6 || (sy && j !== sy) || s.length / y.length < 0.55 || (!sv && !VOWEL.test(y.slice(0, j))) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(y.slice(j - 1, j + 1)))) continue;
-        if (!wa && !pv && ((/[^aeiouy]{2}$/.test(p) && !CODA.test(p)) || x[i] === p[i - 1])) continue;
-        if (i / x.length < 0.45 || s.length / y.length < 0.5 || o.length < 6 || o.length > 12 || o.length > Math.max(x.length, y.length) + (front ? 3 : 2) || o.length >= x.length + y.length - 1) continue;
+        if (!wa && !listed && !pv && ((/[^aeiouy]{2}$/.test(p) && !CODA.test(p)) || x[i] === p[i - 1])) continue;
+        if (!listed && i / x.length < 0.45 || s.length / y.length < 0.5 || o.length < 6 || o.length > 12 || !listed && o.length > Math.max(x.length, y.length) + (front ? 3 : 2) || o.length >= x.length + y.length - 1) continue;
         if (BAD_JOIN.test(o.slice(Math.max(0, i - 3), i + 3)) || beats(o) > 4 || realWords.has(o) || RUDE.test(o)) continue;
-        const score = i / x.length + s.length / y.length + (meet ? 0.9 : 0) + (j > 1 && y.slice(j - 2, j) === p.slice(-2) ? 0.7 : 0) + (!wa && x[i] === s[0] ? 0.3 : 0) + (wa || wb ? 0.35 : 0) +
+        const score = (listed ? Math.max(0.7, i / x.length) : i / x.length) + s.length / y.length + (meet ? 0.9 : 0) + (j > 1 && y.slice(j - 2, j) === p.slice(-2) ? 0.7 : 0) + (!wa && x[i] === s[0] ? 0.3 : 0) + (wa || wb ? 0.35 : 0) +
           (beats(o) <= Math.max(beats(x), beats(y)) ? 0.3 : 0) + (!sv ? 0.5 : 0) + (beats(s) > 1 || wb ? 0.35 : 0) - Math.max(0, o.length - 9) * 0.12 - (!wa && pv && /[lrn]/.test(x[i]) && !VOWEL.test(x[i + 1] || "") ? 0.5 : 0);      // Whisperveil, not Whispeveil
-        if (!best || score > best.score) best = { w: cap(o), a: cap(p), b: s, score };
+        if (!best || score > best.score) best = { w: cap(o), a: cap(p), b: s, score, listed };
       }
+      // Skelferno and Skelinferno both read well: either, when it can be both
+      if (beside && beside.score >= BLEND_LEAST) { if (!best || best.score < BLEND_LEAST) return beside; const score = Math.max(best.score, beside.score); return { ...(Math.random() < 0.5 ? best : beside), score }; }
       if (!best || best.score < (front ? FRONT_LEAST : BLEND_LEAST)) return null;
       if (front && best.a.slice(-1).toLowerCase() === best.b[0]) { best.b = best.b.slice(1); best.w = best.a + best.b; }      // Angelirium, not Angellirium
       return best;
+    }
+    /* All that a name brings into names, for its page on the graph (tools/build-graph.mjs) and for the tests: what the generator itself works from, so the page can't say otherwise.
+       own: the words of the name. groups: what else it brings up, as [which row of USED_AS, the words]. short: how players say it. cut: what the list cuts it to. rule: what blendWords cuts it to by itself. joke: only for Silly */
+    const PARTNERS = "Spark Blade Storm Light Flame Bone Grave Hunt Wind Ember Raven Oath Arrow Echo Thorn Mist Inferno Tempest Shadow Serpent".split(" "), rulesFor = new Map();
+    const cutsByRule = w => {      // the two fronts it mostly gets, beside twenty words of every sort
+      if (!rulesFor.has(w)) { const n = new Map(); if (/^[A-Z][a-z]{5,11}$/.test(w) && !CUTS.has(w.toLowerCase())) for (const o of PARTNERS) { const m = blendWords(w, o); if (m && m.a !== w) n.set(m.a, (n.get(m.a) || 0) + 1); } rulesFor.set(w, [...n].sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0])); }
+      return rulesFor.get(w);
+    };
+    const USED_AS = { class: "What It Answers To", gear: "Gear", name: "What Its Name Means", about: "What It Is About", does: "What It Does", body: "Body And Lair", lines: "Its Lines", kind: "What Sort It Is", attribute: "Attribute", colour: "Colours", ties: "By Its Connections" };
+    const ROW_OF = { mods: "does", damage: "does", weapon: "does", skill: "does", defence: "does", flavour: "lines", other: "kind", base: "kind", material: "kind", people: "about", maker: "about", related: "ties", support: "ties", users: "ties", near: "ties", fits: "ties", area: "ties", allies: "ties", drops: "ties", uniques: "ties", ascendancy: "ties", rewards: "ties", mechanics: "ties", tint: "colour", piece: "name", mood: "does", sign: "does", lair: "body" };
+    const rowOf = g => (USED_AS[g.cell] ? g.cell : ROW_OF[g.cell] || (USED_AS[g.kind] ? g.kind : ROW_OF[g.kind] || "about"));
+    function usedWords(e, game) {
+      const was = [curTone, gameNow]; curTone = "mixed"; gameNow = game;
+      try {
+        const uniq = l => [...new Set(l)], own = uniq(e.tokens.filter(t => !t.silly && !t.meta && !t.derived && !t.loose).map(t => t.w)), joke = uniq(e.tokens.filter(t => t.silly).map(t => t.w)), all = e.full.length <= MAX_LEN ? uniq([...own, e.full]) : own;
+        const short = uniq([...e.tokens.filter(t => t.meta && !t.silly).map(t => t.w), e.nick, INITIALS.get(e.full), ...own.map(w => SAID_SHORT.get(w))].filter(w => w && !own.includes(w)));
+        const groups = [], jokes = [], put = (row, l) => { l = uniq(l).filter(w => !own.includes(w)); if (l.length) groups.push([row, l]); };
+        if (e.cat === "class") { const patron = THEMES.patronOf(e.name, game), looks = capsuleWords(e.name, game); put("class", [...(patron ? patron.titles : []), ...looks.n, ...looks.a]); put("gear", (THEMES.gearOf(game, (e.isBaseClass ? e.name : e.parentClass || "").toLowerCase()) || []).flat()); }
+        put("name", e.tokens.filter(t => (t.derived || t.loose) && !t.silly).map(t => t.w));
+        for (const g of allGroupsOf(e, game)) { put(rowOf(g), [...g.n, ...g.a, ...g.who, ...g.hues]); jokes.push(...g.jokes); }
+        const cut = uniq(all.map(w => CUTS.get(w.toLowerCase())).filter(Boolean).flatMap(c => c.l.map(cap))), rule = uniq(all.flatMap(cutsByRule));
+        return { own, groups, short, cut, rule: rule.filter(w => !cut.includes(w)), joke, jokes: uniq(jokes) };
+      } finally { [curTone, gameNow] = was; }
     }
     const fitting = r => (r && r.variants && r.variants.some(v => v.length > MAX_LEN) ? { ...r, variants: r.variants.filter(v => v.length <= MAX_LEN) } : r);
     const wholeOk = w => /^[A-Z][a-z]{3,11}$/.test(w) && !blocked(w);      // the word a link says a piece came from
@@ -490,6 +524,6 @@
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,
       capsule: (who, game) => { const p = THEMES.patronOf(who, game) || { titles: [], images: [] }, w = capsuleWords(who, game); return [...new Set([...p.titles, ...p.images, ...w.a, ...w.n, ...(/^game/.test(who) ? [] : who.split(/[\s-]+/).map(cap).concat([...THEMES.ascLore(game, who).names]))])]; },
       gearOf: (cls, game) => [...new Set(gearTokens(game, cls).map(t => t.w))],
-      wholeOk, blendWords,
+      wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS,
       generate: opts => fitting(agreed(explained(without(() => decent(() => suggest(slangy(generate(opts), opts), opts), opts), opts.never, 200), opts), opts)),
       vaal: (name, opts) => (opts && holdsAny(name, opts.never) ? suggest(vaal(name, opts), opts) : without(() => decent(() => suggest(vaal(name, opts), opts), opts, true), opts && opts.never, 100)) };

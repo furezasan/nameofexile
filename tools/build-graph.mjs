@@ -3,6 +3,7 @@
 // Ties between people come from data/lore-ties.tsv, each read against its line; who is in which town from data/town-folk.tsv. The rest comes from the game's data.
 import { readTree2 } from "./ggg-tree.mjs";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { layOut } from "./graph-map.mjs";
@@ -894,4 +895,6 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   for (const n of shown) if (n.as) out[n.as] = "term:" + slug(n.name);
   writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
 }
+// What the generator makes of each name, for "Words It Uses": it needs the ties just written, so it starts afresh
+console.log(execFileSync(process.execPath, [fileURLToPath(new URL("tools/build-used.mjs", root))], { encoding: "utf8" }).trim());
 console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });

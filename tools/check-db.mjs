@@ -8,7 +8,7 @@ const title = s => console.log("\n" + s);
 
 if (on("short")) {
   const games = new Map(); for (const r of all("SELECT name, game FROM name UNION SELECT name, game FROM page")) { const k = r.name.toLowerCase(), s = games.get(k) || new Set(); for (const g of r.game === "b" ? "12" : r.game) s.add(g); games.set(k, s); }
-  const rows = all("SELECT short, full, place, used FROM short_form WHERE list = 'names' ORDER BY short COLLATE NOCASE, place"), none = rows.filter(r => !games.has(r.full.toLowerCase())), by = new Map();
+  const rows = all("SELECT short, full, place, used FROM short_form WHERE list = 'names' UNION ALL SELECT form, word, place, 0 FROM cut WHERE list = 'names' AND alone ORDER BY short COLLATE NOCASE, place"), none = rows.filter(r => !games.has(r.full.toLowerCase())), by = new Map();
   for (const r of rows) by.set(r.short.toLowerCase(), [...(by.get(r.short.toLowerCase()) || []), r]);
   // Two names in the same game by one short form: names may only use the first
   const clash = [...by.values()].map(l => [1, 2].map(g => [g, l.filter(r => games.get(r.full.toLowerCase())?.has(String(g)))]).filter(([, x]) => x.length > 1)).flat();

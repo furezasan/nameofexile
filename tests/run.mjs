@@ -49,6 +49,7 @@ const TESTS = {
   short: [1, t => /^ok /.test(t)],
   length: [1, t => /^ok /.test(t)],
   blends: [1, t => /^ok /.test(t)],
+  cuts: [1, t => /^ok /m.test(t)],
   boxes: [1, t => /^ok /.test(t)],
   midline: [1, t => /^ok /.test(t)],
   images: [1, t => /^ok /.test(t)],

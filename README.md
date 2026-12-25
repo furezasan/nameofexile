@@ -42,7 +42,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/cards.txt`, `data/data-additions.txt` | The few divination cards and names the downloads don't have or have wrong. All the rest comes by itself |
 | `js/data.js` | Made from those by `tools/build-hand.mjs`, so don't edit it by hand |
 | `js/themes.js` | Themes, related words and creatures |
-| `data/stand-ins.txt`, `data/short-forms.txt`, `data/other-names.txt` | Words that can stand in for a word of a name, what players shorten, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
+| `data/stand-ins.txt`, `data/cuts.txt`, `data/short-forms.txt`, `data/other-names.txt` | Words that can stand in for a word of a name, how one word is cut short (Guardian: Guard), the initials players use, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
 | `data/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `data/sayings.txt` |
 | `data/people.txt`, `data/class-lore.txt`, `data/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
 | `data/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
@@ -64,7 +64,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
-| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs` from `data/lore-ties.tsv`, `data/town-folk.tsv`, `data/league-things.tsv` and the game's text |
+| `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs`, and `graph/used.js` (the words the generator makes names of, loaded when Words It Uses is opened) by `tools/build-used.mjs`, which it runs at the end; those three from `data/lore-ties.tsv`, `data/town-folk.tsv`, `data/league-things.tsv` and the game's text |
 | `js/graph-names.js` | Where a name is on the graph when it goes by another name there |
 | `js/lines1.game.js`, `js/lines2.game.js` | Every line people say and every item's text, whole, with where its phrases begin and end (`tools/cut-phrases.mjs`). Loaded after the first names. Made by `tools/build-data.mjs` |
 | `data/concepts.txt` | Concepts such as water, fish and smithing, and what each is part of: the words that make a name one, and the related words the names use. `tools/build-graph.mjs` joins everything that fits |

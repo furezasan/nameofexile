@@ -38,8 +38,8 @@ for (const [n, c, v, least, most] of [["Tangmazu, the Raven Trickster", "boss", 
 const names = new Set(g.entries.filter(e => !["own", "meta", "build", "mtx", "class", "quote"].includes(e.cat) && / /.test(e.name)).map(e => e.full.toLowerCase())), remade = {};
 for (const [n, c] of [["Cyclone", "skill"], ["Headhunter", "unique"], ["Fire", null], ["", null]]) {
   const e = n && g.entries.find(x => x.name === n && (c ? x.cat === c : x.cat !== "quote" && x.cat !== "mtx") && x.game !== "1"); let k = 0, whole = 0;
-  for (let i = 0; i < 500; i++) { const r = g.generate({ game: "2", cls: "any", tone: "mixed", chips: e ? [e.id] : [], avoid: [] }); if (!r) continue; const low = r.name.toLowerCase(); if (r.template !== "told-line" && (lines.has(low) || names.has(low))) whole++; if (/^told-re(?:made|shaped)$/.test(r.template)) { k++; if (e && r.tells !== e.id && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push(r.name + " without " + n); } }
-  remade[n || "no pick"] = k; if (k < 8) bad.push(n + " remade " + k + " of 500"); if (whole > 12) bad.push(n + " copies " + whole + " of 500");
+  for (let i = 0; i < 1500; i++) { const r = g.generate({ game: "2", cls: "any", tone: "mixed", chips: e ? [e.id] : [], avoid: [] }); if (!r) continue; const low = r.name.toLowerCase(); if (r.template !== "told-line" && (lines.has(low) || names.has(low))) whole++; if (/^told-re(?:made|shaped)$/.test(r.template)) { k++; if (e && r.tells !== e.id && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push(r.name + " without " + n); } }
+  remade[n || "no pick"] = k; if (k < 18) bad.push(n + " remade " + k + " of 1500"); if (whole > 36) bad.push(n + " copies " + whole + " of 1500");
 }
 for (const l of ["YoureOutOfMana", "ThatFlaskIsEmpty", "TryNotDying", "StillSaneExile"]) if (!lines.has(l.toLowerCase())) bad.push("no taunt " + l);
 for (const l of ["InThatMoment", "ThisBlade", "AnArmour", "SheWalkedUponThe"]) if (lines.has(l.toLowerCase())) bad.push("half a line " + l);

@@ -119,8 +119,8 @@
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about" id="alone">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
       words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER && o.type !== ABOUT ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${twist(o) ? COVER : ""}${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
-      groupsOf(n) + aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="back"></div>` + (isLetter(n) ? "" : `<div id="talk"></div>`);
-    $("told").scrollTop = 0; facts(n); talk(n);
+      groupsOf(n) + aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="back"></div>` + (isLetter(n) ? "" : `<div id="talk"></div>`) + (n.pick ? `<details class="used" id="used"><summary>${FOLD}Words It Uses</summary></details>` : "");
+    $("told").scrollTop = 0; facts(n); talk(n); if ($("used")) $("used").addEventListener("toggle", () => used(n), { once: true });
     document.title = n.short + ": Name Graph";
     cast = newCast(n, P, was);
   }
@@ -191,6 +191,18 @@
       $("talk").innerHTML = (f.length ? `<h2 class="label">${isLetter(n) ? "What It Says" : isMastery(n) ? "What You Can Choose" : "Flavour Text"}</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2><div class="spoil"><button type="button" class="cover" data-reveal>May Spoil The Story. Show</button><ul>` + l.map(([who, by, text]) => `<li><blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote></li>`).join("") + "</ul></div>");
     }, () => {});
   }
+  // What the generator makes names of when this one is picked (tools/build-used.mjs), when somebody opens it
+  const USED_FIRST = { own: "Its Own", short: "Players Say", cut: "Cut To", rule: "Cut To", joke: "Joke Spellings", jokes: "Jokes" };
+  const used = n => file("used.js").then(() => others()).then(() => {
+    const U = window.NOE_USED, box = $("used"); if (me !== n || !box) return;
+    const rows = new Map(); let ruled = false;
+    for (const s of (U.of[N.indexOf(n)] || "").split("|").filter(Boolean)) {
+      const at = s.indexOf(":"), g = +s.slice(0, at); if (game && g && g !== game) continue;
+      for (const x of s.slice(at + 1).split(" ")) { const k = U.rows[parseInt(x[0], 36)], title = USED_FIRST[k] || k, l = rows.get(title) || new Map(); if (k === "rule") ruled = true; for (const w of U.lists[parseInt(x.slice(1), 36)].split(" ")) if (!l.has(w)) l.set(w, k === "rule"); rows.set(title, l); }
+    }
+    const order = Object.values(USED_FIRST).slice(0, 4).concat(U.rows.slice(6), "Joke Spellings", "Jokes");
+    box.insertAdjacentHTML("beforeend", rows.size ? `<p class="about">What names are made of when this is picked. Jokes are for Silly names${ruled ? ". In italics: cut by the code, not from a list" : ""}.</p><dl class="facts">${[...new Set(order)].filter(t => rows.has(t)).map(t => `<div><dt>${t}</dt><dd>${[...rows.get(t)].map(([w, made]) => (made ? `<i>${esc(w)}</i>` : esc(w))).join(", ")}</dd></div>`).join("")}</dl>` : `<p class="about">Nothing yet.</p>`);
+  }, () => { if ($("used") && me === n) $("used").insertAdjacentHTML("beforeend", `<p class="about">Couldn't load. Close and open the page to try again.</p>`); });
   // Too many for the picture: some of every sort, the closest first
   function pickFew(list, fit) {
     if (list.length <= fit) return list;
@@ -203,6 +215,7 @@
   const OTHER = icon('<circle cx="4.5" cy="12" r="2"/><path d="M6.5 12c5.5 0 4-6.5 9.5-6.5h4.5M17.5 2.5l3 3-3 3M6.5 12c5.5 0 4 6.5 9.5 6.5h4.5M17.5 15.5l3 3-3 3"/>');
   const SPARKLE = icon('<path d="M11 4c.8 5 2.5 6.7 7.5 7.5-5 .8-6.7 2.5-7.5 7.5-.8-5-2.5-6.7-7.5-7.5C8.5 10.7 10.2 9 11 4zM19 3v4M17 5h4M19.5 17v3M18 18.5h3"/>');
   const EYE = icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="shut" d="m4 4 16 16"/>');
+  const FOLD = icon('<path d="M5 12h14"/><path class="plus" d="M12 5v14"/>');      // + when closed, - when open
   const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
   const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`}${spoilers()}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
