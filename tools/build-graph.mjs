@@ -560,6 +560,32 @@ const ABOUT = 28, STAT = 29;
   db.close(); console.log("about", made, missed.size ? "no page for " + [...missed].join(", ") : "");
 }
 
+/* The broad ideas (tools/broad-ideas.txt): fire, luck, war. Those the lists have as a concept get a page as one, the others are on their ailment's, stat's or mechanic's page.
+   An idea named in another's words is close to it, or stands against it; the words with no page of their own are shown as they are */
+const CLOSE = 30, AGAINST = 31, ideaWords = new Map();
+{
+  const db = openDb(), rows = db.prepare("SELECT * FROM idea WHERE sort = 'broad' ORDER BY rowid").all(), low = s => s.toLowerCase(), byWord = new Map(), done = new Set(), made = { pages: 0, close: 0, against: 0 };
+  db.close();
+  for (const r of rows) {
+    const concept = entries.some(e => e.cat === "concept" && low(e.name) === low(r.key)), fits = nodes.filter(n => low(n.name) === low(r.page)), l = ["term", "stat", "ailment", "mechanic", "league"].map(c => fits.find(n => n.cat === c)).filter(Boolean);
+    let n = l[0], e = !n && !concept && entries.find(e => ["ailment", "mechanic", "stat"].includes(e.cat) && low(e.name) === low(r.page));
+    if (!n && !concept && !e) continue;      // a card's words are only for the names
+    if (!n) { n = { name: e ? e.name : r.page, cat: e ? e.cat : "term", game: e ? e.game : "b", own: !e }; nodes.push(n); call(n.name, n); made.pages++; }
+    if (concept && n.cat === "term") n.as = "concept:" + slugOf(r.key);
+    ideaWords.set(n, [r.things, r.who, r.against]); r.node = n; r.concept = concept; byWord.set(low(r.key), r);
+  }
+  // Only what is an idea in its own right: a brand burns, but the skills called Brands are something else
+  const ideaOf = (word, r) => { const k = low(word), x = [k, k + "s", k.replace(/s$/, "")].map(w => byWord.get(w)).find(Boolean); return x && x !== r && x.node !== r.node && x.concept ? x.node : null; };
+  source = "ours";
+  for (const [list, type, how, what] of [["against", AGAINST, "stands against", "against"], ["things", CLOSE, "is close to", "close"]]) for (const r of rows) if (r.node) for (const word of r[list].split(" ")) {
+    const to = ideaOf(word, r), k = to && [r.node.name, to.name].sort().join("|"); if (!to || done.has(k)) continue;
+    done.add(k); link(r.node, to, type, how, how, "b"); made[what]++;
+    if (process.argv.includes("--ideas")) console.log(what, r.key, "-", to.name);
+  }
+  source = "game"; console.log("broad ideas", made, "on", ideaWords.size, "pages");
+}
+function slugOf(s) { return s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
 /* ---------- write ---------- */
 const css = readFileSync(new URL("css/style.css", root), "utf8"), colour = c => (new RegExp("--c-" + c + ":\\s*(#[0-9a-f]+)", "i").exec(css) || [, "#9aa3ad"])[1];
 const LABEL = { faction: "Group", boss: "Character", god: "God", card: "Divination Card", mechitem: "Key", place: "Place", act: "Act", quest: "Quest", stat: "Stat", term: "Concept" };      // the rest as the generator says it
@@ -579,15 +605,16 @@ const rest = [...others.values()].map((n, i) => [n, i]).sort(([a, i], [b, j]) =>
 // What the generator calls it, where that is not simply its kind and name: "" is not in its list, "own" goes in as a word of your own
 // A quest the generator has under another kind (The Storm Blade is an item) goes by that
 const inNames = n => { const bare = s => s.replace(/^The /, "").toLowerCase(), l = entries.filter(e => bare(e.name) === bare(n.name) && !["quote", "prefix", "suffix"].includes(e.cat)), e = l.find(e => e.cat === "quest") || l[0]; return [e ? e.cat + ":" + slug(e.name) : ""]; };
-const pick = n => (n.cat === "quest" ? inNames(n) : n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const pick = n => (n.as ? [n.as] : n.cat === "quest" ? inNames(n) : n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const MONSTER = "#eeabab";      // a pale rose: the generator's red for monsters is all but the characters'
 const GROUP = "#82b96c";
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const two = new Set(l.map(x => x[2])).size > 1; return [at.get(n), l.map(([act, text, g]) => [two ? "PoE" + g + " " + act : act, text])]; });
-const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
+const words = shown.filter(n => ideaWords.has(n)).map(n => [at.get(n), ...ideaWords.get(n)]);
+const data = { words: words.filter(([i]) => i < first.length), places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
-  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL, ABOUT, STAT]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL, ABOUT, STAT, CLOSE, AGAINST]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
   const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|");
   put(db, "page", shown.map((n, i) => ({ id: i, kind: n.cat, name: n.name, game: n.game, also: n.also || null, listed: i < first.length ? 1 : 0, called: call(n) })));
   // The whole speech each line is from: by the same speaker, or the item's text
@@ -626,7 +653,7 @@ const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(
 // Endgame maps stay off the map of names: hundreds of dots that each lead to one boss
 const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)), ...links.filter(l => l.type === MEET && l.ab === "is found in").map(l => at.get(l.b))]);
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
-data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
+data.map = layOut(data.nodes, data.links.filter(l => l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league)$/.test(data.cats[data.nodes[i][1]][3]));
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
@@ -676,7 +703,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
 {
   const MORE = { boss: "Character", god: "God", place: "Place", card: "Divination Card", stat: "Stat" }, groups = [];
   for (const n of rest) { const g = groups[groups.length - 1]; if (g && g[0] === n.cat && g[1] === G(n.game)) g[2].push(n.name); else groups.push([n.cat, G(n.game), [n.name]]); }
-  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
+  const more = { cats: Object.fromEntries([...new Set(rest.map(n => n.cat))].map(c => [c, [MORE[c] || CATS[c] || LABEL[c], c === "god" ? GOD : c === "monster" ? MONSTER : colour(c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "monster" || c === "beast" ? 1 : 0]])), groups: groups.map(([c, g, l]) => [c, g, l.join("|")]), words: words.filter(([i]) => i >= first.length), places: places.filter(([i]) => i >= first.length), called: calledToo.filter(x => x[0] >= first.length), picks: rest.filter(n => n.was || n.own).map(n => [at.get(n), ...pick(n)]) };
   if (rest.some(n => n.name.includes("|"))) throw new Error("a name with a | in it");
   writeFileSync(new URL("graph/rest.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_REST = " + JSON.stringify(more).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
   console.log({ otherNames: rest.length });
@@ -692,6 +719,7 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
     const kinds = [WHO, WHAT].find(l => l.includes(e.cat)) || [], l = (byName.get(low(e.name)) || []).filter(n => kinds.includes(n.cat) && (isPerson(n) || /^The /.test(n.name) === /^The /.test(e.name)) && (e.game === "b" || n.game === "b" || n.game === e.game)).sort((a, b) => (count.get(b) || 0) - (count.get(a) || 0));      // the page with the most to read
     out[key + (e.game === "b" ? "" : ":" + e.game)] = l.length ? l[0].cat + ":" + slug(l[0].name) : "";
   }
+  for (const n of shown) if (n.as) out[n.as] = "term:" + slug(n.name);
   writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
 }
-console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });
+console.log({ names: first.length, links: links.length, notInOurPlaces: [...unmet].join(", "), types: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31].map(t => links.filter(l => l.type === t).length).join(" "), lines: lines.length, onTheMap: data.map.at.length, noText, noLine, baseless: baseless.join(", "), noBase: nodes.filter(n => n.cat === "unique" && !links.some(l => l.type === BASE && l.a === n)).map(n => n.name).join(", "), noLeagueFor: [...lost].join(", "), notInOurNames: missing.join(", ") });

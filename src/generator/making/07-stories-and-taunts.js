@@ -122,7 +122,7 @@
       if (!e || !["boss", "league", "mechanic", "mechitem", "currency", "place", "support", "ailment", "concept", "base"].includes(e.cat)) return null;
       const key = game + "|" + e.id + "|" + (curClass || "");
       if (!tauntSeen.has(key)) {
-        const own = voicesOf.get(e.name.toLowerCase()), re = own ? null : tauntAbout.get(e.name.toLowerCase()), him = re && voicesOf.get("delirium");
+        const own = voicesOf.get(e.name.toLowerCase()), re = own ? null : tauntAbout.get(e.name.toLowerCase()), him = voicesOf.get("delirium") || [];      // none yet while only the first, small list is there
         const all = own || (re ? [...him, ...(curClass ? entries.filter(q => q.cat === "quote" && q.full.length >= 8 && q.full.length <= MAX_LEN && q.name.split(" ").length < 6 && saidBySome(q, w => w === curClass)) : [])].filter(q => re.test(q.name)) : []);
         tauntSeen.set(key, [...new Set(all)].filter(q => q.game === "b" || q.game === game));
       }

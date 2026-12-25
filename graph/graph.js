@@ -3,9 +3,9 @@
   "use strict";
   const D = window.NOE_GRAPH, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
-  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16, BASE = 17, NAMED = 18, USED = 19, KNOWN = 20, PASSIVE = 21, RECIPE = 22, BLOOD = 23, WROTE = 24, TELLS = 25, GENERAL = 26, WORKS = 27, ABOUT = 28, STAT = 29;
-  const GROUPS = [[FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [WROTE, n => (n.kind === "Letter & Journal" ? "Written By" : "Letters And Journals")], [TELLS, n => (n.kind === "Letter & Journal" ? "Who And What It Names" : "Named In Letters And Journals")], [NEXT, "Nearby"], [IN, n => (n.kind === "League" ? "Who And Where" : n.kind === "Mechanic" ? "Where You Find It" : n.kind === "Place" && n.out.some(o => o.type === IN && o.to.kind === "Mechanic") ? "Leagues And Trades" : n.out.some(o => o.type === IN && o.to.kind !== "League") ? "Where Things Come From" : "Leagues")], [BLOOD, n => (n.kind === "Mechanic" ? "Whose Bloodline" : "Bloodline")], [PASSIVE, n => (n.kind === "Passive" ? "Whose Passive It Is" : "Passives")], [RECIPE, n => (n.kind === "Currency" ? "In The Recipe For" : "Anointed With")], [CAME, n => (n.kind === "League" ? "Uniques" : "League")], [AFTER, "Before And After"], [NAMED, n => (n.person ? "Carries The Name" : "Named After")], [BASE, n => (n.kind === "Unique" ? "Base Type" : "Uniques")], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [USED, n => (n.kind === "Currency" ? "What It's For" : n.kind === "Character" ? "Anoints With" : n.kind === "Place" ? (n.out.some(o => o.type === USED && o.to.kind === "Mechanic") ? "Trade" : "Instil Amulets With") : n.kind === "Mechanic" ? "How It Works" : "Made From And Used For")], [WORKS, "Works With"], [ABOUT, n => (n.out.some(o => o.type === ABOUT && o.first) ? "What It Is About" : "What Has To Do With It")], [STAT, n => (n.kind === "Stat" ? "What Changes It" : "Stats It Changes")], [GENERAL, n => (n.kind === "Concept" ? "What Has To Do With It" : "Concepts")], [KNOWN, n => (n.kind === "League" ? "More From This League" : n.kind === "Place" ? "Monsters" : n.kind === "Monster" ? "Where It Lives" : "More Connections")], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
-  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 5, 3, 3, 5, 1.6, 6, 1.6, 2, 2.5, 6, 5, 6, 8];      // how far a step takes you: ties between people read best
+  const PEOPLE = 0, FLAVOUR = 1, VOICE = 2, DROP = 3, CARD = 4, KEY = 5, ASC = 6, OURS = 7, FORM = 8, MEET = 9, NEXT = 10, ACT = 11, STEP = 12, QUEST = 13, CAME = 14, IN = 15, AFTER = 16, BASE = 17, NAMED = 18, USED = 19, KNOWN = 20, PASSIVE = 21, RECIPE = 22, BLOOD = 23, WROTE = 24, TELLS = 25, GENERAL = 26, WORKS = 27, ABOUT = 28, STAT = 29, CLOSE = 30, AGAINST = 31;
+  const GROUPS = [[AGAINST, "What Stands Against It"], [CLOSE, "Close Ideas"], [FORM, "Also Named"], [PEOPLE, "Kin, Friends And Foes"], [QUEST, n => (n.kind === "Quest" ? "In This Quest" : "Quests")], [ACT, n => (n.kind === "Act" ? "Places" : "Act")], [STEP, n => (n.kind === "Act" ? "Quests" : "Act")], [MEET, n => (n.kind === "Act" ? "Who You Fight" : "Who And Where")], [WROTE, n => (n.kind === "Letter & Journal" ? "Written By" : "Letters And Journals")], [TELLS, n => (n.kind === "Letter & Journal" ? "Who And What It Names" : "Named In Letters And Journals")], [NEXT, "Nearby"], [IN, n => (n.kind === "League" ? "Who And Where" : n.kind === "Mechanic" ? "Where You Find It" : n.kind === "Place" && n.out.some(o => o.type === IN && o.to.kind === "Mechanic") ? "Leagues And Trades" : n.out.some(o => o.type === IN && o.to.kind !== "League") ? "Where Things Come From" : "Leagues")], [BLOOD, n => (n.kind === "Mechanic" ? "Whose Bloodline" : "Bloodline")], [PASSIVE, n => (n.kind === "Passive" ? "Whose Passive It Is" : "Passives")], [RECIPE, n => (n.kind === "Currency" ? "In The Recipe For" : "Anointed With")], [CAME, n => (n.kind === "League" ? "Uniques" : "League")], [AFTER, "Before And After"], [NAMED, n => (n.person ? "Carries The Name" : "Named After")], [BASE, n => (n.kind === "Unique" ? "Base Type" : "Uniques")], [FLAVOUR, "In Flavour Text"], [VOICE, "In Their Own Words"], [DROP, "Drops"], [CARD, "Divination Cards"], [USED, n => (n.kind === "Currency" ? "What It's For" : n.kind === "Character" ? "Anoints With" : n.kind === "Place" ? (n.out.some(o => o.type === USED && o.to.kind === "Mechanic") ? "Trade" : "Instil Amulets With") : n.kind === "Mechanic" ? "How It Works" : "Made From And Used For")], [WORKS, "Works With"], [ABOUT, n => (n.out.some(o => o.type === ABOUT && o.first) ? "What It Is About" : "What Has To Do With It")], [STAT, n => (n.kind === "Stat" ? "What Changes It" : "Stats It Changes")], [GENERAL, n => (n.kind === "Concept" ? "What Has To Do With It" : "Concepts")], [KNOWN, n => (n.kind === "League" ? "More From This League" : n.kind === "Place" ? "Monsters" : n.kind === "Monster" ? "Where It Lives" : "More Connections")], [KEY, "Keys"], [ASC, "Ascendancies"], [OURS, "Shared Story"]];
+  const COST = [1, 1.3, 2, 1.5, 1.5, 1.8, 1.6, 4, 0.5, 2, 3, 4.5, 4.5, 2.5, 5, 4.5, 6, 5, 3, 3, 5, 1.6, 6, 1.6, 2, 2.5, 6, 5, 6, 8, 6, 8];      // how far a step takes you: ties between people read best
   // Oils and emotions are kept short, a letter each: which three a passive is anointed with
   for (const [game, parts, rows] of D.recipes) for (const row of rows.split(";")) {
     const [n, l] = row.split(":"), times = ["", "", " twice", " three times"];
@@ -28,7 +28,9 @@
     return n;
   }
   // The address: the short name, for the one with the most ties if several share it
-  for (const [n] of N.map((n, i) => [n, many[i]]).sort((a, b) => b[1] - a[1])) address(n);
+  // An idea comes last: #chaos is the god's page
+  const idea = new Set(D.words.map(x => x[0]).filter(i => D.nodes[i][1] === D.cats.findIndex(c => c[0] === "Concept") && !D.links.some(l => l[2] === GENERAL && (l[0] === i || l[1] === i))));
+  for (const [n] of N.map((n, i) => [n, many[i], idea.has(i)]).sort((a, b) => a[2] - b[2] || b[1] - a[1])) address(n);
   function address(n) {
     const { short, name, kind } = n;
     let s = short.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -45,6 +47,8 @@
   }
 
   for (const [i, l] of D.places) N[i].says = l;
+  const bringsUp = l => { for (const [i, ...lists] of l) N[i].words = lists.map(s => s.split(" ").filter(Boolean)); };
+  bringsUp(D.words);      // Fire: Flame, Ember; Arsonist; Frost
   for (const [i, w] of D.also) N[i].also = w;      // Alva Valai, for Alva
   const called = l => { for (const [i, short, old] of l) { N[i].shorts = short; N[i].old = old; } };      // MB for Mageblood; and Advanced War Spear, which is Swift Spear now, for the search box
   called(D.called);
@@ -57,6 +61,12 @@
   // A place or base of both games: which game each one is from
   const mixed = (n, type) => [1, 2].every(g => n.out.some(o => o.type === type && o.game === g)), from = (o, n) => (!game && o.game && [MEET, NEXT, BASE].includes(o.type) && mixed(n, o.type) ? " (" + GAMES[o.game] + ")" : "");
   const caption = (o, n) => o.done.replace(/^(is|are|was) (?=.)/, "") + " " + n.said;      // beside Akoya, on Kaom's page: "slain by Kaom"
+  // What an idea brings up. A word that is an idea itself leads to its page; the ideas that name this one come after its own words
+  const IDEA = [["Other Words", CLOSE], ["Who Deals In It", -1], ["What Stands Against It", AGAINST]];
+  const words = n => (n.words ? IDEA.map(([title, type], i) => {
+    const near = n.out.filter(o => o.type === type).map(o => o.to), at = w => near.find(x => [w, w + "s", w.replace(/s$/, "")].includes(x.short.toLowerCase())), own = n.words[i].map(w => [w.replace(/([a-z])(?=[A-Z])/g, "$1 "), at(w.toLowerCase())]), had = new Set(own.map(x => x[1]));
+    return `<h2 class="label">${title}</h2><p class="about words">${own.concat(near.filter(x => !had.has(x)).map(x => [x.short, x])).map(([w, x]) => link(x, w)).join(", ")}</p>`;
+  }).join("") : "");
   // The game's line, with the names in it and the one who says it as links, but not to the page we are on
   const link = (n, text, here) => (n && n !== here ? `<button type="button" data-go="${n.slug}">${esc(text)}</button>` : esc(text));
   const isLetter = n => n.kind === "Letter & Journal";      // its page starts with the whole text, so no line of it is said again below
@@ -86,8 +96,8 @@
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
       `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
-    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || isMastery(n) ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
-      GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
+    $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
+      words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + (isLetter(n) ? "" : `<div id="talk"></div>`);
     $("told").scrollTop = 0; talk(n);
     document.title = n.short + ": Name Graph";
@@ -99,7 +109,7 @@
   let all = null;
   const others = () => all ||= file("rest.js").then(() => {
     const R = window.NOE_REST; for (const [cat, game, names] of R.groups) for (const name of names.split("|")) N.push(make(name, [...R.cats[cat], cat], game));
-    called(R.called); for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
+    called(R.called); bringsUp(R.words); for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
     for (let i = D.nodes.length; i < N.length; i++) address(N[i]);
   }, () => { all = null; });
   function talk(n) {

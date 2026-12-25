@@ -1,7 +1,7 @@
 # What a broad idea brings up, so that asking for water also gives tides, rivers and a ferryman. The first five of a row come up more often.
 # These are looser than tools/concepts.txt, where the graph reads what has to do with what. The sayings and jokes for each are NOE_SAYINGS in js/data.js.
 # tools/build-words.mjs puts these in the database and in js/words.js
-#   idea = other words for it | who does it or deals in it | what stands against it
+#   idea (its page on the graph, if that has another name) = other words for it | who does it or deals in it | what stands against it
 
 [concepts]
 Fire = Flame Ember Ash Pyre Cinder Blaze Inferno Smoke Flames Embers Ashes Bonfire Wildfire Furnace Torch Kindling Hearth Conflagration Brimstone Scorch Heat Coal Soot Beacon Lava Magma | Arsonist Pyromancer Firebrand Kindler Flamekeeper Ashwalker Emberborn Torchbearer | Frost Rain Winter Water Tide Snow Ice Flood
@@ -26,7 +26,7 @@ Earth = Stone Boulder Tremor Fissure Bedrock Quake Mountain Soil Clay Dust Caver
 Wind = Gale Gust Squall Zephyr Breeze Whirlwind Tempest Updraft Whisper Cyclone | Windcaller Stormrider Drifter Windborn | Stone Earth Stillness Silence Mountain
 War = Battle Siege Conquest Banner Slaughter Campaign Crusade Carnage Vanguard Skirmish Trench | Warlord Soldier General Conqueror Veteran Warmonger | Peace Truce Harvest Mercy Home
 Madness = Delirium Frenzy Lunacy Mania Hysteria Nightmare Folly Paranoia Whispers Delusion Raving | Madman Lunatic Raver Dreamer Fanatic Maniac | Reason Sanity Calm Wisdom Silence
-Dream = Slumber Vision Reverie Nightmare Sleep Fantasy Mirage Trance Memory Lullaby | Dreamer Sleepwalker Oneiromancer Visionary | Waking Dawn Truth Morning
+Dream (Dreaming) = Slumber Vision Reverie Nightmare Sleep Fantasy Mirage Trance Memory Lullaby | Dreamer Sleepwalker Oneiromancer Visionary | Waking Dawn Truth Morning
 Night = Midnight Dusk Moon Shadow Twilight Nightfall Starlight Eventide Gloom Eclipse | Nightwalker Nightborn Watchman Owl Prowler | Day Dawn Sun Noon Morning
 Sun = Dawn Daybreak Noon Radiance Zenith Corona Solstice Sunfire Sunrise Summer | Sunborn Sunpriest Dawnbringer Solarite | Moon Night Eclipse Shadow Winter
 Moon = Crescent Eclipse Lunacy Tide Moonlight Midnight Silver Moonrise | Moonborn Moonchild Lunatic Moonsinger | Sun Dawn Noon Day
@@ -50,7 +50,7 @@ Fury = Rage Wrath Frenzy Anger Ferocity Tantrum Storm Outrage | Berserker Rager 
 Nature = Thorn Root Grove Briar Moss Bramble Oak Bloom Forest Wilds Vine Seed | Druid Gardener Warden Woodsman | Steel City Empire Machine Ruin
 Beast = Fang Claw Pelt Howl Maw Talon Antler Hide Pack Predator Monster | Beastmaster Tamer Hunter Houndmaster | Hunter Cage King Prey
 Undead = Ghoul Zombie Wraith Revenant Lich Corpse Skeleton Crypt Spectre Shambler | Necromancer Gravecaller Deathspeaker | Living Dawn Breath Flesh
-Ghost = Spirit Phantom Wraith Spectre Shade Apparition Haunting Echo | Medium Ghostcaller Seancer | Flesh Living Body
+Ghost (Ghosts) = Spirit Phantom Wraith Spectre Shade Apparition Haunting Echo | Medium Ghostcaller Seancer | Flesh Living Body
 Speed = Haste Momentum Rush Swiftness Dash Velocity Sprint Gallop Quicksilver | Runner Racer Sprinter Courier Outrider | Stillness Patience Slow Weight
 Damage = Ruin Harm Carnage Havoc Destruction Wound Devastation | Destroyer Wrecker Ravager | Defence Mercy Shield Peace
 Ice = Frost Glacier Icicle Rime Floe Iceberg Hoarfrost Permafrost Frostbite Blizzard Snow Winter | Icebinder Icewalker Icebreaker Frostborn Iceheart | Ember Flame Thaw Ash Summer Pyre
@@ -81,9 +81,9 @@ Nightmare = Dream Terror Horror Dread Phantom Delusion Sleep | Dreamer Sleepwalk
 Rot = Decay Mould Blight Maggot Carrion Filth Gangrene Pus | Rotborn Gravedigger Carrioneer | Bloom Seed Spring Life
 Plague = Pestilence Pox Blight Contagion Fever Vermin Miasma Rat | Plaguebearer Ratcatcher Carrier | Cure Purity Mercy
 Venom = Fang Poison Toxin Sting Viper Scorpion Serpent Bile | Viperborn Poisoner Snakecharmer | Antidote Cure Milk
-Serpent = Viper Fang Scale Cobra Venom Snake Coil | Snakecharmer Viperborn Serpentkin | Eagle Mongoose Dove
-Demon = Fiend Devil Imp Hell Horn Brimstone Pact | Demonologist Exorcist Hellborn Warlock | Angel Saint Prayer
-Dragon = Wyrm Drake Scale Wing Hoard Claw Wyvern | Dragonborn Dragonslayer Drakeling | Knight Lamb Mouse
+Serpent (Snakes) = Viper Fang Scale Cobra Venom Snake Coil | Snakecharmer Viperborn Serpentkin | Eagle Mongoose Dove
+Demon (Demons) = Fiend Devil Imp Hell Horn Brimstone Pact | Demonologist Exorcist Hellborn Warlock | Angel Saint Prayer
+Dragon (Dragons) = Wyrm Drake Scale Wing Hoard Claw Wyvern | Dragonborn Dragonslayer Drakeling | Knight Lamb Mouse
 Magic = Spell Sorcery Rune Hex Arcanum Enchantment Wand Thaumaturgy | Wizard Sorcerer Mage Conjurer Thaumaturge | Steel Iron Reason
 Crystal = Shard Prism Gem Quartz Facet Diamond Geode Glass | Gemcutter Crystalborn | Mud Dust Coal
 Mirror = Reflection Glass Shard Double Image Kalandra Vanity | Twin Doppelganger | Truth Blindness
@@ -92,7 +92,7 @@ Justice = Verdict Gallows Judgement Law Scales Noose Sentence | Judge Executione
 Honour = Oath Valour Duty Banner Creed Vow Pride | Champion Knight Swordsworn | Shame Treachery Cowardice
 Secret = Whisper Cipher Key Veil Riddle Lock Truth | Keeper Spy Confidant | Truth Light Confession
 Knowledge = Tome Lore Scroll Library Wisdom Ink Archive Page | Scholar Sage Scribe Archivist | Ignorance Folly
-Machine = Gear Cog Engine Automaton Clockwork Contraption Spring | Tinkerer Engineer Machinist | Flesh Nature Heart
+Machine (Machines) = Gear Cog Engine Automaton Clockwork Contraption Spring | Tinkerer Engineer Machinist | Flesh Nature Heart
 Defence = Bulwark Rampart Bastion Aegis Wall Fortress Ward Citadel | Guardian Defender Sentinel Warden | Ruin Breach Siege Glass
 
 [ailments]

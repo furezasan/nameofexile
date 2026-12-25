@@ -34,10 +34,11 @@ export function buildWords() {
   for (const [part, key, l] of rows("atlas-topics.txt")) if (part === "strongboxes") boxes.push({ game: +key[0], passive: key.slice(2), boxes: l }); else { const [leagues, names] = l.split("|").map(s => s.trim()); topics.push({ game: +part.slice(-1), key, leagues: none(leagues), names }); }
   // Every broad idea has its sayings and every saying its idea, or a name would come up empty
   const said = new Set([...window.NOE_SAYINGS.matchAll(/^(.+?): /gm)].map(m => m[1])), colours = [...window.NOE_COLOURS.matchAll(/^(.+?): /gm)].map(m => m[1]);
-  for (const [, key, l] of rows("broad-ideas.txt")) {
+  for (const [, idea, l] of rows("broad-ideas.txt")) {
+    const [, key, page] = /^(.+?)(?: \((.+)\))?$/.exec(idea);
     twice(seen, "broad: " + key.toLowerCase(), "broad-ideas.txt"); const [things, who, against] = l.split("|").map(s => s.trim());
     if (!things || !who || !against) throw new Error("broad-ideas.txt: " + key + " needs its three parts"); if (!said.delete(key)) throw new Error("No sayings in js/data.js for " + key);
-    ideas.push({ key, sort: "broad", page: key, things, describing: null, who, jokes: null, against });
+    ideas.push({ key, sort: "broad", page: page || key, things, describing: null, who, jokes: null, against });
   }
   for (const key of colours) if (!said.delete(key)) throw new Error("No sayings in js/data.js for " + key); if (said.size) throw new Error("Sayings for nothing: " + [...said]);
   put(db, "idea", ideas.map(i => ({ against: null, ...i }))); put(db, "atlas_topic", topics); put(db, "atlas_box", boxes);
