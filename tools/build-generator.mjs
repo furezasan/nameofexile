@@ -4,6 +4,7 @@
 // Run: node tools/build-generator.mjs   (the tests and tools/build-site.mjs do so themselves)
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { Script } from "node:vm";
 
 const root = new URL("../", import.meta.url), PARTS = new URL("src/generator/", root), OUT = new URL("js/generator.js", root);
 const lf = text => text.replace(/\r\n/g, "\n");
@@ -20,14 +21,25 @@ function ties() {
     .map(([a, how, b, game]) => a + " " + as(how, b) + " " + b + (game === "b" ? "" : " " + game)))];
   return "  // Made by tools/build-generator.mjs from data/lore-ties.tsv\n  const TOLD_TIES = " + JSON.stringify(told.join(";")) + ";\n";
 }
+const partsIn = dir => readdirSync(new URL(dir, PARTS)).filter(f => /^\d\d-.*\.js$/.test(f)).sort().map(f => [dir + f, lf(readFileSync(new URL(dir + f, PARTS), "utf8"))]);
+/* The parts are one program, and in a function a second function of the same name quietly takes the first one's place. In a block of strict code that is an error, so they are all read as one block:
+   it also finds a name in making/ that hides one of shared/ */
+export function noneTwice(parts = [...partsIn("shared/"), ...partsIn("making/")]) {
+  try { new Script("(function* () { \"use strict\"; {\n" + parts.map(p => p[1]).join("") + "} })"); } catch (e) {
+    const name = (/Identifier '(.+)' has already/.exec(e.message) || [])[1]; if (!name) throw e;
+    const at = parts.flatMap(([f, text]) => text.split("\n").map((l, i) => [f, i + 1, l]).filter(([, , l]) => new RegExp("^ {" + (f.startsWith("shared/") ? 2 : 4) + "}(?:function\\*? |(?:const|let|class) .*?)\\b" + name.replace(/\$/g, "\\$") + "\\b").test(l)).map(([f, i]) => "src/generator/" + f + ":" + i));
+    throw new Error("Two things in src/generator are called " + name + ": " + at.join(", ") + ". Give one another name");
+  }
+}
 export function joined() {
-  const read = dir => readdirSync(new URL(dir, PARTS)).filter(f => /^\d\d-.*\.js$/.test(f)).sort().map(f => lf(readFileSync(new URL(dir + f, PARTS), "utf8"))).join("");
+  const read = dir => partsIn(dir).map(p => p[1]).join("");
   return "/* Name of Exile - name generator. Pure logic, no DOM. Made from src/generator by tools/build-generator.mjs: change it there */\n(function () {\n  \"use strict\";\n" +
     read("shared/") + ties() + "  function* generatorSteps(entries) {\n" + read("making/") + "  }\n\n  window.NOE = { createGenerator, createGeneratorAsync };\n})();\n";
 }
 export function buildGenerator() {
   const text = joined();
   if (existsSync(OUT) && readFileSync(OUT, "utf8") === text) return false;
+  noneTwice();
   const part = new URL("js/generator." + process.pid + ".tmp", root);      // several tests may start at once
   writeFileSync(part, text);
   renameSync(part, OUT);

@@ -32,8 +32,6 @@
     { id: "blame-line", w: 0.4, tone: "silly", broad: true, slots: ["blameline"], join: ([a]) => a },
     { id: "blame", w: 0.8, pickW: 1.8, tone: "silly", broad: true, slots: ["eight"], make: p => blameName(p[0]) },
     // A pick with something it does (see CONCEPTS): CycloneGale, CycloneDervish, DizzyCyclone
-    { id: "kin-thing", w: 2.5, epicW: 1, needsKin: true, slots: ["kinhead", "kinthing"], join: ([a, b]) => pick([a + b, a + b, a + b, b + "And" + a, a + "And" + b]) },
-    { id: "kin-who", w: 2.2, needsKin: true, slots: ["kinhead", "kinwho"], join: ([a, b]) => pick([a + b, a + b, "The" + a + b]) },
     { id: "kin-joke", w: 0.6, pickW: 1.2, tone: "silly", needsKin: true, slots: ["kinhead", "kinjoke"], join: ([a, b]) => a + b },
     { id: "kin-solo", w: 0.4, pickW: 1, tone: "silly", needsKin: true, slots: ["kinsolo"], join: ([a]) => pick([a, a + "Exile", a + "Build", "Certified" + a, a + "Again", "Professional" + a]) },
     // Colours: a gem's and a class's attribute has one, and so do the elements. CrimsonMarauder, OffColourSpark, SixBlueSockets
@@ -47,9 +45,6 @@
     // Two picks in one sentence: BetweenCycloneAndKitava, BlameKitavaForCyclone
     { id: "pair-form", w: 6, epicW: 2, needsPair: true, slots: ["otherpick", "otherpick"], join: ([a, b]) => pick(["Between" + a + "And" + b, "Half" + a + "Half" + b, a + "Before" + b, a + "Against" + b, "Neither" + a + "Nor" + b, a + "Beyond" + b, "From" + a + "To" + b, a + "Meets" + b, "Not" + a + "But" + b, a + "Without" + b, a + "Or" + b]) },
     { id: "pair-silly", w: 2, tone: "silly", needsPair: true, slots: ["otherpick", "otherpick"], join: ([a, b]) => pick([a + "MadeMe" + b, "Blame" + a + "For" + b, a + "Ruined" + b, a + "And" + b + "Inc", "Sold" + a + "For" + b, "Traded" + a + "For" + b, "Dumped" + a + "For" + b, a + "Hates" + b, a + "But" + b + "Hurts", a + "Allegedly" + b, "More" + a + "Less" + b, a + "Ate" + b, "Min" + a + "Max" + b]) },
-    { id: "meta-pair-kin", w: 8, needsMeta: true, needsPair: true, needsKin: true, slots: ["metaterm", "otherpick", "kinany"], join: ([a, b, c]) => pick([metaStem(a) + b + c, b + c + metaStem(a), metaStem(a) + c + "Of" + b]) },
-    { id: "meta-pair-form", w: 8, needsMeta: true, needsPair: true, slots: ["metaterm", "otherpick"], join: ([a, b]) => { const m = metaStem(a); return pick([m + "Fears" + b, m + "Needs" + b, m + "Against" + b, "Only" + b + "In" + m, m + "By" + b, b + "Before" + m, "Between" + m + "And" + b, b + "Beyond" + m, m + "And" + b, b + "Meets" + m]); } },
-    { id: "meta-pair-silly", w: 2.5, tone: "silly", needsMeta: true, needsPair: true, slots: ["metaterm", "otherpick"], join: ([a, b]) => { const m = metaStem(a); return pick([m + "Banned" + b, m + "Nerfed" + b, m + "Blames" + b, b + "Ruined" + m, "Allegedly" + m + b, m + b + "Refund", m + b + "Rental", m + b + "Inc", m + b + "Regret", "Discount" + m + b, m + "Is" + b + "Now", b + "Carries" + m]); } },
     { id: "mod-head", w: 6, epicPick: 5, epicW: 5, slots: ["mod", "head"], join: p => p.join("") },
     { id: "proper-head", w: 3, epicPick: 3, slots: ["proper", "head"], join: ([a, b]) => (/s$/i.test(a) ? a : a + "s") + b },
     { id: "short-suffix", w: 3, slots: ["short", "suffix"], join: ([a, b]) => glue(a, b) },
@@ -71,16 +66,11 @@
     { id: "mister-who", w: 3, epicW: 2, epicPick: 2, slots: ["mister", "person"], join: p => p.join("") },
     { id: "surname", w: 5, epicW: 3, epicPick: 3, slots: ["head"], join: ([a]) => (/^[A-Z][a-z]{2,7}$/.test(a) && !/(?:s|n|y|ing|ed|ile|ance|ence)$/.test(a) ? a + "son" : "") },
     { id: "honorific", w: 2, slots: ["honorific", "person"], join: p => p.join("") },
-    { id: "x-and-y", w: 2, epicW: 1, slots: ["tiny", "tiny"], join: ([a, b]) => a + "And" + b },
     { id: "person-reborn", w: 2, slots: ["person", "rebirth"], join: p => p.join("") },
     { id: "last-of-the", w: 0.22, epicW: 0.13, slots: ["folk"], join: ([a]) => pick(["Last", "First"]) + "OfThe" + (isMany(a) || /^(SmithOfKitava|Karui|Maraketh|Azmeri|Vaal|Hunt|Wild|Order|Elite|Faithful|Infantry|Kin|Eternal|Faridun|Kalguur)$/.test(a) || /Of/.test(a) ? a : plural(a)) },
     { id: "participle", w: 2, slots: ["short", "participle"], join: ([a, b]) => glue(a, b) },
     // Item affixes, martyrs and pelts
     { id: "head-sfx", w: 2, slots: ["thehead", "sfx"], join: p => p.join("") },
-    { id: "phrase-own", w: 0.7, slots: ["person", "phrase"], join: ([a, b]) => (/s$/i.test(a) ? a : a + "s") + b },     // KitavasWellOfSouls
-    { id: "phrase-rel", w: 0.7, slots: ["phrase", "rel"], join: p => p.join("") },                                      // WellOfSoulsMartyr
-    { id: "phrase-near", w: 0.7, slots: ["phrase"], join: ([a]) => pick(["Beyond", "From", "Under", "SwornTo", "LostIn", "BoundTo"]) + "The" + a },
-    { id: "phrase-silly", w: 0.3, tone: "silly", slots: ["phrase"], join: ([a]) => (Math.random() < 0.3 ? pick(["Not", "Certified", "Average", "Budget"]) + a : a + pick(MEME_AFTER)) },
     { id: "person-sfx", w: 1, slots: ["person", "sfx"], join: p => p.join("") },
     { id: "martyr-of", w: 1, slots: ["martyr"], join: ([a]) => pick(DEVOTED) + "Of" + a },
     { id: "martyr-of-the", w: 1, slots: ["thehead"], join: ([a]) => pick(DEVOTED) + "OfThe" + a },
@@ -116,7 +106,6 @@
     { id: "wear", w: 3, pickW: 5, epicPick: 6, slots: ["wearing"], join: ([a]) => pick(WEAR[inGame(WEAR_WORD[a] || a)]) },
     { id: "wear-joke", w: 2, pickW: 5, tone: "silly", broad: true, slots: ["wearjoke"], join: ([a]) => pick(WEAR_JOKES[a === "Flask" && gameNow === "1" && Math.random() < 0.5 ? "Mageblood" : inGame(WEAR_WORD[a] || a)]) },
     { id: "act-of-the", w: 1, epicPick: 3, epicW: 1.5, slots: ["thehead"], join: ([a]) => pick(ACTS_ONE) + "OfThe" + a },
-    { id: "act-held", w: 0.5, epicPick: 3, epicW: 1, slots: ["heldword"], join: ([a]) => pick(ACTS_HELD) + "Of" + a },
     // Book titles: ASongOfAshAndSin, TheWitchWhoWept, TheMonkAndTheWolf, HowTheKaruiFell, WinterInOriath, WhatTheSeaTook
     { id: "book-of", w: 0.8, epicPick: 4, epicW: 1.8, slots: ["actor"], join: ([a]) => pick(BOOK_OF) + a },
     { id: "book-song", w: 0.8, epicPick: 5, epicW: 1.8, slots: ["heldword"], join: ([a]) => {
@@ -154,19 +143,13 @@
     // A line, twisted: "No man burns alone" -> NoWomanBurnsAlone, NoManBurnsWithKaom, NoExileBurnsTogether
     { id: "quote-twist", w: 4, epicW: 0.8, slots: ["twistquote"], join: ([a]) => a },
     // Who said it: "PietyKillMe", "KillMeSaidPiety"; and a meme tail: "KillMePls"
-    { id: "quote-speaker", w: 3, epicW: 0.8, slots: ["spkquote"], join: ([a]) => a },
     // A line said to you: "KillMeExile", "ItBeginsChild", "NowRitualist" (the chosen class)
     // A line with something of the speaker's inside it: "I'll have your head beast" (Duelist) -> IllHaveYourSwordBeast
-    { id: "quote-rel", w: 5, epicW: 1.3, slots: ["relquote"], join: ([a]) => a },
-    { id: "quote-address", w: 1.2, epicW: 0.3, slots: ["shortquote", "addressee"], join: ([a, b]) => a + b },
-    { id: "quote-tail", w: 1, tone: "silly", slots: ["shortquote"], join: ([a]) => a + pick(QUOTE_TAILS) },
-    { id: "quote-mix", w: 1.5, epicW: 0.4, slots: ["mixquote", "quotetail"], join: ([a, b]) => a + pick(QUOTE_LINKS) + b },
     // Silly "FirstTo..." patterns
     { id: "first-to-reach", w: 1, pickW: 0.5, tone: "silly", slots: ["area"], join: ([a]) => "FirstToReach" + a },
     { id: "first-to-die-to", w: 1, tone: "silly", slots: ["deathby"], join: ([a]) => "FirstToDieTo" + a },
     { id: "first-to-quit", w: 1, pickW: 0.4, tone: "silly", slots: ["quitter"], join: ([a]) => "FirstToQuit" + a },
     { id: "first-to-kill", w: 1, pickW: 1, tone: "silly", slots: ["killtarget"], join: ([a]) => "FirstToKill" + a },
-    { id: "first-to-verb", w: 1, tone: "silly", slots: ["mechverb"], join: ([a]) => "FirstTo" + a },
     // Crafting jokes: slams, bricks, vaals
     // Many verb forms and an optional tail, so a repeated item still reads differently:
     // BrickMageblood, BrickedMyLastMageblood, IBrickedMyMagebloodAgain, WhoBrickedMyMageblood...
@@ -177,10 +160,6 @@
     // RecombedMyShield, AllflamedBodyArmour, ReforgedMyRes, EssencedATierOneMod, ExaltedAUselessPrefix, AnnulledTheWrongMod
     { id: "craft-gear", w: 2, tone: "silly", slots: ["craftverb", "gear"], join: ([v, a]) => v + pick(["My", "My", "", "Your", isPlural(a) ? "The" : "Another", "MyLast"]) + a },
     { id: "craft-mod", w: 2, tone: "silly", slots: ["craftverb", "modthing"], join: ([v, a]) => v + pick(["My", "My", "The", /(Suffix|Prefix|Mod|Implicit|Rune)$/.test(a) ? an("A", a) : "My"]) + a },
-    { id: "craft-tier", w: 1, tone: "silly", slots: ["craftverb", "tier"], join: ([v, t]) => v + "A" + t + pick(["Mod", "Prefix", "Suffix"]) },
-    { id: "craft-adj", w: 2, tone: "silly", slots: ["craftverb", "modadj"], join: ([v, a]) => v + pick([/^(Worst|Best|Only|Last)$/.test(a) ? "The" : an("A", a), "The", "My"]) + a + pick(["Mod", "Prefix", "Suffix", "Mod"]) },
-    { id: "craft-count", w: 1, tone: "silly", slots: ["craftverb", "modcount"], join: ([v, a]) => v + a },   // AnnulledThreePrefixes
-    { id: "craft-named", w: 1, tone: "silly", slots: ["craftverb", "modword"], join: ([v, a]) => v + "My" + a },
     { id: "vaal-or-no", w: 1, tone: "silly", slots: ["silly"], join: ([a]) => "VaalOrNo" + a },
     // Hype and tiers: GigaTotems, MaxBlock, PeakRitualist, STierMinions, TotemsAreFTier, DpsMaxxing
     { id: "hype", w: 3, tone: "silly", slots: ["hypething"], join: ([a]) => hype(a) },
@@ -190,9 +169,7 @@
     { id: "no-x", w: 2, tone: "silly", slots: ["lack"], join: ([a]) => noName(a) },
     // Immunity: ImmuneToFun, FreezeImmune, CannotBeStunned, FunNegated, UnaffectedByPatchNotes
     { id: "immune", w: 2, epicW: 0.4, slots: ["immunething"], join: ([a]) => immune(a) },
-    { id: "quality-of", w: 1, tone: "silly", slots: ["qol"], join: ([a]) => "QualityOf" + a },
     // Counted: "TenRagingTotems", "TwoDivinesAnHour"
-    { id: "count", w: 1, tone: "silly", slots: ["count", "cthing"], join: ([n, t]) => n + plural(t) },
     { id: "count-adj", w: 1, tone: "silly", slots: ["count", "adj", "cthing"], join: ([n, a, t]) => n + a + plural(t) },
     { id: "count-rate", w: 2, tone: "silly", slots: ["count", "cur"], join: ([n, c]) => n + plural(c) + pick(RATES) },
     // Gaming memes: "SkillIssue", "GearDiff", "MinionAndy", "KaomWasRight"
@@ -216,17 +193,12 @@
     { id: "boss-did", w: 0.8, pickW: 4, tone: "silly", slots: ["bossname"], join: ([a]) => a + pick(BOSS_DID) },
     { id: "boss-by", w: 0.8, pickW: 4, tone: "silly", slots: ["bossname"], join: ([a]) => pick(BOSS_BY) + a },
     // Counted memes and relationships: "TwoStashAndy", "TenFrostWallKills", "OneBlinkTooMany", "SevenEmberBrides"
-    { id: "count-andy", w: 1, tone: "silly", slots: ["count", "memex"], join: ([n, a]) => frame(n + a + "Andy", "andy") },
     { id: "count-kills", w: 2, tone: "silly", slots: ["count", "skillwhole"], join: ([n, s]) => { const a = s.replace(/^(Raise|Summon|Animate|Conjure)(?=[A-Z])/, "").replace(/([^s])s$/, "$1"); return n + a + pick(TALLIES.filter(t => !a.endsWith(t.replace(/s$/, "")))); } },
-    { id: "clean-your", w: 2, tone: "silly", slots: ["cleanthing"], join: ([a]) => verbForm(CLEAN_FORMS, plural(a)) },  // CleanYourTotems
     // Advice memes and other phrases: "UseYourFlasks", "PathOfDodging", "JustVaalIt", "WhoNeedsResists"
-    { id: "ph-use", w: 1, tone: "silly", slots: ["ph:use"], join: ([a]) => pick(["UseYour", "PressYour"]) + a },
-    { id: "ph-cap", w: 1, tone: "silly", slots: ["ph:cap"], join: ([a]) => pick(["CapYour", "CheckYour"]) + a },
     { id: "ph-juice", w: 1, tone: "silly", slots: ["ph:juice"], join: ([a]) => pick(["JuiceYour", "RollYour"]) + a },
     { id: "ph-do", w: 1, tone: "silly", slots: ["ph:do"], join: ([a]) => "DoYour" + a },
     // Reading memes: ReadingIsOp, CantRead, TldrExile, ExilesDontRead, NeverReadTheTooltip
     { id: "reading", w: 2, tone: "silly", slots: ["readwho"], join: ([a]) => reading(a) },
-    { id: "ph-read", w: 1, tone: "silly", slots: ["ph:read"], join: ([a]) => pick(["ReadYour", "ReadThe"]) + a },
     { id: "ph-feed", w: 1, tone: "silly", slots: ["ph:feed"], join: ([a]) => pick(["FeedYour", "PetYour"]) + a },
     { id: "ph-path", w: 2, tone: "silly", slots: ["ph:path"], join: ([a]) => "PathOf" + a },
     { id: "ph-just", w: 1, tone: "silly", slots: ["ph:just"], join: ([a]) => /^(Logout|Sprint)$/.test(a) ? "Just" + a + pick(["", "Exile", "Already", "Bro"]) : "Just" + a + "It" },
@@ -258,20 +230,17 @@
     { id: "skip-to", w: 1, tone: "silly", slots: ["skipto"], join: ([a]) => "SkipTo" + a },
     { id: "be-bursting", w: 1, tone: "silly", slots: ["bethings"], join: ([a]) => "My" + a + "Be" + pick(BE_VERBS) },
     { id: "too-many", w: 2, tone: "silly", slots: ["toomany"], join: ([a]) => (isMany(a) || UNCOUNTED.test(a) || Math.random() < 0.4 ? "One" + a + "TooMany" : pick(["DrowningIn", "BuriedIn", "WayTooMany", "SoMany", "TooMany", "Hoarding", "AllThese", "Allergic" + "To"]) + plural(a)) },
-    { id: "count-rel", w: 1, epicPick: 0.3, epicW: 0.6, slots: ["count", "loremix", "rel"], join: ([n, a, b]) => n + a + plural(b) },
     // Deaths: "DiedAtLevelNinetyNine", "DiedToKitavaAgain", "DiedInTheCoast", "WillDieForKaom"
     { id: "died-at-level", w: 1, tone: "silly", slots: ["level"], join: ([n]) => "DiedAtLevel" + n },
     { id: "died-to", w: 1.5, tone: "silly", slots: ["deathby"], make: p => deathName(p[0]) },
     { id: "died-in", w: 1.5, pickW: 0.7, tone: "silly", slots: ["area"], join: ([a]) => pick(["DiedIn", "DiedIn", "RippedIn", "NappedIn", "LostMyExpIn", "GotLostIn", "AfkIn", "PanickedIn", "NakedIn"]) + a + (Math.random() < 0.25 ? "Again" : "") },
     { id: "will-die-in", w: 1, slots: ["area"], join: ([a]) => pick(["WillDieIn", "WillDieIn", "BuriedIn", "LastSeenIn", "FellAt", "NeverLeft", "BledIn", "StillHaunts", "Forgotten" + "In", "CrownedIn"]) + a },
-    { id: "will-die-to", w: 1, tone: "silly", slots: ["deathby"], join: ([a]) => "WillDieTo" + a },
     { id: "will-die-for", w: 1, slots: ["diefor"], join: ([a]) => pick(["WillDieFor", "WillDieFor", "SwornTo", "BledFor", "LivesFor", "RoseFor", "KneelsOnlyTo", "FellFor", "WaitsFor"]) + a },
     { id: "will-work-for", w: 1, tone: "silly", slots: ["workfor"], join: ([a]) => "WillWorkFor" + a },  // WillWorkForDivs
     { id: "died-for", w: 1.2, tone: "silly", slots: ["diefor"], join: ([a]) => pick(["DiedFor", "DiedFor", "RippedFor", "SoldMySoulFor", "LostItAllFor", "TradedItAllFor", "SixPortalsFor"]) + a },   // DiedForNothing, DiedForGwennen
     // Silly tone
     // Community jokes. "broad" ones are mild enough for Mixed too; none of them are Epic.
     { id: "reddit", w: 0.8, tone: "silly", broad: true, slots: ["broadmeme"], join: ([a]) => a },
-    { id: "reddit-plus", w: 1, tone: "silly", slots: ["broadmeme", "punx"], join: ([p, x]) => memeVariant(p, x) },
     { id: "still-sane", w: 0.8, tone: "silly", broad: true, slots: ["memewho"], join: ([a]) => pick(["StillSane" + a, "StillSane" + a, "NotSane" + a, "NeverSane" + a, a + "IsStillSane", "Insane" + a + "Again"]) },
     { id: "a-buff", w: 0.8, tone: "silly", broad: true, slots: ["memex"], join: ([a]) => a + pick(["IsABuff", "WasABuff", "NerfIsABuff", "BuffWhen", "LeagueWhen", "ReworkWhen", "WorksAsIntended"]) },
     { id: "see-you-in", w: 0.7, tone: "silly", broad: true, slots: ["area"], join: ([a]) => pick(["SeeYouIn", "SeeYouIn", "RetiredTo", "GoodLuckIn", "MovedTo"]) + a },
@@ -361,7 +330,6 @@
     { id: "client", w: 0.8, tone: "silly", broad: true, slots: ["memewho"], join: ([a]) => pick([a + "OnWrongClient", a + "OnGoodClient", a + "NeedsAGoodClient", a + "OnNormalClient", a + "OnStreamerClient", a + "GotTheClient", a + "ClientDiff"]) },
     { id: "client-drop", w: 0.5, tone: "silly", broad: true, slots: ["memex"], join: ([a]) => pick(["StreamerClient" + a, "NormalClient" + a, a + "ClientDiff", "WrongClientNo" + a]) },
     { id: "kalandra-loot", w: 0.5, tone: "silly", broad: true, game: "1", slots: ["memex"], join: ([a]) => pick([a + "DroppedNothing", "KalandraAte" + a, a + "GotKrangled", "Krangled" + a, "Before" + a + "WasNerfed", "MissOld" + a, "RememberOld" + a, "BringBack" + a]) },
-    { id: "contracts", w: 0.5, tone: "silly", broad: true, game: "1", slots: ["memewho"], join: ([a]) => pick([a + "HatesContracts", a + "SoldContracts", a + "BurnsContracts", a + "DroppedAContract"]) },
     { id: "pun", w: 0.7, tone: "silly", slots: ["pun"], join: ([a]) => a },
     // The bare memes are likely taken in game, so most come extended: RitualistSkillIssue, SkillIssueOfKaom,
     // SkillIssueAndy, NotSkillIssue, IWouldLikeToBuyYourMageblood
@@ -376,8 +344,6 @@
     { id: "meta-is", w: 4, needsMeta: true, slots: ["metatrait", "person"], join: p => p.join("") },                      // SoftcoreKitava
     { id: "meta-is-lore", w: 3, needsMeta: true, slots: ["metatrait", "loremix"], join: p => p.join("") },
     // A term and another pick, with a third word so the pair doesn't always read the same: CovensPLReaper
-    { id: "meta-pair", w: 12, needsMeta: true, needsPair: true, slots: ["metaterm", "otherpick", "head"], join: ([a, b, c]) => (Math.random() < 0.5 ? metaStem(a) + b : b + metaStem(a)) + c },
-    { id: "meta-pair-rel", w: 6, needsMeta: true, needsPair: true, slots: ["metaterm", "otherpick", "rel"], join: ([a, b, c]) => (Math.random() < 0.5 ? metaStem(a) + b : b + metaStem(a)) + c },
     { id: "meta-in", w: 3, needsMeta: true, slots: ["skillwhole", "metamode"], join: ([a, b]) => a + metaIn(b) },       // FrostboltInPL
     { id: "meta-verb", w: 2, needsMeta: true, slots: ["person", "metaown"], join: ([a, b]) => a +
       pick(["Hates", "Loves", "Fears", "Ruined", "Blessed", "Cursed", "Owns"]) + (metaKinds.get(b) === "who" ? plural(b) : b) },   // KitavaRuinedPL

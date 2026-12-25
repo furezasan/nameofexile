@@ -1,9 +1,9 @@
     /* ---------- the other word of a pattern ----------
        Once a pattern has one word, the next may be something the game ties to it: a boss and their area, a skill and the boss that drops it.
        About half the time, or more where the pattern says who does what to whom; else it is any word that suits, or every Kitava would come with the same few */
-    const TIED_CHANCE = Object.fromEntries([...["mod", "head", "short", "title", "adj", "epithet", "tiny", "thehead", "loremix", "lore", "cthing", "memex", "creature", "item", "wasright"].map(s => [s, 0.5]),
+    const TIED_CHANCE = Object.fromEntries([...["mod", "head", "short", "title", "adj", "epithet", "thehead", "loremix", "lore", "cthing", "memex", "creature", "item", "wasright"].map(s => [s, 0.5]),
       ...["proper", "person", "spot", "spotin", "realm", "area", "bossname", "killtarget", "deathby", "memewho", "actor", "martyr"].map(s => [s, 0.75])]);
-    const TIED_WORDS = new Set(["mod", "head", "short", "title", "adj", "tiny", "loremix", "lore"]), NO_ANCHOR = new Set(["class", "quote", "own", "meta", "build", "mtx", "expansion"]), NO_PARTNER = new Set(["league", "class", "expansion", "quote", "mtx"]);
+    const TIED_WORDS = new Set(["mod", "head", "short", "title", "adj", "loremix", "lore"]), NO_ANCHOR = new Set(["class", "quote", "own", "meta", "build", "mtx", "expansion"]), NO_PARTNER = new Set(["league", "class", "expansion", "quote", "mtx"]);
     const tokensAt = new WeakMap(), partnersSeen = new Map();
     function tokensOf(pool, id) {
       let m = tokensAt.get(pool);

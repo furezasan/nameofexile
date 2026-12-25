@@ -20,7 +20,7 @@
           const end = a[a.length - 1], one = a.length === 1 && vaalKind(a, 0) === "n" && !isPlural(end) && !UNCOUNTED.test(end) && !OF_HELD.has(end.toLowerCase());
           return a.length && b.length ? [[...b, w[p], ...(w.includes("The") || one ? ["The"] : []), ...a], "reversed"] : null;
         }
-        const x = bare(w);
+        const x = withoutThe(w);
         if (x.length !== 2 || /(y|ship)$/.test(x[0]) || !vaalKind(x, 0) || !/[np]/.test(vaalKind(x, 1) || "")) return null;
         const k = vaalKind(x, 0);
         return [k === "a" ? [x[1], "The", x[0]] : [x[1], "Of", ...(owns(x, 0) && k === "n" ? ["The"] : []), owns(x, 0) || k === "p" || UNCOUNTED.test(x[0]) || OF_HELD.has(x[0].toLowerCase()) ? vaalBase(x[0]) : plural(x[0])], "reversed"];
@@ -105,8 +105,8 @@
         return [w.map((x, j) => (j === a ? m[0] : j === b ? m[1] : x)), w[a] + " and " + w[b] + " swapped heads"];
       },
       opposite(w) {
-        const at = w.map((_, j) => j).filter(j => OPPOSITES.has(w[j]) && !(w[j] === "My" || w[j] === "Your"));
-        if (at.length) { const j = pick(at), o = OPPOSITES.get(w[j]); return [w.map((x, i) => (i === j ? o : x)), w[j] + " flipped to " + o]; }
+        const at = w.map((_, j) => j).filter(j => FLIPS.has(w[j]) && !(w[j] === "My" || w[j] === "Your"));
+        if (at.length) { const j = pick(at), o = FLIPS.get(w[j]); return [w.map((x, i) => (i === j ? o : x)), w[j] + " flipped to " + o]; }
         if (w.includes("Anti")) return [w.filter(x => x !== "Anti"), "Anti cancelled out"];
         const f = pick(["Anti", "Fake", "Former", "Reformed", "Honorary", "Retired"]);
         return [describe(w, [f]), "flipped to " + f];

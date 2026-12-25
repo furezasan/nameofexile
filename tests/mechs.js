@@ -21,7 +21,7 @@ for (const v of ["1", "2"]) for (const name of LIST[v]) {
   if (!e) { bad.push("no " + name + " in PoE" + v); continue; }
   if (!g.search(name, v, 5).some(x => x.id === e.id)) bad.push("not found: " + name);
   let k = 0, s = 0; const names = new Set();
-  for (let i = 0; i < 18; i++) { const r = g.generate({ game: v, cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: [] }); if (!r) continue; k++; names.add(r.name); if (FILLER.test(r.name)) bad.push(r.name); if (r.parts.some(p => p.source && p.source.id === e.id)) s++; }
+  for (let i = 0; i < 18; i++) { const r = g.generate({ game: v, cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: [] }); if (!r) continue; k++; names.add(r.name); if (FILLER.test(r.name)) bad.push(r.name); if (r.tells === e.id || r.parts.some(p => p.source && p.source.id === e.id)) s++; }
   n += k; shown += s;
   if (k < 16 || s / k < 0.7 || names.size < 10) bad.push(name + " shows in " + s + " of " + k + ", " + names.size + " different");
 }

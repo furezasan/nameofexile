@@ -552,7 +552,7 @@
       const telling = runs.filter(x => x.said.some(w => w.length > 2 && !PLAIN.test(flat(w))));
       return { words: (telling.length ? telling : runs).map(x => x.text), whole, weak: !whole && said.length < 3 && !said.some(w => w.length > 2 && !PLAIN.test(flat(w))) };
     };
-    const JOKE_ALONE = /^(?:pun-plus|reddit-plus|reading|bait)$/;      // these go with any pick and are about none
+    const JOKE_ALONE = /^(?:pun-plus|reading|bait)$/;      // these go with any pick and are about none
     const READY = { meme: "player meme", chat: "bit of chat", excuse: "player excuse", "socket joke": "socket joke", job: "joke job", title: "title", saying: "saying" };
     // "the body of Oswald", not "Body on Oswald"
     const OF_IT = /^(?:body|lair|colours|flavour text|voice lines)$/;

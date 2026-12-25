@@ -110,13 +110,9 @@
     "Headhunter", "Mirror", "Mtx", "Armourset", "Character", "League"];
   const SILLY = ["Guts", "Glory", "Regrets", "Dreams", "Snacks", "Socks", "Shame", "Brakes", "Brains", "Loot", "Grind",
     "Sanity", "Sleep", "Pants", "Friends", "Rent", "Tears", "Sweat", "Copium", "Hopium", "Memes", "Spine", "Savings"];
-  const QOL = ["Life", "Death", "Loot", "Pain", "Grind", "Suffering", "Sleep", "Rhoa", "Exile", "Tears", "Chaos", "Mtx"];
   const COUNTS = ["Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Twelve", "Zero", "Hundred"];
   const RATES = ["AnHour", "AMap", "PerMap", "ADay", "PerHour", "AWeek", "PerRun", "ALeague"];
 
-  // Mechanics that read as verbs: "FirstToDodgeroll".
-  const MECH_VERBS = ["Dodgeroll", "Sprint", "Parry", "Block", "Respec", "Logout", "Craft", "Delve", "Heist", "Corrupt",
-    "Juice", "Trade", "Ascend", "Die", "Quit", "Rip", "Oneshot", "Brick", "Mirror", "Sixlink", "Tink", "Shapeshift"];
   const NOT_PEOPLE = new Set([..."hag bat lion goatman adherent ancestor aristocrat bonestalker brute captain champion chimera cobra constrictor construct crustacean cutthroat despot devourer enslaver eradicator general gladiator hydra inquisitor justicar mariner minotaur necromancer noble overseer phoenix poacher purifier scarecrow siren smuggler swordmaster thaumaturge voidbearer vulture witch wraith blackguard vendigo beast".split(" "), "anvil", "betrayal", "chatters", "dusk", "gang", "leadership", "lunacy", "man", "mountain", "nature", "one", "soul", "storm", "sun", "war", "winter", "coward", "death", "giant", "alpha", "emperor", "watcher", "queen", "rat", "zealot", "shaper", "lioneye"]);
   const FOLK = ["Vaal", "Karui", "Maraketh", "Ezomytes", "Eternals", "Templars", "Exiles", "Damned", "Faithful",
     "Brotherhood", "Pack", "Hunt", "Wilds", "Azmeri", "Kalguuran", "Druids", "Sekhemas", "Undying", "Order"];

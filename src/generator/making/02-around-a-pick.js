@@ -211,7 +211,7 @@
       put("flavour", { why: "flavour text", ...words(said.words.filter(w => !own.has(w.toLowerCase()))) });
       for (const x of entries) if (x.cat === "skill" && here(x) && said.skills.includes(x.name)) put("skill", { why: x.name, ...words(x.tokens.filter(t => !t.loose && !t.derived && !t.silly && t.pos !== "p").map(t => t.w)) });
       const bases = wornOn.get(game + "|" + e.name) || [], base = bases[bases.length - 1], attr = base && baseAttr.get(game + "|" + base) || "";
-      if (base) put("base", { why: base, ...words(base.split(/[\s-]+/).filter(w => !SLOTS.test(w.toLowerCase()) && !COLOURS.test(w))) });
+      if (base) put("base", { why: base, ...words(base.split(/[\s-]+/).filter(w => !SLOTS.test(w.toLowerCase()) && !COLOUR_WORD.test(w))) });
       for (const a of attr) if (BRANCHES[a]) put("attribute", { why: cap(BRANCHES[a].name), n: BRANCHES[a].words.split(" ").filter(w => w !== "Arrow") });
       const named = ownShades(tintWords(e.name)), tint = named.length ? named : ownShades((base || "").split(/[\s-]+/));
       if (tint.length) put(named.length ? "name" : "base", { why: "colours", a: tint }, named.length ? 3.5 : 1, "tint");
@@ -249,7 +249,7 @@
       }
       const T = TABLES[e.cat], at = CELL_FOR[e.cat], out = [], here = x => x.game === "b" || x.game === game, own = new Set(piecesOf(e.name).map(p => p.toLowerCase()));
       const fine = w => okWord(w) && w.length > 2 && w.length <= 10 && !own.has(w.toLowerCase()) && !mixBad(w) && !NODE_DULL.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !INSET_DULL.test(w);
-      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !own.has(w.toLowerCase()) && !COLOURS.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !NODE_DULL.test(w) && !STATS.test(w)))] });
+      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !own.has(w.toLowerCase()) && !COLOUR_WORD.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !NODE_DULL.test(w) && !STATS.test(w)))] });
       const said = x => words(x.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.line && t.pos !== "p").map(t => t.w));
       const put = (cell, m, weight, kind) => { if (!T[cell] || !m) return; const g = { n: [], a: [], who: [], hues: [], jokes: [], ...m }; if (g.n.length || g.a.length || g.who.length) out.push({ ...g, kind: kind || cell, cell, weight: weight || 1 }); };
       const from = (cell, l, most) => { let k = 0; const had = new Set(), once = w => !had.has(w) && had.add(w); for (const x of l) { if (k >= most) break; const m = said(x); m.n = m.n.filter(once); m.a = m.a.filter(once); if (m.n.length || m.a.length) { put(cell, { why: x.name, ...m }); k++; } } };
@@ -269,7 +269,7 @@
       const people = (l, most) => [...new Set(l.map(x => (x.tokens.find(t => t.pos === "p" && THEMES.NAMES.has(t.w)) || {}).w).filter(w => w && okWord(w) && !own.has(w.toLowerCase())))].slice(0, most);
       if (e.cat === "skill") {
         for (const t of e.themes.filter(t => DAMAGE.has(t))) { const m = MOOD_THEME[t] ? moodOf(t) : { n: (THEMES.WORDS[t] || []).slice(0, 10).filter(okWord), a: [], who: [] }; put("damage", { ...m, why: t + " damage", idea: "", hues: [] }, 1, "mood"); }
-        for (const c of e.classes) { const w = capsuleWords(c, game), n = (THEMES.classThemes(c).flatMap(t => (THEMES.WORDS[t] || []).slice(0, 5))); put("users", { why: cap(c), n: [...new Set(n)].filter(fine).slice(0, 8), a: w.a.filter(x => okWord(x) && !COLOURS.test(x)).slice(0, 6) }); }
+        for (const c of e.classes) { const w = capsuleWords(c, game), n = (THEMES.classThemes(c).flatMap(t => (THEMES.WORDS[t] || []).slice(0, 5))); put("users", { why: cap(c), n: [...new Set(n)].filter(fine).slice(0, 8), a: w.a.filter(x => okWord(x) && !COLOUR_WORD.test(x)).slice(0, 6) }); }
         const tagsOf = new Set(gemTags(e)), score = x => gemTags(x).filter(t => t !== "Support" && tagsOf.has(t)).length + x.links.filter(k => e.links.includes(k)).length * 2;
         from("support", gems.support.filter(x => here(x) && gemFits(e, x)).map(x => [score(x), x]).filter(x => x[0]).sort((p, q) => q[0] - p[0]).map(x => x[1]), 8);
       }
@@ -287,7 +287,7 @@
       }
       if (T === PASSIVE_CELLS) {
         const whose = ascOf.get(game + "|" + e.name);
-        if (whose) { const w = capsuleWords(whose, game); put("ascendancy", { why: whose.split(" ").map(x => (x === "of" ? x : cap(x))).join(" "), n: w.n.filter(x => fine(x) && !THEMES.NAMES.has(x)), a: w.a.filter(x => okWord(x) && !COLOURS.test(x)) }); }
+        if (whose) { const w = capsuleWords(whose, game); put("ascendancy", { why: whose.split(" ").map(x => (x === "of" ? x : cap(x))).join(" "), n: w.n.filter(x => fine(x) && !THEMES.NAMES.has(x)), a: w.a.filter(x => okWord(x) && !COLOUR_WORD.test(x)) }); }
         const next = new Set((nextTo.get(game + "|" + e.name) || []));
         from("near", entries.filter(x => (x.cat === "notable" || x.cat === "keystone") && here(x) && next.has(x.name)), 4);
       }

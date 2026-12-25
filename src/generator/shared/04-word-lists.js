@@ -14,19 +14,6 @@
   const VERBS = ["Burns", "Bleeds", "Falls", "Walks", "Dies", "Rots", "Freezes", "Hunts", "Prays", "Sleeps", "Drowns",
     "Wanders", "Rises", "Weeps", "Sings", "Kneels", "Howls", "Smoulders", "Waits", "Watches", "Hungers", "Remembers",
     "Endures", "Lingers", "Feasts", "Dreams", "Withers", "Shatters"];
-  // How NPCs address the player and others
-  const ADDRESSEES = ["Exile", "Exile", "Exile", "Exiles", "Child", "Friend", "Stranger", "Outsider", "Mortal", "Brother",
-    "Sister", "Traveller", "Wanderer", "Hunter", "Champion", "Fool", "Pawn", "Heretic", "Savage", "Outcast", "Kin",
-    "Survivor", "Wraeclast", "Dearie", "Lad", "Lass", "Boss", "Partner", "Darling", "Little", "Thief", "Hero"];
-  const QUOTE_TAILS = ["Again", "Twice", "Daily", "Irl", "Pls", "Forever", "Andy", "Enjoyer", "Speedrun", "Moment", "Arc"];
-  const QUOTE_LINKS = ["InThe", "InThe", "InThe", "BeforeThe", "BeyondThe"];
-  // Where a spoken line can happen: "BeJudgedInTheDeep"
-  const QUOTE_PLACES = ["Void", "Abyss", "Storm", "Pyre", "Deep", "Wilds", "Grave", "Tide", "Dusk", "Dawn", "Hive", "Crypt",
-    "Veil", "Hunt", "Dark", "Mist", "Mists", "Ashes", "Flames", "Snow", "Rain", "Ruins", "Swamp", "Temple", "Atlas", "Breach", "Shadows",
-    "Depths", "Eclipse", "Sands", "Night", "Fog", "Cold", "Mire", "Tomb", "Campaign", "Hideout", "Lab"];
-  // Lines that take a place after them: something is done or happens (Burn, YouWill..., WeFight), and the line isn't left hanging
-  const MIXABLE = /^(I|Ill|Im|Ive|You|Youll|Youre|We|Well|They|He|She|It|Its|Let|Lets|Do|Dont|Be|Die|Burn|Kneel|Fight|Fall|Rise|Run|Hide|Bow|Suffer|Drown|Bleed|Feel|Embrace|Behold|Face|Rot|Freeze|Come|Stand|Join|Obey|Sleep|Rest|Scatter|Begone|Perish|Death|Blood|All|Nothing|None|No|There|Wait|Watch|Look|Find|Follow|Walk|Feast|Cower|Beg|Weep|Return|Vanish|Shatter|Stay|Hold|Meet)(?=[A-Z]|$)/;
-  const HANGING = /(In|On|At|To|Of|For|With|From|By|The|A|An|And|Or|But|If|Into|Is|Are|Was|My|Your|Our|His|Her|That|This|Here|There|Now|Me|Exile|Eh|Huh|Too|Again|Then|Well|So|Not|Who|What|Why|How|Yet|Inside|Away|Under|Over|Up|Out|Off)$/;
 
   // Things a build can have an issue with, a diff in, a moment of...
   const MEME_NOUNS = ["Skill", "Mana", "Dps", "Desync", "Spirit", "Gear", "Lag", "Ping", "Build", "Loot", "Filter",
@@ -46,12 +33,9 @@
     "NinetyFive", "NinetySix", "NinetySeven", "NinetyEight", "NinetyNine", "NinetyNine", "NinetyNine"];
   // Phrase memes: hand-picked words, and how often a fitting game word stands in instead.
   const PHRASES = {
-    use: { words: "Flasks Guard Charms Dodge Brain Portal Movement Curses Auras Warcries Totems Buttons", data: "cthing", plural: true, chance: 0.25 },
-    cap: { words: "Resists Block Spirit Suppression Resistances Chaos Armour Evasion Life Spirit Mana Leech Speed Dodge Charges", data: null },
     juice: { words: "Maps Waystones Tablets Atlas Strongboxes Breaches Expeditions Rituals Scarabs Delirium Waystones Breach Legion Harvest Sanctums Abysses", data: null },
     do: { words: "Lab Trials Ascendancy Dailies Bounties Sanctum Uber Homework Taxes Quests Chores Research Math Atlas Missions " +
       "Campaign Interlude Waystones Bestiary Syndicate Pob Flasks Filter Resists", data: null },
-    read: { words: "Tooltip PatchNotes Mods MapMods Tree Manifesto Filter Lore Wiki Quests Notables Uniques Stash Guide Dialogue", data: null },
     feed: { words: "Minions Spectres Golems Rhoa Zombies Skeletons Wolves Pets", data: "pet", plural: true, chance: 0.5 },
     path: { words: "Dodging Loading Trading Zooming Desync Building Crafting Dying Slamming Rolling Bricking Juicing  Pathing Rerolling Bossing Delving Heisting Grinding Looting Selling Slamming Gambling Scouring Annulling Leaguestarting Speedrunning Tanking Clipping Lagging " +
       "Mapping Farming Blasting Logging Grinding Sprinting Respeccing Theorycrafting Tinking", data: "mechwhole", chance: 0.3 },
@@ -80,8 +64,6 @@
     "ISlammedMy{a}", "SlammingMy{a}", "{a}Slammer", "{a}Slam"];
   const VAAL_FORMS = ["VaalYour{a}", "VaalMy{a}", "VaaledMy{a}", "VaaledYour{a}", "IVaaledMy{a}", "JustVaalYour{a}",
     "VaaledMyLast{a}", "{a}Vaaled"];
-  const CLEAN_FORMS = ["CleanYour{a}", "CleanYour{a}", "CleanMy{a}", "CleanedMy{a}", "GoCleanYour{a}", "NeverCleanMy{a}",
-    "IClean{a}"];
   const FORM_TAILS = ["Again", "Twice", "Today", "Already", "Somehow", "Daily"];
   function verbForm(forms, a) {
     // One thing at a time: no "BrickedAnotherBoots", no "SlamAGloves"
@@ -100,13 +82,6 @@
     "Flask", "Waystone", "Tablet", "Weapon", "Claw", "Dagger", "Mace", "Axe", "Sword", "Gear", "Offhand", "Chestpiece"];
   const MOD_THINGS = ["Res", "Spirit", "Life", "Crit", "Speed", "Es", "Armour", "Evasion", "Damage", "Mana", "Suffix",
     "Prefix", "Mod", "Implicit", "Influence", "Sockets", "Links", "Resists", "Movespeed", "Attributes", "Quality", "Rune"];
-  // As many as an item can have: three prefixes, three suffixes, six mods
-  const MOD_COUNTS = ["TwoPrefixes", "ThreePrefixes", "TwoSuffixes", "ThreeSuffixes", "MyTwoPrefixes", "MyTwoSuffixes",
-    "AllThreePrefixes", "AllThreeSuffixes", "AllMyPrefixes", "AllMySuffixes", "TwoMods", "ThreeMods", "FourMods", "FiveMods",
-    "SixMods", "AllSixMods", "AllMyMods"];
-  const TIERS = ["TierOne", "TierTwo", "TierThree", "TierZero", "TierTen", "LowTier", "TopTier"];
-  const MOD_ADJS = ["Useless", "Wrong", "Good", "Only", "Best", "Perfect", "Last", "Bad", "Dead", "Open", "Hybrid", "Lucky",
-    "Cursed", "Blocked", "Fractured", "Godly", "Mid", "Worst"];
   // Mechanics from the data that can actually kill you
   const KILLERS = new Set(["oneshot", "glasscannon", "corruption", "trap", "mine", "minion", "totem", "ballista",
     "stunlock", "heavystun", "corpse", "mapjuicing", "pinnacle", "bossrush", "golem"]);

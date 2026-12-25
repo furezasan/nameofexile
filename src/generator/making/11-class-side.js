@@ -19,7 +19,7 @@
     }
     /* The class's side of a name. Mostly its passives: the ascendancy's own, the hidden ones only it can see, the notables on its part of the tree and
        the keystones near them. The rest are its images and looks. src says which passive a word is from. */
-    const COLOURS = /^(?:Verdant|Mossy|Crimson|Scarlet|Red|Violet|Golden|Gilded|Azure|Blue|Amber|Yellow|Pale|White|Emerald|Green|Purple|Vermilion|Ruby|Cerulean|Cobalt|Viridian|Bloodred|Silvered)$/, sidesSeen = new Map();
+    const COLOUR_WORD = /^(?:Verdant|Mossy|Crimson|Scarlet|Red|Violet|Golden|Gilded|Azure|Blue|Amber|Yellow|Pale|White|Emerald|Green|Purple|Vermilion|Ruby|Cerulean|Cobalt|Viridian|Bloodred|Silvered)$/, sidesSeen = new Map();
     function passivesOf(game, cls, asc) {
       const key = game + "|" + cls + "|" + (asc || "");
       if (sidesSeen.has(key)) return sidesSeen.get(key);
@@ -32,7 +32,7 @@
         const at = own.has(e.name) ? 0 : hidden.has(e.name) ? 1 : others.has(e.name) ? -1 : e.cat === "keystone" ? (near(treeSide.get(game + "|" + e.name) || "") ? 3 : -1) : e.classes.includes(cls) ? 2 : -1;
         if (at < 0) continue;
         const looksLike = new Set(e.tokens.filter(t => t.pos === "a").map(t => t.w)), isLook = w => looksLike.has(w) || isAdjective(w);
-        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOURS.test(t.w)).map(t => t.w), whole = lettersOnly(e.name.split(/[\s-]+/).map(cap).join(""));
+        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOUR_WORD.test(t.w)).map(t => t.w), whole = lettersOnly(e.name.split(/[\s-]+/).map(cap).join(""));
         const x = { e, a: [...new Set(ok.filter(isLook))], n: [...new Set(ok.filter(w => !isLook(w) && !mixBad(w)))], whole: /^[A-Z][a-z]+(?:-| )[A-Z][a-z]+$/.test(e.name) && whole.length <= 14 ? whole : null };
         if (x.a.length || x.n.length || x.whole) groups[at].l.push(x);
       }
@@ -62,7 +62,7 @@
       const words = e => {
         if (wordsKept.has(e)) return wordsKept.get(e);
         const looks = new Set(e.tokens.filter(t => t.pos === "a").map(t => t.w)), isLook = w => looks.has(w) || isAdjective(w);
-        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && t.pos !== "p" && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && !BASE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOURS.test(t.w)).map(t => t.w);
+        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && t.pos !== "p" && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && !BASE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOUR_WORD.test(t.w)).map(t => t.w);
         const out = { e, a: [...new Set(ok.filter(isLook))], n: [...new Set(ok.filter(w => !isLook(w) && !mixBad(w)))] };
         wordsKept.set(e, out);
         return out;
@@ -72,7 +72,7 @@
       const called = n => { const l = n.split(/[\s-]+/), w = cap(/ of /i.test(n) ? l[0] : l[l.length - 1]); return okWord(w) ? [w] : []; }, own = known(cls, ["class"]) || src;
       for (let k = 0; k < 3; k++) put("name", { e: src, n: called(asc), a: called(asc) });
       put("name", { e: own, n: called(cls), a: called(cls) });      // PalsOracleMageblood
-      put("look", { e: src, a: base.a.filter(w => okWord(w) && !COLOURS.test(w)), n: base.n.filter(w => okWord(w) && !THEMES.NAMES.has(w)) });
+      put("look", { e: src, a: base.a.filter(w => okWord(w) && !COLOUR_WORD.test(w)), n: base.n.filter(w => okWord(w) && !THEMES.NAMES.has(w)) });
       { const b = THEMES.bodyOf(asc, "class"); if (b) put("body", { e: src, n: b.parts.filter(okWord) }); }      // a Monk's knuckles, a Ritualist's fingers
       const patron = THEMES.patronOf(asc, game), people = [...new Set([...THEMES.ascLore(game, asc).names, ...(patron ? patron.speakers.flatMap(x => x.split(" ")) : []), ...THEMES.tiesOf(game, cls).map(t => t[0])])].filter(w => okWord(w) && THEMES.NAMES.has(w));
       for (const w of people) put("lore", { e: known(w, ["god", "boss"]) || entries.find(e => here(e) && ["god", "boss"].includes(e.cat) && e.name.split(/[\s,]+/).includes(w)) || src, who: [w] });

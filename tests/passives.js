@@ -6,7 +6,7 @@ for (const [game, cls, asc, chips, secs] of SETS) {
   const c = {}; let sum = 0, n = 0, whole = 0; const t0 = Date.now();
   while (Date.now() - t0 < secs * 1000 || n < 700 && Date.now() - t0 < 45000) {      // enough names to count, however busy the computer is
     const r = g.generate({ game, cls, asc, chips, tone: "mixed", avoid: [] });
-    if (!r || r.template === "mix-company") continue;      // there the pick meets its own ties: the supports that fit it are not the class talking
+    if (!r || r.template === "mix-company" || r.via) continue;      // there the pick meets its own ties: the supports that fit it are not the class talking
     n++;
     for (const p of r.parts) {
       if (!p.source || chips.includes(p.source.id)) continue;

@@ -350,7 +350,7 @@
     const SPOTS = new Set("Oriath Theopolis Wraeclast Sarn Highgate Kingsmarch Trarthus Kalguur Aukuna Lioneye Ngakanu Vastiri Ogham Aggorat Clearfell Ezomyr Freythorn Keth Ardura Deshar Atzoatl Utzaal Necropolis Menagerie Cenote".split(" "));
     // Leagues and things among the names: nobody is called Harvest or Jade
     const NOBODIES = new Map([..."Bestiary Blight Harvest Legion Sanctum Heist Ultimatum".split(" ").map(w => [w, "league"]), ..."Jade Timeless Umbra Viscera Vendigo Farric Fenumal Craicic Sovereign".split(" ").map(w => [w, "word"])]);
-    const kindOf = p => { const c = p.source.cat, w = p.word.replace(/^The(?=[A-Z])/, ""); return c === "own" ? "" : NOBODIES.has(w) ? NOBODIES.get(w) : SPOTS.has(w) || SPOTS.has(w.replace(/s$/, "")) ? "place" : THEMES.NAMES.has(w) || THEMES.NAMES.has(w.replace(/s$/, "")) ? "who" : /^(?:boss|god)$/.test(c) && !whoNamed(p.word, p.source.game || "1") || c === "class" && w[0] !== p.source.name.replace(/^The /, "")[0] ? "word" : ""; };
+    const saidKind = p => { const c = p.source.cat, w = p.word.replace(/^The(?=[A-Z])/, ""); return c === "own" ? "" : NOBODIES.has(w) ? NOBODIES.get(w) : SPOTS.has(w) || SPOTS.has(w.replace(/s$/, "")) ? "place" : THEMES.NAMES.has(w) || THEMES.NAMES.has(w.replace(/s$/, "")) ? "who" : /^(?:boss|god)$/.test(c) && !whoNamed(p.word, p.source.game || "1") || c === "class" && w[0] !== p.source.name.replace(/^The /, "")[0] ? "word" : ""; };
     // TheShadowRemembers, but TheShadowsRemember: a verb of ours after several of something, in the name, its pattern and its other forms
     const ONE_DOES = { Is: "Are", Was: "Were", Has: "Have", Watches: "Watch", Carries: "Carry", Envies: "Envy", Teaches: "Teach" };
     for (const v of "Remember Haunt Prowl Rule Hide Fear Kneel Guard Dream Own Rent Owe Need Blame Know Take Follow Lead Mourn Pray Return Seek Wait Await Weep Wander Rise Sing Howl Smoulder Hunger Hate Love Fall Sleep Burn Bleed Whisper".split(" ")) ONE_DOES[v + "s"] = v;
@@ -415,7 +415,7 @@
         pattern = r.name;
         known.sort((a, b) => b.word.length - a.word.length).forEach((p, i) => { pattern = pattern.split(p.word).join("\u0001" + String.fromCharCode(0xe000 + i) + "\u0002"); });
         pattern = pattern.replace(/([a-z0-9])(?=[A-Z\u0001])/g, "$1 ").replace(/([A-Z]{2,})(?=[A-Z][a-z])/g, "$1 ").replace(/\b([A-Z])(?=[A-Z][a-z])/g, "$1 ").replace(/\b([A-Z])(?=\u0001)/g, "$1 ").replace(/\u0002(?=[A-Z\u0001])/g, "\u0002 ")
-          .replace(/\bIA ?(?=[A-Z])/g, "I A ").replace(/\u0001(.)\u0002/g, (m, c) => { const p = known[c.charCodeAt(0) - 0xe000], f = /^(?:class|own|place|league)$/.test(p.source.cat) ? null : whoNamed(p.word, opts.game); return "{" + (kindOf(p) || patternSaid(f ? f[1] : p.source)) + "}"; });
+          .replace(/\bIA ?(?=[A-Z])/g, "I A ").replace(/\u0001(.)\u0002/g, (m, c) => { const p = known[c.charCodeAt(0) - 0xe000], f = /^(?:class|own|place|league)$/.test(p.source.cat) ? null : whoNamed(p.word, opts.game); return "{" + (saidKind(p) || patternSaid(f ? f[1] : p.source)) + "}"; });
       }
       return more.length || pattern !== r.pattern ? { ...r, parts, pattern } : r;
     }
@@ -431,10 +431,10 @@
       return seams.get(w);
     };
     // How the front of a word is cut: by the list (data/cuts.txt), so Guardian is Guard and Deadeye Dead. Only a word that has none there is cut by rule
-    const CUTS = new Map((window.NOE_CUTS || []).map(([w, today, ...forms]) => [w.toLowerCase(), { l: forms.map(f => f.toLowerCase()), today }])), stems = new Map(), stemOf = x => {      // Haunted is Haunt, not Haun; Dreamer is Dream
+    const CUTS = new Map((window.NOE_CUTS || []).map(([w, today, ...forms]) => [w.toLowerCase(), { l: forms.map(f => f.toLowerCase()), today }])), stems = new Map(), cutStem = x => {      // Haunted is Haunt, not Haun; Dreamer is Dream
       if (!stems.has(x)) { const m = /^([a-z]{4,}?)(?:ed|er|or|ing|ion|al|ful|less|ness|ment|ship)$/.exec(x), s = m && (realWords.has(m[1]) || ["ed", "er", "or", "ing", "ion"].filter(end => realWords.has(m[1] + end)).length > 1 ? m[1] : m[1].at(-1) === m[1].at(-2) && realWords.has(m[1].slice(0, -1)) ? m[1].slice(0, -1) : null); stems.set(x, s && s.length > 3 ? [s] : null); }
       return stems.get(x);
-    }, cutOf = x => { const c = CUTS.get(x); return c && !(c.today && curTone === "epic") ? c.l : stemOf(x); };
+    }, cutOf = x => { const c = CUTS.get(x); return c && !(c.today && curTone === "epic") ? c.l : cutStem(x); };
     const stumble = (p, s) => /[bcdfgkpt]$/.test(p) && /^[dgkt]/.test(s);      // Guardglade: Guar does it better
     // front: the first word stays whole and most of the second is kept, Proto and Delirium -> Protolirium, not Cybervest
     function blendWords(a, b, front) {
@@ -467,9 +467,9 @@
     }
     /* All that a name brings into names, for its page on the graph (tools/build-graph.mjs) and for the tests: what the generator itself works from, so the page can't say otherwise.
        own: the words of the name. groups: what else it brings up, as [which row of USED_AS, the words]. short: how players say it. cut: what the list cuts it to. rule: what blendWords cuts it to by itself. joke: only for Silly */
-    const PARTNERS = "Spark Blade Storm Light Flame Bone Grave Hunt Wind Ember Raven Oath Arrow Echo Thorn Mist Inferno Tempest Shadow Serpent".split(" "), rulesFor = new Map();
+    const TRY_WITH = "Spark Blade Storm Light Flame Bone Grave Hunt Wind Ember Raven Oath Arrow Echo Thorn Mist Inferno Tempest Shadow Serpent".split(" "), rulesFor = new Map();
     const cutsByRule = w => {      // the two fronts it mostly gets, beside twenty words of every sort
-      if (!rulesFor.has(w)) { const n = new Map(); if (/^[A-Z][a-z]{5,11}$/.test(w) && !CUTS.has(w.toLowerCase())) for (const o of PARTNERS) { const m = blendWords(w, o); if (m && m.a !== w) n.set(m.a, (n.get(m.a) || 0) + 1); } rulesFor.set(w, [...n].sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0])); }
+      if (!rulesFor.has(w)) { const n = new Map(); if (/^[A-Z][a-z]{5,11}$/.test(w) && !CUTS.has(w.toLowerCase())) for (const o of TRY_WITH) { const m = blendWords(w, o); if (m && m.a !== w) n.set(m.a, (n.get(m.a) || 0) + 1); } rulesFor.set(w, [...n].sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0])); }
       return rulesFor.get(w);
     };
     const USED_AS = { class: "What It Answers To", gear: "Gear", name: "What Its Name Means", about: "What It Is About", does: "What It Does", body: "Body And Lair", lines: "Its Lines", kind: "What Sort It Is", attribute: "Attribute", colour: "Colours", ties: "By Its Connections" };

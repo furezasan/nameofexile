@@ -101,11 +101,11 @@
     for (const e of entries) { const m = /^(?:boss|god)$/.test(e.cat) && /^The ([A-Z][a-z]+)$/.exec(e.name); if (m) TITLED.add(m[1]); }
     const SLOT_LABELS = { one: "who", pron: "who", verb: "verb", rel: "relation", job: "job", ord: "ordinal",
       ordthing: "thing", lore: "lore word", loremix: "thing", count: "number", cur: "currency", item: "item", silly: "silly",
-      qol: "thing", tiny: "word", title: "title", thehead: "thing", epithet: "epithet", group: "group", honorific: "title", mister: "title",
+      title: "title", thehead: "thing", epithet: "epithet", group: "group", honorific: "title", mister: "title",
       sillyhon: "title", rebirth: "rebirth", participle: "word", folk: "people", suffix: "ending", memex: "thing",
-      agent: "doer", memewho: "who", faction: "faction", bookline: "title", actor: "who", heldword: "word", realm: "place", epicstuff: "word", epicline: "saying", spot: "place", spotin: "place", bossname: "who", factionline: "faction", mainline: "meme", sagaline: "meme", chatline: "chat", gem: "gem", colourline: "colour", colourjoke: "socket joke", betweenline: "saying", doubtline: "doubt", errorline: "error", blameline: "excuse", kinthing: "related word", kinwho: "related word", kinjoke: "related joke", kinany: "related word", minmaxline: "min-max", minmaxer: "min-max", chatx: "word", nerfed: "build", stackattr: "attribute", opthing: "thing", dbl: "word", saga: "word", mainmech: "mechanic", factionstar: "who", jobline: "job", jobthing: "job", jobwho: "class", cleanthing: "thing", toomany: "thing", pun: "meme", broadmeme: "meme", punx: "word", mechverb: "verb",
-      quotetail: "word", head: "thing", mod: "word", short: "word", level: "level", diefor: "cause", workfor: "pay",
-      craftverb: "craft", gear: "gear", tier: "tier", modadj: "word", modthing: "mod", modcount: "mods", modword: "mod", deathby: "killer", verdictx: "build", dateperson: "crush", startplace: "start", addressee: "you", abbrev: "shorthand", shortcls: "class", leaguetag: "league", leaguebase: "build", rolething: "thing", alwaysverb: "verb", bethings: "things", skipto: "place", swearthing: "item", bringback: "thing", hypething: "thing", lack: "thing", immunething: "thing", readwho: "who", twistquote: "line" };
+      agent: "doer", memewho: "who", faction: "faction", bookline: "title", actor: "who", heldword: "word", realm: "place", epicstuff: "word", epicline: "saying", spot: "place", spotin: "place", bossname: "who", factionline: "faction", mainline: "meme", sagaline: "meme", chatline: "chat", gem: "gem", colourline: "colour", colourjoke: "socket joke", betweenline: "saying", doubtline: "doubt", errorline: "error", blameline: "excuse", kinjoke: "related joke", minmaxline: "min-max", minmaxer: "min-max", chatx: "word", nerfed: "build", stackattr: "attribute", opthing: "thing", dbl: "word", saga: "word", mainmech: "mechanic", factionstar: "who", jobline: "job", jobthing: "job", jobwho: "class", toomany: "thing", pun: "meme", broadmeme: "meme", punx: "word", 
+      head: "thing", mod: "word", short: "word", level: "level", diefor: "cause", workfor: "pay",
+      craftverb: "craft", gear: "gear", modthing: "mod", deathby: "killer", verdictx: "build", dateperson: "crush", startplace: "start", abbrev: "shorthand", shortcls: "class", leaguetag: "league", leaguebase: "build", rolething: "thing", alwaysverb: "verb", bethings: "things", skipto: "place", swearthing: "item", bringback: "thing", hypething: "thing", lack: "thing", immunething: "thing", readwho: "who", twistquote: "line" };
 
     // Is a class or ascendancy among the speakers? ("Duelist line", "Ranger line, Squire line", "Chieftain line")
     yield;
@@ -276,7 +276,7 @@
         }
         if (e.cat === "skill") for (const x of variantsOf(e)) out.things.push(x);
         // A god, a boss, a patron: what they own (Kitava's Feast) and what they are about
-        for (const t of e.tokens) if (t.pos === "p" && !t.derived && !t.loose) out.things.push(...(ownedBy.get(t.w.toLowerCase()) || []));
+        for (const t of e.tokens) if (t.pos === "p" && !t.derived && !t.loose) out.things.push(...(thingsOwnedBy.get(t.w.toLowerCase()) || []));
         if (["god", "boss", "class"].includes(e.cat)) for (const t of e.themes) out.things.push(...(THEMES.WORDS[t] || []).filter(w => w.length <= 9 && !NOT_ALONE.has(w.toLowerCase()) && !fullNames.has(w.toLowerCase())).slice(0, 14));
         for (const u of dropIndex.get(gameNow + "|" + said.split(",")[0].replace(/^the /, "")) || []) { const w = u.split(/[\s-]+/).map(x => cap(lettersOnly(x))).join(""); if (w.length <= 13 && fresh(w)) out.things.push(w); }
         if (["boss", "god"].includes(e.cat)) for (const t of loreOf(e)) if (t.I.length <= 13 && fresh(t.I)) out.things.push(t.I);      // Hyrri: Widowhail
@@ -287,7 +287,7 @@
     }
     // Divination cards and flavour text: The Doctor -> Headhunter, Hyrri -> Widowhail. Both ends know about each other
     const joined = n => n.replace(/^The /, "").split(/[\s-]+/).map(x => cap(lettersOnly(x))).join("");
-    const COUNTS = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+    const COUNT_WORDS = ["", "", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
     const cardTies = new Map(), loreTies = new Map(), tieTo = (m, k, v) => { k = k.toLowerCase(); (m.get(k) || m.set(k, []).get(k)).push(v); };
     yield;
     for (const row of ((typeof window !== "undefined" && window.NOE_CARDS) || "").split(";")) {
@@ -359,19 +359,19 @@
       else {
         const { C, the, n } = t, plural = /[^su]s$/.test(C), v = w => (plural ? w : w + "s"), R = t.R.includes(C) ? "" : t.R, one = !plural && !/^(?:No|One|An?|The|Last)(?=[A-Z])/.test(C), many = t.one && n > 2 && n < 13;
         tales = curTone === "epic" ? (R ? [`${the}${C}Promised${R}`, `${R}From${the}${C}`, `${the}${C}${v("Bring")}${R}`, `${R}Awaits${the}${C}`] : [])
-          : [...(R ? [`${C}For${R}`, `${C}Became${R}`, `${C}${v("Owe")}Me${R}`] : []), `WaitingOn${the}${C}`, ...(n > 1 && one ? [`One${C}Short`] : []), ...(many ? [`${COUNTS[n - 1]}${C}sOneToGo`, `${COUNTS[n]}${C}sLater`] : [])];
-        if (curTone === "silly") tales.push(`Vendored${the}${C}`, `SoldMy${C}`, `${C}DidntDrop`, many ? `Still${COUNTS[n - 1]}${C}sShort` : `No${C}ForMe`);
+          : [...(R ? [`${C}For${R}`, `${C}Became${R}`, `${C}${v("Owe")}Me${R}`] : []), `WaitingOn${the}${C}`, ...(n > 1 && one ? [`One${C}Short`] : []), ...(many ? [`${COUNT_WORDS[n - 1]}${C}sOneToGo`, `${COUNT_WORDS[n]}${C}sLater`] : [])];
+        if (curTone === "silly") tales.push(`Vendored${the}${C}`, `SoldMy${C}`, `${C}DidntDrop`, many ? `Still${COUNT_WORDS[n - 1]}${C}sShort` : `No${C}ForMe`);
       }
       const word = t.P && !tales[0].includes(joined(e.name)) ? t.P : joined(e.name), ok = tales.filter(x => x.length <= MAX_LEN && x.includes(word) && !recent.has(x.toLowerCase()));
       if (!ok.length || Math.random() * 10 > ok.length * (cards.length + lore.length)) return null;       // Kitava has one such item, and two names from it
       const name = pick(ok);
       return { name, template: "told-item", pattern: null, parts: [{ word, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
-    const ownedBy = new Map();
+    const thingsOwnedBy = new Map();
     yield;
     for (const e of entries) if (e.cat !== "quote" && e.cat !== "mtx") {
       const m = /^(\S+?)'s? ([A-Z][a-z]{2,9})$/.exec(e.name);
-      if (m && !HEAD_BAD.has(m[2].toLowerCase())) { const k = m[1].toLowerCase(); if (!ownedBy.has(k)) ownedBy.set(k, []); ownedBy.get(k).push(m[2]); }
+      if (m && !HEAD_BAD.has(m[2].toLowerCase())) { const k = m[1].toLowerCase(); if (!thingsOwnedBy.has(k)) thingsOwnedBy.set(k, []); thingsOwnedBy.get(k).push(m[2]); }
     }
     // Cyclone of Tumult -> Tumult
     const variantWords = new Map();

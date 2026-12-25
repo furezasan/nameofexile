@@ -12,7 +12,8 @@ for (let i = 0; Date.now() - T0 < 26000 || names < 10000 && Date.now() - T0 < 11
     if (!r) continue;
     names++; const m = r.name.toLowerCase(); if (STOCK.test(r.name) && !STOCK.test(e.full)) stock++;
     if (r.template === "told-voice") { voice++; if (!r.parts.some(p => p.source.cat === "quote") || !r.tells && !r.parts.some(p => p.source.id === e.id)) bad.push("uncredited " + r.name); }
-    if (r.template === "mix-company") { company++; if (!r.parts.some(p => p.source && p.source.id === e.id)) bad.push("no pick in " + r.name); }
+    if (r.template === "told-tie") company++;
+    if (r.template === "mix-company") { company++; if (r.tells !== e.id && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push("no pick in " + r.name); }      // or told by what it is tied to
     ws.forEach((w, j) => { if (m.includes(w.replace(/(?:ies|ing|ed|es|s|y|e)$/, x => (w.length - x.length > 3 ? "" : x)))) { n[j]++; h++; } });
   }
   if (h < 10) continue;
@@ -28,9 +29,9 @@ if (open < 10) bad.push("no openings " + open);
 // An item's own flavour text counts as the item, remade with its words, and a pick meets the people the class knows: NoGriefBurnsAlone, RadiantGriever, TheKingsBurntBride
 const grief = g.entries.find(e => e.name === "Radiant Grief").id; let alone = 0, griever = 0, vows = 0, set = 0, rolled = 0; const T1 = Date.now();
 for (let i = 0; Date.now() - T1 < 9000 || rolled < 3000 && Date.now() - T1 < 45000; i++) {
-  const mine = i % 2, r = g.generate({ game: "2", cls: mine ? "huntress" : "any", asc: mine ? "ritualist" : undefined, tone: "epic", chips: [grief], avoid: [] }); if (!r) continue;
+  const mine = i % 2, r = g.generate({ game: "2", cls: mine ? "huntress" : "any", asc: mine ? "ritualist" : undefined, tone: "epic", chips: [grief], avoid: [] }); if (!r || r.via) continue;      // a name told by a tie is drawn before the styles are: not theirs to share
   rolled++; if (/^No[A-Z][A-Za-z]*BurnsAlone$/.test(r.name)) alone++; if (/Griever/.test(r.name)) griever++; if (/[a-z](?:Feared|Kept|Sent)[A-Z]/.test(r.name)) set++;
-  if (r.template === "mix-vow") { vows++; if (!r.parts.some(p => p.source && p.source.id === grief)) bad.push("no pick in " + r.name); if (mine && r.parts.length < 2) bad.push("no class in " + r.name); }
+  if (r.template === "mix-vow") { vows++; if (r.tells !== grief && !r.parts.some(p => p.source && p.source.id === grief)) bad.push("no pick in " + r.name); if (mine && r.parts.length < 2) bad.push("no class in " + r.name); }
 }
 if (!alone) bad.push("no flavour line"); if (!griever) bad.push("no griever"); if (vows / rolled < 0.055) bad.push("few vows " + vows + " of " + rolled);      // about 7 in 100
  if (set / rolled > 0.07) bad.push("feared and kept " + set);

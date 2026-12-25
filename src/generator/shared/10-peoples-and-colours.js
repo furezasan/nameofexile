@@ -36,7 +36,6 @@
     "Imprisonment LastStand LastHunt LastBattle LongSleep LastBreath FinalHour").split(" ");
   const ACTS_PEOPLE = ("Flight Battle March Siege Hunt Fall Rise Return War Exodus Uprising Raid Pursuit Conquest Invasion Migration Crusade Last Stand Rebellion Retreat Massacre Slaughter Betrayal Awakening " +
     "Vengeance Voyage Reckoning Downfall Triumph Surrender Gathering Feast Onslaught Defiance Charge Exile Plunder").replace("Last Stand", "LastStand LastMarch").split(" ");
-  const ACTS_HELD = "Pursuit Flight Rise Fall Return Triumph Hunt March Siege Awakening Onslaught Conquest Reckoning Descent Feast Dance Slumber Charge Undoing".split(" ");
   // Peoples take "the": HeartOfTheKarui, but HeartOfKitava
   const PEOPLES = { Karui: "Karui", Maraketh: "Maraketh", Azmeri: "Azmeri", Vaal: "Vaal", Faridun: "Faridun", Ezomyte: "Ezomytes", Ezomytes: "Ezomytes", Templars: "Templars", Eternals: "Eternals", Precursors: "Precursors" };
   const OF_GROUP = new RegExp("(Of|By|To|For|From|Before|Under|Beyond)(" + Object.keys(PEOPLES).sort((a, b) => b.length - a.length).join("|") + ")$");

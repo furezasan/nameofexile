@@ -145,7 +145,7 @@
     const MOODY = new Set([...OF_HOLDERS, ...OF_HELD, ...Object.values(THEMES.WORDS).flat().map(w => w.toLowerCase())]);
     const STATS = /(Strength|Dexterity|Intelligence|Armour|Evasi(?:on|ve)|EnergyShield|Accuracy|Resist|Buckler|Quarterstaff|Crossbow|Sceptre|Quiver|Attunement|Critical|Damage|Crafting|Projectile|Attack|Mechanical|Duration|Effect|Finger|Requirement)/;
     const WORKSHOP = /(?:Leather|Visor|Grip|Strap|Retort|Phylacter(?:y|ies)|Arrow|Salvo|Detonating|Brim(?![a-z])|Buckle(?!r)|Helix)/, SET_VERB = /[a-z](?:Feared|Kept|Sent|Demanded|Answered|Outlived|Knew|Forgot|Woke)(?=[A-Z])/;
-    const FLAT = /^(pair-form|combo-(?:and|or|for|over|join|join-tail|poss-tail|fused)|x-and-y|compare|kin-thing|mod-cls|between-word)$/;
+    const FLAT = /^(pair-form|combo-(?:and|or|for|over|join|join-tail|poss-tail|fused)|compare|mod-cls|between-word)$/;
     const KINSHIP = new RegExp("(?:" + RELATIONS.join("|") + ")s?$"), CLUMSY = /(?:tion|sion|ment|ness|ency|ance|ility|ator|ical|ated|ised|ized|izer|ular|ative)s?$/;
     const NONE = new Set(), capsuleSets = new Map();
     function capsuleSet(opts) {

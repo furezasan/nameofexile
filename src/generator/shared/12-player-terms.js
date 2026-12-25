@@ -98,7 +98,7 @@
     if (slot === "gem") return !tok.silly && !tok.standin && !tok.derived && !tok.loose && ((tok.src.cat === "support" && NICE_SUPPORT(tok.src)) || (tok.src.cat === "skill" && tok.w === tok.src.full && tok.w.length <= 12));
     if (slot === "otherpick") return !tok.loose && !tok.derived && tok.w.length <= 11 && ["n", "p", "c", "w"].includes(tok.pos);
     if (slot === "minmaxer") return false;
-    if (tok.quote && slot !== "quote" && slot !== "mixquote" && slot !== "relquote" && slot !== "shortquote" && slot !== "spkquote" && slot !== "twistquote") return false;
+    if (tok.quote && slot !== "quote" && slot !== "twistquote") return false;
     switch (slot) {
       case "mod":
         if (tok.src.cat === "class") return false;
@@ -129,11 +129,9 @@
       case "group": return tok.pos === "a" && tok.src.cat !== "class" && asGroup(tok.w);
       case "person": return tok.pos === "p" && tok.w.length <= 12 && !NOT_PEOPLE.has(lw) &&
         (tok.src.cat === "boss" || tok.src.cat === "god" || tok.poss === true);
-      case "tiny": return tok.pos === "n" && tok.w.length <= 6 && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw);
       case "folk": return tok.cls === true;
       case "sfx": return tok.sfx === true;
-      case "phrase": return tok.phrase === true;
-      case "silly": case "qol": return tok.whole === true && tok.src.cat === "mtx" && tok.w.length <= 12;
+      case "silly": return tok.whole === true && tok.src.cat === "mtx" && tok.w.length <= 12;
       // Only real crafting orbs from the data ("Divine" from Divine Orb), not essences or catalysts.
       case "cur": return tok.src.cat === "currency" && tok.pos !== "p" && tok.w.length <= 8 && !HEAD_BAD.has(lw) &&
         !MOD_BAD.has(lw) && /\b(Orb|Prism|Bauble|Mirror|Etcher|Lock)\b/.test(tok.src.name);
@@ -179,14 +177,9 @@
       case "memewho": return tok.cls === true || (tok.w.length <= 10 && slotAccepts("person", tok));
       case "wasright": return tok.w.length <= 12 && (slotAccepts("person", tok) || slotAccepts("killtarget", tok) ||
         (tok.pos === "n" && !tok.loose && THEHEAD_CATS.has(tok.src.cat) && !HEAD_BAD.has(lw)));
-      case "shortquote": return tok.quote === true && tok.w.length <= 14 && MIXABLE.test(tok.w) && !/^((?:[A-Z][a-z]*)+)\1$/.test(tok.w);
       case "leaguetag": return !!tok.src && tok.src.cat === "league";
-      case "relquote": return tok.quote === true && tok.w.length <= 21 && / line\b/.test(tok.src.desc || "") && !!relSpots(tok.w);
-      case "mixquote": return tok.quote === true && tok.w.length <= 14 && MIXABLE.test(tok.w) && !HANGING.test(tok.w);
-      case "shortcls": case "readwho": case "verdictx": case "addressee": return tok.cls === true && tok.w.length <= 11;
+      case "shortcls": case "readwho": case "verdictx": return tok.cls === true && tok.w.length <= 11;
       case "twistquote": return tok.quote === true && twistOptions(tok.w).length > 0;
-      case "spkquote": return tok.quote === true && tok.w.length <= 14 && / line\b/.test(tok.src.desc || "");
-      case "quotetail": return tok.pos === "n" && tok.w.length <= 8 && !tok.loose && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw);
       default: return false;
     }
   }

@@ -44,7 +44,7 @@
       return joinTwo(pick(forms), "x", a, e, "y", b, twinOf(e), recent, "told-echo");
     }
     const HIDE_MORE = 0.12, MOOD_MUCH = { boss: 1.5, god: 1.4, league: 2.2, build: 2.4, meta: 1.4, place: 2.0, card: 1.6, quest: 1.6, writing: 1.6, mechanic: 1.5, base: 1.5, mechitem: 1.3, keystone: 1.3, notable: 1.3 };      // those that must keep their name need it more
-    const HUE_ONE = ["{x}{a}", "The{x}{a}", "{x}{a}"], HUE_TWO = ["{x}{n}", "{x}{n}", "The{x}{n}"], HUE_OF = ["{n}Of{o}", "{n}And{o}", "{n}Before{o}", "The{n}Knew{o}", "Beneath{n}And{o}"];
+    const HUE_ONE = ["{x}{a}", "The{x}{a}", "{x}{a}"], HUE_TWO = ["{x}{n}", "{x}{n}", "The{x}{n}"], HUE_PAIRS = ["{n}Of{o}", "{n}And{o}", "{n}Before{o}", "The{n}Knew{o}", "Beneath{n}And{o}"];
     const HUE_JOKES = ["Too{x}For{a}", "Slightly{x}{a}", "{x}{n}Andy", "My{n}Is{x}", "Mildly{x}{n}", "{x}{a}Moment", "{x}{n}Enjoyer"];
     // By its mods alone, or with its name: CrimsonNewt, BurningBond, SalamanderAndPulse
     const sameSaid = (a, n) => { if (!a || !n) return false; const l = piecesOf(a.replace(/([a-z])(?=[A-Z])/g, "$1 ")), t = l[l.length - 1] || a; return l.some(p => single(p) === single(n)) || (synOf.get(t) || synOf.get(single(t)) || synAdj.get(t) || []).includes(n) || (synOf.get(n) || []).includes(t); };
@@ -64,11 +64,11 @@
         if (xs.length && !stay) return form.includes("{n}") && !n ? null : joinTwo(form, "x", pick(xs), src, form.includes("{n}") ? "n" : "a", form.includes("{n}") ? n : a || n, e, recent, "told-mood");
         return n && a && n !== a ? joinTwo(form, "n", n, src, "a", a, e, recent, "told-mood") : null;
       }
-      if (a && sameSaid(a, n)) return o && !stay && !sameSaid(o, n) ? joinTwo(pick(HUE_OF), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;      // not GlobeBeforeOrb
+      if (a && sameSaid(a, n)) return o && !stay && !sameSaid(o, n) ? joinTwo(pick(HUE_PAIRS), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;      // not GlobeBeforeOrb
       if (way < 0.35 && a && xs.length && (!stay || Math.random() < 0.6)) return ((x) => sameSaid(a, x) ? null : joinTwo(pick(HUE_ONE), "x", x, src, "a", a, e, recent, "told-mood"))(pick(xs));
       if (!stay && way < 0.66 && xs.length && n) return joinTwo(pick(HUE_TWO), "x", pick(xs), src, "n", n, e, recent, "told-mood");
       if ((stay || way < 0.82) && a && n && n !== a) return joinTwo(THEMES.NAMES.has(n) ? pick(HUE_NAME) : pick(HUE_WITH), "n", n, src, "a", a, e, recent, "told-mood");
-      return o && n && single(n) !== single(o) ? joinTwo(pick(HUE_OF), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;
+      return o && n && single(n) !== single(o) ? joinTwo(pick(HUE_PAIRS), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;
     }
     const HUE_NAME = ["{a}And{n}", "{n}Before{a}", "{a}Against{n}", "{n}After{a}", "{n}Outlived{a}", "{n}Without{a}"];
     const HUE_WITH = ["{n}Of{a}", "{a}And{n}", "{n}Before{a}", "{n}Without{a}", "The{n}Of{a}", "{a}Against{n}", "{a}Became{n}", "{n}After{a}"], ECHO_JOKES = ["{a}ButMore{n}", "{n}ByeBye{a}", "{a}IsJust{n}", "No{n}No{a}", "{n}Feat{a}", "{a}StoleMy{n}", "{n}AteMy{a}"];

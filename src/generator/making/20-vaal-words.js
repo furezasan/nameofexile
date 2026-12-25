@@ -39,7 +39,7 @@
       ["Unpoisonable", "cannot be poisoned", 1], ["Culling", "culling strike", 1], ["ExtraCurse", "an additional curse"], ["MoveSpeed", "increased movement speed"],
       ["Onslaught", "onslaught on kill", 1], ["MaxRes", "+1% to maximum resistances"], ["ExtraSocket", "an extra socket", 0, "2"], ["PlusOneCharge", "+1 to maximum charges"],
       ["Hasted", "grants haste", 1], ["Unstunnable", "cannot be stunned", 1]];
-    const OPPOSITES = new Map();
+    const FLIPS = new Map();
     ("Holy Unholy|Fire Ice|Flame Frost|Burning Frozen|Life Death|Living Dead|Light Dark|Day Night|Sun Moon|Dawn Dusk|Order Chaos|Hot Cold|King Peasant|" +
       "Queen Peasant|Lord Servant|God Mortal|Saint Sinner|Angel Demon|Hero Villain|Big Tiny|Giant Dwarf|Little Huge|Old New|Ancient Modern|Young Old|" +
       "First Last|Never Always|Everything Nothing|Everyone Nobody|All None|Rich Broke|Lucky Unlucky|Good Evil|Bad Good|Best Worst|Strong Weak|Fast Slow|" +
@@ -48,7 +48,7 @@
       "Great Average|Mighty Feeble|Wise Foolish|Sacred Profane|Pure Tainted|Black White|Red Blue|Empty Full|Win Lose|Buy Sell|Alive Dead|Kill Heal|" +
       "Before After|With Without|Yes No|My Your|Alone Together|Wolf Sheep|Lion Mouse|Dragon Lizard|Rage Serenity|Fury Patience|Pain Comfort|Sorrow Joy|" +
       "Fear Courage|Shadow Light|Winter Summer|Rise Fall|Born Buried|More Less|Too Not|Doom Hope|Ruin Repair|Thunder Whisper|Mountain Molehill|Witch Priest")
-      .split("|").forEach(p => { const [a, b] = p.split(" "); if (!OPPOSITES.has(a)) OPPOSITES.set(a, b); if (!OPPOSITES.has(b)) OPPOSITES.set(b, a); });
+      .split("|").forEach(p => { const [a, b] = p.split(" "); if (!FLIPS.has(a)) FLIPS.set(a, b); if (!FLIPS.has(b)) FLIPS.set(b, a); });
     // Splicing and swapping letters can spell things nobody meant
     const RUDE = /fuc?k|shit|cunt|nig+[aeu]|fag|rapis|rape|cum|dick|cock|penis|vagin|puss[yi]|slut|whore|twat|wank|tits|anal|anus|porn|nazi|retard|kike|spic|chink|coon|paki|tran+y|dyke/i;
     const realWords = new Set();
@@ -84,7 +84,7 @@
       c[t.pos]++; VAAL_KINDS.set(t.w, c);
     }
     const NUMBER = /^(Zero|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Nineteen|Twenty|Ninety|Hundred|Thousand|Million|Double|Triple|Half|Twin|Both|Many|First|Second|Third|Fourth|Fifth|Sixth|Seventh|Ninth|Tenth|Hundredth|Last|Final|Next|Once|Twice)$/;
-    const NOT_THINGS = new Set((VERBS.join(" ") + " Need Needs Want Wants Like Likes Love Loves Hate Hates Says Said Went Goes Comes Come Take Took Takes Make Makes Made Get Gets Got Give Gave Eat Eats Ate See Sees Saw " +
+    const NEVER_A_THING = new Set((VERBS.join(" ") + " Need Needs Want Wants Like Likes Love Loves Hate Hates Says Said Went Goes Comes Come Take Took Takes Make Makes Made Get Gets Got Give Gave Eat Eats Ate See Sees Saw " +
       "Stand Stands Sold Sell Buy Bought Read Reads Work Works Run Runs Roll Rolls Kill Kills Killed Died Dies Die Live Lives Lived Bled Wept Knelt Kneel Blame Mind Trust Fear Fears Ask Tell Told Left Feel Feels Keep Keeps " +
       "Never Always Still Even More Most Much Less Now Then Yes Please Pls Later Soon Today Maybe Too Good Bad Better Best Worse Worst Way Back Only Indeed Actually Technically Literally Totally Basically Survive Survived Join Joined " +
       "Burn Watch Sleep Howl Right Wrong Ready Bae Bait Is Be In On At By Per Every Each Until Without Within Against Among Through Like As If So Or No To Am Do Did Doing Being Going Need Whose Which One Everyone Nobody Someone Everything Nothing Something Anything Himself Myself Yourself").split(" "));
@@ -93,7 +93,7 @@
     // n a thing, p somebody or somewhere, a a describing word, null anything best left alone
     function vaalKind(w, j) {
       const x = w[j];
-      if (!x || x.length < 3 || VAAL_FILLER.test(x) || NUMBER.test(x) || NOT_THINGS.has(x)) return null;
+      if (!x || x.length < 3 || VAAL_FILLER.test(x) || NUMBER.test(x) || NEVER_A_THING.has(x)) return null;
       if (j && VERB_AFTER.test(w[j - 1])) return null;
       const c = VAAL_KINDS.get(vaalBase(x));
       let k = c ? (c.p >= c.n && c.p >= c.a ? "p" : c.a > c.n * 1.5 ? "a" : "n") : /(ed|less|ful|ous|ish|born|bound|able)$/.test(x) ? "a" : null;
@@ -138,7 +138,7 @@
     }
     // Nothing but things, names and what joins them: SmithOfKitava, not WhoNeedsLife
     const plainName = w => w.every((x, j) => vaalKind(w, j) || /^(Of|The|And)$/.test(x)) && !!vaalKind(w, w.length - 1);
-    const bare = w => (w[0] === "The" ? w.slice(1) : w);
+    const withoutThe = w => (w[0] === "The" ? w.slice(1) : w);
     const bitsOf = s => s.match(/[A-Z][a-z]*/g);
     // Initials stay in one piece: HR, MTX, QoL
     const vaalWords = s => s.match(/QoL|Mc[A-Z][a-z]+|[A-Z]{2,}(?![a-z])|[A-Z][a-z]*|[a-z]+/g) || [s];
@@ -152,7 +152,7 @@
       return [...c.slice(0, j), ...bits, ...c.slice(j)];
     }
     const trail = (w, bits, ok) => { const c = core(w, MAX_LEN - bits.join("").length); return c && (!ok || ok(c)) ? [...c, ...bits] : null; };
-    const leadWith = (w, bits) => { const c = core(w, MAX_LEN - bits.join("").length); return c && plainName(c) ? [...bits, ...bare(c)] : null; };
+    const leadWith = (w, bits) => { const c = core(w, MAX_LEN - bits.join("").length); return c && plainName(c) ? [...bits, ...withoutThe(c)] : null; };
     // A touched form or a disaster word, put where that kind of word goes
     function touch(w, v) {
       const bits = bitsOf(v), endsWell = c => /[np]/.test(vaalKind(c, c.length - 1) || "");
@@ -176,7 +176,7 @@
     const sayable = x => { x = x.toLowerCase(); return !ODD_START.test(x) && !/[^aeiouy]{4}|[aeiou]{3}|(.)\1\1|[jqv]$|[^aeiouylnrsfd][lnrmwj]$|(.)\2[^aeiouy]|q(?!u)|uu|ii|aa[^r]/.test(x) && /[aeiouy]/.test(x); };
 
     // Something that happens, so it can happen again: WillDieToRenly, MarriedToTul
-    const happens = w => !w.includes("Of") && !/^(Again|Alone|Twice|Often|Forever)$/.test(w[w.length - 1]) && (w.some(x => VERB_AFTER.test(x) || (NOT_THINGS.has(x) && !/^(No|Or|So|By|In|On|At|One|Which|As|Every|Too|Way|Bad|Good|Best|Worst|More|Most|Less|Even|If|Like)$/.test(x))) || (/(ed|old|ept|ent|ied)$/.test(w[0]) && w.length > 2 && !vaalKind(w, 1)));
+    const happens = w => !w.includes("Of") && !/^(Again|Alone|Twice|Often|Forever)$/.test(w[w.length - 1]) && (w.some(x => VERB_AFTER.test(x) || (NEVER_A_THING.has(x) && !/^(No|Or|So|By|In|On|At|One|Which|As|Every|Too|Way|Bad|Good|Best|Worst|More|Most|Less|Even|If|Like)$/.test(x))) || (/(ed|old|ept|ent|ied)$/.test(w[0]) && w.length > 2 && !vaalKind(w, 1)));
     const COUNTED = ["Two", "Three", "Five", "Seven", "Nine", "Ten", "Hundred", "Thousand"], TIMES = ["Double", "Triple", "Half"], NTH = ["Second", "Third", "Fifth", "Seventh", "Tenth", "Last"];
     // One thing in the name gets counted: TenSkulls, BaransFifthSecret, DoubleMaelstrom, FearbrandTheThird
     function countIn(w) {

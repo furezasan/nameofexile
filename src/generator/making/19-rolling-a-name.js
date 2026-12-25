@@ -204,7 +204,7 @@
         // The odds of each pattern stay the same for the whole roll, so work them out once
         if (!tplW) { const fw = t => (opts.frame && !frameIds(opts.frame).has(t.id) ? 0 : 1) * framed(t) * ((t.game && t.game !== game) || (t.sillyOnly && tone !== "silly") ? 0 : t.needsLeague ? (chipLeagues.length ? 12 : 0)   // a picked league shows its tag often
           : t.needsPick && !chips.some(c => c.src && slotAccepts(t.slots[0], c)) || t.needsPair && !several || t.needsKin && !kin.things.length ? 0
-          : phrased && !t.needsMeta && t.slots.some(s => s === "phrase" || s === "sfx") ? (t.tone !== "silly" ? t.w * 6 : tone === "epic" ? 0 : tone === "silly" ? t.w * 60 : t.w * 6)
+          : phrased && !t.needsMeta && t.slots.some(s => s === "sfx") ? (t.tone !== "silly" ? t.w * 6 : tone === "epic" ? 0 : tone === "silly" ? t.w * 60 : t.w * 6)
           : t.needsMeta ? (!metaPicked || (tone === "epic" && t.tone === "silly") ? 0 : tone === "silly" ? (t.id === "meta-serious" ? 4 : t.w * 5) : t.w)
           : metaPicked && t.id === "meta-silly" ? (tone === "epic" ? 0 : tone === "silly" ? 24 : 2)
           : t.tone !== "silly" ? (tone === "epic" && picked && t.epicPick !== undefined ? t.epicPick : tone === "epic" && t.epicW !== undefined ? t.epicW : t.w) : tone === "epic" ? 0 : tone === "silly" ? (chips.length && t.pickW || t.w) * 16 : t.w * (t.broad ? 1.2 : 0.4)); tplSum = 0; tplW = TEMPLATES.map(t => (tplSum += Math.max(0, fw(t)))); }
@@ -218,13 +218,8 @@
         if (chips.length) {
           const options = [];
           tpl.slots.forEach((s, i) => chips.forEach(c => {
-            if (!picked && (s === "addressee" || s === "spkquote")) return;   // a chosen class needn't sign its own lines
             if (tpl.needsMeta && !c.meta) return;      // these are about the picked term, so it has to be the one that starts them
             if (slotAccepts(s, c)) options.push([i, c]);
-            else if (s === "spkquote" && !c.standin && c.src && speakerLines.has(lettersOnly(c.w).toLowerCase())) {   // Piety -> one of her lines
-              const e = pick(speakerLines.get(lettersOnly(c.w).toLowerCase()));
-              options.push([i, { w: e.full, pos: "q", quote: true, named: true, src: e, weight: 1, themes: e.themes }]);
-            }
           }));
           if (!options.length) continue;
           const mine = options.filter(([, c]) => c.src && c.src.cat === "own");      // with room for one pick only, it is your own word
@@ -234,9 +229,7 @@
         const parts = new Array(tpl.slots.length);
         let seed = new Set(buildSeed), seedCls = null, seeded = false;
         if (forcedSlot >= 0) {
-          parts[forcedSlot] = tpl.slots[forcedSlot] === "spkquote" ? speakerForm(forcedTok, !forcedTok.quote || forcedTok.named)
-            : tpl.slots[forcedSlot] === "minmaxer" ? { ...forcedTok, w: minMaxLine(), meta: false }
-            : tpl.slots[forcedSlot] === "relquote" ? relLine(forcedTok)
+          parts[forcedSlot] = tpl.slots[forcedSlot] === "minmaxer" ? { ...forcedTok, w: minMaxLine(), meta: false }
             : tpl.slots[forcedSlot] === "twistquote" ? { ...forcedTok, w: twistLine(forcedTok.w) || forcedTok.w }
             : tpl.slots[forcedSlot] === "leaguetag" ? { ...forcedTok, w: pick(tagsOf(forcedTok.src)) }
             : tpl.slots[forcedSlot] === "area" ? areaForm(forcedTok) : forcedTok;

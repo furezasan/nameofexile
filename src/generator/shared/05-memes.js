@@ -121,43 +121,6 @@
     "Niko", "Jun", "Maven", "Sirus", "Innocence", "Piety", "Dominus", "Tasalio", "Ngamahu", "Arakaali", "Hinekora", "Una",
     "Sin", "Shavronne", "Ezomytes", "Wolves", "Strangers", "Friends", "You", "Me", "Kin", "Ghosts", "Corpses", "Totems", "Minions"];
   const ALONE_FOR = ["Together", "Again", "Twice", "Forever", "Tonight", "Daily", "Loudly", "Badly", "Slowly", "Anyway"];
-  // More twists, by the line's shape
-  // What each class carries and does, for lines they speak
-  const CLASS_GEAR = {
-    "1": { scion: "Tree Jewel Sword Flask Passives", marauder: "Mace Axe Totem Warcry Fists Slam", ranger: "Bow Quiver Arrow Flask Ballista",
-      witch: "Wand Zombies Skeletons Curse Spectre Golem", duelist: "Sword Axe Banner Impale Blade Shield", templar: "Staff Sceptre Shield Totem Brand Faith",
-      shadow: "Dagger Claw Trap Mine Poison Knife" },
-    "2": { ranger: "Bow Quiver Arrow Flask Evasion", huntress: "Spear Buckler Rhoa Javelin Parry Bleed", warrior: "Mace Shield Totem Warcry Slam Hammer",
-      duelist: "Sword Axe Blade Shield Banner", mercenary: "Crossbow Grenade Bolts Ammo Turret", druid: "Talisman Staff Bear Wolf Wyvern Antler",
-      witch: "Wand Sceptre Minions Skeletons Curse Hellhound", sorceress: "Staff Wand Focus Spark Comet Orb", shadow: "Dagger Claw Trap Poison Knife",
-      monk: "Quarterstaff Bell Fists Palm Combo" }
-  };
-  // ...and what the well-known characters are about
-  const NPC_THINGS = { tujen: "Haggle Artifacts Coinage Offer Discount", rog: "Crafting Reforge Upgrade Suffix", gwennen: "Gamble Mageblood Wares Unidentified",
-    dannig: "Logbook Expedition", alva: "Temple Incursion Corruption Altar", einhar: "Beasts Net Bestiary Menagerie", kirac: "Maps Scouting Atlas",
-    zana: "Maps Atlas Shaper", jun: "Syndicate Betrayal Intelligence", niko: "Sulphite Darkness Delve Azurite", navali: "Prophecy SilverCoin",
-    cassia: "Blight Oils Towers", trialmaster: "Ultimatum Wager Corruption Chaos", maven: "Splinters Orb Witness Collection", squire: "Sword Shield Armour",
-    faustus: "Gold Currency Trade", doryani: "Precursors Corruption Machine Vaal", atziri: "Sacrifice Vaal Mirror Blood", piety: "Experiments Malachai Gem",
-    raven: "Feather Mist Omen", kulemak: "Abyss Depths Lich", sirus: "Storm Meteor", hillock: "Beach Twig", izaro: "Labyrinth Goddess Trap",
-    lilly: "Gems", tarkleigh: "Gate", nessa: "Fish", malachai: "Nightmare Beast", dominus: "Touch Ascension", innocence: "Light Faith", kitava: "Hunger Feast Corn" };
-  // Words of a line that can give way: what follows The/My/Your..., and Me/You/It/Them as the object
-  const DETERMINER = /^(The|My|Your|Our|His|Her|Their|This|No|More|Another)$/;
-  const NOT_THINGS = /^(I|Ones|Ive|Im|You|He|She|We|They|It|What|Such|Need|Is|Are|Was|Be|Of|To|In|And|Or|One|Own|Way|Time|Same|Very|Only|Last|First|Next|Will|Can|Cant|Must|Not|No|My|Your|The|A|All|Longer|Matter|Doubt|Good|Old|Poor|Little|Best|Better|Than|Then|Quick|Easy|Fast|Clear|Right|Wrong|Enough|Would|Should|Could|Once|Matters|Special|Alone|Too|So|Ends|Here|There|Now)$/;
-  const GOES_ON = /^(Is|Are|Was|Were|Of|To|In|On|At|And|For|With|Will|Wont|Has|Have|From|Shall|Must|Never|Now|Again|Exile|Once|Soon|Down|Up|Out|Away|Apart|Back|Into|Upon|Before|Until|Forever|Alone|Yourself|Like|Remains|Remain|Awaits|Calls|Hungers|Burns|Weeps|Lies|Comes|Falls|Dies)$/;
-  const NOT_BEFORE_IT = /^(On|In|At|Of|To|For|With|By|Is|Was|And|Do|Did|Does|If|Let|That|When|As|So|But|Then|Now|Will|Can|Could|Would|Should|Are|What|How|Why|Like|From)$/;
-  function relSpots(s) {
-    const w = s.match(/[A-Z][a-z]*/g);
-    if (!w || w.join("") !== s || w.length < 2) return null;
-    const at = [];
-    for (let i = 1; i < w.length; i++) {
-      const x = w[i], prev = w[i - 1];
-      if (i < w.length - 1 && !GOES_ON.test(w[i + 1])) continue;      // the word has to close its part of the sentence: not "This brings joy"
-      if (DETERMINER.test(prev) && x.length >= 3 && !NOT_THINGS.test(x) && !/(ing|ed|ly|est)$/.test(x)) at.push(i);
-      else if ((x === "Me" || x === "Em" || x === "Them" || x === "It" || x === "Him") && prev.length > 2 && !NOT_BEFORE_IT.test(prev)) at.push(i);
-      else if (x === "You" && i === w.length - 1 && prev.length > 2 && !NOT_BEFORE_IT.test(prev)) at.push(i);
-    }
-    return at.length ? { w, at } : null;
-  }
 
   const TARGETS = ["Kaom", "Kitava", "Atziri", "Kalandra", "Doryani", "Gwennen", "Tujen", "Zana", "Navali", "Einhar", "Alva",
     "Niko", "Jun", "Maven", "Sirus", "Innocence", "Piety", "Dominus", "Shaper", "Elder", "Ngamahu", "Arakaali", "Hinekora",

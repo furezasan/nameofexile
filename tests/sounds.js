@@ -10,7 +10,7 @@ while (Date.now() - T < 30000) {
   if (!r.template.startsWith("mix-") || !KINDS.includes(kind)) continue;
   (seen[kind] = seen[kind] || []).push(r.name);
   if (r.name.length > 23) bad.push("too long " + r.name);
-  if (ids.some(id => !r.parts.some(p => p.source && p.source.id === id))) bad.push("pick missing in " + r.name);
+  if (ids.some(id => r.tells !== id && !r.parts.some(p => p.source && p.source.id === id))) bad.push("pick missing in " + r.name);
   if (kind === "letter" && new Set(r.name.match(/[A-Z]/g)).size > 1) bad.push("letters " + r.name);
   if (kind === "mirror" && (r.name.match(/[A-Z]/g).length > 3) && !r.name.endsWith(/^[A-Z][a-z]+/.exec(r.name)[0])) bad.push("mirror " + r.name);
   if (kind === "beat" && r.name.match(/[A-Z]/g).length !== 3) bad.push("beat " + r.name);
