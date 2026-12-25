@@ -21,6 +21,7 @@ async function get(url) {
   throw new Error("failed " + url);
 }
 
+const foulborn = html => [...new Set([...html.matchAll(/<a class="UniqueItems UniqueItem"[^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])))];
 // An area's page: for each area of that name, the bosses fought there and the line the game shows for it
 const plain = t => t.replace(/<[^>]*>/g, "").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const linked = html => [...html.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map(m => plain(m[1])).filter(n => !/DNT/.test(n)), saying = html => plain((/<div class="FlavourText">([\s\S]*?)<\/div>/.exec(html) || [])[1] || "");
@@ -75,6 +76,8 @@ for (const game of games) {
       const res = await fetch(base + pageOf(e.name), { headers: { "User-Agent": UA } }), on = res.ok && plain((/BaseType<\/div>\s*<div class="value">([\s\S]*?)<\/div>/.exec(await res.text()) || [])[1] || ""); if (on) madeOn.set(e.name, on); await sleep(300);
     }
     await writeFile(join(OUT, `poedb${game}-uniquebases.json`), JSON.stringify([...madeOn]));
+    // The uniques with a Foulborn version
+    if (game === 1) await writeFile(join(OUT, "poedb1-foulborn.json"), JSON.stringify(foulborn(await get(base + "Foulborn"))));
     const work = async () => {
       for (let e; (e = todo.shift());) {
         let html = null;

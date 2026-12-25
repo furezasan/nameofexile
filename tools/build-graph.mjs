@@ -452,11 +452,11 @@ for (const e of entries) if (/^Passive mastery/.test(e.desc)) for (const w of e.
   let m = nodes.find(n => n.name === e.name && n.cat === "notable"); if (!m) { nodes.push(m = { name: e.name, cat: "notable", game: "1" }); call(m.name, m); } link(m, s, KNOWN, "is the mastery for", "has the mastery", "1");
 }
 
-// The runeforged versions of a base belong to it
+// The versions of a base or a unique belong to it
 for (const e of entries) {
-  const m = e.cat === "base" && /^Rune(forged|mastered) (.+)$/.exec(e.name), p = m && entries.find(x => x.cat === "base" && x.name === m[2]); if (!p) continue;
-  const [a, b] = [e, p].map(x => { let n = nodes.find(n => n.cat === "base" && n.name === x.name); if (!n) { nodes.push(n = { name: x.name, cat: "base", game: x.game }); call(n.name, n); } return n; });
-  link(a, b, KNOWN, "is the rune" + m[1] + " form of", "has the rune" + m[1] + " form", "2");
+  const m = (e.cat === "base" || e.cat === "unique") && /^(Runeforged|Runemastered|Synthesised|Foulborn) (.+)$/.exec(e.name), p = m && entries.find(x => x.cat === e.cat && x.name === m[2]); if (!p) continue;
+  const [a, b] = [e, p].map(x => { let n = nodes.find(n => n.cat === x.cat && n.name === x.name); if (!n) { nodes.push(n = { name: x.name, cat: x.cat, game: x.game }); call(n.name, n); } return n; }), how = m[1].replace(/^R/, "r");
+  link(a, b, KNOWN, "is the " + how + " form of", "has the " + how + " form", e.game);
 }
 
 /* ---------- write ---------- */

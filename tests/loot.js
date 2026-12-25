@@ -13,7 +13,6 @@ while (Date.now() - T < 30000 || ([...need.values()].includes(0) && Date.now() -
   const G = P(["1", "2"]), tone = P(["epic", "mixed", "silly"]), pick = Math.random() < 0.15, r = g.generate({ game: pick ? "2" : G, cls: pick ? "any" : P(["any", "any", "witch"]), asc: null, tone, chips: pick ? [br] : [], avoid: [] });
   if (!r || !seen[r.template]) continue;
   if (tone === "epic") bad.add("Epic " + r.name);
-  if (pick && /Wombgift/.test(r.name)) bad.add("PoE2 has no " + r.name);
   if (r.name.length > 23 || g.blocked(r.name)) bad.add(r.name);
   for (const k of need.keys()) if (r.name.includes(k)) need.set(k, 1);
   seen[r.template].add(r.name);

@@ -447,6 +447,17 @@ for (const l of (await readFile(join(ROOT, "tools", "data-additions.txt"), "utf8
   const base = ordered.get("base"), seen = new Set();
   for (const f of (await readdir(join(RAW, "bases"))).filter(f => f.startsWith("pob2-"))) for (const [, name] of (await readFile(join(RAW, "bases", f), "utf8")).matchAll(/^\tname = "(Rune(?:forged|mastered) [^"]+)"/gm)) if (!seen.has(name)) { seen.add(name); base.extra.push(`2 ${name} {forge}`); }
 }
+// Foulborn uniques and Synthesised bases, in the first game: what is said of the plain one is true of them too.
+// Synthesised are the things you wear, wield or socket in the tree; not flasks, tinctures or talismans, nor what cannot drop
+{
+  const plainer = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), linesOf = cat => { const s = ordered.get(cat); return new Map(s.lines.filter(Boolean).concat(s.extra).filter(l => /^[1b] /.test(l)).map(l => [plainer(keyOf(l).slice(2).replace(/(^|\s)[@^-]/g, "$1").replace(/\+/g, " ")), l])); };
+  const version = (cat, word, names) => { const at = linesOf(cat), none = []; for (const n of new Set(names.map(plainer))) { const l = at.get(n); if (l) ordered.get(cat).extra.push("1 " + word + " " + l.slice(2)); else none.push(n); } console.log(word, at.size, "none:", none.join(", ")); };
+  version("unique", "Foulborn", JSON.parse(await readFile(join(RAW, "poedb1-foulborn.json"), "utf8")));
+  const names = [];
+  for (const f of (await readdir(join(RAW, "bases"))).filter(f => /^pob1-(?!fishing|flask|graft|tincture|wickerman)/.test(f))) for (const [, name, body] of (await readFile(join(RAW, "bases", f), "utf8")).matchAll(/itemBases\["([^"]+)"\] = \{\n([\s\S]*?)\n\}/g))
+    if (!/hidden = true|demigods/.test(body) && !/Talisman|^(?:Keyblade|Charan's Sword|Golden Blade)\b/.test(name + body) && (f !== "pob1-jewel.lua" || /^(Crimson|Viridian|Cobalt) Jewel$/.test(name))) names.push(name.replace(/ \(.*\)$/, ""));
+  version("base", "Synthesised", names);
+}
 for (const [cat, lines] of sections) if (!ordered.has(cat)) ordered.set(cat, { lines, extra: [] });
 const lines = [], counts = {};
 for (const [cat, s] of ordered) {

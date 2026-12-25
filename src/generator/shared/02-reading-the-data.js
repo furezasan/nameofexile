@@ -58,6 +58,7 @@
     for (;;) { const s = steps.next(); if (s.done) return s.value; }
   }
 
+  const VERSION = /^(?:Runeforged|Runemastered|Synthesised|Foulborn) /;      // of a base or a unique
   const isTerm = cat => cat === "meta" || cat === "build";
   const DULL_ITEM = new Set("scarab orb key incubator breachstone contract blueprint sentinel fragment piece map tablet stone lockpick net chart coin emblem crest implant relic oil catalyst essence logbook remnant assembly vial box reliquary splinter delirium deafening shrieking screaming muttering whispering wailing weeping astrolabe fossil core brooch".split(" "));
   const LIMB = new Set("head leg arm torso foot hand stomach egg sac hoof bust antenna tail horn eye wing wings appendage descry cube core beast".split(" "));

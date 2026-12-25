@@ -129,7 +129,7 @@ const bases = new Map();
 for (const g of ["1", "2"]) {
   const done = new Set();
   for (const x of Object.values(JSON.parse(await read(`repoe${g}-items.json`)))) {
-    if (!x.name || done.has(x.name) || !has("base", g, x.name) || /^Rune(?:forged|mastered) /.test(x.name)) continue;
+    if (!x.name || done.has(x.name) || !has("base", g, x.name) || /^(?:Runeforged|Runemastered|Synthesised) /.test(x.name)) continue;
     const p = x.properties || {}, r = x.requirements || {}, arm = /Armour|Helmet|Boots|Gloves|Shield|Buckler|Focus/.test(x.item_class || "");
     let a = arm ? (p.armour ? "s" : "") + (p.evasion ? "d" : "") + (p.energy_shield ? "i" : "") : "";
     if (!a) { const q = [["s", r.strength || 0], ["d", r.dexterity || 0], ["i", r.intelligence || 0]], m = Math.max(...q.map(y => y[1])); if (m > 0) a = q.filter(y => y[1] >= m * 0.4).map(y => y[0]).join(""); }

@@ -242,7 +242,7 @@
         const x = THEMES.conceptWords(k), m = x && { why: k, n: x[0].filter(okWord), who: x[1].filter(okWord), jokes: x[2] || [] }, slot = SLOTS.test(k);
         if (m) put(e.cat === "skill" ? (slot ? "weapon" : "does") : slot && T.kind ? "kind" : T.does ? "does" : "about", m, 1.5, "idea");
       }
-      const attr = e.cat === "base" ? baseAttr.get(game + "|" + e.name.replace(/^Rune(?:forged|mastered) /, "")) || "" : branchOf(e), circles = e.themes.filter(t => t[0] === "@"), tags = circles.length ? circles : e.themes.filter(t => t[0] === "#");
+      const attr = e.cat === "base" ? baseAttr.get(game + "|" + e.name.replace(VERSION, "")) || "" : branchOf(e), circles = e.themes.filter(t => t[0] === "@"), tags = circles.length ? circles : e.themes.filter(t => t[0] === "#");
       // Those that share its people or its league: the ones with the most in common first
       const near = cats => [...new Set([...nearRow(e, game, 24, cats).filter(([x, d]) => d < 4 && !x.name.toLowerCase().includes(e.name.toLowerCase())).map(([x]) => x), ...sharing(cats)])], sharing = cats => { const c = new Map(); for (const t of tags) { const l = tagged.get(t) || []; if (l.length < 260) for (const x of l) if (x !== e && cats.includes(x.cat) && here(x) && !x.name.toLowerCase().includes(e.name.toLowerCase())) c.set(x, (c.get(x) || 0) + 10 / (l.length + 5)); } return [...c].sort((p, q) => q[1] - p[1] || !!p[0].extra - !!q[0].extra).map(x => x[0]); };
       const people = (l, most) => [...new Set(l.map(x => (x.tokens.find(t => t.pos === "p" && THEMES.NAMES.has(t.w)) || {}).w).filter(w => w && okWord(w) && !own.has(w.toLowerCase())))].slice(0, most);
@@ -271,7 +271,7 @@
         from("near", entries.filter(x => (x.cat === "notable" || x.cat === "keystone") && here(x) && next.has(x.name)), 4);
       }
       if (e.cat === "base") {
-        const last = e.name.split(" ").pop().toLowerCase(), slot = [...SLOT_WORDS].find(k => last === k || last === k.replace(/s$/, "")), x = slot && THEMES.conceptWords(slot), stuff = MATERIALS.find(m => m[0].test(e.name)) || (baseKind.get(game + "|" + e.name.replace(/^Rune(?:forged|mastered) /, "")) === "a" ? MATERIALS[{ s: 6, d: 0, i: 1 }[attr[0]] ?? 6] : MATERIALS[6]);
+        const last = e.name.split(" ").pop().toLowerCase(), slot = [...SLOT_WORDS].find(k => last === k || last === k.replace(/s$/, "")), x = slot && THEMES.conceptWords(slot), stuff = MATERIALS.find(m => m[0].test(e.name)) || (baseKind.get(game + "|" + e.name.replace(VERSION, "")) === "a" ? MATERIALS[{ s: 6, d: 0, i: 1 }[attr[0]] ?? 6] : MATERIALS[6]);
         put("material", { why: "material", n: stuff[1].split(" ").filter(fine) });
         if (x) put("kind", { why: slot, n: x[0].filter(okWord), who: x[1].filter(okWord) });
         const made = new Set(madeOn.get(game + "|" + e.name) || []);

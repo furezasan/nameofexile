@@ -99,7 +99,7 @@
     }
     /* What it is all for: DelvingForFossils, BreachingForWombgifts, GrindingForDivs. Each mechanic with what it really drops.
        game | what is picked | what you are doing | the loot */
-    const LOOT_OF = ("1|Delve|Delving|Fossils Resonators Azurite;1|Breach|Breaching|Wombgifts Wombgifts Splinters Breachstones Tinks;2|Breach|Breaching|Splinters Breachstones Catalysts Tinks;1|Keepers of the Flame|Breaching|Wombgifts;1|Blight|Blighting|Oils;1|Heist|Heisting|Contracts Blueprints Replicas;" +
+    const LOOT_OF = ("1|Delve|Delving|Fossils Resonators Azurite;1|Breach|Breaching|Wombgifts Wombgifts Splinters Breachstones Tinks;2|Breach|Breaching|Wombgifts Splinters Breachstones Catalysts Tinks;1|Keepers of the Flame|Breaching|Wombgifts;1|Blight|Blighting|Oils;1|Heist|Heisting|Contracts Blueprints Replicas;" +
       "1|Harvest|Harvesting|Lifeforce;1|Ritual|Ritualing|Vessels;2|Ritual|Ritualing|Omens;1|Legion|Legion|Splinters Emblems Incubators;1|Expedition|Expedition|Logbooks Artifacts;2|Expedition|Expedition|Logbooks Artifacts;1|Delirium|Delirium|Clusters Splinters;2|Delirium|Delirium|Splinters;" +
       "1|Abyss|Abyss|Stygians;2|Abyss|Abyss|Bones;2|Rise of the Abyssal|Abyss|Bones;1|Bestiary|Bestiary|Beasts;1|Betrayal|Betrayal|Scarabs;1|Ultimatum|Ultimatum|Catalysts;1|Harbinger|Harbinger|Shards;1|Metamorph|Metamorph|Catalysts Organs;1|Labyrinth|Labbing|Gems Ascendancy;" +
       "1|Settlers of Kalguur|Settlers|Gold Ore Runes;1|Ancestor|Ancestor|Tattoos Omens;1|Necropolis|Necropolis|Coffins Corpses;1|Affliction|Affliction|Wisps Charms Tinctures;1|Perandus|Perandus|Coins;1|Talisman|Talisman|Talismans;2|Runes of Aldur|Aldur|Runes Verisium;" +

@@ -42,4 +42,6 @@ const allNames = new Set(g.entries.map(e => flat(e.name))), dirB = join(root, "t
 if (fs.existsSync(dirB)) for (const f of fs.readdirSync(dirB)) for (const b of fs.readFileSync(join(dirB, f), "utf8").split(/(?=itemBases\[")/).slice(1)) { const n = (/^\tname = "([^"]+)"/m.exec(b) || /itemBases\["([^"]+)"/.exec(b))[1].replace(/ \(.*\)$/, ""); if (!allNames.has(flat(n))) bad.push("no base " + n); }
 if (g.entries.filter(e => e.cat === "base").length < 2800) bad.push("item bases are missing");
 
+for (const [w, n] of [["Foulborn", 250], ["Synthesised", 850], ["Runeforged", 500], ["Runemastered", 200]]) { const l = g.entries.filter(e => e.name.startsWith(w + " ") && ["base", "unique"].includes(e.cat)); if (l.length < n) bad.push("only " + l.length + " " + w); }
+
 console.log(bad.length ? "FAILED " + bad.join(" | ") : "ok " + core.length + " names from the game files, " + some.length + " searched and on the graph");

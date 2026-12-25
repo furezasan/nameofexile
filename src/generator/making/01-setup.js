@@ -1,7 +1,7 @@
     yield;
-    // Runeforged and Runemastered bases, 700 of them: there to be picked, but no word of theirs comes up unasked
-    const isRuned = e => e.cat === "base" && /^Rune(?:forged|mastered) /.test(e.name), runed = entries.filter(isRuned);
-    if (runed.length) { const rest = entries.filter(e => !isRuned(e)); entries.length = 0; for (const e of rest) entries.push(e); }
+    // Runeforged, Runemastered and Synthesised bases and Foulborn uniques, some 1,900 of them: there to be picked, but no word of theirs comes up unasked
+    const isVersion = e => VERSION.test(e.name) && (e.cat === "base" || e.cat === "unique"), versions = entries.filter(isVersion);
+    if (versions.length) { const rest = entries.filter(e => !isVersion(e)); entries.length = 0; for (const e of rest) entries.push(e); }
     for (const e of entries) for (const t of e.tokens) if (t.pos === "n" && DESCRIBES.has(t.w.toLowerCase())) t.pos = "a";
     // Shorthand joins the entry it stands for: CI finds Chaos Inoculation, and a picked Chaos Inoculation can give CI
     const SHORT_CATS = ["keystone", "skill", "support", "unique", "mechanic", "class"];
@@ -61,7 +61,7 @@
       }
     }
     yield;
-    const byId = new Map([...entries, ...runed].map(e => [e.id, e]));
+    const byId = new Map([...entries, ...versions].map(e => [e.id, e]));
     // A word of the player's own (a handle, a guild tag): an entry like any other, but never drawn unasked or listed in search
     const ownWords = new Set();
     // Kept out of every name, own words included. Slurs count even by accident, where two words meet; the game is no gentler about the rest.
