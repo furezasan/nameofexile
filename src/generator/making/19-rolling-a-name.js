@@ -233,7 +233,8 @@
         }
         const order = tpl.slots.map((_, i) => i).filter(i => !parts[i]).sort(() => Math.random() - 0.5);
         for (const i of order) {
-          parts[i] = fillSlot(tpl.slots[i], literal(tpl) ? ownPool(pool, game) : pool, game, seed, seedCls);
+          const by = parts.filter(Boolean);
+          parts[i] = (!tpl.echo && by.length && tiedWord(tpl.slots[i], literal(tpl) ? ownPool(pool, game) : pool, game, pick(by), picked)) || fillSlot(tpl.slots[i], literal(tpl) ? ownPool(pool, game) : pool, game, seed, seedCls);
           if (!parts[i]) break;
           if (!seeded) { (parts[i].themes || []).forEach(t => seed.add(t)); seeded = true; }
           if ((!seedCls || !seedCls.size) && parts[i].src) seedCls = new Set(parts[i].src.classes);
@@ -268,7 +269,7 @@
           template: tpl.id,
           pattern,
           parts: parts.flatMap(p => {
-            const s = srcOf(p), ref = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null);
+            const s = srcOf(p), ref = e => (e ? { id: (e.real || e).id, name: e.name, cat: e.cat } : null);
             return p.rel && p.rel.src ? [{ word: p.w, source: ref(s) }, { word: p.rel.w, source: ref(p.rel.src) }] : [{ word: p.w, source: ref(s) }];
           }),
           variants: variants(name, parts.map(p => p.w), tpl)

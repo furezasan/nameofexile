@@ -107,6 +107,7 @@
 .told li > button:hover b { color: var(--gold-bright); }
 .told li.on { box-shadow: -28px 0 0 rgba(226, 189, 116, 0.07), 28px 0 0 rgba(226, 189, 116, 0.07); background: rgba(226, 189, 116, 0.07); }
 blockquote { margin: 7px 0 0; padding-left: 12px; border-left: 2px solid var(--line); font: italic 400 15.5px/1.45 var(--serif); white-space: pre-line; overflow-wrap: anywhere; }
+li > blockquote:first-child { margin-top: 0; }
 blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 400 13px/1.4 var(--sans); }
 
 :is(blockquote, .words, .facts) button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-decoration-thickness: 1px; text-underline-offset: 3px; }

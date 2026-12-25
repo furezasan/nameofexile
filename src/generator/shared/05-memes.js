@@ -110,8 +110,6 @@
     return "BaitedBy" + pick(BAITERS);                                              // BaitedByPatchNotes
   }
   // Dating memes. Waifu/Hubby and BestGirl/BestBoy follow the character's gender.
-  const DATE_NPCS = ["Gwennen", "Tujen", "Rog", "Dannig", "Niko", "Alva", "Einhar", "Zana", "Navali", "Jun", "Kirac",
-    "Helena", "Oshabi", "Doryani", "Kalandra", "Sin", "Innocence", "Kitava", "Atziri", "Kaom", "Sirus", "Maven"];
   /* Twisting a line: swap who it is about, or who they're with */
   const PERSON_SWAP = { Man: ["Woman", "Exile", "Witch", "God", "King", "Ranger", "Templar", "Beast", "Soul"], Men: ["Women", "Exiles", "Gods", "Kings", "Witches"],
     Woman: ["Man", "Exile", "Witch", "Queen", "Huntress"], Women: ["Men", "Exiles", "Witches"], King: ["Queen", "Exile", "Fool", "God", "Beggar"],

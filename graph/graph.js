@@ -160,7 +160,7 @@
   function talk(n) {
     file("talk.js").then(() => {
       const l = ((window.NOE_TALK || {})[N.indexOf(n)] || []).filter(x => !game || x[3] === game), f = ((window.NOE_FLAVOUR || {})[N.indexOf(n)] || []).filter(x => !game || !x[1] || x[1] === game); if (me !== n || !(l.length || f.length) || !$("talk")) return;
-      $("talk").innerHTML = (f.length ? `<h2 class="label">${isLetter(n) ? "What It Says" : isMastery(n) ? "What You Can Choose" : "Flavour Text"}</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2>` + l.map(([who, by, text]) => `<blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote>`).join(""));
+      $("talk").innerHTML = (f.length ? `<h2 class="label">${isLetter(n) ? "What It Says" : isMastery(n) ? "What You Can Choose" : "Flavour Text"}</h2>` + f.map(([text]) => `<blockquote>${esc(text)}</blockquote>`).join("") : "") + (!l.length ? "" : `<h2 class="label">What They Say</h2><ul>` + l.map(([who, by, text]) => `<li><blockquote>${esc(text)}<cite>${link(N[who], by, n)}</cite></blockquote></li>`).join("") + "</ul>");
     }, () => {});
   }
   // Too many for the picture: some of every sort, the closest first

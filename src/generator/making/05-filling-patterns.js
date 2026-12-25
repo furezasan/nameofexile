@@ -28,8 +28,8 @@
       // "WillDieFor...": a god or boss, else something worth dying for
       if (slot === "diefor") {
         if (Math.random() < 0.4) return pickWord(["Loot", "Glory", "Divines", "Mirrors", "Mageblood", "Exalts", "Honour",
-          "Ngamahu", "Fashion", "TheTink", "Divs", "Nothing", "Science", "Content", "Clout", "Gold", "Kalandra", "Gwennen", "Tujen",
-          "Rog", "Kirac", "Zana", "Alva", "Einhar", "Niko", "Jun", "Navali", "Doryani", "OneMoreMap"], seed);
+          "Fashion", "TheTink", "Divs", "Nothing", "Science", "Content", "Clout", "Gold", "OneMoreMap"], seed);
+        const known = Math.random() < 0.5 && knownFolk(game); if (known) return known;
         return pickWeighted(pool.filter(t => slotAccepts("killtarget", t) || slotAccepts("person", t)), t => t.weight * fit(t.themes, seed));
       }
       if (slot === "memex" && Math.random() < 0.55) return pickWord(MEME_NOUNS, seed);
@@ -128,7 +128,7 @@
         return word((s === "NewLeagueNew" ? s : s) + p);
       }
       if (slot === "dateperson") {
-        if (Math.random() < 0.45) return pickWord(DATE_NPCS, seed);
+        const known = Math.random() < 0.6 && knownFolk(game); if (known) return known;
         return pickWeighted(pool.filter(t => t.w.length <= 10 && (slotAccepts("person", t) || slotAccepts("killtarget", t))),
           t => t.weight * fit(t.themes, seed));
       }
