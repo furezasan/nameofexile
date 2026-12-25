@@ -5,6 +5,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+# The database the site's files are made from: tools/build-data.mjs and tools/build-graph.mjs fill it again
+tools/names.db*
 # Built by tools/build-site.mjs
 dist/
 .wrangler/

@@ -686,32 +686,6 @@
     // where
     "Among Amid|Under Beneath Below|Beneath Under Below|Beyond Past Behind|Without Lacking"
   ).split("|").map(g => { const [all, also] = g.split(" > ").map(x => x.trim().split(" ")); return [all[0], all.slice(1).concat(also || []), all]; });
-  // What players shorten: used both ways, StrAmongTheMarches and back
-  const SHORTS = ("Strength Str|Dexterity Dex|Intelligence Int|EnergyShield ES|Evasion Eva|Armour AR|Quarterstaff Qstaff|Critical Crit|Resistance Res|Resistances Res|Damage Dmg|Accuracy Acc|Experience Exp|Regeneration Regen|" +
-    "Physical Phys|Elemental Ele|Projectile Proj|Projectiles Projs|MovementSpeed MS|AttackSpeed AS|CastSpeed CS|Divines Divs|Divine Div|Labyrinth Lab|Attributes Stats|Character Char|Characters Chars|Inventory Inv|Hideout HO|Headhunter HH|Mageblood MB|" +
-    "Multiplier Multi|Reputation Rep|Corruption Corr|Ascendancy Asc|Specialist Spec|Professional Pro|PatchNotes Patch|PathOfBuilding PoB|QualityOfLife QoL|Achievement Cheevo|Achievements Cheevos|Expedition Expo|Simulacrum Simu|Delirium Deli|" +
-    "Legendary Lego|Consumables Consums|Reservation Reserv|Penetration Pen|Concentration Conc|Concoction Conc|Totems Tots|Invulnerable Invuln|Invulnerability Invuln|Temporary Temp|Executioner Exec|Abomination Abom|Technically Tech|" +
-    "Tabula Tab|Kalandra Kala|Wraeclast Wrae|Hinekora Hine|Doryani Dory|Grandmas Nans|Grandma Nan|Grandpa Gramps|Mercenary Merc|Sorceress Sorc|Warbringer Warb|Stormweaver Storm|Chronomancer Chrono|Trickster Trick|Deadeye Dead")
-    .replace(/\|(Legendary Lego|Technically Tech|Totems Tots|Deadeye Dead|Stormweaver Storm|Trickster Trick|Corruption Corr|Consumables Consums|Wraeclast Wrae|PatchNotes Patch|Tabula Tab)(?=\||$)/g, "").split("|").map(x => x.split(" "));
-  /* Short forms from games at large: healers and tanks, shooters, old MMOs. A Mixed or Silly name sometimes takes one: DruidResto, NadeOfTheWitch.
-     The first word given for a short form is the one it goes back to under "Taken? Try" */
-  const SLANG = ("Restoration Resto|Restoring Resto|Restorative Resto|Protection Prot|Protector Prot|Consecration Consec|Consecrated Consec|Desecration Desec|Desecrated Desec|Paladin Pally|Shaman Shammy|Destruction Destro|Destroyer Destro|" +
-    "Demolition Demo|Demolisher Demo|Affliction Affli|Retribution Ret|Discipline Disc|Rejuvenation Rejuv|Rejuvenating Rejuv|Regenerating Regen|Immolation Immo|Immolate Immo|Incinerate Incin|Incineration Incin|Eviscerate Evis|Cataclysm Cata|Cataclysmic Cata|" +
-    "Vengeance Veng|Invisible Invis|Ultimate Ult|Weapon Wep|Weapons Weps|Enchanted Ench|Potions Pots|Aggression Aggro|Aggressive Aggro|Grenade Nade|Grenades Nades|Vulnerable Vuln|Vulnerability Vuln|Support Supp|Defence Def|" +
-    "Necromancer Necro|Necromantic Necro|Necrotic Necro|Acrobatics Acro|Annihilation Anni|Execution Exec|Champion Champ|Artillery Arty|Artifact Arti|Mechanical Mech|Vampire Vamp|Vampiric Vamp|Vampirism Vamp|Crocodile Croc|Barbarian Barb|Sorcerer Sorc|Sorcery Sorc|" +
-    "Alchemy Alch|Alchemist Alch|Apocalypse Apoc|Acceleration Accel|Tournament Tourney|Strategy Strat|Skeleton Skelly|Skeletons Skellies|Skeletal Skelly|Obsidian Obby|Amulet Ammy|Mushroom Shroom|Scimitar Scim|Crossbow Xbow|Halberd Hally|Teleportation Tele|" +
-    "Scavenger Scav|Berserker Zerker|Berserk Zerk|Mercenaries Mercs|Haemorrhage Hemo|Pyromancer Pyro|Pyromaniac Pyro|Cryomancer Cryo|Ammunition Ammo|Stamina Stam|Vitality Vit|Tactical Tac|Marauder Mara|" +
-    "Talisman Tali|Perfect Perf|Gladiator Glad|Gladiators Glads|Champions Champs|Hierophant Hiero|Saboteur Sabo|Inquisitor Inquis|Juggernaut Jugg|Occultist Occy|Invoker Invo|Infernalist Infern|" +
-    "Amazon Zon|Catalyst Cata|Fragment Frag|Fragments Frags|Astrolabe Astro|Explosive Explo|Explosion Explo|Volatile Vola|Harbinger Harb|Ultimatum Ulti|Captain Cap|Sergeant Sarge|Professor Prof|" +
-    "Doctor Doc|Veteran Vet|Detonation Deto|Magnetic Mag|Automaton Auto|Automation Auto|Ethereal Eth|Crusader Sader|Javelin Jav|Gargoyle Garg|Gargantuan Garg|Tornado Nado|Armageddon Arma|" +
-    "Regenerative Regen|Recovery Recov|Amplify Amp|Amplification Amp|Amplified Amp|Obliteration Oblit|Devastation Devas|Devastator Devas|Fortify Fort|Fortress Fort|Reverberation Reverb|" +
-    "Scorpion Scorp|Chestplate Chest|Encampment Camp|Apothecary Apoth|Synthesis Synth|Synthesised Synth|Synthete Synth|Metamorph Morph|Metamorphosis Morph|Retaliation Retal|Malevolence Malev|" +
-    "Cremation Crem|Desecrate Desec|Consecrate Consec|Reanimated Reanim|Reanimator Reanim|Zombie Zomb|Conflagration Conflag|Combustion Combust|Pyroclast Pyro|Pyroclastic Pyro|Blizzard Blizz|" +
-    "Galvanic Galv|Permafrost Perma|Hypothermia Hypo|Exsanguinate Exsang|Exsanguination Exsang|Ambidexterity Ambi|Adrenaline Adren|Endurance Endu|Tranquility Tranq|Tranquillity Tranq|" +
-    "Sanctuary Sanc|Sanctified Sanc|Monstrosity Monstro|Electric Elec|Electrocute Elec|Electrocution Elec|Hydrosphere Hydro|Legionnaire Legio|Necropolis Necrop|Catacombs Cata|Suppression Suppress|" +
-    "Hallucination Halluc|Rampage Ramp|Sentinel Senti|Ballista Balli|Artificer Arti|Concentrated Conc|Transmutation Transmute|Augmentation Aug|Annulment Annul|Alteration Alt|Chromatic Chrome|" +
-    "Contagion Contag|Demolitionist Demo|Demolishing Demo|Thaumaturge Thaum|Thaumaturgist Thaum|Thaumaturgy Thaum|Geomancer Geo|Electromancer Electro|Necromancy Necro|Incantation Incant|" +
-    "Incantations Incants|Corrosive Corro|Corrosion Corro|Ricochet Rico|Doppelganger Doppel|Annihilating Anni|Annihilator Anni").split("|").map(x => x.split(" "));
   // The second half of a joined word: Cyclonekissed, Cyclonesworn
   const TAILS = "sworn bound forged kissed touched born|bane doom ruin|walker strider wanderer|caller bringer herald|mancer weaver binder|fang claw thorn|song dirge hymn|ward guard shield|heart soul blood|maw jaw gullet|lord king baron|fist grip hand|shade ghost wraith|spawn child|hewn carved wrought".split("|").map(g => g.split(" "));
 
@@ -792,7 +766,7 @@
   // Parts only some creatures have: anything else has to do without them
   const BEASTLY = new Set("Fang Claw Pelt Howl Antler Talon Hide Maw Tusk Paw Horn Wing Feather Beak Hound Stag Fur Tail Hoof Muzzle Carapace Stinger Web Venom Prowl".split(" "));
 
-  const api = { bodyOf, LAIRS, BODIES, BEASTLY, bridge, ideasOf, BRIDGES, SYNONYMS, SHORTS, SLANG, TAILS, LABELS, LINKS, RELATED, WORDS: words, FACTIONS, themesOfWord, themesOfText, classThemes, homeOf, isOf, tiesOf, ascLore, patronOf, circlesOf, NAMES, gearOf, isGear, conceptsOfText, talismanIs, conceptWords };
+  const api = { bodyOf, LAIRS, BODIES, BEASTLY, bridge, ideasOf, BRIDGES, SYNONYMS, TAILS, LABELS, LINKS, RELATED, WORDS: words, FACTIONS, themesOfWord, themesOfText, classThemes, homeOf, isOf, tiesOf, ascLore, patronOf, circlesOf, NAMES, gearOf, isGear, conceptsOfText, talismanIs, conceptWords };
   if (typeof window !== "undefined") window.NOE_THEMES = api;
   if (typeof module !== "undefined") module.exports = api;
 })();

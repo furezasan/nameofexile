@@ -22,7 +22,7 @@
     // "The malice is restoring him" is no Resto, and more than one Pally is Pallies
     const slangFits = (long, short, before, after) => !(/ing$/.test(long) && (/(?:Is|Are|Was|Were|Be|Am|Keep|Keeps)$/.test(before) || /^(?:The|Him|Her|Me|My|You|Your|It|Them|Us|His|Their|Our|A|An)(?![a-z])/.test(after))) && !(/y$/.test(short) && /^s(?![a-z])/.test(after));
     // What a Mixed or Silly name may say short: the SLANG, the plainer ones of SHORTS (Critical, Mercenary), and a class by its nickname. Not Deli and Expo, which only go in front
-    const SAID_SHORT = new Map([...THEMES.SHORTS.filter(([w]) => /^(?:Strength|Dexterity|Intelligence|Evasion|Quarterstaff|Critical|Damage|Accuracy|Experience|Regeneration|Physical|Elemental|Projectile|Projectiles|Ascendancy|Specialist|Reservation|Penetration|Concentration|Concoction|Invulnerability|Invulnerable|Temporary|Executioner|Abomination|Mercenary|Sorceress|Warbringer|Chronomancer|Multiplier|Character|Divine|Kalandra|Hinekora|Mageblood|Headhunter)$/.test(w)), ...THEMES.SLANG]);
+    const SAID_SHORT = new Map([...window.NOE_SHORTS.filter(([w]) => /^(?:Strength|Dexterity|Intelligence|Evasion|Quarterstaff|Critical|Damage|Accuracy|Experience|Regeneration|Physical|Elemental|Projectile|Projectiles|Ascendancy|Specialist|Reservation|Penetration|Concentration|Concoction|Invulnerability|Invulnerable|Temporary|Executioner|Abomination|Mercenary|Sorceress|Warbringer|Chronomancer|Multiplier|Character|Divine|Kalandra|Hinekora|Mageblood|Headhunter)$/.test(w)), ...window.NOE_SLANG]);
     for (const e of byCat.get("class") || []) if (e.nick && e.nick.length > 3 && !SAID_SHORT.has(e.full)) SAID_SHORT.set(e.full, e.nick);
     const SLANG_USED = { mixed: 0.25, silly: 0.35 };
     // DruidRestoration, now and then, as players would say it: DruidResto. Your own words, locked words, real lines and blends stay as they are
@@ -52,9 +52,9 @@
           return;
         }
       };
-      for (const [long, short] of THEMES.SHORTS) { swap(long, short); if (!/^(AS|MS|CS|AR|HO|Pen|Rep|Res|Temp|Pro|Spec|Stats|Conc|Invuln|Lab|Dead)$/.test(short)) swap(short, long); }
+      for (const [long, short] of window.NOE_SHORTS) { swap(long, short); if (!/^(AS|MS|CS|AR|HO|Pen|Rep|Res|Temp|Pro|Spec|Stats|Conc|Invuln|Lab|Dead)$/.test(short)) swap(short, long); }
       const back = new Set();
-      for (const [long, short] of THEMES.SLANG) {
+      for (const [long, short] of window.NOE_SLANG) {
         const i = name.indexOf(long);
         if (i < 0 || slangFits(long, short, name.slice(0, i), name.slice(i + long.length))) swap(long, short);
         const p = (r.parts || []).find(p => p.word === short && p.whole);      // Resto from Restoring goes back to Restoring

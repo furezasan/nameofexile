@@ -77,7 +77,7 @@
     const FARM_FORMS = { mixed: ["{x}Farmer:7", "Farmer{x}:6", "{x}farmer:2.5", "The{x}Farmer:1.5", "{x}Farm:1", "Farming{x}:1.2", "Old{x}Farmer:1", "{x}Grinder:0.8", "{x}Harvester:1", "FarmerOf{x}:1.2", "{x}TheFarmer:1.5", "{x}Farmhand:0.7", "LastFarmerOf{x}:0.6"],
       silly: ["{x}Farmer:4", "Farmer{x}:4", "{x}farmer:1.5", "Simple{x}Farmer:1.2", "Honest{x}Farmer:1.2", "Retired{x}Farmer:1.2", "Broke{x}Farmer:1.2", "Local{x}Farmer:1", "Organic{x}Farmer:1", "FreeRange{x}:1.2", "GrassFed{x}:1.2", "OldMac{x}:1.2", "StillFarming{x}:1.3", "BornToFarm{x}:1.2",
         "{x}CropsFailed:0.8", "PlantedMy{x}:0.8", "{x}FarmSim:0.8", "{x}FarmerAndy:0.8", "{x}TheFarmer:1.2", "FarmersMarket{x}:0.7", "WillFarm{x}ForDivs:0.8", "{x}Tractor:0.7"] };
-    const FARM_SHORT = new Map(THEMES.SHORTS.filter(([w]) => /^(?:Delirium|Expedition|Simulacrum)$/.test(w)));      // DeliFarmer, as players say it: the short form goes in front, never FarmerDeli
+    const FARM_SHORT = new Map(window.NOE_SHORTS.filter(([w]) => /^(?:Delirium|Expedition|Simulacrum)$/.test(w)));      // DeliFarmer, as players say it: the short form goes in front, never FarmerDeli
     function farmTale(c) {
       const e = c.e, forms = FARM_FORMS[c.tone]; let of = e, x = null;
       if (!forms || c.picks && !e || e && (!FARM_CATS.has(e.cat) || /\bfarm|\bharvester/i.test(e.name))) return null;
@@ -223,7 +223,7 @@
     function clippable(game) {
       const key = game + (curAsc || curClass || "");
       if (!clipLists.has(key)) {
-        const slang = new Set(THEMES.SLANG.map(x => x[0])), mine = curClass ? classIds(game, curClass, curAsc) : null;
+        const slang = new Set(window.NOE_SLANG.map(x => x[0])), mine = curClass ? classIds(game, curClass, curAsc) : null;
         clipLists.set(key, entries.filter(e => !e.hidden && (e.game === "b" || e.game === game) && /^(?:unique|skill|support|notable|keystone|currency|mechanic|boss|place)$/.test(e.cat) && (!mine || mine.has(e.id)) && / /.test(e.name) && e.name.split(/[\s-]+/).some(w => slang.has(w))));
       }
       return clipLists.get(key);
@@ -233,7 +233,7 @@
       // Nothing picked, for Short: something of the class, or of the game
       const e = c.e || !c.picks && pick(clippable(c.game)), names = e ? e.name.split(/[\s-]+/) : [];
       if (names.length < 2 || c.tone === "epic" || /^(?:own|quote|meta|build|class|league)$/.test(e.cat)) return null;
-      const single = names.filter(w => /^[A-Z][a-z]{2,}$/.test(w)), row = pick(THEMES.SLANG.filter(x => single.includes(x[0])));
+      const single = names.filter(w => /^[A-Z][a-z]{2,}$/.test(w)), row = pick(window.NOE_SLANG.filter(x => single.includes(x[0])));
       const o = row && pick(single.filter(w => w !== row[0] && !sameSaid(w, row[1])));
       if (!o || !wholeOk(row[0]) || !wholeOk(o)) return null;
       const s = row[1], src = { id: e.id, name: e.name, cat: e.cat }, S = { word: s, whole: row[0], source: src }, O = { word: o, source: src }, thing = e.tokens.some(t => t.w === o && t.pos === "n") && !/^(?:Summon|Animate|Rune|Additional)/.test(o), ways = [];

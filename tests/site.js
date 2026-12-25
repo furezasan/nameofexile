@@ -1,7 +1,7 @@
 // The files as published, without their comments, are the same program: same dice, same names, Vaal results and other forms
 const { readFileSync } = require("node:fs"), { join } = require("node:path"), { strip } = require("../tools/strip.mjs"), { buildGenerator } = require("../tools/build-generator.mjs");
 buildGenerator();
-const FILES = ["themes", "data", "data.game", "classes.game", "ties", "generator"], bad = [], read = f => readFileSync(join(__dirname, "../js", f + ".js"), "utf8");
+const FILES = ["themes", "data", "words", "data.game", "classes.game", "ties", "generator"], bad = [], read = f => readFileSync(join(__dirname, "../js", f + ".js"), "utf8");
 // The clock stands still, or the time a name may take would tell the two apart
 function names(edit) {
   let seed = 20261224;

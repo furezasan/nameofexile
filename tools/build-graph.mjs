@@ -11,11 +11,12 @@ import { TIES as FISHING, QUEST_NAME } from "./fishing.mjs";
 import { writings } from "./writings.mjs";
 import { AREAS, FOLK, FULL as LONG } from "./league-names.mjs";
 import { buildGenerator } from "./build-generator.mjs";
+import { openDb, put } from "./db.mjs";
 
 buildGenerator();
 const root = new URL("../", import.meta.url), require = createRequire(import.meta.url);
 globalThis.window = {};
-for (const f of ["themes", "data", "data.game", "classes.game", "generator"]) require(fileURLToPath(new URL("js/" + f + ".js", root)));
+for (const f of ["themes", "data", "words", "data.game", "classes.game", "generator"]) require(fileURLToPath(new URL("js/" + f + ".js", root)));
 const T = window.NOE_THEMES, CATS = window.NOE_CATEGORIES;
 const { entries } = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, window.NOE_GAME_DATA);
 
@@ -531,9 +532,16 @@ const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const t
 const data = { places: places.filter(([i]) => i < first.length), cats: cats.map(c => [LABEL[c] || CATS[c] || c, c === "god" ? GOD : c === "monster" ? MONSTER : c === "faction" ? GROUP : colour(c === "act" ? "place" : c === "quest" ? "notable" : c === "stat" ? "mechanic" : c), isPerson({ cat: c }) || c === "faction" || c === "class" || c === "monster" ? 1 : 0, c]), nodes: first.map(n => [n.name, cats.indexOf(n.cat), G(n.game), ...pick(n)]), links: links.map(l => [at.get(l.a), at.get(l.b), l.type, l.ab, l.ba, G(l.game), l.proof === undefined ? -1 : l.proof]), lines, also: first.filter(n => n.also || n.short && !n.name.toLowerCase().includes(n.short.toLowerCase())).map(n => [at.get(n), n.also || n.short]) };
 // The same connections for the generator, so that what is added here once is in the names as well: [who, who, kind, how it reads from either side, game]
 {
-  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL]), use = links.filter(l => !AFTERWARDS.has(l.type)), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
-  const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|"), rows = use.map(l => [num(ids, call(l.a)), num(ids, call(l.b)), l.type, num(says, l.ab + "|" + l.ba), l.game === "b" ? 0 : l.game].join());
-  const concepts = general.map(([name, words, l, far, kind, of]) => [name, words, l.map(n => num(ids, call(n))).join(), far, kind, of]);
+  const AFTERWARDS = new Set([ACT, STEP, QUEST, AFTER, KNOWN, RECIPE, GENERAL]), db = openDb("graph"), id = new Map(shown.map((n, i) => [n, i])), ids = new Map(), says = new Map(), num = (m, k) => { if (!m.has(k)) m.set(k, m.size); return m.get(k); };
+  const call = n => [n.was || n.cat, n.name, ...(n.short ? [n.short] : [])].join("|");
+  put(db, "page", shown.map((n, i) => ({ id: i, kind: n.cat, name: n.name, game: n.game, also: n.also || null, listed: i < first.length ? 1 : 0, called: call(n) })));
+  put(db, "tie", links.map(l => ({ a: id.get(l.a), b: id.get(l.b), type: l.type, does: l.ab, done: l.ba, game: l.game, line: l.proof === undefined ? null : lines[l.proof][0], said_by: l.proof === undefined ? null : lines[l.proof][1] ?? null, in_names: AFTERWARDS.has(l.type) ? 0 : 1 })));
+  put(db, "concept", general.map(([name, words, , far, kind, up]) => ({ name, part_of: [].concat(up || []).join("|") || null, words: JSON.stringify(words), creature: kind || null, far })));
+  put(db, "in_concept", general.flatMap(([concept, , l]) => l.map(n => ({ concept, page: id.get(n) }))));
+  const rows = db.prepare("SELECT a.called AS a, b.called AS b, type, does, done, tie.game FROM tie JOIN page a ON a.id = tie.a JOIN page b ON b.id = tie.b WHERE in_names = 1 ORDER BY tie.id").all().map(r => [num(ids, r.a), num(ids, r.b), r.type, num(says, r.does + "|" + r.done), r.game === "b" ? 0 : r.game].join());
+  const within = db.prepare("SELECT called FROM in_concept JOIN page ON page.id = page WHERE concept = ? ORDER BY in_concept.rowid");
+  const concepts = db.prepare("SELECT * FROM concept ORDER BY rowid").all().map(c => [c.name, JSON.parse(c.words), within.all(c.name).map(r => num(ids, r.called)).join(), c.far, c.creature || "", c.part_of ? c.part_of.split("|") : []]);
+  db.close();
   writeFileSync(new URL("js/ties.js", root), "// Made by tools/build-graph.mjs. Names (c) Grinding Gear Games\nwindow.NOE_TIES = " + JSON.stringify({ names: [...ids.keys()], says: [...says.keys()], ties: rows.join(";"), general: concepts }).replace(/</g, "\\u003c").replace(/","/g, '",\n"') + ";\n");
   console.log({ tiesForNames: rows.length });
 }

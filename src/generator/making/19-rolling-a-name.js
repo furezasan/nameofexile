@@ -318,7 +318,7 @@
     function search(query, game, limit) {
       const q = query.trim().toLowerCase();
       if (!q) return [];
-      const meant = THEMES.SLANG.filter(x => x[1].toLowerCase() === q).map(x => x[0].toLowerCase());        // "pally": Paladin
+      const meant = window.NOE_SLANG.filter(x => x[1].toLowerCase() === q).map(x => x[0].toLowerCase());        // "pally": Paladin
       const bare = s => s.replace(/[^a-z]/g, ""), said = bare(q);        // "You're the crazy one!"
       const [, short, sort] = /^(.+) (support|map)$/.exec(q) || [], SORT = { support: "support", map: "place" };        // "Dunes Map", as the game writes it
       const scored = [];

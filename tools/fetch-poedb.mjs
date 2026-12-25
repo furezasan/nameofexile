@@ -67,7 +67,7 @@ for (const game of games) {
     await writeFile(join(OUT, `poedb${game}-areaids.json`), JSON.stringify((await areasOf(game)).filter(a => a.name && !/unused|DNT/i.test(a.name)).map(a => [a.id, a.name])));
     // Each unique's base: flasks, jewels and maps too
     const madeOn = new Map([...(await get(base + "Unique_item")).matchAll(/<span class="uniqueName">([^<]+)<\/span>\s*<span class="uniqueTypeLine">([^<]+)</g)].map(m => [plain(m[1]), plain(m[2])]));
-    globalThis.window = {}; for (const f of ["themes", "data", "data.game", "classes.game", "generator"]) createRequire(import.meta.url)("../js/" + f + ".js");
+    globalThis.window = {}; for (const f of ["themes", "data", "words", "data.game", "classes.game", "generator"]) createRequire(import.meta.url)("../js/" + f + ".js");
     const { entries } = window.NOE.createGenerator(window.NOE_DATA, window.NOE_GAME_CLASSES, window.NOE_GAME_DATA), file = join(OUT, `poedb${game}-since.json`), done = JSON.parse(await readFile(file, "utf8").catch(() => "{}"));
     const todo = entries.filter(e => (e.game === "b" || e.game === String(game)) && ["unique", "boss", "god"].includes(e.cat) && !(e.cat + "|" + e.name in done)); let n = 0;
     // The ones that are not in that list, such as old event prizes, say it on their own page

@@ -1,5 +1,5 @@
 // Short forms from games at large (Resto, Pally, Nade): now and then in Mixed and Silly, never in Epic, never in a word of your own, and the list still says the whole word
-const g = require("./load.js"), S = window.NOE_THEMES ? window.NOE_THEMES.SLANG : THEMES.SLANG, bad = new Set(), P = l => l[Math.floor(Math.random() * l.length)], T = Date.now(), seen = new Set(), n = { epic: 0, mixed: 0, silly: 0 }, used = { epic: 0, mixed: 0, silly: 0 };
+const g = require("./load.js"), S = window.NOE_SLANG, bad = new Set(), P = l => l[Math.floor(Math.random() * l.length)], T = Date.now(), seen = new Set(), n = { epic: 0, mixed: 0, silly: 0 }, used = { epic: 0, mixed: 0, silly: 0 };
 const picks = S.map(([w]) => [w, g.entries.filter(e => e.cat !== "quote" && !e.hidden && e.tokens.some(t => t.w === w))]);
 for (const [w, l] of picks) if (!l.length) bad.add("nothing in the game goes by " + w);
 for (const [w, s] of S) if (!/^[A-Z][a-z]+$/.test(w) || !/^[A-Z][a-z]+$/.test(s) || g.blocked(s)) bad.add("odd row " + w + " " + s);
