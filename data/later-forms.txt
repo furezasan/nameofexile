@@ -1,0 +1,23 @@
+# The same one further on: somebody you meet again changed, risen or as a nightmare, under a name that doesn't start alike. tools/build-graph.mjs reads this and stops at a name it can't find.
+# Those with the same name before the comma (Merveil, the Siren; Merveil, the Returned) are found without it.
+#   game | who they were | what they are later, with ; between them | how that reads | and from the other side | where it says so
+# Without words for how it reads, each "is another name of" the other.
+b | Captain Fairgraves | Fairgraves, Never Dying
+b | High Templar Avarius | Avarius, Reassembled
+b | General Marceus Lioneye | Marceus the Defaced
+b | Count Geonor | Geonor, the Putrid Wolf
+b | Piety, the Abomination | Piety the Empyrean
+b | Brutus, Lord Incarcerator | Reassembled Brutus
+b | Doedre Darktongue | Doedre the Vile; Doedre, Darksoul; Doedre the Defiler
+b | Shavronne of Umbra | Shavronne the Returned; Shavronne, Unbound; Shavronne the Sickening
+b | Maligaro, The Inquisitor | Maligaro the Mutilator
+# Added 25 Dec 2026. The Breachlords "became Xesht", the Dreamer says; two of them wait in the Hive Colony, and their names say who they were
+b | Esh, Forked Thought | It That Was Esh | was once | became | game
+b | Tul, Creeping Avalanche | It That Was Tul | was once | became | game
+# The Nightmares of the maps. The wiki calls the first three uber versions of these; the others are the same by name
+1 | Lycia, Herald of the Scourge | Nightmare of Lycia | is the nightmare of | rises again as | wiki
+1 | Catarina, Master of Undeath | Nightmare of Catarina | is the nightmare of | rises again as | wiki
+1 | Uhtred, Covetous Traitor | Nightmare of Uhtred | is the nightmare of | rises again as | wiki
+1 | Doedre Darktongue | Nightmare of Doedre | is the nightmare of | rises again as | game
+1 | Shavronne of Umbra | Nightmare of Shavronne | is the nightmare of | rises again as | game
+1 | Maligaro, The Inquisitor | Nightmare of Maligaro | is the nightmare of | rises again as | game

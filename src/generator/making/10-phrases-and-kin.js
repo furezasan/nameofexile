@@ -1,7 +1,7 @@
     // The word a relative goes by: Ngamahu for Ngamahu's Flame, Tornado for Tornado Shot
     /* Every word of a phrase gets its turn: Three Faces in the Dark is about faces as much as the dark. The ones used least come next */
     const phraseSeen = new Map(), wordUse = new Map(), turnSeen = new Map(), NO_PHRASE = new Set(["own", "quote", "meta", "build", "class", "mtx"]);
-    const PHRASE_SMALL = /^(?:the|of|a|an|and|or|to|in|for|with|from|on|at|by|is|his|her|my|your|its|ii?i?|iv|vi?|s)$/i;
+    const PHRASE_SMALL = /^(?:that|was|the|of|a|an|and|or|to|in|for|with|from|on|at|by|is|his|her|my|your|its|ii?i?|iv|vi?|s)$/i;
     const heldBack = (e, w) => /^Keyword\b/.test(e.desc || "") && !e.tokens.some(t => t.w.toLowerCase() === w.toLowerCase());      // words of a rule marked "never in names": Conjures
     function phraseOf(e) {      // its words in order; next: whether the following one belongs right behind it
       let l = phraseSeen.get(e.id);

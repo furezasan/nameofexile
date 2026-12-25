@@ -199,10 +199,12 @@ for (const g of ["1", "2"]) for (const c of window.NOE_GAME_CLASSES[g]) {
 const forms = new Map(); for (const n of nodes) if (isPerson(n) && n.name.includes(", ") && !/^(Ahuana|Nashta)/.test(n.name)) { const k = n.name.split(", ")[0]; forms.set(k, [...(forms.get(k) || []), n]); }
 for (const l of forms.values()) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if ([l[i], l[j]].some(n => links.some(x => x.a === n || x.b === n))) link(l[i], l[j], 8, "is another name of", "is another name of", "b");
 
-// The same person further on, where the names do not start alike
-for (const [first, ...later] of [["Captain Fairgraves", "Fairgraves, Never Dying"], ["High Templar Avarius", "Avarius, Reassembled"], ["General Marceus Lioneye", "Marceus the Defaced"], ["Count Geonor", "Geonor, the Putrid Wolf"], ["Piety, the Abomination", "Piety the Empyrean"], ["Brutus, Lord Incarcerator", "Reassembled Brutus"],
-  ["Doedre Darktongue", "Doedre the Vile", "Doedre, Darksoul", "Doedre the Defiler"], ["Shavronne of Umbra", "Shavronne the Returned", "Shavronne, Unbound", "Shavronne the Sickening"], ["Maligaro, The Inquisitor", "Maligaro the Mutilator"]])
-  for (const w of later) { const a = exact(first), b = exact(w); if (!a || !b) throw new Error("no " + first + " or " + w); link(b, a, 8, "is another name of", "is another name of", "b"); }
+// The same person further on, where the names do not start alike (data/later-forms.txt)
+for (const row of readFileSync(new URL("../data/later-forms.txt", import.meta.url), "utf8").split(/\r?\n/)) {
+  if (!row || row[0] === "#") continue;
+  const [g, first, later, ab, ba] = row.split("|").map(x => x.trim());
+  for (const w of later.split("; ")) { const a = exact(first), b = exact(w); if (!a || !b) throw new Error("data/later-forms.txt: no " + (a ? w : first)); link(b, a, 8, ab || "is another name of", ba || "is another name of", g); }
+}
 
 // Leagues: when each began, the uniques that came out with it, and the people and places the game files under it
 const CAME = 14, IN = 15, AFTER = 16;

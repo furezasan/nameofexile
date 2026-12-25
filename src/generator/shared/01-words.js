@@ -9,7 +9,7 @@
     "sentinel archmage warlord conqueror chemist engineer merchant trader gambler prospector surveyor shaper elder " +
     "creator destroyer champion warrior hermit pilgrim jester fool king queen lord lady widow prophet oracle " +
     "magistrate general captain admiral commander sailor smith tinkerer thief assassin hierophant inquisitor").split(" "));
-  const STOP = new Set(["of", "the", "a", "an", "to", "and", "for", "in", "on", "with", "from", "at", "by", "all", "over"]);
+  const STOP = new Set(["of", "the", "a", "an", "to", "and", "for", "in", "on", "with", "from", "at", "by", "all", "over", "that", "was"]);
 
   const ADJ_WORDS = new Set([
     "holy", "divine", "dark", "cold", "frozen", "chaos", "arctic", "glacial", "toxic", "molten", "infernal",
