@@ -10,7 +10,7 @@ const SCALE = 4900;      // anything from 4600 to 5100 gives the same regions
 globalThis.window ??= {}; await import("../graph/settle.js");
 const { step, radius } = window.NOE_SETTLE;
 
-export function layOut(nodes, links, isClass) {
+export function layOut(nodes, links, isClass, stories, leagueOf) {
   const adj = nodes.map(() => new Map()), tie = (a, b, w) => adj[a].set(b, (adj[a].get(b) || 0) + w);
   for (const [a, b, t] of links) if (PULL[t] && !isClass(a) && !isClass(b)) { tie(a, b, PULL[t]); tie(b, a, PULL[t]); }
   const all = nodes.map((_, i) => i).filter(i => adj[i].size), deg = adj.map(m => [...m.values()].reduce((s, x) => s + x, 0)), total = SCALE;
@@ -36,7 +36,10 @@ export function layOut(nodes, links, isClass) {
     A = B; size = s;
   }
   const groups = new Map(); for (const [i, c] of of) { if (!groups.has(c)) groups.set(c, { in: [] }); groups.get(c).in.push(i); }
-  const G = [...groups.values()].filter(g => g.in.length >= SMALLEST).sort((a, b) => b.in.length - a.in.length), home = new Map(); G.forEach(g => g.in.forEach(i => home.set(i, g)));
+  // A handful of names is no region, unless there is a story between them. Those of one league keep together
+  const told = new Set([...links.filter(l => l[2] === 0), ...stories].flatMap(l => [l[0], l[1]])), few = new Map();
+  for (const [c, g] of [...groups]) if (g.in.length < SMALLEST) { groups.delete(c); if (!g.in.some(i => told.has(i))) continue; const at = g.in.map(i => leagueOf.get(i)).find(x => x !== undefined) ?? "none " + c; if (few.has(at)) few.get(at).in.push(...g.in); else few.set(at, g); }
+  const G = [...groups.values()].sort((a, b) => b.in.length - a.in.length), main = G.length, home = new Map(); G.push(...few.values()); G.forEach(g => g.in.forEach(i => home.set(i, g)));
 
   /* the names in each region: they start in a spiral, the most tied in the middle, and settle by the page's own rules */
   for (const g of G) {
@@ -49,17 +52,20 @@ export function layOut(nodes, links, isClass) {
     g.mid = [-mx, -my]; g.names = dots; g.r = Math.max(...dots.map(n => Math.hypot(n.x, n.y))) + 9;
   }
   /* the regions find their places */
-  G.forEach((g, i) => { const a = i * 2.4, d = 95 * Math.sqrt(i); g.x = Math.cos(a) * d * 1.3; g.y = Math.sin(a) * d * 0.8; g.pull = new Map(); });
-  for (const g of G) for (const i of g.in) for (const [j, w] of adj[i]) { const h = home.get(j); if (h && h !== g) g.pull.set(h, (g.pull.get(h) || 0) + w); }
+  G.forEach((g, i) => { if (i >= main) return; const a = i * 2.4, d = 95 * Math.sqrt(i); g.x = Math.cos(a) * d * 1.3; g.y = Math.sin(a) * d * 0.8; g.pull = new Map(); });
+  for (const g of G.slice(0, main)) for (const i of g.in) for (const [j, w] of adj[i]) { const h = home.get(j); if (h && h !== g) g.pull.set(h, (g.pull.get(h) || 0) + w); }
+  const R = G.slice(0, main);
   for (let step = 0; step < 1600; step++) {
     const heat = 1 - step / 1600;
-    for (const g of G) { g.fx = -g.x * 0.010; g.fy = -g.y * 0.024; }      // wider than high, like the screen
-    for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
-      const a = G[i], b = G[j], dx = b.x - a.x || 0.1, dy = b.y - a.y || 0.1, d = Math.hypot(dx, dy), want = a.r + b.r + 16, p = a.pull.get(b) || 0, t = d < want ? (want - d) * 0.4 : -Math.min(p, 8) * (d - want) * 0.004;
+    for (const g of R) { g.fx = -g.x * 0.010; g.fy = -g.y * 0.024; }      // wider than high, like the screen
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+      const a = R[i], b = R[j], dx = b.x - a.x || 0.1, dy = b.y - a.y || 0.1, d = Math.hypot(dx, dy), want = a.r + b.r + 16, p = a.pull.get(b) || 0, t = d < want ? (want - d) * 0.4 : -Math.min(p, 8) * (d - want) * 0.004;
       a.fx -= dx / d * t; a.fy -= dy / d * t; b.fx += dx / d * t; b.fy += dy / d * t;
     }
-    for (const g of G) { const f = Math.hypot(g.fx, g.fy) || 1, m = Math.min(f, 30 * heat + 0.6) / f; g.x += g.fx * m; g.y += g.fy * m; }
+    for (const g of R) { const f = Math.hypot(g.fx, g.fy) || 1, m = Math.min(f, 30 * heat + 0.6) / f; g.x += g.fx * m; g.y += g.fy * m; }
   }
+  // The few with only a story of their own take a free spot, so they move nothing: beside the region the story leads to, or nearest the middle
+  G.slice(main).forEach((g, i) => { const by = stories.flatMap(([a, b]) => (g.in.includes(b) ? [home.get(a)] : g.in.includes(a) ? [home.get(b)] : [])).find(h => h && G.indexOf(h) < main) || { x: 0, y: 0 }; for (let d = 0; ; d += 6) for (let a = 0; a < 48; a++) { const x = by.x + Math.cos(a / 48 * 2 * Math.PI) * d * 1.3, y = by.y + Math.sin(a / 48 * 2 * Math.PI) * d * 0.8; if (G.slice(0, main + i).every(o => Math.hypot(o.x - x, o.y - y) >= o.r + g.r + 10)) { g.x = x; g.y = y; return; } } });
   const at = new Map(); for (const g of G) for (const n of g.names) at.set(n.i, [Math.round(g.x + n.x), Math.round(g.y + n.y), G.indexOf(g)]);
   const short = i => nodes[i][0].split(", ")[0];
   for (const [w, label] of Object.entries(REGIONS)) {

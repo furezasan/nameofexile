@@ -809,7 +809,12 @@ const onWay = new Set([...links.filter(l => l.type === ACT).map(l => at.get(l.a)
 // What the trickster says and whom he fools joins names from all over, so it doesn't shape the regions
 // Nor does where an item of PoE1 comes from, which the wiki knows for a thousand of them: it ties half the leagues together
 const sources = new Set(links.flatMap((l, i) => (l.source === "wiki" && String(l.game) === "1" ? [data.links[i]] : [])));
-data.map = layOut(data.nodes, data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== FACT && l[2] !== BESIDE && l[2] !== MEME && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|scorns|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0])))), i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league|event)$/.test(data.cats[data.nodes[i][1]][3]));
+const offMap = i => data.cats[data.nodes[i][1]][3] === "class" || /^(act|quest|league|event)$/.test(data.cats[data.nodes[i][1]][3]);
+const shapes = data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] !== RECIPE && l[2] !== GENERAL && l[2] !== ABOUT && l[2] !== STAT && l[2] !== FACT && l[2] !== BESIDE && l[2] !== MEME && l[2] !== CLOSE && l[2] !== AGAINST && l[2] !== WORKS && l[2] !== WROTE && l[2] !== TELLS && (l[2] !== MEET || onWay.has(l[1])) && !(/^(fooled|is a disguise of|warns you about|wants to hire|does not trust|scorns|is from|is on)$/.test(l[3]) || l[6] >= 0 && (lines[l[6]][1] === "Strange Voice" || /\bTekaru\b/.test(lines[l[6]][0]))));
+// The people ties left out above still tell that a name has a story: Tarkleigh scorns Hailrake
+const drawn = new Set(shapes), stories = data.links.filter(l => l[2] === 0 && l[6] >= 0 && !drawn.has(l) && !offMap(l[0]) && !offMap(l[1]));
+const leagueOf = new Map(data.links.filter(l => data.cats[data.nodes[l[1]][1]][3] === "league").map(l => [l[0], l[1]]));
+data.map = layOut(data.nodes, shapes, offMap, stories, leagueOf);
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;
