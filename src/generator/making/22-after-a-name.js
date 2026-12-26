@@ -164,32 +164,6 @@
     const added = [];      // what went in front or behind lately
     const DOES = wordsThatAre("verbs that do");
     const SMALL_WORD = wordsThatAre("small", "small and more");
-    /* A blend by other blends of the same two: Scamanra, Scarabmanra, Jamanscar. Front pieces get another front. With picks only their own words */
-    function blendsAgain(r, opts) {
-      const ps = (r.parts || []).filter(p => p.word), flatWord = p => p.word.toLowerCase(), the = /^The[A-Z]/.test(r.name) ? "The" : "";
-      if (ps.length !== 2 || ps.some(p => p.source && /^(?:own|quote)$/.test(p.source.cat)) || r.name.slice(the.length).toLowerCase() !== flatWord(ps[0]) + flatWord(ps[1]) || splitCamel(r.name.slice(the.length)).length > 1) return [];
-      const picks = new Set(opts.chips || []), silly = opts.tone !== "epic", taken = r.name.slice(the.length).toLowerCase();
-      const words = p => {
-        const full = cap(p.whole || p.word), e = p.source && byId.get(p.source.id), l = new Set([full]);
-        if (e && e.cat !== "class") { for (const x of phraseOf(e)) l.add(x.w); for (const t of e.tokens) if (!t.loose && !t.meta && e.full.includes(t.w)) l.add(t.w); }
-        if (!(p.source && picks.has(p.source.id))) for (const x of SYN.get(full) || []) l.add(x);
-        return [...l].filter(w => /^[A-Z][a-z]{3,11}$/.test(w) && !mixBad(w) || w === full);
-      };
-      const out = [], put = (w, score) => { if (w && w.toLowerCase() !== taken && w.length >= MIN_LEN && the.length + w.length <= MAX_LEN && !RUDE.test(w) && !blocked(w) && !out.some(x => x[0] === the + w)) out.push([the + w, score + dice() * 0.8]); };
-      const [a, b] = ps, B = words(b);
-      if (!a.source) {
-        for (const f of (silly ? FORES.concat(FORES_TODAY) : FORES).filter(f => f !== a.word).sort(() => dice() - 0.5).slice(0, 40)) for (const w of B) { const m = blendWords(f, w, true); if (m) put(m.w, m.score + 0.6); else { const j = foreJoin(f, w); if (j && !BAD_JOIN.test((f.slice(-3) + w.slice(0, 3)).toLowerCase())) put(j, 2); } }
-      } else {
-        const A = words(a), swap = [[A, B], [B, A]];
-        for (const [x, y] of swap) for (const u of x) for (const v of y) if (!sameSaid(u, v) && !sameSaid(v, u)) { const m = blendWords(u, v); if (m) put(m.w, m.score); }
-        const full = p => cap(p.whole || p.word), u = full(a), v = full(b);
-        if (wholeOk(u) && wholeOk(v) && u !== v && dice() < 0.6) put(u + v, 2.4);      // the two as they are: ScarabJamanra
-      }
-      out.sort((x, y) => y[1] - x[1]);
-      const got = [], ends = new Map();      // not four that begin or end the same
-      for (const [w] of out) { const k = [w.slice(the.length, the.length + 4), w.slice(-4).toLowerCase()]; if (k.some(x => (ends.get(x) || 0) > 1)) continue; k.forEach(x => ends.set(x, (ends.get(x) || 0) + 1)); got.push(w); }
-      return got.slice(0, 5);
-    }
     // Two words side by side with nothing to swap: GambitDomain, GambitsDomain, DomainOfGambit, or run into one
     function pairAgain(r, opts, mine) {
       const ws = splitCamel(r.name), out = [];
@@ -417,51 +391,6 @@
       return more.length || pattern !== r.pattern ? { ...r, parts, pattern } : r;
     }
     gemPartner = partnerHere;
-    /* Two words of a finished name run into one: SkeletalInferno -> Skelferno, StormArmageddon -> Stormageddon. The start of the first, the end of the second */
-    const BLEND_LEAST = 2.3, FRONT_LEAST = 2.65;
-    const VOWEL = /[aeiouy]/, ONSET = /^(?:[bcdfghjklmnprstvwz]|[bcdfgkpt]r|[bcfgps]l|s[cklmnptw]|th|sh|ch|wh|wr|kn|qu|thr|shr|str|spr|scr)(?=[aeiouy])/, CODA = /(?:st|rk|lt|nt|rn|nd|rd|ck|ng|sk|ss|ll|rs|ft)$/;
-    const BAD_JOIN = /[^aeiouy]{4}|[aeiou]{3}|(.)\1\1|[^aeiouylnrs][^aeiouylrh](?=[^aeiouy])|[bcdfgkpt][bcdfgkmpt]|[jqv][^aeiouy]|uu|ii|aa|hh|wh$|n[lrm]|m[lrngkhtdfcs]|z[^aeiouyz]|w[bcdfgjkmpqtvwxz]|h[bcdfgjkmpqstvxz]|y[aeiouy]|[aeiou]y[^aeiouy]{2}/;
-    const beats = w => (w.replace(/e$/, "").match(/[aeiouy]+/g) || []).length;
-    // Mageblood comes apart as Mage and Blood or not at all: Curseblood, not Curgeblood
-    const seams = new Map(), seamOf = w => {
-      if (!seams.has(w)) { let at = 0; for (let i = 4; i <= w.length - 4 && !at; i++) if (realWords.has(w.slice(0, i)) && realWords.has(w.slice(i))) at = i; seams.set(w, at); }
-      return seams.get(w);
-    };
-    // How the front of a word is cut: by the list (data/cuts.txt), so Guardian is Guard and Deadeye Dead. Only a word that has none there is cut by rule
-    const CUTS = new Map((window.NOE_CUTS || []).map(([w, today, ...forms]) => [w.toLowerCase(), { l: forms.map(f => f.toLowerCase()), today }])), stems = new Map(), cutStem = x => {      // Haunted is Haunt, not Haun; Dreamer is Dream
-      if (!stems.has(x)) { const m = /^([a-z]{4,}?)(?:ed|er|or|ing|ion|al|ful|less|ness|ment|ship)$/.exec(x), s = m && (realWords.has(m[1]) || ["ed", "er", "or", "ing", "ion"].filter(end => realWords.has(m[1] + end)).length > 1 ? m[1] : m[1].at(-1) === m[1].at(-2) && realWords.has(m[1].slice(0, -1)) ? m[1].slice(0, -1) : null); stems.set(x, s && s.length > 3 ? [s] : null); }
-      return stems.get(x);
-    }, cutOf = x => { const c = CUTS.get(x); return c && !(c.today && curTone === "epic") ? c.l : cutStem(x); };
-    const stumble = (p, s) => /[bcdfgkpt]$/.test(p) && /^[dgkt]/.test(s);      // Guardglade: Guar does it better
-    // front: the first word stays whole and most of the second is kept, Proto and Delirium -> Protolirium, not Cybervest
-    function blendWords(a, b, front) {
-      const x = a.toLowerCase(), y = b.toLowerCase();
-      if (!/^[a-z]{4,12}$/.test(x) || !/^[a-z]{4,12}$/.test(y) || x.slice(0, 4) === y.slice(0, 4)) return null;
-      const sx = seamOf(x), sy = seamOf(y), cut = front ? null : cutOf(x), modern = curTone === "epic" && (CUTS.get(x) || {}).today ? CUTS.get(x).l : [], whole = p => realWords.has(p) || !CUTS.has(x);
-      let best = null, beside = null;
-      for (let i = 3; i <= x.length; i++) for (let j = 0; j <= y.length - 4; j++) {
-        const p = x.slice(0, i), s = y.slice(j), listed = !!cut && cut.includes(p) && (p === cut[0] ? cut.length < 2 || !stumble(p, s) : stumble(cut[0], s)), wa = i === x.length, wb = j === 0, sides = listed && wb && (realWords.has(p) || !(CUTS.get(x) || {}).today), pv = VOWEL.test(p[i - 1]), sv = VOWEL.test(s[0]), o = p + s;
-        if (front && (!wa || wb || s.length < 6 || s.length / y.length < 0.7)) continue;
-        if (cut && !wa && !listed || !wa && modern.includes(p)) continue;      // Deli is not for Epic, by the list or by the rule
-        // Guardspark: two words side by side, each as it is
-        if (sides && y.length <= 7 && p.slice(-1) !== s[0] && p.length + s.length <= 12 && !realWords.has(o) && !RUDE.test(o) && beats(o) <= 4) { const score = (whole(p) ? 2.6 : 2.4) + (/[lnrs]$/.test(p) || pv !== sv ? 0.3 : 0) - Math.max(0, o.length - 9) * 0.12; if (!beside || score > beside.score) beside = { w: cap(o), a: cap(p), b: s, score, listed }; continue; }
-        if ((wa && wb) || (wa && i > 6) || (wb && y.length > 7) || (pv && sv) || (!sv && !ONSET.test(s)) || (!pv && !sv && !/[lnrs]$/.test(p)) || !VOWEL.test(p)) continue;
-        const meet = j && y[j - 1] === p[i - 1];      // a letter they share: Voi(d) and Amb(i)tion
-        if (!wa && !listed && (x.length < 6 || (sx && i !== sx) || (i < 4 && !meet) || /s$/.test(x) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(x.slice(i - 1, i + 1)))) continue;
-        if (!wb && (y.length < 6 || (sy && j !== sy) || s.length / y.length < 0.55 || (!sv && !VOWEL.test(y.slice(0, j))) || /^(?:th|sh|ch|ph|ck|qu|wh)$/.test(y.slice(j - 1, j + 1)))) continue;
-        if (!wa && !listed && !pv && ((/[^aeiouy]{2}$/.test(p) && !CODA.test(p)) || x[i] === p[i - 1])) continue;
-        if (!listed && i / x.length < 0.45 || s.length / y.length < 0.5 || o.length < 6 || o.length > 12 || !listed && o.length > Math.max(x.length, y.length) + (front ? 3 : 2) || o.length >= x.length + y.length - 1) continue;
-        if (BAD_JOIN.test(o.slice(Math.max(0, i - 3), i + 3)) || beats(o) > 4 || realWords.has(o) || RUDE.test(o)) continue;
-        const score = (listed ? Math.max(0.7, i / x.length) : i / x.length) + s.length / y.length + (meet ? 0.9 : 0) + (j > 1 && y.slice(j - 2, j) === p.slice(-2) ? 0.7 : 0) + (!wa && x[i] === s[0] ? 0.3 : 0) + (wa || wb ? 0.35 : 0) +
-          (beats(o) <= Math.max(beats(x), beats(y)) ? 0.3 : 0) + (!sv ? 0.5 : 0) + (beats(s) > 1 || wb ? 0.35 : 0) - Math.max(0, o.length - 9) * 0.12 - (!wa && pv && /[lrn]/.test(x[i]) && !VOWEL.test(x[i + 1] || "") ? 0.5 : 0);      // Whisperveil, not Whispeveil
-        if (!best || score > best.score) best = { w: cap(o), a: cap(p), b: s, score, listed };
-      }
-      // Skelferno and Skelinferno both read well: either, when it can be both
-      if (beside && beside.score >= BLEND_LEAST) { if (!best || best.score < BLEND_LEAST) return beside; const score = Math.max(best.score, beside.score); return { ...(dice() < 0.5 ? best : beside), score }; }
-      if (!best || best.score < (front ? FRONT_LEAST : BLEND_LEAST)) return null;
-      if (front && best.a.slice(-1).toLowerCase() === best.b[0]) { best.b = best.b.slice(1); best.w = best.a + best.b; }      // Angelirium, not Angellirium
-      return best;
-    }
     /* All that a name brings into names, for its page on the graph (tools/build-graph.mjs) and for the tests: what the generator itself works from, so the page can't say otherwise.
        own: the words of the name. groups: what else it brings up, as [which row of USED_AS, the words]. short: how players say it. cut: what the list cuts it to. rule: what blendWords cuts it to by itself. joke: only for Silly */
     const TRY_WITH = "Spark Blade Storm Light Flame Bone Grave Hunt Wind Ember Raven Oath Arrow Echo Thorn Mist Inferno Tempest Shadow Serpent".split(" "), rulesFor = new Map();

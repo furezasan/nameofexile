@@ -54,11 +54,7 @@
         branch:     [ 0.5,   0.5,   0.5,      0,       0,       0,     0,     0],     // Strength, Dexterity, Intelligence
         gear:       [ 0.7,   0.7,     0,      0,       0,       0,     0,     0],     // the pick with the class's gear
       },
-      run: {
-        fore:       [  44,    44,    62,      0,      20,      20,    24,     0],     // Dreadfrost: a front piece and a word of the pick
-        melt:       [  36,    36,    46,     24,      15,      15,    18,    24],     // Skelferno: two words run into one
-        clip:       [  12,    12,    16,      0,       0,       0,     0,     0],     // RiteResto, Restorite: a pick by the short form players use
-      },
+      run: Object.fromEntries(Object.entries(RUN).map(([id, style]) => [id, style.shares])),      // 15-run-together.js
       ear: {
         letter:     [   6,     6,     7,      7,       5,       5,     5,     7],     // KaomsKeenKnife: every word with the same first letter
         sound:      [   8,     8,     9,      8,       6,       6,     7,     8],     // KingOfKings, BoneThrone, BurnBreakBleed: made for the ear
@@ -79,9 +75,8 @@
     };
     /* Length. Mixed takes the shares as they are, which makes about half the names one or two words. Short is mostly blends, front pieces and the short forms
        players use, Long has none of those. What still comes out at the wrong length is rolled again */
-    const SIZE_SHARES = { short: { fore: 2, melt: 3.5, clip: 3, patterns: 0.4 }, long: { fore: 0, melt: 0, clip: 0 } };
-    const SHORT_CLIP = 12;      // RiteResto with nothing picked, from any name that has a short form. Less with a class that has few of them
-    const RUN_TOGETHER = /^(?:blend|fore|clip|fused|combo-fused)$/;
+    const SIZE_SHARES = { short: { patterns: 0.4 }, long: {} };
+    for (const [id, style] of Object.entries(RUN)) { SIZE_SHARES.short[id] = style.short; SIZE_SHARES.long[id] = 0; }
     function sizeFits(r, opts) {
       const size = opts && opts.size, n = splitCamel(r.name).length, long = r.name.length;
       if (size === "long") return n > 2 && long > 13 && !RUN_TOGETHER.test(r.template);
@@ -118,9 +113,7 @@
       gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
       letter: { tries: 2, tune: c => (c.picks && c.picks.length > 2 ? 2 : 1), make: letterTale },
       sound: { tries: 5, make: soundTale },
-      fore: { tries: 10, make: foreTale },
-      melt: { tries: 8, make: meltTale },
-      clip: { tries: 3, make: clipTale },
+      ...RUN,
       ...TALK,
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
       flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 5.5 : 11) : tauntsFor(c.e, c.game).length < 9 ? 6 : 2.5) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },

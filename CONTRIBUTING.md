@@ -45,7 +45,7 @@ Slang and short forms, such as Resto for Restoration, go under `[slang]` in [`da
 There are two kinds:
 
 - **Simple patterns** are entries in `TEMPLATES` in [`03-patterns.js`](src/generator/shared/03-patterns.js): slots to fill, and how to join them.
-- **Patterns that know the game**, such as `ActSixRush` or `DelvingForFossils`, are functions in [`src/generator/making/`](src/generator/making/). `rushTale` in [`15-blends-and-ties.js`](src/generator/making/15-blends-and-ties.js) is a good one to copy. Each also needs an entry in `STYLES` and a row in `SHARES`, both in [`18-choosing-a-style.js`](src/generator/making/18-choosing-a-style.js). The row sets how often it comes up.
+- **Patterns that know the game**, such as `ActSixRush` or `DelvingForFossils`, are functions in [`src/generator/making/`](src/generator/making/). `rushTale` in [`15-how-players-talk.js`](src/generator/making/15-how-players-talk.js) is a good one to copy: its row in `TALK` sets how often it comes up. Most others have an entry in `STYLES` and a row in `SHARES`, both in [`18-choosing-a-style.js`](src/generator/making/18-choosing-a-style.js).
 
 Keep new patterns modest. A few that come up too often will crowd out everything else.
 

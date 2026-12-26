@@ -49,6 +49,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/stand-ins.txt`, `data/cuts.txt`, `data/short-forms.txt`, `data/other-names.txt` | Words that can stand in for a word of a name, how one word is cut short (Guardian: Guard), the initials players use, and other names to search by. `tools/build-words.mjs` makes `js/words.js` from them |
 | `data/word-kinds.txt` | What a word is, for the names: describing, can't be counted, a woman's name, small (of, the), of one game only. One list per kind; the build refuses a word that is two things at odds |
 | `data/player-talk.txt` | What players rush, farm and grind for, and what each mechanic drops: LabRush, DelveFarmer, DelvingForFossils |
+| `data/front-words.txt` | Words that go in front of nearly anything and run into it: Dreadfrost, Necroflame, Megaboss |
 | `data/broad-ideas.txt` | What a broad idea brings up: other words for fire, who deals in it, what stands against it. Also in `js/words.js`; its sayings are in `data/sayings.txt` |
 | `data/people.txt`, `data/class-lore.txt`, `data/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
 | `data/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |

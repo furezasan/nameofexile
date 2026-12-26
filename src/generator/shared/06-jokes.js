@@ -34,14 +34,6 @@
     "King", "Warlord", "High", "Elder", "Dame"];
   const MISTERS = ["Mr", "Mr", "Mrs", "Ms", "Dr", "Dr", "Prof", "Sir", "Lord", "Lady"], NOBLES = ["Sir", "Lord", "Lady", "Dame"];
   // Front pieces that go with nearly any thing in the game: Dreadfrost, Deadripper, Necroflame, Magebone. Every letter has some
-  const FORES = ("Acid Amber Angel Apex Arc Arch Arctic Ash Astral Battle Beast Bitter Black Blaze Bleak Blight Blood Bone Bramble Bright Bronze Chaos Cinder Coffin Cold Copper Corpse Crow Cruel Crypt Crystal Cult Curse " +
-    "Dark Dawn Dead Death Demon Dire Doom Dragon Dread Dusk Dust Eagle Earth Ebon Echo Elder Ember Ether Ever Evil Fang Far Fate Fell Feral Fire Flame Foul Frost Fury Gale Ghost Ghoul Glass Gloom Gold God Gore Grave Grey Grim " +
-    "Hate Haunt Havoc Hell Hex Holy Hollow Howl Ice Ink Iron Ivory Jackal Jade Jester Jet Jinx Karma Keen Kill King Kraken Lava Light Lone Lore Lost Low Lunar Lust Mad Mage Magma Mana Mind Mire Mist Moon Murk Myth " +
-    "Necro Nether Never Night Nova Null Oak Oath Old Omen Omni Onyx Outer Pain Pale Phantom Pit Plague Primal Pyre Pyro Quake Queen Quick Quiet Quill Rage Raven Razor Red Rot Royal Ruin Rune Rust " +
-    "Savage Serpent Silver Sin Skull Soul Spirit Star Steel Stone Storm Sun Swift Terror Thorn Thunder Tomb Toxic True Twin Umbral Under Vampire Vein Velvet Venom Vile Viper Void War Wild Wind Winter Woe Wolf Wraith Wrath Wyrm " +
-    "Xeno Xero Yester Yew Yore Young Zeal Zealot Zenith Zephyr Zero Zombie").split(" ");
-  const FORES_TODAY = "Cyber Giga Hyper Mega Meta Over Proto Psycho Quantum Super Techno Turbo Uber Uber Ultra".split(" ");      // not in Epic
-  const foreJoin = (a, b) => (/^[A-Z][a-z]{3,8}$/.test(b) && a.length + b.length <= 14 && a.slice(-1) !== b[0].toLowerCase() && !(/[aeiouy]$/.test(a) && /^[aeiou]/i.test(b)) && !/(?:ed|ing)$/.test(b) && a.slice(0, 4).toLowerCase() !== b.slice(0, 4).toLowerCase() && !b.toLowerCase().startsWith(a.toLowerCase()) ? a + (b.length > 7 ? b : b.toLowerCase()) : "");      // DustMageblood keeps its capital
   const SILLY_HONORIFICS = ["Uncle", "Auntie", "Lil", "Big", "Baby", "Grandpa", "Granny", "Cousin", "Dr", "Mister"];
   const REBIRTH = ["Reborn", "Ascended", "Unbound", "Unchained", "Awakened", "Reforged", "Remembered", "Returned",
     "Undone", "Eternal", "Ascendant"];

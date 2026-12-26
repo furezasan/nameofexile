@@ -1,0 +1,16 @@
+// Words that go in front of nearly any thing in the game and run into it: Dreadfrost, Deadripper, Necroflame, Magebone. js/data.js gets them from here (tools/build-hand.mjs).
+// How two words are run into one is in src/generator/making/15-run-together.js, and how a word is cut in data/cuts.txt
+
+[any tone]
+Acid Amber Angel Apex Arc Arch Arctic Ash Astral Battle Beast Bitter Black Blaze Bleak Blight Blood Bone Bramble Bright Bronze Chaos Cinder Coffin Cold
+Copper Corpse Crow Cruel Crypt Crystal Cult Curse Dark Dawn Dead Death Demon Dire Doom Dragon Dread Dusk Dust Eagle Earth Ebon Echo Elder Ember
+Ether Ever Evil Fang Far Fate Fell Feral Fire Flame Foul Frost Fury Gale Ghost Ghoul Glass Gloom Gold God Gore Grave Grey Grim Hate
+Haunt Havoc Hell Hex Holy Hollow Howl Ice Ink Iron Ivory Jackal Jade Jester Jet Jinx Karma Keen Kill King Kraken Lava Light Lone Lore
+Lost Low Lunar Lust Mad Mage Magma Mana Mind Mire Mist Moon Murk Myth Necro Nether Never Night Nova Null Oak Oath Old Omen Omni
+Onyx Outer Pain Pale Phantom Pit Plague Primal Pyre Pyro Quake Queen Quick Quiet Quill Rage Raven Razor Red Rot Royal Ruin Rune Rust Savage
+Serpent Silver Sin Skull Soul Spirit Star Steel Stone Storm Sun Swift Terror Thorn Thunder Tomb Toxic True Twin Umbral Under Vampire Vein Velvet Venom
+Vile Viper Void War Wild Wind Winter Woe Wolf Wraith Wrath Wyrm Xeno Xero Yester Yew Yore Young Zeal Zealot Zenith Zephyr Zero Zombie
+
+[not in epic]
+// A word that is here twice comes up twice as often
+Cyber Giga Hyper Mega Meta Over Proto Psycho Quantum Super Techno Turbo Uber Uber Ultra

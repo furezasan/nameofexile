@@ -2,8 +2,8 @@
 #   word = short form / another
 # Used where two words run into one (Guardspark), in the search box, under "Taken? Try" and, now and then, by itself in a Mixed or Silly name.
 # A ~ in front of one: only for running two words into one, as Dead alone says nothing of a Deadeye.
-# Running into one takes the first form here the word itself begins with, of three letters or more in [names] and [joining], four elsewhere. Another such form is for where the first would stumble: Guardspark, but Guarglade.
-# A word that has none is cut by rule, back to the word it is made of if there is one (Haunted: Haunt): blendWords in src/generator/making/22-after-a-name.js
+# Running into one takes the first form here the word itself begins with, of three letters or more in [names] and [joining], four elsewhere. Another such form is for where the first would stumble: Guardspark, but Guarglade; Barraegis, but Barblood.
+# A word that has none is cut by rule, back to the word it is made of if there is one (Haunted: Haunt): blendWords in src/generator/making/15-run-together.js
 # Initials, and what a name of several words goes by (CI, Tabula), are in data/short-forms.txt
 
 [names]
@@ -72,7 +72,7 @@ Warlord = War
 Warlock = War
 Warmaster = War
 Monster = Monst
-Barrier = Barr
+Barrier = Barr / Bar
 Phantom = Phan
 Skeletal = Skel
 Skeleton = Skel
@@ -98,7 +98,7 @@ Innocence = Inno
 Reliquary = Reli
 Reliquarian = Reli
 Destruction = Destruct
-Carrion = Carr
+Carrion = Carr / Car
 Verisium = Veris
 Demigod = Demi
 Carnage = Carn
@@ -154,7 +154,7 @@ Obelisk = Obel
 Saviour = Savi
 Supreme = Supr
 Ambition = Ambi
-Torrent = Torr
+Torrent = Torr / Tor
 Ancestor = Ances
 Ancestral = Ances
 Faridun = Fari
@@ -183,7 +183,7 @@ Ezomyte = Ezo
 Treachery = Treach
 Martyrdom = Martyr
 Destiny = Destin
-Currency = Curr
+Currency = Curr / Cur
 Trarthan = Trar
 Daylight = Day
 Daybreak = Day
@@ -205,7 +205,7 @@ Prototype = Proto
 Bannerman = Banner
 Citadel = Cita
 Hellion = Hell
-Buccaneer = Bucc
+Buccaneer = Bucc / Buc
 Diamond = Diam
 Headsman = Head
 Icebreaker = Ice

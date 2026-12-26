@@ -325,3 +325,11 @@ under beyond between enough again said says say there here been being another ap
 
 [roman numbers]
 ii iii iv v vi s
+
+[short in front]
+// Three letters that a longer word can begin with and come apart after: Ash|walker, Orb|weaver, Gem|cutter. Only where the rest is a word too
+ash axe big day eye gem gun hex ice ink key low mad man oak orb out red rot sky sun urn war web
+
+[short at the end]
+// The same at the other end: Corpse|rot, Banner|man, Strong|box
+rot man men box bow out way kin jaw
