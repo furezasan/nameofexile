@@ -795,6 +795,8 @@
     }
   });
   // Esc does what Whole Map does, wherever that is. With a list open under a search box, it only closes the list
+  // The empty space around a trace leads back too, as it does around a name. A click that ends a selection doesn't
+  $("scene").addEventListener("click", e => { if (e.target.matches(".thread, .step") && !narrow.matches && getSelection().isCollapsed) go(""); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !e.isComposing && (me || lead)) go(""); });
   // Somebody at random, or how two of them are connected: a path with a stop or more on the way, but not a long one, told by the game all along
   const anyone = few => { const l = N.filter(n => n.alive && n.kind !== "Monster" && n !== me && ties(n).length > few); return l[Math.floor(Math.random() * l.length)]; };
