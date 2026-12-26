@@ -746,7 +746,7 @@
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
     $("told").innerHTML = `<h1 class="big">Who's Who In <em>Wraeclast.</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => regions[i]).filter(peopled).map(r => pill(r.slug, r.text)).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
-    $("told").scrollTop = 0; document.title = "Interactive Knowledge Graph of Wraeclast: Name of Exile";
+    $("told").scrollTop = 0; document.title = "Interactive Knowledge Graph of Wraeclast - Name of Exile";
   }
 
   /* ---------- where we are: the address says it, so Back works and links can be shared ---------- */
