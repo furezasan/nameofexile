@@ -2,6 +2,13 @@
 // The page runs it live; tools/graph-map.mjs runs the same rules to lay the map out, so both agree on where everything ends up
 window.NOE_SETTLE = {
   radius: weight => 1.6 + Math.sqrt(weight) * 0.55,
+  // Branches that run out: [[dot, the dot it hangs on]], the inner ones first. ties = [[dot, dot]]
+  ends(ties) {
+    const near = new Map(), out = []; for (const [a, b] of ties) if (a !== b) for (const [p, q] of [[a, b], [b, a]]) { if (!near.has(p)) near.set(p, new Set()); near.get(p).add(q); }
+    const last = [...near.keys()].filter(p => near.get(p).size === 1);
+    while (last.length) { const p = last.pop(), [q] = near.get(p); if (q === undefined) continue; near.get(p).clear(); near.get(q).delete(p); out.push([p, q]); if (near.get(q).size === 1) last.push(q); }
+    return out.reverse();
+  },
   // region = { x, y, dots: [{ x, y, vx, vy, r, ties }], ties: [[dot, dot, weight]] }, heat from 1 (lively) to 0 (still). A held dot has hold: [x, y]
   step({ x: cx, y: cy, dots, ties }, heat) {
     for (const d of dots) { const g = (d.ties > 2 ? 0.09 : 0.045) * heat; d.vx -= (d.x - cx) * g; d.vy -= (d.y - cy) * g; }

@@ -262,16 +262,76 @@
   const TRY = [["kitava", "headhunter"], ["zana", "faustus"], ["lilly-roth", "daresso"], ["kaom", "izaro"], ["shakari", "innocence"], ["sirus", "piety"], ["merveil", "atziri"]];
 
   /* ---------- the map: always there, behind everything ---------- */
-  const { step, radius } = window.NOE_SETTLE, narrow = matchMedia("(max-width: 1000px)");
+  const { step, radius, ends } = window.NOE_SETTLE, narrow = matchMedia("(max-width: 1000px)");
   const regions = D.map.regions.map(([x, y, text]) => ({ x, y, text, dots: [], ties: [] }));
-  const spots = D.map.at.map(([i, x, y, weight, g], rank) => { const n = N[i], s = { n, x, y, home: [x, y], vx: 0, vy: 0, rank, r: radius(weight), ties: 0, in: regions[g] }; n.spot = s; s.in.dots.push(s); return s; });
+  const spots = D.map.at.map(([i, x, y, weight, g], rank) => { const n = N[i], s = { n, x, y, home: [x, y], lanes: new Map(), vx: 0, vy: 0, rank, r: radius(weight), ties: 0, in: regions[g] }; n.spot = s; s.in.dots.push(s); return s; });
   const loud = spots.slice().sort((a, b) => (b.n.alive - a.n.alive) || a.rank - b.rank);      // who stands out: people first
   // What is drawn, and what pulls: the ties that made the regions
   const threads = D.links.map(([a, b, t, , , game]) => ({ a: N[a].spot, b: N[b].spot, t, game })).filter(l => l.a && l.b);
+  // The roads between two regions, worked out by tools/graph-lanes.mjs: whom it joins, where it starts, and how far to each next point
+  // The dots move, so the ends of a road go along with theirs: all the way at the dot, not at all once it's well on its lane (pull)
+  const lanes = D.map.lanes.map(([i, j, ...way]) => {
+    const a = N[i].spot, b = N[j].spot, n = way.length, run = [], pull = new Float32Array(n); let [x, y] = a.home, far = 0;
+    for (let k = 0; k < n; k += 2) { way[k] = way[k] / 4 + (k ? way[k - 2] : 0); way[k + 1] = way[k + 1] / 4 + (k ? way[k - 1] : 0); far += Math.hypot(way[k] - x, way[k + 1] - y); x = way[k]; y = way[k + 1]; run.push(far); }
+    far += Math.hypot(b.home[0] - x, b.home[1] - y); const reach = Math.min(far / 2, 340), fades = d => { const e = Math.max(0, 1 - d / reach); return e * e * (3 - 2 * e); };
+    run.forEach((d, k) => { pull[k * 2] = fades(d); pull[k * 2 + 1] = fades(far - d); });
+    const lane = { a, b, way, pull, now: Float32Array.from(way) }; a.lanes.set(b, lane); b.lanes.set(a, lane); return lane;
+  });
+  const leaves = (s, { a, now }) => (s === a ? [now[0], now[1]] : [now[now.length - 2], now[now.length - 1]]);      // where a road first goes from this end
   for (const l of threads) {
     if (l.a.rank > l.b.rank) [l.a, l.b] = [l.b, l.a];      // from the one with more ties, so all that hangs on it bends the same way
     const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM, MEET].includes(t)) continue;
     const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : t === MEET ? 0.3 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
+  }
+  // A branch that runs out flows through its dots: each curve goes on the way the last one came in, and so swings to the other side
+  const branches = ends(threads.map(l => [l.a, l.b])); for (const [s, on] of branches) s.on = on;
+  // The others leave both their dots along the one direction there, so that lines pass through a dot and swing from side to side
+  const joins = []; for (const { a, b } of threads) if (a.on !== b && b.on !== a) { (a.meets ||= new Set()).add(b); (b.meets ||= new Set()).add(a); if (!a.lanes.has(b) && !(a.joins ||= new Map()).has(b)) { const j = { a, b, bend: [0, 0, 0, 0] }; joins.push(j); a.joins.set(b, j); (b.joins ||= new Map()).set(a, j); } }
+  const TURN = Math.PI * 2, wrap = e => e - TURN * Math.round(e / TURN), bearing = (s, o) => Math.atan2(o.y - s.y, o.x - s.x), nearer = (axis, e) => (Math.abs(wrap(axis - e)) <= Math.PI / 2 ? 0 : Math.PI);
+  const crossed = spots.filter(s => s.meets).map(s => ({ s, roads: [...s.meets].filter(o => s.lanes.has(o)).map(o => s.lanes.get(o)), ties: [...s.joins?.keys() || []] }));
+  const roadsAt = ({ s, roads }) => { let c = 0, z = 0; for (const l of roads) { const [x, y] = leaves(s, l), e = 2 * Math.atan2(y - s.y, x - s.x); c += Math.cos(e); z += Math.sin(e); } return Math.atan2(z, c) / 2; };
+  // Which direction: a road that comes in sets it, and the ties carry it on. Else the one that lets each tie bend, neither along it nor square to it, with ties on both sides, and best of all an S, bending at both ends the same way round.
+  // Chosen once, where the dots are at home; from then on it turns with them
+  for (const c of crossed) { c.s.at = c; c.home = c.ties.map(o => bearing(c.s, o)); c.agree = Math.max(0.25, Math.min(1, 1.3 - c.ties.length * 0.09)); c.axis = c.roads.length ? roadsAt(c) : null; c.bends = new Map(); }
+  const bendsOf = (c, axis) => c.home.map(e => wrap(axis + nearer(axis, e) - e));
+  for (let round = 0; round < 3; round++) for (const c of crossed) {
+    if (!c.roads.length) {
+      let best = -1; for (let k = 0; k < 36; k++) {
+        const axis = k * Math.PI / 36, bends = bendsOf(c, axis); let good = 0, one = 0;
+        bends.forEach((e, i) => { const far = Math.abs(e) - 0.66, back = c.ties[i].at.bends.get(c.s); good += 1 - (far / (far < 0 ? 0.66 : 0.91)) ** 2 + (back && back * e > 0 ? 0.35 : 0); if (nearer(axis, c.home[i])) one++; });
+        good += Math.min(one, bends.length - one) * 0.6; if (good > best) { best = good; c.axis = axis; }
+      }
+    }
+    bendsOf(c, c.axis).forEach((e, i) => c.bends.set(c.ties[i], e));
+  }
+  for (const c of crossed) c.side = c.home.map(e => nearer(c.axis, e));
+  for (const j of joins) { const e = j.a.at.bends.get(j.b) + j.b.at.bends.get(j.a); j.way = e < 0 ? -1 : 1; }
+  const ease = e => { const far = Math.abs(e); return far < 1 ? e : Math.sign(e) * (1 + (far - 1) * 0.4); };
+  function swing(x, y, { now, agree }) {      // how far one that runs out turns from the straight way (x, y) to leave along the direction at its dot, on the nearer side. One that is square to it can't
+    let off = wrap(now - Math.atan2(y, x)); if (off > Math.PI / 2) off -= Math.PI; else if (off < -Math.PI / 2) off += Math.PI;
+    return mix(0.35, off * (1 - Math.pow(Math.abs(off) / (Math.PI / 2), 6)), agree);
+  }
+  const round = e => 0.36 / Math.cos(e / 2) ** 2;      // the more it turns the wider it swings, as an arc of a circle would
+  const turned = (x, y, e, f) => { const c = Math.cos(e) * f, z = Math.sin(e) * f; return [x * c - y * z, x * z + y * c]; };
+  function flow() {
+    for (const { a, b, way, pull, now } of lanes) { const ax = a.x - a.home[0], ay = a.y - a.home[1], bx = b.x - b.home[0], by = b.y - b.home[1]; for (let k = 0; k < way.length; k += 2) { now[k] = way[k] + ax * pull[k] + bx * pull[k + 1]; now[k + 1] = way[k + 1] + ay * pull[k] + by * pull[k + 1]; } }
+    for (const c of crossed) {
+      let by = 0; const live = c.ties.map((o, i) => { const e = bearing(c.s, o); by += wrap(e - c.home[i]); return e; });
+      c.now = c.roads.length ? c.axis + wrap(2 * (roadsAt(c) - c.axis)) / 2 : c.axis + by / (live.length || 1);
+      live.forEach((e, i) => c.bends.set(c.ties[i], mix(0.35, ease(wrap(c.now + c.side[i] - e)), c.agree)));
+    }
+    for (const { a, b, bend, way } of joins) {
+      let e = a.at.bends.get(b), f = b.at.bends.get(a); const flat = Math.max(0, 0.7 - Math.abs(e) - Math.abs(f)) / 2 * way; e += flat; f += flat;      // never quite straight
+      const x = b.x - a.x, y = b.y - a.y, [p, q] = turned(x, y, e, round(e)), [u, v] = turned(-x, -y, f, round(f));
+      bend[0] = a.x + p; bend[1] = a.y + q; bend[2] = b.x + u; bend[3] = b.y + v;
+    }
+    for (const [s, on] of branches) {
+      const dx = s.x - on.x, dy = s.y - on.y, lane = s.lanes.get(on); if (lane) { [s.cx, s.cy] = leaves(s, lane); continue; }
+      let e; if (on.at) e = swing(dx, dy, on.at); else if (!on.on) e = 0.35; else { const u = on.x - on.cx, v = on.y - on.cy, off = Math.atan2(dx * v - dy * u, dx * u + dy * v), far = Math.abs(off); e = Math.sign(off) * (far < 1.1 ? far : 1.1 - (far - 1.1) * 0.35); }      // one that lies behind can't be reached by going on: it bends less
+      s.bent ||= e < 0 ? -1 : 1; e += s.bent * 0.3 * Math.exp(-((e / 0.3) ** 2));
+      const [x, y] = turned(dx, dy, e, 0.5);
+      s.cx = on.x + x; s.cy = on.y + y;
+    }
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
@@ -342,24 +402,28 @@
 
   /* ---------- drawing ---------- */
   const dotSize = () => Math.min(2.4, Math.sqrt(view.k));
-  // Ties bend: inside a region like petals, between two regions along one shared road
-  function bend(l) {
-    const { a, b } = l, ax = px(a), ay = py(a), bx = px(b), by = py(b);
-    if (a.in === b.in) return [ax, ay, (ax + bx) / 2 - (by - ay) * 0.2, (ay + by) / 2 + (bx - ax) * 0.2, bx, by];
-    const turn = regions.indexOf(a.in) < regions.indexOf(b.in) ? 1 : -1, x = px(a.in), y = py(a.in), u = px(b.in), v = py(b.in);
-    return [ax, ay, (x + u) / 2 - (v - y) * 0.22 * turn, (y + v) / 2 + (u - x) * 0.22 * turn, bx, by];
+  // Ties bend: inside a region from dot to dot, between two regions along the lanes in the gaps
+  function trace({ a, b }) {
+    const lane = a.lanes.get(b), k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k; if (lane) ({ a, b } = lane);
+    g.moveTo(px(a), py(a));
+    const join = !lane && a.joins && a.joins.get(b);
+    if (join) { const [x, y, u, v] = join.bend, there = join.a === a; g.bezierCurveTo((there ? x : u) * k + ox, (there ? y : v) * k + oy, (there ? u : x) * k + ox, (there ? v : y) * k + oy, px(b), py(b)); return; }
+    if (!lane) { const c = b.on === a ? b : a; g.quadraticCurveTo(c.cx * k + ox, c.cy * k + oy, px(b), py(b)); return; }
+    const way = lane.now; let x = way[0] * k + ox, y = way[1] * k + oy;
+    for (let i = 2; i < way.length; i += 2) { const u = way[i] * k + ox, v = way[i + 1] * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
+    g.quadraticCurveTo(x, y, px(b), py(b));
   }
   function strokes(list, alpha, width, colour) {
     if (!list.length) return;
     g.globalAlpha = alpha; g.lineWidth = width; g.strokeStyle = colour; g.beginPath();
-    for (const l of list) { const [a, b, c, d, e, f] = bend(l); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); }
+    for (const l of list) trace(l);
     g.stroke();
   }
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     map.style.filter = shade > 0.01 ? `blur(${(shade * 5).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
     const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
-    g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
+    flow(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
       let reach = 0, x = 0; for (const d of r.dots) { x += d.x; reach = Math.max(reach, Math.hypot(d.x - r.x, d.y - r.y)); }
@@ -373,10 +437,14 @@
     for (const [c, l] of by) strokes(l, (c === ink.gold ? 0.42 : 0.26) * light * hush, 1, c);
     // roads: bright where they leave, faint on the way
     for (const l of lit) if (l.a.in !== l.b.in) {
-      const [a, b, c, d, e, f] = bend(l), fade = g.createLinearGradient(a, b, e, f), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.25, t + "50"); fade.addColorStop(0.75, t + "50"); fade.addColorStop(1, t);
-      g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, d, e, f); g.stroke();
+      const fade = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.18, t + "2c"); fade.addColorStop(0.82, t + "2c"); fade.addColorStop(1, t);
+      g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); trace(l); g.stroke();
     }
-    if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) strokes([l], 0.95, 1.6, (l.a === chosen ? l.b : l.a).n.colour);
+    // from one dot's colour to the other's, meeting in the middle
+    if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) {
+      const ramp = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)); ramp.addColorStop(0.15, l.a.n.colour); ramp.addColorStop(0.85, l.b.n.colour);
+      strokes([l], 0.95, 1.6, ramp);
+    }
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
     for (const s of spots) {

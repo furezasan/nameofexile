@@ -7,6 +7,7 @@ import { giveIds, plainId, readIds, writeIds } from "./ids.mjs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import { lanes } from "./graph-lanes.mjs";
 import { layOut } from "./graph-map.mjs";
 import { EVENTS } from "./event-trees.mjs";
 import { factPages, factTies, loneTies } from "./fact-ties.mjs";
@@ -885,6 +886,8 @@ const exceptIds = {};
 function idsFrom(a, b) { return Object.fromEntries(Object.entries(exceptIds).filter(([i]) => i >= a && i < b)); }
 data.links = data.links.filter(l => l[2] !== RECIPE && !SHORT.includes(l[2]));
 data.recipes = ["1", "2"].map(g => { const l = recipes.filter(r => r[2] === g), parts = [...new Set(l.flatMap(r => r[1]))]; return [+g, parts.map(o => at.get(o)), l.map(([p, o]) => at.get(p) + ":" + o.map(x => String.fromCharCode(97 + parts.indexOf(x))).join("")).join(";")]; });
+// the ties of data.about too, which the page unpacks
+data.map.lanes = lanes(data.map, data.links.concat(data.about.flatMap(([to, , , l]) => { let at = 0; return l.split(" ").map(d => [at += parseInt(d, 36), to]); })));
 writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs. Names, lines and flavour text (c) Grinding Gear Games\nwindow.NOE_GRAPH = " + JSON.stringify(data).replace(/</g, "\\u003c").replace(/\],\[/g, "],\n[") + ";\n");
 // The rest: a list of names for each kind and game, in the same order as here
 {

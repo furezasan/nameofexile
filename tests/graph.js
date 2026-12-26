@@ -91,4 +91,21 @@ if (has("Tujen", "appears in", "Delirium") || !D.also.some(a => /Tekaru/.test(a[
   if (all < 15000 || none > 60) bad.push(none + " of " + all + " names without a page");
   for (const k of ["god:kitava", "boss:kitava:1"]) if (to[k] !== "god:kitava-the-insatiable") bad.push(k + " leads to " + to[k]);
 }
+// Every tie between two regions has a road (tools/graph-lanes.mjs), and the roads keep out of the middle of regions they only pass
+{
+  const at = new Map(D.map.at.map(([i, x, y, , g]) => [i, { x, y, g }])), roads = new Map(D.map.lanes.map(([a, b, ...w]) => [a + " " + b, w])), wanted = new Map(D.links.filter(([a, b]) => at.has(a) && at.has(b) && at.get(a).g !== at.get(b).g).map(([a, b]) => [Math.min(a, b) + " " + Math.max(a, b), [a, b]])), R = D.map.regions.map(([x, y], g) => { const far = [...at.values()].filter(p => p.g === g).map(p => Math.hypot(p.x - x, p.y - y)).sort((a, b) => a - b); return { x, y, r: far[Math.floor(far.length * 0.9)] }; });
+  const { tightest } = require(join(root, "tools/graph-lanes.mjs"));
+  let straight = 0, long = 0, through = 0, points = 0, sharp = Infinity;
+  if (roads.size !== wanted.size) bad.push(roads.size + " roads for " + wanted.size + " that are needed");
+  wanted.forEach(([a, b]) => {
+    if (!roads.has(a + " " + b)) [a, b] = [b, a];
+    const p = at.get(a), q = at.get(b), w = roads.get(a + " " + b); if (!w) { bad.push("no road: " + name(a) + " to " + name(b)); return; }
+    const line = [[p.x, p.y]]; let [x, y] = [p.x, p.y], u = 0, v = 0; straight += Math.hypot(p.x - q.x, p.y - q.y);
+    for (let k = 0; k < w.length; k += 2) { u += w[k] / 4; v += w[k + 1] / 4; long += Math.hypot(u - x, v - y); x = u; y = v; line.push([u, v]); points++; if (R.some((r, g) => g !== p.g && g !== q.g && r.r > 60 && Math.hypot(r.x - x, r.y - y) < r.r * 0.5)) through++; }
+    long += Math.hypot(q.x - x, q.y - y); line.push([q.x, q.y]); const r = tightest(line); sharp = Math.min(sharp, r); if (r < 12) bad.push("a sharp turn: " + name(a) + " to " + name(b));
+  });
+  if (long > straight * 1.45) bad.push("roads are " + Math.round(long / straight * 100 - 100) + "% longer than straight lines");
+  if (through > points * 0.03) bad.push(through + " of " + points + " points of roads in the middle of another region");
+  setImmediate(() => console.log("       roads", roads.size, "longer by", Math.round(long / straight * 100 - 100) + "%", "through a region", through, "of", points, "tightest turn", Math.round(sharp)));
+}
 console.log((bad.length ? "bad " + bad.length + " " + bad.slice(0, 8).join("; ") : "ok") + " " + D.nodes.length + " names, " + D.links.length + " ties, " + D.lines.length + " lines");
