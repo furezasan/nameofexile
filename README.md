@@ -26,6 +26,8 @@ node tests/run.mjs quick          # a few minutes: broken names, search, pages. 
 node tests/run.mjs                # everything, how often each kind of name comes up too. After a change to the generator, and before publishing one
 node tests/run.mjs rush blocked   # only these
 SEED=123 node tests/run.mjs rush  # the same names as when it failed: it says which seed that was
+node tests/compare.mjs            # about a minute and a half: the same requests to the live version and to this one, and what differs. After every commit to the generator
+node tests/compare.mjs long       # four times the names, to see small shifts. When something is finished
 node tools/why.mjs --seed 7 --with Kitava      # 40 names, numbered, the same every time
 node tools/why.mjs 5 --seed 7 --with Kitava    # how number 5 was made, and what was turned down on the way
 ```
