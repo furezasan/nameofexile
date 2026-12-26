@@ -465,8 +465,8 @@
   }
   const spotOn = ([ax, ay, cx, cy, dx, dy, bx, by], t) => { const s = 1 - t, p = s * s * s, q = 3 * s * s * t, r = 3 * s * t * t, u = t * t * t; return [p * ax + q * cx + r * dx + u * bx, p * ay + q * cy + r * dy + u * by]; };
   /* Inside a region a long tie goes along shorter ones, where that's no great detour (edge-path bundling), so there are a few roads and not a web of arcs.
-     It doesn't lie on them: LOOSE is how far it leans to the way it would go by itself, up to STRAY, which sets the strands of a road apart */
-  const DETOUR = 1.7, LOOSE = 0.24, STRAY = 16, shared = new Map();
+     It doesn't lie on them: LOOSE is how far it leans to the way it would go by itself, up to STRAY, which sets the strands of a road apart. Less than on the lanes between regions, whose tracks lie up to 3.4 from the middle */
+  const DETOUR = 1.7, LOOSE = 0.12, STRAY = 2.4, shared = new Map();
   for (const r of regions) {
     const all = arcs.filter(arc => arc.a.in === r).map(arc => ({ arc, long: Math.hypot(arc.a.x - arc.b.x, arc.a.y - arc.b.y), road: false, gone: false })).sort((p, q) => q.long - p.long), from = new Map(r.dots.map(d => [d, []]));
     for (const e of all) { from.get(e.arc.a).push([e.arc.b, e]); from.get(e.arc.b).push([e.arc.a, e]); }
