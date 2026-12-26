@@ -3,7 +3,7 @@ const g = require("./load.js"), bad = [], KIND = /^mix-(said|known|road|between|
 const of = (n, c) => g.entries.find(e => (e.name === n || e.name.startsWith(n + ",")) && (!c || e.cat === c) && !e.hidden), roll = (chips, game, i, more) => g.generate({ game, cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips, avoid: [], ...more });
 const cats = ["god", "boss", "monster", "unique", "skill", "place", "quest", "concept"].map(c => g.entries.filter(e => e.cat === c && !e.hidden && !e.extra));
 let n = 0, all = 0;
-for (let i = 0; Date.now() - T0 < 22000 || Object.values(tally).includes(0) && Date.now() - T0 < 60000; i++) {
+for (let i = 0; Date.now() - T0 < 22000 || [tally.road, tally.between].includes(0) && Date.now() - T0 < 60000; i++) {
   const l = cats[i % cats.length], e = l[Math.floor(Math.random() * l.length)], v = e.game === "b" ? String(1 + i % 2) : e.game, r = roll([e.id], v, i); if (!r) continue; all++;
   const k = KIND.exec(r.template); if (!k) continue; n++; tally[k[1]]++; if (ex.length < 14 && Math.random() < 0.1) ex.push(r.name);
   if (r.name.length > 23) bad.push("too long " + r.name);
@@ -14,6 +14,8 @@ for (let i = 0; Date.now() - T0 < 22000 || Object.values(tally).includes(0) && D
   if (k[1] !== "known" && k[1] !== "said" && !r.parts.some(p => p.source && p.source.id === e.id)) bad.push("no pick in " + r.name);
 }
 if (n / all < 0.04 || n / all > 0.3) bad.push(n + " of " + all + " say it");
+// Two that share an idea is the rarest: animals have the most of those
+{ const l = ["Owl", "Crab", "Panther", "Vulture"].map(n => of(n, "beast")).filter(Boolean); if (!l.length) bad.push("no animals to ask"); for (let i = 0; i < 6000 && !tally.idea; i++) { const e = l[i % l.length], r = roll([e.id], e.game === "b" ? "1" : e.game, i); if (r && r.template === "mix-idea") tally.idea++; } }
 for (const k in tally) if (!tally[k]) bad.push("never " + k);
 // The right way round
 const hear = (chips, game, count) => { const l = []; for (let i = 0; i < count; i++) { const r = roll(chips, game, i); if (r && KIND.test(r.template)) l.push(r.name); } return l; };

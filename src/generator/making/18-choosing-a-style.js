@@ -3,7 +3,7 @@
     const GROUPS = {
       //            with one pick:             two or    no picks:                       two or more,
       //            ascendancy  class  neither  more     ascendancy  class  neither   and a class
-      tied:     [  34,  34,  34,  28,   0,   0,   4,    28],     // TangmazuRush, KitavaAfterUtula: told by what the graph ties it to (byItsKin). More or less by what it is: TIED_LEAN
+      tied:     [  34,  34,  34,  28,   0,   0,   4,    28],     // TangmazuRush, KitavaAfterUtula: told by what the graph ties it to: 17-saying-the-tie.js
       ties:     [   8,   6,  11,   9,   4,   4,   0,     6],     // SirusGuardsTheCrown, TheKingsBurntBride: whom and what the game ties it to
       lines:    [   9,  12,  23,  18,  29,  26,  27,    14],     // HeSeemsSoGentle, FallBeforeKaom: what somebody said, as it was or with your word in it
       pick:     [  24,  23,   5,  12,  13,  13,   3,    10],     // TheMistsFearedFlame, CrimsonTusk: what the pick is, does and is made of

@@ -71,6 +71,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/fact-ties.mjs` | Join names by what their facts say (a base asks for Dexterity, a class starts with Strength), and those that would stand alone by whom or what their own words name |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists. `03-patterns.js` holds the general patterns, each with its odds and its own rules, and `patternOdds` below them says how often one comes up |
+| `src/generator/making/17-saying-the-tie.js` | Names told by what the graph ties a pick to: when it is their turn, which relative comes in, and the words for each kind of tie. How far each tie counts is in `09-relatives.js` |
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
