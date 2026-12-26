@@ -7,10 +7,12 @@ const SMALLEST = 4;
 // How big the graph is taken to be when regions form. Measured by its real size, every tie added anywhere would loosen all the regions, until two that have nothing to do with it become one
 const SCALE = 4900;      // anything from 4600 to 5100 gives the same regions
 
+import { untangleAll, tangle } from "./graph-untangle.mjs";
 globalThis.window ??= {}; await import("../graph/settle.js");
 const { step, radius } = window.NOE_SETTLE;
 
-export function layOut(nodes, links, isClass, stories, leagueOf) {
+// links: the ties that make the regions. lines: all that are drawn
+export async function layOut(nodes, links, isClass, stories, leagueOf, lines) {
   const adj = nodes.map(() => new Map()), tie = (a, b, w) => adj[a].set(b, (adj[a].get(b) || 0) + w);
   for (const [a, b, t] of links) if (PULL[t] && !isClass(a) && !isClass(b)) { tie(a, b, PULL[t]); tie(b, a, PULL[t]); }
   const all = nodes.map((_, i) => i).filter(i => adj[i].size), deg = adj.map(m => [...m.values()].reduce((s, x) => s + x, 0)), total = SCALE;
@@ -51,6 +53,15 @@ export function layOut(nodes, links, isClass, stories, leagueOf) {
     for (const n of dots) { n.x -= mx; n.y -= my; }
     g.mid = [-mx, -my]; g.names = dots; g.r = Math.max(...dots.map(n => Math.hypot(n.x, n.y))) + 9;
   }
+  // then the lines come apart. The ties that pull are those the page has (graph.js), so a dot let go of there comes back to where it was
+  const LIVE = { 0: 3, 1: 1, 3: 1, 5: 1, 8: 6, 9: 0.3 }, inner = G.map(g => {
+    const nth = new Map(g.names.map((d, k) => [d.i, k])), ties = new Map(), drawn = new Map();
+    for (const [a, b, t] of lines) { const p = nth.get(a), q = nth.get(b); if (p === undefined || q === undefined || p === q) continue; const k = Math.min(p, q) + " " + Math.max(p, q); if (!drawn.has(k)) drawn.set(k, [p, q]); if (LIVE[t]) { if (!ties.has(k)) ties.set(k, [p, q, 0]); ties.get(k)[2] += LIVE[t]; } }
+    const many = g.names.map(() => 0); for (const [p, q] of ties.values()) { many[p]++; many[q]++; }
+    return { dots: g.names.map((d, k) => [d.x, d.y, d.r, many[k]]), ties: [...ties.values()], lines: [...drawn.values()] };
+  }), count = () => G.reduce((s, g, i) => s + tangle(g.names, inner[i].lines.map(([p, q]) => [g.names[p], g.names[q]])).cross, 0), before = count();
+  (await untangleAll(inner)).forEach((l, i) => { const g = G[i]; g.names.forEach((d, k) => { [d.x, d.y] = l[k]; }); g.mid = [0, 0]; g.r = Math.max(...g.names.map(n => Math.hypot(n.x, n.y))) + 9; });
+  console.log({ linesThatCross: before, untangled: count() });
   /* the regions find their places */
   G.forEach((g, i) => { if (i >= main) return; const a = i * 2.4, d = 95 * Math.sqrt(i); g.x = Math.cos(a) * d * 1.3; g.y = Math.sin(a) * d * 0.8; g.pull = new Map(); });
   for (const g of G.slice(0, main)) for (const i of g.in) for (const [j, w] of adj[i]) { const h = home.get(j); if (h && h !== g) g.pull.set(h, (g.pull.get(h) || 0) + w); }

@@ -814,7 +814,7 @@ const shapes = data.links.filter(l => !sources.has(l) && l[2] !== KNOWN && l[2] 
 // The people ties left out above still tell that a name has a story: Tarkleigh scorns Hailrake
 const drawn = new Set(shapes), stories = data.links.filter(l => l[2] === 0 && l[6] >= 0 && !drawn.has(l) && !offMap(l[0]) && !offMap(l[1]));
 const leagueOf = new Map(data.links.filter(l => data.cats[data.nodes[l[1]][1]][3] === "league").map(l => [l[0], l[1]]));
-data.map = layOut(data.nodes, shapes, offMap, stories, leagueOf);
+data.map = await layOut(data.nodes, shapes, offMap, stories, leagueOf, data.links);
 // What the people in the towns say of a quest, a person or a place: a file of its own, which the page asks for when a name is opened
 {
   const key = s => s.toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""), talk = {}; let n = 0;

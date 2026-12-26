@@ -457,16 +457,46 @@
   /* ---------- drawing ---------- */
   const dotSize = () => Math.min(2.4, Math.sqrt(view.k));
   // Ties bend: inside a region as one arc, between two regions along the lanes in the gaps
+  function curve(a, b) {
+    const ax = px(a), ay = py(a), bx = px(b), by = py(b);
+    const arc = a.arcs && a.arcs.get(b), e = !arc ? 0.38 : arc.a === a ? arc.bend[0] : -arc.bend[1], f = !arc ? 0.38 : arc.a === a ? arc.bend[1] : -arc.bend[0], x = bx - ax, y = by - ay, most = Math.max(0.45, 40 * view.k / (Math.hypot(x, y) || 1));      // most: one that comes round stays close to its dot
+    const p = Math.min(most, 1 / (3 * Math.cos(e / 2) ** 2)), q = Math.min(most, 1 / (3 * Math.cos(f / 2) ** 2)), c = Math.cos(e) * p, z = Math.sin(e) * p, u = Math.cos(f) * q, v = Math.sin(f) * q;      // with e and f alike, as near to part of a circle as one curve gets
+    return [ax, ay, ax + x * c - y * z, ay + x * z + y * c, bx - x * u - y * v, by + x * v - y * u, bx, by];
+  }
+  const spotOn = ([ax, ay, cx, cy, dx, dy, bx, by], t) => { const s = 1 - t, p = s * s * s, q = 3 * s * s * t, r = 3 * s * t * t, u = t * t * t; return [p * ax + q * cx + r * dx + u * bx, p * ay + q * cy + r * dy + u * by]; };
+  /* Inside a region a long tie goes along shorter ones, where that's no great detour (edge-path bundling), so there are a few roads and not a web of arcs.
+     It doesn't lie on them: LOOSE is how far it leans to the way it would go by itself, up to STRAY, which sets the strands of a road apart */
+  const DETOUR = 1.7, LOOSE = 0.24, STRAY = 16, shared = new Map();
+  for (const r of regions) {
+    const all = arcs.filter(arc => arc.a.in === r).map(arc => ({ arc, long: Math.hypot(arc.a.x - arc.b.x, arc.a.y - arc.b.y), road: false, gone: false })).sort((p, q) => q.long - p.long), from = new Map(r.dots.map(d => [d, []]));
+    for (const e of all) { from.get(e.arc.a).push([e.arc.b, e]); from.get(e.arc.b).push([e.arc.a, e]); }
+    for (const e of all) if (!e.road) {
+      const { a, b } = e.arc, far = new Map([[a, 0]]), by = new Map(), done = new Set();
+      for (;;) {
+        let at = null, least = Infinity; for (const [d, w] of far) if (w < least && !done.has(d)) { least = w; at = d; } if (!at || at === b) break; done.add(at);
+        for (const [d, f] of from.get(at)) if (f !== e && !f.gone) { const w = least + f.long * f.long; if (w < (far.get(d) ?? Infinity)) { far.set(d, w); by.set(d, [at, f]); } }
+      }
+      if (!by.has(b)) continue;
+      const way = []; for (let d = b; d !== a; d = by.get(d)[0]) way.unshift([by.get(d)[0], d, by.get(d)[1]]);
+      if (way.reduce((s, w) => s + w[2].long, 0) > e.long * DETOUR) continue;
+      for (const w of way) w[2].road = true; e.gone = true; shared.set(e.arc, way);
+    }
+  }
+  function strand(arc, way) {      // the points a shared line is drawn along, from arc.a to arc.b
+    const own = curve(arc.a, arc.b), out = [], stray = STRAY * view.k; let long = 0, gone = 0; for (const w of way) long += w[2].long;
+    for (const [a, b, { long: l }] of way) { const c = curve(a, b); for (const t of [0.2, 0.4, 0.6, 0.8]) { const p = spotOn(c, t), q = spotOn(own, (gone + t * l) / long), x = (q[0] - p[0]) * LOOSE, y = (q[1] - p[1]) * LOOSE, f = Math.min(1, stray / (Math.hypot(x, y) || 1)); out.push([p[0] + x * f, p[1] + y * f]); } gone += l; }
+    return out;
+  }
   function trace({ a, b }) {
-    const ax = px(a), ay = py(a), bx = px(b), by = py(b), lane = a.lanes.get(b); g.moveTo(ax, ay);
+    const lane = a.lanes.get(b); g.moveTo(px(a), py(a));
     if (!lane) {
-      const arc = a.arcs && a.arcs.get(b), e = !arc ? 0.38 : arc.a === a ? arc.bend[0] : -arc.bend[1], f = !arc ? 0.38 : arc.a === a ? arc.bend[1] : -arc.bend[0], x = bx - ax, y = by - ay, most = Math.max(0.45, 40 * view.k / (Math.hypot(x, y) || 1));      // most: one that comes round stays close to its dot
-      const p = Math.min(most, 1 / (3 * Math.cos(e / 2) ** 2)), q = Math.min(most, 1 / (3 * Math.cos(f / 2) ** 2)), c = Math.cos(e) * p, z = Math.sin(e) * p, u = Math.cos(f) * q, v = Math.sin(f) * q;      // with e and f alike, as near to part of a circle as one curve gets
-      g.bezierCurveTo(ax + x * c - y * z, ay + x * z + y * c, bx - x * u - y * v, by + x * v - y * u, bx, by); return;
+      const arc = a.arcs && a.arcs.get(b), way = arc && shared.get(arc); if (!way) { const c = curve(a, b); g.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); return; }
+      const l = strand(arc, way); if (arc.a !== a) l.reverse(); l.push([px(b), py(b)]);
+      for (let i = 0; i < l.length - 1; i++) { const [x, y] = l[i], [u, v] = l[i + 1], end = i === l.length - 2; g.quadraticCurveTo(x, y, end ? u : (x + u) / 2, end ? v : (y + v) / 2); } return;
     }
     const way = lane.now, n = way.length, k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k, at = i => (lane.a === a ? i : n - 2 - i); let x = way[at(0)] * k + ox, y = way[at(0) + 1] * k + oy;
     for (let i = 2; i < n; i += 2) { const u = way[at(i)] * k + ox, v = way[at(i) + 1] * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
-    g.quadraticCurveTo(x, y, bx, by);
+    g.quadraticCurveTo(x, y, px(b), py(b));
   }
   function strokes(list, alpha, width, colour) {
     if (!list.length) return;
@@ -529,12 +559,12 @@
     };
     g.textBaseline = "middle";
     const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
-    const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near && r !== whose ? 0.35 : r === zone ? 1 : 1 - focus * 0.65, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
+    const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, (near && r !== whose ? 0.35 : 1) * (r === whose ? 1 : 1 - focus), px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
     if (wire && !chosen) for (const s of [wire.a, wire.b]) name(s, 17, 1);
     if (near) { if (chosen) name(chosen, 20, 1); else if (whose && whose.text) title(whose); else if (step) step[step.length - 1].slice().sort((a, b) => px(a) - px(b)).forEach((s, i) => { g.font = "500 20px Spectral, Georgia, serif"; const wd = g.measureText(s.n.short).width; if (i || px(s) - s.r * big - 14 - wd < 0) name(s, 20, 1); else put(s.n.short, px(s) - s.r * big - 8 - wd, py(s), g.font, ink.text, 1, 20); });      // one to the left and one to the right, so neither hides the other
       [...near].filter(s => on(s) && !(step && step[step.length - 1].includes(s))).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
-    if (wide < 3.2) for (const r of regions) if (r.text && r !== whose) title(r);
+    if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose) title(r);
     if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s) || focus > 0.95 && away(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, (s.rank < 40 ? 1 : 0.85) * (away(s) ? 1 - focus : 1), again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
   }
@@ -676,7 +706,7 @@
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big"><em>Wraeclast</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In <em>Wraeclast.</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 

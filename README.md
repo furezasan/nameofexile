@@ -71,7 +71,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/names.db` | The database everything is gathered in on the way to the site's files, each name with where it came from. Not in the repository: the build scripts fill it. `tools/db.mjs` says what is in it, `node tools/check-db.mjs` shows clashes and names with nothing attached |
 | `tools/read-wiki.mjs`, `tools/wiki-speech.mjs`, `tools/wiki-ties.mjs` | Read saved pages of the community wikis into the database, add the in-game dialogue that only they have a copy of, and join names by the facts in them |
 | `tools/event-trees.mjs` | Read an event's ascendancies and their passives from its tree, for the names and the graph |
-| `tools/graph-map.mjs`, `tools/graph-lanes.mjs` | Lay out the graph's map: where each name stands, and the lanes between the regions that the lines keep to |
+| `tools/graph-map.mjs`, `tools/graph-untangle.mjs`, `tools/graph-lanes.mjs` | Lay out the graph's map: where each name stands, so that few lines cross, and the lanes between the regions that the lines keep to |
 | `tools/fact-ties.mjs` | Join names by what their facts say (a base asks for Dexterity, a class starts with Strength), and those that would stand alone by whom or what their own words name |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists. `03-patterns.js` holds the general patterns, each with its odds and its own rules, and `patternOdds` below them says how often one comes up |
