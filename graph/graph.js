@@ -379,7 +379,7 @@
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), far = $("far"), sharp = map.getContext("2d"), behind = far.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
   let over = null, area = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
-  let g = sharp, zone = null, soften = 0;      // where the pen is; the region that is open, and how far the rest has gone out of focus
+  let g = sharp, zone = null, soften = 0, dim = 0;      // where the pen is; the region that is open, and how far the rest has gone out of focus; and how far all has, for a region out of view
   const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
   const inSight = s => on(s) && px(s) > 0 && py(s) > 0 && px(s) < map.w && py(s) < map.h;
   const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
@@ -402,6 +402,12 @@
 
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  function pointTo(r) {
+    const b = $("beyond"); b.textContent = r.text; const W = map.w, H = map.h, w = b.offsetWidth, h = b.offsetHeight, dx = px(r) - W / 2, dy = py(r) - H / 2, far = Math.min(W / 2 / (Math.abs(dx) || 1), H / 2 / (Math.abs(dy) || 1));
+    const x = Math.max(24, Math.min(W - w - 24, W / 2 + dx * far - w / 2)); let y = Math.max(20, Math.min(H - h - 20, H / 2 + dy * far - h / 2));
+    for (const o of [$("key"), $("motion").parentNode]) if (o.offsetWidth && x < o.offsetLeft + o.offsetWidth + 12 && x + w > o.offsetLeft - 12 && y + h > o.offsetTop - 12) y = o.offsetTop - h - 14;      // over the legend or the buttons, not on them
+    b.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  }
   function tick(now) {
     frame = 0; const dt = Math.min(50, now - last || 16); last = now;
     if (heat > 0.006 || warm) { for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
@@ -409,6 +415,9 @@
     // what lies outside an open region goes out of focus, as long as some of the region is in view
     const open = !me && lead && lead.region || null, aim = open && open.dots.some(inSight) ? 1 : 0; if (aim) zone = open;
     if (soften !== aim) { soften = moves ? (aim ? Math.min(1, soften + dt / 600) : Math.max(0, soften - dt / 400)) : aim; draw(); }
+    // The region whose button is pointed at is out of view: all that is in view goes out of focus, and its name stands at the edge on the side where it lies
+    const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond);
+    if (dim !== +!!beyond) { dim = moves ? (beyond ? Math.min(1, dim + dt / 260) : Math.max(0, dim - dt / 260)) : +!!beyond; $("beyond").style.opacity = dim; draw(); }
     paint(); if (heat > 0.006 || warm || flight) draw();
   }
   // The camera zooms about one still point, so what you chose glides to the middle
@@ -470,7 +479,7 @@
   }
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
-    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5); far.style.filter = blur(shade * 5 + focus * 3.5); far.style.opacity = 1 - focus * 0.4;      // out of focus as it dims, at the pace of the zoom
+    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5 + dim * 4); far.style.filter = blur(shade * 5 + Math.max(focus * 3.5, dim * 4)); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
     const whose = !chosen && area && area.dots.some(inSight) ? area : null;      // the region whose button is pointed at, if it's in view
     const step = !chosen && !area && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     if (follow()) draw(); for (const p of [behind, sharp]) { p.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); p.clearRect(0, 0, W, H); p.lineCap = "round"; }
@@ -512,13 +521,6 @@
       g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
     }
     pen(false);
-    // The region whose button is pointed at is out of view: a hint of light along the edge, on the side where it lies. Long and shallow, and rounder into a corner
-    if (area && area.text && !whose && !chosen) {
-      const dx = px(area) - W / 2, dy = py(area) - H / 2, a = W / 2 / (Math.abs(dx) || 1), b = H / 2 / (Math.abs(dy) || 1), far = Math.min(a, b), X = W / 2 + dx * far, Y = H / 2 + dy * far;
-      const beside = a < b, room = Math.min(1, (beside ? Math.min(Y, H - Y) : Math.min(X, W - X)) / (Math.min(W, H) * 0.35)), long = mix(190, Math.min(W, H) * 0.42, room), deep = mix(190, 62, room);
-      const glow = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (let i = 0; i <= 8; i++) glow.addColorStop(i / 8, `rgba(226, 189, 116, ${(mix(0.62, 0.34, room) * (1 - i / 8) ** 2).toFixed(3)})`);
-      g.save(); g.translate(X, Y); g.scale(beside ? deep : long, beside ? long : deep); g.globalAlpha = light; g.fillStyle = glow; g.fillRect(-1, -1, 2, 2); g.restore();
-    }
     const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { g.globalAlpha = 1; return; }
     // Names, the loudest first, never on top of one another
     const taken = [], put = (text, x, y, font, colour, alpha, px, back) => {
