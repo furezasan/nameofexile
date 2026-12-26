@@ -31,12 +31,20 @@ thorough shimmering skittering charged surrounded mysterious nameless ravaging
 unbreakable indomitable fiendish flexible profitable unimaginable salvageable sluggish unstoppable inexorable untouchable venerable adaptable
 expendable impenetrable incorruptible inescapable insatiable irreparable nonflammable undeniable lavish inexplicable terrible garish aged
 invisible abominable vulnerable feverish venomous remarkable
-agile cloven incandescent lordly opalescent resilient resplendent recent unbroken impure worn
+agile cloven incandescent lordly opalescent resilient resplendent recent unbroken impure worn merry genteel
 
 [not describing]
 // They end like a describing word and are none
 lightning ring king spring wing sting string offering serpent torment descent element servant giant tyrant seed creed steed speed breed greed portal
 crystal metal relic hive ascendant harbinger covenant warden talisman bloodseeker pendant conduit essence attunement inoculation magic pact nothing
+
+[a thing as well]
+// They end like a describing word, or describe now and then, and are things too: TheJournal, TheTrialOfChaos
+journal cathedral trial void chaos static ritual heretic cannibal arsenal tonic wellspring reckoning spiral hatred morning sundial bowstring admiral
+appraisal arrival awakening betrayal blessing bloodshed burial canal cardinal carnival cleric crossing music medal medic marshal mystic offspring
+renewal reprisal requital revival reversal riverbed seabed sapling standard survival training tribunal tunic tumbleweed underling understanding undoing
+upheaval uprising upbringing vassal viking warning hatchling changeling fledgling spiderling clothing kindling coral mimic narwhal herring keyring
+greeting ending objective initiative suffering mourning calling meeting glaive hording warband rebuttal dispersal prerogative
 
 [for a person]
 // Describing words that stand for somebody: KaomTheForsaken
@@ -333,6 +341,7 @@ nature mist wealth treachery undeath pain speed defence revenge loyalty duty har
 sleep commerce bronze copper devotion suffering
 sulphite basalt
 applause bravado finesse gentleness worship ferocity guilt lore prowess subtlety
+agony lust mayhem arcana
 
 [uncounted as a rule]
 // A Night and a Stone are fine, but InTheNight and OathOfStone as well

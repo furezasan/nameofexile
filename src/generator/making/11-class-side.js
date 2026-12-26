@@ -129,19 +129,6 @@
       out.whole = draw("whole", 3);
       return out;
     }
-    function fuseTale(game, recent, picks, asc) {
-      const order = picks.slice().sort(() => dice() - 0.5), e = order.find(x => x.cat === "own") || order[0], f = order.find(x => x !== e);
-      if (e.cat === "class" || e.cat === "meta") return null;
-      const own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.silly && !t.derived && !t.loose && !t.poss && !NOT_THING(t.w) && /^[A-Z][a-z]+$/.test(t.w) && t.w.length <= 12).map(t => t.w), ps = groupsOf(e, game).filter(g => g.n.length), named = e.cat === "own" ? e.name : e.cat === "league" ? camel(e.name.replace(/^The /, "")) : null;
-      const told = picks.length < 2 && byWords(e, game), keep = named || !told && (NAMED_ONLY.has(e.cat) || ["god", "boss"].includes(e.cat)) || !ps.length && !told || !told && dice() < 0.5, piece = turnOf(e) ? [] : ps.filter(g => g.kind === "piece"), b = named || (turnOf(e) || {}).word || told && pick(told) || (keep && own.length ? own[own.length - 1] : ps.length ? pick(piece.length && dice() < 0.7 ? pick(piece).n : pickWeighted(ps, g => g.weight).n) : null);
-      if (!b || (isAdjective(b) && !named) || /^(?:Sanguine|Crimson|Scarlet|Red)$/.test(b)) return null;
-      const g = f && dice() < 0.6 ? pickGroup(f, game) : null, w = g || /^game /.test(asc) ? null : classSide(asc, game);
-      if (!g && !w) return null;
-      const from = g || w, looks = from.a.length ? from.a : from.hues || [], adj = looks.length && (dice() < 0.65 || !from.n.length || ["god", "boss"].includes(e.cat)), x = adj ? pick(looks) : from.n.length ? pick(from.n) : null;
-      if (!x || sameSaid(b, x) || sameSaid(x, b) || x.length + b.length > 18) return null;
-      const src = g ? twinOf(f) : w.src(x).cat !== "class" ? w.src(x) : (adj ? null : entryCalled(x)) || capsuleSrc(asc);
-      return src && src.id !== e.id ? joinTwo(dice() < 0.15 ? "The{x}{n}" : "{x}{n}", "x", x, src, "n", b, e, recent, "told-fuse") : null;
-    }
     // The entry of the chosen class or ascendancy
     const classOf = new Map(), classEntry = (name, game) => {
       const k = game + "|" + String(name).toLowerCase();

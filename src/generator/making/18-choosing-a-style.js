@@ -20,18 +20,7 @@
     const SHARES = {
       ties: Object.fromEntries(Object.entries(TIES).map(([id, style]) => [id, style.shares])),      // 17-tied-to-it.js
       lines: Object.fromEntries(Object.entries(LINES).map(([id, style]) => [id, style.shares])),      // 16-lines.js
-      pick: {
-        capsule:    [  31,    25,     7,      6,      28,      25,     9,     6],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
-        fuse:       [  33,    36,     0,     26,       0,       0,     0,    26],     // CrimsonTusk: a word of the capsule and one of the pick
-        mood:       [  20,    14,    22,      0,       0,       0,     0,     0],     // DrunkenElixir: what the pick is about, without its name
-        mod:        [   3,     3,     4,      0,     0.3,     0.4,   0.5,     0],     // what a unique's mods do
-        active:     [   2,   2.5,   2.5,      0,       0,       0,     0,     0],     // TheFlameSeared: fire does things
-        broad:      [   2,     2,     3,      0,       0,       0,     0,     0],     // foils and lines for Fire, Life, Greed
-        trait:      [   2,     2,   2.5,      0,       0,       0,     0,     0],     // what its stats give
-        base:       [ 2.5,   2.5,     3,      0,     5.1,     5.4,     0,     0],     // what it is made on, and the class's gear
-        branch:     [ 0.5,   0.5,   0.5,      0,       0,       0,     0,     0],     // Strength, Dexterity, Intelligence
-        gear:       [ 0.7,   0.7,     0,      0,       0,       0,     0,     0],     // the pick with the class's gear
-      },
+      pick: Object.fromEntries(Object.entries(ITSELF).map(([id, style]) => [id, style.shares])),      // 17-the-pick.js
       run: Object.fromEntries(Object.entries(RUN).map(([id, style]) => [id, style.shares])),      // 15-run-together.js
       ear: Object.fromEntries(Object.entries(EAR).map(([id, style]) => [id, style.shares])),      // 14-made-for-the-ear.js
       talk: Object.fromEntries(Object.entries(TALK).map(([id, style]) => [id, style.shares])),      // 15-how-players-talk.js
@@ -54,16 +43,7 @@
     const loud = c => (c.tone === "silly" ? 0 : 1);       // too serious for Silly
     const fewer = c => (c.e && ["boss", "god", "place", "league"].includes(c.e.cat) ? 0.75 : 1);      // room for what they say and what they are
     const STYLES = {
-      fuse: { tries: 12, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 0.4 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 0.4 : 1), make: c => fuseTale(c.game, c.recent, c.picks, c.eyes) },
-      capsule: { tries: 4, tune: c => (c.tone === "epic" && c.picks ? (curClass ? 0.95 : 1.3) : 1) * (c.e && ({ meta: 0.45, quote: 0.45, mtx: 0.6 })[c.e.cat] || 1), make: c => { const typed = c.picks ? c.picks.filter(e => e.cat === "own") : []; return typed.length > 1 ? null : ascTale(c.game, c.recent, typed.length ? typed : c.picks, c.eyes); } },
-      mood: { tune: c => (c.e && MOOD_MUCH[c.e.cat]) || 1, make: c => (c.e ? dice() < 0.35 && folkTale(c.game, c.recent, c.e) || dice() < 0.3 && echoTale(c.game, c.recent, c.e) || moodTale(c.game, c.recent, c.e) : null) },
-      mod: { make: c => { const e = c.e || pick(modItems()); return e && modTale(c.game, c.recent, e); } },
-      active: { tune: c => (activeOf(c.e) ? 2.7 : 1), make: c => activeTale(c.game, c.recent, c.e, c.asc || "game " + c.game) },
-      broad: { make: c => broadTale(c.game, c.recent, c.e) },
-      trait: { make: c => traitTale(c.game, c.recent, c.e) },
-      base: { make: c => { const e = c.e || classEntry(curAsc || curClass, c.game); return e && baseTale(c.game, c.recent, e, c.asc || curClass); } },
-      branch: { make: c => branchTale(c.game, c.recent, c.e, c.asc) },
-      gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
+      ...ITSELF,
       ...LINES,
       ...TIES,
       ...EAR,

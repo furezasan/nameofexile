@@ -223,45 +223,7 @@
       return [r.slice(0, i).toLowerCase(), { ing, ed: forms.map(f => f[0]), hurt: forms.map(f => f[0]).filter(w => !describes.has(w)), did: forms.filter(f => f[1] !== "").map(f => f[1] || f[0]), base }];
     }));
     const activeOf = e => (["concept", "ailment", "mechanic"].includes(e.cat) ? activeRows.get(e.name.toLowerCase()) : null);
-    // What a class's ideas do: a Chieftain's Headhunter is a BurningHeadhunter
-    const IDEA_ACTIVE = { fire: "fire", cold: "cold", lightning: "lightning", chaos: "chaos", physical: "physical", undead: "undead", beast: "beast", blood: "blood", nature: "nature", void: "darkness", minion: "minion", holy: "holy", war: "war",
-      madness: "madness", fate: "fate", night: "night", sun: "sun", sea: "water", spirit: "ghost", wealth: "wealth", poison: "poison", hunt: "beast", sacrifice: "martyrdom", templar: "holy", oath: "treachery", azmeri: "nature", karui: "fury" };
-    const ACT_OWN = { ing: ["Still{v}", "Forever{v}", "{v}SinceBirth", "Keep{v}", "The{v}Exile", "The{v}Hour", "{v}AtDawn", "NeverStopped{v}", "AlreadyDead{v}"], ed: ["Twice{v}", "{v}AndForgotten", "Born{v}", "{v}ButUnbroken", "The{v}One", "{v}AtDawn", "Long{v}", "{v}Before"],
-      hurt: ["WhatWas{v}", "ToBe{v}", "{v}ByMyOwn"], did: ["WhoeverILast{v}", "WeWho{v}", "All{v}", "What{v}Us", "I{v}TheCrown"], base: ["BornTo{v}", "{v}WithMe", "LetThem{v}", "IStill{v}", "WeAll{v}", "SworeTo{v}", "ToLiveIsTo{v}", "LearnTo{v}"] };
-    const ACT_CLASS = { ing: ["The{v}{t}", "The{v}{t}", "The{t}Keeps{v}", "{v}ForThe{t}", "{v}UnderThe{t}", "The{t}Is{v}"], ed: ["The{v}{t}", "The{v}{t}"], hurt: ["{v}ByThe{t}", "{v}ByThe{t}", "{v}ForThe{t}", "The{t}Was{v}"], did: ["WhatThe{t}{v}", "The{t}{v}Us", "I{v}The{t}"], base: ["{v}ForThe{t}", "LetThe{t}{v}", "The{t}Will{v}", "{v}WithThe{t}"] };
-    const ACT_JOKES = { ing: ["Still{v}Somehow", "{v}IsMyJob", "Sorry{v}Again", "{v}Simulator", "{v}InHideout", "PaidFor{v}", "{v}AndAfk"], hurt: ["Accidentally{v}", "Got{v}Again", "{v}InTown", "{v}ByTheTooltip", "WhyAmI{v}", "{v}WithFullRes", "{v}OnStream"], did: ["{v}MyPortal", "{v}TheLoot", "Who{v}MyStash", "I{v}MyMirror", "{v}MyLastDivine"], base: ["CantStopWont{v}", "ILogInTo{v}", "BadBuildsStill{v}", "{v}InSoftcore", "TooBrokeTo{v}"] };
-    const ACT_JOKES_CLASS = { ing: ["The{t}Is{v}Again", "MyBuildIs{v}"], hurt: ["{v}ByThe{t}Again", "TheyGot{v}"], did: ["The{t}{v}MyLoot", "I{v}The{t}Oops"], base: ["The{t}Cant{v}"] };
-    const ACT_THING = { ing: ["The{v}{a}", "{v}{a}", "{a}Keeps{v}"], ed: ["The{v}{a}", "{v}{a}", "{a}{v}"], hurt: ["{a}Was{v}", "{v}By{a}"] };
-    function activeTale(game, recent, e, asc) {
-      const kind = pool => pick(Object.keys(pool)), own = activeOf(e), p = asc && THEMES.patronOf(asc, game);
-      const whose = asc && entries.find(x => x.cat === "class" && x.name.toLowerCase() === asc.toLowerCase() && (x.game === "b" || x.game === game));
-      if (own) {
-        const t = p && dice() < 0.65 ? pick(p.titles) : null, pool = curTone === "silly" ? (t ? ACT_JOKES_CLASS : ACT_JOKES) : t ? ACT_CLASS : ACT_OWN;
-        const k = kind(pool), v = pick(own[k]), many = t && /[^s]s$|^Dead$/.test(t) && t !== "Atlas";
-        const form = pick(pool[k]);
-        if ((form.startsWith("I{v") && v[0] === "I") || (t === "Dead" && form === "The{v}{t}")) return null;      // IIgnited, TheKilledDead
-        return t && t.toLowerCase().slice(0, 4) === v.toLowerCase().slice(0, 4) ? null : joinTwo(form.replace("}Keeps", many ? "}Keep" : "}Keeps").replace("}Is{", many ? "}Are{" : "}Is{").replace("}Was", many ? "}Were" : "}Was"), "v", v, e, "t", t || "", whose || null, recent, "told-active");
-      }
-      const thing = e.cat === "own" ? e.name : shortWord(e, true);
-      if (!whose || !thing) return null;
-      const rows = THEMES.ideasOf(whose.themes).map(x => activeRows.get(IDEA_ACTIVE[x])).filter(Boolean);
-      if (!rows.length) return null;
-      const k = kind(ACT_THING);
-      return joinTwo(pick(ACT_THING[k]), "v", pick(pick(rows)[k]), whose, "a", thing, e, recent, "told-active");
-    }
     const broadOf = e => (["concept", "ailment", "mechanic", "build", "card"].includes(e.cat) ? broadRows.get(e.name.toLowerCase()) || (/^Strongbox\b/.test(e.desc || "") ? broadRows.get("strongbox") : null) : null);
-    const FOILS = ["{a}Against{o}", "{a}Before{o}", "No{o}Only{a}", "Neither{a}Nor{o}", "{a}Outlived{o}", "{a}Defied{o}", "{o}Feared{a}", "Between{a}And{o}", "{a}Without{o}", "From{o}To{a}", "Where{o}Meets{a}", "{a}Broke{o}", "{o}Lost{a}Won", "{a}After{o}"];
-    function broadTale(game, recent, e) {
-      const b = broadOf(e);
-      if (!b) return null;
-      let name = "";
-      if (curTone !== "silly" && dice() < 0.45) {
-        const a = pick(b.things.concat(e.name.split(" ").join(""), b.things.slice(0, 5))), o = pick(b.foes);
-        if (a.toLowerCase() !== o.toLowerCase()) name = pick(FOILS).replace("{a}", a).replace("{o}", o);
-      } else name = pick(curTone === "epic" ? b.lines : curTone === "silly" ? b.jokeLines : b.lines.concat(b.jokeLines));
-      if (!name || name.length > MAX_LEN || recent.has(name.toLowerCase())) return null;
-      return { name, template: "told-broad", pattern: null, parts: [{ word: name, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     const isIn = (e, k, game) => !e.onlyIn || !e.onlyIn[k] || e.onlyIn[k] === game;
     const linksIn = (e, game) => (e.onlyIn ? e.links.filter(k => isIn(e, k, game)) : e.links), themesIn = (e, game) => (e.onlyIn ? e.themes.filter(t => t[0] !== "#" || isIn(e, t.slice(1), game)) : e.themes);
     function kinOf(srcs, strong) {
@@ -313,15 +275,7 @@
       const [jokes, grand = ""] = m[3].split("|").map(x => x.trim().split(" ").filter(Boolean));
       tieTo(modLines, m[2], { game: m[1], jokes, grand: grand || [] });
     }
-    function modTale(game, recent, e) {
-      const rows = e.cat === "unique" ? (modLines.get(e.name.toLowerCase()) || []).filter(r => r.game === "b" || r.game === game) : [];
-      const all = rows.flatMap(r => (curTone === "epic" ? r.grand : curTone === "silly" ? r.jokes : r.jokes.concat(r.grand))), ok = all.filter(x => !recent.has(x.toLowerCase()));
-      if (!ok.length || dice() * 8 > all.length) return null;       // two lines wear out faster than eight
-      const name = pick(ok);
-      return { name, template: "told-mod", pattern: null, parts: [{ word: name, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     const SALTY = /Bloody|Shite|Bugger|Arse|Feck|Piss|Bastard|Heh$|Eh$|Ya(?=[A-Z]|$)|Aint|Gotta|Stupid|Idiots|Monkey|Yappin|Uhm?[A-Z]|Ugh|Beak|Lady$|Poor|Cute|Whoa/;      // not Epic's voice
-    const modItems = () => entries.filter(e => e.cat === "unique" && modLines.has(e.name.toLowerCase()) && (e.game === "b" || e.game === gameNow) && modLines.get(e.name.toLowerCase()).some(r => r.game === "b" || r.game === gameNow));
     // Hyrri Ngamaku and "Garukhan, Queen of the Winds" go by their first names here
     // A tie to something only the other game has is no tie here: names as in the ties, joined, or a person's first word
     let gamesOf = null;

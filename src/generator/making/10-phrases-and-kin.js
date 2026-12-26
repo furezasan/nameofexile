@@ -61,24 +61,6 @@
       return said.sort((a, b) => b.length - a.length)[0] || (any && l.length ? l[l.length - 1].w : null);
     }
     const KIN_DULL = wordsThatAre("dull of relatives");
-    const BRIDGE_PICK = ["{w}Of{a}", "{w}Of{a}", "{a}And{w}", "{a}Made{w}", "{w}And{a}", "The{w}Of{a}", "{a}Needs{w}", "{w}Before{a}", "The{w}And{a}", "{w}Knew{a}", "{a}BecameThe{w}", "{a}InThe{w}"];
-    const BRIDGE_CLASS = ["{w}ForThe{t}", "{w}ForThe{t}", "The{t}Sent{w}", "{w}OfThe{t}", "The{t}Kept{w}", "{w}UnderThe{t}", "The{t}Feared{w}"];
-    const BRIDGE_JOKES = ["My{w}Dropped{a}", "The{w}AteMy{a}", "{w}StoleMy{a}", "No{a}InMy{w}", "{a}ButWith{w}", "WhoPut{a}InMy{w}", "{w}CostMe{a}", "Bad{w}Good{a}", "{a}VersusMy{w}", "{w}Hates{a}"];
-    // The idea where the class and the pick meet: Ritualist and Fire -> PyreForTheKing, OfferingOfFire. By itself, a pick meets the idea next to its own
-    function bridgeTale(game, recent, e, a, asc, near) {
-      const whose = asc && entries.find(x => x.cat === "class" && x.name.toLowerCase() === asc.toLowerCase() && (x.game === "b" || x.game === game));
-      if (!whose) return null;
-      let words = THEMES.bridge(whose.themes, e.themes).map(w => [w, entryCalled(w) || whose]);
-      if (dice() < (words.length ? 0.2 : 1)) { const met = siblings(e, game, whose).map(x => [shortWord(x), x]).filter(x => x[0]); if (met.length) words = met; }
-      const broad = !!broadOf(e);
-      words = words.filter(([w]) => !(broad && (curTone === "silly" || THEMES.NAMES.has(w)) && near.has(w.toLowerCase())) && w.toLowerCase() !== a.toLowerCase() && !a.toLowerCase().startsWith(w.toLowerCase()));
-      if (!words.length) return null;
-      const p = THEMES.patronOf(asc, game), [w, src] = pick(words), named = THEMES.NAMES.has(w), same = broad && near.has(w.toLowerCase());      // a pyre is fire already, so it goes with the class: PyreForTheKing
-      const toClass = curTone !== "silly" && !named && (same || (broad && dice() < 0.35));
-      const t = toClass ? pick(p.titles) : null;
-      const forms = (toClass ? BRIDGE_CLASS : curTone === "silly" ? BRIDGE_JOKES : BRIDGE_PICK).filter(f => !named || !/(?:The|My)\{w/.test(f));
-      return joinTwo(pick(forms), "w", w, src, toClass ? "t" : "a", toClass ? t : a, toClass ? whose : e, recent, "told-bridge");
-    }
     function joinTwo(form, k1, w1, src1, k2, w2, src2, recent, template) {
       if (!form.includes("{" + k1 + "}")) return null;
       const lead = form.startsWith("{" + k1) ? w1 : w2;
@@ -93,11 +75,3 @@
     // The chosen capsule as the source of a word like Crimson, which is from neither game: a PoE1 item and a PoE2 class can share a name when you picked both
     yield;
     const capsuleSrcs = new Map(entries.filter(e => e.cat === "class").reverse().map(e => [e.name.toLowerCase(), { ...e, game: "b" }])), capsuleSrc = asc => capsuleSrcs.get(asc.toLowerCase());
-    function blend(game, recent, list, a, asc, e, image, from) {
-      const t = pick(list), name = pick(curTone === "silly" ? ASC_SILLY : image ? ASC_IMAGE : ASC_TITLE).replace("The{t}", image && (THEMES.NAMES.has(t) || /^game/.test(asc)) ? "{t}" : "The{t}").replace("HasNo", t === "Dead" || (/s$/.test(t) && t !== "Atlas" && !THEMES.NAMES.has(t)) ? "HaveNo" : "HasNo").replace("Meets", /[^s]s$/.test(a) && !THEMES.NAMES.has(a) ? "Meet" : "Meets").replace(/The\{t\}(Fears|IsMostly|Wants|Knows)/, (m, v) => (t === "Dead" || (isPlural(t) && !THEMES.NAMES.has(t)) ? "The{t}" + { Fears: "Fear", IsMostly: "AreMostly", Wants: "Want", Knows: "Know" }[v] : m)).replace("{t}", t).replace("{a}", a);
-      const whose = capsuleSrc(asc), known = entryCalled(t), src = from ? from(t) : known || whose;      // Stone is also a PoE1 item, but a Titan's stone is a Titan's
-      if (!e) e = entryCalled(a) || whose;
-      if (a.replace(/s$/, "") === t.replace(/s$/, "") || name.length > MAX_LEN || recent.has(name.toLowerCase()) || !valid(name, [{ w: a, pos: "n", src: e }, { w: t, pos: "n", src }], {})) return null;
-      const link = x => (x ? { id: x.id, name: x.name, cat: x.cat } : null), parts = [{ word: a, source: link(e) }, { word: t, source: link(src) }];
-      return { name, template: "told-asc", pattern: null, parts: name.indexOf(a) < name.indexOf(t) ? parts : parts.reverse(), variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
