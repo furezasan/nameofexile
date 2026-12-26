@@ -88,36 +88,26 @@
       if (!sizesTried.has(key)) sizesTried.set(key, { yes: 0, no: 0 });
       return sizesTried.get(key);
     }
-    function rollOnce(opts) {
-      turnSeen.clear(); nextTurnWord();
-      const game = opts.game || "1";
-      curGame = gameNow = game;
-      chipLeagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && e.cat === "league");
-      curClass = opts.cls && opts.cls !== "any" ? opts.cls : null;
-      curAsc = curClass && opts.asc ? opts.asc : null;
-      curTone = opts.tone || "mixed";
-      curSize = opts.size || "mixed";
-      curToneNow = () => curTone;
-      chipSpeakers = new Set((opts.chips || []).map(id => byId.get(id)).filter(Boolean)
-        .map(e => (e.cat === "quote" ? speakerOf(e) : lettersOnly(e.name.replace(/^The\s+/i, "").split(/[\s,]+/).map(cap).join("")))));
-      const pool = buildPool(opts);
-      let chips = chipTokens(opts.chips || [], game).concat(opts.lockTokens || []);
-      const picked = chips.length > 0;
-      // No picks, but a class: every so often the class or an ascendancy has to be in the name
-      if (!picked && curClass && dice() < CLASS_NAMED) {
+    // No picks, but a class: what the name is built around, or nothing
+    function namedForClass(pool, game) {
+      let chips = [];
+      // Every so often the class or an ascendancy has to be in the name
+      if (dice() < CLASS_NAMED) {
         chips = pool.filter(t => t.cls === true && t.src.classes.includes(curClass) && (!curAsc || t.src.name === curAsc) && (t.src.game === "b" || t.src.game === game));
         // Smith, or Kitava, or once in a while Smith of Kitava
         const split = chips.length && pick([...new Set(chips.map(t => t.src))]);
         if (split && / /.test(split.name)) chips = [pickWeighted(chips.filter(t => t.src === split), t => t.weight), ...split.tokens.filter(t => !t.derived && !t.loose && (t.pos === "p" || (t.pos === "n" && dice() < 0.4)))];
       }
       // ... or something of the class's own people. Peoples with few words to their name come up less, so they don't wear out
-      if (!picked && curClass && !chips.length && dice() < (curTone === "epic" ? GEAR_EPIC : GEAR_NAMED) / (1 - CLASS_NAMED)) chips = gearTokens(game, curClass);
-      const home = curClass ? THEMES.homeOf(game, curClass) : null;
-      const mainAsc = curAsc || (curClass && pick(ascsOf(game, curClass))) || null;     // a class alone draws on any of its ascendancies
-      const lore = mainAsc ? THEMES.ascLore(game, mainAsc) : null, nodes = mainAsc ? nodesOf(game, mainAsc) : null;
+      if (!chips.length && dice() < (curTone === "epic" ? GEAR_EPIC : GEAR_NAMED) / (1 - CLASS_NAMED)) chips = gearTokens(game, curClass);
+      return chips;
+    }
+    // Or something of the ascendancy's passives, its patrons, or the class's people
+    function fromItsWorld(pool, game, { home, lore, nodes }) {
+      let chips = [];
       // An ascendancy's own passives come first: Corpse Pact, Oath of the Maji, Tribute to Utula
-      if (!picked && nodes && nodes.own.length && !chips.length && dice() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL(t.w));
-      if (!picked && (home || lore && lore.names.size) && !chips.length) {
+      if (nodes && nodes.own.length && dice() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL(t.w));
+      if ((home || lore && lore.names.size) && !chips.length) {
         const forAsc = lore && lore.names.size && (!home || dice() < (curAsc ? 0.7 : 0.35)), names = forAsc ? lore.names : home.names, light = forAsc ? new Set() : home.light;     // an ascendancy's patrons before the class's people
         const by = tokensByWord(pool, game), own = [...new Set([...names, ...light])].flatMap(w => by.get(w) || []);
         const words = [...new Set(own.map(t => t.w))], strong = words.filter(w => names.has(w));
@@ -127,48 +117,48 @@
           if (w) chips = own.filter(t => t.w === w);
         }
       }
-      // The names of other classes stay out, unless one of the picks is such a name
-      const others = curClass ? otherClassNames(curClass, curAsc) : null;
-      const otherClass = others && !(picked && chips.some(t => namesClass(t.w, others))) ? others : null;
-      // With picks, the class joins them every so often: PrivateLeagueNecromancer
-      if (picked && curClass && !(opts.lockTokens || []).length && dice() < (new Set(chips.map(t => t.src.id)).size === 1 ? CLASS_WITH_ONE : curAsc ? ASC_NAMED_PICK : CLASS_NAMED_PICK)) {
-        const mine = classTokens(pool).filter(t => t.cls === true && t.src.classes.includes(curClass) && (!curAsc || t.src.name === curAsc) &&
-          (t.src.game === "b" || t.src.game === game) && !(opts.chips || []).includes(t.src.id));
-        // or, a third of the time, one of its passives
-        const how = dice(), node = nodes && nodes.own.length && how < 0.3 ? pick(nodes.own) : null, taken = new Set(chips.map(t => t.src.id));
-        const nodeToks = node && !taken.has(node.id) ? chipTokens([node.id], game).filter(t => !t.loose && !NODE_DULL(t.w)) : [];
-        if (!nodeToks.length && how < (curTone === "epic" ? 0.34 : 0.62)) nodeToks.push(...gearTokens(game, curClass).filter(t => !taken.has(t.src.id)));      // or its weapon, attribute or defence
-        if (nodeToks.length) chips = chips.concat(nodeToks);
-        const one = !nodeToks.length && mine.length ? pick(mine).src : null;
-        if (one) {
-          const toks = chipTokens([one.id], game).filter(t => !t.loose && !t.derived);
-          if (one.nick && curTone !== "epic") for (const pos of ["n", "n", "c"]) toks.push({ w: one.nick, pos, cls: pos === "c", src: one, weight: 1, themes: one.themes });
-          chips = chips.concat(toks);
-        }
+      return chips;
+    }
+    // What the class adds to the picks: one of its passives, its weapon, attribute or defence, or its own name
+    function classBeside(pool, game, { chips, nodes, picks }) {
+      const mine = classTokens(pool).filter(t => t.cls === true && t.src.classes.includes(curClass) && (!curAsc || t.src.name === curAsc) &&
+        (t.src.game === "b" || t.src.game === game) && !picks.includes(t.src.id));
+      // or, a third of the time, one of its passives
+      const how = dice(), node = nodes && nodes.own.length && how < 0.3 ? pick(nodes.own) : null, taken = new Set(chips.map(t => t.src.id));
+      const nodeToks = node && !taken.has(node.id) ? chipTokens([node.id], game).filter(t => !t.loose && !NODE_DULL(t.w)) : [];
+      if (!nodeToks.length && how < (curTone === "epic" ? 0.34 : 0.62)) nodeToks.push(...gearTokens(game, curClass).filter(t => !taken.has(t.src.id)));      // or its weapon, attribute or defence
+      if (nodeToks.length) return nodeToks;
+      const one = mine.length ? pick(mine).src : null;
+      if (one) {
+        const toks = chipTokens([one.id], game).filter(t => !t.loose && !t.derived);
+        if (one.nick && curTone !== "epic") for (const pos of ["n", "n", "c"]) toks.push({ w: one.nick, pos, cls: pos === "c", src: one, weight: 1, themes: one.themes });
+        return toks;
       }
-      kin = kinOf(new Map(chips.map(t => [t.src.id, t.src])).values());
-      if (picked && !(opts.lockTokens || []).length) chips = standIn(chips);
-      const several = new Set(chips.map(t => t.src.id)).size > 1 && picked;
-      const recent = new Set((opts.avoid || []).map(s => s.toLowerCase()));
-      // The whole build sets the mood: every pick's themes, plus the chosen class's lore.
+      return [];
+    }
+    // The whole build sets the mood: every pick's themes, plus the chosen class's lore
+    function moodOfBuild(opts, game, { home, lore, nodes }) {
       const buildSeed = new Set();
       for (const id of opts.chips || []) { const e = byId.get(id); if (e) { themesIn(e, game).forEach(t => buildSeed.add(t)); if (!MOODLESS.has(e.cat)) for (const q of traitsFor(e, game)) if (MOOD_THEME[MOOD_OF[q]]) buildSeed.add(MOOD_OF[q]); } }
       if (opts.cls && opts.cls !== "any") THEMES.classThemes(opts.cls).concat(curAsc ? THEMES.classThemes(curAsc) : []).concat(home ? home.themes : [], lore ? lore.circles : [], nodes ? nodes.themes : []).forEach(t => buildSeed.add(t));
-
-      // Whose eyes to see it through: the ascendancy, else the class (or one of its ascendancies), else the game. Every one of them should be noticed
-      seenBy = curAsc || (curClass ? (dice() < 0.9 ? curClass : mainAsc || curClass) : "game " + game);
-      // Remixes sound serious, so Silly gets few. With picks, a remix is of one of them.
-      const metaPicked = picked && chips.some(t => t.meta);
-      const phrased = picked && chips.some(t => t.phrase || t.pos === "t");     // a pick with a phrase in it shows it often: OfSouls, WellOfSouls
-      const locked = (opts.lockTokens || []).length > 0, mine = picked && !locked ? (opts.chips || []).map(id => byId.get(id)).filter(Boolean) : null;
-      const styled = opts.frame ? null : styledName({
-        game, recent, tone: curTone, eyes: seenBy, asc: mainAsc, picks: mine && mine.length ? mine : several ? [...new Map(chips.map(t => [t.src.id, t.src])).values()] : null, e: mine && mine.length === 1 ? mine[0] : null,
-        remix: () => (!metaPicked || chips.some(t => !t.meta)) && (picked || !chips.length) ? remixName(pool, picked ? chips : [], buildSeed, game, recent) : null,
-        // Two or more picks in one name: "Giant's Blood" + "Weary Traveller" -> GiantsTraveller, WearyBlood, BloodOfTheTraveller
-        combo: () => comboName(chips, recent, opts.tone)
-      }, t => passes(sizeFits(t, opts), "has not the length that was asked for", t.name) && passes(!madeLately(t, opts), "was made lately", t.name) && passes(!namesClass(t.name, otherClass), "has another class", t.name) && passes(fresh(t.name, t.template, !picked), "is too like the last ones", t.name), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
-      if (styled) return styled;
-
+      return buildSeed;
+    }
+    // The pattern, for names partly built from word lists: "No {who} {verb} Alone"
+    function patternWritten(name, parts, tpl, srcOf) {
+      let pattern = null;
+      if (parts.some(p => !srcOf(p))) {
+        pattern = name;
+        parts.forEach((p, i) => { if (!srcOf(p)) pattern = pattern.replace(p.w, "\u0001" + (SLOT_LABELS[tpl.slots[i]] || "word") + "\u0002"); });
+        pattern = pattern.replace(/([a-z])([A-Z\u0001])/g, "$1 $2").replace(/\b([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\u0002(?=[A-Z])/g, "\u0002 ")
+          .replace(/\bIA ?(?=[A-Z])/g, "I A ").replace(/\u0002\u0001/g, "\u0002 \u0001").replace(/\u0001/g, "{").replace(/\u0002/g, "}");
+        // A name that is one list word ("SkillIssue") is simply a built-in meme / epithet...
+        const one = /^\{([^}]+)\}$/.exec(pattern);
+        if (one) pattern = "built-in " + one[1];
+      }
+      return pattern;
+    }
+    // A pattern by its odds, with a pick in one of its places and the rest filled in, until one of them is fine
+    function fromAPattern(opts, { game, pool, picked, chips, several, phrased, metaPicked, buildSeed, recent, otherClass }) {
       let tplW = null, tplSum = 0;
       for (let attempt = 0; attempt < 400; attempt++) {
         const tone = opts.tone || "mixed";
@@ -239,21 +229,10 @@
         if (opts.frame && (pieceAt(name, opts.frame) < 0 || parts.some(p => p.w.includes(opts.frame)))) continue;
         if (!passes(fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame), "is too like the last ones", name)) continue;   // relaxed late, and when picks narrow things
         const srcOf = p => p.src || entryCalled(p.w) || null;
-        // The pattern, for names partly built from word lists: "No {who} {verb} Alone"
-        let pattern = null;
-        if (parts.some(p => !srcOf(p))) {
-          pattern = name;
-          parts.forEach((p, i) => { if (!srcOf(p)) pattern = pattern.replace(p.w, "\u0001" + (SLOT_LABELS[tpl.slots[i]] || "word") + "\u0002"); });
-          pattern = pattern.replace(/([a-z])([A-Z\u0001])/g, "$1 $2").replace(/\b([A-Z])([A-Z][a-z])/g, "$1 $2").replace(/\u0002(?=[A-Z])/g, "\u0002 ")
-            .replace(/\bIA ?(?=[A-Z])/g, "I A ").replace(/\u0002\u0001/g, "\u0002 \u0001").replace(/\u0001/g, "{").replace(/\u0002/g, "}");
-          // A name that is one list word ("SkillIssue") is simply a built-in meme / epithet...
-          const one = /^\{([^}]+)\}$/.exec(pattern);
-          if (one) pattern = "built-in " + one[1];
-        }
         return {
           name,
           template: tpl.id,
-          pattern,
+          pattern: patternWritten(name, parts, tpl, srcOf),
           parts: parts.flatMap(p => {
             const s = srcOf(p), ref = e => (e ? { id: (e.real || e).id, name: e.name, cat: e.cat } : null);
             return p.rel && p.rel.src ? [{ word: p.w, source: ref(s) }, { word: p.rel.w, source: ref(p.rel.src) }] : [{ word: p.w, source: ref(s) }];
@@ -263,105 +242,51 @@
       }
       return null;
     }
+    // One go at a name: who it is for, what it is built around, then a style or a pattern
+    function rollOnce(opts) {
+      turnSeen.clear(); nextTurnWord();
+      const game = opts.game || "1";
+      curGame = gameNow = game;
+      chipLeagues = (opts.chips || []).map(id => byId.get(id)).filter(e => e && e.cat === "league");
+      curClass = opts.cls && opts.cls !== "any" ? opts.cls : null;
+      curAsc = curClass && opts.asc ? opts.asc : null;
+      curTone = opts.tone || "mixed";
+      curSize = opts.size || "mixed";
+      curToneNow = () => curTone;
+      chipSpeakers = new Set((opts.chips || []).map(id => byId.get(id)).filter(Boolean)
+        .map(e => (e.cat === "quote" ? speakerOf(e) : lettersOnly(e.name.replace(/^The\s+/i, "").split(/[\s,]+/).map(cap).join("")))));
+      const pool = buildPool(opts);
+      let chips = chipTokens(opts.chips || [], game).concat(opts.lockTokens || []);
+      const picked = chips.length > 0;
+      if (!picked && curClass) chips = namedForClass(pool, game);
+      const home = curClass ? THEMES.homeOf(game, curClass) : null;
+      const mainAsc = curAsc || (curClass && pick(ascsOf(game, curClass))) || null;     // a class alone draws on any of its ascendancies
+      const lore = mainAsc ? THEMES.ascLore(game, mainAsc) : null, nodes = mainAsc ? nodesOf(game, mainAsc) : null;
+      if (!picked && !chips.length) chips = fromItsWorld(pool, game, { home, lore, nodes });
+      // The names of other classes stay out, unless one of the picks is such a name
+      const others = curClass ? otherClassNames(curClass, curAsc) : null;
+      const otherClass = others && !(picked && chips.some(t => namesClass(t.w, others))) ? others : null;
+      // With picks, the class joins them every so often: PrivateLeagueNecromancer
+      if (picked && curClass && !(opts.lockTokens || []).length && dice() < (new Set(chips.map(t => t.src.id)).size === 1 ? CLASS_WITH_ONE : curAsc ? ASC_NAMED_PICK : CLASS_NAMED_PICK)) chips = chips.concat(classBeside(pool, game, { chips, nodes, picks: opts.chips || [] }));
+      kin = kinOf(new Map(chips.map(t => [t.src.id, t.src])).values());
+      if (picked && !(opts.lockTokens || []).length) chips = standIn(chips);
+      const several = new Set(chips.map(t => t.src.id)).size > 1 && picked;
+      const recent = new Set((opts.avoid || []).map(s => s.toLowerCase()));
+      const buildSeed = moodOfBuild(opts, game, { home, lore, nodes });
 
-    // Names can't hold digits, so players number in words: MirrorOne, TotemsOfPorkTwo, BobTheThird, PrimalOnceAgain
-    const SEQUELS = ["Again", "OnceAgain", "TheSecond", "TheThird", "Reborn", "Returns", "Redux"];
-    function variants(name, words, tpl) {
-      const out = [];
-      const add = v => { if (v && v !== name && v.length <= MAX_LEN && v.length >= MIN_LEN && !out.includes(v)) out.push(v); };
-      add(splitCamel(name).join("_"));
-      const tw = twistLine(name);
-      if (tw && dice() < 0.8) add(tw);                // NoManBurnsAlone -> NoWomanBurnsAlone, NoManBurnsWithKaom
-      rewordings(name).slice(0, 2).forEach(add);             // MaceIsStillBroken -> YepMacesAreBroken
-      const seqs = SEQUELS.filter(s => name.length + s.length <= MAX_LEN && !name.endsWith(s));
-      if (seqs.length) add(name + pick(seqs));
-      // stretch the last letter: RFFFF, DivineSSS, Snailll
-      const last = name.slice(-1), n = Math.min(3 + Math.floor(dice() * 3), MAX_LEN - name.length);
-      const rest = [];
-      if (n >= 2) rest.push(name + (/[A-Z]/.test(name.slice(-2, -1)) ? last.toUpperCase() : last.toLowerCase()).repeat(n));
-      if (name.length < MAX_LEN) rest.push(name + last.toLowerCase());
-      if (!/The/.test(name)) rest.push("The" + name);
-      if (/^The[A-Z]/.test(name)) rest.push(name.slice(3));
-      if (name.length < MAX_LEN) rest.push(name.replace(/([aeiou])(?!.*[aeiou])/i, "$1$1"));
-      rest.sort(() => dice() - 0.5).forEach(add);
-      return out.slice(0, 4);
-    }
-
-    function splitCamel(s) {
-      // keep shorthand together: RFChieftain -> RF_Chieftain, CWDTSpark -> CWDT_Spark, CoCAssassin -> CoC_Assassin
-      if (ownWords.size) {                                            // McFly stays McFly
-        for (const o of ownWords) {
-          const i = s.indexOf(o);
-          if (i < 0) continue;
-          const w = o + /^[a-z]*/.exec(s.slice(i + o.length))[0], rest = s.slice(i + w.length);      // JJ, JJlord, McFlys
-          return [...(i ? splitCamel(s.slice(0, i)) : []), w, ...(rest ? splitCamel(rest) : [])];
-        }
-      }
-      return s.match(/(?:CoCIceNova|CoC|HoWA|CwC|CoS|QoL|PoB|MoM|AoF|HoA|HoT|HoI|DoT|PConc|PBoD|HotG|CoMD)(?![a-z])|[A-Z]{2,}(?=[A-Z][a-z]|$)|[A-Z][a-z]*/g) || [s];
-    }
-
-    // Nothing by that name: what is a letter or two off. "unfolding dawn" finds Enfolding Dawn. Every word typed has to be close to a word of the name
-    function offBy(a, b, most) {      // letters to change, add or leave out, no more than most
-      if (Math.abs(a.length - b.length) > most) return 9;
-      let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-      for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
-      return row[b.length] <= most ? row[b.length] : 9;
-    }
-    function nearMiss(name, q) {      // how far off, or 9 and more
-      const words = name.toLowerCase().split(/[^a-z]+/).filter(Boolean); let n = 0;
-      for (const x of q.split(/[^a-z]+/).filter(Boolean)) {
-        const most = x.length > 6 ? 2 : x.length > 3 ? 1 : 0; let off = 9;
-        for (const y of words) if (y.startsWith(x)) { off = 0; break; } else if (most && Math.abs(x.length - y.length) <= most) off = Math.min(off, offBy(x, y, most));
-        n += off; if (n > 8) return 9;
-      }
-      return n;
-    }
-    function search(query, game, limit) {
-      const q = query.trim().toLowerCase();
-      if (!q) return [];
-      const meant = window.NOE_SLANG.filter(x => x[1].toLowerCase() === q).map(x => x[0].toLowerCase());        // "pally": Paladin
-      const bare = s => s.replace(/[^a-z]/g, ""), said = bare(q);        // "You're the crazy one!"
-      const [, short, sort] = /^(.+) (support|map)$/.exec(q) || [], SORT = { support: "support", map: "place" };        // "Dunes Map", as the game writes it
-      const scored = [];
-      for (const e of [...entries, ...versions]) {
-        const n = e.name.toLowerCase();
-        let score = -1;
-        const alias = e.alias || (isTerm(e.cat) ? e.desc.toLowerCase().split(", ") : []);
-        if (n === q) score = e.cat === "quote" ? 118 : 200;             // the thing itself before a line someone says
-        else if (short && n === short && e.cat === SORT[sort]) score = 195;
-        else if (n[0] === q[0] && said.length > 3 && bare(n) === said) score = 117;
-        else if (n === "the " + q) score = 120;                                  // "void": The Void too
-        else if ((e.cat === "boss" || e.cat === "god") && n.replace(/^the |^[^,]+, the /, "") === q) score = 108;       // "maven", "originator": who, before what they drop
-        else if ((q.length >= 2 || /^[wl]$/.test(q)) && alias.includes(q)) score = 110;                                              // "pl", "mtx"
-        else if (e.cat === "league" && q.length >= 4 && n.split(" ").some(w => w.startsWith(q))) score = 105;   // "umbra": the league comes first
-        else if (n.startsWith(q)) score = 100 - n.length / 100;
-        else if (n.split(/[\s'-]+/).some(w => w.startsWith(q))) score = 80 - n.length / 100;
-        else if (meant.length && n.split(/[\s'-]+/).some(w => meant.includes(w))) score = 78 - n.length / 100;
-        else if (n.includes(q)) score = 60;
-        else if (q.length >= 2 && alias.some(d => d.startsWith(q))) score = 79;
-        else if (q.length >= 3 && e.desc && e.desc.toLowerCase().includes(q)) score = 45;   // stat text: "light radius"
-        else if (fuzzy(n, q)) score = 20;
-        if (score < 0) continue;
-        if (e.cat === "base" && n !== q) score -= 6;      // plain gear after the things with a story
-        if (!(game === "any" || e.game === "b" || e.game === game)) score -= 30;   // other game: still listed, lower down
-        scored.push([score, e]);
-      }
-      const plain = !scored.length && /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q);        // "Lesser Storm Rune": listed once, as Storm Rune
-      if (plain) return search(plain[1], game, limit);
-      scored.sort((a, b) => b[0] - a[0] || a[1].name.localeCompare(b[1].name));
-      const most = limit || 12;
-      let l = scored.slice(0, most).map(s => s[1]);
-      if (q.length > 3 && !(scored.length && scored[0][0] > 20)) {      // nothing has it as typed: names a letter or two off come before the loose ones
-        const lines = findLines(q, game, most); if (lines.length) return lines;
-        const near = entries.filter(e => !e.hidden && e.cat !== "quote").map(e => [nearMiss(e.name, q) + (game === "any" || e.game === "b" || e.game === game ? 0 : 0.5), e]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || a[1].name.length - b[1].name.length).map(x => x[1]);
-        l = [...new Set([...near, ...l])].slice(0, most);
-      }
-      return l.length < most ? [...l, ...findLines(q, game, most).filter(e => !l.includes(e))].slice(0, most) : l;      // then the long lines
-    }
-
-    function fuzzy(text, q) {
-      let i = 0;
-      for (const ch of text) if (ch === q[i]) i++;
-      return i === q.length && q.length >= 3;
+      // Whose eyes to see it through: the ascendancy, else the class (or one of its ascendancies), else the game. Every one of them should be noticed
+      seenBy = curAsc || (curClass ? (dice() < 0.9 ? curClass : mainAsc || curClass) : "game " + game);
+      // Remixes sound serious, so Silly gets few. With picks, a remix is of one of them.
+      const metaPicked = picked && chips.some(t => t.meta);
+      const phrased = picked && chips.some(t => t.phrase || t.pos === "t");     // a pick with a phrase in it shows it often: OfSouls, WellOfSouls
+      const locked = (opts.lockTokens || []).length > 0, mine = picked && !locked ? (opts.chips || []).map(id => byId.get(id)).filter(Boolean) : null;
+      const styled = opts.frame ? null : styledName({
+        game, recent, tone: curTone, eyes: seenBy, asc: mainAsc, picks: mine && mine.length ? mine : several ? [...new Map(chips.map(t => [t.src.id, t.src])).values()] : null, e: mine && mine.length === 1 ? mine[0] : null,
+        remix: () => (!metaPicked || chips.some(t => !t.meta)) && (picked || !chips.length) ? remixName(pool, picked ? chips : [], buildSeed, game, recent) : null,
+        // Two or more picks in one name: "Giant's Blood" + "Weary Traveller" -> GiantsTraveller, WearyBlood, BloodOfTheTraveller
+        combo: () => comboName(chips, recent, opts.tone)
+      }, t => passes(sizeFits(t, opts), "has not the length that was asked for", t.name) && passes(!madeLately(t, opts), "was made lately", t.name) && passes(!namesClass(t.name, otherClass), "has another class", t.name) && passes(fresh(t.name, t.template, !picked), "is too like the last ones", t.name), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
+      if (styled) return styled;
+      return fromAPattern(opts, { game, pool, picked, chips, several, phrased, metaPicked, buildSeed, recent, otherClass });
     }
 

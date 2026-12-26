@@ -353,6 +353,10 @@ magic medicine royalty legion ambition torment
 a after against all am an and are as at be before but by for from he her his i if im in is it its me my no not of on or our over she so than that the
 their them they this to too us was we were who with without you your
 
+[needs no word of its own]
+// Small words the list under a name says nothing about. Before, After and Against do say something, so they are not among them: TheVowBeforeTheStorm is "{word} Before The {word}"
+the a an of in on to and or but my your me i is it its for with no not at by be was are am so as if we you he she this that from his her our us
+
 [too small to keep]
 // Only text when a name is cut into words to keep: Was and Am can be kept, For can't
 a an and at by for from i im in is my of on or the to with your

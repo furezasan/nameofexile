@@ -22,7 +22,7 @@ The first command makes `js/generator.js`, and the page doesn't work without it.
 ## Test it
 
 ```sh
-node tests/run.mjs quick          # about a minute: broken names, search, pages. After a change to data, text or looks
+node tests/run.mjs quick          # a few minutes: broken names, search, pages. After a change to data, text or looks
 node tests/run.mjs                # everything, how often each kind of name comes up too. After a change to the generator, and before publishing one
 node tests/run.mjs rush blocked   # only these
 SEED=123 node tests/run.mjs rush  # the same names as when it failed: it says which seed that was
@@ -75,7 +75,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `src/generator/making/17-saying-the-tie.js` | Names told by what the graph ties a pick to: when it is their turn, which relative comes in, and the words for each kind of tie. How far each tie counts is in `09-relatives.js` |
 | `src/generator/making/16-lines.js` | Names made out of real lines of the game, with the odds of each at the top and what they all have to get right. The other `16-lines-…` files read the lines, take them apart and put a word of yours in |
 | `src/generator/making/17-tied-to-it.js` | Names about whom and what the game ties a pick to (vows, company, relatives, the class's own people), with the odds of each at the top. What is tied to what is in `15-what-ties-to-what.js` |
-| `src/generator/making/` | How a name is made, step by step |
+| `src/generator/making/` | How a name is made, step by step. It is asked for in `06-generate.js`, rolled in `19-rolling-a-name.js`, held against every rule in `23-the-last-word.js`, and `24-what-a-name-is-made-of.js` says what is in it |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
 | `graph/` | The name graph. `graph/data.js`, `graph/talk.js` (what the townsfolk say, loaded when a name is opened) and `graph/rest.js` (every name with no connections, loaded when you search) are made by `tools/build-graph.mjs`, and `graph/used.js` (the words the generator makes names of, loaded when Words It Uses is opened) by `tools/build-used.mjs`, which it runs at the end; those three from `data/lore-ties.tsv`, `data/town-folk.tsv`, `data/league-things.tsv` and the game's text |

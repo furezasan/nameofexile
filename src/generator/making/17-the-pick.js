@@ -29,7 +29,7 @@
           const lone = !THEMES.NAMES.has(p.word) && !/^(?:meta|build|league|quote)$/.test(x.cat) && !(person && !known(p.word)) && (commonWord(last) || r.template === "told-echo" && !x.name.includes(p.word) || x.cat === "class" || /^(?:base|monster|beast)$/.test(x.cat)) && loneThing(last) && (THING_TOO(last) || !isAdjective(last));
           let put = "";
           if (people && !beside && !/(?:The|My|A|An|No)$/.test(before) && !(k && before.endsWith(r.parts[k - 1].word))) put = "The";
-          else if (((person || r.template === "told-folk") && goesBy(p.word) || lordOf(p.word)) && !beside && r.template !== "told-fuse" && r.template !== "told-echo" && (!before || TITLE_AFTER.test(before) || PUT_THE.test(before))) put = "The";
+          else if (((person || r.template === "told-folk") && goesBy(p.word) || lordOf(p.word) || /^(?:King|Queen|Emperor|Empress)$/.test(p.word)) && !beside && r.template !== "told-fuse" && r.template !== "told-echo" && (!before || TITLE_AFTER.test(before) || PUT_THE.test(before))) put = "The";
           else if (lone && (!after || /Wants$/.test(before) && after === "Back") && PUT_THE.test(before)) put = "The";
           else if (lone && !after && /^told-(?:base|gear)$/.test(r.template) && /[a-z](?:In|With)$/.test(before)) put = vowelSound(p.word) ? "An" : "A";
           else if (lone && !before && r.template === "told-active" && /^(?:Was|Keeps)[A-Z]/.test(after)) put = "The";
@@ -71,7 +71,7 @@
     const LORE_NAMES = ["{t}s{a}", "{t}s{a}", "{a}Of{t}", "{a}For{t}", "{a}Against{t}", "{t}Kept{a}", "{t}Feared{a}", "{a}Before{t}", "{a}Outlived{t}"];
     function loreTale(game, recent, a, asc, e) {      // the pick and somebody the class serves, loves or hates
       const side = classSide(asc, game), t = side.who.length ? pick(side.who) : null, form = pick(LORE_NAMES);
-      if (!t || sameSaid(a, t) || sameSaid(t, a) || e.cat !== "own" && THEMES.NAMES.has(a) && /^\{t\}s|^\{a\}Of/.test(form)) return null;      // nobody owns somebody: DravensGarukhan
+      if (!t || sameSaid(a, t) || sameSaid(t, a) || e.cat !== "own" && (THEMES.NAMES.has(a) || /^(?:boss|god)$/.test(e.cat) && !known(a)) && /^\{t\}s|^\{a\}Of/.test(form)) return null;      // nobody owns somebody: DravensGarukhan
       const l = [[t, side.src(t)], [a, e]];
       return mixName("lore", form.startsWith("{t}s") ? ownerForm(t) + a : form.replace("{t}", t).replace("{a}", a), form.startsWith("{t}") ? l : l.reverse(), recent);
     }

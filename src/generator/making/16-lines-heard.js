@@ -54,6 +54,24 @@
         for (const w of row.who) if (/^From /.test(w)) tieTo(flavourOf, w.slice(5), q); else keepIn(bySpeaker, w, q);
       }
     }
+    /* Which lines have a word in them, so nobody has to read twenty thousand of them for every pick. word -> where the line is, in order. SirusX counts for Sirus too */
+    const wordsAt = {};
+    function linesOf(game) {
+      const all = wholeAll[game];
+      if (!wordsAt[game] || wordsAt[game].rows !== all.length) {
+        const at = new Map(), lines = [], put = (w, i) => { const l = at.get(w); if (!l) at.set(w, [i]); else if (l[l.length - 1] !== i) l.push(i); };
+        for (const r of all) for (let k = 0; k < r.said.length; k++) {
+          const i = lines.push([r, k]) - 1;
+          for (const w of r.said[k].match(/[A-Za-z]+/g) || []) { put(w.toLowerCase(), i); for (let j = 1; j < w.length; j++) if (w.charCodeAt(j) < 97) put(w.slice(0, j).toLowerCase(), i); }
+        }
+        wordsAt[game] = { rows: all.length, at, lines };
+      }
+      return wordsAt[game];
+    }
+    function linesHaving(words, game) {
+      const { at, lines } = linesOf(game), l = words.length === 1 ? at.get(words[0]) || [] : [...new Set(words.flatMap(w => at.get(w) || []))].sort((a, b) => a - b);
+      return l.map(i => lines[i]);
+    }
     // All that somebody says, and what others say of them
     function heardFor(e, game) {
       const key = game + "|" + e.id;
@@ -61,7 +79,8 @@
         const short = e.name.split(", ")[0], bare = short.replace(/^The /, ""), names = [...new Set([e.name, short, bare, ...(/^(?:boss|god)$/.test(e.cat) && THEMES.NAMES.has(bare.split(" ")[0]) ? [bare.split(" ")[0]] : []), "From " + e.name].map(n => game + "|" + n.toLowerCase()))], own = new Set(names.flatMap(n => wholeBy.get(n) || [])), left = [];
         for (const r of own) r.said.forEach((l, i) => left.push([l, r, r.cuts[i]]));
         const about = [], call = e.cat === "class" || bare.length < 4 ? null : bare;
-        if (call) for (const r of wholeAll[game]) if (!own.has(r)) for (let k = 0; k < r.said.length; k++) { const l = r.said[k], i = l.indexOf(call); if (i >= 0 && !/[A-Za-z]/.test(l[i - 1] || " ") && !/[a-z]/.test(l[i + call.length] || " ")) about.push([l, r, r.cuts[k]]); }
+        const first = call && /^[A-Za-z]+/.exec(call);
+        if (call) for (const [r, k] of first ? linesHaving([first[0].toLowerCase()], game) : linesOf(game).lines) if (!own.has(r)) { const l = r.said[k], i = l.indexOf(call); if (i >= 0 && !/[A-Za-z]/.test(l[i - 1] || " ") && !/[a-z]/.test(l[i + call.length] || " ")) about.push([l, r, r.cuts[k]]); }
         heardOf.set(key, { own: shuffled(left), about: shuffled(about), all: [left.filter(x => x[2]), about.filter(x => x[2])] });
       }
       return heardOf.get(key);

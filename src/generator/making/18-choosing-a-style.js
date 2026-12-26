@@ -5,13 +5,13 @@
       //            ascendancy  class  neither  more     ascendancy  class  neither   and a class
       tied:     [  34,  34,  34,  28,   0,   0,   4,    28],     // TangmazuRush, KitavaAfterUtula: told by what the graph ties it to: 17-saying-the-tie.js
       ties:     [   8,   6,  11,   9,   4,   4,   0,     6],     // SirusGuardsTheCrown, TheKingsBurntBride: whom and what the game ties it to
-      lines:    [   9,  12,  23,  18,  29,  26,  27,    14],     // HeSeemsSoGentle, FallBeforeKaom: what somebody said, as it was or with your word in it
+      lines:    [   9,  12,  23,  18,  29,  30,  27,    14],     // HeSeemsSoGentle, FallBeforeKaom: what somebody said, as it was or with your word in it
       pick:     [  24,  23,   5,  12,  13,  13,   3,    10],     // TheMistsFearedFlame, CrimsonTusk: what the pick is, does and is made of
       run:      [  11,  12,  14,   7,  24,  23,  19,     7],     // Dreadfrost, Skelferno: two words run together
       ear:      [   3,   5,   3,   4,   7,   7,   7,     4],     // KaomsKeenKnife, KingOfKings: made for the ear
       talk:     [   5,   2,   5,   0,   5,   5,   6,     0],     // LabRush, DelveFarmer: how players talk
       mix:      [   1,   1,   1,  18,   0,   0,   0,    28],     // SapphireHeartOfTukohama: two picks or more in one name
-      patterns: [   5,   5,   4,   4,  18,  22,  34,     3],     // AllegedlyTanky, WakeNotKitava: the TEMPLATES of 03-patterns.js, the jokes among them
+      patterns: [   5,   5,   4,   4,  18,  18,  34,     3],     // AllegedlyTanky, WakeNotKitava: the TEMPLATES of 03-patterns.js, the jokes among them
     };
     // How a tone, or a meme, leans on a whole group: Epic has little to say in the way players talk, Silly is there for the jokes, and a meme has patterns of its own.
     // sillyPick is Silly with one pick. With two or more it doesn't lean: those need the names that hold them all

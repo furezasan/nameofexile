@@ -3,13 +3,23 @@
        pick, UnforgivingPier, as the phrase itself may well be taken. Where every phrase begins and ends is worked out beforehand by tools/cut-phrases.mjs */
     const CUT_SIGNS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ", CUT_SORTS = ["sentence", "clause", "part", "act", "look", "of", "where", "both", "take", "is"], SWAPS_LAST = new Set(["look", "of", "where", "both", "take"]);
     const saidLately = [], DET_SAID = /^(?:the|a|an|my|your|his|her|their|our|its|this|that|no|every)$/i, NOT_ITS_NAME = new Set("with from into that this them their there which other lesser greater perfect superior support".split(" "));
-    const cutAt = (line, cuts, k) => { const n = CUT_SIGNS.indexOf(cuts[k * 3 + 2]), from = CUT_SIGNS.indexOf(cuts[k * 3]) * 62 + CUT_SIGNS.indexOf(cuts[k * 3 + 1]), ws = line.split(" ").slice(from, from + n % 5 + 2).map(w => w.replace(/[\u2018\u2019]/g, "'").replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "")).filter(Boolean); return { ws, text: ws.join(" "), sort: CUT_SORTS[Math.floor(n / 5)] }; };
-    const cutsIn = (line, cuts) => Array.from({ length: Math.floor((cuts || "").length / 3) }, (_, k) => cutAt(line, cuts, k));
+    const cutWord = w => w.replace(/[\u2018\u2019]/g, "'").replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+    function cutsIn(line, cuts) {
+      if (!cuts) return [];
+      const all = line.split(" "), out = [], clean = [];      // the words once, not once for every phrase
+      for (let k = 0; k + 2 < cuts.length; k += 3) {
+        const n = CUT_SIGNS.indexOf(cuts[k + 2]), from = CUT_SIGNS.indexOf(cuts[k]) * 62 + CUT_SIGNS.indexOf(cuts[k + 1]), ws = [];
+        for (let i = from, to = Math.min(all.length, from + n % 5 + 2); i < to; i++) { const w = clean[i] === undefined ? (clean[i] = cutWord(all[i])) : clean[i]; if (w) ws.push(w); }
+        out.push({ ws, text: ws.join(" "), sort: CUT_SORTS[Math.floor(n / 5)] });
+      }
+      return out;
+    }
+    const cutAt = (line, cuts, k) => cutsIn(line, cuts.slice(k * 3, k * 3 + 3))[0];
     const richIn = l => l.reduce((n, x) => n + x[2].length / 3, 0);
     // The lines with a word in them, and only those phrases that have it too
     function linesWith(words, game) {
       const re = new RegExp("(?:^|[^A-Za-z])(?:" + words.join("|") + ")(?:s|es)?(?![A-Za-z])", "i"), out = [];
-      for (const r of wholeAll[game]) for (let i = 0; i < r.said.length; i++) if (r.cuts[i] && re.test(r.said[i])) { const c = cutsIn(r.said[i], r.cuts[i]).map((x, k) => (re.test(x.text) ? r.cuts[i].slice(k * 3, k * 3 + 3) : "")).join(""); if (c) out.push([r.said[i], r, c]); }
+      for (const [r, i] of linesHaving(words.flatMap(w => [w, w + "s", w + "es"]), game)) if (r.cuts[i] && re.test(r.said[i])) { const c = cutsIn(r.said[i], r.cuts[i]).map((x, k) => (re.test(x.text) ? r.cuts[i].slice(k * 3, k * 3 + 3) : "")).join(""); if (c) out.push([r.said[i], r, c]); }
       return out;
     }
     /* What there is to say of a pick. bags: { l: [line, row, cuts, by whom], w: how often, whole: how often as it is }. rich: how many phrases of its own, and about it.

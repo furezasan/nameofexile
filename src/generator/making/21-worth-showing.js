@@ -1,5 +1,5 @@
     /* ---------- The one check: what is wrong with a finished name ----------
-       Every rule that turns a name down for what it says is here, once. A name is held against them while it is rolled (reads), and again when nothing about it changes any more (settled, in 22-after-a-name.js):
+       Every rule that turns a name down for what it says is here, once. A name is held against them while it is rolled (reads), and again when nothing about it changes any more (settled, in 23-the-last-word.js):
        names around a kept or a typed word, those from rescue and those a short form or a plural was put into come by here like all others.
        Each: why, when it is given up ("never", or after how many goes), and what is wrong. m: what the name was made with, see madeWith */
     const NEVER = Infinity, LAST = 29;      // LAST: only the last go may have it, rather than no name at all
@@ -16,6 +16,7 @@
       article: ["has a for an, or an for a", LAST, (r, m) => !m.typed && BAD_ARTICLE.test(r.name) && !BAD_ARTICLE.test(m.was)],
       stumbles: ["is hard to read", LAST, (r, m) => stumbles(r) && !STUMBLE.test(m.was)],
       title: ["gives somebody the wrong title", LAST, (r, m) => !m.typed && wrongTitle(r.name, m.game) && !wrongTitle(m.was, m.game)],
+      sorts: ["says a kind of the", LAST, (r, m) => SORT_OF.test(r.name) && !SORT_OF.test(m.was)],      // MyKindOfVerdict, not MyKindOfTheVerdict
       sign: ["has a stray sign of the game's own text", LAST, r => /Italic/.test(r.name)],
       twice: ["says a word twice", LAST, (r, m) => !TWICE_SAID.test(r.template) && saidTwice(r) && ![...counted(m.was).values()].some(n => n > 1)],
       line: ["is a whole line, not a remade one", LAST, (r, m) => !LINE_WHOLE.test(r.template) && !m.typed && wholeLines.has(r.name.toLowerCase())],
