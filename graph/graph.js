@@ -407,10 +407,9 @@
     const b = $("beyond"), [name, line] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, X = px(r), Y = py(r), keep = [$("key"), $("motion").parentNode].filter(o => o.offsetWidth).map(o => [o.offsetLeft - 12, o.offsetTop - 12, o.offsetLeft + o.offsetWidth + 12]);
     const over0 = (s, u) => s / (Math.abs(u) || 1e-6), dirOf = (x, y) => { const d = Math.hypot(X - x, Y - y) || 1; return [(X - x) / d, (Y - y) / d]; }, gapOf = (ux, uy) => Math.min(over0(w / 2, ux), over0(h / 2, uy)) + 12;
     let [ux, uy] = dirOf(W / 2, H / 2); const far = Math.min(over0(W / 2, ux), over0(H / 2, uy)) - gapOf(ux, uy) - 100, x = Math.max(w / 2 + 40, Math.min(W - w / 2 - 40, W / 2 + ux * far)); let y = H / 2 + uy * far, gap = 0, long = 0;
-    for (let tries = 0; tries < 40; tries++, y -= 10) {      // higher, until neither lies on the legend or the buttons
-      [ux, uy] = dirOf(x, y); gap = gapOf(ux, uy); const end = Math.min(over0(ux < 0 ? x : W - x, ux), over0(uy < 0 ? y : H - y, uy)); long = end - gap;
-      for (let d = gap; d < end; d += 4) { const p = x + ux * d, q = y + uy * d; if (keep.some(k => p > k[0] && p < k[2] && q > k[1])) { long = d - gap; break; } }
-      if (long >= 60 && !keep.some(k => x - w / 2 < k[2] && x + w / 2 > k[0] && y + h / 2 > k[1])) break;
+    for (let tries = 0; tries < 40; tries++, y -= 10) {      // higher, until the name is well clear of the legend and the buttons; the line runs on behind them
+      [ux, uy] = dirOf(x, y); gap = gapOf(ux, uy); long = Math.min(over0(ux < 0 ? x : W - x, ux), over0(uy < 0 ? y : H - y, uy)) - gap;
+      if (!keep.some(k => x - w / 2 < k[2] && x + w / 2 > k[0] && y + h / 2 > k[1] - 48)) break;
     }
     name.style.transform = `translate(${Math.round(x - w / 2)}px, ${Math.round(y - h / 2)}px)`; line.style.width = long.toFixed(1) + "px"; line.style.transform = `translate(${(x + ux * gap).toFixed(1)}px, ${(y + uy * gap - 1).toFixed(1)}px) rotate(${Math.atan2(uy, ux).toFixed(3)}rad)`;
   }
