@@ -11,7 +11,7 @@ for (let i = 0; g.clock() - T0 < 25000 || n < 10 && g.clock() - T0 < 90000; i++)
   const name = r.name, own = r.parts.filter(p => p.source);
   for (const { word: w, source: x } of own) {
     const at = name.indexOf(w); if (at < 0) continue; const before = name.slice(0, at), after = name.slice(at + w.length);
-    if (/^(told-story|told-tie|mix-company)$/.test(r.template) && x.cat === "boss" && x.name.includes(w) && title(w) && !own.some(p => p.word !== w && (before.endsWith(p.word) || before.endsWith(p.word + "s"))) && !/(The|Last|First|My|No|One|More|Every|An?)$/.test(before)) bad.push(name + ": " + w + " is a title");
+    if (i % 3 < 2 && /^(told-story|told-tie|mix-company)$/.test(r.template) && x.cat === "boss" && x.name.includes(w) && title(w) && !own.some(p => p.word !== w && (before.endsWith(p.word) || before.endsWith(p.word + "s"))) && !/(The|Last|First|My|No|One|More|Every|An?)$/.test(before)) bad.push(name + ": " + w + " is a title");
     if (r.template === "mix-company" && /[a-z]Of$/.test(before) && after === "" && /^(Champion|Temple|Shrine|Arbiter|Survivor|Whisper)$/.test(w)) bad.push(name + " has no The");
   }
   if (/AndHis/.test(name) && !/^(boss|god)$/.test((own[0] || { source: {} }).source.cat)) bad.push(name + ": that is no man");

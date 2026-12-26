@@ -90,8 +90,9 @@
       fits: ["{x}Needs{a}", "{a}CarriesMy{x}", "{x}NoWait{a}", "{a}OrNo{x}", "{x}MinusThe{a}", "{a}FixedMy{x}"], made: ["{a}MinusThe{x}", "Chanced{a}Into{x}", "{a}NoWait{x}", "ThisIsNo{x}Just{a}"], worn: ["{a}IsJust{x}", "Chanced{x}Into{a}", "{x}NoWait{a}"],
       folk: ["{x}Blames{a}", "{x}Dumped{a}", "{a}Owes{x}Rent", "{x}Sold{a}", "{x}StoleMy{a}"], near: ["{x}ThenOops{a}", "{a}AndMaybe{x}", "SkippedThe{x}For{a}"], kin: ["{x}AteMy{a}", "{x}ButMostly{a}", "{a}OrMaybe{x}", "{a}Dumped{x}", "NotThe{x}The{a}", "{x}Taxed{a}", "{a}Ghosted{x}", "{x}SatOnMy{a}", "{a}Blames{x}", "{x}Carried{a}", "{a}TrippedOn{x}", "Mostly{x}Some{a}", "{x}AndHis{a}", "{a}Owes{x}"]
     };
-    // A plain thing after Of has its The (ExpeditionOfTheChampion), and what is no man has no "his"
-    const ofWhat = (form, k, w, name) => (/^[A-Z][a-z]+$/.test(w) ? form.replace("Of{" + k + "}", (THEMES.NAMES.has(w) ? "Of" : mixOf(w, name).slice(0, -w.length)) + "{" + k + "}") : form);
+    // A plain thing after Of has its The (ExpeditionOfTheChampion), what can be counted is said as many (DoedreButMostlyCurses), and what is no man has no "his"
+    const asMany = (form, k, w, name) => (form.includes("ButMostly{" + k) && !name && oneOf(w) && plural(w).startsWith(w) && !loosely() ? form.replace("ButMostly{" + k + "}", () => "ButMostly" + plural(w)) : form);
+    const ofWhat = (form, k, w, name) => asMany(/^[A-Z][a-z]+$/.test(w) ? form.replace("Of{" + k + "}", (THEMES.NAMES.has(w) ? "Of" : mixOf(w, name).slice(0, -w.length)) + "{" + k + "}") : form, k, w, name);
     const whoseOwn = (form, x) => (form.includes("AndHis") ? form.replace("AndHis", !/^(?:boss|god)$/.test(x.cat) ? "AndIts" : x.name.split(/[^A-Za-z]+/).some(w => FEMALE(w)) ? "AndHer" : "AndHis") : form);
     function pairTale(c) {      // two picks together: by what ties them if something does, else side by side
       const l = shuffled(c.picks || []).filter(x => !["meta", "build", "quote", "class", "mtx", "expansion"].includes(x.cat)), [x, a] = c.tie ? [c.tie.x, c.tie.a] : l;

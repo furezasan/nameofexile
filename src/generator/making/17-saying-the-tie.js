@@ -133,9 +133,10 @@
     // words: { a: [word, whose] }. The is left out where it makes the name too long, but not before a title: InkOfTheAwakener, or another name
     function tieFilled(kind, form, words, recent) {
       const used = [...form.matchAll(/\{t?([a-z])[s+1]?\}/g)].map(m => m[1]); if (used.some(k => !words[k])) return null;
+      const loose = loosely(), one = loose && /TooMuch|ButMostly/.test(form);
       const fill = the => { let last = null; return form.replace(/\{(t?)([a-z])([s+1]?)\}|\{([A-Z][a-z]+)\}/g, (m, t, k, s, verb, at) => { if (verb) return last && severalOf(last) ? verb.replace(/s$/, "") : verb; const [o, x] = words[k]; last = o;
-        const title = isTitle(o, x) && !/(?:No|Last|One|More)$/.test(form.slice(0, at)) && !form.startsWith("Signature", at + m.length), ofOne = kind === "known" && x.cat !== "concept" && /(?:Of|For|By|To|From)$/.test(form.slice(0, at)) && onlyOne(o);
-        return (title || (t || ofOne) && the && !noThe(o) ? "The" : s === "1" ? onlyOne(o) : "") + (s === "s" ? ownerForm(o.w) : s === "+" && onlyOne(o) ? plural(o.w) : o.w); }).replace(/TheThe/g, "The").replace(/^TooMuch/, () => (onlyOne(words.b[0]) || severalOf(words.b[0]) ? "TooMany" : "TooMuch")); };
+        const title = !loose && isTitle(o, x) && !/(?:No|Last|One|More)$/.test(form.slice(0, at)) && !form.startsWith("Signature", at + m.length), ofOne = kind === "known" && x.cat !== "concept" && /(?:Of|For|By|To|From)$/.test(form.slice(0, at)) && onlyOne(o);
+        return (title || (t || ofOne) && the && !noThe(o) ? "The" : s === "1" ? onlyOne(o) : "") + (s === "s" ? ownerForm(o.w) : s === "+" && !one && onlyOne(o) ? plural(o.w) : o.w); }).replace(/TheThe/g, "The").replace(/^TooMuch/, () => (!one && onlyOne(words.b[0]) || severalOf(words.b[0]) ? "TooMany" : "TooMuch")); };
       if (used.some(k => form.includes("{" + k + "s}") && /ed$/.test(words[k][0].w) && isAdjective(words[k][0].w))) return null;      // Deserted has no warden of its own
       const n = fill(true).length <= MAX_LEN ? fill(true) : fill(false), ks = [...new Set(used)];
       if (new Set(ks.map(k => single(words[k][0].w).toLowerCase())).size < ks.length) return null;

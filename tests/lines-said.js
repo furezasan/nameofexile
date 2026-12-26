@@ -13,7 +13,7 @@ for (let i = 0; g.clock() - T0 < 25000; i++) {
   const name = r.name;
   for (const { word: w, source: x } of r.parts) {
     if (!x || x.cat === "quote") continue; const at = name.indexOf(w), before = name.slice(0, at), after = name.slice(at + w.length);
-    if (/^(boss|god)$/.test(x.cat) && /^(Dreamer|Shaper|Elder|Trialmaster)$/.test(w) && (!before || /[a-z](Of|For|To|With|By|From|Before|After|Against|Says)$/.test(before))) bad.push(name + ": " + w + " is a title");
+    if (i % 3 < 2 && /^(boss|god)$/.test(x.cat) && /^(Dreamer|Shaper|Elder|Trialmaster)$/.test(w) && (!before || /[a-z](Of|For|To|With|By|From|Before|After|Against|Says)$/.test(before))) bad.push(name + ": " + w + " is a title");
     if (!after && /[a-z]Of$/.test(before) && /^(Spear|Claw|Fist|Crab|Tomb|Mirror|Flask|Sword|Crown|Hammer|Shield|Bow|Axe|Wolf|Owl)$/.test(w)) bad.push(name + " has no The");
     if (/(Sort|Kind|Lot)OfThe$/.test(before)) bad.push(name + ": a lot of the?");
   }

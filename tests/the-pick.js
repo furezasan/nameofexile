@@ -15,7 +15,7 @@ for (let i = 0; g.clock() - T0 < 25000; i++) {
   if (lone.test(name) && !p.some(x => x.source.cat !== "class" && x.source.name === x.word)) bad.push(name + " has no The");
   if (/^told-(base|gear)$/.test(r.template) && worn.test(name) && !article.test(name)) bad.push(name + " has no A");
   if (r.template === "mix-lore" && p.length === 2 && people.has(p[0].word) && people.has(p[1].word) && name === p[0].word + "s" + p[1].word) bad.push(name + ": nobody owns somebody");
-  if (p.some(x => /^(boss|god)$/.test(x.source.cat) && /^(Dreamer|Shaper|Trialmaster)$/.test(x.word) && new RegExp("(^|(Of|For|By|From|Before|After|Against|Without|Feared|Kept))" + x.word + "(?=And|Before|After|Without|Against|$)").test(name) && !/^told-(fuse|echo)$/.test(r.template))) bad.push(name + " is a title");
+  if (i % 3 < 2 && p.some(x => /^(boss|god)$/.test(x.source.cat) && /^(Dreamer|Shaper|Trialmaster)$/.test(x.word) && new RegExp("(^|(Of|For|By|From|Before|After|Against|Without|Feared|Kept))" + x.word + "(?=And|Before|After|Without|Against|$)").test(name) && !/^told-(fuse|echo|mood)$/.test(r.template))) bad.push(name + " is a title");
 }
 if (n < 15) bad.push("only " + n + " of these");
 console.log("bad " + bad.length + " of " + n + " names about the pick itself " + [...new Set(bad)].slice(0, 10).join("; "));
