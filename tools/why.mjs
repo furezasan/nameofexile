@@ -27,7 +27,7 @@ for (const c of calls) {
   if (String(n) !== which && name !== which) continue;
   found = true; const o = JSON.parse(c.given).find(x => x && typeof x === "object") || {};
   console.log(`${n}. ${name}   (${c.how}, seed ${c.seed}${c.stops ? ", ran out of time " + c.stops.length + " times" : ""})\n${["game", "cls", "asc", "tone", "size"].filter(k => o[k]).map(k => k + " " + o[k]).join(", ")}${(o.chips || []).length ? ", with " + o.chips.map(id => (fresh.byId.get(id) || { name: id }).name).join(" and ") : ""}\n`);
-  const SAY = { group: g => "kind of name: " + g, style: (s, x) => `  ${s} made ${x}`, nothing: s => `  ${s}: nothing that holds up`, no: (x, why) => `    turned down: ${x}, ${why}`, tied: (x, t) => `  tied made ${x} (${t})`, found: (x, t, all, s) => `candidate: ${x} (${t}), ${all}${s ? ", " + s : ""}`, best: x => "best of these: " + x, reworded: (a, b) => `reworded: ${a} is now ${b}` };
+  const SAY = { group: g => "kind of name: " + g, style: (s, x) => `  ${s} made ${x}`, nothing: s => `  ${s}: nothing that holds up`, no: (x, why) => `    turned down: ${x}, it ${why}`, tied: (x, t) => `  tied made ${x} (${t})`, found: (x, t, all, s) => `candidate: ${x} (${t}), ${all}${s ? ", " + s : ""}`, best: x => "best of these: " + x, reworded: (a, b) => `reworded: ${a} is now ${b}` };
   for (const [what, ...about] of steps) console.log(SAY[what](...about));
   if (made) console.log("\nmade by " + made.template + (made.group ? ", of the group " + made.group : "") + "\n" + (made.parts || []).map(p => `  ${p.word}${p.source ? ` from ${p.source.name} (${p.source.cat})` : ""}`).join("\n"));
   break;

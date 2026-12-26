@@ -108,7 +108,7 @@
       if (locked && owns.length) opts = ownLocks(opts, owns);
       if (owns.length > 1 && !opts.together) return takeTurns({ ...opts, together: true }, owns, locked);
       if (locked) {
-        const r = mostOf(() => { let r = null; for (let k = 0; k < 6; k++) { r = lockedName(opts) || r; if (!r || sizeFits(r, opts)) break; } return r; }, opts, 14);
+        const r = mostOf(() => { let r = null; for (let k = 0; k < 6; k++) { r = lockedName(opts) || r; if (!r || holdsUp(r, opts, k, WHILE_ROLLED) && sizeFits(r, opts)) break; } return r; }, opts, 14);
         for (const e of owns) if (r && r.name.includes(e.name) && !r.parts.some(p => p.source && p.source.id === e.id)) r.parts = [...r.parts, { word: e.name, source: { id: e.id, name: e.name, cat: e.cat } }];
         return remember(r);      // little room left: another try often finds a fit
       }
@@ -375,15 +375,15 @@
         const check = parts.map(p => (seq.includes(p) ? { w: p.w, pos: "x", src: null } : p));
         if (!placed(name) || recent.has(name.toLowerCase()) || !valid(name, check, {})) continue;
         if (cls && !others.length && namesClass(name, otherClassNames(cls, opts.asc)) && !namesClass(from, otherClassNames(cls, opts.asc))) continue;
-        const ref = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null);
-        return { name, template: "lock", pattern: null, parts: parts.map(p => ({ word: p.w, source: ref(seq.includes(p) ? byId.get(p.id) : p.src || byFull.get(p.w.toLowerCase())), ...(seq.includes(p) && (opts.from.parts || []).some(q => q.kin && q.word === p.w) ? { kin: true } : {}) })),
+        const ref = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null), here = e => e && (e.game === "b" || e.game === game), inThisGame = w => { const e = byFull.get(w.toLowerCase()); return here(e) ? e : (byName.get(w) || []).find(here); };      // Grove is a place of one game only
+        return { name, template: "lock", pattern: null, parts: parts.map(p => ({ word: p.w, source: ref(seq.includes(p) ? byId.get(p.id) : p.src || inThisGame(p.w)), ...(seq.includes(p) && (opts.from.parts || []).some(q => q.kin && q.word === p.w) ? { kin: true } : {}) })),
           variants: variants(name, parts.map(p => p.w), { id: "lock" }) };
       }
       return null;
     }
     // Game talk stays out of Epic unless it was picked, and "a"/"an" have to agree
     const SLANG = /(?:^|[a-z])(Tink|Loot|Stash|Reroll|Vendor|Nerfs?|Lag|Lagging|Patch|Patches|Meta|Wallet|Rng|Gaming|Maps|Taxes|Guides|Trade|Wiki|Fun|Advice|Feedback|Touching|Criticism|Oops|Oopsie|Respec|Zoomer|Bot|Bricked|Juice|Juiced|Afk|Science|Dps|Build|Divs|Overleveled|Underleveled|Logic|Sixlink|Ragequit|Salvage|Craft|Ninja|Boys|Grind|Cooked|Washed|Carry|Reason|OneMoreMap|Awh|Oops|Heh|Huh|Whoa|Hey|Ya|Yer|Bro|Okay|Ok|Hah|Eh|Seasick|Training|Clout|Divines|Exalts|Content|Jackass|Hahaha|Haha|Jiff|Ugh|Ahh|Ahhh|Ach|Mmm|Nope|Pls|Drop|Hideout|Campaign|Sleep(?=$)|Yay|Whoops|Uhh|Uh|Hmm|Umm)(?![a-z])/;
-    const BAD_ARTICLE = /(?:^|[a-z])(?:A(?!One|Uni|Use|Once|Eu)[AEIOU][a-z]|An(?!Hour|Honest|Heir)[B-DF-HJ-NP-TV-Z][a-z])/;
+    const BAD_ARTICLE = /(?:^|[a-z]|(?:^|[a-z])I)(?:A(?!One|Uni|Use|Once|Eu)[AEIOU][a-z]|An(?!Hour|Honest|Heir)[B-DF-HJ-NP-TV-Z][a-z])/;
     // Made-up forms (Egged, Ribbed) are for the other tones, bar the ones with some menace
     const wholeLines = new Set(entries.filter(e => e.cat === "quote" && / \S+ /.test(e.name)).map(e => e.full.toLowerCase()));      // lines are there to be remade, not copied
     const oddWords = new Set(), GOOD_ODD = new Set("Rotted Blooded Griefed Frosted Scarred Burned Fanged Bladed Thorned Crowned Flamed Reaper Slasher Howler Crusher Hunter Killer Sinner Harper Breaker Ripper Scourer Mauler Watcher Drowned Slayer Fallen Cloaked Masked Veiled Haunted Horned Gutted Branded Shocked Stunned".split(" "));
@@ -391,27 +391,8 @@
     for (const e of entries) for (const t of e.tokens) if (t.loose && !GOOD_ODD.has(t.w)) oddWords.add(t.w);
     yield;
     for (const e of entries) for (const t of e.tokens) if (!t.loose) oddWords.delete(t.w);
+    // Whether a name just rolled is worth going on with: see 21-worth-showing.js
     function reads(r, opts) {
-      const mine = (opts.chips || []).concat((opts.lockTokens || []).map(t => t && t.src && t.src.id)).map(id => byId.get(id)).filter(Boolean);
-      const held = w => mine.some(e => e.full.includes(w) || e.tokens.some(t => t.w.includes(w)));
-      const a = BAD_ARTICLE.exec(r.name);
-      if (a && !mine.some(e => e.cat === "own")) return false;
-      if (wholeLines.has(r.name.toLowerCase()) && !/^(?:told-line|quote)$/.test(r.template) && !mine.some(e => e.cat === "own")) return false;
-      if (r.template === "quote" && mine.some(e => e.full === r.name && e.cat === "quote") && dice() < 0.95) return false;
-      // Only the chosen game's things, and no other shield's name on a unique shield: Svalinn is no Goldworked Tower Shield
-      const game = opts.game || "1", slots = new Set(mine.filter(e => e.cat === "unique").flatMap(e => e.links.filter(k => SLOT_KIND.test(k)))), worn = mine.filter(e => e.cat === "unique").flatMap(e => wornOn.get(game + "|" + e.name) || []);
-      for (const p of r.parts) {
-        const x = p.source && !p.kin && byId.get(p.source.id);
-        if (!x || mine.includes(x)) continue;
-        if (x.game !== "b" && x.game !== game) return false;
-        if (x.cat === "base" && slots.size && !worn.includes(x.name) && x.links.some(k => slots.has(k))) return false;
-      }
-      if (/Italic/.test(r.name)) return false;             // a stray formatting tag in the game's own text
-      if (opts.tone !== "epic") return true;
-      const first = r.parts.length && r.parts[0].word || "";
-      if (!mine.length && /^(the-short-suffix|short-suffix|participle)$/.test(r.template) && first.length > 6) return false;      // Ragetongue, not Backwashskin
-      if (!mine.length && r.parts.some(p => oddWords.has(p.word))) return false;
-      if (r.template === "shorthand" && !mine.length) return false;
-      const m = SLANG.exec(r.name);
-      return !m || held(m[1]);
+      if (r.template === "quote" && (opts.chips || []).some(id => (byId.get(id) || {}).full === r.name) && dice() < 0.95) return passes(false, "is the line as it is", r.name);
+      return holdsUp(r, opts, 0, WHILE_ROLLED);
     }

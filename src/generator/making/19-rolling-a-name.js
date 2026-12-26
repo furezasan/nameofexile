@@ -37,7 +37,7 @@
         const some = (opts.chips || []).length > 3 && k % 4 ? { ...opts, chips: [...new Set([...opts.chips.slice(0, k % 4 === 3 ? 2 : 3), ...owns.slice(0, 1)])] } : opts;
         const r = generateOnce(some);
         if (!r) { if (k) break; return null; }
-        if (ok && !ok(r)) { note("no", r.name, "your word is not in it"); if (tooLong(t0, 60)) break; continue; }
+        if (ok && !ok(r)) { note("no", r.name, "leaves out your word"); if (tooLong(t0, 60)) break; continue; }
         const got = wants.length ? showsOf(r, wants).concat(itemTurn ? turnKept(r) : []).reduce((s, x) => s * 2 + (x ? 1 : 0), 0) : full, s = n > 1 ? taste(r, opts) + dice() * 1.5 + (mineToo && classSeen(r, mineToo) ? 1.2 : 0) : 0;
         if (got > reach || (got === reach && s > top)) { best = r; top = s; }
         if (got > reach) { reach = got; good = 0; }
@@ -96,13 +96,13 @@
     function generateOnce(opts) {
       let r = null;
       if (groupTurn && groupTurn.tied) {
-        for (let k = 0; k < 3; k++) { r = byItsKin(groupTurn.tied, opts); if (r) note("tied", r.name, r.template); if (r && passes(sizeFits(r, opts), "length", r.name) && passes(!madeLately(r, opts), "too like the last ones", r.name)) return r; }
+        for (let k = 0; k < 3; k++) { r = byItsKin(groupTurn.tied, opts); if (r) note("tied", r.name, r.template); if (r && passes(sizeFits(r, opts), "has not the length that was asked for", r.name) && passes(!madeLately(r, opts), "was made lately", r.name)) return r; }
         groupTurn.tied = null;
       }
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
-        if (r && k < 5 && longJoke(r, opts) && dice() < SHORTER_JOKES) { note("no", r.name, "a long joke"); continue; }
-        if (!r || passes(reads(r, opts), "reads badly", r.name) && (k > 5 || passes(sizeFits(r, opts), "length", r.name) && passes(!madeLately(r, opts), "too like the last ones", r.name))) return r;
+        if (r && k < 5 && longJoke(r, opts) && dice() < SHORTER_JOKES) { note("no", r.name, "is a long joke"); continue; }
+        if (!r || reads(r, opts) && (k > 5 || passes(sizeFits(r, opts), "has not the length that was asked for", r.name) && passes(!madeLately(r, opts), "was made lately", r.name))) return r;
       }
       return r;
     }
@@ -208,7 +208,7 @@
         remix: () => (!metaPicked || chips.some(t => !t.meta)) && (picked || !chips.length) ? remixName(pool, picked ? chips : [], buildSeed, game, recent) : null,
         // Two or more picks in one name: "Giant's Blood" + "Weary Traveller" -> GiantsTraveller, WearyBlood, BloodOfTheTraveller
         combo: () => comboName(chips, recent, opts.tone)
-      }, t => passes(sizeFits(t, opts), "length", t.name) && passes(!madeLately(t, opts), "too like the last ones", t.name) && passes(!namesClass(t.name, otherClass), "another class", t.name) && passes(fresh(t.name, t.template, !picked), "worn out", t.name), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
+      }, t => passes(sizeFits(t, opts), "has not the length that was asked for", t.name) && passes(!madeLately(t, opts), "was made lately", t.name) && passes(!namesClass(t.name, otherClass), "has another class", t.name) && passes(fresh(t.name, t.template, !picked), "is too like the last ones", t.name), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
       if (styled) return styled;
 
       let tplW = null, tplSum = 0;
@@ -281,9 +281,9 @@
         if (!held.every(p => holds(name, p.meta ? metaStem(p.w) : p.w) || (/^(wear|slash-own|secret-|mule-|fits-)/.test(tpl.id) && !(opts.lockTokens || []).includes(p)))) continue;   // some patterns can drop a word: a pick never gets dropped
         if (namesClass(name, otherClass)) continue;
         if (sized) { const ok = sizeFits({ name, template: tpl.id }, opts); if (!picked) sized[ok ? "yes" : "no"]++; if (!ok) continue; }
-        if (!passes(valid(name, parts, tpl), "not a good " + tpl.id, name) || !passes(!recent.has(name.toLowerCase()), "made before", name)) continue;
+        if (!passes(valid(name, parts, tpl), "does not suit " + tpl.id, name) || !passes(!recent.has(name.toLowerCase()), "was made before", name)) continue;
         if (opts.frame && (pieceAt(name, opts.frame) < 0 || parts.some(p => p.w.includes(opts.frame)))) continue;
-        if (!passes(fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame), "worn out", name)) continue;   // relaxed late, and when picks narrow things
+        if (!passes(fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame), "is too like the last ones", name)) continue;   // relaxed late, and when picks narrow things
         const srcOf = p => p.src || byFull.get(p.w.toLowerCase()) || null;
         // The pattern, for names partly built from word lists: "No {who} {verb} Alone"
         let pattern = null;

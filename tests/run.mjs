@@ -66,6 +66,7 @@ const TESTS = {
   labels: [1, t => none(t, /\bbad (\d+)/g)],
   site: [1, t => /^ok /.test(t)],
   graph: [1, t => /^ok /.test(t)],
+  worth: [1, t => /^ok /m.test(t)],
   replay: [1, t => /^same again/m.test(t)],
   ids: [1, t => /each with its own id/.test(t)],
   ways: [1, t => /every way leads there/.test(t)],
@@ -82,7 +83,7 @@ const TESTS = {
 };
 const ALONE = ["loading", "speed"];      // they measure time
 // What goes wrong when names, texts or pages change. How often each kind of name comes up is for the full run: that is only for a change to the generator, and before publishing one
-const QUICK = "pairs own-words blocked bases slang wording labels truths boxes colours credited agree graph replay ids ways patches site bodies kin-swap trace explained again leagues vaal kept cuts rest loading".split(" ");
+const QUICK = "pairs own-words blocked bases slang wording labels truths boxes colours credited agree graph replay worth ids ways patches site bodies kin-swap trace explained again leagues vaal kept cuts rest loading".split(" ");
 const asked = process.argv.slice(2), twice = asked.includes("--twice"), share = (asked.find(a => /^\d+\/\d+$/.test(a)) || "").split("/").map(Number), want = asked.includes("quick") ? [...new Set([...QUICK, ...asked.filter(a => TESTS[a])])] : asked.filter(a => TESTS[a]), jobs = [];
 const unknown = asked.filter(a => !TESTS[a] && a !== "--twice" && a !== "quick" && !/^\d+\/\d+$/.test(a));
 if (unknown.length) { console.log("No check called " + unknown.join(", ") + ". There are: " + Object.keys(TESTS).join(", ")); process.exit(1); }

@@ -275,16 +275,6 @@
     const holdsAny = (name, never) => (never || []).some(x => wordsOf(x).some(w => holdsWord(name, w)));
     // Made from it or named after it; an entry's own words are let through when they are ordinary ones, like the Chaos of Chaos Inoculation
     const barred = (r, never) => holdsAny(r.name, never) || (r.parts || []).some(p => p.source && never.includes(p.source.id));
-    function without(make, never, tries) {
-      if (!never || !never.length) return make();
-      const t0 = performance.now();
-      for (let k = 0; k < tries && !tooLong(t0, 1500); k++) {
-        const r = make();
-        if (!r) return r;
-        if (passes(!barred(r, never), "has what was asked never to show", r.name)) return { ...r, variants: (r.variants || []).filter(v => !holdsAny(v.replace(/_/g, ""), never)) };
-      }
-      return null;
-    }
     // The same word picked twice, TopazDoomedTopazPal: that is Vaal's to do, never a roll's
     const saidTwice = r => { if (r.template === "doubled" || r.template === "quote") return false; const l = (r.parts || []).filter(p => p.word).map(p => p.word.toLowerCase().replace(/(?:ies|y|e?s)$/, "")), n = r.name.toLowerCase(); return l.some((w, i) => w.length > 2 && l.indexOf(w) !== i && n.split(w).length > 2); };
     // With a class picked, no other class walks in: a Shadow beside an Oracle reads as a mistake. Unless it was asked for, by name or in what was picked
@@ -308,16 +298,22 @@
     const metLately = (l, short) => l.some(w => { const i = met.findIndex(x => x.includes(w)); return i >= 0 && i < (THEMES.NAMES.has(w) || THEMES.NAMES.has(w + "s") ? MET_NAMES : short ? MET_SHORT : MET_WORDS); });
     const STUMBLE = /(?:[a-z]|^)(?!Tink|Bye|Knock|Tick)([A-Z][a-z]{2,})\1(?![a-z])|[a-z](?:The|An)$|(?:The|My|Your)(?:The|My|Your)(?=[A-Z])/;
     const stumbles = r => !/^(?:told-(?:line|voice|picked)|quote|lock)$/.test(r.template) && STUMBLE.test(r.name) && !(r.parts || []).some(p => p.source && p.source.cat === "own" && STUMBLE.test(p.word));
-    function decent(make, opts, vaaled) {
-      let r = null;
-      for (let k = 0; k < 30; k++) {
+    // The last word on every name: held against all the rules once nothing in it changes any more. A corrupted name may be as odd as it likes, but not everything
+    function settled(make, opts, vaaled) {
+      const o = opts || {}, tries = (o.never || []).length ? 200 : LAST + 1, t0 = performance.now();
+      let r = null, spare = null;      // spare: with little room beside a kept word, one that breaks a lesser rule is better than none, or half a second more
+      for (let k = 0; k < tries && (k <= LAST || !tooLong(t0, 1500)); k++) {
         r = make();
-        if (!r) return r;
-        const n = r.name;
-        if (passes(!blocked(n), "blocked", n) && (vaaled || k === 29 || passes(/^mix-(?:echo|mirror)$/.test(r.template) || !saidTwice(r), "says a word twice", n) && passes(!stumbles(r), "hard to read", n) && passes(!otherClass(r, opts), "another class", n)
-          && passes(!ofToday(r, opts), "too modern here", n) && (k >= (opts && opts.size === "short" ? 8 : 5) || passes(!metLately(guests(r, opts), opts && opts.size === "short"), "somebody who was just here", n)))) return met.unshift(guests(r, opts)), met.length > MET_NAMES && met.pop(), useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), opts && opts.chips), { ...r, variants: (r.variants || []).filter(v => !blocked(v)) };
+        if (!r || holdsUp(r, o, k, vaaled ? ALWAYS : undefined)) break;
+        if (!spare && !wrongWith(r, o, 0, ALWAYS)) spare = r;
+        r = null;
+        if (spare && (o.locks || []).length && tooLong(t0, 120)) break;
       }
-      return null;
+      if (!r && spare) note("best", (r = spare).name);
+      if (!r) return null;
+      met.unshift(guests(r, o)); if (met.length > MET_NAMES) met.pop();
+      useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), o.chips);
+      return { ...r, variants: (r.variants || []).filter(v => !wrongWith({ name: v.replace(/_/g, ""), template: r.template, parts: [] }, o, 0, vaaled ? ALWAYS : IN_THE_TEXT)) };
     }
     /* The list under a name leaves no word out: a person or place that came with the pattern (TheMavenSentAtlas) gets its own row,
        and the words of the pattern itself show as one: RetiredGoodHonourhome is "Retired Good {place}" */
@@ -490,7 +486,7 @@
         return { own, groups, short, cut, rule: rule.filter(w => !cut.includes(w)), joke, jokes: uniq(jokes) };
       } finally { [curTone, gameNow] = was; }
     }
-    const fitting = r => (r && r.variants && r.variants.some(v => v.length > MAX_LEN) ? { ...r, variants: r.variants.filter(v => v.length <= MAX_LEN) } : r);
+
     const wholeOk = w => /^[A-Z][a-z]{3,11}$/.test(w) && !blocked(w);      // the word a link says a piece came from
     /* What a name is made of, worked out from the name alone: its words by the picks first, then the class, then whatever in the game goes by them */
     const SAYS_LITTLE = /^(?:The|A|An|And|Or|Of|In|On|At|To|For|From|By|With|Without|Against|Before|After|Is|Was|Are|Were|Be|Not|No|My|Your|Our|His|Her|Its|Their|I|You|We|They|He|She|It|This|That|Too|But|So|As|Than|Me|Us|Them|All|One)$/;
@@ -544,9 +540,9 @@
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,
       capsule: (who, game) => { const p = THEMES.patronOf(who, game) || { titles: [], images: [] }, w = capsuleWords(who, game); return [...new Set([...p.titles, ...p.images, ...w.a, ...w.n, ...(/^game/.test(who) ? [] : who.split(/[\s-]+/).map(cap).concat([...THEMES.ascLore(game, who).names]))])]; },
       gearOf: (cls, game) => [...new Set(gearTokens(game, cls).map(t => t.w))],
-      wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS, groups: () => ({ GROUPS, styles: Object.keys(STYLES), SHARES }),
-      generate: rolled("generate", opts => fitting(agreed(explained(without(() => decent(() => { const a = generate(opts), was = a && a.name, b = suggest(slangy(a, opts), opts); if (b && b.name !== was) note("reworded", was, b.name); return b; }, opts), opts.never, 200), opts), opts))),
-      vaal: rolled("vaal", (name, opts) => (opts && holdsAny(name, opts.never) ? suggest(vaal(name, opts), opts) : without(() => decent(() => suggest(vaal(name, opts), opts), opts, true), opts && opts.never, 100))),
+      allWrong, wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS, groups: () => ({ GROUPS, styles: Object.keys(STYLES), SHARES }),
+      generate: rolled("generate", opts => explained(settled(() => { const a = generate(opts), was = a && a.name, b = agreed(suggest(slangy(a, opts), opts), opts); if (b && b.name !== was) note("reworded", was, b.name); return b; }, opts), opts)),
+      vaal: rolled("vaal", (name, opts) => settled(() => suggest(vaal(name, opts), opts), opts && holdsAny(name, opts.never) ? { ...opts, never: [] } : opts, true)),      // a name that has it already may keep it
       // for looking into a name: the calls so far, one of them again, and seeds that follow from one number
       calls: () => calls.slice(), again, seedFrom: n => { let at = n | 0; seedOf = () => nextDice(at = (at + 0x6d2b79f5) | 0); } };
     Object.assign(byCall, { generate: out.generate, vaal: out.vaal, fromName: out.fromName, partsAgain: out.partsAgain });
