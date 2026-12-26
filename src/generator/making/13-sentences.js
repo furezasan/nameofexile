@@ -199,3 +199,8 @@
       }
       return best;
     }
+    const anyPool = {};
+    function anyThing(game) {      // nobody asked for anything: any sort of thing, not only bosses
+      if (!anyPool[game]) anyPool[game] = ["god", "boss", "unique", "skill", "place", "monster", "beast", "concept", "mechanic", "currency", "league", "card"].map(k => entries.filter(x => x.cat === k && !x.extra && !x.hidden && (x.game === "b" || x.game === game) && (k !== "boss" || THEMES.NAMES.has((companyWord(x) || {}).w)))).filter(k => k.length);
+      return pick(pick(anyPool[game]));
+    }

@@ -55,10 +55,7 @@
         gear:       [ 0.7,   0.7,     0,      0,       0,       0,     0,     0],     // the pick with the class's gear
       },
       run: Object.fromEntries(Object.entries(RUN).map(([id, style]) => [id, style.shares])),      // 15-run-together.js
-      ear: {
-        letter:     [   6,     6,     7,      7,       5,       5,     5,     7],     // KaomsKeenKnife: every word with the same first letter
-        sound:      [   8,     8,     9,      8,       6,       6,     7,     8],     // KingOfKings, BoneThrone, BurnBreakBleed: made for the ear
-      },
+      ear: Object.fromEntries(Object.entries(EAR).map(([id, style]) => [id, style.shares])),      // 14-made-for-the-ear.js
       talk: Object.fromEntries(Object.entries(TALK).map(([id, style]) => [id, style.shares])),      // 15-how-players-talk.js
       mix: {
         image:      [   0,     0,     0,     16,       0,       0,     0,    16],     // SapphireHeartOfTukohama: a word for each of three (or two and the capsule)
@@ -111,8 +108,7 @@
       kin: { tune: c => (nextTo.has(c.game + "|" + c.e.name) ? 2.1 : 1), make: c => kinTale(c.game, c.recent, c.e) },
       branch: { make: c => branchTale(c.game, c.recent, c.e, c.asc) },
       gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
-      letter: { tries: 2, tune: c => (c.picks && c.picks.length > 2 ? 2 : 1), make: letterTale },
-      sound: { tries: 5, make: soundTale },
+      ...EAR,
       ...RUN,
       ...TALK,
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },

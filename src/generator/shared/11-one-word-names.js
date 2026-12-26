@@ -93,10 +93,12 @@
   function plural(w) {
     if (/^(quarter)?staff$/i.test(w)) return w.slice(0, -2) + "ves";
     if (/child$/i.test(w)) return w + "ren";
-    if (/(wo|^)man$/i.test(w)) return w.slice(0, -2) + "en";
+    if (/man$/i.test(w) && !/(?:talis|sha|shay|hu|ula|got|tol|sekhe|ro|ger|otto)man$/i.test(w)) return w.slice(0, -2) + "en";      // Bowmen, not Shamen
+    if (/tooth$/i.test(w)) return w.slice(0, -4) + "eeth";
+    if (/(?:nemes|oas|cris|ax|bas|genes)is$/i.test(w)) return w.slice(0, -2) + "es";      // Oases
     if (/foot$/i.test(w)) return w.slice(0, -4) + (w.slice(-4, -3) === "F" ? "Feet" : "feet");
     if (/[^suia]s$/i.test(w) && !/(ss|ous)$/i.test(w)) return w;                 // already plural: Jewellers
-    if (/(wol|el|lea|thie|hal)f$/i.test(w)) return w.slice(0, -1) + "ves";        // Wolves, Thieves
+    if (/(wol|el|lea|thie|hal|cal)f$/i.test(w)) return w.slice(0, -1) + "ves";        // Wolves, Thieves
     if (/(kni|li|wi)fe$/i.test(w)) return w.slice(0, -2) + "ves";                // Knives, Lives
     if (/(ech|her|potat|torped)o$/i.test(w)) return w + "es";                       // Echoes, Heroes
     if (/(s|x|ch|sh)$/i.test(w)) return /chaos$/i.test(w) ? w : /(epo|monar|hierar|patriar|matriar|oligar)ch$/i.test(w) ? w + "s" : w + "es";   // Epochs, Monarchs

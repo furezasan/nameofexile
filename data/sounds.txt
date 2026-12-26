@@ -1,0 +1,41 @@
+// Short words by the vowel they are said with, for names that keep one vowel all through: BoneThrone, SleepSteel. js/data.js gets them from here (tools/build-hand.mjs).
+// Each word is here once, under a word that has the sound. Its plural goes with it
+
+[bone]
+bone throne stone cold gold smoke oath ghost soul toll rogue coal crow foe woe hope rose bolt old
+
+[flame]
+flame blade grave shade rage pain chain bane fate hate plague rain wraith blaze brave pale slave maim snake drake gate faith ace mace cage maze haze grace slain ray
+
+[deep]
+deep sleep beast feast greed steel reap queen seer fiend leech creed sheath beam weep leaf seal
+
+[fire]
+fire pyre spire night light knife spite vile ice blight might bite vine eye sky tide mind pride rite sigh wild spike rime mire vice price smite strike
+
+[doom]
+doom tomb gloom moon blue brute ruin wound root fool dune truth rue
+
+[blood]
+blood rust dust crush skull blunt hunt tusk thrust crumb gut lust mud judge plunge sun gun drum
+
+[storm]
+storm war gore sword scorn horn forge corpse lord torn thorn core force sworn born thwart claw
+
+[dark]
+dark heart scar mark shard spark harp arch char shark
+
+[black]
+black ash axe blast wrath clash fang gash lash rash mask lamp hag brand sand
+
+[death]
+death dread head flesh hex red wretch step breath vex shred wrecked dead thread bled web nest
+
+[crypt]
+crypt grim mist witch slit king spit whip kill pit chill fist wick rip ring twig rift wind quick
+
+[curse]
+curse burn worm hurt burnt serf surge spur church earth
+
+[frost]
+frost rot rock cross god lost mob rod shock pox fog blot prod

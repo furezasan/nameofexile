@@ -1,5 +1,14 @@
+    /* Names made for the ear: KaomsKeenKnife, KingOfKings, BoneThrone. All of the group is in this file: how often each style comes up (EAR), the names, and the kinds of sound with their odds (SOUND_MAKE, SOUND_ODDS).
+       Which words sound alike is in data/sounds.txt */
+    const EAR = {
+      // shares: the columns are those of GROUPS. tune: more or less often for some picks
+      letter: { shares: [   6,     6,     7,      7,       5,       5,     5,     7], tries: 2, tune: c => (c.picks && c.picks.length > 2 ? 2 : 1), make: letterTale },     // KaomsKeenKnife: every word with the same first letter
+      sound:  { shares: [   8,     8,     9,      8,       6,       6,     7,     8], tries: 5, make: soundTale }     // KingOfKings, BoneThrone, BurnBreakBleed
+    };
     /* Every word with the same first letter: FieryFuryFang, KaomsKeenKnife. Each pick has a word in it and so does the class; the game's own item
        prefixes fill in the looks. */
+    // A thing to say twice or count: not Close, Sharp or Impale, which describe or do
+    const thingsOnly = p => ({ ...p, n: p.n.filter(x => !isAdjective(x.w) && !DESCRIBES(x.w) && !NO_THING(x.w)) });
     const LETTERS = [["an", 1.2], ["on", 0.6], ["aw", 0.7], ["aan", 1.6], ["oan", 2.5], ["anw", 1.6], ["odn", 1.6], ["wdn", 0.8], ["ow", 0.4], ["oaw", 1], ["odan", 1.4], ["oaan", 1], ["oanw", 1], ["ao", 0.8]];
     const LOOK_DULL = wordsThatAre("dull looks");
     const letterLooks = {};      // letter: [{ w, src }]
@@ -46,22 +55,20 @@
     /* Names made for the ear: echoes (KingOfKings, WildfireFirebrand), mirrors (BloodForIceForBlood), overlaps (EmBerserker), one vowel all through
        (BoneThrone), three short beats (BurnBreakBleed), initials that spell it (RagingFlame for RF) and countdowns (ThreeTwoOneReroll).
        Echoes and mirrors are the only names outside Vaal that say a word twice. */
-    const SOUNDS = new Map(("bone throne stone cold gold smoke oath ghost soul toll rogue coal crow foe woe hope rose bolt old|flame blade grave shade rage pain chain bane fate hate plague rain wraith blaze brave pale slave maim snake drake gate faith ace mace cage maze haze grace slain ray|deep sleep beast feast greed steel reap queen seer fiend leech creed sheath beam weep leaf seal|" +
-      "fire pyre spire night light knife spite vile ice blight might bite vine eye sky tide mind pride rite sigh wild spike rime mire vice price smite strike|doom tomb gloom moon blue brute ruin wound root fool dune truth rue|blood rust dust crush skull blunt hunt tusk thrust crumb gut lust mud judge plunge sun gun drum|storm war gore sword scorn horn forge corpse lord torn thorn core force sworn born thwart|" +
-      "dark heart scar mark shard spark harp arch char shark claw|black ash axe blast wrath ash clash fang gash lash rash mask lamp hag brand sand|death dread head flesh hex red wretch step breath vex shred wrecked dead thread bled web nest|crypt grim mist witch slit king spit whip kill pit chill fist wick rip ring twig rift wind quick|curse burn worm hurt burnt serf surge spur church earth|frost rot rock cross god lost mob rod shock pox fog blot prod")
-      .split("|").flatMap((l, i) => l.split(" ").map(w => [w, i])));
+    const SOUNDS = new Map(window.NOE_SOUNDS.split("|").flatMap((l, i) => l.split(" ").map(w => [w, i])));      // data/sounds.txt
     const soundOf = w => { const l = w.toLowerCase(); return SOUNDS.get(l) ?? SOUNDS.get(l.replace(/s$/, "")) ?? (/^(?:burned|charred|marked|scarred|chained|cursed|crushed|rusted)$/.test(l) ? SOUNDS.get(l.replace(/(?:red|ed)$/, "")) : undefined); };
-    const BEAT = /^[^aeiouy]*[aeiouy]{1,2}[^aeiouy]*e?$/i, manyOf = w => ({ Foot: "Feet", Tooth: "Teeth", Calf: "Calves", Wolf: "Wolves" })[w] || (/(?:s|x|ch|sh)$/.test(w) ? w + "es" : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + "ies" : w + "s");
+    const BEAT = /^[^aeiouy]*[aeiouy]{1,2}[^aeiouy]*e?$/i;
     const SOUND_MAKE = {
       echo(all, c) {
         const [p, q] = shuffled(all);
         if (dice() < 0.5) {      // one word ends as the next begins: WildfireFirebrand
           const A = shuffled([...p.n, ...p.w]), B = shuffled([...(q || p).n, ...(q || p).w]);
-          for (const a of A) for (const b of B) { if (a.w.toLowerCase() === b.w.toLowerCase()) continue; for (let k = Math.min(a.w.length, b.w.length) - 1; k >= 4; k--) if (a.w.slice(-k).toLowerCase() === b.w.slice(0, k).toLowerCase()) return [a.w + b.w, [[a, p], [b, q || p]]]; }
+          for (const a of A) for (const b of B) { if (a.w.toLowerCase().endsWith(b.w.toLowerCase().replace(/s$/, ""))) continue;      // not WildwoodWoods
+            for (let k = Math.min(a.w.length, b.w.length) - 1; k >= 4; k--) if (a.w.slice(-k).toLowerCase() === b.w.slice(0, k).toLowerCase()) return [a.w + b.w, [[a, p], [b, q || p]]]; }
         }
         const n = pick(p.n.filter(x => x.w.length < 8 && !isPlural(x.w)));
         if (!n) return null;
-        const same = UNCOUNTED(n.w) || MASS(n.w), base = same ? pick([n.w + "For" + n.w, n.w + "To" + n.w, n.w + "Begets" + n.w]) : pick([n.w + "Of" + manyOf(n.w), n.w + "Of" + manyOf(n.w), n.w + "For" + n.w, n.w + "Upon" + n.w]);
+        const same = UNCOUNTED(n.w) || MASS(n.w), base = same ? pick([n.w + "For" + n.w, n.w + "To" + n.w, n.w + "Begets" + n.w]) : pick([n.w + "Of" + plural(n.w), n.w + "Of" + plural(n.w), n.w + "For" + n.w, n.w + "Upon" + n.w]);
         if (!q) return [base, [[n, p]]];
         const o = q.o.length ? pick(q.o) : null, m = pick(q.n.filter(x => x.w.length < 6 && !isPlural(x.w) && x.w.slice(0, 3) !== n.w.slice(0, 3)).concat(null)), a = q.a.length ? pick(q.a) : null;
         const ways = [o && [ownerForm(o.w) + base, [[o, q], [n, p]]], m && [n.w + "For" + n.w + m.w + "For" + m.w, [[n, p], [m, q]]], m && same && [n.w + "To" + n.w + m.w + "To" + m.w, [[n, p], [m, q]]], a && [a.w + base, [[a, q], [n, p]]]].filter(x => x && x[0].length <= MAX_LEN);
@@ -115,21 +122,16 @@
         const [p, q] = shuffled(all), b = p.b.length ? pick(p.b) : null, o = p.o.length ? pick(p.o) : null, one = x => !isPlural(x.w) && !UNCOUNTED(x.w) && !MASS(x.w) && !/^(?:Blood|Agility|Flesh|Steel|Iron|Gore)$/.test(x.w), n = p.n.length ? pick(p.n.filter(one).concat(null)) : null;
         if (!q) return b ? pick([["ThreeTwoOne" + b.w, [[b, p]]], ["OneTwoThree" + b.w, [[b, p]]]].concat(n ? [["OneMore" + n.w + "Then" + b.w, [[n, p], [b, p]]]] : [])) : o ? ["ThreeTwoOne" + o.w, [[o, p]]] : n ? pick([["ThreeTwoOne" + n.w, [[n, p]]], ["OneMore" + n.w + "ThenBed", [[n, p]]]]) : null;
         const m = pick(q.n.filter(one).concat(null)), who = q.o.length ? pick(q.o) : null;
-        const ways = [b && m && ["OneMore" + m.w + "Then" + b.w, [[m, q], [b, p]]], b && who && ["ThreeTwoOne" + who.the + who.w + manyOf(b.w), [[who, q], [b, p]]], b && m && ["ThreeTwoOne" + b.w + m.w, [[b, p], [m, q]]], n && m && !UNCOUNTED(n.w) && !UNCOUNTED(m.w) && ["Two" + manyOf(n.w) + "One" + m.w, [[n, p], [m, q]]]].filter(x => x && x[0].length <= MAX_LEN);
+        const ways = [b && m && ["OneMore" + m.w + "Then" + b.w, [[m, q], [b, p]]], b && who && ["ThreeTwoOne" + who.the + who.w + plural(b.w), [[who, q], [b, p]]], b && m && ["ThreeTwoOne" + b.w + m.w, [[b, p], [m, q]]], n && m && !UNCOUNTED(n.w) && !UNCOUNTED(m.w) && ["Two" + plural(n.w) + "One" + m.w, [[n, p], [m, q]]]].filter(x => x && x[0].length <= MAX_LEN);
         return ways.length ? pick(ways) : null;
       }
     }, SOUND_ODDS = { echo: 1.2, mirror: 0.6, overlap: 1.2, vowel: 2.2, beat: 1.3, initials: 2, count: 0.9 };
-    const soundPool = {};
-    function anyThing(game) {      // nobody asked for anything: any sort of thing, not only bosses
-      if (!soundPool[game]) soundPool[game] = ["god", "boss", "unique", "skill", "place", "monster", "beast", "concept", "mechanic", "currency", "league", "card"].map(k => entries.filter(x => x.cat === k && !x.extra && !x.hidden && (x.game === "b" || x.game === game) && (k !== "boss" || THEMES.NAMES.has((companyWord(x) || {}).w)))).filter(k => k.length);
-      return pick(pick(soundPool[game]));
-    }
     function soundTale(c) {
       let l = (c.picks || []).slice(0, 3);
       if (l.length && !PLAIN(l) || l.some(e => e.cat === "own")) return null;
       if (!l.length && !curClass) l = [anyThing(c.game)];
-      const all = l.map(e => { const p = { ...knitParts(e, c), e }; if (MIX_KEEP.has(e.cat)) p.n = [...new Set(mixWords(e, c.game).n)].filter(w => okWord(w) && !mixBad(w) && !THEMES.NAMES.has(w)).map(w => ({ w })); return p; });
-      if (curClass) all.push({ ...knitClass(c), cls: true });
+      const all = l.map(e => { const p = { ...thingsOnly(knitParts(e, c)), e }; if (MIX_KEEP.has(e.cat)) p.n = [...new Set(mixWords(e, c.game).n)].filter(w => okWord(w) && !mixBad(w) && !THEMES.NAMES.has(w)).map(w => ({ w })); return thingsOnly(p); });
+      if (curClass) all.push({ ...thingsOnly(knitClass(c)), cls: true });
       const kind = pickWeighted(Object.keys(SOUND_ODDS), k => SOUND_ODDS[k] * (c.tone === "silly" && k === "count" ? 2 : 1));
       if (all.length > 2 && !["vowel", "beat", "initials"].includes(kind)) return null;
       let best = null, top = -99;

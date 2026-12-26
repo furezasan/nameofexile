@@ -15,6 +15,8 @@ while (Date.now() - T < 30000) {
   if (kind === "mirror" && (r.name.match(/[A-Z]/g).length > 3) && !r.name.endsWith(/^[A-Z][a-z]+/.exec(r.name)[0])) bad.push("mirror " + r.name);
   if (kind === "beat" && r.name.match(/[A-Z]/g).length !== 3) bad.push("beat " + r.name);
   if (kind === "count" && tone === "epic") bad.push("countdown in Epic " + r.name);
+  if (["echo", "mirror", "count"].includes(kind) && /(?:^|For|And|To|Of|Upon|OneMore|One)(?:Accurate|Close|Apt|Eerie|Sharp|Align|Impale|Rejoice|Sunny|Large)(?=For|And|To|Of|Upon|Then|$)/.test(r.name)) bad.push("no thing: " + r.name);
+  if (/(?:mans|foots|tooths|sises|wolfs)(?![a-z])/.test(r.name) && !/(?:talis|sha|hu)mans/i.test(r.name)) bad.push("wrong plural: " + r.name);
   if (!["echo", "mirror"].includes(kind) && new Set(ws.map(w => w.toLowerCase())).size < ws.length) bad.push("said twice " + r.name);
 }
 for (const k of KINDS) if (!seen[k] && (k !== "initials" || n > 12000)) bad.push("no " + k);      // initials: one name in two thousand

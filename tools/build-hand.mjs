@@ -35,7 +35,7 @@ export function handData() {
     NOE_LORE: row(sections("item-people.txt")[""]), NOE_MODS: block(jokes.uniques), NOE_REACTS: block(sections("class-reactions.txt")[""]),
     NOE_ACTIVE: says.active.join("\n"), NOE_SAYINGS: block(says.sayings), NOE_COLOURS: block(says.colours), NOE_ODD: row(kinds.odd), NOE_VOICES: row(taunts.voices), NOE_STATS: row(kinds.stats),
     NOE_TAUNTS: row(taunts.taunts), NOE_TAUNT_FRAMES: taunts.frames.join("|"), NOE_TAUNT_LOSSES: taunts.losses.join(" "), NOE_WELL_KNOWN: row(kinds["well known"]),
-    NOE_TALK: playerTalk(), NOE_FRONTS: frontWords(), NOE_WORD_KINDS: wordKinds()
+    NOE_TALK: playerTalk(), NOE_FRONTS: frontWords(), NOE_SOUNDS: Object.values(sections("sounds.txt")).filter(l => l.length).map(l => l.join(" ")).join("|"), NOE_WORD_KINDS: wordKinds()
   };
 }
 export function buildHand() {
