@@ -29,8 +29,8 @@
 
   <main>
     <form class="ask" id="ask" autocomplete="off">
-      <div class="find"><label class="label" for="from">Explore</label><input id="from" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" placeholder="A name, or words from the lore" spellcheck="false"><div class="hits" id="fromList" role="listbox" aria-label="Names"></div></div>
-      <div class="find"><label class="label" for="to">Trace to</label><input id="to" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" placeholder="Another name" spellcheck="false"><div class="hits" id="toList" role="listbox" aria-label="Names"></div></div>
+      <div class="find"><label class="label" for="from">Explore</label><input id="from" role="combobox" aria-expanded="false" aria-controls="fromList" aria-autocomplete="list" placeholder="A name, or words from the lore" spellcheck="false"><button type="button" class="wipe" data-wipe="from" aria-label="Clear Explore" title="Clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div class="hits" id="fromList" role="listbox" aria-label="Names"></div></div>
+      <div class="find"><label class="label" for="to">Trace to</label><input id="to" role="combobox" aria-expanded="false" aria-controls="toList" aria-autocomplete="list" placeholder="Another name" spellcheck="false"><button type="button" class="wipe" data-wipe="to" aria-label="Clear Trace To" title="Clear"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg></button><div class="hits" id="toList" role="listbox" aria-label="Names"></div></div>
       <div class="more"><button type="button" class="btn" id="luck"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.2 3.9-2.7M13.6 9.7c1-1.5 2.2-2.7 3.9-2.7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Surprise Me</button></div>
     </form>
 

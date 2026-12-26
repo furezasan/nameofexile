@@ -9,6 +9,12 @@
 .find { position: relative; }
 .find .label { display: block; margin-bottom: 10px; }
 .find input { width: 100%; height: 48px; padding: 0 16px; font: 16px var(--sans); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.find input:not(:placeholder-shown) { padding-right: 48px; }
+.wipe { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: none; border: 0; border-radius: 9px; color: var(--muted); cursor: pointer; }
+.wipe .ic { width: 18px; height: 18px; }
+.wipe:hover { color: var(--text); }
+.wipe:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
+.find input:placeholder-shown + .wipe { display: none; }
 .find input::placeholder { color: var(--muted); }
 .find input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .ask .btn { height: 48px; }
@@ -114,7 +120,7 @@ mark { background: rgba(226, 189, 116, 0.22); color: inherit; border-radius: 3px
 .told .does + .big { margin-top: 24px; }
 .told .does :is(a, button) { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
 .told .does :is(a, button):hover { border-color: var(--gold); }
-@media (max-width: 350px) { .told .does :is(a, button):not([data-spoilers], .only) .ic { display: none; } }      /* one line on the smallest phones too */
+@media (max-width: 350px) { .told .does { gap: 6px; } .told .does :is(a, button) { padding-inline: 9px; } .told .does .only { padding: 0; } .told .does :is(a, button):not(.only) .ic { display: none; } }      /* one line on the smallest phones too */
 .told :is(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .about { color: var(--muted); font-size: 14px; }
 .told .words { margin: 8px 0 0; line-height: 1.6; }
@@ -136,16 +142,7 @@ mark { background: rgba(226, 189, 116, 0.22); color: inherit; border-radius: 3px
 .told ul { list-style: none; margin: 0; padding: 0; }
 .told li { padding: 13px 0; border-top: 1px solid var(--line-soft); }
 .told li:first-child { border-top: 0; }
-/* Spoilers hidden: the story part waits behind a button */
-.told .spoil > .cover, .cover { display: none; }
-body.nospoil .spoil:not(.seen) > .cover { all: unset; display: block; width: fit-content; margin-top: 6px; cursor: pointer; color: var(--muted); font-size: 14px; text-decoration: underline; text-decoration-color: rgba(226, 189, 116, 0.45); text-underline-offset: 3px; }
-body.nospoil .spoil:not(.seen) > .cover:hover { color: var(--gold-bright); }
-body.nospoil .spoil:not(.seen) > .cover:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
-.nospoil .spoil:not(.seen) > :is(blockquote, ul, p), .nospoil li.spoil:not(.seen) > button:not(.cover) span, .nospoil .near.spoil small { display: none; }
-.told .does + .does { margin-top: 20px; }
-.told .does .only, .told .does [data-spoilers] { flex: none; width: 38px; padding: 0; justify-content: center; }
-[data-spoilers][aria-pressed="false"] .shut { display: none; }
-.told .does [data-spoilers][aria-pressed="true"] { border-color: rgba(226, 189, 116, 0.6); background: rgba(226, 189, 116, 0.13); color: var(--gold-bright); }
+.told .does .only { flex: none; width: 38px; padding: 0; justify-content: center; }
 .told li > button { all: unset; box-sizing: border-box; cursor: pointer; line-height: 1.35; }
 .told li > button b { font-weight: 600; }
 .told li > button span { color: var(--muted); }
