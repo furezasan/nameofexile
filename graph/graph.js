@@ -241,7 +241,7 @@
   const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
   const BACK_ICON = icon('<path d="m5 17 4-9 6 4 4.5-7M15 12l1.5 7"/><circle cx="5" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>');
   // Beside everything but the whole map: the way back to it, the link, the eye. What only some pages can do is in a row of its own under it
-  const row = (more = "", eye = spoilers()) => `<div class="does lead"><button type="button" class="out" data-go="">${BACK_ICON}Whole Map</button><button type="button" class="only" data-share aria-label="Copy Link" title="Copy Link">${LINK}</button>${eye}</div>${more && `<div class="does">${more}</div>`}`;
+  const row = (more = "", eye = spoilers()) => `<div class="does lead"><button type="button" class="out" title="Whole Map (Esc)" data-go="">${BACK_ICON}Whole Map</button><button type="button" class="only" data-share aria-label="Copy Link" title="Copy Link">${LINK}</button>${eye}</div>${more && `<div class="does">${more}</div>`}`;
   const tools = n => `${row(!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`)}<p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
@@ -782,7 +782,7 @@
     box.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (hits.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw(); } }
       else if (e.key === "Enter") { e.preventDefault(); take(hits[at]); }
-      else if (e.key === "Escape") close();
+      else if (e.key === "Escape") { if (hits.length) e.preventDefault(); close(); }
     });
     list.addEventListener("pointerdown", e => { e.preventDefault(); });      // the box keeps the cursor until the choice is made
     list.addEventListener("click", e => { const d = e.target.closest("[data-i]"); if (d) take(hits[d.dataset.i]); });
@@ -803,6 +803,8 @@
       else toast("Could not copy");
     }
   });
+  // Esc does what Whole Map does, wherever that is. With a list open under a search box, it only closes the list
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !e.isComposing && (me || lead)) go(""); });
   // Somebody at random, or how two of them are connected: a path with a stop or more on the way, but not a long one, told by the game all along
   const anyone = few => { const l = N.filter(n => n.alive && n.kind !== "Monster" && n !== me && ties(n).length > few); return l[Math.floor(Math.random() * l.length)]; };
   function anyWay() {
