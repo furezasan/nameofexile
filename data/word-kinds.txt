@@ -38,6 +38,12 @@ agile cloven incandescent lordly opalescent resilient resplendent recent unbroke
 lightning ring king spring wing sting string offering serpent torment descent element servant giant tyrant seed creed steed speed breed greed portal
 crystal metal relic hive ascendant harbinger covenant warden talisman bloodseeker pendant conduit essence attunement inoculation magic pact nothing
 
+[one of many]
+// These end like an idea (Corruption, Vengeance), but there can be one of them: TheThroneFearedTheScorpion
+scorpion lion antlion hellion champion companion minion apparition abomination aberration monstrosity creature vulture demoness witness centurion
+bastion mansion pavilion city township kingdom cemetery monastery gallery distillery refinery nursery hatchery enclosure
+falchion medallion contraption constellation lance fence orrery phylactery battery prism darkprism sunprism sculpture armature scripture fissure aperture cavity
+
 [a thing as well]
 // They end like a describing word, or describe now and then, and are things too: TheJournal, TheTrialOfChaos
 journal cathedral trial void chaos static ritual heretic cannibal arsenal tonic wellspring reckoning spiral hatred morning sundial bowstring admiral

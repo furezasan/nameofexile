@@ -94,12 +94,13 @@
       const seed = new Set();
       for (const id of [...lockIds, ...others]) { const e = byId.get(id); if (e) e.themes.forEach(t => seed.add(t)); }
       for (const l of locks) for (const s of splitCamel(l.w)) THEMES.themesOfWord(s).forEach(t => seed.add(t));
+      // Only words of this game: with one word kept there is little room, so what the last check turns down can't always be made up for.
       // Weighing the whole pool is the slow part, so each kind of word is weighed once per roll and then drawn from many times
       const LISTS = { title: [0.6, TITLES], thehead: [0.35, THE_HEADS], folk: [0.7, FOLK] }, weighed = new Map();
       const draw = (slot, room) => {
         const list = LISTS[slot];
         if (!weighed.has(slot)) {
-          const all = slotWords(pool, slot), sums = new Float64Array(all.length);
+          const all = slotWords(pool, slot).filter(t => !t.src || !t.src.game || t.src.game === "b" || t.src.game === game), sums = new Float64Array(all.length);
           let sum = 0;
           for (let i = 0; i < all.length; i++) sums[i] = sum += all[i].weight * fit(all[i].themes, seed);
           weighed.set(slot, { all, sums, sum });

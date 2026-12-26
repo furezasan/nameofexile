@@ -139,7 +139,7 @@
           if (!w || w.w.length > 11 || !w.wanted && isAdjective(w.w)) return null;
           v = row && row[2] !== "Breaching" && dice() < 0.6 ? row[2] : pick(LOOT_DOING); l = e.cat === "unique" || w.name || w.w === "Chaos" ? w.w : several(w.w); lFrom = e; doing = true;
         } else if (["boss", "god", "place", "mechanic", "league"].includes(e.cat)) {
-          const w = mixNoun(e); if (!w || w.w.length > 11 || isAdjective(w.w)) return null;
+          const w = mixNoun(e); if (!w || w.w.length > 11 || isAdjective(w.w) || CLASS_NAMES.has(w.w)) return null;      // the Templar Laboratory is no Templar
           doing = ["boss", "god"].includes(e.cat) && dice() < 0.4; v = (doing ? pick(["Killing", "Farming"]) : "") + w.w; vFrom = e; l = pick(any);
         } else return null;
       }

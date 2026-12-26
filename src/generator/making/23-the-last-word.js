@@ -57,7 +57,7 @@
       for (let k = 0; k < tries && (k <= LAST || !tooLong(t0, 1500)); k++) {
         r = make();
         if (!r || holdsUp(r, o, k, vaaled ? ALWAYS : undefined)) break;
-        if (!spare && !wrongWith(r, o, 0, ALWAYS)) spare = r;
+        if ((!spare || wrongWith(spare, o, 0, ["game"]) && !wrongWith(r, o, 0, ["game"])) && !wrongWith(r, o, 0, ALWAYS)) spare = r;
         r = null;
         if (spare && (o.locks || []).length && tooLong(t0, 120)) break;
       }

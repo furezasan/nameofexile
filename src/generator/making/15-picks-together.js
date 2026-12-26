@@ -5,7 +5,7 @@
     // "The" for a thing after a deed: BrokeTheStar, but TorchedIce, ForgedToughness and TrappedPal
     const NOT_ONE = /(?:ity|ness|[ae]nce|[ae]?ncy|cy|ism|dom|ship|hood|fluid|hide|estry)$/, theOne = (w, name) => (NOT_ONE.test(w) ? "" : mixOf(w, name).slice(2, -w.length));
     // "A" or "An" for a thing there can be one of, "" when that is not sure
-    const NO_ONE_OF = /(?:ion|ity|ness|[ae]nce|[ae]?ncy|cy|ism|ery|ure|dom|ship|hood|fluid|proof|hide|bane)$/, oneOf = w => (known(w) && !isPlural(w) && !MASS(w) && !UNCOUNTED(w) && !OF_HELD.has(w.toLowerCase()) && !THEMES.NAMES.has(w) && !NO_THING(w) && !isAdjective(w) && !NO_ONE_OF.test(w) ? (vowelSound(w) ? "An" : "A") : "");
+    const ONE_OF_MANY = wordsThatAre("one of many"), LIKE_AN_IDEA = /(?:ion|ity|ness|[ae]nce|[ae]?ncy|cy|ism|ery|ure|dom|ship|hood|fluid|proof|hide|bane)$/, NO_ONE_OF = { test: w => LIKE_AN_IDEA.test(w) && !ONE_OF_MANY(w) }, oneOf = w => (known(w) && !isPlural(w) && !MASS(w) && !UNCOUNTED(w) && !OF_HELD.has(w.toLowerCase()) && !THEMES.NAMES.has(w) && !NO_THING(w) && !isAdjective(w) && !NO_ONE_OF.test(w) ? (vowelSound(w) ? "An" : "A") : "");
     const NO_DOER = wordsThatAre("does no deeds");
     const FOE_DEEDS = ["Defied", "Outlived", "Swallowed", "Tamed", "Doused", "Feared"];      // for two that are at odds
     const MIX = {
