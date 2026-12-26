@@ -283,81 +283,101 @@
     const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM, MEET].includes(t)) continue;
     const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : t === MEET ? 0.3 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
   }
-  // A branch that runs out flows through its dots: each curve goes on the way the last one came in, and so swings to the other side
-  const branches = ends(threads.map(l => [l.a, l.b])); for (const [s, on] of branches) s.on = on;
-  // The others leave both their dots along the one direction there, so that lines pass through a dot and swing from side to side
-  const joins = []; for (const { a, b } of threads) if (a.on !== b && b.on !== a) { (a.meets ||= new Set()).add(b); (b.meets ||= new Set()).add(a); if (!a.lanes.has(b) && !(a.joins ||= new Map()).has(b)) { const j = { a, b, bend: [0, 0, 0, 0] }; joins.push(j); a.joins.set(b, j); (b.joins ||= new Map()).set(a, j); } }
+  /* Inside a region a tie leaves each of its dots at an angle from the straight way (e at a, f at b), so that lines pass through a dot and swing from side to side.
+     Two that meet at a dot are one line through it, and where they lie on the same side it runs on past the dot and comes round, never back on itself */
+  const drawn = new Set(threads.map(l => l.a.rank + " " + l.b.rank)), isDrawn = l => drawn.has(Math.min(l.a.rank, l.b.rank) + " " + Math.max(l.a.rank, l.b.rank));
+  const branches = ends(threads.map(l => [l.a, l.b])), hangs = new Map(branches), bends = [], paired = new Set();      // the ones that run out hang on a dot; the others join two
+  const turnsAt = new Map(), at = s => { if (!turnsAt.has(s)) turnsAt.set(s, { s, roads: [...s.lanes.values()].filter(isDrawn), joins: [], hung: [], on: null, axis: null, over: null }); return turnsAt.get(s); };
+  const bent = (a, b, hung) => { const l = { a, b, hung, e: 0, f: 0, toE: 0, toF: 0, way: 0, bend: [0, 0, 0, 0] }, p = { l, a: true, s: a, o: b }, q = { l, a: false, s: b, o: a }; bends.push(l); if (hung) { at(a).hung.push(p); at(b).on = q; } else { at(a).joins.push(p); at(b).joins.push(q); p.back = q; q.back = p; } };
+  for (const [s, on] of branches) if (!s.lanes.has(on)) bent(on, s, true);
+  for (const { a, b } of threads) { const k = a.rank + " " + b.rank; if (a !== b && hangs.get(a) !== b && hangs.get(b) !== a && !a.lanes.has(b) && !paired.has(k)) { paired.add(k); bent(a, b, false); } }
+  for (const l of lanes) if (isDrawn(l)) { at(l.a); at(l.b); }
+  // The bigger dot sets the direction and the smaller ones take it over, from big to small: lead is the line that comes from the biggest neighbour, if that is bigger than the dot itself
+  const order = [...turnsAt.values()].sort((a, b) => a.s.rank - b.s.rank); for (const c of order) c.lead = [...c.joins, ...(c.on ? [c.on] : [])].filter(p => p.o.rank < c.s.rank).sort((p, q) => p.o.rank - q.o.rank)[0] || null;
   const TURN = Math.PI * 2, wrap = e => e - TURN * Math.round(e / TURN), bearing = (s, o) => Math.atan2(o.y - s.y, o.x - s.x), nearer = (axis, e) => (Math.abs(wrap(axis - e)) <= Math.PI / 2 ? 0 : Math.PI);
-  const crossed = spots.filter(s => s.meets).map(s => ({ s, roads: [...s.meets].filter(o => s.lanes.has(o)).map(o => s.lanes.get(o)), ties: [...s.joins?.keys() || []] }));
-  const roadsAt = ({ s, roads }) => { let c = 0, z = 0; for (const l of roads) { const [x, y] = leaves(s, l), e = 2 * Math.atan2(y - s.y, x - s.x); c += Math.cos(e); z += Math.sin(e); } return Math.atan2(z, c) / 2; };
-  // Which direction: a road that comes in sets it, and the ties carry it on. Else the one that lets each tie bend, neither along it nor square to it, with ties on both sides, and best of all an S, bending at both ends the same way round.
-  // Chosen once, where the dots are at home; from then on it turns with them
-  for (const c of crossed) { c.s.at = c; c.home = c.ties.map(o => bearing(c.s, o)); c.agree = Math.max(0.25, Math.min(1, 1.3 - c.ties.length * 0.09)); c.axis = c.roads.length ? roadsAt(c) : null; c.bends = new Map(); }
-  const bendsOf = (c, axis) => c.home.map(e => wrap(axis + nearer(axis, e) - e));
-  for (let round = 0; round < 3; round++) for (const c of crossed) {
-    if (!c.roads.length) {
-      let best = -1; for (let k = 0; k < 36; k++) {
-        const axis = k * Math.PI / 36, bends = bendsOf(c, axis); let good = 0, one = 0;
-        bends.forEach((e, i) => { const far = Math.abs(e) - 0.66, back = c.ties[i].at.bends.get(c.s); good += 1 - (far / (far < 0 ? 0.66 : 0.91)) ** 2 + (back && back * e > 0 ? 0.35 : 0); if (nearer(axis, c.home[i])) one++; });
-        good += Math.min(one, bends.length - one) * 0.6; if (good > best) { best = good; c.axis = axis; }
-      }
+  const angle = p => (p.a ? p.l.toE : p.l.toF), bow = (p, e) => { if (p.a) p.l.toE = e; else p.l.toF = e; };
+  const roadsAt = c => { let x = 0, y = 0; for (const l of c.roads) { const [u, v] = leaves(c.s, l), e = 2 * Math.atan2(v - c.s.y, u - c.s.x); x += Math.cos(e); y += Math.sin(e); } return Math.atan2(y, x) / 2; };
+  const onwards = (p, way) => { let e = wrap(way - bearing(p.s, p.o)); const was = angle(p); if (Math.abs(e) > 2.4 && was * e < 0) e -= Math.sign(e) * TURN; bow(p, Math.max(-2.8, Math.min(2.8, e))); };      // out along a given way, round the same side as before
+  const ease = e => { const far = Math.abs(e); return far < 1 ? e : Math.sign(e) * (1 + (far - 1) * 0.4); }, tail = e => -0.8 * Math.max(-1.4, Math.min(1.4, e));      // tail: how a line comes in where nothing else asks for a direction
+  const comes = p => bearing(p.s, p.o) + angle(p) + Math.PI, other = p => (p.a ? p.l.toF : p.l.toE);      // which way a line goes on past its dot
+  // Which direction the joins of a dot take: a road that comes in sets it, or the line from a bigger dot. Else the one that lets each bend, neither along it nor square to it, with some on both sides, and best of all an S, bending at both ends the same way round.
+  // Another has to be clearly better to take over; in between it turns along with the dots
+  function choose(c) {
+    const ways = c.joins.map(p => bearing(c.s, p.o)), off = (axis, e) => wrap(axis + nearer(axis, e) - e);
+    if (c.roads.length) c.axis = roadsAt(c); else if (c.lead) c.axis = comes(c.lead); else {
+      const good = axis => { let sum = 0, one = 0; ways.forEach((e, i) => { const x = off(axis, e), far = Math.abs(x) - 0.66, back = angle(c.joins[i].back); sum += 1 - (far / (far < 0 ? 0.66 : 0.91)) ** 2 + (back * x > 0 ? 0.35 : 0); if (nearer(axis, e)) one++; }); return sum + Math.min(one, ways.length - one) * 0.6; };
+      let best = c.axis === null ? -Infinity : good(c.now) + 0.5, axis = c.now; for (let k = 0; k < 36; k++) { const g = good(k * Math.PI / 36); if (g > best) { best = g; axis = k * Math.PI / 36; } }
+      c.axis = axis;
     }
-    bendsOf(c, c.axis).forEach((e, i) => c.bends.set(c.ties[i], e));
+    c.home = ways; c.side = ways.map(e => nearer(c.axis, e));
   }
-  for (const c of crossed) c.side = c.home.map(e => nearer(c.axis, e));
-  for (const j of joins) { const e = j.a.at.bends.get(j.b) + j.b.at.bends.get(j.a); j.way = e < 0 ? -1 : 1; }
-  const ease = e => { const far = Math.abs(e); return far < 1 ? e : Math.sign(e) * (1 + (far - 1) * 0.4); };
-  function swing(x, y, { now, agree }) {      // how far one that runs out turns from the straight way (x, y) to leave along the direction at its dot, on the nearer side. One that is square to it can't
-    let off = wrap(now - Math.atan2(y, x)); if (off > Math.PI / 2) off -= Math.PI; else if (off < -Math.PI / 2) off += Math.PI;
-    return mix(0.35, off * (1 - Math.pow(Math.abs(off) / (Math.PI / 2), 6)), agree);
+  function aim(c) {
+    const { s, roads, joins, hung, on, lead } = c, all = [...joins, ...hung]; if (on) all.push(on); const n = roads.length + all.length;
+    if (!all.length) return;
+    if (n === 1) { bow(all[0], on ? tail(on.l.toE) : 0.35); return; }
+    if (lead) { const e = other(lead); bow(lead, room(e, lead === on ? tail(e) : Math.sign(e || 1) * Math.max(0.55, Math.min(1.2, Math.abs(e) * 0.9)))); }      // one that joins two dots makes an S
+    if (n === 2) {
+      if (roads.length) { const [x, y] = leaves(s, roads[0]); onwards(all[0], Math.atan2(s.y - y, s.x - x)); return; }
+      const [p, q] = all, d = wrap(bearing(s, q.o) - bearing(s, p.o)), each = (Math.PI - Math.abs(d)) / 2 * (d < 0 ? -1 : 1); if (!lead) { bow(p, -each); bow(q, each); return; }
+      bow(lead, mix(angle(lead), lead === p ? -each : each, 0.35)); onwards(lead === p ? q : p, comes(lead)); return;      // it gives way a little, the smaller one's line does the rest
+    }
+    if (roads.length || joins.length) {
+      const agree = Math.max(0.25, Math.min(1, 1.3 - joins.length * 0.09)); let by = 0; const ways = joins.map((p, i) => { const e = bearing(s, p.o); by += wrap(e - c.home[i]); return e; });
+      c.now = roads.length ? c.axis + wrap(2 * (roadsAt(c) - c.axis)) / 2 : lead ? comes(lead) : c.axis + by / (ways.length || 1);
+      ways.forEach((e, i) => joins[i] !== lead && bow(joins[i], mix(0.35, ease(wrap(c.now + c.side[i] - e)), agree)));
+      for (const p of hung) { let off = wrap(c.now - bearing(s, p.o)); if (off > Math.PI / 2) off -= Math.PI; else if (off < -Math.PI / 2) off += Math.PI; bow(p, mix(0.35, off * (1 - Math.pow(Math.abs(off) / (Math.PI / 2), 6)), agree)); }
+    } else {
+      if (on && on !== lead) bow(on, tail(on.l.toE));
+      const way = on ? bearing(s, on.o) + on.l.toF + Math.PI : 0;
+      for (const p of hung) { const off = on ? wrap(way - bearing(s, p.o)) : 0.35, far = Math.abs(off); bow(p, Math.sign(off) * (far < 1.1 ? far : 1.1 - (far - 1.1) * 0.35)); }      // in a fan, one that lies behind bends less
+    }
+    if (n > 4) return;
+    // A few that all leave to the same side: the shortest runs on past the dot
+    const out = roads.map(l => { const [x, y] = leaves(s, l); return Math.atan2(y - s.y, x - s.x); }).concat(all.map(p => bearing(s, p.o) + angle(p)));
+    let x = 0, y = 0; for (const e of out) { x += Math.cos(e); y += Math.sin(e); } const way = Math.atan2(y, x), least = Math.min(...out.map(e => Math.cos(e - way)));
+    if (least < (c.over ? 0.1 : 0.4)) { c.over = null; return; }
+    c.over ||= all.filter(p => p !== on && p !== lead).sort((p, q) => Math.hypot(p.o.x - s.x, p.o.y - s.y) - Math.hypot(q.o.x - s.x, q.o.y - s.y))[0] || on || lead; onwards(c.over, way + Math.PI);
   }
-  const round = e => 0.36 / Math.cos(e / 2) ** 2;      // the more it turns the wider it swings, as an arc of a circle would
-  const turned = (x, y, e, f) => { const c = Math.cos(e) * f, z = Math.sin(e) * f; return [x * c - y * z, x * z + y * c]; };
-  function flow() {
+  const reach = (e, far) => Math.max(0.36, Math.min(0.95, 0.36 / Math.cos(e / 2) ** 2, 50 / far));      // the more it turns the wider it swings, as an arc of a circle would, though a long one no wider than a short one
+  const turned = (x, y, e) => { const r = reach(e, Math.hypot(x, y) || 1), c = Math.cos(e) * r, z = Math.sin(e) * r; return [x * c - y * z, x * z + y * c]; };
+  // One that turns far at one end comes in from the side at the other, or it would close to a point
+  function room(e, f) { const far = Math.min(1, Math.max(0, Math.abs(e) - 0.8) / 0.6), side = -Math.sign(e); return mix(f, side * Math.max(1.2, Math.min(1.5, side * f)), far); }
+  let aimed = 0;
+  function flow(now) {      // now: at once, not bit by bit
     for (const { a, b, way, pull, now } of lanes) { const ax = a.x - a.home[0], ay = a.y - a.home[1], bx = b.x - b.home[0], by = b.y - b.home[1]; for (let k = 0; k < way.length; k += 2) { now[k] = way[k] + ax * pull[k] + bx * pull[k + 1]; now[k + 1] = way[k + 1] + ay * pull[k] + by * pull[k + 1]; } }
-    for (const c of crossed) {
-      let by = 0; const live = c.ties.map((o, i) => { const e = bearing(c.s, o); by += wrap(e - c.home[i]); return e; });
-      c.now = c.roads.length ? c.axis + wrap(2 * (roadsAt(c) - c.axis)) / 2 : c.axis + by / (live.length || 1);
-      live.forEach((e, i) => c.bends.set(c.ties[i], mix(0.35, ease(wrap(c.now + c.side[i] - e)), c.agree)));
-    }
-    for (const { a, b, bend, way } of joins) {
-      let e = a.at.bends.get(b), f = b.at.bends.get(a); const flat = Math.max(0, 0.7 - Math.abs(e) - Math.abs(f)) / 2 * way; e += flat; f += flat;      // never quite straight
-      const x = b.x - a.x, y = b.y - a.y, [p, q] = turned(x, y, e, round(e)), [u, v] = turned(-x, -y, f, round(f));
-      bend[0] = a.x + p; bend[1] = a.y + q; bend[2] = b.x + u; bend[3] = b.y + v;
-    }
-    for (const [s, on] of branches) {
-      const dx = s.x - on.x, dy = s.y - on.y, lane = s.lanes.get(on); if (lane) { [s.cx, s.cy] = leaves(s, lane); continue; }
-      let e; if (on.at) e = swing(dx, dy, on.at); else if (!on.on) e = 0.35; else { const u = on.x - on.cx, v = on.y - on.cy, off = Math.atan2(dx * v - dy * u, dx * u + dy * v), far = Math.abs(off); e = Math.sign(off) * (far < 1.1 ? far : 1.1 - (far - 1.1) * 0.35); }      // one that lies behind can't be reached by going on: it bends less
-      s.bent ||= e < 0 ? -1 : 1; e += s.bent * 0.3 * Math.exp(-((e / 0.3) ** 2));
-      const [x, y] = turned(dx, dy, e, 0.5);
-      s.cx = on.x + x; s.cy = on.y + y;
+    if (now || aimed++ % 20 === 0) for (let k = now ? 3 : 1; k--;) for (const c of order) { if (c.joins.length || c.roads.length) choose(c); if (k) aim(c); }
+    for (const c of order) aim(c);
+    for (const l of bends) {
+      const { a, b, bend } = l, x = b.x - a.x, y = b.y - a.y, still = now ? 1 : 0.16; l.e += (l.toE - l.e) * still; l.f += (l.toF - l.f) * still; let { e, f } = l;
+      l.way ||= e + (l.hung ? 0 : f) < 0 ? -1 : 1; const flat = Math.max(0, 1 - Math.abs(e) - Math.abs(f)) / 2 * l.way; e += flat; f += l.hung ? -flat : flat;      // never quite straight
+      e = Math.max(-2.1, Math.min(2.1, e)); f = Math.max(-2.1, Math.min(2.1, f)); if (Math.abs(e) >= Math.abs(f)) f = room(e, f); else e = room(f, e);
+      l.row.most = Math.min(l.hung ? 14 : 22, Math.hypot(x, y) * 0.3) * Math.min(1, Math.max(0, 2 - Math.max(Math.abs(e), Math.abs(f))));      // one that comes round doesn't join its neighbours: that would press it flat
+      const [p, q] = turned(x, y, e), [u, v] = turned(-x, -y, f); bend[0] = a.x + p; bend[1] = a.y + q; bend[2] = b.x + u; bend[3] = b.y + v;
     }
   }
   /* Every tie as a row of points, so that neighbours can run together (see bundler in settle.js) */
-  const strands = [], strand = (a, b, n, more) => { const s = { a, b, n, base: new Float32Array(n * 2), off: new Float32Array(n * 2), ...more }; strands.push(s); (a.strands ||= new Map()).set(b, s); (b.strands ||= new Map()).set(a, s); };
-  const pieces = (a, b) => Math.max(6, Math.min(16, Math.round(Math.hypot(a.home[0] - b.home[0], a.home[1] - b.home[1]) / 8))), drawn = new Set(threads.map(l => l.a.rank + " " + l.b.rank));
+  const strands = [], strand = (a, b, n, more) => { const s = { a, b, n, base: new Float32Array(n * 2), off: new Float32Array(n * 2), heft: Math.max(0.7, Math.min(2.5, Math.sqrt(Math.hypot(a.home[0] - b.home[0], a.home[1] - b.home[1]) / 80))), ...more }; strands.push(s); (a.strands ||= new Map()).set(b, s); (b.strands ||= new Map()).set(a, s); return s; };
+  const pieces = (a, b) => Math.max(9, Math.min(18, Math.round(Math.hypot(a.home[0] - b.home[0], a.home[1] - b.home[1]) / 8)));
   for (const lane of lanes) {      // a road is a run of bends, each from the middle between two of its points to the next: where along them each point here lies
     const { a, b, way } = lane, bends = way.length / 2, n = Math.max(12, Math.min(48, bends * 3)), at = []; for (let i = 0; i < n; i++) { const e = i / (n - 1) * bends, j = Math.min(bends - 1, e | 0), t = e - j; at.push(j, t); }
-    strand(a, b, n, { lane, at, most: 26, seen: drawn.has(Math.min(a.rank, b.rank) + " " + Math.max(a.rank, b.rank)) });
+    strand(a, b, n, { lane, at, most: 34, seen: isDrawn(lane) });
   }
-  for (const join of joins) strand(join.a, join.b, pieces(join.a, join.b), { bend: join.bend, most: 22, seen: true });
-  for (const [s, on] of branches) if (!s.lanes.has(on)) strand(on, s, pieces(on, s), { tip: s, most: 14, seen: true });
+  for (const l of bends) l.row = strand(l.a, l.b, pieces(l.a, l.b), { bend: l.bend, most: 0, seen: true });
   function curves() {
-    for (const { a, b, n, base, lane, at, bend, tip } of strands) {
+    for (const { a, b, n, base, lane, at, bend } of strands) {
       if (lane) {
         const w = lane.now, end = w.length / 2 - 1;
         for (let i = 0; i < n; i++) { const j = at[i * 2], t = at[i * 2 + 1], u = 1 - t, x = w[j * 2], y = w[j * 2 + 1], fx = j ? (w[j * 2 - 2] + x) / 2 : a.x, fy = j ? (w[j * 2 - 1] + y) / 2 : a.y, gx = j < end ? (x + w[j * 2 + 2]) / 2 : b.x, gy = j < end ? (y + w[j * 2 + 3]) / 2 : b.y; base[i * 2] = u * u * fx + 2 * u * t * x + t * t * gx; base[i * 2 + 1] = u * u * fy + 2 * u * t * y + t * t * gy; }
       } else for (let i = 0; i < n; i++) {
         const t = i / (n - 1), u = 1 - t;
-        if (bend) { const p = u * u * u, q = 3 * u * u * t, r = 3 * u * t * t, s = t * t * t; base[i * 2] = p * a.x + q * bend[0] + r * bend[2] + s * b.x; base[i * 2 + 1] = p * a.y + q * bend[1] + r * bend[3] + s * b.y; }
-        else { base[i * 2] = u * u * a.x + 2 * u * t * tip.cx + t * t * b.x; base[i * 2 + 1] = u * u * a.y + 2 * u * t * tip.cy + t * t * b.y; }
+        const p = u * u * u, q = 3 * u * u * t, r = 3 * u * t * t, s = t * t * t; base[i * 2] = p * a.x + q * bend[0] + r * bend[2] + s * b.x; base[i * 2 + 1] = p * a.y + q * bend[1] + r * bend[3] + s * b.y;
       }
     }
   }
-  const bundle = bundler(strands), EASE = 40; let stirred = true, loose = EASE;      // the dots moved, and how many steps until the curves have come to rest
+  const bundle = bundler(strands), EASE = 40; let stirred = true, settled = false, loose = EASE;      // the dots moved, and how many steps until the curves have come to rest
   function follow() {
-    if (stirred) { flow(); curves(); stirred = false; loose = EASE; }
-    if (loose) { let n = moves || heat > 0.006 || warm ? 1 : loose; loose -= n; while (n--) bundle(); if (loose) draw(); }
+    const live = moves || heat > 0.006 || warm; if (stirred) loose = EASE; if (!loose) return;
+    let n = live ? 1 : loose; flow(!live || !settled); settled = true; curves(); stirred = false; loose -= n; while (n--) bundle(); if (loose) draw();
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };

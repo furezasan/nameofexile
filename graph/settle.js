@@ -10,7 +10,7 @@ window.NOE_SETTLE = {
     return out.reverse();
   },
   // Curves lean towards their neighbours that go the same way, and run on together: each point drifts to where those lie thickest around it, its ends stay on their dots.
-  // strands = [{ n, base, off, most }]: n points [x, y, ...] of the curve as it is by itself, how far each has drifted, and how far it may. One call is one small step
+  // strands = [{ n, base, off, most, heft }]: n points [x, y, ...] of the curve as it is by itself, how far each has drifted, and how far it may; heft: the long ones weigh more, so they keep their course and the short ones lean to them. One call is one small step
   bundler(strands) {
     const CELL = 10, WIDE = 1, REACH = CELL * CELL * 4 / 3, PULL = 0.55, BACK = 0.08, ALONE = 1000;      // REACH: the square of how far the blur below spreads. ALONE: how thick one curve lies by itself, which moves nothing: the busier, the stronger the pull
     const most = Math.max(...strands.map(s => s.n)), push = new Float32Array(most * 2); let w = 0, h = 0, grids = [], spare;
@@ -32,24 +32,25 @@ window.NOE_SETTLE = {
       w = W; h = H; if (!spare || spare.length < Math.max(w, h)) spare = new Float32Array(Math.max(w, h) * 2);
       // How thick they lie, and which way they go: twice the angle, so there and back count as the same way
       const [D, C, Z, to] = grids;
-      for (const { n, base, off, seen } of strands) if (seen) for (let i = 2; i < n * 2 - 2; i += 2) {
-        const dx = base[i + 2] + off[i + 2] - base[i - 2] - off[i - 2], dy = base[i + 3] + off[i + 3] - base[i - 1] - off[i - 1], long = Math.sqrt(dx * dx + dy * dy) || 1, c = (dx * dx - dy * dy) / long, z = 2 * dx * dy / long;
+      for (const { n, base, off, seen, heft } of strands) if (seen) for (let i = 2; i < n * 2 - 2; i += 2) {
+        const dx = base[i + 2] + off[i + 2] - base[i - 2] - off[i - 2], dy = base[i + 3] + off[i + 3] - base[i - 1] - off[i - 1], far = Math.sqrt(dx * dx + dy * dy) || 1, long = far * heft, c = (dx * dx - dy * dy) / far * heft, z = 2 * dx * dy / far * heft;
         const X = (base[i] + off[i] - x0) / CELL, Y = (base[i + 1] + off[i + 1] - y0) / CELL, u = X | 0, v = Y | 0, p = X - u, q = Y - v, at = v * w + u;
         const e = (1 - p) * (1 - q), f = p * (1 - q), g = (1 - p) * q, h = p * q; D[at] += long * e; D[at + 1] += long * f; D[at + w] += long * g; D[at + w + 1] += long * h; C[at] += c * e; C[at + 1] += c * f; C[at + w] += c * g; C[at + w + 1] += c * h; Z[at] += z * e; Z[at + 1] += z * f; Z[at + w] += z * g; Z[at + w + 1] += z * h;
       }
       for (const grid of [D, C, Z]) { blur(grid, to); blur(grid, to); }
-      for (const { n, base, off, most } of strands) {
+      for (const { n, base, off, most, heft } of strands) {
+        const alone = ALONE * heft, back = BACK / heft;
         for (let i = 2; i < n * 2 - 2; i += 2) {
           const dx = base[i + 2] + off[i + 2] - base[i - 2] - off[i - 2], dy = base[i + 3] + off[i + 3] - base[i - 1] - off[i - 1], long = Math.sqrt(dx * dx + dy * dy) || 1, tx = dx / long, ty = dy / long, c = tx * tx - ty * ty, z = 2 * tx * ty;
           const X = (base[i] + off[i] - x0) / CELL, Y = (base[i + 1] + off[i + 1] - y0) / CELL, u = X | 0, v = Y | 0, p = X - u, q = Y - v, at = v * w + u, a = D[at] + c * C[at] + z * Z[at], b = D[at + 1] + c * C[at + 1] + z * Z[at + 1], d = D[at + w] + c * C[at + w] + z * Z[at + w], e = D[at + w + 1] + c * C[at + w + 1] + z * Z[at + w + 1];
-          const here = (a * (1 - p) + b * p) * (1 - q) + (d * (1 - p) + e * p) * q || 1, gx = ((b - a) * (1 - q) + (e - d) * q) / CELL, gy = ((d - a) * (1 - p) + (e - b) * p) / CELL, side = (gy * tx - gx * ty) / here * REACH * Math.max(0, 1 - ALONE / here);      // only sideways
+          const here = (a * (1 - p) + b * p) * (1 - q) + (d * (1 - p) + e * p) * q || 1, gx = ((b - a) * (1 - q) + (e - d) * q) / CELL, gy = ((d - a) * (1 - p) + (e - b) * p) / CELL, side = (gy * tx - gx * ty) / here * REACH * Math.max(0, 1 - alone / here);      // only sideways
           push[i] = -ty * side; push[i + 1] = tx * side;
         }
         for (const k of [0, 1]) { let was = 0; for (let i = 2 + k; i < n * 2 - 2; i += 2) { const now = push[i], next = i + 2 < n * 2 - 2 ? push[i + 2] : now; push[i] = now * 0.5 + ((i < 4 ? now : was) + next) * 0.25; was = now; } }
         push[0] = push[1] = push[n * 2 - 2] = push[n * 2 - 1] = 0;
         let px = 0, py = 0; for (let i = 2; i < n * 2 - 2; i += 2) {
           const free = Math.min(1, 2.2 * Math.sin(Math.PI * i / (n * 2 - 2)) ** 2);      // the ends hold on, so the curve still leaves its dot the way it did
-          const ax = off[i] * (1 - BACK) + push[i] * PULL * free, ay = off[i + 1] * (1 - BACK) + push[i + 1] * PULL * free, x = ax * 0.5 + (px + off[i + 2]) * 0.25, y = ay * 0.5 + (py + off[i + 3]) * 0.25, far = Math.sqrt(x * x + y * y), hold = far > most ? most / far : 1;
+          const ax = off[i] * (1 - back) + push[i] * PULL * free, ay = off[i + 1] * (1 - back) + push[i + 1] * PULL * free, x = ax * 0.5 + (px + off[i + 2]) * 0.25, y = ay * 0.5 + (py + off[i + 3]) * 0.25, far = Math.sqrt(x * x + y * y), hold = far > most ? most / far : 1;
           px = off[i]; py = off[i + 1]; off[i] = x * hold; off[i + 1] = y * hold;
         }
       }
