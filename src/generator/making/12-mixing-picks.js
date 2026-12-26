@@ -1,14 +1,8 @@
     /* Names with room for every pick, from what the picks are to each other. Each word is one pick's: its own name, a word around it, or a relative.
        image: SapphireHeartOfTukohama. deed: KitavaTorchedIce. swap: BurningVortexOfBlackheart. heir: KaomsAegis. meet: RitualTuskOfRaven. maker: StarWrecker */
     const MIX_KEEP = new Set(["own", "league", "god", "boss"]);      // these are always there by name
-    const MIX_OUT = new Set(("Dear Among Upon Within Without Beneath Between Continues Kalguuran " + "Reave Unearth Quicken Entangle Decompose Desecrate Devour Discharge Dominate Enfeeble Eviscerate Intimidate Meditate Perforate Pounce Puncture Unleash Behead Blindside Burgeon Break Taken Flee Commiserate " +
-      "Concoct Defy Derange Enlighten Excise Execrate Execute Expand Exploit Find Fortify Gouge Heft Hallow Innervate Intensify Linger Lockdown Maim Move Overchannel Overcharge Overextend Overheat Overreach Pierce Pinpoint Pin Pulverise Through Quench Rearm " +
-      "Retaliate Reverberate Rip Spar Undermine Warm Weak Run Cooldown Amplify Out Off Away Again Ahead Amidst Between Forth Within Above Beneath Past Change Deep Bright Endlessly Energise Entrench Explode Feel Fall Impair Many Few More Best Made Known Naught Non Overexposure " +
-      "Overshock Overwhelm Penetrate Quick Recharge Robust Rote Runneth Safeguard Sic Stupefy Succour Supercharge True Fast Twice Unsight Versatile Watch Yield Yourself Seek Ill Disturb Subtle Bound Them Born Down Late Due Occult Steadfast Macabre Potent Lucid Remarkable Nosetotail " +
-      "Threadbare Selfcontrol Blastfreeze Windup Windburst Efficiency Efficacy Proficiency Potency Effect Skill Limit Unit Aid Response Outcome Intake Display Point Length Admixture Combo Payload Random Hit Kill Draw Drop Link Edge Core Part Rest Call Force Will Play Set Plunge Leap Dash Sweep Dodge " +
-      "Consecrate Disengage Sap Unbound Discard Absorb Projectile Melee Spell Minion Totems Mastermind Multiple Swap Two Three First Ones Last Full Empty Movements Worlds Faces Hidden Inner Tempered Fan Drain Swings Stun South North East West Gear Snap Freight Whirling Kin Shabby Rest Turn Random Volley Profusion Foretold Engage Cork Heat Two").split(" "));
-    const MIX_MASS = new Set("Death Life Fire Frost Ice Snow Ash Blood Bone Chaos Light Darkness Water Wind Time Fate Love War Hail Thunder Decay Doom Shadow Steel Iron Stone Magma Venom Rage Heresy Winter Entropy Nature Smoke Mist Rain Dust Sand Flesh Loot Trade Wealth Treachery Undeath Pain Speed Defence Revenge Harmony Vitality Sacrifice Rebellion Loyalty Duty Harm Justice Freedom Mercy Synthesis Mortality Violence Love Rust Salt Gluttony Sleep Thunder Honour Water Crime History Strategy Commerce Magic Medicine Royalty Legion Corruption Undeath Bronze Copper Ambition Devotion Torment Suffering".split(" "));
-    const mixBad = w => MIX_OUT.has(w) || NO_THING.test(w) || isAdjective(w) || KIN_DULL.test(w) || STATS.test(w) || NOT_THING.test(w) || (/(?:ate|ify|ise|ize|able|ible|proof|ward)$/.test(w) && !/^(?:Fate|Gate|Plate|Slate|Crate|Pirate|Estate|Climate|Chocolate|Mate|Prize|Demise|Paradise|Table|Reward|Steward|Coward|Ward)$/.test(w)) || CLUMSY.test(w) && w.length > 9;
+    const MIX_OUT = wordsThatAre("not beside a pick");
+    const mixBad = w => MIX_OUT(w) || NO_THING(w) || isAdjective(w) || KIN_DULL(w) || STATS.test(w) || NOT_THING(w) || (/(?:ate|ify|ise|ize|able|ible|proof|ward)$/.test(w) && !/^(?:Fate|Gate|Plate|Slate|Crate|Pirate|Estate|Climate|Chocolate|Mate|Prize|Demise|Paradise|Table|Reward|Steward|Coward|Ward)$/.test(w)) || CLUMSY.test(w) && w.length > 9;
     const mixSeen = new Map();
     // The word a pick goes by, and whether it is someone's name. null: it has no such word
     function mixNoun(e) {
@@ -30,11 +24,13 @@
     }
     const mixAround = new Map();
     // The words around a pick, sorted by what they can do
+    // Somebody with enough words of their own is told by those about as often as by name: SporeForTheHunt is Cassia too. With fewer, or beside another pick, the name stays
+    const BY_WORDS = 0.4, knownBy = (e, game) => (/^(?:boss|god)$/.test(e.cat) ? mixWords(e, game).n.filter(w => w.length > 2 && w.length < 10) : []), byWords = (e, game) => { const l = knownBy(e, game); return l.length > 3 && dice() < BY_WORDS ? l : null; };
     function mixWords(e, game) {
       const key = game + "|" + e.id + turnKey(e);
       if (mixAround.has(key)) return mixAround.get(key);
       const all = groupsOf(e, game), strong = all.some(g => g.weight > 10 || g.loud), gs = strong ? all.filter(g => g.kind !== "mood" || g.main) : all, some = (l, ok) => [...new Set(l)].filter(w => okWord(w) && w.length <= 11 && ok(w));
-      const out = { n: some(gs.filter(g => g.kind !== "kind" && g.kind !== "theme").flatMap(g => g.n), w => !mixBad(w) && !THEMES.NAMES.has(w)), a: some(gs.filter(g => g.kind !== "kind").flatMap(g => [...g.a, ...g.hues.slice(0, g.a.length ? 1 : 3)]), w => !NOT_THING.test(w)),
+      const out = { n: some(gs.filter(g => g.kind !== "kind" && g.kind !== "theme").flatMap(g => g.n), w => !mixBad(w) && !THEMES.NAMES.has(w)), a: some(gs.filter(g => g.kind !== "kind").flatMap(g => [...g.a, ...g.hues.slice(0, g.a.length ? 1 : 3)]), w => !NOT_THING(w)),
         looks: some(themesIn(e, game).flatMap(t => ((CAPSULE_LOOKS[t] || "") + (t === "beast" ? " Prowling Snarling Hungry Feral" : "")).split(" ")), () => true), who: some(gs.flatMap(g => g.who), w => !THEMES.NAMES.has(w)) };
       if (out.a.length < 5) out.a = [...new Set(out.a.concat(out.looks))];
       // Each word comes up as often as its place in the table says, however many others there are
@@ -64,7 +60,7 @@
     // What a pick does to others: fire burns, a grave buries
     function mixDeeds(e) { const mine = ownDeeds(e); const a = activeOf(e), l = a && a.did.length ? a.did : e.themes.flatMap(t => DEEDS[t.replace("#", "")] || []); const all = l.filter(w => okWord(w) && !NOT_DEED.test(w)); return mine.length && (!all.length || dice() < 0.6) ? mine.map(d => d.past) : all; }
     const FOES = "fire cold|fire sea|fire nature|holy chaos|holy undead|holy void|sun night|templar vaal|karui templar|nature undead|war holy".split("|").map(x => x.split(" ")), FOE_DEEDS = ["Defied", "Outlived", "Swallowed", "Tamed", "Doused", "Feared"];
-    const mixOf = (w, name) => (name || (isPlural(w) && !/^(?:Atlas|Chaos)$/.test(w)) || MIX_MASS.has(w) || OF_HELD.has(w.toLowerCase()) || UNCOUNTED.test(w) ? "Of" : "OfThe") + w;
+    const mixOf = (w, name) => (name || (isPlural(w) && !/^(?:Atlas|Chaos)$/.test(w)) || MASS(w) || OF_HELD.has(w.toLowerCase()) || UNCOUNTED(w) ? "Of" : "OfThe") + w;
     const ownerForm = w => (/s$/.test(w) ? w : w + "s");
     // Fire burning fire: both words say the same element. KitavaTorchedFire, SearingEmber
     const ELEMENTS = [/^(?:Fire|Flam|Burn|Torch|Scorch|Sear|Blaz|Smok|Smould|Kindl|Crem|Char|Ember|Ash|Pyre|Cinder|Inferno|Bonfire|Wildfire|Furnace|Hearth|Brimstone|Heat|Coal|Soot|Beacon|Kiln|Magma|Volcan|Molten|Ignit|Arson|Candle|Bak|Roast|Sizzl|Firebrand|Campfire)/, /^(?:Cold|Frost|Ice|Icy|Rime|Winter|Glaci|Blizzard|Hail|Snow|Icicle|Permafrost|Hoarfrost|Tundra|Sleet|Avalanche|Shiver|Freez|Froz|Chill|Numb|Frigid)/, /^(?:Lightning|Thunder|Shock|Struck|Storm|Spark|Charged|Crackl|Tempest|Volt|Electr|Static)/, /^(?:Blood|Bloodied|Bled|Bleed|Gore|Vein|Sanguine|Ichor|Haemo)/, /^(?:Venom|Poison|Tox|Fester|Blight|Plague|Rot|Decay|Wither|Corrupt|Corrod)/],

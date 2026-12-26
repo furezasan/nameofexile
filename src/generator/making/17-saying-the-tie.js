@@ -77,10 +77,10 @@
     function saidWord(x, others) {
       const no = others.filter(Boolean).map(o => flatName(typeof o.w === "string" ? o.w : o.name)), ok = v => v && !no.some(n => n.includes(flatName(v.w)) || flatName(v.w).includes(n)), l = goodWords(x).filter(ok), someone = v => THEMES.NAMES.has(v.w) || NAMED_FOLK.has(v.w), its = LIVING.has(x.cat) || x.cat === "concept" ? l : l.filter(v => !someone(v) && !(x.name.includes(v.w + "'s ") || x.name.includes(v.w + "s' "))), names = its.filter(v => v.name), o = its !== l && !its.length ? null : names.length ? pick(names) : its.length ? pick(its) : companyWord(x);
       if (!l.length && okWord(x.name) && ok({ w: x.name })) return { w: x.name, name: false };      // Fishing
-      const last = !LIVING.has(x.cat) && x.name.split(/[ -]/).pop(), main = last && (its.find(v => v.w === last) || !its.length && !COMPANY_DULL.test(last) && !/^(?:Class|Item|Tree|Skill)$/.test(last) && okWord(last) && !mixBad(last) && !NOT_THING.test(last) && ok({ w: last }) && { w: last, name: false });      // a gate is a gate, whoever is behind it
+      const last = !LIVING.has(x.cat) && x.name.split(/[ -]/).pop(), main = last && (its.find(v => v.w === last) || !its.length && !COMPANY_DULL(last) && !/^(?:Class|Item|Tree|Skill)$/.test(last) && okWord(last) && !mixBad(last) && !NOT_THING(last) && ok({ w: last }) && { w: last, name: false });      // a gate is a gate, whoever is behind it
       return main && (!ok(o) || dice() < 0.6) ? main : ok(o) ? o : null;
     }
-    const noThe = o => o.name || isPlural(o.w) || MIX_MASS.has(o.w) || OF_HELD.has(o.w.toLowerCase()) || UNCOUNTED.test(o.w), severalOf = o => !o.name && isPlural(o.w) && !/^(?:Atlas|Chaos)$/.test(o.w);
+    const noThe = o => o.name || isPlural(o.w) || MASS(o.w) || OF_HELD.has(o.w.toLowerCase()) || UNCOUNTED(o.w), severalOf = o => !o.name && isPlural(o.w) && !/^(?:Atlas|Chaos)$/.test(o.w);
     // words: { a: [word, whose] }. The is left out where it makes the name too long
     function tieFilled(kind, form, words, recent) {
       const used = [...form.matchAll(/\{t?([a-z])[s+]?\}/g)].map(m => m[1]); if (used.some(k => !words[k])) return null;

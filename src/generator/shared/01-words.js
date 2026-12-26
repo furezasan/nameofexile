@@ -1,42 +1,19 @@
 
   const THEMES = window.NOE_THEMES || { themesOfText: () => [], themesOfWord: () => [] };
+  // What a word is, from the one list of that (data/word-kinds.txt): wordsThatAre("women")("Atziri"). Capitals don't matter
+  const KINDS_OF_WORDS = new Map((window.NOE_WORD_KINDS || "").split("|").map(l => { const i = l.indexOf(":"); return [l.slice(0, i), l.slice(i + 1).split(" ")]; }));
+  function wordsThatAre(...kinds) {      // or a list of ours
+    const words = new Set(kinds.flatMap(k => { const l = Array.isArray(k) ? k.map(w => w.toLowerCase()) : KINDS_OF_WORDS.get(k); if (!l) throw new Error("No [" + k + "] in data/word-kinds.txt"); return l; })), is = w => words.has(String(w).toLowerCase());
+    is.words = words; return is;
+  }
   // Longest single word used from a game name (the finished name is still capped at 23 letters).
   const MAX_WORD = 14;
   // Possessive words that are roles, not people: "Gemcutter's Prism", "Emperor's Vigilance".
-  const JOB_WORDS = new Set(("gemcutter glassblower armourer armorer blacksmith jeweller jeweler artificer arcanist " +
-    "harbinger awakener emperor empress watcher hunter butcher executioner collector explorer traveller wanderer " +
-    "soldier warden master maker keeper reaver brewer scholar cartographer alchemist vagrant deceiver seeker " +
-    "sentinel archmage warlord conqueror chemist engineer merchant trader gambler prospector surveyor shaper elder " +
-    "creator destroyer champion warrior hermit pilgrim jester fool king queen lord lady widow prophet oracle " +
-    "magistrate general captain admiral commander sailor smith tinkerer thief assassin hierophant inquisitor").split(" "));
-  const STOP = new Set(["of", "the", "a", "an", "to", "and", "for", "in", "on", "with", "from", "at", "by", "all", "over", "that", "was"]);
+  const JOB_WORDS = wordsThatAre("jobs");
+  const SMALL = wordsThatAre("small");
 
-  const ADJ_WORDS = new Set([
-    "holy", "divine", "dark", "cold", "frozen", "chaos", "arctic", "glacial", "toxic", "molten", "infernal",
-    "static", "volatile", "sacred", "blessed", "eternal", "ancient", "exalted", "regal", "wild", "grand",
-    "greater", "perfect", "pure", "living", "dead", "undying", "hollow", "broken", "bitter", "grim", "vile",
-    "black", "white", "red", "grey", "golden", "silver", "dying", "forbidden", "forsaken", "supreme", "wicked",
-    "crimson", "uber", "early", "rapid", "veiled", "tainted", "stacked", "skeletal", "spectral", "ethereal",
-    "primal", "searing", "bloated", "rotting", "drowned", "sanctified", "caged", "gentle", "original",
-    "cyclopean", "solo", "self", "hardcore", "standard", "ruthless", "unholy", "lightless", "temporal",
-    "elemental", "ancestral", "necromantic", "imbalanced", "precise", "resolute", "eldritch", "corrupted",
-    "righteous", "explosive", "galvanic", "pestilent", "poisonous", "solar", "kinetic", "incendiary",
-    "supercharged", "profane", "charged", "permafrost", "falling", "rolling", "killing", "whirling", "gathering",
-    "electrocuting", "freezing", "shattering", "splitting", "lancing", "dominating", "enduring", "rallying",
-    "purifying", "corrupting", "withering", "burning", "scorching", "volcanic", "seismic", "lethe", "agnostic",
-    "third", "last", "risen", "abyssal", "void", "vaal",
-    // common "-y" adjectives (a "-y" ending alone is no guide: Fury, Glory, Agony are nouns)
-    "weary", "bloody", "icy", "stormy", "hungry", "angry", "mighty", "wary", "hasty", "heavy", "empty", "dusty",
-    "rusty", "gloomy", "murky", "misty", "smoky", "fiery", "frosty", "thorny", "stony", "bony", "hoary", "lofty",
-    "worthy", "unworthy", "unholy", "lonely", "lovely", "deadly", "ghostly", "ghastly", "sickly", "wily", "steady",
-    "ready", "greedy", "needy", "filthy", "wealthy", "healthy", "crafty", "sturdy", "hardy", "ugly", "silly", "shiny"
-  ]);
-  const NOT_ADJ = new Set([
-    "lightning", "ring", "king", "spring", "wing", "sting", "string", "offering", "serpent", "torment",
-    "descent", "element", "servant", "giant", "tyrant", "seed", "creed", "steed", "speed", "breed", "greed",
-    "portal", "crystal", "metal", "relic", "hive", "ascendant", "harbinger", "covenant", "warden", "talisman",
-    "bloodseeker", "pendant", "conduit", "essence", "attunement", "inoculation", "magic", "pact"
-  ]);
+  const ADJ_WORDS = wordsThatAre("describing");
+  const NOT_ADJ = wordsThatAre("not describing");
   const ADJ_SUFFIX = /(ous|ic|ed|al|ful|less|ive|ing)$/i;
 
   // Generic glue words (not from the game data) used by some templates.
@@ -49,9 +26,7 @@
     "Ascended", "Forgotten", "Damned", "Defiant", "Relentless", "Merciless", "Wretched", "Unyielding", "Deathless"];
 
   // Data adjectives that work as "Kaom the ___" / "The ___".
-  const EPITHET_OK = new Set(("undying forsaken corrupted blessed eternal ancient exalted risen hollow broken wicked " +
-    "sanctified divine profane unholy righteous forbidden drowned crimson abyssal bloated primal searing volatile " +
-    "infernal molten frozen arctic glacial sacred ruthless lightless caged dying").split(" "));
+  const EPITHET_OK = wordsThatAre("for a person");
   // "...OfThe ___": beings, factions and places read best here.
   const THEHEAD_CATS = new Set(["boss", "monster", "league", "expansion", "place", "class", "suffix", "beast"]);
   const THE_HEADS = ["Void", "Abyss", "Storm", "Pyre", "Deep", "Wilds", "Grave", "Tide", "Dusk", "Dawn", "Brood",
@@ -69,8 +44,8 @@
   const GEAR_EPIC = 0.05;   // Epic is about oaths and ashes, not Evasion: gear is rare there, and stats rarer (taste)
   // CLASS_NAMED: with a class chosen, how often the name must hold the class or an ascendancy
   const NODE_NAMED = 0.42;  // with an ascendancy chosen, how often the name is built on one of its passives
-  const BASE_DULL = /^(?:Simple|Full|General|Hybrid|Head|Dull|Doubled|Loaded|Hooded|Round|Prime|Bands?|Vise|Hands?|Single|Double|Triple|Left|Loyalty|Standard|Rough|Long|Short|Small|Large|Medium|Wide|Tall|Low|High|Tight|Silks|Linen|Layered|Lined|Buckled|Strapped|Visor|Shoes|Dress)$/;     // words of bases that say nothing alone
-  const NODE_DULL = /^(Penetrate|Display|Weapon|Ascendancy|Technique|Specialist|Speciali[sz]ation|Projectile|Proximity|Critical|Effectiveness|Efficiency|Capability|Capacity|Internal|Support|Enhanced|Integrated|Adaptive|Target|Right|Whoever|Watch|Ready|First|Now|Path|Mastery|Training|Gear|Causes|Practices|How|Want|Like|Leave|Lead|Pays|Best|Called|One|Solid|Stay|Use|Cover|Polish|Again|Beyond|More|Than|Style|Styles|Need|Time|Far|Caster|Consideration|Delivery|Form|Way|Years|Formative|Expert|Within|Without|Entrance|Occupying|Multiplying|Shared|Answered|Persistence)$/;
+  const BASE_DULL = wordsThatAre("dull of bases");     // words of bases that say nothing alone
+  const NODE_DULL = wordsThatAre("dull of passives");
   const HOME_NAMED = 0.6;   // with a class chosen, how often at most the name holds something of its people: Karui, Maraketh, Trarthan
   const THEME_CLASH = 0.25; // and how much rarer when its theme clashes (fire with cold, holy with undead...)
   const CLASHES = { fire: ["cold"], cold: ["fire"], holy: ["undead", "chaos", "void"], undead: ["holy"],
@@ -89,8 +64,8 @@
   }
   function isAdjective(word) {
     const w = word.toLowerCase();
-    if (NOT_ADJ.has(w)) return false;
-    if (ADJ_WORDS.has(w)) return true;
+    if (NOT_ADJ(w)) return false;
+    if (ADJ_WORDS(w)) return true;
     return ADJ_SUFFIX.test(w) && w.length > 4;
   }
 

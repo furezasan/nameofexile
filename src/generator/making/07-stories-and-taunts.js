@@ -86,7 +86,7 @@
       if (!st) return null;
       const word = pick0 && (st.names ? st.names.find(n => pick0.name.includes(n)) : pick0.name.replace(/^(?:of the|The|Ah) /, "")), ok = st.tales.filter(t => !recent.has(t.toLowerCase()) && !(curTone === "epic" && /Dad|MapNow|MappedThe|DontDrink/.test(t)) && (!word || t.includes(word)));
       if (!ok.length || (pick0 && dice() * 12 > ok.length + known.reduce((n, x) => n + (x === st ? 0 : x.tales.length), 0))) return null;      // a pick with four stories tells them less often than one with twelve
-      const name = pick(ok), w = word || (st.names && st.names.find(n => name.includes(n))) || (name.match(/Godslayer|Exile|Innocence|Sin|Beast|Corruption/) || [name])[0], e = pick0 || byFull.get(w.toLowerCase()) || byFull.get("the " + w.toLowerCase()) || tieSource(said(w));
+      const name = pick(ok), w = word || (st.names && st.names.find(n => name.includes(n))) || (name.match(/Godslayer|Exile|Innocence|Sin|Beast|Corruption/) || [name])[0], e = pick0 || entryCalled(w) || entryCalled("the " + w) || tieSource(said(w));
       return { name, template: "told-story", pattern: null, parts: [{ word: w, source: e ? { id: e.id, name: e.name, cat: e.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
     const tieSources = new Map();
@@ -97,7 +97,7 @@
     function tieName(game, recent, pick0) {
       const ties = THEMES.tiesOf(game, curClass).filter(([n]) => !pick0 || pick0.name.replace(/^(?:Count|King|Captain|Viper|High Templar) /, "").split(/[ ,]/)[0] === n);
       if (!ties.length) return null;
-      const [n, k] = pick(ties), name = pick(TIE_TALES[k]).replace("{n}", n).replace(/ss(?=[A-Z])/, "s"), e = pick0 || byFull.get(n.toLowerCase()) || tieSource(n);
+      const [n, k] = pick(ties), name = pick(TIE_TALES[k]).replace("{n}", n).replace(/ss(?=[A-Z])/, "s"), e = pick0 || entryCalled(n) || tieSource(n);
       if (name.length > MAX_LEN || recent.has(name.toLowerCase())) return null;
       return { name, template: "told-tie", pattern: null, parts: [{ word: n, source: e ? { id: e.id, name: e.name, cat: e.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
@@ -154,7 +154,7 @@
       return remake(ok, wordsFor(e, game), { game, recent, tone: curTone }, e.id);
     }
     // The pick as the chosen ascendancy sees it: Fire and Ritualist -> TheMistsFearedFlame, OfferingAndAsh
-    const NOT_THING = /^(?:Above|Radiant|Elemental|Toxic|Temporal|Profane|Arcane|Ancestral|Abyssal|Undead|Sanguine|Trarthan|Explosives|Judgement|Theopolis|Way|Sign|Replica)$/;
+    const NOT_THING = wordsThatAre("not a thing alone");
     const ASC_TITLE = ["{a}ForThe{t}", "{a}ForThe{t}", "The{t}Feared{a}", "The{t}Sent{a}", "The{t}Demanded{a}", "The{t}Kept{a}", "Where{a}MeetsThe{t}", "{a}BeforeThe{t}", "BetweenThe{t}And{a}", "{a}UnderThe{t}", "{a}FromThe{t}", "The{t}Answered{a}"];
     const ASC_IMAGE = ["{a}And{t}", "{t}And{a}", "{t}Of{a}", "{a}After{t}", "{t}Without{a}", "Neither{a}Nor{t}", "{a}Beneath{t}", "By{a}And{t}", "{t}Before{a}", "Only{a}And{t}"];
     const ASC_SILLY = ["The{t}AteMy{a}", "The{t}StoleMy{a}", "AskedThe{t}For{a}", "The{t}Nerfed{a}", "BlameThe{t}For{a}", "The{t}Vendored{a}", "No{a}InThe{t}", "The{t}HasNo{a}", "The{t}IsMostly{a}", "My{a}VsThe{t}", "The{t}Wants{a}Back", "{a}ButThe{t}Knows", "SorryThe{t}Ate{a}", "The{t}LentMe{a}", "The{t}Fears{a}Too"];
@@ -183,7 +183,7 @@
       if (!p || e.cat === "class") return null;
       const byName = ["meta", "build", "quote", "mtx"].includes(e.cat);      // known by its name and little else: RNGForTheGrave
       if (byName && picks.length > 1) return null;      // with two picks, leave the room to the other one
-      const b = broadOf(e), own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.poss && !t.silly && t.w.length <= 11 && !NOT_THING.test(t.w) && !/^The[A-Z]/.test(t.w)).map(t => t.w).slice(e.cat === "meta" || e.cat === "quote" ? 0 : -1);      // Radiant Grief is about grief
+      const b = broadOf(e), own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.poss && !t.silly && t.w.length <= 11 && !NOT_THING(t.w) && !/^The[A-Z]/.test(t.w)).map(t => t.w).slice(e.cat === "meta" || e.cat === "quote" ? 0 : -1);      // Radiant Grief is about grief
       const mood = !b && (e.cat === "unique" || TABLES[e.cat] || dice() < 0.8) ? pickGroup(e, game) : null, around = b ? b.things : mood && mood.n.length ? mood.n : kinOf([e]).things, words = dice() < (byName || !around.length ? 1 : ["god", "boss"].includes(e.cat) ? 0.6 : 0.4) ? own : around;
       const a = words.length ? pick(words) : around.length && !byName ? pick(around) : null;
       if (!a) return null;
@@ -196,7 +196,7 @@
       if (curClass && dice() < 0.2) { const t = loreTale(game, recent, a, asc, e); if (t) return t; }
       if (dice() < 0.25) { const t = bridgeTale(game, recent, e, a, asc, new Set(around.map(w => w.toLowerCase()))); if (t) return t; }
       const image = dice() < 0.4, near = new Set(around.concat(own).map(w => w.toLowerCase()));
-      const lore = image && dice() < 0.5 ? [...THEMES.ascLore(game, asc).names].filter(w => !isAdjective(w) && !NOT_THING.test(w) && !CLASS_ATTR[w.toLowerCase()]) : [];      // a Witchhunter hunts for the Templars, but the name of another class never gets through
+      const lore = image && dice() < 0.5 ? [...THEMES.ascLore(game, asc).names].filter(w => !isAdjective(w) && !NOT_THING(w) && !CLASS_ATTR[w.toLowerCase()]) : [];      // a Witchhunter hunts for the Templars, but the name of another class never gets through
       const list = (lore.length ? lore : image ? p.images : p.titles).filter(t => !near.has(t.toLowerCase()) && !near.has(t.toLowerCase().replace(/s$/, "")));
       if (!list.length) return null;
       if (curClass && dice() < 0.6) { const side = classSide(asc, game), n = side.n.filter(t => !near.has(t.toLowerCase())); if (n.length) return blend(game, recent, n, a, asc, e, image, side.src); }

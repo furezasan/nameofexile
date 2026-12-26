@@ -22,7 +22,7 @@
       const own = new Set(e.tokens.map(t => single(t.w))), ok = w => okWord(w) && w.length <= 10 && !own.has(single(w)) && !mixBad(w) && !THEMES.NAMES.has(w);
       const beast = isBeast(e), gs = allGroupsOf(e, game).filter(g => TIED_BY.test(g.kind) && (!NAMED_ONLY.has(e.cat) || /^(?:general|idea|piece)$/.test(g.kind))), out = { who: [], n: [] };
       for (const g of gs) {
-        const who = [...new Set(g.who.concat(g.n.filter(w => TIE_WHO.has(w))))].filter(ok), n = g.n.filter(w => ok(w) && !TIE_WHO.has(w) && !isAdjective(w) && !DESCRIBES.has(w.toLowerCase()) && (beast || !TIE_HUMAN.has(w)));
+        const who = [...new Set(g.who.concat(g.n.filter(w => TIE_WHO.has(w))))].filter(ok), n = g.n.filter(w => ok(w) && !TIE_WHO.has(w) && !isAdjective(w) && !DESCRIBES(w.toLowerCase()) && (beast || !TIE_HUMAN.has(w)));
         if (who.length) out.who.push({ weight: g.weight * (g.kind === "piece" ? 0.4 : 1), l: who, src: g.src || e });
         if (n.length) out.n.push({ weight: g.weight * (g.kind === "theme" ? 0.6 : 1), l: n, src: g.src || e });
       }

@@ -5,14 +5,13 @@
     let made = 0;
     const madeLately = (r, opts) => made - (madeAt.get(r.name.toLowerCase()) ?? -MADE_MAX) < ((opts.chips || []).length ? MADE_PICKED : MADE_MAX);
     const COOL_TEMPLATES = 8, COOL_LEADS = 10, COOL_WORDS = 6;
-    const FUNCTION_WORDS = new Set("the of my is are a an in to and for by your im at on it its was who no one not all".split(" "));
     function lead(name) {
       const w = splitCamel(name);
       const i = w[0] === "The" || w[0] === "My" || w[0] === "I" ? 1 : 0;
       return w.slice(i, i + (w[i] && w[i].length <= 4 ? 2 : 1)).join("").toLowerCase();   // "DiedAt", "WillDie", "Martyr"
     }
     function keyWords(name) {
-      return splitCamel(name).map(w => w.toLowerCase()).filter(w => w.length >= 4 && !FUNCTION_WORDS.has(w));
+      return splitCamel(name).map(w => w.toLowerCase()).filter(w => w.length >= 4 && !SMALL(w));
     }
     function fresh(name, tplId, strict) {
       if (!strict) return true;
@@ -166,8 +165,8 @@
     const ownsOf = ids => (ids || []).map(id => byId.get(id)).filter(e => e && e.cat === "own");
 
     /* ---------- Locked words: keep part of a name, reroll the rest ---------- */
-    const GLUE_WORDS = /^(Of|The|In|An|A|To|And|For|From|On|At|My|Is|With|By|I|Or|Your|Im)$/;
-    const GLUED = new RegExp("^(?:(?:" + GLUE_WORDS.source.slice(2, -2) + ")(?=[A-Z][a-z])|(?:" + GLUE_WORDS.source.slice(2, -2).split("|").filter(w => w.length > 1).join("|") + ")(?=[A-Z]))+");      // no lookbehind anywhere: Safari before 16.4 can't read it
+    const NOT_KEPT = wordsThatAre("too small to keep");      // Was and Am can be kept, For can't
+    const GLUED = (l => new RegExp("^(?:(?:" + l.join("|") + ")(?=[A-Z][a-z])|(?:" + l.filter(w => w.length > 1).join("|") + ")(?=[A-Z]))+"))([...NOT_KEPT.words].map(cap));      // no lookbehind anywhere: Safari before 16.4 can't read it
     // Is the piece in the name as a piece of its own? Where, or -1
     function pieceAt(name, w) {
       for (let i = name.indexOf(w); i >= 0; i = name.indexOf(w, i + 1)) if (!/^[a-z]/.test(name.slice(i + w.length)) && (i === 0 || /^[A-Z]/.test(w))) return i;
@@ -185,7 +184,7 @@
       for (const p of result.parts) if (p.source && (isTerm(p.source.cat) || p.source.cat === "own" || metaKinds.has(p.word))) {
         const w = p.source.cat === "own" && p.word === p.source.name ? p.word : p.word.replace(GLUED, "");      // OfGrimbeard, OfJJ: only Grimbeard
         const at = pieceAt(name, w);
-        if (!GLUE_WORDS.test(w) && w) take(at < 0 && /^[A-Z]{2,}$/.test(w) ? (new RegExp(w + "[a-z]{2,}(?![a-z])").exec(name) || [w])[0] : w, false);      // ESkissed is one word
+        if (!NOT_KEPT(w) && w) take(at < 0 && /^[A-Z]{2,}$/.test(w) ? (new RegExp(w + "[a-z]{2,}(?![a-z])").exec(name) || [w])[0] : w, false);      // ESkissed is one word
       }
       cuts.sort((a, b) => a.i - b.i);
       const out = [];
@@ -194,7 +193,7 @@
         const camel = splitCamel(text);
         const list = camel.join("") === text ? camel : words.join("") === text ? words : [text];
         for (const w of list) {
-          const small = GLUE_WORDS.test(w) || w === "IA" || /^[A-Z]$/.test(w), before = out[out.length - 1];      // IA: Was I A Good
+          const small = NOT_KEPT(w) || w === "IA" || /^[A-Z]$/.test(w), before = out[out.length - 1];      // IA: Was I A Good
           if (small && before && before.plain) before.w += w; else out.push(small ? { w, plain: true } : { w });
         }
       };
@@ -224,13 +223,13 @@
     function frameIds(w) {
       if (!frames) {
         frames = new Map();
-        for (const t of TEMPLATES) for (const s of String(t.join || t.make || "").match(/"[A-Za-z]+"/g) || []) for (const x of s.match(/[A-Z][a-z]{2,}/g) || []) if (!GLUE_WORDS.test(x)) { if (!frames.has(x)) frames.set(x, new Set()); frames.get(x).add(t.id); }
+        for (const t of TEMPLATES) for (const s of String(t.join || t.make || "").match(/"[A-Za-z]+"/g) || []) for (const x of s.match(/[A-Z][a-z]{2,}/g) || []) if (!NOT_KEPT(x)) { if (!frames.has(x)) frames.set(x, new Set()); frames.get(x).add(t.id); }
       }
       if (!frames.has(w) && /[a-z][A-Z]/.test(w)) frames.set(w, new Set(TEMPLATES.filter(t => (String(t.join || t.make || "").match(/"[A-Za-z]+"/g) || []).some(s => pieceAt(s.slice(1, -1), w) >= 0)).map(t => t.id)));      // WasI, WasIAGood
       return frames.get(w) || NO_FRAMES;
     }
     const NO_FRAMES = new Set();
-    const frameWord = w => splitCamel(w).filter(x => !GLUE_WORDS.test(x)).sort((a, b) => b.length - a.length)[0] || "";
+    const frameWord = w => splitCamel(w).filter(x => !NOT_KEPT(x)).sort((a, b) => b.length - a.length)[0] || "";
     const CONNECTORS = ["And", "Or", "Over", "For", "Before", "Then", "Needs", "Beats", "Loves", "Hates", "Owns", "Fears"];
     function lockedName(opts) {
       const game = opts.game || "1", from = opts.from.name;
@@ -375,8 +374,8 @@
         const check = parts.map(p => (seq.includes(p) ? { w: p.w, pos: "x", src: null } : p));
         if (!placed(name) || recent.has(name.toLowerCase()) || !valid(name, check, {})) continue;
         if (cls && !others.length && namesClass(name, otherClassNames(cls, opts.asc)) && !namesClass(from, otherClassNames(cls, opts.asc))) continue;
-        const ref = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null), here = e => e && (e.game === "b" || e.game === game), inThisGame = w => { const e = byFull.get(w.toLowerCase()); return here(e) ? e : (byName.get(w) || []).find(here); };      // Grove is a place of one game only
-        return { name, template: "lock", pattern: null, parts: parts.map(p => ({ word: p.w, source: ref(seq.includes(p) ? byId.get(p.id) : p.src || inThisGame(p.w)), ...(seq.includes(p) && (opts.from.parts || []).some(q => q.kin && q.word === p.w) ? { kin: true } : {}) })),
+        const ref = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null);
+        return { name, template: "lock", pattern: null, parts: parts.map(p => ({ word: p.w, source: ref(seq.includes(p) ? byId.get(p.id) : p.src || entryCalled(p.w)), ...(seq.includes(p) && (opts.from.parts || []).some(q => q.kin && q.word === p.w) ? { kin: true } : {}) })),
           variants: variants(name, parts.map(p => p.w), { id: "lock" }) };
       }
       return null;
@@ -386,9 +385,9 @@
     const BAD_ARTICLE = /(?:^|[a-z]|(?:^|[a-z])I)(?:A(?!One|Uni|Use|Once|Eu)[AEIOU][a-z]|An(?!Hour|Honest|Heir)[B-DF-HJ-NP-TV-Z][a-z])/;
     // Made-up forms (Egged, Ribbed) are for the other tones, bar the ones with some menace
     const wholeLines = new Set(entries.filter(e => e.cat === "quote" && / \S+ /.test(e.name)).map(e => e.full.toLowerCase()));      // lines are there to be remade, not copied
-    const oddWords = new Set(), GOOD_ODD = new Set("Rotted Blooded Griefed Frosted Scarred Burned Fanged Bladed Thorned Crowned Flamed Reaper Slasher Howler Crusher Hunter Killer Sinner Harper Breaker Ripper Scourer Mauler Watcher Drowned Slayer Fallen Cloaked Masked Veiled Haunted Horned Gutted Branded Shocked Stunned".split(" "));
+    const oddWords = new Set(), GOOD_ODD = wordsThatAre("made but grim");
     yield;
-    for (const e of entries) for (const t of e.tokens) if (t.loose && !GOOD_ODD.has(t.w)) oddWords.add(t.w);
+    for (const e of entries) for (const t of e.tokens) if (t.loose && !GOOD_ODD(t.w)) oddWords.add(t.w);
     yield;
     for (const e of entries) for (const t of e.tokens) if (!t.loose) oddWords.delete(t.w);
     // Whether a name just rolled is worth going on with: see 21-worth-showing.js

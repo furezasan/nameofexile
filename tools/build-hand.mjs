@@ -11,6 +11,15 @@ export function sections(file) {
   for (const l of read(file).split("\n")) { const m = /^\[([a-z ]+)\]$/.exec(l); if (m) at = m[1]; else if (l && !l.startsWith("//")) (out[at] ||= []).push(l); }
   return out;
 }
+// What a word is, checked: no word twice in a list, and none in two lists that can't both be true
+const NOT_BOTH = [["describing", "not describing"], ["titles of men", "titles of women"], ["only in one", "only in two"], ["said only in one", "said only in two"], ["uncounted", "uncounted as a rule"], ["small", "small and more"], ["small", "small for vaal"]];
+export function wordKinds(kinds = sections("word-kinds.txt")) {
+  const lists = Object.fromEntries(Object.entries(kinds).map(([kind, l]) => [kind, l.join(" ").split(" ")])), wrong = [];
+  for (const [kind, l] of Object.entries(lists)) for (const [i, w] of l.entries()) if (!/^[a-z]+$/.test(w)) wrong.push(JSON.stringify(w) + " in [" + kind + "] is no word in small letters"); else if (l.indexOf(w) < i) wrong.push(w + " is in [" + kind + "] twice");
+  for (const [a, b] of NOT_BOTH) for (const w of lists[a] || []) if ((lists[b] || []).includes(w)) wrong.push(w + " is in [" + a + "] and in [" + b + "]");
+  if (wrong.length) throw new Error("data/word-kinds.txt: " + wrong.join("; "));
+  return Object.entries(lists).map(([kind, l]) => kind + ":" + l.join(" ")).join("|");
+}
 export function handData() {
   const block = l => "\n" + l.join("\n") + "\n", row = l => l.join(";"), { classes, categories } = JSON.parse(read("classes.json"));
   const names = read("names.txt").split("\n").filter(l => !l.startsWith("//")).join("\n").trim(), jokes = sections("jokes.txt"), says = sections("sayings.txt"), taunts = sections("taunts.txt"), kinds = sections("name-kinds.txt");
@@ -19,7 +28,8 @@ export function handData() {
     NOE_KEYS: Object.fromEntries(sections("boss-keys.txt")[""].map(l => { const [boss, keys] = l.split(" = "); return [boss, keys.split("; ")]; })),
     NOE_LORE: row(sections("item-people.txt")[""]), NOE_MODS: block(jokes.uniques), NOE_REACTS: block(sections("class-reactions.txt")[""]),
     NOE_ACTIVE: says.active.join("\n"), NOE_SAYINGS: block(says.sayings), NOE_COLOURS: block(says.colours), NOE_ODD: row(kinds.odd), NOE_VOICES: row(taunts.voices), NOE_STATS: row(kinds.stats),
-    NOE_TAUNTS: row(taunts.taunts), NOE_TAUNT_FRAMES: taunts.frames.join("|"), NOE_TAUNT_LOSSES: taunts.losses.join(" "), NOE_WELL_KNOWN: row(kinds["well known"])
+    NOE_TAUNTS: row(taunts.taunts), NOE_TAUNT_FRAMES: taunts.frames.join("|"), NOE_TAUNT_LOSSES: taunts.losses.join(" "), NOE_WELL_KNOWN: row(kinds["well known"]),
+    NOE_WORD_KINDS: wordKinds()
   };
 }
 export function buildHand() {

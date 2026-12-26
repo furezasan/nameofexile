@@ -262,7 +262,7 @@
       else put(4, p.isBaseClass ? p : entries.find(x => x.cat === "class" && x.isBaseClass && x.name.toLowerCase() === (p.classes || [])[0]) || p, "class", { say: "on the passive tree near" });
     }
     // A first word that is a title or a people, not somebody's name: Captain Hartlin, The Black Star, Vaal Oversoul, Jade Legacy
-    const NO_NAME = /^(?:High|Captain|Black|King|Queen|Guardian|Vaal|Ancient|Warden|Order|Priest|First|Prime|Royal|Witch|Sword|Coven|Jade|Mutewind|Lord|Lady|Sister|Avatar|Nightmare|Champion|Herald|Commander|Precursor)$/;
+    const NO_NAME = wordsThatAre("not a first name");
     const nameOf = x => x.name.replace(/^(?:The|Count|Queen|King|General|High Templar|Captain|Commander|Lady|Archbishop) (?!in\b|of\b)/, "").split(/[ ,]/)[0];
     // "Lavianga, Advisor to Kaom" are the words of Lavianga
     const voiceOf = s => s.replace(/^From .* by /, "").split(",")[0].replace(/ (?:of|to|at|for) .*$/, "");
@@ -278,11 +278,11 @@
     function traceTo(id, picks, game) {
       const e = byId.get(id); if (!e) return null;
       gameNow = game;
-      const WHO = ["boss", "god"], lore = (x, y) => loreOf(x).some(t => [t.I, t.P].some(w => w && (lettersOnly(y.name).toLowerCase() === w.toLowerCase() || y.name.split(/[ ,]/)[0].replace(/'s$/, "") === w && !(NO_NAME.test(w) && WHO.includes(y.cat)))));
+      const WHO = ["boss", "god"], lore = (x, y) => loreOf(x).some(t => [t.I, t.P].some(w => w && (lettersOnly(y.name).toLowerCase() === w.toLowerCase() || y.name.split(/[ ,]/)[0].replace(/'s$/, "") === w && !(NO_NAME(w) && WHO.includes(y.cat)))));
       const drops = (x, y) => (dropsIn(game)[x.name] || []).includes(y.name) || y.cat === "viscera" && [x.name, x.name.split(",")[0]].some(n => (dropsOf.get(n) || []).includes(y.name)), madeOn = (x, y) => x.cat === "base" && (wornOn.get(game + "|" + y.name) || []).includes(x.name);
       let best = null; const put = (score, to, by, more) => { if (by && (!best || score > best.score)) best = { score, to: to.id, by, ...more }; };
-      const firstOf = nameOf, signs = (x, who) => WHO.includes(who.cat) && firstOf(who).length > 3 && !NO_NAME.test(firstOf(who)) && new RegExp("\\b" + firstOf(who) + "\\b").test(voiceOf(signOf(x, game)));
-      const loreSaid = (x, y) => signs(x, y) ? ["quotes", "quoted on"] : NO_NAME.test(firstOf(y)) || /'s$/.test(firstOf(y)) ? null : x.name.split(/[^A-Za-z]+/).includes(firstOf(y)) ? ["named after", "namesake of"] : x.cat === "unique" && toldOf(x, game).has(firstOf(y)) ? ["mentions", "mentioned on"] : null;
+      const firstOf = nameOf, signs = (x, who) => WHO.includes(who.cat) && firstOf(who).length > 3 && !NO_NAME(firstOf(who)) && new RegExp("\\b" + firstOf(who) + "\\b").test(voiceOf(signOf(x, game)));
+      const loreSaid = (x, y) => signs(x, y) ? ["quotes", "quoted on"] : NO_NAME(firstOf(y)) || /'s$/.test(firstOf(y)) ? null : x.name.split(/[^A-Za-z]+/).includes(firstOf(y)) ? ["named after", "namesake of"] : x.cat === "unique" && toldOf(x, game).has(firstOf(y)) ? ["mentions", "mentioned on"] : null;
       const people = (score, p, k, label) => {
         const who = quotedBy(e, k, game) || quotedBy(p, k, game), w = !who && (wordIn(e, k, game) || wordIn(p, k, game));
         put(score, p, who || w || label, { shared: true, ...(w && { text: true }) });

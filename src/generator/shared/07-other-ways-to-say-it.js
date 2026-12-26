@@ -93,7 +93,7 @@
   // Other ways to say a name, best first at random; none when it holds no such frame
   function rewordings(name) {
     const fill = (f, x, state) => {
-      const many = isMany(x) || UNCOUNTED.test(x) || NO_Y.has(x.toLowerCase());
+      const many = isMany(x) || UNCOUNTED(x) || NO_Y.has(x.toLowerCase());
       let out = f.replace("{S}", state || "");
       if (out.startsWith("{X}")) return agree(x, out.slice(3));
       if (out.includes("{P}")) return out.replace("{P}Are", many && !isMany(x) ? x + "Is" : (many ? x : plural(x)) + "Are").replace("{P}", many ? x : plural(x));

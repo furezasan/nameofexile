@@ -6,9 +6,7 @@
     "Cut", "Rite", "Trial", "Brand", "Candle", "Crown", "Tide", "Wound", "Sun", "Moon", "Scar", "Song", "Spear", "Eye",
     "Death", "Life", "Vow", "Door", "Step", "Mark", "Verse", "Wave", "Flame", "Sin", "Heir", "Winter", "Hour"];
   // Words that stay singular after "InThe": "KingInTheBlood", not "KingInTheBloods".
-  const MASS = new Set(("blood gore bile venom rot plague blight frost ice rime hail sleet chill snow gold steel iron " +
-    "stone salt brine moss decay doom malice silence grace glory light purity honour flesh rum ore lunacy frenzy " +
-    "smoke fire char kindling static thunder gloom haze fog verisium sand dark ruin fate godhood dust night").split(" "));
+  const MASS = wordsThatAre("uncounted", "uncounted as a rule");
   const ONES = ["Man", "One", "Exile", "Soul", "King", "Wolf", "Witch", "Saint", "Sister", "Brother", "Ghost", "Child"];
   const PRONOUNS = ["He", "She", "One", "TheOne"];
   const VERBS = ["Burns", "Bleeds", "Falls", "Walks", "Dies", "Rots", "Freezes", "Hunts", "Prays", "Sleeps", "Drowns",
@@ -20,10 +18,7 @@
     "Patience", "Brain", "Rng", "Map", "Flask", "Life", "Damage", "Sanity", "Wallet", "Trade", "Resist", "Armour",
     "Evasion", "Dodge", "Ward", "Portal", "Logout", "Respec", "Currency", "Stash", "Tab", "Mirror", "Divine", "Exalt"];
   // "-er" words that are not people: no "CertifiedOrder".
-  const NOT_AGENTS = new Set(("order filter ester river power water timber silver amber ember chamber thunder winter " +
-    "number hunger anger danger fever ether splinter cinder matter sulphur shelter harbour armour error mirror terror " +
-    "horror pallor fervour vigour rancour valour splendor ardour humour labour honour favour flavour colour tremor " +
-    "manor tower ether letter weather feather leather never other mother father brother sister border corner").split(" "));
+  const NOT_AGENTS = wordsThatAre("not a doer");
   // What gets counted after a skill: "TenFrostWallKills"
   const TALLIES = ["Kills", "Kills", "Deaths", "Casts", "Procs", "Crits", "Bricks", "Slams", "Hits", "Uses", "Wipes", "Ragequits"];
   // Levels in words, all short enough for "DiedAtLevel...": the classic deaths are near the top.
@@ -94,29 +89,20 @@
   let gameNow = "1";   // the game being generated for; set by generate() and vaal()
   // Words that belong to one game when a hand-written list means them literally ("CheckYourSpirit", "HarvestedMyRune"),
   // though the same word is fine in either game as lore ("SpiritOfTheMist").
-  const LIST_ONLY = {};
-  ("Alted Alt Scoured Scour Scouring Fused Fusing Chrome Link Scarab Harvest Legion Sextant Bestiary Syndicate Blight Fossil Valdos Kirac Sirus " +
-   "Labyrinth Suppression Fortify Cluster Delving Heisting").split(" ").forEach(w => { LIST_ONLY[w.toLowerCase()] = "1"; });
-  ("Spirit Rune Focus Buckler Spear Artificer Deflection").split(" ").forEach(w => { LIST_ONLY[w.toLowerCase()] = "2"; });
+  const ONLY_IN = [["1", wordsThatAre("only in one")], ["2", wordsThatAre("only in two")]], SAID_IN = [["1", wordsThatAre("said only in one")], ["2", wordsThatAre("said only in two")]];
+  const gameOfWord = w => (ONLY_IN.find(([, is]) => is(w)) || [])[0] || null;
   function wrongGame(w) {
     const k = String(w).toLowerCase(), one = k.replace(/s$/, "");
-    const g = GAME_ONLY[k] || GAME_ONLY[one] || LIST_ONLY[k] || LIST_ONLY[one];
+    const g = gameOfWord(k) || gameOfWord(one) || (SAID_IN.find(([, is]) => is(k)) || SAID_IN.find(([, is]) => is(one)) || [])[0];
     return !!g && g !== gameNow;
   }
   const inThisGame = list => list.filter(w => !wrongGame(w));
-  const GAME_ONLY = {};
-  ("Recombed Harvested Fossiled Fossil Fossils Benched Metamodded Imprinted Allflamed Sixlink Sixlinks SixLink Logout " +
-   "Keepers Umbra Covens Allflame Lab Influence Links Heist Delve Bounties Metamorph Catalysted Mines Brands Cwdt Righteous Ballistas Herald").split(" ").forEach(w => { GAME_ONLY[w.toLowerCase()] = "1"; });
-  ("Waystone Waystones Tablet Tablets Charm Charms Flail Flails Crossbow Crossbows Buckler Spears " +
-   "Interlude Waystones Conq Rites Aldur Sprint Sprints Sprinting Dodging Dodgeroll Omened Parry Shapeshift Gemling Chronomancer").split(" ").forEach(w => { GAME_ONLY[w.toLowerCase()] = "2"; });
   // Characters to whom only female titles fit (QueenAtziri, not KingAtziri).
-  const FEMALE = new Set(("atziri doedre shavronne kalandra catarina solaris arakaali hinekora navali zana helena merveil " +
-    "piety ixchel una maven vorana veritania tora aisling cassia alira gwennen jun").split(" "));
-  const MALE_TITLES = new Set("king lord father brother sir mister uncle grandpa prince duke son".split(" "));
-  const FEMALE_TITLES = new Set("queen lady mother sister dame auntie granny princess duchess daughter".split(" "));
+  const FEMALE = wordsThatAre("women");
+  const MALE_TITLES = wordsThatAre("titles of men");
+  const FEMALE_TITLES = wordsThatAre("titles of women");
   // League NPCs: friends, not prey
-  const FRIENDLY_NPCS = new Set(["alva", "einhar", "kirac", "niko", "navali", "tane", "jun", "zana", "helena", "cassia",
-    "simi", "tujen", "rog", "gwennen", "dannig", "lilly", "oshabi", "sister"]);
+  const FRIENDLY_NPCS = wordsThatAre("friends");
   // Playstyles for build verdicts ("MinionsAreOp"); class names and skills fill the slot too.
   // Build shorthand players put in names (RF_Chieftain, CoCAssassin, MyNmCWDTSpark), tagged by game
   const ABBREVS = { "1": ["RF", "CoC", "CWDT", "KB", "LS", "DD", "EK", "TR", "SRS", "BV", "EA", "TS", "CI", "LL", "HoWA", "SST", "FR", "VD", "BF", "SSF",

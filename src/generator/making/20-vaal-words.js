@@ -19,7 +19,7 @@
       "Hexed", "Blighted", "Disconnected", "Gone", "Dust", "Ashes", "Rubble", "Wreckage", "Ruins", "Oops", "Unlucky",
       "NoRefunds", "Rip", "Gg", "Lost", "Kaput", "Totalled", "Nuked", "Vaporised", "Unravelled", "Splintered", "Fractured"];
     // Words that say nothing once the rest of the name is gone
-    const VAAL_FILLER = /^(The|And|For|With|From|Into|Was|Were|Are|Has|Have|Had|Did|Does|Not|But|Than|Then|That|This|These|Those|Too|Very|Just|Only|Will|Would|Can|Cant|Dont|Wont|Its|Ill|Ive|You|Your|Youre|His|Her|Him|She|They|Them|Their|Our|What|Where|When|Who|Why|How|All|Any|Some|Out|Off|Before|After|Over|Under|Beyond|Between|Enough|Again|Said|Says|Say|There|Here|Been|Being|Another|Apart)$/;
+    const VAAL_FILLER = wordsThatAre("small", "small for vaal");
     const VAAL_OPS = [
       // fussy ones weigh more, so that what comes out is close to even; counting is the favourite
       ["swap", 0.8], ["add", 0.9], ["reverse", 2], ["shuffle", 1.4], ["remove", 1.8], ["vaal", 0.9], ["count", 1.5], ["mirror", 0.9], ["purge", 0.9], ["vowels", 1.5],
@@ -84,16 +84,13 @@
       c[t.pos]++; VAAL_KINDS.set(t.w, c);
     }
     const NUMBER = /^(Zero|One|Two|Three|Four|Five|Six|Seven|Eight|Nine|Ten|Twelve|Nineteen|Twenty|Ninety|Hundred|Thousand|Million|Double|Triple|Half|Twin|Both|Many|First|Second|Third|Fourth|Fifth|Sixth|Seventh|Ninth|Tenth|Hundredth|Last|Final|Next|Once|Twice)$/;
-    const NEVER_A_THING = new Set((VERBS.join(" ") + " Need Needs Want Wants Like Likes Love Loves Hate Hates Says Said Went Goes Comes Come Take Took Takes Make Makes Made Get Gets Got Give Gave Eat Eats Ate See Sees Saw " +
-      "Stand Stands Sold Sell Buy Bought Read Reads Work Works Run Runs Roll Rolls Kill Kills Killed Died Dies Die Live Lives Lived Bled Wept Knelt Kneel Blame Mind Trust Fear Fears Ask Tell Told Left Feel Feels Keep Keeps " +
-      "Never Always Still Even More Most Much Less Now Then Yes Please Pls Later Soon Today Maybe Too Good Bad Better Best Worse Worst Way Back Only Indeed Actually Technically Literally Totally Basically Survive Survived Join Joined " +
-      "Burn Watch Sleep Howl Right Wrong Ready Bae Bait Is Be In On At By Per Every Each Until Without Within Against Among Through Like As If So Or No To Am Do Did Doing Being Going Need Whose Which One Everyone Nobody Someone Everything Nothing Something Anything Himself Myself Yourself").split(" "));
+    const NEVER_A_THING = wordsThatAre("never a thing", VERBS);
     const OBJECT_NEXT = /^(A|An|My|Your|Our|His|Her|Their|It|Another|Me|Him|Them|You|This|That)$/, VERB_AFTER = /^(I|We|You|He|She|They|To|Will|Dont|Cant|Wont|Can|Would|Did|Lets|Just|Must|Should)$/;
     const vaalBase = x => /s$/.test(x) && !VAAL_KINDS.has(x) && VAAL_KINDS.has(x.slice(0, -1)) ? x.slice(0, -1) : x;
     // n a thing, p somebody or somewhere, a a describing word, null anything best left alone
     function vaalKind(w, j) {
       const x = w[j];
-      if (!x || x.length < 3 || VAAL_FILLER.test(x) || NUMBER.test(x) || NEVER_A_THING.has(x)) return null;
+      if (!x || x.length < 3 || VAAL_FILLER(x) || NUMBER.test(x) || NEVER_A_THING(x)) return null;
       if (j && VERB_AFTER.test(w[j - 1])) return null;
       const c = VAAL_KINDS.get(vaalBase(x));
       let k = c ? (c.p >= c.n && c.p >= c.a ? "p" : c.a > c.n * 1.5 ? "a" : "n") : /(ed|less|ful|ous|ish|born|bound|able)$/.test(x) ? "a" : null;
@@ -167,7 +164,7 @@
       const pool = buildPool({ game, cls: "any" });
       for (let i = 0; i < 60; i++) {
         const t = pool[Math.floor(dice() * pool.length)];
-        if (t && !t.quote && !t.loose && !t.silly && /^[A-Z][a-z]{2,9}$/.test(t.w) && vaalKind([t.w], 0) === kind && !isPlural(t.w) && !(kind === "n" && HEAD_BAD.has(t.w.toLowerCase()))) return t.w;
+        if (t && !t.quote && !t.loose && !t.silly && /^[A-Z][a-z]{2,9}$/.test(t.w) && vaalKind([t.w], 0) === kind && !isPlural(t.w) && !(kind === "n" && HEAD_BAD(t.w.toLowerCase()))) return t.w;
       }
       return pick(TINY);
     }
@@ -176,7 +173,7 @@
     const sayable = x => { x = x.toLowerCase(); return !ODD_START.test(x) && !/[^aeiouy]{4}|[aeiou]{3}|(.)\1\1|[jqv]$|[^aeiouylnrsfd][lnrmwj]$|(.)\2[^aeiouy]|q(?!u)|uu|ii|aa[^r]/.test(x) && /[aeiouy]/.test(x); };
 
     // Something that happens, so it can happen again: WillDieToRenly, MarriedToTul
-    const happens = w => !w.includes("Of") && !/^(Again|Alone|Twice|Often|Forever)$/.test(w[w.length - 1]) && (w.some(x => VERB_AFTER.test(x) || (NEVER_A_THING.has(x) && !/^(No|Or|So|By|In|On|At|One|Which|As|Every|Too|Way|Bad|Good|Best|Worst|More|Most|Less|Even|If|Like)$/.test(x))) || (/(ed|old|ept|ent|ied)$/.test(w[0]) && w.length > 2 && !vaalKind(w, 1)));
+    const happens = w => !w.includes("Of") && !/^(Again|Alone|Twice|Often|Forever)$/.test(w[w.length - 1]) && (w.some(x => VERB_AFTER.test(x) || (NEVER_A_THING(x) && !/^(No|Or|So|By|In|On|At|One|Which|As|Every|Too|Way|Bad|Good|Best|Worst|More|Most|Less|Even|If|Like)$/.test(x))) || (/(ed|old|ept|ent|ied)$/.test(w[0]) && w.length > 2 && !vaalKind(w, 1)));
     const COUNTED = ["Two", "Three", "Five", "Seven", "Nine", "Ten", "Hundred", "Thousand"], TIMES = ["Double", "Triple", "Half"], NTH = ["Second", "Third", "Fifth", "Seventh", "Tenth", "Last"];
     // One thing in the name gets counted: TenSkulls, BaransFifthSecret, DoubleMaelstrom, FearbrandTheThird
     function countIn(w) {
@@ -188,7 +185,7 @@
         const next = w[e + 1], prev = w[s - 1] || "", x = w[e], run = w.slice(s, e), after = w.slice(e + 1);
         const single = /^(A|An|Another|One|This|That|Every|Each)$/.test(prev), numbered = NUMBER.test(prev), before = w.slice(0, s - (single || numbered ? 1 : 0));
         const free = !next || /^(Of|And|In|On|For|With|From|Per|Under|Over|Before|After|Without|Again|At|Beyond|Among)$/.test(next);
-        const lump = UNCOUNTED.test(x) || (vaalKind(w, e) === "a");
+        const lump = UNCOUNTED(x) || (vaalKind(w, e) === "a");
         const many = /[^su]s$/.test(x) ? x : plural(x);
         if (free && !lump) for (const n of COUNTED) if (n !== prev) put([...before, n, ...run, many, ...after], n);
         if (prev !== "No" && !(single && prev !== "One")) {

@@ -31,7 +31,7 @@
         }
       }
       for (let i = 0; i < 24; i++) {
-        const o = shuffled(all).map(x => pick(x.words)), [A, B, C] = o, much = w => w.name || isPlural(w.w) || UNCOUNTED.test(w.w) || MUCH.test(w.w), bits = [];
+        const o = shuffled(all).map(x => pick(x.words)), [A, B, C] = o, much = w => w.name || isPlural(w.w) || UNCOUNTED(w.w) || MUCH.test(w.w), bits = [];
         if (o.some((x, j) => o.some((y, k) => k < j && sameSaid(x.w, y.w)))) continue;
         const add = (t, src) => t && bits.push({ t: cap(t), src });
         let from;
@@ -68,8 +68,8 @@
       const before = s.ws.slice(0, p.i), after = s.ws.slice(p.i + 1);
       if (w.name && p.det && p.det !== "no") before.pop();
       else if (p.who && !w.name) before.push("The");
-      else if (/^an?$/.test(p.det || "") && UNCOUNTED.test(splitCamel(w.w).pop())) before.pop();
-      else if (!p.det && !p.who && !w.name && !many && !UNCOUNTED.test(splitCamel(w.w).pop())) before.push("The");
+      else if (/^an?$/.test(p.det || "") && UNCOUNTED(splitCamel(w.w).pop())) before.pop();
+      else if (!p.det && !p.who && !w.name && !many && !UNCOUNTED(splitCamel(w.w).pop())) before.push("The");
       else if (/^an?$/.test(p.det || "")) before[before.length - 1] = vowelSound(w.w) ? "An" : "A";
       const a = before.join(""), b = after.join(""), name = a + w.w + b; if (w.both && (b || (/Of/.test(a) && w.both[1][0] === "Of"))) return null;
       if (!a && !b || name.length > MAX_LEN || recent.has(name.toLowerCase()) || (a + b).toLowerCase().includes(w.w.toLowerCase()) || splitCamel(a + b).some(x => x.length > 4 && x.slice(0, 5) === w.w.slice(0, 5)) || splitCamel(a + b).filter(x => !/^(?:The|My|Your|A|An|Of|To)$/.test(x)).length < 1) return null;
@@ -112,7 +112,7 @@
         for (const k in LINE_WORDS) { midLines[k] = new Map(); if (k !== "never") for (const w of LINE_WORDS[k].split(" ")) keepIn(kinds, w, k); }
         for (const q of entries) if (q.cat === "quote" && / /.test(q.name)) for (const w of new Set(q.name.toLowerCase().split(/[^a-z']+/))) for (const k of kinds.get(w) || []) keepIn(midLines[k], w, q);
       }
-      const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god"].includes(word.src.cat)) || CREATURES.has(word.src.cat) && (word.src.cat !== "class" || word.src.name === word.w), the = word.name || many || MUCH.test(last) || UNCOUNTED.test(last) ? "" : "The";
+      const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god"].includes(word.src.cat)) || CREATURES.has(word.src.cat) && (word.src.cat !== "class" || word.src.name === word.w), the = word.name || many || MUCH.test(last) || UNCOUNTED(last) ? "" : "The";
       const kind = pickWeighted(["mood", "look", "order", "does", "jest"], k => ({ mood: folk && !many ? 4 : 0, look: many || !folk ? 3 : 2, order: 2, does: folk ? 1.2 : 0.8, jest: c.tone === "epic" || !folk || many ? 0 : c.tone === "silly" ? 1 : 0.4 })[k]);
       const here = q => q.game === "b" || q.game === c.game, mine = q => curClass && (q.desc || "").toLowerCase().includes(curClass + " line"), all = [...midLines[kind]].filter(([w]) => c.tone !== "epic" || !JOKED.test(w)).map(([w, l]) => [w, l.filter(here)]).filter(([, l]) => l.length), own = all.filter(([, l]) => l.some(mine));
       const s = pick(own.length > 2 && dice() < 0.35 ? own : all);
@@ -141,7 +141,7 @@
       if (!restLines) {
         restLines = { tail: [], can: [], is: [], call: [] };
         slotsOf(c.game); endsOf("in", c.game);
-        for (const [p, l] of lineEnds) for (const x of l) if (!REST_DULL.test(" " + x.tail.join(" ")) && (x.tail.length > 1 || UNCOUNTED.test(x.tail[0]) || MUCH.test(cap(x.tail[0])) || isPlural(x.tail[0]))) restLines.tail.push({ q: x.q, w: [p, ...x.tail] });
+        for (const [p, l] of lineEnds) for (const x of l) if (!REST_DULL.test(" " + x.tail.join(" ")) && (x.tail.length > 1 || UNCOUNTED(x.tail[0]) || MUCH.test(cap(x.tail[0])) || isPlural(x.tail[0]))) restLines.tail.push({ q: x.q, w: [p, ...x.tail] });
         for (const q of entries) if (q.cat === "quote" && !/[^A-Za-z' ]/.test(q.name)) {
           const s = q.name.replace(/ (?:exile|eh|fool|then)$/i, ""), low = s.toLowerCase(), dull = REST_DULL.test(low) || THEMES.NAMES.has(s.split(" ").pop());      // RenlyCanTryMiller
           let m = dull ? null : new RegExp("^(?:" + REST_WHO + ") (" + REST_AUX + ") ((?:[a-z']+ ?){1,4})$").exec(low);
@@ -152,7 +152,7 @@
           if (m && !REST_NOT.test(m[1]) && !isAdjective(cap(m[1]))) restLines.call.push({ q, w: [m[1]], end: m[2] });
         }
       }
-      const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god", "own"].includes(word.src.cat)) || CREATURES.has(word.src.cat), the = word.name || many || MUCH.test(last) || UNCOUNTED.test(last) ? "" : "The";
+      const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god", "own"].includes(word.src.cat)) || CREATURES.has(word.src.cat), the = word.name || many || MUCH.test(last) || UNCOUNTED(last) ? "" : "The";
       const kind = pickWeighted(["tail", "can", "is", "call"], k => ({ tail: 4, can: folk ? 3 : 1, is: many ? 0 : folk ? 1.5 : 0.4, call: folk ? 1.2 : 0.8 })[k]);
       const l = restLines[kind].filter(x => (x.q.game === "b" || x.q.game === c.game) && !(c.tone === "epic" && SALTY.test(x.q.full))), own = curClass ? l.filter(x => (x.q.desc || "").toLowerCase().includes(curClass + " line")) : [], x = pick(own.length > 4 && dice() < 0.35 ? own : l);
       if (!x) return null;
@@ -183,7 +183,7 @@
       const f = pickWeighted(LINE_OPENS.filter(x => x.all.length), x => (curClass && x.by.has(curClass) ? 5 : 1)), who = servedBy(c), here = q => (q.game === "b" || q.game === c.game) && !(c.tone === "epic" && SALTY.test(q.full)) && q.full.length < 34;
       const own = !f ? [] : curClass ? (f.by.get(curClass) || []).filter(here) : [], l = own.length || !f ? own : f.all.filter(here);
       if (!l.length) return null;
-      const form = pick(who && dice() < 0.6 ? f.theirs : f.mine), last = splitCamel(word.w).pop(), much = isPlural(last) || MUCH.test(last) || UNCOUNTED.test(last), many = isPlural(last) && !word.name;
+      const form = pick(who && dice() < 0.6 ? f.theirs : f.mine), last = splitCamel(word.w).pop(), much = isPlural(last) || MUCH.test(last) || UNCOUNTED(last), many = isPlural(last) && !word.name;
       if ((/\{m/.test(form) && !much) || (/OneMore|Last\{|No\{a|IAm|Final/.test(form) && much) || (word.name && /(?:Last|Your|My|OneMore|No|Final|Own)\{/.test(form)) || (many && /Isw|IsMy/.test(form)) || (/\{p|\{s/.test(form) && sameSaid(who.w, word.w)) || (/\{s/.test(form) && word.name)) return null;      // not TheArenasPiety
       const the = who && (who.name ? "" : "The") + who.w, put = s => s.replace("{p}", the).replace("{s}", the && (who.name ? ownerForm(who.w) : "The" + ownerForm(who.w)));
       const [a, b] = (word.name ? form.replace(/The(?=\{[am])/g, "") : form).split(/\{[am]\}/).map(put);
@@ -215,7 +215,7 @@
           word = { w: word.w + by + y.w, name: true, src: e, both };
         }
       }
-      if (word && NO_THING.test(word.w) && !(e && e.cat === "own")) return null;
+      if (word && NO_THING(word.w) && !(e && e.cat === "own")) return null;
       if (!word || !word.w || !(word.both || okWord(word.w)) && !(e && e.cat === "own")) return null;
       if (!word.both && dice() < 0.4) return openTale(c, word);
       const themes = new Set((e ? e.themes : []).filter(t => /^[a-z]/.test(t)).concat(THEMES.themesOfWord(word.w))), from = [], room = MAX_LEN + 4 - word.w.length, put = (w, list, voice) => { const k = list.filter(s => here(s) && s.q.full.length <= room); if (k.length) from.push({ w: w * Math.min(1, k.length / 6), l: k, voice }); };

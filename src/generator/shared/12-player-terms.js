@@ -57,17 +57,10 @@
   const FRAGMENTS = new Set(("that this than them they their your into when while less more against back away upon before naught feel " +
     "down again twice dreamt where want how what whoever taken intensify penetrate iii").split(" "));
   // Tagged as nouns in the data, but they describe
-  const DESCRIBES = new Set(("blind polar earthbound forgotten great rough stygian overgrown sandswept fecund " +
-    "taut vivid lost sanguine double hybrid foul idle inevitable high holy vigilant compound cool full fresh faster multiple imminent inner intense long open slow slower strong swift unstable urgent abhorrent distant " +
-    "cheap efficient fertile fluid fragile old hidden immaculate immutable impossible inextricable irresistible nascent putrid deepest mutable selfish sublime sudden sunken unborn unseen thousand unforeseen complex violent aberrant " +
-    "liquid deft fine foulborn incurable opulent pristine raw sibilant starlit singular turbulent solid adjacent adverse clean clever defiant dependable dire direct dirty easy far favourable fearsome feline flashy hard harsh hefty " +
-    "incessant indiscriminate innate intricate legendary lifelong lone loose low manifold narrow near noble patient perfectly pliable predatory reusable serpentine silent slippery stale staunch stubborn sustainable tenfold tolerant " +
-    "ultimate unquenchable unspeakable unspoken vast vengeant vulgar widespread wooden circular knightly unbearable false ashen aurate callow decrepit devout emergent fetid grizzly hairy imperfect lurid mad mangy mature miserly mutant " +
-    "nightmarish noisome petulant putrescent rabid sandworn sandy savvy sentient shaggy sleepy slimy small stormstruck swarthy tangible unearthly virulent wrought young craggy deathly desolate dry eastern loathsome moonlit obscure ornate " +
-    "rancid remote reverent solitary stagnant southern northern western upper lower timeworn tranquil walledoff wayward aureate elven intrepid lucent simian pale headed").split(" "));
+  const DESCRIBES = wordsThatAre("describing in names");
   // "The Fallen" is a group, "FallenOfBetrayal" isn't
-  const NEEDS_THE = new Set("deep dead damned forsaken fallen exiled lost forgotten drowned".split(" "));
-  const NOT_ALONE = new Set("ancient greater lesser grand base orb scroll gate one two first last act area level map form side end way part".split(" "));
+  const NEEDS_THE = wordsThatAre("needs the");
+  const NOT_ALONE = wordsThatAre("says nothing alone");
   // Shown by its whole name, so not "Bleed II" or a name of three words
   const NICE_SUPPORT = e => !/ (I|II|III|IV|V)$|^(Greater|Lesser|Awakened) /.test(e.name) && e.full.length <= 13 && e.name.split(" ").length <= 2;
   const ONE_WORD = tok => !/[\s+]/.test(tok.src.name.trim());
@@ -93,7 +86,7 @@
     if (slot === "otherwho") return !tok.loose && !tok.derived && tok.w.length <= 10 && (tok.cls === true || slotAccepts("person", tok));
     if (slot === "eight" || slot === "eightshort" || slot === "kinhead") {
       if (tok.loose || tok.derived || tok.poss && tok.pos !== "p" || tok.w.length > (slot === "eight" ? 11 : 9) || tok.w.length < 3 || !["n", "p", "c"].includes(tok.pos) || (slot === "kinhead" && tok.standin)) return false;
-      return tok.pos !== "n" || tok.standin || tok.named || (!HEAD_BAD.has(lw) && !NOT_ALONE.has(lw) && ["skill", "mechanic", "beast", "ailment", "concept", "own", "class", "currency", "league", "god", "boss", "place", "unique"].includes(tok.src.cat) && (tok.gear || ONE_WORD(tok) || tok.src.cat === "own" || slot === "kinhead"));
+      return tok.pos !== "n" || tok.standin || tok.named || (!HEAD_BAD(lw) && !NOT_ALONE(lw) && ["skill", "mechanic", "beast", "ailment", "concept", "own", "class", "currency", "league", "god", "boss", "place", "unique"].includes(tok.src.cat) && (tok.gear || ONE_WORD(tok) || tok.src.cat === "own" || slot === "kinhead"));
     }
     if (slot === "gem") return !tok.silly && !tok.standin && !tok.derived && !tok.loose && ((tok.src.cat === "support" && NICE_SUPPORT(tok.src)) || (tok.src.cat === "skill" && tok.w === tok.src.full && tok.w.length <= 12));
     if (slot === "otherpick") return !tok.loose && !tok.derived && tok.w.length <= 11 && ["n", "p", "c", "w"].includes(tok.pos);
@@ -103,80 +96,80 @@
       case "mod":
         if (tok.src.cat === "class") return false;
         if (tok.pos === "a") return true;
-        return tok.pos === "n" && tok.w.length <= MOD_OK_LEN && !MOD_BAD.has(lw);
-      case "opthing": return tok.w.length <= 13 && !tok.loose && !tok.derived && !tok.silly && (tok.gear === true || (tok.pos === "n" && ["mechanic", "skill"].includes(tok.src.cat) && ONE_WORD(tok) && !HEAD_BAD.has(lw)) || tok.w === "ES");
-      case "nerfed": return tok.w.length <= 13 && !tok.loose && !tok.derived && (tok.gear === true || tok.cls === true || (tok.src.cat === "build" && !tok.silly) || (tok.pos === "n" && ["skill", "keystone"].includes(tok.src.cat) && ONE_WORD(tok) && !HEAD_BAD.has(lw)));
+        return tok.pos === "n" && tok.w.length <= MOD_OK_LEN && !MOD_BAD(lw);
+      case "opthing": return tok.w.length <= 13 && !tok.loose && !tok.derived && !tok.silly && (tok.gear === true || (tok.pos === "n" && ["mechanic", "skill"].includes(tok.src.cat) && ONE_WORD(tok) && !HEAD_BAD(lw)) || tok.w === "ES");
+      case "nerfed": return tok.w.length <= 13 && !tok.loose && !tok.derived && (tok.gear === true || tok.cls === true || (tok.src.cat === "build" && !tok.silly) || (tok.pos === "n" && ["skill", "keystone"].includes(tok.src.cat) && ONE_WORD(tok) && !HEAD_BAD(lw)));
       case "chatx": return tok.w.length <= 11 && !tok.loose && !tok.derived && !/^[LW]/.test(tok.w) && (tok.gear === true || tok.cls === true || slotAccepts("memex", tok) || slotAccepts("bossname", tok) || tok.src.cat === "own");
-      case "head": return tok.pos === "n" && tok.w.length <= MAX_WORD && !HEAD_BAD.has(lw);
+      case "head": return tok.pos === "n" && tok.w.length <= MAX_WORD && !HEAD_BAD(lw);
       case "proper": return tok.pos === "p";
-      case "short": return (tok.pos === "n" || tok.pos === "p") && tok.w.length <= 8 && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw);
-      case "title": return tok.pos === "n" && tok.w.length <= 8 && !HEAD_BAD.has(lw);
+      case "short": return (tok.pos === "n" || tok.pos === "p") && tok.w.length <= 8 && !HEAD_BAD(lw) && !MOD_BAD(lw);
+      case "title": return tok.pos === "n" && tok.w.length <= 8 && !HEAD_BAD(lw);
       case "cls": return tok.cls === true;
       // a picked skill or item, by its full name: MSPaintCyclone
       case "skillwhole": return !tok.loose && !tok.derived && !tok.meta && !!tok.src && ["skill", "unique", "build"].includes(tok.src.cat) && tok.w === tok.src.full && tok.w.length <= 14;
       case "wearing": return Object.hasOwn(WEAR, wearKey(tok));
       case "wearjoke": return Object.hasOwn(WEAR_JOKES, wearKey(tok));
-      case "goodone": return tok.w.length <= 13 && !tok.loose && !tok.derived && !tok.quote && !isPlural(tok.w) && !MASS.has(lw) && !HEAD_BAD.has(lw) && !!tok.src && (tok.cls === true || (tok.pos === "n" && !/^My[A-Z]/.test(tok.w) && (["class", "unique", "base"].includes(tok.src.cat) || /^(Sword|Bow|Axe|Mace|Staff|Quarterstaff|Wand|Sceptre|Dagger|Claw|Spear|Flail|Crossbow|Shield|Buckler|Quiver|Focus|Helmet|Belt|Ring|Amulet|Jewel|Flask|Charm|Talisman|Trap|Mine|Totem|Minion|Spectre)$/.test(tok.w))));
+      case "goodone": return tok.w.length <= 13 && !tok.loose && !tok.derived && !tok.quote && !isPlural(tok.w) && !MASS(lw) && !HEAD_BAD(lw) && !!tok.src && (tok.cls === true || (tok.pos === "n" && !/^My[A-Z]/.test(tok.w) && (["class", "unique", "base"].includes(tok.src.cat) || /^(Sword|Bow|Axe|Mace|Staff|Quarterstaff|Wand|Sceptre|Dagger|Claw|Spear|Flail|Crossbow|Shield|Buckler|Quiver|Focus|Helmet|Belt|Ring|Amulet|Jewel|Flask|Charm|Talisman|Trap|Mine|Totem|Minion|Spectre)$/.test(tok.w))));
       case "twinkgear": return !tok.loose && !tok.derived && !tok.silly && !!tok.src && tok.src.cat === "unique" && TWINK_WORDS.has(tok.w);
       case "twinkwho": return tok.cls === true && !tok.silly && tok.w.length <= 11;
       case "fitting": return !tok.derived && linesFor(tok.src).length > 0;
       case "oldthing": return !tok.loose && !tok.derived && !tok.silly && !!tok.src && (tok.pos === "n" || tok.pos === "p") && ["league", "expansion", "mechanic", "keystone", "skill", "unique"].includes(tok.src.cat) && tok.w.length <= 12;
-      case "talehead": return slotAccepts("thehead", tok) || (tok.pos === "n" && !tok.loose && !tok.derived && tok.w.length <= 11 && !HEAD_BAD.has(lw) && !WEAR_FROM.has(tok.src.name) && ["skill", "unique", "keystone", "mechitem", "mechanic", "build"].includes(tok.src.cat));
+      case "talehead": return slotAccepts("thehead", tok) || (tok.pos === "n" && !tok.loose && !tok.derived && tok.w.length <= 11 && !HEAD_BAD(lw) && !WEAR_FROM.has(tok.src.name) && ["skill", "unique", "keystone", "mechitem", "mechanic", "build"].includes(tok.src.cat));
       case "thehead": return tok.cls === true ||
-        (tok.pos === "n" && tok.w.length <= 10 && !HEAD_BAD.has(lw) && THEHEAD_CATS.has(tok.src.cat) && (tok.named || !/(ity|ness)$|^(entropy|growth|control|focus|maul)$/.test(lw)));
+        (tok.pos === "n" && tok.w.length <= 10 && !HEAD_BAD(lw) && THEHEAD_CATS.has(tok.src.cat) && (tok.named || !/(ity|ness)$|^(entropy|growth|control|focus|maul)$/.test(lw)));
       case "adj": return tok.pos === "a" && tok.src.cat !== "class";
-      case "epithet": return tok.pos === "a" && EPITHET_OK.has(lw);
+      case "epithet": return tok.pos === "a" && EPITHET_OK(lw);
       case "group": return tok.pos === "a" && tok.src.cat !== "class" && asGroup(tok.w);
-      case "person": return tok.pos === "p" && tok.w.length <= 12 && !NOT_PEOPLE.has(lw) &&
+      case "person": return tok.pos === "p" && tok.w.length <= 12 && !NOT_PEOPLE(lw) &&
         (tok.src.cat === "boss" || tok.src.cat === "god" || tok.poss === true);
       case "folk": return tok.cls === true;
       case "sfx": return tok.sfx === true;
       case "silly": return tok.whole === true && tok.src.cat === "mtx" && tok.w.length <= 12;
       // Only real crafting orbs from the data ("Divine" from Divine Orb), not essences or catalysts.
-      case "cur": return tok.src.cat === "currency" && tok.pos !== "p" && tok.w.length <= 8 && !HEAD_BAD.has(lw) &&
-        !MOD_BAD.has(lw) && /\b(Orb|Prism|Bauble|Mirror|Etcher|Lock)\b/.test(tok.src.name);
+      case "cur": return tok.src.cat === "currency" && tok.pos !== "p" && tok.w.length <= 8 && !HEAD_BAD(lw) &&
+        !MOD_BAD(lw) && /\b(Orb|Prism|Bauble|Mirror|Etcher|Lock)\b/.test(tok.src.name);
       case "item": return tok.src.cat === "unique" && !/\s/.test(tok.src.name) && tok.pos === "n" && tok.w.length <= MAX_WORD;
-      case "cthing": return tok.pos === "n" && tok.w.length <= 9 && !HEAD_BAD.has(lw) && !/s$/i.test(lw) &&
+      case "cthing": return tok.pos === "n" && tok.w.length <= 9 && !HEAD_BAD(lw) && !/s$/i.test(lw) &&
         !/en$/i.test(lw) && ["monster", "beast", "skill", "mechanic"].includes(tok.src.cat);
       case "beast": return tok.src.cat === "beast" && tok.w.length <= 13;
       case "creature": return tok.w.length <= 11 && tok.pos !== "p" && !NAMED_BEASTS.has(lw) && !tok.loose && !tok.derived && !!bodyParts(tok.w) &&
         ["beast", "monster", "boss", "mechanic"].includes(tok.src.cat);
-      case "area": return tok.whole === true && tok.src.cat === "place" && tok.w.length <= 11 && !NOT_PLACES.has(lw);
+      case "area": return tok.whole === true && tok.src.cat === "place" && tok.w.length <= 11 && !NOT_PLACES(lw);
       // Only things that can kill you: bosses, beasts, and the deadly mechanics (no "DiedToSixLink")
       case "deathby": return tok.w.length <= 11 && !FRIENDLY.has(lw) && ((tok.pos === "p" && tok.src.cat === "boss") ||
         (tok.whole === true && (tok.src.cat === "beast" || (tok.src.cat === "mechanic" && KILLERS.has(lw)))));
       case "quitter": return tok.whole === true && (tok.src.cat === "league" || tok.src.cat === "mechanic");
-      case "killtarget": return tok.w.length <= 12 && tok.pos === "p" && !FRIENDLY_NPCS.has(lw) && (tok.src.cat === "boss" || tok.src.cat === "god");
+      case "killtarget": return tok.w.length <= 12 && tok.pos === "p" && !FRIENDLY_NPCS(lw) && (tok.src.cat === "boss" || tok.src.cat === "god");
       case "martyr": return tok.w.length <= 14 && slotAccepts("person", tok);
       case "loremix": return tok.w.length <= 10 && (tok.pos === "n" || tok.pos === "a") && !tok.loose &&
-        !HEAD_BAD.has(lw) && !MOD_BAD.has(lw) && tok.src.cat !== "class";
+        !HEAD_BAD(lw) && !MOD_BAD(lw) && tok.src.cat !== "class";
       case "edadj": return tok.pos === "a" && /ed$/i.test(tok.w) && !/^(bleed|sacred|wicked|naked|hundred|crooked|ragged|rugged|jagged|wretched|kindred|red|speed|strongwilled|undead|seed|hatred|destructed|applicated|amplificated|intricated|malefacted|abominated|divinated|cooperated|hearted|hotheaded|headed|considered|placed|ordered|answered|shred|bloodshed|surefooted|called|rationed|increased|unexpected|planned|lobstered|bearded|thickened|added|weighted)$/.test(lw) && tok.w.length <= 12;
       case "quote": return tok.quote === true;
       case "punx": return tok.w.length <= 10 && !tok.loose && !tok.derived && (tok.cls === true || slotAccepts("person", tok) ||
-        (tok.pos === "n" && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw)));
+        (tok.pos === "n" && !HEAD_BAD(lw) && !MOD_BAD(lw)));
       // meme slots
-      case "memex": return tok.w.length <= 10 && !HEAD_BAD.has(lw) &&
+      case "memex": return tok.w.length <= 10 && !HEAD_BAD(lw) &&
         ((tok.pos === "n" && !tok.loose && ["skill", "mechanic", "ailment", "concept", "keystone", "currency", "beast"].includes(tok.src.cat)) ||
          (tok.whole === true && tok.src.cat === "mechanic"));
       case "agent": return tok.pos === "n" && /(er|or)$/i.test(tok.w) && tok.w.length >= 6 && tok.w.length <= 11 &&
-        !HEAD_BAD.has(lw) && !NOT_AGENTS.has(lw);
+        !HEAD_BAD(lw) && !NOT_AGENTS(lw);
       case "spot": case "spotin": {
         if (!["place", "league"].includes(tok.src.cat) || tok.loose || tok.derived || tok.sfx || tok.phrase || tok.w.length > 12) return false;
         const one = !/\s/.test(tok.src.name.trim());
         if (!(one || tok.whole || tok.silly || (tok.src.cat === "league" && tok.pos !== "a"))) return false;
-        return !(NOT_PLACES.has(lw) && (slot === "spotin" || tok.pos !== "p"));
+        return !(NOT_PLACES(lw) && (slot === "spotin" || tok.pos !== "p"));
       }
       case "actor": return !tok.loose && !tok.derived && (Object.prototype.hasOwnProperty.call(PEOPLES, tok.w) || slotAccepts("person", tok));
       case "heldword": return (tok.pos === "n" || tok.pos === "w") && !tok.loose && OF_HELD.has(lw);
-      case "realm": return tok.pos === "p" && !Object.prototype.hasOwnProperty.call(PEOPLES, tok.w) && tok.src.cat === "place" && !tok.loose && tok.w.length <= 11 && !/\s/.test(tok.src.name) && !NOT_PLACES.has(lw);
-      case "dbl": return !/^(within|inner|outer|beyond|under)$/.test(lw) && !tok.loose && !tok.derived && !tok.silly && tok.w.length >= 3 && tok.w.length <= 8 && !/^The|[a-z][A-Z]/.test(tok.w) && (tok.cls === true || tok.pos === "p" || tok.src.cat === "league" || (tok.pos === "n" && !HEAD_BAD.has(lw) && !MOD_BAD.has(lw))) &&
+      case "realm": return tok.pos === "p" && !Object.prototype.hasOwnProperty.call(PEOPLES, tok.w) && tok.src.cat === "place" && !tok.loose && tok.w.length <= 11 && !/\s/.test(tok.src.name) && !NOT_PLACES(lw);
+      case "dbl": return !/^(within|inner|outer|beyond|under)$/.test(lw) && !tok.loose && !tok.derived && !tok.silly && tok.w.length >= 3 && tok.w.length <= 8 && !/^The|[a-z][A-Z]/.test(tok.w) && (tok.cls === true || tok.pos === "p" || tok.src.cat === "league" || (tok.pos === "n" && !HEAD_BAD(lw) && !MOD_BAD(lw))) &&
         (tok.cls === true || ["own", "skill", "mechanic", "boss", "god", "beast", "monster", "league", "place", "unique", "viscera", "currency", "ailment", "concept", "meta"].includes(tok.src.cat)) && !(tok.cls === true && tok.w.length < 4);
       case "saga": return !tok.loose && !tok.derived && tok.pos !== "a" && (tok.cls === true || ["boss", "beast", "league", "mechanic", "place", "monster"].includes(tok.src.cat)) && !(lw === "viper" && tok.src.cat !== "monster") && sagaOf(tok).length > 0;
       case "mainmech": return MAIN_OF.has(lw) && ["league", "mechanic", "place"].includes(tok.src.cat) && !tok.loose && !/\s/.test(tok.src.name.trim());
       case "bossname": return tok.w.length <= 12 && tok.cls !== true && (slotAccepts("person", tok) || slotAccepts("killtarget", tok));
       case "memewho": return tok.cls === true || (tok.w.length <= 10 && slotAccepts("person", tok));
       case "wasright": return tok.w.length <= 12 && (slotAccepts("person", tok) || slotAccepts("killtarget", tok) ||
-        (tok.pos === "n" && !tok.loose && THEHEAD_CATS.has(tok.src.cat) && !HEAD_BAD.has(lw)));
+        (tok.pos === "n" && !tok.loose && THEHEAD_CATS.has(tok.src.cat) && !HEAD_BAD(lw)));
       case "leaguetag": return !!tok.src && tok.src.cat === "league";
       case "shortcls": case "readwho": case "verdictx": return tok.cls === true && tok.w.length <= 11;
       case "twistquote": return tok.quote === true && twistOptions(tok.w).length > 0;
@@ -185,15 +178,12 @@
   }
 
   // "DiedInTheMuseum", but "DiedInOriath": real place names stand alone, common ones take "The".
-  const PLACE_NAMES = new Set(("highgate oriath sarn theopolis utzaal wraeclast ezomyr freythorn kingsmarch maraketh ogham clearfell " +
-    "aggorat arastas caertarth holten grimhaven deshar keth rugosa qimah qimar ngakanu maokun tenebria riverhold wolvenhold " +
-    "rustbowl bloodwood bramblefall beyond").split(" "));
+  const PLACE_NAMES = wordsThatAre("places without the");
   // In the area data, but no place to die in: "DiedInOvergrown"
-  const NOT_PLACES = new Set(("ezomyte maraketh azmeri karui vaal waystone abomination carcass core cortex decay deserted flotsam freight interlude null overgrown " +
-    "siege slash slick snowfall stagnation swarm momentofzen theenslaver theharvest theascent thedescent theclimb thevoyage thepale").split(" "));
+  const NOT_PLACES = wordsThatAre("not a place");
   function areaForm(t) {
     const w = t.w;
-    return /^The[A-Z]/.test(w) || PLACE_NAMES.has(w.toLowerCase()) || /\w['’](s\b|\s)/.test(t.src.name) ? t : { ...t, w: "The" + w };
+    return /^The[A-Z]/.test(w) || PLACE_NAMES(w.toLowerCase()) || /\w['’](s\b|\s)/.test(t.src.name) ? t : { ...t, w: "The" + w };
   }
 
   // Whole-name tokens ("TheCoast", "EnergyShield") for patterns that need the full thing.

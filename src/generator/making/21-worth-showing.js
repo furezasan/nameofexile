@@ -5,7 +5,7 @@
     const NEVER = Infinity, LAST = 29;      // LAST: only the last go may have it, rather than no name at all
     const TWICE_SAID = /^(?:mix-(?:echo|mirror)|doubled|quote)$/, LINE_WHOLE = /^(?:told-line|quote)$/;
     // King Kaom and Queen Atziri, not the other way round
-    const wrongTitle = (n, game) => splitCamel(n).some((w, i, l) => { const t = w.toLowerCase(), who = l[i + 1] || "", x = MALE_TITLES.has(t) || FEMALE_TITLES.has(t) ? whoNamed(who, game) : null; return !!x && /^(?:boss|god)$/.test(x[1].cat) && FEMALE.has(who.toLowerCase()) === MALE_TITLES.has(t); });
+    const wrongTitle = (n, game) => splitCamel(n).some((w, i, l) => { const t = w.toLowerCase(), who = l[i + 1] || "", x = MALE_TITLES(t) || FEMALE_TITLES(t) ? whoNamed(who, game) : null; return !!x && /^(?:boss|god)$/.test(x[1].cat) && FEMALE(who.toLowerCase()) === MALE_TITLES(t); });
     // Abyss, Breach and Rift are leagues, no loose words for the Void (js/themes.js): only from something that is called so or is tied to it
     const LEAGUE_CALLED = /^(?:The)?(Abyss|Breach|Rift)(?:es)?$/;
     const looseLeague = (p, m) => { const w = p.word && p.source && LEAGUE_CALLED.exec(p.word), x = w && byId.get(p.source.id); if (!x || x.cat === "own" || x.cat === "quote" || x.name.includes(w[1])) return false; const named = w[1] === "Rift" ? "Breach" : w[1]; return !(x.themes || []).some(t => t.includes(named.toLowerCase())) && !tiesOf(x, m.game).some(([y]) => y.name.includes(named)); };

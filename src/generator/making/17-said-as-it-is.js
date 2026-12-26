@@ -76,7 +76,7 @@
       // One word makes room: for the pick, for something of the pick's, for the other pick, or for a word of the same speaker's
       const ws = cut.ws.slice(), last = ws.length - 1, asX = x => { const own = x && mixNoun(x); return own && okWord(own.w) || own && x.cat === "own" ? { w: own.w, name: !!own.name || THEMES.NAMES.has(own.w), src: x } : null; };
       const mine = several ? asX(pick(c.picks.filter(x => x !== mineIs))) : c.e ? asX(c.e) : null; if (several && !mine) return null;
-      const loose = x => x.name || UNCOUNTED.test(x.w) || isPlural(x.w), theirs = () => {      // the end of something else they said
+      const loose = x => x.name || UNCOUNTED(x.w) || isPlural(x.w), theirs = () => {      // the end of something else they said
         const near = from.filter(x => x[1] === row), [l2, r2, c2] = pickWeighted(near, x => x[2].length), o = cutAt(l2, c2, Math.floor(dice() * c2.length / 3)); if (!SWAPS_LAST.has(o.sort) || o.text === cut.text) return null;
         const w = o.ws[o.ws.length - 1], q2 = okWord(cap(w)) && phraseEntry(o.text, r2.game, saidIn(r2), r2.who); return q2 ? { w: cap(lettersOnly(w)), name: /^[A-Z]/.test(w) && THEMES.NAMES.has(w), src: q2 } : null;
       };

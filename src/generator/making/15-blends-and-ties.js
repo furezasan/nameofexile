@@ -2,6 +2,7 @@
     function sidesFor(c) {      // [the word before, the word after]
       const of = e => { const p = { ...knitParts(e, c), e }, t = turnOf(e), l = t ? [...t.words].filter(w => okWord(w) && w.length > 2 && !mixBad(w)) : []; 
         if (l.length) return { ...p, a: [], o: [], w: [], n: l.map(w => ({ w })) };
+        const told = c.picks && c.picks.length < 2 && c.picks[0] === e && byWords(e, c.game); if (told) return { ...p, o: [], n: told.map(w => ({ w })) };
         for (const { w } of phraseOf(e)) if (!(w === "Master" && e.cat === "boss") && w.length > 3 && w.length < 10 && okWord(w) && !mixBad(w)) (isAdjective(w) ? p.a : p.n).push({ w, named: true }, { w, named: true });      // every word of its name gets its turn
         return p;
       };      // an item by its mods or its text: those words only
@@ -15,7 +16,7 @@
     function foreTale(c) {
       if (c.picks && (c.picks.length > 1 || /^(?:own|quote|meta|build)$/.test(c.picks[0].cat))) return null;
       const [p] = curClass && !c.picks ? [knitClass(c)] : sidesFor(c), l = [...p.n, ...p.o, ...p.w], x = l.length ? inTurn(l, p) : null;
-      if (!x || HUE.test(x.w)) return null;
+      if (!x || HUE(x.w)) return null;
       const f = pick(c.tone !== "epic" && dice() < 0.15 ? FORES_TODAY : FORES), joined = foreJoin(f, x.w), name = joined && (x.name || THEMES.NAMES.has(x.w)) ? f + x.w : joined, src = sourceOf(p.src(x.w)), m = src && dice() < 0.6 && /^[A-Z][a-z]{6,}$/.test(x.w) && !/(?:ness|ist)$/.test(x.w) ? blendWords(f, x.w, true) : null;
       if (!m && src && x.w === "Delirium" && dice() < 0.6) { const d = deliriumTale(f, null, src, c); if (d) return d; }
       if (m) return madeOf(m.w, "blend", null, [{ word: f, source: null }, { word: m.b, whole: x.w, source: src }], c);      // Protolirium
@@ -299,7 +300,7 @@
         // The ascendancy's patron, or somebody of the class: [as said, whose, source, friend, enemy]
         const p = curAsc && THEMES.patronOf(curAsc, c.game), titles = p ? p.titles.filter(okWord) : [], ties = THEMES.tiesOf(c.game, curClass), byTitle = titles.length && (!ties.length || dice() < 0.6);
         if (!byTitle && !ties.length) return null;
-        const [w, k] = byTitle ? [pick(titles), ""] : pick(ties), from = byTitle ? capsuleSrc(c.eyes) : byFull.get(w.toLowerCase()) || tieSource(w), the = byTitle ? "The" : "", mine = ownerForm(w), them = [w, from];
+        const [w, k] = byTitle ? [pick(titles), ""] : pick(ties), from = byTitle ? capsuleSrc(c.eyes) : entryCalled(w) || tieSource(w), the = byTitle ? "The" : "", mine = ownerForm(w), them = [w, from];
         if (!from || from.id === e.id) return null;
         if (k !== "foe") {
           const rel = pick(VOW_KIN);
@@ -310,7 +311,7 @@
         }
         if (hurt && (byTitle || k === "foe")) { say(hurt + "By" + the + w, [[hurt, e], them], 4); say(hurt + "In" + the + mine + "Name", [[hurt, e], them], byTitle ? 1.2 : 0); }
       } else {
-        const rel = pick(VOW_KIN), gods = e.themes.flatMap(t => VOW_GODS[t] || []).filter(g => { const x = byFull.get(g.toLowerCase()); return !x || x.game === "b" || x.game === c.game; });
+        const rel = pick(VOW_KIN), gods = e.themes.flatMap(t => VOW_GODS[t] || []).filter(g => !byFull.has(g.toLowerCase()) || entryCalled(g));
         if (n && !isPlural(n)) { say(n + rel, [[n, e]], 3); say(rel + "OfThe" + n, [[n, e]], 1); }
         if (n) say(pick(["SwornTo", "WedTo", "OwedTo"]) + "The" + n, [[n, e]], 1);
         if (hurt) say(hurt + rel, [[hurt, e]], 2);
@@ -347,7 +348,7 @@
     function capsuleStack(c, l) {
       const y = l.find(e => MIX_KEEP.has(e.cat) && mixNoun(e)) || l.find(e => mixNoun(e)), o = y && mixNoun(y), x = l.find(e => e !== y && !MIX_KEEP.has(e.cat) && stackOf(e, c.game).length), src = capsuleSrc(c.eyes);
       if (!o || !src || (l.length > 1 && !x)) return null;
-      const cap = classSide(c.eyes, c.game), fits = w => okWord(w) && w.length <= 9 && !THEMES.NAMES.has(w) && !NOT_THING.test(w), things = cap.n.filter(w => fits(w) && !isPlural(w)), looks = cap.a.filter(fits), arms = ((THEMES.gearOf(c.game, src.classes[0]) || [])[0] || []).filter(fits);
+      const cap = classSide(c.eyes, c.game), fits = w => okWord(w) && w.length <= 9 && !THEMES.NAMES.has(w) && !NOT_THING(w), things = cap.n.filter(w => fits(w) && !isPlural(w)), looks = cap.a.filter(fits), arms = ((THEMES.gearOf(c.game, src.classes[0]) || [])[0] || []).filter(fits);
       if (!things.length) return null;
       const set = x && pickWeighted(stackOf(x, c.game), g => g.weight), first = set ? pick(set.halves ? pick(set.halves) : set.n) : null, end = dice() < 0.15 && arms.length ? pick(arms) : pick(things), rest = (end !== first && dice() < 0.5 && looks.length ? looks : things).filter(w => w !== end);
       if (!rest.length) return null;
@@ -392,10 +393,10 @@
       for (const row of PEOPLE.viscera.split(";")) { const [who, l] = row.split("="); if (l) for (const n of l.split("|")) tie(who, n); }
     }
     // The word a thing goes by beside another: Sirus, Ogham, Cyclone
-    const COMPANY_DULL = /^(?:Map|Maps|Area|Boss|Nightmare|High|Lord|King|Queen|General|Captain|Saint|Brother|Sister|Mother|Father|Lady|Baron|First|Last|Old|Greater|Lesser|Unknown|Remnant|Remnants|Lineage|Exceptional|Tier|Level|City|Village|Camp|Encampment|Arena)$/;
+    const COMPANY_DULL = wordsThatAre("dull of company");
     function companyWord(x) {
       const o = mixNoun(x), w = o && o.w;
-      return w && okWord(w) && w.length <= 11 && !COMPANY_DULL.test(w) && (o.name || known(w)) ? { w, name: o.name } : null;
+      return w && okWord(w) && w.length <= 11 && !COMPANY_DULL(w) && (o.name || known(w)) ? { w, name: o.name } : null;
     }
     // What has several words can be told by any good one of them: Blood Feud by Blood or Feud, Settlers of Kalguur by Settlers or Kalguur
     const goodSeen = new Map();
@@ -403,7 +404,7 @@
       let l = goodSeen.get(x.id);
       if (!l) {
         const end = atlasIds.has(x.id) || x.cat === "league" ? x.name.split(/[ -]/).pop() : "", proper = t => t.pos === "p" && x.cat !== "beast";
-        l = NO_PHRASE.has(x.cat) ? [] : x.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.silly && t.w.length > 2 && t.w.length <= 11 && okWord(t.w) && !mixBad(t.w) && !NOT_THING.test(t.w) && !HEAD_BAD.has(t.w.toLowerCase()) && !COMPANY_DULL.test(t.w) && (t.w === end || x.cat === "league" || proper(t) || known(t.w))).map(t => ({ w: t.w, name: THEMES.NAMES.has(t.w) || proper(t) }));
+        l = NO_PHRASE.has(x.cat) ? [] : x.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.silly && t.w.length > 2 && t.w.length <= 11 && okWord(t.w) && !mixBad(t.w) && !NOT_THING(t.w) && !HEAD_BAD(t.w.toLowerCase()) && !COMPANY_DULL(t.w) && (t.w === end || x.cat === "league" || proper(t) || known(t.w))).map(t => ({ w: t.w, name: THEMES.NAMES.has(t.w) || proper(t) }));
         if (x.cat === "league") for (const w of LEAGUE_TAGS[x.name] || []) if (/^[A-Z][a-z]{3,}$/.test(w) && w !== "Forbidden" && x.name.split(" ").includes(w) && !l.some(y => y.w === w)) l.push({ w, name: true });      // what players call it: Abyssal, Rise
         goodSeen.set(x.id, l);
       }

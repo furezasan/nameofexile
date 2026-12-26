@@ -21,7 +21,7 @@
     const KNIT_SAID = Object.fromEntries(("Blind:Blinded,Sightless/Darkness,Shadow/Blinded|Elemental Weakness:Weakened,Exposed/Weakness/Weakened|Endurance:Enduring,Steadfast/Grit,Resolve,Stamina/Endured|Enfeeble:Enfeebled,Feeble,Withered/Frailty/Enfeebled|Exposure:Exposed,Bared/Exposure/Exposed|" +
       "Hypothermia:Frozen,Numb/Frostbite,Chill/Froze|Maim:Maimed,Crippled,Lame/Limp/Maimed,Crippled|Pin:Pinned,Nailed/Nail,Pin/Pinned|Punishment:Punished,Punishing/Penance,Lash/Punished|Sap:Sapped,Drained/Sap/Sapped|Vulnerability:Vulnerable,Exposed/Wound,Weakness/Exposed|Conductivity:Conductive,Charged/Conduit,Current/Shocked|Flammability:Flammable,Kindled/Tinder,Kindling/Kindled")
       .split("|").map(x => x.split(":")).map(([k, v]) => [k, v.split("/").map(l => l.split(",").map(w => ({ w })))]));
-    const HUE = /^(?:Ruby|Jade|Topaz|Sapphire|Emerald|Amethyst|Amber|Cobalt|Azure|Indigo|Violet|Purple|Yellow|Green|Blue|Red|Crimson|Scarlet|Viridian|Verdant|Golden|Bloodred|Pink|Orange|Turquoise|Opal)$/;
+    const HUE = wordsThatAre("colours and stones");
     const SHORT_OF = new Map();
     for (const line of (window.NOE_SHORTHAND || "").split(/[;\r\n]+/)) { const [w, name] = line.split("="); if (name && !w.includes("~") && !SHORT_OF.has(name.trim().toLowerCase())) SHORT_OF.set(name.trim().toLowerCase(), w.trim()); }
     // Words that belong together (Ash and Pyre), or are each other's opposite (Frozen and Flame), make one picture. 0 to 2
@@ -103,7 +103,7 @@
     /* A real line with two of its things swapped for yours: "Drown in a sea of vines" -> DrownInABloodOfEmbers. A third is how the second one looks, or whose it is */
     function twoGaps(c) {      // the best of a few: words that suit each other
       let best = null, top = -1;
-      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE.test(w)).length + dice() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
+      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE(w)).length + dice() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
       if (!best) return null;
       const { mine, said, ...r } = best;
       linesSaid.push(said); if (linesSaid.length > 60) linesSaid.shift();
@@ -140,7 +140,7 @@
         const det = ws[p.i - 1], bare = o.name || (add && own[0][0] !== o.w && w.startsWith(ownerForm(own[0][0])) && THEMES.NAMES.has(own[0][0]));
         ws[p.i] = w;
         if (bare && /^(?:The|My|Your|His|Her|Their|Our|This|An?)$/.test(det)) ws[p.i - 1] = "";
-        else if (/^An?$/.test(det)) ws[p.i - 1] = UNCOUNTED.test(o.w) ? "" : vowelSound(w) ? "An" : "A";
+        else if (/^An?$/.test(det)) ws[p.i - 1] = UNCOUNTED(o.w) ? "" : vowelSound(w) ? "An" : "A";
         words.unshift(...own);
       }
       const name = ws.join("");
@@ -194,7 +194,7 @@
         const r = mixName("knit", n, words, c.recent);
         if (!r) continue;
         good++;
-        const score = 1.1 * x.filter(p => p.named || p.name).length + 0.5 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - Math.max(0, n.length - 19) * 0.25 - x.filter(p => CLUMSY.test(p.w)).length - 0.9 * x.filter(p => HUE.test(p.w)).length + soundsWell(x.map(p => p.w)) + 0.9 * fitTogether(x.map(p => p.w)) + dice() * 1.6;
+        const score = 1.1 * x.filter(p => p.named || p.name).length + 0.5 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - Math.max(0, n.length - 19) * 0.25 - x.filter(p => CLUMSY.test(p.w)).length - 0.9 * x.filter(p => HUE(p.w)).length + soundsWell(x.map(p => p.w)) + 0.9 * fitTogether(x.map(p => p.w)) + dice() * 1.6;
         if (score > top) { top = score; best = r; }
       }
       return best;

@@ -11,7 +11,7 @@
     function capsuleWords(asc, game) {
       const key = game + asc;
       if (looksSeen.has(key)) return looksSeen.get(key);
-      const p = THEMES.patronOf(asc, game) || { images: [], titles: [] }, ps = piecesOf(asc.split(/[\s-]+/).map(cap).join(" ")).map(pieceWords), all = p.images.concat(/^game/.test(asc) ? [] : [...THEMES.ascLore(game, asc).names]).filter(w => okWord(w) && !NOT_THING.test(w) && !THEMES.NAMES.has(w) && !CLASS_ATTR[w.toLowerCase()]);
+      const p = THEMES.patronOf(asc, game) || { images: [], titles: [] }, ps = piecesOf(asc.split(/[\s-]+/).map(cap).join(" ")).map(pieceWords), all = p.images.concat(/^game/.test(asc) ? [] : [...THEMES.ascLore(game, asc).names]).filter(w => okWord(w) && !NOT_THING(w) && !THEMES.NAMES.has(w) && !CLASS_ATTR[w.toLowerCase()]);
       const looks = (ASC_LOOKS[asc.toLowerCase()] || "").split(" ").concat(THEMES.classThemes(asc).flatMap(t => (CAPSULE_LOOKS[t] || "").split(" "))).concat(ps.flatMap(x => x.a), all.filter(isAdjective)).filter(Boolean);
       const out = { a: [...new Set(looks)], n: [...new Set(all.filter(w => !isAdjective(w)))] };
       looksSeen.set(key, out);
@@ -19,7 +19,7 @@
     }
     /* The class's side of a name. Mostly its passives: the ascendancy's own, the hidden ones only it can see, the notables on its part of the tree and
        the keystones near them. The rest are its images and looks. src says which passive a word is from. */
-    const COLOUR_WORD = /^(?:Verdant|Mossy|Crimson|Scarlet|Red|Violet|Golden|Gilded|Azure|Blue|Amber|Yellow|Pale|White|Emerald|Green|Purple|Vermilion|Ruby|Cerulean|Cobalt|Viridian|Bloodred|Silvered)$/, sidesSeen = new Map();
+    const COLOUR_WORD = wordsThatAre("colours"), sidesSeen = new Map();
     function passivesOf(game, cls, asc) {
       const key = game + "|" + cls + "|" + (asc || "");
       if (sidesSeen.has(key)) return sidesSeen.get(key);
@@ -32,7 +32,7 @@
         const at = own.has(e.name) ? 0 : hidden.has(e.name) ? 1 : others.has(e.name) ? -1 : e.cat === "keystone" ? (near(treeSide.get(game + "|" + e.name) || "") ? 3 : -1) : e.classes.includes(cls) ? 2 : -1;
         if (at < 0) continue;
         const looksLike = new Set(e.tokens.filter(t => t.pos === "a").map(t => t.w)), isLook = w => looksLike.has(w) || isAdjective(w);
-        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOUR_WORD.test(t.w)).map(t => t.w), whole = lettersOnly(e.name.split(/[\s-]+/).map(cap).join(""));
+        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && okWord(t.w) && t.w.length <= 10 && !NODE_DULL(t.w) && !PASSIVE_DULL(t.w) && (!NOT_THING(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE(t.w.toLowerCase()) && !COLOUR_WORD(t.w)).map(t => t.w), whole = lettersOnly(e.name.split(/[\s-]+/).map(cap).join(""));
         const x = { e, a: [...new Set(ok.filter(isLook))], n: [...new Set(ok.filter(w => !isLook(w) && !mixBad(w)))], whole: /^[A-Z][a-z]+(?:-| )[A-Z][a-z]+$/.test(e.name) && whole.length <= 14 ? whole : null };
         if (x.a.length || x.n.length || x.whole) groups[at].l.push(x);
       }
@@ -40,7 +40,7 @@
       sidesSeen.set(key, groups);
       return groups;
     }
-    const PASSIVE_DULL = /^(?:Iii|Vii|Viii|Cast|Physical|Potential|Woodful|Speed|Your|Withstands|Aim|Hefty|Above|Replica|Way|Sign|Casting|Self|Forced|Careful|Assured|Knocks|Blows|Unnamed|Lasting|Mindless|Trusted|Known|All|Many|Final|Converging|Paths|Steps|Powerful|Repeating|Calculated|Technical|General|Practiced|Quick|Easy|Simple|Basic|Heavier|Harder|Better|Greater|Lesser|Harm|Outcome|Melee|Ranged|Area|Percent|Vaal|Reaching|Acceleration|Coordination|Preparation|Management|Optimi[sz]ation|Reinforcements?|Utility|Sensitivity|Prolonged|Increased|Extended|Additional|Multitasking)$/;
+    const PASSIVE_DULL = wordsThatAre("dull of a class");
     /* Where the class's words come from, most telling first. The name leads its row a little:
          class or ascendancy name | what it looks like, its images | gods, kin and enemies
          ascendancy passives | weapon bases and uniques | skills
@@ -62,7 +62,7 @@
       const words = e => {
         if (wordsKept.has(e)) return wordsKept.get(e);
         const looks = new Set(e.tokens.filter(t => t.pos === "a").map(t => t.w)), isLook = w => looks.has(w) || isAdjective(w);
-        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && t.pos !== "p" && okWord(t.w) && t.w.length <= 10 && !NODE_DULL.test(t.w) && !PASSIVE_DULL.test(t.w) && !BASE_DULL.test(t.w) && (!NOT_THING.test(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE.has(t.w.toLowerCase()) && !COLOUR_WORD.test(t.w)).map(t => t.w);
+        const ok = e.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.poss && t.pos !== "p" && okWord(t.w) && t.w.length <= 10 && !NODE_DULL(t.w) && !PASSIVE_DULL(t.w) && !BASE_DULL(t.w) && (!NOT_THING(t.w) || isLook(t.w)) && !STATS.test(t.w) && !NOT_ALONE(t.w.toLowerCase()) && !COLOUR_WORD(t.w)).map(t => t.w);
         const out = { e, a: [...new Set(ok.filter(isLook))], n: [...new Set(ok.filter(w => !isLook(w) && !mixBad(w)))] };
         wordsKept.set(e, out);
         return out;
@@ -72,7 +72,7 @@
       const called = n => { const l = n.split(/[\s-]+/), w = cap(/ of /i.test(n) ? l[0] : l[l.length - 1]); return okWord(w) ? [w] : []; }, own = known(cls, ["class"]) || src;
       for (let k = 0; k < 3; k++) put("name", { e: src, n: called(asc), a: called(asc) });
       put("name", { e: own, n: called(cls), a: called(cls) });      // PalsOracleMageblood
-      put("look", { e: src, a: base.a.filter(w => okWord(w) && !COLOUR_WORD.test(w)), n: base.n.filter(w => okWord(w) && !THEMES.NAMES.has(w)) });
+      put("look", { e: src, a: base.a.filter(w => okWord(w) && !COLOUR_WORD(w)), n: base.n.filter(w => okWord(w) && !THEMES.NAMES.has(w)) });
       { const b = THEMES.bodyOf(asc, "class"); if (b) put("body", { e: src, n: b.parts.filter(okWord) }); }      // a Monk's knuckles, a Ritualist's fingers
       const patron = THEMES.patronOf(asc, game), people = [...new Set([...THEMES.ascLore(game, asc).names, ...(patron ? patron.speakers.flatMap(x => x.split(" ")) : []), ...THEMES.tiesOf(game, cls).map(t => t[0])])].filter(w => okWord(w) && THEMES.NAMES.has(w));
       for (const w of people) put("lore", { e: known(w, ["god", "boss"]) || entries.find(e => here(e) && ["god", "boss"].includes(e.cat) && e.name.split(/[\s,]+/).includes(w)) || src, who: [w] });
@@ -132,14 +132,14 @@
     function fuseTale(game, recent, picks, asc) {
       const order = picks.slice().sort(() => dice() - 0.5), e = order.find(x => x.cat === "own") || order[0], f = order.find(x => x !== e);
       if (e.cat === "class" || e.cat === "meta") return null;
-      const own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.silly && !t.derived && !t.loose && !t.poss && !NOT_THING.test(t.w) && /^[A-Z][a-z]+$/.test(t.w) && t.w.length <= 12).map(t => t.w), ps = groupsOf(e, game).filter(g => g.n.length), named = e.cat === "own" ? e.name : e.cat === "league" ? camel(e.name.replace(/^The /, "")) : null;
-      const keep = named || NAMED_ONLY.has(e.cat) || ["god", "boss"].includes(e.cat) || !ps.length || dice() < 0.5, piece = turnOf(e) ? [] : ps.filter(g => g.kind === "piece"), b = named || (turnOf(e) || {}).word || (keep && own.length ? own[own.length - 1] : ps.length ? pick(piece.length && dice() < 0.7 ? pick(piece).n : pickWeighted(ps, g => g.weight).n) : null);
+      const own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.silly && !t.derived && !t.loose && !t.poss && !NOT_THING(t.w) && /^[A-Z][a-z]+$/.test(t.w) && t.w.length <= 12).map(t => t.w), ps = groupsOf(e, game).filter(g => g.n.length), named = e.cat === "own" ? e.name : e.cat === "league" ? camel(e.name.replace(/^The /, "")) : null;
+      const told = picks.length < 2 && byWords(e, game), keep = named || !told && (NAMED_ONLY.has(e.cat) || ["god", "boss"].includes(e.cat)) || !ps.length && !told || !told && dice() < 0.5, piece = turnOf(e) ? [] : ps.filter(g => g.kind === "piece"), b = named || (turnOf(e) || {}).word || told && pick(told) || (keep && own.length ? own[own.length - 1] : ps.length ? pick(piece.length && dice() < 0.7 ? pick(piece).n : pickWeighted(ps, g => g.weight).n) : null);
       if (!b || (isAdjective(b) && !named) || /^(?:Sanguine|Crimson|Scarlet|Red)$/.test(b)) return null;
       const g = f && dice() < 0.6 ? pickGroup(f, game) : null, w = g || /^game /.test(asc) ? null : classSide(asc, game);
       if (!g && !w) return null;
       const from = g || w, looks = from.a.length ? from.a : from.hues || [], adj = looks.length && (dice() < 0.65 || !from.n.length || ["god", "boss"].includes(e.cat)), x = adj ? pick(looks) : from.n.length ? pick(from.n) : null;
       if (!x || sameSaid(b, x) || sameSaid(x, b) || x.length + b.length > 18) return null;
-      const src = g ? twinOf(f) : w.src(x).cat !== "class" ? w.src(x) : (adj ? null : byFull.get(x.toLowerCase())) || capsuleSrc(asc);
+      const src = g ? twinOf(f) : w.src(x).cat !== "class" ? w.src(x) : (adj ? null : entryCalled(x)) || capsuleSrc(asc);
       return src && src.id !== e.id ? joinTwo(dice() < 0.15 ? "The{x}{n}" : "{x}{n}", "x", x, src, "n", b, e, recent, "told-fuse") : null;
     }
     // One of these lines, remade
@@ -159,9 +159,9 @@
       if (!p) return null;
       const cls = entries.find(e => e.cat === "class" && !e.isBaseClass && e.name.toLowerCase() === asc.toLowerCase()), x = dice();
       // a patron before the class's own barks: they are many, and everyone of that class has them
-      if (x < 0.3) { const s = pick(p.speakers.filter(s => (bySpeaker.get(s) || []).some(here))) ; return s ? lineTale(game, recent, bySpeaker.get(s), [...p.images, ...p.titles].filter(w => okWord(w) && w.length < 11).map(w => ({ w, name: THEMES.NAMES.has(w), src: byFull.get(w.toLowerCase()) || cls }))) : null; }
+      if (x < 0.3) { const s = pick(p.speakers.filter(s => (bySpeaker.get(s) || []).some(here))) ; return s ? lineTale(game, recent, bySpeaker.get(s), [...p.images, ...p.titles].filter(w => okWord(w) && w.length < 11).map(w => ({ w, name: THEMES.NAMES.has(w), src: entryCalled(w) || cls }))) : null; }
       const lore = [...THEMES.ascLore(game, asc).names].filter(w => THEMES.NAMES.has(w)), god = lore.length && dice() < 0.45 ? pick(lore) : null;
-      const image = x > 0.62, t = image ? pick(p.images) : god || pick(p.titles), the = !image && !god ? "The" : "", s = t + (/s$/.test(t) ? "" : "s"), from = w => byFull.get(w.toLowerCase()) || cls, src2 = from(t), others = p.images.filter(w => w !== t && !sameSaid(w, t)), two = image && others.length ? pick(others) : null, tale = pick(IMAGE_TALE.filter(f => two || !f.includes("{b}")));      // a second picture of theirs, not the same word every time: BeneathPenitenceAndVerdict
+      const image = x > 0.62, t = image ? pick(p.images) : god || pick(p.titles), the = !image && !god ? "The" : "", s = t + (/s$/.test(t) ? "" : "s"), from = w => entryCalled(w) || cls, src2 = from(t), others = p.images.filter(w => w !== t && !sameSaid(w, t)), two = image && others.length ? pick(others) : null, tale = pick(IMAGE_TALE.filter(f => two || !f.includes("{b}")));      // a second picture of theirs, not the same word every time: BeneathPenitenceAndVerdict
       const name = image ? (dice() < 0.5 ? t + pick(IMAGE_KIN) : god ? pick(IMAGE_OF) + t + "Of" + god : tale.replace("{a}", t).replace("{b}", two))
         : !(the && /s$/.test(t)) && dice() < 0.45 ? the + s + pick(OF_PATRON) : pick(FOR_PATRON) + the + t;
       if (name.length > MAX_LEN || recent.has(name.toLowerCase()) || !valid(name, [{ w: t, pos: "n", src: src2 }], {})) return null;

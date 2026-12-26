@@ -214,7 +214,7 @@
         if (MOODY.has(l) || MOODY.has(l.replace(/s$/, "")) || seen.has(l) || called.has(l)) mood += wanted(w) ? 0.3 : 0.9;
         if (w.length > 8 && CLUMSY.test(w) && !wanted(w) && !called.has(l)) s -= 1.4;
         // EvasionOfGiant: a plain thing after Of wants its The
-        if (ws[i - 1] === "Of" && i === ws.length - 1 && vaalKind(ws, i) === "n" && !isPlural(w) && !UNCOUNTED.test(w) && !OF_HELD.has(l) && !theSpots.has(l)) s -= 2;
+        if (ws[i - 1] === "Of" && i === ws.length - 1 && vaalKind(ws, i) === "n" && !isPlural(w) && !UNCOUNTED(w) && !OF_HELD.has(l) && !theSpots.has(l)) s -= 2;
       });
       s += Math.min(mood, 1.8);
       if (opts.tone === "epic") {      // one clear picture: not three things in a row, not a workshop part, not one more X Feared Y

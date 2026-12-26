@@ -1,12 +1,12 @@
     /* Every word with the same first letter: FieryFuryFang, KaomsKeenKnife. Each pick has a word in it and so does the class; the game's own item
        prefixes fill in the looks. */
     const LETTERS = [["an", 1.2], ["on", 0.6], ["aw", 0.7], ["aan", 1.6], ["oan", 2.5], ["anw", 1.6], ["odn", 1.6], ["wdn", 0.8], ["ow", 0.4], ["oaw", 1], ["odan", 1.4], ["oaan", 1], ["oanw", 1], ["ao", 0.8]];
-    const LOOK_DULL = /^(?:Lettered|Layered|Careful|Focus(?:ed|ing)|Training|Measured|Condensed|Prepared|Slow(?:ed|ing)?|Skillful|Stall(?:ed|ing)|Shielding|Sustained|Slicing|Delaying|Deployed|Doled|Taxing|Fletching|Engaging|Expanding|Static|Affecting|Vitiating|Rationed|Startled|Studded|Impeding|Practi[cs]ed|Buffered|Mental|Enhanced|Healthy|Complex|Arming|Triggered|Boltin?g?|Stirring|Snapping|Spurring|Terrified|Cultured|Petaled|Floral|Encased|Enveloped|Arcing|Phased|Abating|Alarmed|Smiting)$/;
+    const LOOK_DULL = wordsThatAre("dull looks");
     const letterLooks = {};      // letter: [{ w, src }]
     function looksBy(game) {
       if (letterLooks[game]) return letterLooks[game];
       const out = letterLooks[game] = {}, had = new Set();
-      for (const e of entries) if (e.cat === "prefix" && (e.game === "b" || e.game === game) && okWord(e.name) && e.name.length < 10 && !had.has(e.name) && !HUE.test(e.name) && !STATS.test(e.name) && !LOOK_DULL.test(e.name) && isAdjective(e.name)) { had.add(e.name); (out[e.name[0]] = out[e.name[0]] || []).push({ w: e.name, src: e }); }
+      for (const e of entries) if (e.cat === "prefix" && (e.game === "b" || e.game === game) && okWord(e.name) && e.name.length < 10 && !had.has(e.name) && !HUE(e.name) && !STATS.test(e.name) && !LOOK_DULL(e.name) && isAdjective(e.name)) { had.add(e.name); (out[e.name[0]] = out[e.name[0]] || []).push({ w: e.name, src: e }); }
       return out;
     }
     function letterTale(c) {
@@ -38,7 +38,7 @@
         const r = mixName("letter", name, x.map(p => [p.w, p.src]), c.recent, true);
         if (!r) continue;
         good++;
-        const score = 0.9 * fitTogether(ws) + x.filter(p => p.named || p.name).length * 0.6 + 0.3 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - 0.9 * x.filter(p => HUE.test(p.w)).length - x.filter(p => CLUMSY.test(p.w)).length - Math.max(0, name.length - 19) * 0.2 + dice() * 1.4;
+        const score = 0.9 * fitTogether(ws) + x.filter(p => p.named || p.name).length * 0.6 + 0.3 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - 0.9 * x.filter(p => HUE(p.w)).length - x.filter(p => CLUMSY.test(p.w)).length - Math.max(0, name.length - 19) * 0.2 + dice() * 1.4;
         if (score > top) { top = score; best = r; }
       }
       return best;
@@ -61,7 +61,7 @@
         }
         const n = pick(p.n.filter(x => x.w.length < 8 && !isPlural(x.w)));
         if (!n) return null;
-        const same = UNCOUNTED.test(n.w) || MIX_MASS.has(n.w), base = same ? pick([n.w + "For" + n.w, n.w + "To" + n.w, n.w + "Begets" + n.w]) : pick([n.w + "Of" + manyOf(n.w), n.w + "Of" + manyOf(n.w), n.w + "For" + n.w, n.w + "Upon" + n.w]);
+        const same = UNCOUNTED(n.w) || MASS(n.w), base = same ? pick([n.w + "For" + n.w, n.w + "To" + n.w, n.w + "Begets" + n.w]) : pick([n.w + "Of" + manyOf(n.w), n.w + "Of" + manyOf(n.w), n.w + "For" + n.w, n.w + "Upon" + n.w]);
         if (!q) return [base, [[n, p]]];
         const o = q.o.length ? pick(q.o) : null, m = pick(q.n.filter(x => x.w.length < 6 && !isPlural(x.w) && x.w.slice(0, 3) !== n.w.slice(0, 3)).concat(null)), a = q.a.length ? pick(q.a) : null;
         const ways = [o && [ownerForm(o.w) + base, [[o, q], [n, p]]], m && [n.w + "For" + n.w + m.w + "For" + m.w, [[n, p], [m, q]]], m && same && [n.w + "To" + n.w + m.w + "To" + m.w, [[n, p], [m, q]]], a && [a.w + base, [[a, q], [n, p]]]].filter(x => x && x[0].length <= MAX_LEN);
@@ -112,10 +112,10 @@
       },
       count(all, c) {
         if (c.tone === "epic") return null;
-        const [p, q] = shuffled(all), b = p.b.length ? pick(p.b) : null, o = p.o.length ? pick(p.o) : null, one = x => !isPlural(x.w) && !UNCOUNTED.test(x.w) && !MIX_MASS.has(x.w) && !/^(?:Blood|Agility|Flesh|Steel|Iron|Gore)$/.test(x.w), n = p.n.length ? pick(p.n.filter(one).concat(null)) : null;
+        const [p, q] = shuffled(all), b = p.b.length ? pick(p.b) : null, o = p.o.length ? pick(p.o) : null, one = x => !isPlural(x.w) && !UNCOUNTED(x.w) && !MASS(x.w) && !/^(?:Blood|Agility|Flesh|Steel|Iron|Gore)$/.test(x.w), n = p.n.length ? pick(p.n.filter(one).concat(null)) : null;
         if (!q) return b ? pick([["ThreeTwoOne" + b.w, [[b, p]]], ["OneTwoThree" + b.w, [[b, p]]]].concat(n ? [["OneMore" + n.w + "Then" + b.w, [[n, p], [b, p]]]] : [])) : o ? ["ThreeTwoOne" + o.w, [[o, p]]] : n ? pick([["ThreeTwoOne" + n.w, [[n, p]]], ["OneMore" + n.w + "ThenBed", [[n, p]]]]) : null;
         const m = pick(q.n.filter(one).concat(null)), who = q.o.length ? pick(q.o) : null;
-        const ways = [b && m && ["OneMore" + m.w + "Then" + b.w, [[m, q], [b, p]]], b && who && ["ThreeTwoOne" + who.the + who.w + manyOf(b.w), [[who, q], [b, p]]], b && m && ["ThreeTwoOne" + b.w + m.w, [[b, p], [m, q]]], n && m && !UNCOUNTED.test(n.w) && !UNCOUNTED.test(m.w) && ["Two" + manyOf(n.w) + "One" + m.w, [[n, p], [m, q]]]].filter(x => x && x[0].length <= MAX_LEN);
+        const ways = [b && m && ["OneMore" + m.w + "Then" + b.w, [[m, q], [b, p]]], b && who && ["ThreeTwoOne" + who.the + who.w + manyOf(b.w), [[who, q], [b, p]]], b && m && ["ThreeTwoOne" + b.w + m.w, [[b, p], [m, q]]], n && m && !UNCOUNTED(n.w) && !UNCOUNTED(m.w) && ["Two" + manyOf(n.w) + "One" + m.w, [[n, p], [m, q]]]].filter(x => x && x[0].length <= MAX_LEN);
         return ways.length ? pick(ways) : null;
       }
     }, SOUND_ODDS = { echo: 1.2, mirror: 0.6, overlap: 1.2, vowel: 2.2, beat: 1.3, initials: 2, count: 0.9 };
@@ -135,7 +135,7 @@
       let best = null, top = -99;
       for (let i = 0; i < 14; i++) {
         const r = SOUND_MAKE[kind](all, c);
-        if (!r || r[0].length > MAX_LEN || r[1].some(([x]) => HUE.test(x.w) && dice() < 0.8)) continue;
+        if (!r || r[0].length > MAX_LEN || r[1].some(([x]) => HUE(x.w) && dice() < 0.8)) continue;
         const words = r[1].map(([x, p]) => [x.w, p.src(x.w)]);
         if (words.some(w => !w[1])) continue;
         const t = mixName(kind, r[0], words, c.recent, true);

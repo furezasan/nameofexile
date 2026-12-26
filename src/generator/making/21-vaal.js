@@ -17,13 +17,13 @@
         const p = w.findIndex(x => /^(Of|Than|And|Before|After|Over|Under|Without|Or|Beyond)$/.test(x));
         if (p > 0 && w.every((x, j) => j === p || vaalKind(w, j) || x === "The")) {
           const cut = s => s.filter(x => x !== "The"), a = cut(w.slice(0, p)), b = cut(w.slice(p + 1));
-          const end = a[a.length - 1], one = a.length === 1 && vaalKind(a, 0) === "n" && !isPlural(end) && !UNCOUNTED.test(end) && !OF_HELD.has(end.toLowerCase());
+          const end = a[a.length - 1], one = a.length === 1 && vaalKind(a, 0) === "n" && !isPlural(end) && !UNCOUNTED(end) && !OF_HELD.has(end.toLowerCase());
           return a.length && b.length ? [[...b, w[p], ...(w.includes("The") || one ? ["The"] : []), ...a], "reversed"] : null;
         }
         const x = withoutThe(w);
         if (x.length !== 2 || /(y|ship)$/.test(x[0]) || !vaalKind(x, 0) || !/[np]/.test(vaalKind(x, 1) || "")) return null;
         const k = vaalKind(x, 0);
-        return [k === "a" ? [x[1], "The", x[0]] : [x[1], "Of", ...(owns(x, 0) && k === "n" ? ["The"] : []), owns(x, 0) || k === "p" || UNCOUNTED.test(x[0]) || OF_HELD.has(x[0].toLowerCase()) ? vaalBase(x[0]) : plural(x[0])], "reversed"];
+        return [k === "a" ? [x[1], "The", x[0]] : [x[1], "Of", ...(owns(x, 0) && k === "n" ? ["The"] : []), owns(x, 0) || k === "p" || UNCOUNTED(x[0]) || OF_HELD.has(x[0].toLowerCase()) ? vaalBase(x[0]) : plural(x[0])], "reversed"];
       },
       // Two things out of the name, put to each other a new way
       shuffle(w) {
@@ -140,7 +140,7 @@
       if (!spots.length) return null;
       const { e, w, how, at, low, after } = pick(spots);
       const shape = x => (how === "whole" ? [x.full] : how === "one" ? x.tokens.filter(t => !t.silly).map(t => metaSingular(t.w))
-        : x.tokens.filter(t => t.pos === how && !t.silly && !t.loose && !/^orb/i.test(t.w) && !(t.pos === "n" && HEAD_BAD.has(t.w.toLowerCase()))).map(t => t.w))
+        : x.tokens.filter(t => t.pos === how && !t.silly && !t.loose && !/^orb/i.test(t.w) && !(t.pos === "n" && HEAD_BAD(t.w.toLowerCase()))).map(t => t.w))
         .filter(n => n.toLowerCase() !== w.toLowerCase() && n.length >= 3 && name.length - w.length + n.length <= MAX_LEN &&
           !(/^s/.test(after) && /s$/i.test(n)) && !name.toLowerCase().includes(n.toLowerCase()));
       const own = how === "whole" ? [] : shape(e);
@@ -207,7 +207,7 @@
         const e = byId.get(p.source.id);
         if (!e || e.cat === "own" || locks.some(l => l.includes(p.word) || p.word.includes(l))) continue;
         const sets = p.kin ? [siblings(e, game).map(kinWord)] : e.cat === "class" ? (c => [c.a, c.n])(capsuleWords(e.name.toLowerCase(), game)) : stackOf(e, game).flatMap(x => x.halves || [x.n]).concat(groupsOf(e, game).filter(g => g.kind !== "kind").flatMap(g => [g.n, g.a, g.who, g.hues]));
-        const near = sets.find(l => l.includes(p.word)), l = near && near.filter(w => w && okWord(w) && w !== p.word && !NOT_THING.test(w) && !STACK_LOOSE.test(w) && !name.includes(w) && isPlural(w) === isPlural(p.word) && isAdjective(w) === isAdjective(p.word));
+        const near = sets.find(l => l.includes(p.word)), l = near && near.filter(w => w && okWord(w) && w !== p.word && !NOT_THING(w) && !STACK_LOOSE.test(w) && !name.includes(w) && isPlural(w) === isPlural(p.word) && isAdjective(w) === isAdjective(p.word));
         if (l && l.length) spots.push([p, l, e]);
       }
       if (!spots.length) return null;

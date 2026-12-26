@@ -209,7 +209,7 @@
     return null;
   }
   function dating(a) {
-    const f = FEMALE.has(a.toLowerCase());
+    const f = FEMALE(a.toLowerCase());
     return pick([
       a + "IsWaifu", a + "IsHubby", a + "IsBae", "MyWaifu" + a, "MyHubby" + a, "SimpFor" + a, a + "Simp",
       "BrokeUpWith" + a, "DumpedBy" + a, "GhostedBy" + a, "MarriedTo" + a, "Dating" + a, "CrushOn" + a,

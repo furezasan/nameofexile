@@ -2,7 +2,7 @@
     // Runeforged, Runemastered and Synthesised bases and Foulborn uniques, some 1,900 of them: there to be picked, but no word of theirs comes up unasked
     const isVersion = e => VERSION.test(e.name) && (e.cat === "base" || e.cat === "unique"), versions = entries.filter(isVersion);
     if (versions.length) { const rest = entries.filter(e => !isVersion(e)); entries.length = 0; for (const e of rest) entries.push(e); }
-    for (const e of entries) for (const t of e.tokens) if (t.pos === "n" && DESCRIBES.has(t.w.toLowerCase())) t.pos = "a";
+    for (const e of entries) for (const t of e.tokens) if (t.pos === "n" && DESCRIBES(t.w.toLowerCase())) t.pos = "a";
     // Shorthand joins the entry it stands for: CI finds Chaos Inoculation, and a picked Chaos Inoculation can give CI
     const SHORT_CATS = ["keystone", "skill", "support", "unique", "mechanic", "class"];
     const named = new Map();
@@ -91,11 +91,12 @@
     const fullNames = new Set(entries.map(e => e.full.toLowerCase()));
     // List words that are also real entries ("Mageblood") link back to them. Earlier entries (curated) win;
     // quotes and item affixes are too loose a match.
-    const byFull = new Map();
+    const byFull = new Map(), fullIn = { 1: new Map(), 2: new Map() }, entryCalled = w => fullIn[gameNow === "2" ? "2" : "1"].get(String(w).toLowerCase());      // entryCalled: what goes by that name in the game at hand
     yield;
     for (const e of entries) {
       const k = e.full.toLowerCase();
       if (!byFull.has(k) && !["quote", "prefix", "suffix", "meta", "build"].includes(e.cat)) byFull.set(k, e);
+      if (!["quote", "prefix", "suffix", "meta", "build"].includes(e.cat)) for (const v of ["1", "2"]) if ((e.game === "b" || e.game === v) && !fullIn[v].has(k)) fullIn[v].set(k, e);
     }
     yield;
     for (const e of entries) { const m = /^(?:boss|god)$/.test(e.cat) && /^The ([A-Z][a-z]+)$/.exec(e.name); if (m) TITLED.add(m[1]); }
@@ -148,7 +149,7 @@
       for (const e of entries) {
         if (PLAIN(e)) {      // Leather Belt never comes up unasked, but the words only one or two of them have do: Voltfang, Orichalcum, Moonstone
           const w = (e.game === "b" || e.game === game ? 1 : OTHER_GAME) * 0.8 / Math.sqrt(catCount[e.cat]);
-          for (const t of e.tokens) if (!t.loose && !t.derived && !t.silly && !t.line && t.w.length > 3 && plainUse.get(t.w) < 3 && !MIX_OUT.has(t.w) && !KIN_DULL.test(t.w) && !STATS.test(t.w) && !NODE_DULL.test(t.w) && !BASE_DULL.test(t.w)) tokens.push({ ...t, weight: w });
+          for (const t of e.tokens) if (!t.loose && !t.derived && !t.silly && !t.line && t.w.length > 3 && plainUse.get(t.w) < 3 && !MIX_OUT(t.w) && !KIN_DULL(t.w) && !STATS.test(t.w) && !NODE_DULL(t.w) && !BASE_DULL(t.w)) tokens.push({ ...t, weight: w });
           continue;
         }
         // Ascendancy/class names of other classes are noise when a class is chosen.
@@ -277,7 +278,7 @@
         if (e.cat === "skill") for (const x of variantsOf(e)) out.things.push(x);
         // A god, a boss, a patron: what they own (Kitava's Feast) and what they are about
         for (const t of e.tokens) if (t.pos === "p" && !t.derived && !t.loose) out.things.push(...(thingsOwnedBy.get(t.w.toLowerCase()) || []));
-        if (["god", "boss", "class"].includes(e.cat)) for (const t of e.themes) out.things.push(...(THEMES.WORDS[t] || []).filter(w => w.length <= 9 && !NOT_ALONE.has(w.toLowerCase()) && !fullNames.has(w.toLowerCase())).slice(0, 14));
+        if (["god", "boss", "class"].includes(e.cat)) for (const t of e.themes) out.things.push(...(THEMES.WORDS[t] || []).filter(w => w.length <= 9 && !NOT_ALONE(w.toLowerCase()) && !fullNames.has(w.toLowerCase())).slice(0, 14));
         for (const u of dropIndex.get(gameNow + "|" + said.split(",")[0].replace(/^the /, "")) || []) { const w = u.split(/[\s-]+/).map(x => cap(lettersOnly(x))).join(""); if (w.length <= 13 && fresh(w)) out.things.push(w); }
         if (["boss", "god"].includes(e.cat)) for (const t of loreOf(e)) if (t.I.length <= 13 && fresh(t.I)) out.things.push(t.I);      // Hyrri: Widowhail
         for (const w of [...(keysOf.get(said) || []), opens.get(said)]) if (w && w.length <= 13 && fresh(w)) out.things.push(w, w);
@@ -337,7 +338,7 @@
       if (e && e.cat !== "class" && cls && rows.some(r => r.cls === cls) && dice() < 0.75) rows = rows.filter(r => r.cls === cls);      // the Witch's own words, when it's a Witch
       const all = rows.flatMap(r => r.lines.map(x => ({ x, r }))).filter(o => !recent.has(o.x.toLowerCase()) && !(curTone === "epic" && SALTY.test(o.x)));
       if (!all.length || dice() * 5 > all.length + 1) return null;
-      const { x: name, r } = pick(all), src = e || byFull.get(r.who.toLowerCase());
+      const { x: name, r } = pick(all), src = e || entryCalled(r.who);
       return { name, template: "told-react", pattern: null, parts: [{ word: name, source: src ? { id: src.id, name: src.name, cat: src.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
     const modItems = () => entries.filter(e => e.cat === "unique" && modLines.has(e.name.toLowerCase()) && (e.game === "b" || e.game === gameNow) && modLines.get(e.name.toLowerCase()).some(r => r.game === "b" || r.game === gameNow));
@@ -371,7 +372,7 @@
     yield;
     for (const e of entries) if (e.cat !== "quote" && e.cat !== "mtx") {
       const m = /^(\S+?)'s? ([A-Z][a-z]{2,9})$/.exec(e.name);
-      if (m && !HEAD_BAD.has(m[2].toLowerCase())) { const k = m[1].toLowerCase(); if (!thingsOwnedBy.has(k)) thingsOwnedBy.set(k, []); thingsOwnedBy.get(k).push(m[2]); }
+      if (m && !HEAD_BAD(m[2].toLowerCase())) { const k = m[1].toLowerCase(); if (!thingsOwnedBy.has(k)) thingsOwnedBy.set(k, []); thingsOwnedBy.get(k).push(m[2]); }
     }
     // Cyclone of Tumult -> Tumult
     const variantWords = new Map();

@@ -85,7 +85,7 @@
     { id: "ordinal", w: 2, slots: ["ord", "ordthing", "lore"], join: ([o, a, b]) => o + a + pick(["Of", "Of", "OfThe"]) + b },
     // Phrases: "GriefedByTheKing", "KingInTheAshes", "NoManBurnsAlone", "SheWhoBleeds"
     { id: "by-the", w: 2, slots: ["edadj", "thehead"], join: ([a, b]) => a + "ByThe" + b },
-    { id: "in-the", w: 3, epicPick: 2, slots: ["title", "lore"], join: ([a, b]) => a + pick(["In", "In", "Beyond", "Under", "Among", "Of"]) + "The" + (MASS.has(b.toLowerCase()) ? b : plural(b)) },
+    { id: "in-the", w: 3, epicPick: 2, slots: ["title", "lore"], join: ([a, b]) => a + pick(["In", "In", "Beyond", "Under", "Among", "Of"]) + "The" + (MASS(b.toLowerCase()) ? b : plural(b)) },
     { id: "alone", w: 1, slots: ["one", "verb"], join: ([a, b]) => "No" + a + b + "Alone" },
     { id: "who", w: 1, slots: ["pron", "verb"], join: ([a, b]) => a + "Who" + b },
     // Class voice lines and flavour text: "ScatterBeforeMe", "NeedSpiritAtDawn"
@@ -181,7 +181,7 @@
     { id: "meme-speedrun", w: 1, tone: "silly", slots: ["memex"], join: ([a]) => frame(a + "Speedrun", "speedrun") },
     { id: "meme-certified", w: 1, tone: "silly", slots: ["agent"], join: ([a]) => pick(["Certified", "Professional"]) + a },
     { id: "meme-fine", w: 1, tone: "silly", slots: ["memex"], join: ([a]) => a + "IsFine" },
-    { id: "meme-nerf", w: 1, tone: "silly", slots: ["cthing"], join: ([a]) => pick(["NerfedMy" + (UNCOUNTED.test(a) ? a : plural(a)), "Buff" + (UNCOUNTED.test(a) ? a : plural(a)) + "Pls"]) },
+    { id: "meme-nerf", w: 1, tone: "silly", slots: ["cthing"], join: ([a]) => pick(["NerfedMy" + (UNCOUNTED(a) ? a : plural(a)), "Buff" + (UNCOUNTED(a) ? a : plural(a)) + "Pls"]) },
     { id: "meme-gitgud", w: 1, tone: "silly", slots: ["memewho"], join: ([a]) => pick(["GitGud", "TouchGrass"]) + a },
     { id: "meme-wasright", w: 2, pickW: 1.5, tone: "silly", slots: ["wasright"], join: ([a]) => agree(a, pick(["WasRight", "WasRight", "WasRight", "WasMisunderstood", "WasInnocent", "WasWrong", "WasHalfRight", "WasNeverWrong", "WarnedUs", "WasFramed"])) },
     // A picked league, place or boss had little else to say; pickW is the weight when something is picked
@@ -229,7 +229,7 @@
     { id: "bring-back", w: 1, tone: "silly", slots: ["bringback"], join: ([a]) => "BringBack" + a },
     { id: "skip-to", w: 1, tone: "silly", slots: ["skipto"], join: ([a]) => "SkipTo" + a },
     { id: "be-bursting", w: 1, tone: "silly", slots: ["bethings"], join: ([a]) => "My" + a + "Be" + pick(BE_VERBS) },
-    { id: "too-many", w: 2, tone: "silly", slots: ["toomany"], join: ([a]) => (isMany(a) || UNCOUNTED.test(a) || dice() < 0.4 ? "One" + a + "TooMany" : pick(["DrowningIn", "BuriedIn", "WayTooMany", "SoMany", "TooMany", "Hoarding", "AllThese", "Allergic" + "To"]) + plural(a)) },
+    { id: "too-many", w: 2, tone: "silly", slots: ["toomany"], join: ([a]) => (isMany(a) || UNCOUNTED(a) || dice() < 0.4 ? "One" + a + "TooMany" : pick(["DrowningIn", "BuriedIn", "WayTooMany", "SoMany", "TooMany", "Hoarding", "AllThese", "Allergic" + "To"]) + plural(a)) },
     // Deaths: "DiedAtLevelNinetyNine", "DiedToKitavaAgain", "DiedInTheCoast", "WillDieForKaom"
     { id: "died-at-level", w: 1, tone: "silly", slots: ["level"], join: ([n]) => "DiedAtLevel" + n },
     { id: "died-to", w: 1.5, tone: "silly", slots: ["deathby"], make: p => deathName(p[0]) },
@@ -317,7 +317,7 @@
     // One word twice over: StormyStorms, StormMcStormface
     { id: "doubled", w: 0.9, pickW: 2.5, tone: "silly", sillyOnly: true, slots: ["dbl"], join: ([a]) => doubled(a) },
     // Stream chat: LBow, WSpears, PogTotem. Then the two eternal complaints: it got nerfed, or it is still OP
-    { id: "chat-lw", w: 1, pickW: 3, tone: "silly", broad: true, slots: ["chatx"], join: ([a]) => { const many = dice() < 0.6 && !UNCOUNTED.test(a) && !NO_Y.has(a.toLowerCase()) ? plural(a) : a; return pick(["L", "W", "L", "W", "BigL", "BigW", "MassiveL", "MassiveW", "HugeW", "FatL", "Common", "Rare"]).replace(/^Common$/, "CommonW").replace(/^Rare$/, "RareL") + many; } },
+    { id: "chat-lw", w: 1, pickW: 3, tone: "silly", broad: true, slots: ["chatx"], join: ([a]) => { const many = dice() < 0.6 && !UNCOUNTED(a) && !NO_Y.has(a.toLowerCase()) ? plural(a) : a; return pick(["L", "W", "L", "W", "BigL", "BigW", "MassiveL", "MassiveW", "HugeW", "FatL", "Common", "Rare"]).replace(/^Common$/, "CommonW").replace(/^Rare$/, "RareL") + many; } },
     { id: "chat-pog", w: 0.9, pickW: 2.5, tone: "silly", broad: true, slots: ["chatx"], join: ([a]) => pick(["Pog" + a, "Pog" + a, "Poggers" + a, a + "Poggers", agree(a, "IsPog"), a + "Pog", "NotPog" + a, a + "PauseChamp", a + "Sadge", "Sadge" + a, a + "Kekw", "LetHimCook" + a, a + "InTheChat", "MaldingAt" + a, "ChatIs" + a + "Good"]) },
     // Min-maxing: MinJoyMaxPain, MinBowMaxRegret, MinMaxedTheFunOut
     { id: "minmax", w: 0.8, tone: "silly", broad: true, slots: ["minmaxline"], join: ([a]) => a },

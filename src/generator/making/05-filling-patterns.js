@@ -18,7 +18,7 @@
       // A word from a real item mod, labelled as the prefix or suffix it is: "ShiningSuffix", "HalePrefix"
       if (slot === "modthing") {
         const t = pickWeighted(pool.filter(t => (t.src.cat === "prefix" || t.src.cat === "suffix") && !t.loose && !t.derived &&
-          (t.pos === "a" || t.pos === "n") && t.w.length <= 9 && !HEAD_BAD.has(t.w.toLowerCase())), t => t.weight * fit(t.themes, seed));
+          (t.pos === "a" || t.pos === "n") && t.w.length <= 9 && !HEAD_BAD(t.w.toLowerCase())), t => t.weight * fit(t.themes, seed));
         return t && { ...t, w: t.w + (t.src.cat === "prefix" ? "Prefix" : "Suffix") };
       }
       // "WillWorkFor...": currency in plural slang, or other payment
@@ -121,7 +121,7 @@
         if (p.data && dice() < p.chance) {
           const accepts = p.data === "mechwhole" ? (t => t.whole === true && t.src.cat === "mechanic" && t.w.length <= 11)
             : p.data === "pet" ? (t => t.src.cat === "beast" && (t.whole || !/\s/.test(t.src.name)) && t.pos === "n" && !t.loose &&
-              !t.derived && t.w.length <= 9 && !/s$/i.test(t.w) && !HEAD_BAD.has(t.w.toLowerCase()))
+              !t.derived && t.w.length <= 9 && !/s$/i.test(t.w) && !HEAD_BAD(t.w.toLowerCase()))
             : (t => slotAccepts(p.data, t));
           const t = pickWeighted(pool.filter(accepts), t => t.weight * fit(t.themes, seed));
           if (t) return p.plural ? { ...t, w: plural(t.w) } : t;
@@ -222,11 +222,11 @@
     }
 
     // Which game a part belongs to: its entry's, or a game-only list word's ("Recombed" is PoE1).
-    const partGame = p => (p.src && p.src.game !== "b" ? p.src.game : GAME_ONLY[String(p.w).toLowerCase()] || null);
+    const partGame = p => (p.src && p.src.game !== "b" ? p.src.game : gameOfWord(p.w));
     // Words that never stand as a thing by themselves: TheLessFearedOrigin, WithinExpedition, CruelAfterCrone
-    const NO_THING = /^(?:Within|Beyond|Into|Never|Less|More|When|Where|While|Afar|Broad|Sinister|Cruel|Ruthless|Frigid|Hinder|Desperate|Acute|Bleak|Elegant|Lavish|Costly|Dense|Invisible|Iridescent|Malignant|Persistent|Abundant|Simple|Senior|Silken|Lunar|Solar|Sylvan|Tame|Smooth|Faster|Enhance|Embitter|Conquer|Empower|Excise|Invert|Cultu|Simula|Civil|Crystalline|Revelatory|Reposition|Ignore|Passthrough|Lay|Blunt|Limp|Rabid|Feeble|Hasty|Mad|Slow|Rare|Short|Darkest|Brittle|Think|Seek|That|This|What|Minor|Ones|Good|Casts|Remote|Swift|Begin|Comes)$/;
+    const NO_THING = wordsThatAre("not a thing");
     function valid(name, parts, tpl) {
-      if (parts.some(p => p.pos === "n" && NO_THING.test(p.w) && !(p.src && p.src.cat === "own"))) return false;
+      if (parts.some(p => p.pos === "n" && NO_THING(p.w) && !(p.src && p.src.cat === "own"))) return false;
       // No PoE1-only and PoE2-only parts in one name ("RecombedYourFlail")
       const games = new Set(parts.map(partGame).filter(Boolean));
       if (games.size > 1) return false;
@@ -234,8 +234,8 @@
       for (let i = 0; i + 1 < parts.length; i++) {
         const t = String(parts[i].w).toLowerCase(), who = String(parts[i + 1].w).toLowerCase();
         if (!parts[i + 1].src || parts[i + 1].pos !== "p") continue;
-        if (MALE_TITLES.has(t) && FEMALE.has(who)) return false;
-        if (FEMALE_TITLES.has(t) && !FEMALE.has(who)) return false;
+        if (MALE_TITLES(t) && FEMALE(who)) return false;
+        if (FEMALE_TITLES(t) && !FEMALE(who)) return false;
       }
       if (!/^[A-Za-z]+$/.test(name)) return false;
       if (name.length < MIN_LEN || name.length > (tpl.maxLen || MAX_LEN)) return false;
@@ -245,7 +245,7 @@
         for (let j = 0; j < words.length; j++)
           if (i !== j && (words[j].includes(words[i]) ||
             (i < j && words[i].length >= 6 && words[i].slice(0, 5) === words[j].slice(0, 5)))) return false;   // NecromanticNecromancer
-      if (tpl.id === "head-sfx" && NEEDS_THE.has(words[0])) return false;
+      if (tpl.id === "head-sfx" && NEEDS_THE(words[0])) return false;
       if (!tpl.echo && !(parts.length === 1 && parts[0].meta && name.length >= 17) && (fullNames.has(name.toLowerCase()) || fullNames.has(name.replace(/^The/, "").toLowerCase()))) return false; // no echoing an item name
       // Two words from the very same entry usually just rebuild the original name.
       const srcs = parts.filter(p => p.src).map(p => p.src.id);
@@ -267,7 +267,7 @@
         const ta = pick(byEntry.get(ia)), tb = pick(byEntry.get(ib));
         const A = ta.w, B = tb.w;
         // "Giant's Blood": Giant is a thing, not a person -> "BloodOfTheGiant", not "BloodOfGiant".
-        const aThing = ta.pos === "n" || (ta.pos === "p" && NOT_PEOPLE.has(A.toLowerCase()));
+        const aThing = ta.pos === "n" || (ta.pos === "p" && NOT_PEOPLE(A.toLowerCase()));
         const opts = [];
         if (tb.pos === "n") {
           opts.push([A + B, "join"], [A + B, "join"]);                                             // WearyBlood, GiantTraveller
@@ -314,7 +314,6 @@
     }
 
     // Remix a real multi-word name: swap one word for a lore word that fits ("King in the Mists" -> KingInTheAshes).
-    const SMALL = new Set(["of", "the", "a", "an", "in", "and", "to", "at", "for", "on", "by", "me", "my", "you", "i"]);
     const REMIX_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "quest", "writing", "place", "league", "expansion", "keystone", "notable", "skill", "quote", "god"]);
     function remixName(pool, chips, buildSeed, game, recent) {
       const fromChips = chips.filter(t => t.src && REMIX_CATS.has(t.src.cat) && /\s/.test(t.src.name) && t.src.name !== "Curse of the Allflame");   // its one telling word has to stay
@@ -333,7 +332,7 @@
         if (words.length === 2 && !cands && dice() < 0.6) continue;   // longer names keep more of their shape: SturdySand says little
         // Only nouns get swapped ("Mists", not "Radiant"); quotes have no word tags, so a themed word stands in.
         const nouns = new Set(e.tokens.filter(t => t.pos === "n" && !t.derived && !t.loose).map(t => t.w.toLowerCase()));
-        const slots = words.map((w, i) => i).filter(i => !SMALL.has(words[i].toLowerCase()) && words[i].length >= 3 &&
+        const slots = words.map((w, i) => i).filter(i => !SMALL(words[i].toLowerCase()) && words[i].length >= 3 &&
           // in a spoken line only a last word after "the/my/of..." can change without breaking the sentence
           (e.cat === "quote" ? THEMES.themesOfWord(words[i]).length > 0 && i === words.length - 1 && /^(the|my|your|our|his|her|their|this|of|in|from|for|with|by)$/i.test(words[i - 1] || "") && !/(ed|ing|ly)$/.test(words[i]) : nouns.has(words[i].toLowerCase())));
         if (!slots.length) continue;
@@ -349,7 +348,7 @@
         // Not a word the name already has: no BallStaticOfStatic
         const root = w => w.toLowerCase().replace(/s$/, "");
         if (words.some((w, j) => j !== i && w.length >= 3 && root(w) === root(rep))) continue;
-        if (cands && !words.some((w, j) => j !== i && w.length >= 3 && !SMALL.has(w.toLowerCase()))) continue;   // keep some of the pick
+        if (cands && !words.some((w, j) => j !== i && w.length >= 3 && !SMALL(w.toLowerCase()))) continue;   // keep some of the pick
         const out = words.slice();
         out[i] = rep;
         const name = out.map(cap).join("");

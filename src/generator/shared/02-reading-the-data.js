@@ -60,8 +60,8 @@
 
   const VERSION = /^(?:Runeforged|Runemastered|Synthesised|Foulborn) /;      // of a base or a unique
   const isTerm = cat => cat === "meta" || cat === "build";
-  const DULL_ITEM = new Set("scarab orb key incubator breachstone contract blueprint sentinel fragment piece map tablet stone lockpick net chart coin emblem crest implant relic oil catalyst essence logbook remnant assembly vial box reliquary splinter delirium deafening shrieking screaming muttering whispering wailing weeping astrolabe fossil core brooch".split(" "));
-  const LIMB = new Set("head leg arm torso foot hand stomach egg sac hoof bust antenna tail horn eye wing wings appendage descry cube core beast".split(" "));
+  const DULL_ITEM = wordsThatAre("dull of items");
+  const LIMB = wordsThatAre("limbs");
   // Too long to go beside another word, so they come in shorter forms
   const LONG_WORDS = { overamplification: "Overamplified Amplifier", recrystallisation: "Recrystallised Crystal", immunosuppression: "Immunity Suppressor", electromagnetism: "Electromagnet Magnetism Magnet",
     panquetzaliztli: "Panquetzal Quetzal", counterstancing: "Counterstance", desensitisation: "Desensitised Numbness", resourcefulness: "Resourceful Resources", spaghettification: "Spaghettified Spaghetti",
@@ -104,13 +104,13 @@
       if (mark === "-") continue;
       const possessive = /'s$/i.test(w);
       const clean = lettersOnly(w.replace(/'s$/i, ""));
-      if (clean.length < 3 || clean.length > MAX_WORD || STOP.has(clean.toLowerCase())) continue;
-      if (cat === "mechitem" && DULL_ITEM.has(clean.toLowerCase()) && !/^\S+$/.test(rawName)) continue;      // Beyond Scarab of Haemophilia: Haemophilia
-      if (cat === "viscera" && LIMB.has(clean.toLowerCase())) continue;      // "Sirus' Head" is about Sirus
+      if (clean.length < 3 || clean.length > MAX_WORD || SMALL(clean.toLowerCase())) continue;
+      if (cat === "mechitem" && DULL_ITEM(clean.toLowerCase()) && !/^\S+$/.test(rawName)) continue;      // Beyond Scarab of Haemophilia: Haemophilia
+      if (cat === "viscera" && LIMB(clean.toLowerCase())) continue;      // "Sirus' Head" is about Sirus
       let pos;
       if (mark === "^") pos = "a";
       // "Kongor's" is a person; "Gemcutter's" / "Emperor's" are job titles, so plain nouns.
-      else if (mark === "@" || (possessive && !JOB_WORDS.has(clean.toLowerCase()))) pos = "p";
+      else if (mark === "@" || (possessive && !JOB_WORDS(clean.toLowerCase()))) pos = "p";
       else pos = isAdjective(clean) && !(cat === "concept" && /^(?:Cold|Chaos)$/.test(rawName)) ? "a" : "n";      // the element, not "a cold one"
       // A word keeps its own themes ("Frost") and inherits its entry's ("Kaom's Heart" -> karui).
       const th = [...new Set([...entry.themes.filter(t => t[0] === "@"), ...THEMES.themesOfWord(clean), ...entry.themes])];
@@ -122,13 +122,13 @@
           if (f.w.length <= MAX_WORD) entry.tokens.push({ w: cap(f.w), pos: f.pos, src: entry, themes: th, derived: true });
         }
         // Looser player-made forms of short words, used now and then: Grief -> Griefed, Griefer.
-        if (!forms.length && !PROPER_CATS.has(entry.cat)) for (const f of looseForms(clean)) if (f.pos === "n" ? ER_WORDS.has(f.w) : ED_WORDS.has(f.w) || Object.values(PAST).includes(f.w)) entry.tokens.push({ w: cap(f.w), pos: f.pos, src: entry, themes: th, loose: true });
+        if (!forms.length && !PROPER_CATS.has(entry.cat)) for (const f of looseForms(clean)) if (f.pos === "n" ? ER_WORDS(f.w) : ED_WORDS(f.w) || Object.values(PAST).includes(f.w)) entry.tokens.push({ w: cap(f.w), pos: f.pos, src: entry, themes: th, loose: true });
       }
     }
     // Nothing left of it (Overamplification, Delirium Orb): a shorter form, or its first word
     if (!entry.tokens.length) for (const w of (LONG_WORDS[cat === "mechitem" ? "" : lettersOnly(rawName.replace(/^of /, "")).toLowerCase()] || rawName.split(" ")[0]).split(" ")) {
       const x = lettersOnly(w);
-      if (x.length >= 3 && x.length <= MAX_WORD && !STOP.has(x.toLowerCase())) entry.tokens.push({ w: cap(x), pos: /(?:ed|able|ful)$/.test(x) ? "a" : "n", poss: false, src: entry, themes: entry.themes });
+      if (x.length >= 3 && x.length <= MAX_WORD && !SMALL(x.toLowerCase())) entry.tokens.push({ w: cap(x), pos: /(?:ed|able|ful)$/.test(x) ? "a" : "n", poss: false, src: entry, themes: entry.themes });
     }
     return entry;
   }
@@ -138,14 +138,13 @@
   const PAST = { lead: "led", hold: "held", catch: "caught", throw: "thrown", fight: "fought", blow: "blown", break: "broken", deal: "dealt", draw: "drawn", keep: "kept", sweep: "swept", tear: "torn", find: "found", feel: "felt", sleep: "slept", steal: "stolen", split: "split", burst: "burst", cast: "cast", bind: "bound", know: "known", swell: "swollen", stand: "stood", weave: "woven", bend: "bent", drive: "driven", freeze: "frozen", hide: "hidden", bear: "borne", eat: "eaten", give: "given", take: "taken", forge: "forged", speak: "spoken", swear: "sworn", slay: "slain", sing: "sung" };
   // Endings that only look like a verb: Alteration is Altered, and nothing is Multiplicated
   const FORM_FIX = { alterated: "altered", destructed: "destroyed", reducted: "reduced", divinated: "divined", recombinated: "recombined", continuated: "continued", despoliated: "despoiled", determinated: "determined", temperated: "tempered", convected: "", considerated: "", destinated: "destined", desperated: "", inclinated: "inclined", immaculated: "", intricated: "", inveterated: "", ultimated: "", reapplicated: "", applicated: "", multiplicated: "multiplied", liquefacted: "liquefied", malefacted: "", putrefacted: "putrefied", introspected: "", extincted: "", maledicted: "cursed", foliated: "", variegated: "" };
-  const NO_FORMS = new Set(("benediction distinction function junction sanction fraction friction fiction action " +
-    "faction auction diction jurisdiction satisfaction construction instruction conviction eviction").split(" "));
+  const NO_FORMS = wordsThatAre("has no forms");
   function wordForms(word) {
     return rawForms(word).flatMap(f => { const x = FORM_FIX[f.w]; return x === undefined ? [f] : x ? [{ w: x, pos: f.pos }] : []; });
   }
   function rawForms(word) {
     const w = word.toLowerCase();
-    if (NO_FORMS.has(w)) return [];
+    if (NO_FORMS(w)) return [];
     let m;
     if ((m = /^(.{2,})ification$/.exec(w))) return [{ w: m[1] + "ified", pos: "a" }, { w: m[1] + "ifier", pos: "n" }];   // before "-icat"
     if ((m = /^(.{3,}(?:ulat|inat|ilat|iat|icat|erat|ecrat|ipat|igat|uat|imat|evat|egat|olat))ion$/.exec(w)))
@@ -163,26 +162,19 @@
 
   // Adjectives that can stand for a group of people: "the Weary", "the Damned", "the Inoculated", "the Fallen".
   // ("the Galvanic" or "the Kinetic" do not work.)
-  const NO_GROUP = new Set(("accelerated altered applicated armoured assured bleached bleed bloated blurred bottomless burnished buttressed charged clouded coagulated coated concentrated cooperated crystallised deadly destructed elevated encased " +
-    "enhanced extracted fortified frigid fulminated goldmelted hatred heated heavenly heavy honed imbalanced infixed inscribed lacquered melded mercenary overcharged palestitched phased powered projected refined reflected reinforced restricted " +
-    "retaliated reverberated ribbed savoured seasoned serrated spearheaded spiny spirited stitched stunforged thickened trained weighted increased added studded spiked planned placed easy dirty clumsy hexwarded ultimated flashy sandy wooden fifty twenty").split(" "));
+  const NO_GROUP = wordsThatAre("not for a group");
   function asGroup(adj) {
     const w = adj.toLowerCase();
-    if (NO_GROUP.has(w)) return false;
-    return EPITHET_OK.has(w) || /(y|ed|en|less)$/.test(w) && !/(ic|al|ive|ent|ant|ing)$/.test(w);
+    if (NO_GROUP(w)) return false;
+    return EPITHET_OK(w) || /(y|ed|en|less)$/.test(w) && !/(ic|al|ive|ent|ant|ing)$/.test(w);
   }
 
   // "Grief" -> Griefed / Griefer, "Rot" -> Rotted / Rotter, "Pyre" -> Pyred. Not real words, but players talk this way.
   const PROPER_CATS = new Set(["class", "place", "boss", "god"]);
   // Only an -er people would say: Griefer and Rotter, not Orber or Warrer
-  const ER_WORDS = new Set(("baller blinker blower lasher snapper drainer dasher flasher bomber stormer slammer crasher blaster leaper reaper crusher sparker thrower splitter " +
-    "howler harper sinner reacher scrapper hunter faller blinder chiller maimer sapper shocker stunner hexer gripper pointer boomer watcher charmer blocker leecher hitter trapper " +
-    "looter tanker skinner tinker batter ratter stagger marker dropper linker swarmer binder boiler killer bolter slasher grasper stabber marcher feaster roarer sweeper mauler runner " +
-    "scourer smasher burster hounder tearer breaker clasher cooler finder clipper gasper opener ripper ducker chanter belter bounder wailer vaulter rusher scorner dreamer holder " +
-    "fighter griefer rotter creeper sleeper brewer retcher roller rougher whipper tempter crafter clocker feller driller doubter boxer burner brusher chipper cutter shouter heater " +
-    "limiter digger tracker keeper climber patcher grubber grunter spawner camper hoarder gutter filcher curser fanger clawer masker").split(" "));
+  const ER_WORDS = wordsThatAre("made with er");
   // Only an -ed people would say: Griefed and Rotted, not Uponed or Arached
-  const ED_WORDS = new Set(("abominated aimed alerted aligned altared arced armed arrowed ashed badded banded barbed beasted belled belted birthed blanked blasted blessed blinded blinked blitzed blocked blooded bloomed blunted blurred bogged boiled bolted bombed bonded boomed booned boxed braided brained branded brewed brushed burned caged called calmed capped chained chanted charmed chilled chipped clashed clasped clawed cleaned cleared clipped cloaked clocked clothed clotted clouded clubbed coated coiled cooled corded cracked crafted cranked crashed crested crowned crushed culled cursed damned dashed dawned debted decked deflected demoned dogged doomed doubted downed drained dreaded dreamed drenched dropped drowned dulled dusked dusted ended eshed fanged feared feasted filthed fired fished flagged flailed flashed flasked fleshed flipped flooded flowed fogged foiled fooled forked formed fouled frosted fueled furred garbed gasped geared gemmed ghosted gifted gilted gloomed goated griefed gripped guarded gulfed gunned gutted hailed handed harmed haunted hawked headed hearted heated helmed hexed hoarded hooded hooked horned hosted hounded howled hulked hunted husked idoled infected inked jacked killed kilned laced lashed laughed leaped leashed leeched limbed linked locked looped looted lunged lusted mailed maimed manned marched marked marred masked mauled meshed mooned mounted murked nulled oathed oiled omened orbed owned packed pacted pained paired pawed peaked pelted pinned pitted plagued planted pooled pronged punched queened quilled rained rasped reaped retched rifted righted ripped risked roared rocked rolled rotted ruined runed rushed rusted sainted sanded sapped scarred scorned scoured scouted scrapped sealed shanked sharded shelled shocked shouted shunned sighted sinned skilled skinned skulled slammed slashed sleeted slimmed slinked slowed smashed smithed snapped snowed sooted souled spanned sparked spawned speared spelled stabbed starred stashed steeled stepped stormed stunned sunned swamped swarmed tanked tempted thinned thorned tinked tombed toothed totemed touched trailed trapped tricked trolled turned tusked twinned vaulted veiled venomed vested viled vowed wailed walled wanted warded warmed warped watched webbed wheeled whipped widowed willed winded wished witched wolfed wounded wrapped wronged wyrmed zapped zealed").split(" "));
+  const ED_WORDS = wordsThatAre("made with ed");
   function looseForms(word) {
     const w = word.toLowerCase();
     if (Object.prototype.hasOwnProperty.call(PAST, w)) return [{ w: PAST[w], pos: "a" }, { w: w + "er", pos: "n" }];

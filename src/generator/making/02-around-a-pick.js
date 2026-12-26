@@ -42,14 +42,14 @@
       }
     }
     const signsFor = (e, v) => (atlasIds.has(e.id) ? (atlasOf.get(v + "|" + e.id) || { signs: [] }).signs : e.cat === "unique" ? signsOf.get(v + "|" + e.name) || signsOf.get((v === "1" ? "2" : "1") + "|" + e.name) || [] : []);
-    const PIECE_DULL = /^(?:The|Of|And|For|From|With|Replica|Greater|Lesser|Perfect|Deafening|Shrieking|Screaming|Wailing|Weeping|Muttering|Whispering|Support|Beyond|Under|Over|Into|One|Two|Three|His|Her|All|Core|Shot|General|Self)$/;
+    const PIECE_DULL = wordsThatAre("dull of pieces");
     const SET_PHRASE = /^(?:Close Your Eyes|Orb of Refusing|Path of Nerfs|Spork Totems)$/;      // jokes only as they are said: not YourPupil, SphereOfRefusing, RoadOfNerfs or IdolBeneathEffigy
     const single = w => w.replace(/([^su])s$/, "$1");
     // Mage and Blood for Mageblood, Head and Hunter for Headhunter: both halves have to be words of their own
     const known = w => synOf.has(w) || synAdj.has(w) || THEMES.themesOfWord(w).length > 0;
     function piecesOf(name) {
       const out = [];
-      for (const w of name.replace(/['’]s?\b/g, "").split(/[^A-Za-z]+/).filter(x => /^[A-Z][a-z]{2,}$/.test(x) && !PIECE_DULL.test(x))) {
+      for (const w of name.replace(/['’]s?\b/g, "").split(/[^A-Za-z]+/).filter(x => /^[A-Z][a-z]{2,}$/.test(x) && !PIECE_DULL(x))) {
         if (synOf.has(w) || synAdj.has(w) || w.length < 7) { out.push(w); continue; }
         let cut = null;
         for (let i = 3; i <= w.length - 3 && !cut; i++) for (const mid of [0, 1]) { const a = w.slice(0, i), b = cap(w.slice(i + mid)); if ((!mid || w[i] === "s") && b.length > 2 && known(a) && (synOf.has(b) || synAdj.has(b))) { cut = [a, b]; break; } }
@@ -198,8 +198,8 @@
     const SLOT_WORDS = "belt ring amulet gloves boots helmet shield quiver jewel sword axe mace bow staff quarterstaff wand dagger claw sceptre spear crossbow flail talisman focus".split(" "), SLOTS = /^(?:belt|ring|amulet|gloves|boots|helmet|shield|quiver|jewel|sword|axe|mace|bow|staff|quarterstaff|wand|dagger|claw|sceptre|spear|crossbow|flail|talisman|focus)$/, saysOf = new Map();
     function uniqueGroups(e, game, felt) {
       if (!saysOf.size) { saysOf.set("", null); for (const row of ((typeof window !== "undefined" && window.NOE_SAYS) || "").split(";")) { const [k, words, skills] = row.split("|"); if (skills !== undefined) saysOf.set(k[0] + "|" + k.slice(2), { words: words.split(",").filter(Boolean), skills: skills.split(",").filter(Boolean) }); } }
-      const out = [], here = x => x.game === "b" || x.game === game, fine = w => okWord(w) && w.length <= 10 && !mixBad(w) && !NODE_DULL.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w), put = (cell, m, weight, kind) => { const g = { n: [], a: [], who: [], hues: [], jokes: [], ...m }; if (g.n.length || g.a.length || g.who.length) out.push({ ...g, kind: kind || cell, cell, weight: weight || 1 }); };
-      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !NODE_DULL.test(w) && !STATS.test(w)))] }), hues = [];
+      const out = [], here = x => x.game === "b" || x.game === game, fine = w => okWord(w) && w.length <= 10 && !mixBad(w) && !NODE_DULL(w) && !PASSIVE_DULL(w) && !BASE_DULL(w), put = (cell, m, weight, kind) => { const g = { n: [], a: [], who: [], hues: [], jokes: [], ...m }; if (g.n.length || g.a.length || g.who.length) out.push({ ...g, kind: kind || cell, cell, weight: weight || 1 }); };
+      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !PASSIVE_DULL(w) && !BASE_DULL(w) && !NODE_DULL(w) && !STATS.test(w)))] }), hues = [];
       for (const g of felt) {
         if (g.kind === "mood" && g.hues.length) hues.push(...g.hues.map(w => [w, g.weight]));
         const cell = g.kind === "piece" ? "name" : /^(?:theme|general)$/.test(g.kind) ? "about" : g.kind === "kind" ? "kind" : "mods";
@@ -211,7 +211,7 @@
       put("flavour", { why: "flavour text", ...words(said.words.filter(w => !own.has(w.toLowerCase()))) });
       for (const x of entries) if (x.cat === "skill" && here(x) && said.skills.includes(x.name)) put("skill", { why: x.name, ...words(x.tokens.filter(t => !t.loose && !t.derived && !t.silly && t.pos !== "p").map(t => t.w)) });
       const bases = wornOn.get(game + "|" + e.name) || [], base = bases[bases.length - 1], attr = base && baseAttr.get(game + "|" + base) || "";
-      if (base) put("base", { why: base, ...words(base.split(/[\s-]+/).filter(w => !SLOTS.test(w.toLowerCase()) && !COLOUR_WORD.test(w))) });
+      if (base) put("base", { why: base, ...words(base.split(/[\s-]+/).filter(w => !SLOTS.test(w.toLowerCase()) && !COLOUR_WORD(w))) });
       for (const a of attr) if (BRANCHES[a]) put("attribute", { why: cap(BRANCHES[a].name), n: BRANCHES[a].words.split(" ").filter(w => w !== "Arrow") });
       const named = ownShades(tintWords(e.name)), tint = named.length ? named : ownShades((base || "").split(/[\s-]+/));
       if (tint.length) put(named.length ? "name" : "base", { why: "colours", a: tint }, named.length ? 3.5 : 1, "tint");
@@ -248,8 +248,8 @@
         for (const src of ["NOE_ASC_NODES", "NOE_ASC_HIDDEN"]) for (const [k, l] of Object.entries((typeof window !== "undefined" && window[src]) || {})) for (const n of l) ascOf.set(k[0] + "|" + n, k.slice(2));
       }
       const T = TABLES[e.cat], at = CELL_FOR[e.cat], out = [], here = x => x.game === "b" || x.game === game, own = new Set(piecesOf(e.name).map(p => p.toLowerCase()));
-      const fine = w => okWord(w) && w.length > 2 && w.length <= 10 && !own.has(w.toLowerCase()) && !mixBad(w) && !NODE_DULL.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !INSET_DULL.test(w);
-      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !own.has(w.toLowerCase()) && !COLOUR_WORD.test(w) && !PASSIVE_DULL.test(w) && !BASE_DULL.test(w) && !NODE_DULL.test(w) && !STATS.test(w)))] });
+      const fine = w => okWord(w) && w.length > 2 && w.length <= 10 && !own.has(w.toLowerCase()) && !mixBad(w) && !NODE_DULL(w) && !PASSIVE_DULL(w) && !BASE_DULL(w) && !INSET_DULL.test(w);
+      const words = l => ({ n: [...new Set(l.filter(w => !isAdjective(w) && fine(w)))], a: [...new Set(l.filter(w => isAdjective(w) && okWord(w) && !own.has(w.toLowerCase()) && !COLOUR_WORD(w) && !PASSIVE_DULL(w) && !BASE_DULL(w) && !NODE_DULL(w) && !STATS.test(w)))] });
       const said = x => words(x.tokens.filter(t => !t.loose && !t.derived && !t.silly && !t.line && t.pos !== "p").map(t => t.w));
       const put = (cell, m, weight, kind) => { if (!T[cell] || !m) return; const g = { n: [], a: [], who: [], hues: [], jokes: [], ...m }; if (g.n.length || g.a.length || g.who.length) out.push({ ...g, kind: kind || cell, cell, weight: weight || 1 }); };
       const from = (cell, l, most) => { let k = 0; const had = new Set(), once = w => !had.has(w) && had.add(w); for (const x of l) { if (k >= most) break; const m = said(x); m.n = m.n.filter(once); m.a = m.a.filter(once); if (m.n.length || m.a.length) { put(cell, { why: x.name, ...m }); k++; } } };
@@ -269,7 +269,7 @@
       const people = (l, most) => [...new Set(l.map(x => (x.tokens.find(t => t.pos === "p" && THEMES.NAMES.has(t.w)) || {}).w).filter(w => w && okWord(w) && !own.has(w.toLowerCase())))].slice(0, most);
       if (e.cat === "skill") {
         for (const t of e.themes.filter(t => DAMAGE.has(t))) { const m = MOOD_THEME[t] ? moodOf(t) : { n: (THEMES.WORDS[t] || []).slice(0, 10).filter(okWord), a: [], who: [] }; put("damage", { ...m, why: t + " damage", idea: "", hues: [] }, 1, "mood"); }
-        for (const c of e.classes) { const w = capsuleWords(c, game), n = (THEMES.classThemes(c).flatMap(t => (THEMES.WORDS[t] || []).slice(0, 5))); put("users", { why: cap(c), n: [...new Set(n)].filter(fine).slice(0, 8), a: w.a.filter(x => okWord(x) && !COLOUR_WORD.test(x)).slice(0, 6) }); }
+        for (const c of e.classes) { const w = capsuleWords(c, game), n = (THEMES.classThemes(c).flatMap(t => (THEMES.WORDS[t] || []).slice(0, 5))); put("users", { why: cap(c), n: [...new Set(n)].filter(fine).slice(0, 8), a: w.a.filter(x => okWord(x) && !COLOUR_WORD(x)).slice(0, 6) }); }
         const tagsOf = new Set(gemTags(e)), score = x => gemTags(x).filter(t => t !== "Support" && tagsOf.has(t)).length + x.links.filter(k => e.links.includes(k)).length * 2;
         from("support", gems.support.filter(x => here(x) && gemFits(e, x)).map(x => [score(x), x]).filter(x => x[0]).sort((p, q) => q[0] - p[0]).map(x => x[1]), 8);
       }
@@ -287,7 +287,7 @@
       }
       if (T === PASSIVE_CELLS) {
         const whose = ascOf.get(game + "|" + e.name);
-        if (whose) { const w = capsuleWords(whose, game); put("ascendancy", { why: whose.split(" ").map(x => (x === "of" ? x : cap(x))).join(" "), n: w.n.filter(x => fine(x) && !THEMES.NAMES.has(x)), a: w.a.filter(x => okWord(x) && !COLOUR_WORD.test(x)) }); }
+        if (whose) { const w = capsuleWords(whose, game); put("ascendancy", { why: whose.split(" ").map(x => (x === "of" ? x : cap(x))).join(" "), n: w.n.filter(x => fine(x) && !THEMES.NAMES.has(x)), a: w.a.filter(x => okWord(x) && !COLOUR_WORD(x)) }); }
         const next = new Set((nextTo.get(game + "|" + e.name) || []));
         from("near", entries.filter(x => (x.cat === "notable" || x.cat === "keystone") && here(x) && next.has(x.name)), 4);
       }

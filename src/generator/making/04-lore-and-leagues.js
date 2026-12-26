@@ -25,7 +25,7 @@
     let chipLeagues = [];
     let curClass = null, curAsc = null;
     yield;
-    for (const e of entries) if (e.cat === "place" && !/^the\b|['\u2019]/i.test(e.name) && !PLACE_NAMES.has(e.full.toLowerCase()) && !e.tokens.some(t => t.pos === "p"))
+    for (const e of entries) if (e.cat === "place" && !/^the\b|['\u2019]/i.test(e.name) && !PLACE_NAMES(e.full.toLowerCase()) && !e.tokens.some(t => t.pos === "p"))
       { theSpots.add(e.full.toLowerCase()); for (const t of e.tokens) if (t.silly) theSpots.add(t.w.toLowerCase()); }
     const classGroups = new Map();      // necromancer -> witch
     yield;

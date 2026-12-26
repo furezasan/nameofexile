@@ -54,7 +54,7 @@
     // Somebody or something with a name of its own: with whom or what it is tied to, and then mostly by its own name as well (Kitava and Utula). A skill less, or its supports would crowd out what is said of it.
     // Not with what it merely is, such as a Belt. An item with a turn (02-around-a-pick.js) mostly on that of its name, so its mods and its text keep theirs
     const TIED_LEAN = { league: 1.8, held: 1.4, named: 1, skill: 0.7, nameTurn: 1.6, otherTurn: 0.3, loose: 0.42 };      // against the share of the group "tied". loose: of what is only tied to ideas and the like
-    const NAMED_STAYS = 0.8, NAMED = new Set(["god", "boss", "monster", "beast", "faction", "unique", "skill", "support", "base", "currency", "mechitem", "card", "socket", "viscera", "keystone", "notable", "writing"]), BLAND = new Set(["theme", "general", "ours", "tagged", "listed", "mod", "changes", "looks", "carry", "same"]);
+    const NAMED_STAYS = 0.8, KNOWN_STAYS = 0.6, NAMED = new Set(["god", "boss", "monster", "beast", "faction", "unique", "skill", "support", "base", "currency", "mechitem", "card", "socket", "viscera", "keystone", "notable", "writing"]), BLAND = new Set(["theme", "general", "ours", "tagged", "listed", "mod", "changes", "looks", "carry", "same"]);
     const TIE_SAID = 0.55;      // how many of those say what the tie is: see 17-saying-the-tie.js
     const WAY_ONLY = new Set(["class", "mtx", "meta", "build", "expansion"]), HELD = new Set(["mechanic", "concept", "place", "quest", "meta"]);
     // What a name of the group "tied" can be made of: { e, heaps, say: how often the tie is put in words, chance: the group's share, less for a pick with few ties }. null: nothing
@@ -80,7 +80,7 @@
       if (t.free) return said(opts, anyTied(game), game, null, true);
       if (b) return said(opts, e, game, b);
       if (dice() < t.say) { const r = said(opts, e, game); if (r) return r; }
-      for (let k = 0; k < 4 && heaps.length; k++) { const r = kinRoll(opts, e, heaps, t.stays && dice() < NAMED_STAYS); if (r) return r; }
+      for (let k = 0; k < 4 && heaps.length; k++) { const r = kinRoll(opts, e, heaps, t.stays && dice() < (knownBy(e, game).length > 3 ? KNOWN_STAYS : NAMED_STAYS)); if (r) return r; }
       return null;
     }
     const freely = make => { const turn = groupTurn; groupTurn = null; try { return make(); } finally { groupTurn = turn; } };      // a name within a name draws a group of its own
@@ -158,7 +158,7 @@
       const mainAsc = curAsc || (curClass && pick(ascsOf(game, curClass))) || null;     // a class alone draws on any of its ascendancies
       const lore = mainAsc ? THEMES.ascLore(game, mainAsc) : null, nodes = mainAsc ? nodesOf(game, mainAsc) : null;
       // An ascendancy's own passives come first: Corpse Pact, Oath of the Maji, Tribute to Utula
-      if (!picked && nodes && nodes.own.length && !chips.length && dice() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL.test(t.w));
+      if (!picked && nodes && nodes.own.length && !chips.length && dice() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL(t.w));
       if (!picked && (home || lore && lore.names.size) && !chips.length) {
         const forAsc = lore && lore.names.size && (!home || dice() < (curAsc ? 0.7 : 0.35)), names = forAsc ? lore.names : home.names, light = forAsc ? new Set() : home.light;     // an ascendancy's patrons before the class's people
         const by = tokensByWord(pool, game), own = [...new Set([...names, ...light])].flatMap(w => by.get(w) || []);
@@ -178,7 +178,7 @@
           (t.src.game === "b" || t.src.game === game) && !(opts.chips || []).includes(t.src.id));
         // or, a third of the time, one of its passives
         const how = dice(), node = nodes && nodes.own.length && how < 0.3 ? pick(nodes.own) : null, taken = new Set(chips.map(t => t.src.id));
-        const nodeToks = node && !taken.has(node.id) ? chipTokens([node.id], game).filter(t => !t.loose && !NODE_DULL.test(t.w)) : [];
+        const nodeToks = node && !taken.has(node.id) ? chipTokens([node.id], game).filter(t => !t.loose && !NODE_DULL(t.w)) : [];
         if (!nodeToks.length && how < (curTone === "epic" ? 0.34 : 0.62)) nodeToks.push(...gearTokens(game, curClass).filter(t => !taken.has(t.src.id)));      // or its weapon, attribute or defence
         if (nodeToks.length) chips = chips.concat(nodeToks);
         const one = !nodeToks.length && mine.length ? pick(mine).src : null;
@@ -284,7 +284,7 @@
         if (!passes(valid(name, parts, tpl), "does not suit " + tpl.id, name) || !passes(!recent.has(name.toLowerCase()), "was made before", name)) continue;
         if (opts.frame && (pieceAt(name, opts.frame) < 0 || parts.some(p => p.w.includes(opts.frame)))) continue;
         if (!passes(fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame), "is too like the last ones", name)) continue;   // relaxed late, and when picks narrow things
-        const srcOf = p => p.src || byFull.get(p.w.toLowerCase()) || null;
+        const srcOf = p => p.src || entryCalled(p.w) || null;
         // The pattern, for names partly built from word lists: "No {who} {verb} Alone"
         let pattern = null;
         if (parts.some(p => !srcOf(p))) {

@@ -4,7 +4,7 @@
     return cat === "place" ? "place" : cat === "boss" || cat === "god" || (p.pos === "p" && !p.cls) ? "who" : p.cls || p.pos === "c" || cat === "class" ? "folk" : p.pos === "p" ? "who" : cat === "beast" ? "folk" : "thing";
   };
   const ELEMENTAL = /^(fire|cold|lightning|chaos|frost|ice|blood|death|war|sin|steel|life|mana|rage|time|sand|smoke|thunder|flame|darkness|light|void|glass|stone|iron|ash)$/i;
-  const bare = w => UNCOUNTED.test(w) || ELEMENTAL.test(w) || isMany(w);                  // takes no "a" or "the"
+  const bare = w => UNCOUNTED(w) || ELEMENTAL.test(w) || isMany(w);                  // takes no "a" or "the"
   const the = w => (bare(w) ? w : "The" + w), a1 = w => (bare(w) ? w : an("A", w) + w), hers = w => (/s$/i.test(w) ? w : w + "s");
   const WIELDED = /^(shield|buckler|quiver|bow|crossbow|sword|axe|dagger|claw|spear|mace|hammer|staff|quarterstaff|wand|sceptre|flask|totem|talisman|banner|javelin|arrow|arrows|knife|flail)$/;
   function commandName(p) {
@@ -89,7 +89,7 @@
   }
   const an = (a, word) => (vowelSound(word) ? a + "n" : a);
   const isPlural = w => /[^suia]s$/i.test(w);                                      // Gloves, Boots, Resists
-  const UNCOUNTED = /^(strength|dexterity|intelligence|armour|evasion|energyshield|str|dex|int|es|rage|sanity|patience|flesh|blood|corruption|defiance|energy|mana|life|spirit|clarity|haste|determination|discipline|vitality|wrath|hatred|anger|grace|zealotry|malevolence|pride|precision|purity|momentum|haemorrhage|immolation|adrenaline|loot|luck|gold|fortify|onslaught|frostbite|stealth|frost|fire|ice|damage|wisdom|chaos|lightning|madness|delirium|hysteria|mania|insanity|lunacy|frenzy|paranoia|despair|greed)$/i;      // a W for armour, not for armours
+  const UNCOUNTED = wordsThatAre("uncounted");      // a W for armour, not for armours
   function plural(w) {
     if (/^(quarter)?staff$/i.test(w)) return w.slice(0, -2) + "ves";
     if (/child$/i.test(w)) return w + "ren";
@@ -113,22 +113,12 @@
   const COUNTS = ["Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Twelve", "Zero", "Hundred"];
   const RATES = ["AnHour", "AMap", "PerMap", "ADay", "PerHour", "AWeek", "PerRun", "ALeague"];
 
-  const NOT_PEOPLE = new Set([..."hag bat lion goatman adherent ancestor aristocrat bonestalker brute captain champion chimera cobra constrictor construct crustacean cutthroat despot devourer enslaver eradicator general gladiator hydra inquisitor justicar mariner minotaur necromancer noble overseer phoenix poacher purifier scarecrow siren smuggler swordmaster thaumaturge voidbearer vulture witch wraith blackguard vendigo beast".split(" "), "anvil", "betrayal", "chatters", "dusk", "gang", "leadership", "lunacy", "man", "mountain", "nature", "one", "soul", "storm", "sun", "war", "winter", "coward", "death", "giant", "alpha", "emperor", "watcher", "queen", "rat", "zealot", "shaper", "lioneye"]);
+  const NOT_PEOPLE = wordsThatAre("not a person");
   const FOLK = ["Vaal", "Karui", "Maraketh", "Ezomytes", "Eternals", "Templars", "Exiles", "Damned", "Faithful",
     "Brotherhood", "Pack", "Hunt", "Wilds", "Azmeri", "Kalguuran", "Druids", "Sekhemas", "Undying", "Order"];
 
   // Nouns that read badly at the end of a name / in front of another word.
-  const HEAD_BAD = new Set(("attunement inoculation technique access action taste arms field chance scrap rounds salvo " +
-    "gods stance overload equilibrium weakness vulnerability conductivity flammability hypothermia exposure endurance " +
-    "vitality determination discipline ascendancy prism bauble whetstone splinter etcher lock deck scroll wisdom " +
-    "alteration alchemy annulment transmutation augmentation fusing scouring regret horizons dominance masters worlds " +
-    "awakening hunt metamorph synthesis archnemesis collar kitchen knife nest tablet chains reflexes matter magic " +
-    "battery bond youth ego blows guard agony shards bolts concoction siphon armour piercing fragmentation forest " +
-    "kalguur trarthus edict druids wrappings acuity disfavour devotion maleficence touch vigilance enthroned " +
-    "step flow gyre lash access heup that this pain " +
-    "his her yore first fourth second example cast animate raise summon when while who how where like give take can never always assert dispatch hunker ignore relinquish raze release suspend encase engulf detect cower purge was iii vic autumn beyond blank")
-    .split(" "));
+  const HEAD_BAD = wordsThatAre("not at the end");
   const MOD_OK_LEN = 6;
-  const MOD_BAD = new Set(("orb arms field chance taste scrap shot rounds access action gods hand pact nest coil collar " +
-    "cry step blast strike slam arrow palm staff throw mine dash wave form offering rite cage shield heup lock deck raise summon unearth stance bond youth grip will dance ward").split(" "));
+  const MOD_BAD = wordsThatAre("not at the front");
 

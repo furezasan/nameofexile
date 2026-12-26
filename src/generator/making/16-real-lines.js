@@ -10,7 +10,7 @@
     function slotsOf(game) {      // read the lines once, the first time they are needed
       if (!lineSlots) {
         const things = new Set();
-        for (const e of entries) if (e.cat !== "quote") for (const t of e.tokens) if (t.pos === "n" && !t.derived && !t.loose && !t.silly && /^[A-Z][a-z]{2,}$/.test(t.w) && !isAdjective(t.w) && !MIX_OUT.has(t.w)) things.add(t.w.toLowerCase());
+        for (const e of entries) if (e.cat !== "quote") for (const t of e.tokens) if (t.pos === "n" && !t.derived && !t.loose && !t.silly && /^[A-Z][a-z]{2,}$/.test(t.w) && !isAdjective(t.w) && !MIX_OUT(t.w)) things.add(t.w.toLowerCase());
         lineSlots = { things, by: new Map(), theme: new Map(), from: new Map(), all: [] };
         for (const q of entries) if (q.cat === "quote") slotLine(q);
       }
@@ -82,7 +82,7 @@
         if (!word || word.src === x.q || !okWord(word.w) || used.includes(x.q.id) || !word.name && isAdjective(word.w)) continue;
         if (x.slot && (!x.cuts.length || dice() < 0.4)) { const r = fillLine(x.slot, word, c.recent, c.tone, new Set()); if (r) return { ...r, ...(tells ? { tells } : {}) }; continue; }
         if (!x.cuts.length) continue;
-        const k = pick(x.cuts), last = splitCamel(word.w).pop(), many = isPlural(last) && !word.name, much = many || word.name || UNCOUNTED.test(last) || MUCH.test(last) || last === "Time", the = much ? "" : "The";
+        const k = pick(x.cuts), last = splitCamel(word.w).pop(), many = isPlural(last) && !word.name, much = many || word.name || UNCOUNTED(last) || MUCH.test(last) || last === "Time", the = much ? "" : "The";
         if (k.who && sameSaid(k.who, word.w)) continue;
         let a = "", b = "";
         if (k.kind === "does") {
@@ -119,7 +119,7 @@
       return shapes;
     }
     function reshape(x, word, c, tells) {
-      const last = splitCamel(word.w).pop(), much = isPlural(last) || word.name || UNCOUNTED.test(last) || MUCH.test(last);
+      const last = splitCamel(word.w).pop(), much = isPlural(last) || word.name || UNCOUNTED(last) || MUCH.test(last);
       let a, b = "";
       if (x.look) { if (word.name) return null; a = x.look; }
       else if (x.own) { if (!word.name || dice() < 0.6) a = ownerForm(x.own); else { a = ""; b = x.head; } }
@@ -160,7 +160,7 @@
         lineEnds = new Map();
         for (const q of entries) if (q.cat === "quote" && !/[^A-Za-z' ]/.test(q.name)) {
           const l = q.name.toLowerCase().split(" ");
-          for (let i = Math.max(1, l.length - 4); i < l.length - 1; i++) if (LINE_PREPS.test(l[i])) { const tail = l.slice(i + 1), last = tail[tail.length - 1]; if (lineSlots.things.has(last.replace(/s$/, "")) | lineSlots.things.has(last) && !REMAKE_DULL.test(cap(last)) && !CUT_THIN.test(last) && (LINE_DET.test(tail[0]) ? tail.length < 4 : tail.length < 2 && (isPlural(last) || UNCOUNTED.test(last) || MUCH.test(cap(last))))) keepIn(lineEnds, l[i], { tail, q }); break; }
+          for (let i = Math.max(1, l.length - 4); i < l.length - 1; i++) if (LINE_PREPS.test(l[i])) { const tail = l.slice(i + 1), last = tail[tail.length - 1]; if (lineSlots.things.has(last.replace(/s$/, "")) | lineSlots.things.has(last) && !REMAKE_DULL.test(cap(last)) && !CUT_THIN.test(last) && (LINE_DET.test(tail[0]) ? tail.length < 4 : tail.length < 2 && (isPlural(last) || UNCOUNTED(last) || MUCH.test(cap(last))))) keepIn(lineEnds, l[i], { tail, q }); break; }
         }
       }
       return (lineEnds.get(p) || []).filter(x => x.q.game === "b" || x.q.game === game);
@@ -174,7 +174,7 @@
       const raw = e.name.replace(/[\u2018\u2019]/g, "'").replace(/[^A-Za-z' -]/g, "").split(/[\s-]+/).filter(Boolean);
       if (raw.length < 2) return null;
       slotsOf(c.game);
-      const P = shapesOf(), here = x => x.game === "b" || x.game === c.game, side = curClass ? classSide(c.eyes, c.game) : null, by = speakerOf(e), speaker = by && byFull.get(by.toLowerCase());
+      const P = shapesOf(), here = x => x.game === "b" || x.game === c.game, side = curClass ? classSide(c.eyes, c.game) : null, by = speakerOf(e), speaker = by && entryCalled(by);
       const give = named => { const i = left.findIndex(l => l.some(w => !!w.name === named)); if (i < 0) return null; const w = pick(left[i].filter(w => !!w.name === named)); left.splice(i, 1); return w; };
       const nouns = near => {      // what could stand there: something of the class, or of the same theme
         if (given && (left.length || !side)) return give(false);
@@ -196,10 +196,10 @@
           const i = pick(at), old = l[i].t, n = nouns(THEMES.themesOfWord(cap(low(l[i]))).filter(t => P.theme.has(t))), held = LINE_DETS.test(low(l[i - 1]));
           if (!n || sameSaid(n.w, cap(old))) return null;
           const next = i + 1 < l.length ? low(l[i + 1]) : ""; if (/^(?:are|were|have)$/.test(next) !== isPlural(n.w) && /^(?:are|were|have|is|was|has)$/.test(next)) return null;      // not TheShieldAreBrave
-          let w = n.w; const loose = isPlural(w) || UNCOUNTED.test(w) || MUCH.test(w);
-          if (isPlural(old) && !isPlural(w)) { if (UNCOUNTED.test(w) || MUCH.test(w)) return null; w = plural(w); } else if (!isPlural(old) && isPlural(w)) return null; else if (!held && !loose) return null;
+          let w = n.w; const loose = isPlural(w) || UNCOUNTED(w) || MUCH.test(w);
+          if (isPlural(old) && !isPlural(w)) { if (UNCOUNTED(w) || MUCH.test(w)) return null; w = plural(w); } else if (!isPlural(old) && isPlural(w)) return null; else if (!held && !loose) return null;
           const out = l.map((x, j) => (j === i ? { t: w, src: n.src } : x)); if (/^an?$/.test(low(l[i - 1]))) out[i - 1] = { t: vowelSound(w) ? "An" : "A", src: e }; return out; },
-        it(l) { let i = l.length - 1; const now = l.findIndex((x, j) => j > 1 && LINE_IT.test(low(l[j - 1])) && LINE_PREPS.test(low(l[j - 2] || { t: "" })) && LINE_NOW.test(low(x))); if (now > 0) i = now - 1; if (!LINE_IT.test(low(l[i])) || !i) return null; const name = given ? left.some(l => l.some(w => w.name)) : dice() < 0.5, w = name ? who() : nouns([]); return w && [...l.slice(0, i), ...(name || isPlural(w.w) || UNCOUNTED.test(w.w) || MUCH.test(w.w) ? [] : [{ t: "The", src: w.src }]), { t: w.w, src: w.src }, ...l.slice(i + 1)]; },
+        it(l) { let i = l.length - 1; const now = l.findIndex((x, j) => j > 1 && LINE_IT.test(low(l[j - 1])) && LINE_PREPS.test(low(l[j - 2] || { t: "" })) && LINE_NOW.test(low(x))); if (now > 0) i = now - 1; if (!LINE_IT.test(low(l[i])) || !i) return null; const name = given ? left.some(l => l.some(w => w.name)) : dice() < 0.5, w = name ? who() : nouns([]); return w && [...l.slice(0, i), ...(name || isPlural(w.w) || UNCOUNTED(w.w) || MUCH.test(w.w) ? [] : [{ t: "The", src: w.src }]), { t: w.w, src: w.src }, ...l.slice(i + 1)]; },
         end(l) { const at = l.map((x, i) => i).filter(i => i > 0 && i < l.length - 1 && l[i].src === e && LINE_PREPS.test(low(l[i]))); if (!at.length) return null; const i = pick(at), x = pick(endsOf(low(l[i]), c.game)); return x && x.q !== e && !LINE_IDLE.test(low(l[i + 1])) && !x.tail.some(t => LINE_IDLE.test(t)) ? [...l.slice(0, i + 1), ...x.tail.map(t => ({ t, src: x.q }))] : null; },
         trim(l) { if (l.length > 3 && /^(?:you'll|i'll|we'll|you|i|we|they|let's|and|but|so|well|then|now)$/.test(low(l[0])) && !/^(?:are|am|was|were|have|will|can|cannot|can't|don't|do|did|must|should|would|could|never|always|shall)$/.test(low(l[1])) && dice() < 0.7) return l.slice(1);
           const i = l.findIndex((x, j) => j > 1 && j < l.length - 1 && LINE_PREPS.test(low(x))); return i > 1 && !/^(?:is|are|was|were|be|been|the|a|an|to|of|and|not)$/.test(low(l[i - 1])) && l.slice(0, i).some(x => lineSlots.things.has(low(x))) ? l.slice(0, i) : null; },
