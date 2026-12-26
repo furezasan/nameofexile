@@ -900,11 +900,14 @@ writeFileSync(new URL("graph/data.js", root), "// Made by tools/build-graph.mjs.
   const WHO = ["boss", "god", "monster", "beast"], WHAT = ["mechanic", "faction", "league", "place", "expansion", "mechitem", "base"], low = w => w.replace(/^The /, "").toLowerCase(), count = new Map();
   for (const l of links) for (const n of [l.a, l.b]) count.set(n, (count.get(n) || 0) + 1);
   const byName = new Map(), here = new Set(shown.map(n => n.cat + ":" + slug(n.name))), out = {};
+  const plainly = w => low(w).split(", ")[0].replace(/["“].*?["”] /, ""), nearly = (a, b, people) => { const x = plainly(a), y = plainly(b); return x === y || people && x.split(" ")[0] === y.split(" ")[0] && x[0] !== "" && (x.split(" ").length === 1 || y.split(" ").length === 1); };
   for (const n of shown) for (const w of new Set([n.name, n.name.split(", ")[0], ...(n.also || "").split(" / ")].filter(Boolean).map(low))) byName.set(w, [...(byName.get(w) || []), n]);
   for (const e of entries) {
     const key = e.cat + ":" + slug(e.name); if (STATS.get(e.name) === e.cat) { out[key + (e.game === "b" ? "" : ":" + e.game)] = "stat:" + slug(e.name); continue; } if (noPage(e)) continue; if (e.cat === "meta") { out[key] = pageAs(e).cat + ":" + slug(e.name); continue; } if (here.has(key)) continue;
     const kinds = [WHO, WHAT].find(l => l.includes(e.cat)) || [], l = (byName.get(low(e.name)) || []).filter(n => kinds.includes(n.cat) && (isPerson(n) || /^The /.test(n.name) === /^The /.test(e.name)) && (e.game === "b" || n.game === "b" || n.game === e.game)).sort((a, b) => (count.get(b) || 0) - (count.get(a) || 0));      // the page with the most to read
-    out[key + (e.game === "b" ? "" : ":" + e.game)] = l.length ? l[0].cat + ":" + slug(l[0].name) : "";
+    // Nothing by that very name: The Dreadnought is Dreadnought here, Alira is Alira Darktongue, Lussi "Rotmother" Roth is Lussi. Only when a single page can be meant
+    const loose = l.length ? [] : shown.filter(n => kinds.includes(n.cat) && (n.cat === e.cat || kinds === WHO) && (e.game === "b" || n.game === "b" || n.game === e.game) && nearly(e.name, n.name, kinds === WHO)), to = l[0] || (loose.length === 1 ? loose[0] : null);
+    out[key + (e.game === "b" ? "" : ":" + e.game)] = to ? to.cat + ":" + slug(to.name) : "";
   }
   for (const n of shown) if (n.as) out[n.as] = "term:" + slug(n.name);
   writeFileSync(new URL("js/graph-names.js", root), "// Made by tools/build-graph.mjs: where a name's page on the graph is, when it isn't under its own kind and name\nwindow.NOE_GRAPH_NAMES = " + JSON.stringify(out).replace(/","/g, '",\n"') + ";\n");
