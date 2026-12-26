@@ -64,6 +64,8 @@ for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", 
 for (const g of ["Kitava", "Sin", "Innocence", "Solaris", "Lunaris", "Hinekora", "Tukohama"]) if (D.cats[D.nodes[find(g)][1]][0] !== "God") bad.push(g + " is a god");
 const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
 const css = readFileSync(join(root, "graph/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "graph/graph.js"), "utf8"))) bad.push("a wiki named outside the credits");
+// A page for every kind of name has an address of its own, which no name was given
+for (const i of [...Object.values(D.ids), ...Object.values(R.ids)]) if (/^all-/.test(i)) bad.push(i + " is the address of a name and may be that of a kind");
 // Tracing, with the page's own code: no change of game at a place or an item, no name twice, and leagues only when nothing else joins them
 const page = readFileSync(join(root, "graph/graph.js"), "utf8"), cut = (a, b) => { const i = page.indexOf(a), j = page.indexOf(b, i); if (i < 0 || j < 0) throw new Error("graph.js has changed: " + a); return page.slice(i, j); };
 const { N, ways } = new Function("D", '"use strict";' + cut("const PEOPLE", "const GROUPS") + cut("const COST", "for (const [i, l] of D.places)") + "let game = 0;" + cut("const inGame", "const ties") + cut("const passed", "const wayTo") + "return { N, ways };")(D);

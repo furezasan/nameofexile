@@ -48,6 +48,10 @@
   for (const [i, w] of D.also) N[i].also = w;      // Alva Valai, for Alva
   const called = l => { for (const [i, short, old] of l) { N[i].shorts = short; N[i].old = old; } };      // MB for Mageblood; and Advanced War Spear, which is Swift Spear now, for the search box
   called(D.called);
+  // Every kind of name has a page too, to start from: #all-mechanics. It's no name itself, so nothing leads through it and the generator doesn't know it
+  const PLURAL = { Unique: "Unique Items", Key: "Keys", Class: "Classes", Currency: "Currency", Viscera: "Viscera", "Rune & Tattoo": "Runes And Tattoos", "Letter & Journal": "Letters And Journals", "Ailment & Curse": "Ailments And Curses", "Item Prefix": "Item Prefixes", "Item Suffix": "Item Suffixes", "Event Ascendancy": "Event Ascendancies" };
+  const kinds = new Map(D.cats.map(([kind, colour]) => { const name = PLURAL[kind] || kind + "s"; return [kind, { name, short: name, title: "", kind, colour, all: true, game: 0, out: [], slug: "all-" + name.toLowerCase().replace(/ /g, "-") }]; }));
+  for (const k of kinds.values()) slugs.set(k.slug, k);
   let game = 0, me = null, end = null, turn = 0, trail = [];
   const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" || o.type === CAME && o.to.kind === "League" && o.to.game ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
@@ -99,36 +103,56 @@
   }
 
   /* ---------- one name ---------- */
+  // How many names fit beside the one in the middle, and where each goes
+  const roomFor = () => Math.max(3, Math.min(10, Math.floor((map.h - 130) / 56)));
+  function side(l, s) {
+    const W = map.w, H = map.h, gap = Math.min(76, (H - 150) / Math.max(1, l.length));
+    return l.map((o, i) => { const y = H / 2 + (i - (l.length - 1) / 2) * gap, v = (y - H / 2) / (H * 0.62); return { o, s, y, x: W / 2 + s * (Math.sqrt(Math.max(0, 1 - v * v)) * W * 0.25 + 24) }; });
+  }
+  function picture(n, P, over, heads, below) {      // over: what stands above the name, heads: above either side, below: under each name around it
+    const W = map.w, was = cast && cast.now();
+    $("scene").innerHTML =
+      `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` + heads +
+      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}${twist(p.o) ? " spoil" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(below(p.o))}</small></button>`).join("") +
+      `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}">${over}<h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
+      (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
+    cast = newCast(n, P, was);
+  }
   function showName(n) {
     const all = ties(n), once = [...new Map(all.slice().reverse().map(o => [o.to, o])).values()].reverse();      // the picture has each name once, by its best tie
-    const W = map.w, H = map.h, fit = Math.max(3, Math.min(10, Math.floor((H - 130) / 56)));
-    const side = (list, s) => {
-      const l = pickFew(list, fit), gap = Math.min(76, (H - 150) / Math.max(1, l.length));
-      return l.map((o, i) => { const y = H / 2 + (i - (l.length - 1) / 2) * gap, v = (y - H / 2) / (H * 0.62); return { o, s, y, x: W / 2 + s * (Math.sqrt(1 - v * v) * W * 0.25 + 24) }; });
-    };
-    const left = once.filter(o => !o.to.alive), right = once.filter(o => o.to.alive), P = [...side(left, -1), ...side(right, 1)], more = (l, s) => (l.length > fit ? `, ${fit} of ${l.length}` : "");
-    const was = cast && cast.now();
-    $("scene").innerHTML =
-      `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` +
-      (left.length ? `<span class="label side" style="left:26px">${n.kind === "Act" ? "Places and quests" : "Items and places"}${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : "") +
-      P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}${twist(p.o) ? " spoil" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(caption(p.o, n))}</small></button>`).join("") +
-      `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}"><span class="label">${esc(n.kind)}</span><h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
-      (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
+    const fit = roomFor(), left = once.filter(o => !o.to.alive), right = once.filter(o => o.to.alive), more = l => (l.length > fit ? `, ${fit} of ${l.length}` : ""), kin = kinds.get(n.kind);
+    picture(n, [...side(pickFew(left, fit), -1), ...side(pickFew(right, fit), 1)], `<button type="button" class="label" data-go="${kin.slug}" title="All ${esc(kin.name)}">${esc(n.kind)}</button>`,
+      (left.length ? `<span class="label side" style="left:26px">${n.kind === "Act" ? "Places and quests" : "Items and places"}${more(left)}</span>` : "") + (right.length ? `<span class="label side" style="right:26px">People and classes${more(right)}</span>` : ""), o => caption(o, n));
     $("told").innerHTML = tools(n) + (n.shorts ? `<p class="about">Players Say ${esc(n.shorts)}</p>` : "") + `<dl id="facts" class="facts" hidden></dl>` + (n.says || []).map(([act, text]) => `<p class="about">${act}</p>${text ? `<blockquote>${esc(text)}</blockquote>` : ""}`).join("") + (all.length || n.words || isMastery(n) ? "" : `<p class="about" id="alone">${n.out.length ? "Nothing in this game. Try Both." : "Not connected to anything yet."}</p>`) + (isLetter(n) ? `<div id="talk"></div>` : "") +
       words(n) + GROUPS.map(([t, title]) => { const l = all.filter(o => o.type === t && !(n.words && (t === CLOSE || t === AGAINST))); return l.length ? `<h2 class="label">${title.call ? title(n) : title}</h2>${t === OURS ? '<p class="about">Grouped by this site, not by a line from the game.</p>' : ""}<ul>${l.map(o => `<li data-to="${o.to.slug}"${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${o.to.slug}"><b>${esc(label(o) + from(o, n))}</b> ${/^(Act|Quest|League)$/.test(n.kind) && o.type !== AFTER && o.type !== ABOUT ? "" : `<span>${esc(caption(o, n))}</span>`}</button>${twist(o) ? COVER : ""}${isLetter(n) ? "" : quote(o, n)}</li>`).join("")}</ul>` : ""; }).join("") +
       groupsOf(n) + aside(n, "Tells Of", n.tells.filter(inGame)) + aside(n, "Mentioned In", n.heard.filter(inGame)) + `<div id="back"></div>` + (isLetter(n) ? "" : `<div id="talk"></div>`) + (n.pick ? `<details class="used" id="used"><summary>${FOLD}Words It Uses</summary></details>` : "");
     $("told").scrollTop = 0; facts(n); talk(n); if ($("used")) $("used").addEventListener("toggle", () => used(n), { once: true });
     document.title = n.short + ": Name Graph";
-    cast = newCast(n, P, was);
   }
+  // A kind of name: those with the most connections to start from, then all of them by the alphabet
+  function showKind(k) {
+    const count = n => new Set(n.out.filter(inGame).map(o => o.to)).size, num = x => x.toLocaleString("en-GB"), said = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
+    const l = N.filter(n => n.kind === k.kind && (!game || !n.game || n.game === game)), top = said(l.map(n => [n, count(n)]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || (a[0].name < b[0].name ? -1 : 1)).map(x => x[0])), fit = roomFor(), first = top.slice(0, fit * 2).map(to => ({ to, type: IN, game: 0, line: null }));
+    picture(k, [...side(first.filter((o, i) => i % 2 === 0), -1), ...side(first.filter((o, i) => i % 2), 1)], `<span class="label">${num(l.length)} Name${l.length === 1 ? "" : "s"}</span>`, "", o => { const c = count(o.to); return num(c) + " connection" + (c === 1 ? "" : "s"); });
+    const every = l.length > 24, names = () => l.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).map(n => link(n, label({ to: n }) === n.short ? n.name : label({ to: n }))).join("&#8288;, "), all = `<button type="button" class="all" data-all>All ${num(l.length)}</button>`, less = `<button type="button" class="all" data-few>Show Fewer</button>`;
+    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button></div>${l.length ? "" : '<p class="about">Nothing in this game. Try Both.</p>'}` +
+      (top.length ? `<h2 class="label">Most Connected</h2><div class="names">${top.slice(0, 24).map(n => `<button type="button" data-go="${n.slug}">${esc(label({ to: n }))}</button>`).join("")}</div>` : "") +
+      (l.length ? `<h2 class="label">From A To Z</h2><p class="about words" id="every">${every ? all : names()}</p>` : "") +
+      `<h2 class="label">Other Groups</h2>${kindPills(k)}`;
+    if (every) $("every").onclick = e => { const b = e.target.closest("[data-all], [data-few]"), at = $("every"); if (!b) return; at.innerHTML = b.dataset.all !== undefined ? less + "<br>" + names() + "<br>" + less : all; at.tabIndex = -1; at.focus({ preventScroll: true }); if (b.dataset.few !== undefined) at.scrollIntoView({ block: "nearest" }); };
+    $("told").scrollTop = 0; document.title = k.name + ": Name Graph";
+    if (!hasRest) others().then(() => { if (hasRest && me === k && !end) { showKind(k); if (!flight) cast.place(1); } });      // the names with nothing joined to them count as well
+  }
+  const kindPills = not => `<div class="names">${[...kinds.values()].filter(k => k !== not).sort((a, b) => (a.name < b.name ? -1 : 1)).map(k => `<button type="button" data-go="${k.slug}">${esc(k.name)}</button>`).join("")}</div>`;
   // What the people in the towns say of a name. There is a lot of it, so it comes when the first name is opened
   const files = {}, file = name => files[name] ||= new Promise((done, fail) => { const s = document.createElement("script"); s.src = name; s.onload = done; s.onerror = () => { files[name] = null; fail(); }; document.head.append(s); });
   // Every other name in our data, with nothing joined to it and no dot on the map. Many, so they come after the page is up
-  let all = null;
+  let all = null, hasRest = false;
   const others = () => all ||= file("rest.js").then(() => {
     const R = window.NOE_REST; for (const [cat, game, names] of R.groups) for (const name of names.split("|")) N.push(make(name, [...R.cats[cat], cat], game));
     called(R.called); bringsUp(R.words); for (const [i, l] of R.places) N[i].says = l; for (const [i, p] of R.picks) if (p !== undefined) N[i].pick = p;
     Object.assign(D.ids, R.ids); for (let i = D.nodes.length; i < N.length; i++) address(N[i], i);
+    hasRest = true;
   }, () => { all = null; });
   // What is known of a name: its kind, level, whose make it is, when it came. Where the games differ, each says its own
   const SAID = { sort: "Kind", origin: "Comes From", means: "The Story", dev: "Developers Say", version: "Version", part: "Body Part", creature: "Creature", rarity: "Rarity", people: "People", attribute: "Attribute", level: "Level", tag: "Tags", "goes on": "Found On", piece: "Pieces", set: "Cards In A Set", tree: "Found In", land: "Land", act: "Act", league: "League", since: "Added In", removed: "Removed In", notes: "In Patch Notes", began: "Began" };
@@ -476,6 +500,12 @@
       if (s.rank < 90 || s === chosen) { g.globalAlpha = a * 0.14; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.3); g.fill(); }
       g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
     }
+    // The region whose button is pointed at is out of view: a soft light at the edge, on the side where it lies
+    if (area && !whose && !chosen) {
+      const dx = px(area) - W / 2, dy = py(area) - H / 2, far = Math.min(W / 2 / (Math.abs(dx) || 1), H / 2 / (Math.abs(dy) || 1)), X = W / 2 + dx * far, Y = H / 2 + dy * far, R = Math.min(150, Math.min(W, H) * 0.24);
+      const glow = g.createRadialGradient(X, Y, 0, X, Y, R); for (const [at, a] of [[0, 0.6], [0.25, 0.4], [0.6, 0.12], [1, 0]]) glow.addColorStop(at, `rgba(226, 189, 116, ${a})`);
+      g.globalAlpha = light; g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
+    }
     const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { g.globalAlpha = 1; return; }
     // Names, the loudest first, never on top of one another
     const taken = [], put = (text, x, y, font, colour, alpha, px, back) => {
@@ -533,7 +563,7 @@
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p>`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 
@@ -554,7 +584,7 @@
       return;
     }
     if (end) { path = showWay(me, end); seePath(ms); return; }
-    sized(stage); showName(me); sized(stage);
+    sized(stage); (me.all ? showKind : showName)(me); sized(stage);
     const s = me.spot, mates = s ? [s, ...me.out.map(o => o.to.spot).filter(t => t && t.in === s.in)] : [], far = s ? Math.max(20, ...mates.map(t => Math.hypot(t.x - s.x, t.y - s.y))) : 0;
     if (!s) { const l = me.out.map(o => o.to.spot).filter(Boolean).map(t => t.home); fly(l.length ? around(l, 160, view.least * 2.5) : whole(), narrow.matches ? 0.7 : 1, ms); }
     else if (narrow.matches) { const k = Math.min(view.least * 9, Math.min(map.w - 60, map.h - 130) / (far * 2 + 24)); fly({ x: s.x, y: s.y - 44 / k, k }, 0, ms); }
@@ -572,7 +602,7 @@
     }
     const [from, to, nth] = place.split("/"), a = slugs.get(from), b = slugs.get(to); turn = Math.max(0, (parseInt(nth, 10) || 1) - 1);
     if (place && (!a || place.includes("/") && !b) && !tried) { tried = true; others().then(() => open(location.hash.slice(1))); }      // one of the many others
-    me = a || null; end = a && b && b !== a ? b : null;
+    me = a || null; end = a && b && b !== a && !a.all && !b.all ? b : null;
     if (me && !end) { trail = trail.filter(t => t !== me); trail.push(me); trail = trail.slice(-6); }
     show();
   }
@@ -596,24 +626,26 @@
     }
     return n;
   }
-  function find(q) {
+  function find(q, withKinds) {
     q = q.toLowerCase().trim(); if (!q) return [];
     const tier = /^(?:lesser|greater|perfect|rusted|polished|gilded|winged|runeforged|runemastered|shaped|contract:|blueprint:) (.{3,})$/.exec(q); if (tier && !N.some(n => n.name.toLowerCase().includes(q))) q = tier[1];      // "Lesser Storm Rune": listed once, as Storm Rune
     if (/ (support|map)$/.test(q) && !N.some(n => n.name.toLowerCase().includes(q))) q = q.replace(/ \w+$/, "");      // "Dunes Map", as the game writes it
-    const hits = N.map(n => { const t = (n.name + (n.also ? " / " + n.also : "") + (n.old ? " / " + n.old : "")).toLowerCase(), i = t.indexOf(q), said = n.shorts && n.shorts.toLowerCase().split(", ").includes(q); return [n, said ? 38 + Math.min(15, n.out.length / 2) : i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
+    const names = withKinds ? [...kinds.values(), ...N] : N;
+    const hits = names.map(n => { if (n.all) { const a = n.name.toLowerCase(), b = n.kind.toLowerCase(); return [n, q === a || q === b ? 70 : q.length > 2 && (a.startsWith(q) || b.startsWith(q)) ? 34 : q.length > 2 && a.includes(" " + q) ? 20 : 0]; }
+      const t = (n.name + (n.also ? " / " + n.also : "") + (n.old ? " / " + n.old : "")).toLowerCase(), i = t.indexOf(q), said = n.shorts && n.shorts.toLowerCase().split(", ").includes(q); return [n, said ? 38 + Math.min(15, n.out.length / 2) : i < 0 ? 0 : (n.short.toLowerCase() === q ? 40 : i === 0 ? 16 : /\W/.test(t[i - 1]) ? 9 : 2) + Math.min(15, n.out.length / 2) + (n.alive ? 2 : 0)]; })
       .filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 7).map(x => x[0]);
-    return hits.length || q.length < 4 ? hits : N.map(n => [nearMiss(n.name, q), n]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || b[1].out.length - a[1].out.length).slice(0, 7).map(x => x[1]);
+    return hits.length || q.length < 4 ? hits : names.map(n => [nearMiss(n.name, q), n]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || b[1].out.length - a[1].out.length).slice(0, 7).map(x => x[1]);
   }
-  for (const [id, pick] of [["from", n => go(n.slug)], ["to", n => go(me ? me.slug + "/" + n.slug : n.slug)]]) {
+  for (const [id, pick] of [["from", n => go(n.slug)], ["to", n => go(me && !me.all ? me.slug + "/" + n.slug : n.slug)]]) {
     const box = $(id), list = $(id + "List"); let hits = [], at = 0, typed = false;
     const draw = () => {
-      list.innerHTML = hits.map((n, i) => `<div role="option" id="${id}${i}" aria-selected="${i === at}" data-i="${i}"><i class="dot" style="--c:${n.colour}"></i>${esc(n.name)}<small>${esc(n.kind)}</small></div>`).join("");
+      list.innerHTML = hits.map((n, i) => `<div role="option" id="${id}${i}" aria-selected="${i === at}" data-i="${i}"><i class="dot" style="--c:${n.colour}"></i>${esc(n.name)}<small>${n.all ? "Everything" : esc(n.kind)}</small></div>`).join("");
       box.setAttribute("aria-expanded", !!hits.length); if (hits.length) box.setAttribute("aria-activedescendant", id + at); else box.removeAttribute("aria-activedescendant");
     };
     const close = () => { typed = false; hits = []; draw(); };
     const take = n => { close(); if (n) pick(n); };
-    box.addEventListener("focus", () => { box.select(); others().then(() => { if (box.value && document.activeElement === box && typed) { hits = find(box.value); at = 0; draw(); } }); });
-    box.addEventListener("input", () => { typed = true; hits = find(box.value); at = 0; draw(); });
+    box.addEventListener("focus", () => { box.select(); others().then(() => { if (box.value && document.activeElement === box && typed) { hits = find(box.value, id === "from"); at = 0; draw(); } }); });
+    box.addEventListener("input", () => { typed = true; hits = find(box.value, id === "from"); at = 0; draw(); });
     box.addEventListener("blur", () => { close(); box.value = id === "from" ? (me ? me.short : "") : end ? end.short : ""; });
     box.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (hits.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw(); } }
