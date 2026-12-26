@@ -1618,7 +1618,7 @@ window.NOE_GRAPH = {"words":[[620,"Edict Decree Law Command Verdict","Lawgiver M
 [22875,[["Its motto","Teach an Exile to fish,\nand \u003credacted>"]]]],"cats":[["Unique","#c9763a",0,"unique"],
 ["League","#7878ff",0,"league"],
 ["Expansion","#b788d8",0,"expansion"],
-["Key","#4d94ff",0,"mechitem"],
+["Key","#6f9ccb",0,"mechitem"],
 ["Character","#d65a5a",1,"boss"],
 ["Group","#82b96c",1,"faction"],
 ["God","#b49be8",1,"god"],

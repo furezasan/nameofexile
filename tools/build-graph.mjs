@@ -752,7 +752,7 @@ const inNames = n => { const bare = s => s.replace(/^The /, "").toLowerCase(), l
 const pick = n => (n.as ? [n.as] : n.cat === "quest" ? inNames(n) : n.own ? [/ /.test(n.name) ? "" : "own:" + n.name] : n.was ? [n.was + ":" + slug(n.name)] : n.name === "Mora" ? ["own:Mora"] : []), slug = s => s.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const MONSTER = "#eeabab";      // a pale rose: the generator's red for monsters is all but the characters'
 const GROUP = "#82b96c";
-const KEY = "#4d94ff";      // the generator has keys in the grey of places
+const KEY = "#6f9ccb";      // the generator has keys in the grey of places
 const GOD = "#b49be8";      // the generator's orange for gods is too near the uniques' when both are dots
 const places = [...says].filter(([n, l]) => at.has(n)).map(([n, l]) => { const two = new Set(l.map(x => x[2])).size > 1; return [at.get(n), l.map(([act, text, g]) => [two ? "PoE" + g + " " + act : act, text])]; });
 const words = shown.filter(n => ideaWords.has(n)).map(n => [at.get(n), ...ideaWords.get(n)]);
