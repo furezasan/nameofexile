@@ -73,6 +73,7 @@
         saidLately.push(whole); if (saidLately.length > 150) saidLately.shift();
         return { from, who: row.who.join(), r: { name: whole, template: "told-line", pattern: null, parts: [{ word: whole, source: ref(q) }], variants: variants(whole, splitCamel(whole), { id: "quote" }), ...told, ...(!c.e && e ? { voice: curAsc || curClass } : {}) } };
       }
+      if (cut.sort === "look" && /^(?:made|brought|took|gave|sent|left|kept|got|had|found|lost)$/i.test(cut.ws[0])) return null;      // made deep, brought hardship: that is no look
       // One word makes room: for the pick, for something of the pick's, for the other pick, or for a word of the same speaker's
       const ws = cut.ws.slice(), last = ws.length - 1, asX = x => { const own = x && mixNoun(x); return own && okWord(own.w) || own && x.cat === "own" ? { w: own.w, name: !!own.name || THEMES.NAMES.has(own.w), src: x } : null; };
       const mine = several ? asX(pick(c.picks.filter(x => x !== mineIs))) : c.e ? asX(c.e) : null; if (several && !mine) return null;
@@ -85,6 +86,7 @@
         if (several) x = mine; else if (!c.e || dice() < 0.15) x = theirs(); else { const t = tieWords(e, c.game), g = t.n.length ? pickWeighted(t.n, x => x.weight) : null; x = g && (!mine || dice() < 0.6) ? { w: pick(g.l), src: g.src } : mine; }
         if (!x) return null;
         at = cut.sort === "is" ? 1 : cut.sort === "both" && dice() < 0.5 ? 0 : cut.sort === "of" && !x.name && dice() < 0.3 ? 0 : last;
+        if (/^(?:between|among)$/i.test(ws[0]) && !x.name && !isPlural(x.w)) return null;      // between the tree
         const det = at && DET_SAID.test(ws[at - 1]) ? ws[at - 1].toLowerCase() : "", many = isPlural(ws[at]);
         if (cut.sort === "is" && (x.name ? many || det !== "the" : isPlural(x.w) !== many)) return null;
         if (x.name) { if (cut.sort === "where" && !/^(?:without|beyond|against|before|beneath|behind|from|with|for|above)$/i.test(ws[0]) || /'s$/.test(ws[at - 1] || "")) return null; if (cut.sort === "look" && DET_SAID.test(ws[0]) || !at) return null; if (det) { ws.splice(at - 1, 1); at--; } else if (at && /^(?:of|with|without|from|in|into|beneath|beyond|against|before|by|for|through|among|behind|above|upon|and|or)$/i.test(ws[at - 1]) === false && cut.sort !== "look") return null; }

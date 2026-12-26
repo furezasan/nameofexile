@@ -320,27 +320,7 @@
       const name = pick(ok);
       return { name, template: "told-mod", pattern: null, parts: [{ word: name, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
-    // What the PoE2 classes say about who they meet: Huntress on Count Geonor -> HeHowledLikeAWolf
-    const reactTo = new Map(), reactBy = new Map();
-    yield;
-    for (const row of ((typeof window !== "undefined" && window.NOE_REACTS) || "").split("\n")) {
-      const i = row.indexOf(": ");
-      if (i > 0) for (const part of row.slice(i + 2).split("; ")) {
-        const [cls, lines] = part.split("="), r = { who: row.slice(0, i), cls: cls.toLowerCase(), lines: lines.split(" ") };
-        tieTo(reactTo, r.who, r); tieTo(reactBy, r.cls, r);
-      }
-    }
     const SALTY = /Bloody|Shite|Bugger|Arse|Feck|Piss|Bastard|Heh$|Eh$|Ya(?=[A-Z]|$)|Aint|Gotta|Stupid|Idiots|Monkey|Yappin|Uhm?[A-Z]|Ugh|Beak|Lady$|Poor|Cute|Whoa/;      // not Epic's voice
-    function reactTale(game, recent, e) {
-      if (game !== "2") return null;
-      const cls = e && e.cat === "class" ? e.name.toLowerCase() : curClass;
-      let rows = e && e.cat !== "class" ? reactTo.get(e.name.toLowerCase()) || [] : reactBy.get(cls) || [];
-      if (e && e.cat !== "class" && cls && rows.some(r => r.cls === cls) && dice() < 0.75) rows = rows.filter(r => r.cls === cls);      // the Witch's own words, when it's a Witch
-      const all = rows.flatMap(r => r.lines.map(x => ({ x, r }))).filter(o => !recent.has(o.x.toLowerCase()) && !(curTone === "epic" && SALTY.test(o.x)));
-      if (!all.length || dice() * 5 > all.length + 1) return null;
-      const { x: name, r } = pick(all), src = e || entryCalled(r.who);
-      return { name, template: "told-react", pattern: null, parts: [{ word: name, source: src ? { id: src.id, name: src.name, cat: src.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     const modItems = () => entries.filter(e => e.cat === "unique" && modLines.has(e.name.toLowerCase()) && (e.game === "b" || e.game === gameNow) && modLines.get(e.name.toLowerCase()).some(r => r.game === "b" || r.game === gameNow));
     // Hyrri Ngamaku and "Garukhan, Queen of the Winds" go by their first names here
     // A tie to something only the other game has is no tie here: names as in the ties, joined, or a person's first word

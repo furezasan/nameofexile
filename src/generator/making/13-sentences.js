@@ -58,59 +58,6 @@
       const t = rest.length ? addRest(r.name, r.parts.map(p => [p.word, byId.get(p.source.id)]), rest, c, false) : { name: r.name, words: r.parts.map(p => [p.word, byId.get(p.source.id)]) };
       return t && mixName("tied", t.name, t.words, c.recent);
     }
-    /* A real line with two of its things swapped for yours: "Drown in a sea of vines" -> DrownInABloodOfEmbers. A third is how the second one looks, or whose it is */
-    function twoGaps(c) {      // the best of a few: words that suit each other
-      let best = null, top = -1;
-      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE(w)).length + dice() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
-      if (!best) return null;
-      const { mine, said, ...r } = best;
-      linesSaid.push(said); if (linesSaid.length > 60) linesSaid.shift();
-      return r;
-    }
-    function gapLine(c) {
-      const l = shuffled((c.picks || []).slice(0, 3));
-      if (l.length < 2 || !PLAIN(l)) return null;
-      slotsOf(c.game);
-      if (!lineSlots.two) lineSlots.two = lineSlots.all.filter(s => {      // what is left has to say something: "Drown in a sea of", "Your lies are our"
-        if (s.spots.length < 2 || /(?:Is Open|Of Blood)$/.test(s.ws.join(" ")) || /roses of|^ye're a /i.test(s.q.name)) return false;
-        const left = s.ws.filter((w, i) => !s.spots.slice(0, 2).some(p => p.i === i)), said = left.filter(w => !LINE_THIN.test(w) && !/^(?:Is|Its|Thats|Upon|Ah|Every|All|Was|Now|Longer|Ones|Weve|Am|Against|Than|Shall|Do|Does|Has|Cant|Wont|Dont|She|Her|His|Got)$/.test(w));
-        return said.length > 0 || (left.includes("Your") && /^(?:My|Our|The)$/.test(left.filter(w => /^(?:My|Our|The)$/.test(w)).pop() || ""));
-      });
-      const fits = lineSlots.two.filter(s => (s.q.game === "b" || s.q.game === c.game) && !(c.tone === "epic" && s.salty) && !linesSaid.includes(s.q.id));
-      if (!fits.length) return null;
-      let s = pick(fits); for (let k = 0; k < 4 && /^Your .*(?:Is|Was) (?:My|Our|The) /.test(s.ws.join(" ")); k++) s = pick(fits);      // Your wish is my command: many lines are made like it
-      const says = !!curClass && s.q.classes && s.q.classes.includes(curClass), spots = s.spots.slice(0, 2).sort((a, b) => a.i - b.i), all = l.map(e => knitParts(e, c));
-      if (curClass && !says) all.push(knitClass(c));
-      if (all.length > 4) return null;
-      const order = shuffled(all), ws = s.ws.slice(), words = [];
-      for (let k = 1; k >= 0; k--) {      // the later one first, so that the places don't move
-        const p = spots[k], from = order[k], add = order[k + 2], o = from.o.length && (!from.n.length || dice() < 0.6) ? pick(from.o) : from.n.length ? pick(from.n) : null;
-        if (!o || p.who && !o.name) return null;
-        const many = isPlural(o.w) && !o.name;
-        if (o.name && (p.i !== ws.length - 1 || !(LINE_PREP.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase()) || LINE_ON.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase())))) return null;
-        if (!o.name && !p.who && !!p.many !== many) return null;
-        let w = o.w, own = [[o.w, from.src(o.w)]];
-        if (add) {
-          if (o.name) return null;
-          const a = add.a.length ? pick(add.a) : null, by = add.o.length ? pick(add.o) : null;
-          if (by && (!a || dice() < 0.4)) { w = ownerForm(by.w) + w; own.unshift([by.w, add.src(by.w)]); } else if (a) { w = a.w + w; own.unshift([a.w, add.src(a.w)]); } else return null;
-        }
-        const det = ws[p.i - 1], bare = o.name || (add && own[0][0] !== o.w && w.startsWith(ownerForm(own[0][0])) && THEMES.NAMES.has(own[0][0]));
-        ws[p.i] = w;
-        if (bare && /^(?:The|My|Your|His|Her|Their|Our|This|An?)$/.test(det)) ws[p.i - 1] = "";
-        else if (/^An?$/.test(det)) ws[p.i - 1] = UNCOUNTED(o.w) ? "" : vowelSound(w) ? "An" : "A";
-        words.unshift(...own);
-      }
-      const name = ws.join("");
-      if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || words.some(w => !w[1])) return null;
-      for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) if (sameSaid(words[i][0], words[j][0]) || sameSaid(words[j][0], words[i][0])) return null;
-      if (!valid(name, words.map(([w, src]) => ({ w, pos: "n", src })), {})) return null;
-      const ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat }), parts = [];
-      let at = 0;
-      for (const [w, src] of words) { const i = name.indexOf(w, at); if (i < 0) return null; if (i > at) parts.push({ word: name.slice(at, i), source: ref(s.q) }); parts.push({ word: w, source: ref(src) }); at = i + w.length; }
-      if (at < name.length) parts.push({ word: name.slice(at), source: ref(s.q) });
-      return { name, mine: words.map(w => w[0]), said: s.q.id, template: "told-lines", pattern: null, parts, variants: variants(name, splitCamel(name), { id: "quote" }), ...(says ? { voice: true } : {}) };
-    }
     function knitParts(e, c) {      // what this pick can be
       const o = mixNoun(e), keep = MIX_KEEP.has(e.cat), out = { o: [], a: [], n: [], d: [], b: [], h: [], w: [], src: () => e }, fine = l => [...new Set(l)].filter(w => okWord(w) && w.length < 10 && !mixBad(w) && !LINE_THIN.test(w) && !/^(?:Asked|Who|Whom|Whose|Mine|Ours|Yours)$/.test(w));
       if (o && (o.name || keep)) out.o.push({ w: o.w, the: mixOf(o.w, o.name || true).slice(2, -o.w.length), name: true });

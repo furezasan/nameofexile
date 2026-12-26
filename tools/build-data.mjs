@@ -604,8 +604,8 @@ window.NOE_ASC_HIDDEN = ${JSON.stringify(ascHidden)};      // on the tree, but o
 console.log(counts, "total", Object.values(counts).reduce((a, b) => a + b, 0));
 console.log("classes", Object.fromEntries(Object.entries(gameClasses).map(([g, l]) => [g, l.map(c => c.name).join(" ")])));
 
-/* Every line into the database, whole, and out of it again with where its phrases are (tools/cut-phrases.mjs): js/lines1.game.js and js/lines2.game.js. src/generator/making/17-whole-lines.js
-   and 17-said-as-it-is.js make names of them. Who says it on the first line, then what they say, then an empty line */
+/* Every line into the database, whole, and out of it again with where its phrases are (tools/cut-phrases.mjs): js/lines1.game.js and js/lines2.game.js. src/generator/making/16-lines-heard.js
+   and 16-lines-as-said.js make names of them. Who says it on the first line, then what they say, then an empty line */
 const wikiHas = !!db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'wiki_fact'").get();
 const fromPages = (game, fields) => (wikiHas ? db.prepare(`SELECT p.name, f.field, f.value FROM wiki_fact f JOIN wiki_page p ON p.id = f.page WHERE p.game = ? AND f.field IN (${fields.map(() => "?").join(",")}) ORDER BY p.id`).all(game, ...fields).map(r => [r.name, r.field, cleanPage(r.value)]) : []);
 const spoken = new Map();

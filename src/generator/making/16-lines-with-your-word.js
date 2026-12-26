@@ -12,7 +12,7 @@
         if (made) return made;
       }
       const wordsOf = e => {
-        const named = ["meta", "build", "expansion", "league"].includes(e.cat), o = e.cat === "own" ? { w: e.name, name: true } : named ? (w => w && { w, name: true })(shortWord(e, true)) : mixNoun(e), out = o && okWord(o.w) ? [{ w: o.w, name: !!o.name || THEMES.NAMES.has(o.w), src: e }] : [];
+        const named = ["meta", "build", "expansion", "league"].includes(e.cat), o = e.cat === "own" ? { w: e.name, name: true } : named ? (w => w && { w, name: true })(shortWord(e, true)) : mixNoun(e), out = o && okWord(o.w) ? [{ w: o.w, name: calledSo(o.w, o.name || THEMES.NAMES.has(o.w), e), src: e }] : [];
         return named || e.cat === "own" || ["boss", "god"].includes(e.cat) || out.length && dice() < 0.7 ? out : out.concat(wordsFor(e, c.game).slice(0, 12));
       };
       const all = l.filter(e => e.cat !== "quote").map(e => ({ e, words: wordsOf(e) }));
@@ -27,6 +27,7 @@
           const many = isPlural(m[1]);
           if (/^turns?$/.test(m[2]) && m[3].trim() === "in") continue;      // the tide turns in our favour
           if (!(many ? CUT_MANY : CUT_ONE).test(m[2]) || /^(?:will|shall|must|can|cannot|never|has|have|slowly)$/.test(m[2]) || /^(?:is|was|are|were)$/.test(m[2]) && !m[3] && !/^(?:my|your|the|no)$/i.test(m[4] || "")) continue;
+          if (!m[3] && /^(?:comes?|falls?|goes|go|rises?|dies?|die|waits?|sleeps?|arrives?|lingers?)$/.test(m[2])) continue;      // nothing comes something
           P.acts.push({ q, many, verb: m[2], prep: m[3].trim(), det: /^(?:my|your|no)$/i.test(m[4] || "") ? m[4] : "" });
         }
       }
@@ -37,7 +38,7 @@
         let from;
         if (dice() < 0.8) {
           const s = pick(P.acts); if (!s || !here(s.q) || used2.includes(s.q.id) || c.tone === "epic" && SALTY.test(s.q.full)) continue;
-          const many = isPlural(A.w) && !A.name, v = many === s.many ? s.verb : flip(s.verb, many); if (!v) continue;
+          const many = isPlural(A.w) && !(A.name && /^(?:boss|god|own|class)$/.test(A.src.cat)), v = many === s.many ? s.verb : flip(s.verb, many); if (!v) continue;
           from = s.q;
           if (C && dice() < 0.5) { if (!C.name) continue; add(ownerForm(C.w), C.src); } else if (!much(A) && dice() < 0.7) add("The", s.q);
           add(A.w, A.src); if (C && bits.length < 2) { add("And", null); add(C.w, C.src); if (!many) continue; }
@@ -57,19 +58,19 @@
     const used2 = [];
     // The words of a pick that can go into a line: its name now and then, else what it is about
     function wordsFor(e, game) {
-      const o = mixNoun(e), n = [...new Set(mixWords(e, game).n)].filter(w => w.length < 11 && !REMAKE_DULL.test(w)).map(w => ({ w, name: false, src: e })), own = o && okWord(o.w) ? [{ w: o.w, name: !!o.name, src: e }] : [];
+      const o = mixNoun(e), n = [...new Set(mixWords(e, game).n)].filter(w => w.length < 11 && !REMAKE_DULL.test(w)).map(w => ({ w, name: false, src: e })), own = o && okWord(o.w) ? [{ w: o.w, name: calledSo(o.w, o.name, e), src: e }] : [];
       return n.concat(...Array.from({ length: Math.max(1, Math.round(n.length / 3)) }, () => own));
     }
     // One line with a word put in. w: { w, name, src }
     function fillLine(s, w, recent, tone, themes) {
       if ((tone === "epic" && s.salty) || linesSaid.includes(s.q.id)) return null;
-      const many = isPlural(w.w) && !w.name, fits = s.spots.filter(p => p.who || (w.name ? !p.many || p.i === s.ws.length - 1 : !!p.many === many)), near = fits.filter(p => p.themes && p.themes.some(t => themes.has(t))), p = fits.length ? pick(near.length ? near : fits) : null;
+      const head = w.head || splitCamel(w.w).pop(), many = isPlural(w.head || w.w) && !w.name, fits = s.spots.filter(p => p.who || (w.name ? !p.many || p.i === s.ws.length - 1 : !!p.many === many)), near = fits.filter(p => p.themes && p.themes.some(t => themes.has(t))), p = fits.length ? pick(near.length ? near : fits) : null;
       if (!p) return null;
       const before = s.ws.slice(0, p.i), after = s.ws.slice(p.i + 1);
       if (w.name && p.det && p.det !== "no") before.pop();
       else if (p.who && !w.name) before.push("The");
-      else if (/^an?$/.test(p.det || "") && UNCOUNTED(splitCamel(w.w).pop())) before.pop();
-      else if (!p.det && !p.who && !w.name && !many && !UNCOUNTED(splitCamel(w.w).pop())) before.push("The");
+      else if (/^an?$/.test(p.det || "") && UNCOUNTED(head)) before.pop();
+      else if (!p.det && !p.who && !w.name && !many && !UNCOUNTED(head)) before.push("The");
       else if (/^an?$/.test(p.det || "")) before[before.length - 1] = vowelSound(w.w) ? "An" : "A";
       const a = before.join(""), b = after.join(""), name = a + w.w + b; if (w.both && (b || (/Of/.test(a) && w.both[1][0] === "Of"))) return null;
       if (!a && !b || name.length > MAX_LEN || recent.has(name.toLowerCase()) || (a + b).toLowerCase().includes(w.w.toLowerCase()) || splitCamel(a + b).some(x => x.length > 4 && x.slice(0, 5) === w.w.slice(0, 5)) || splitCamel(a + b).filter(x => !/^(?:The|My|Your|A|An|Of|To)$/.test(x)).length < 1) return null;
@@ -136,6 +137,8 @@
     const REST_NOT = /^(?:let|tell|give|bring|show|for|to|with|not|about|got|damn|from|of|on|at|like|than|and|or|but|by|it's|is|was|what|who|how|why|me|you|that's|excuse|does|do|did|make|ask|between|all|none|both|promise|be)$/;
     const REST_DULL = / (?:time|moment|now|this|that|exile|books|surprises|all|one|ones|first|more|way|thing|things|so|yet|here|there|head|try|day|lot|bit|sworn|once|own|other|them|him|it|sire|friend)$/;      // DominusAtATime says nothing
     let restLines = null;
+    // You never forgive -> GwennenNeverForgives
+    const oneDoes = v => (/ed$|^(?:spoke|stood|knew|saw|had|was|were|came|went|found|lost|felt|did|gave|took|made|got|left|fell|thought|said|told|met|learnt|should|could|would|can|will|quite|really|even|truly)$/.test(v) ? v : v === "have" ? "has" : /(?:s|sh|ch|x|o)$/.test(v) ? v + "es" : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + "ies" : v + "s");
     function restTale(c, word) {
       if (word.both || !word.src || !word.name && isAdjective(word.w)) return null;
       if (!restLines) {
@@ -156,7 +159,7 @@
       const kind = pickWeighted(["tail", "can", "is", "call"], k => ({ tail: 4, can: folk ? 3 : 1, is: many ? 0 : folk ? 1.5 : 0.4, call: folk ? 1.2 : 0.8 })[k]);
       const l = restLines[kind].filter(x => (x.q.game === "b" || x.q.game === c.game) && !(c.tone === "epic" && SALTY.test(x.q.full))), own = curClass ? l.filter(x => (x.q.desc || "").toLowerCase().includes(curClass + " line")) : [], x = pick(own.length > 4 && dice() < 0.35 ? own : l);
       if (!x) return null;
-      const ref = y => ({ id: (y.real || y).id, name: y.name, cat: y.cat }), said = x.w.map(w => cap(lettersOnly(w))).join(""), a = kind === "call" ? said + the : kind === "tail" ? "" : the, b = kind === "call" ? cap(x.end || "") : said, name = a + word.w + b;
+      const ref = y => ({ id: (y.real || y).id, name: y.name, cat: y.cat }), ws = x.w[0] === "never" && !many ? ["never", oneDoes(x.w[1]), ...x.w.slice(2)] : x.w, said = ws.map(w => cap(lettersOnly(w))).join(""), a = kind === "call" ? said + the : kind === "tail" ? "" : the, b = kind === "call" ? cap(x.end || "") : said, name = a + word.w + b;
       if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || fullNames.has(name.toLowerCase()) || splitCamel(said).some(w => w.length > 2 && sameSaid(w, word.w)) || !valid(name, [{ w: word.w, pos: "n", src: word.src }, { w: (b || a) + "line", pos: "n", src: x.q }], {})) return null;
       return { name, template: "told-rest", pattern: null, parts: [...(a === "The" ? [{ word: a, source: null }] : a ? [{ word: a, source: ref(x.q) }] : []), { word: word.w, source: ref(word.src) }, ...(b ? [{ word: b, source: ref(x.q) }] : [])], variants: variants(name, splitCamel(name), { id: "quote" }) };
     }
@@ -206,13 +209,13 @@
       } else {
         const o = e.cat === "own" ? { w: e.name, name: true } : ["meta", "build", "expansion"].includes(e.cat) ? (x => x && { w: x, name: true })(shortWord(e, true)) : mixNoun(e), n = MIX_KEEP.has(e.cat) || ["meta", "build"].includes(e.cat) ? [] : mixWords(e, c.game).n, two = dice() < 0.3 ? phrasePair(e, 14) : null;
         word = two ? { w: two, name: false } : o && (!n.length || dice() < 0.7) ? o : n.length ? { w: pick(n), name: false } : null;
-        if (word) word = { ...word, src: e };
+        if (word) word = { ...word, name: calledSo(word.w, word.name, e), src: e };
       }
       if (word && other && !["quote", "class"].includes(other.cat)) {      // two picks in one line: FearKitavaAndCyclone
         const y = other.cat === "own" ? { w: other.name } : ["meta", "build", "expansion"].includes(other.cat) ? { w: shortWord(other, true) } : mixNoun(other);
         if (y && y.w && okWord(y.w) && word.w.length + y.w.length < 16 && !sameSaid(word.w, y.w) && !sameSaid(y.w, word.w)) {
-          const by = dice() < 0.7 ? "And" : "Of", both = [[word.w, e], [by, null], [y.w, other]];
-          word = { w: word.w + by + y.w, name: true, src: e, both };
+          const of = dice() >= 0.7, called = calledSo(y.w, y.name !== undefined ? y.name : true, other), by = !of ? "And" : !called && oneOf(y.w) ? "OfThe" : "Of", both = [[word.w, e], [by, null], [y.w, other]];
+          word = { w: word.w + by + y.w, name: !of || word.name, head: of && !word.name ? word.w : "", src: e, both };      // of: the first is the thing, and has its The
         }
       }
       if (word && NO_THING(word.w) && !(e && e.cat === "own")) return null;
@@ -246,3 +249,56 @@
       return pick(near.length && dice() < 0.9 ? near : l);
     }
     const bossPool = {}, named4 = game => bossPool[game] || (bossPool[game] = entries.filter(x => (x.cat === "boss" || x.cat === "god") && !x.extra && (x.game === "b" || x.game === game) && THEMES.NAMES.has((companyWord(x) || {}).w)));
+    /* A real line with two of its things swapped for yours: "Drown in a sea of vines" -> DrownInABloodOfEmbers. A third is how the second one looks, or whose it is */
+    function twoGaps(c) {      // the best of a few: words that suit each other
+      let best = null, top = -1;
+      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE(w)).length + dice() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
+      if (!best) return null;
+      const { mine, said, ...r } = best;
+      linesSaid.push(said); if (linesSaid.length > 60) linesSaid.shift();
+      return r;
+    }
+    function gapLine(c) {
+      const l = shuffled((c.picks || []).slice(0, 3));
+      if (l.length < 2 || !PLAIN(l)) return null;
+      slotsOf(c.game);
+      if (!lineSlots.two) lineSlots.two = lineSlots.all.filter(s => {      // what is left has to say something: "Drown in a sea of", "Your lies are our"
+        if (s.spots.length < 2 || /(?:Is Open|Of Blood)$/.test(s.ws.join(" ")) || /roses of|^ye're a /i.test(s.q.name)) return false;
+        const left = s.ws.filter((w, i) => !s.spots.slice(0, 2).some(p => p.i === i)), said = left.filter(w => !LINE_THIN.test(w) && !/^(?:Is|Its|Thats|Upon|Ah|Every|All|Was|Now|Longer|Ones|Weve|Am|Against|Than|Shall|Do|Does|Has|Cant|Wont|Dont|She|Her|His|Got)$/.test(w));
+        return said.length > 0 || (left.includes("Your") && /^(?:My|Our|The)$/.test(left.filter(w => /^(?:My|Our|The)$/.test(w)).pop() || ""));
+      });
+      const fits = lineSlots.two.filter(s => (s.q.game === "b" || s.q.game === c.game) && !(c.tone === "epic" && s.salty) && !linesSaid.includes(s.q.id));
+      if (!fits.length) return null;
+      let s = pick(fits); for (let k = 0; k < 4 && /^Your .*(?:Is|Was) (?:My|Our|The) /.test(s.ws.join(" ")); k++) s = pick(fits);      // Your wish is my command: many lines are made like it
+      const says = !!curClass && s.q.classes && s.q.classes.includes(curClass), spots = s.spots.slice(0, 2).sort((a, b) => a.i - b.i), all = l.map(e => knitParts(e, c));
+      if (curClass && !says) all.push(knitClass(c));
+      if (all.length > 4) return null;
+      const order = shuffled(all), ws = s.ws.slice(), words = [];
+      for (let k = 1; k >= 0; k--) {      // the later one first, so that the places don't move
+        const p = spots[k], from = order[k], add = order[k + 2], o = from.o.length && (!from.n.length || dice() < 0.6) ? pick(from.o) : from.n.length ? pick(from.n) : null;
+        if (!o || p.who && !o.name) return null;
+        const many = isPlural(o.w) && !o.name;
+        if (o.name && (p.i !== ws.length - 1 || !(LINE_PREP.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase()) || LINE_ON.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase())))) return null;
+        if (!o.name && !p.who && !!p.many !== many) return null;
+        let w = o.w, own = [[o.w, from.src(o.w)]];
+        if (add) {
+          if (o.name) return null;
+          const a = add.a.length ? pick(add.a) : null, by = add.o.length ? pick(add.o) : null;
+          if (by && (!a || dice() < 0.4)) { w = ownerForm(by.w) + w; own.unshift([by.w, add.src(by.w)]); } else if (a) { w = a.w + w; own.unshift([a.w, add.src(a.w)]); } else return null;
+        }
+        const det = ws[p.i - 1], bare = o.name || (add && own[0][0] !== o.w && w.startsWith(ownerForm(own[0][0])) && THEMES.NAMES.has(own[0][0]));
+        ws[p.i] = w;
+        if (bare && /^(?:The|My|Your|His|Her|Their|Our|This|An?)$/.test(det)) ws[p.i - 1] = "";
+        else if (/^An?$/.test(det)) ws[p.i - 1] = UNCOUNTED(o.w) ? "" : vowelSound(w) ? "An" : "A";
+        words.unshift(...own);
+      }
+      const name = ws.join("");
+      if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || words.some(w => !w[1])) return null;
+      for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) if (sameSaid(words[i][0], words[j][0]) || sameSaid(words[j][0], words[i][0])) return null;
+      if (!valid(name, words.map(([w, src]) => ({ w, pos: "n", src })), {})) return null;
+      const ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat }), parts = [];
+      let at = 0;
+      for (const [w, src] of words) { const i = name.indexOf(w, at); if (i < 0) return null; if (i > at) parts.push({ word: name.slice(at, i), source: ref(s.q) }); parts.push({ word: w, source: ref(src) }); at = i + w.length; }
+      if (at < name.length) parts.push({ word: name.slice(at), source: ref(s.q) });
+      return { name, mine: words.map(w => w[0]), said: s.q.id, template: "told-lines", pattern: null, parts, variants: variants(name, splitCamel(name), { id: "quote" }), ...(says ? { voice: true } : {}) };
+    }

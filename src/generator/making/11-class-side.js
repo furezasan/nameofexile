@@ -142,16 +142,6 @@
       const src = g ? twinOf(f) : w.src(x).cat !== "class" ? w.src(x) : (adj ? null : entryCalled(x)) || capsuleSrc(asc);
       return src && src.id !== e.id ? joinTwo(dice() < 0.15 ? "The{x}{n}" : "{x}{n}", "x", x, src, "n", b, e, recent, "told-fuse") : null;
     }
-    // One of these lines, remade
-    function lineTale(game, recent, list, words) {
-      const ok = list.filter(e => e.game === "b" || e.game === game);
-      return ok.length < 4 ? null : remake(ok, words, { game, recent, tone: curTone });
-    }
-    // The line that was picked, as it is said
-    function wholeLine(e, recent) {
-      if (e.full.length < MIN_LEN || e.full.length > MAX_LEN || recent.has(e.full.toLowerCase())) return null;
-      return { name: e.full, template: "told-line", pattern: null, parts: [{ word: e.full, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(e.full, splitCamel(e.full), { id: "quote" }) };
-    }
     // The entry of the chosen class or ascendancy
     const classOf = new Map(), classEntry = (name, game) => {
       const k = game + "|" + String(name).toLowerCase();

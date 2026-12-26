@@ -19,17 +19,7 @@
     /* The styles of each group, weighed against each other only. The columns are those of GROUPS */
     const SHARES = {
       ties: Object.fromEntries(Object.entries(TIES).map(([id, style]) => [id, style.shares])),      // 17-tied-to-it.js
-      lines: {
-        said:       [  22,    22,   110,     45,      22,      22,    28,    45],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
-        voice:      [  25,    29,    29,     24,      21,      23,    15,    24],     // FallBeforeKaom: a real line with a word of yours in it
-        reuse:      [   4,     4,    12,     12,       8,       8,    10,    12],     // YourFogRunsOut, KingInTheFlames: the shape of any line or name, with words of the pick
-        react:      [   2,     2,     3,      0,     2.9,       3,     0,     0],     // what PoE2's classes say about someone
-        state:      [   3,     3,     6,      0,       0,       0,     0,     0],     // EntertainedLycia, DominusCantHideFromMe: a word from the middle of a line or the rest of one, with the pick
-        flavour:    [   4,     4,     5,      0,       0,       0,     0,     0],     // its own flavour text
-        line:       [ 0.5,   0.5,   0.5,      2,       0,       0,     0,     2],     // a line that shares a theme
-        lines:      [   0,     0,     0,      7,       0,       0,     0,     7],     // DrownInASeaOfEmbers: a real line with two of yours in it
-        remix:      [   3,     3,     4,    7.2,     7.7,     8.1,  10.3,   7.2],     // KingInTheAshes: a real name with a word changed
-      },
+      lines: Object.fromEntries(Object.entries(LINES).map(([id, style]) => [id, style.shares])),      // 16-lines.js
       pick: {
         capsule:    [  31,    25,     7,      6,      28,      25,     9,     6],     // TheMistsFearedFlame: the pick as the class, ascendancy or game sees it
         fuse:       [  33,    36,     0,     26,       0,       0,     0,    26],     // CrimsonTusk: a word of the capsule and one of the pick
@@ -60,35 +50,26 @@
       const words = picks > 2 ? 3 : 2;
       return n <= words && long <= (picks > 2 ? 19 : picks > 1 ? 16 : 13) || n === words + 1 && long < 11;      // OathOfFire is short too
     }
-    const LINELESS = new Set(["own", "meta", "build", "quote", "class", "league", "expansion", "god", "boss"]);
     // How each style is made. c: { game, recent, picks (or null), e (the only pick), asc (main ascendancy), eyes, tone }. tune: more or less often for some picks and tones
     const loud = c => (c.tone === "silly" ? 0 : 1);       // too serious for Silly
     const fewer = c => (c.e && ["boss", "god", "place", "league"].includes(c.e.cat) ? 0.75 : 1);      // room for what they say and what they are
     const STYLES = {
       fuse: { tries: 12, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 0.4 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 0.4 : 1), make: c => fuseTale(c.game, c.recent, c.picks, c.eyes) },
       capsule: { tries: 4, tune: c => (c.tone === "epic" && c.picks ? (curClass ? 0.95 : 1.3) : 1) * (c.e && ({ meta: 0.45, quote: 0.45, mtx: 0.6 })[c.e.cat] || 1), make: c => { const typed = c.picks ? c.picks.filter(e => e.cat === "own") : []; return typed.length > 1 ? null : ascTale(c.game, c.recent, typed.length ? typed : c.picks, c.eyes); } },
-      said: { tries: 16, extra: true, tune: c => saidRich(c) * (curClass && c.e && ["boss", "god", "writing", "concept"].includes(c.e.cat) ? 0.4 : 1), make: saidTale },      // with a class chosen, the class is to be seen too
-      voice: { tries: 14, make: voiceTale },
-      reuse: { tries: 4, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 5 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 4 : 1), make: c => (c.picks && c.picks.length > 1 ? togetherTale(c) : reuseTale(c)) },
-      remix: { tune: c => (c.tone === "silly" ? 0.25 : c.tone === "epic" ? 0.5 : 1), make: c => c.remix() },
       mood: { tune: c => (c.e && MOOD_MUCH[c.e.cat]) || 1, make: c => (c.e ? dice() < 0.35 && folkTale(c.game, c.recent, c.e) || dice() < 0.3 && echoTale(c.game, c.recent, c.e) || moodTale(c.game, c.recent, c.e) : null) },
       mod: { make: c => { const e = c.e || pick(modItems()); return e && modTale(c.game, c.recent, e); } },
-      state: { tries: 3, make: c => { const w = c.e && c.e.cat !== "quote" && c.e.cat !== "own" && mixNoun(c.e); return w ? (dice() < (curClass ? 0.2 : 0.33) ? restTale : stateTale)(c, { w: w.w, name: w.name || THEMES.NAMES.has(w.w), src: c.e }) : null; } },
-      react: { make: c => reactTale(c.game, c.recent, c.e) },
       active: { tune: c => (activeOf(c.e) ? 2.7 : 1), make: c => activeTale(c.game, c.recent, c.e, c.asc || "game " + c.game) },
       broad: { make: c => broadTale(c.game, c.recent, c.e) },
       trait: { make: c => traitTale(c.game, c.recent, c.e) },
       base: { make: c => { const e = c.e || classEntry(curAsc || curClass, c.game); return e && baseTale(c.game, c.recent, e, c.asc || curClass); } },
       branch: { make: c => branchTale(c.game, c.recent, c.e, c.asc) },
       gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
+      ...LINES,
       ...TIES,
       ...EAR,
       ...JOINED,
       ...RUN,
-      ...TALK,
-      flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 5.5 : 11) : tauntsFor(c.e, c.game).length < 9 ? 6 : 2.5) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
-      line: { tries: 4, tune: c => (c.e && c.e.cat === "quote" ? (curClass ? 42 : 75) : c.picks.some(e => LINELESS.has(e.cat)) ? 0 : loud(c) * (c.tone === "epic" ? 2 : 1)), make: c => c.e && c.e.cat === "quote" ? pickedLine(c) : (p => lineTale(c.game, c.recent, [...new Set(p.themes.flatMap(t => byTheme.get(t) || []))], wordsFor(p, c.game)))(pick(c.picks)) },
-      lines: { tries: 14, tune: c => (c.picks.length > 2 ? 3 : 1), make: twoGaps }
+      ...TALK
     };
     let groupTurn = null;      // settled for one name while it is made: { tied, name: the group, out: those with nothing to say }
     const toneLean = (tone, g, picks) => (tone === "silly" && picks > 1 ? 1 : (GROUP_LEAN[tone === "silly" && picks ? "sillyPick" : tone] || {})[g] || 1);

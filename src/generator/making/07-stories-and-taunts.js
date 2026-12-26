@@ -85,58 +85,6 @@
       if (!tieSources.has(n)) tieSources.set(n, entries.find(e => /^(boss|god|unique)$/.test(e.cat) && new RegExp("\\b" + n + "\\b").test(e.name)) || entries.find(e => new RegExp("\\b" + n + "\\b").test(e.name)));
       return tieSources.get(n);
     };
-    // An item in its own words: Radiant Grief -> NoManBurnsAlone. Something broad speaks through the items that are about it: Fire, Ignite
-    const flavourOf = new Map();
-    yield;
-    for (const e of entries) if (e.cat === "quote" && e.full.length >= 8 && e.full.length <= MAX_LEN && !/\b(?:the|an?|of|to|for|and|with|is|are|my|your|in|if|than|or)$/i.test(e.name))
-      for (const m of (e.desc || "").matchAll(/(?:^|, )From (.+?)(?=, From |, [^,]+ line|$)/g)) tieTo(flavourOf, m[1], e);
-    // Taunts, whole: YoureOutOfMana, TryNotDying. For the one who says them and what he is part of, and for what they are about
-    const voicesOf = new Map(), voiceTies = new Map(), tauntSeen = new Map(), tauntSaid = new Map();
-    let tauntTurn = 0;
-    const tauntNames = [];
-    for (const r of ((typeof window !== "undefined" && window.NOE_VOICES) || "").split(";").filter(Boolean)) { const [who, l] = r.split("="); for (const w of who.split(",")) voiceTies.set(w.toLowerCase(), l.split("|").map(n => n.toLowerCase())); }
-    const saidBySome = (e, names) => (e.desc || "").split(", ").some(d => / line$/.test(d) && names(d.slice(0, -5).toLowerCase()));
-    yield;
-    for (const e of entries) if (e.cat === "quote" && e.full.length >= 8 && e.full.length <= MAX_LEN && !/^(?:and you|but)\b/i.test(e.name) && (saidBySome(e, w => voiceTies.has(w)) || /Delirium atlas passives/.test(e.desc || "")))
-      for (const n of new Set([...voiceTies.values()].flat())) voicesOf.set(n, [...(voicesOf.get(n) || []), e]);
-    const tauntAbout = new Map(((typeof window !== "undefined" && window.NOE_TAUNTS) || "").split(";").filter(Boolean).map(r => { const i = r.indexOf("="); return [r.slice(0, i).toLowerCase(), new RegExp("\\b(?:" + r.slice(i + 1) + ")\\b", "i")]; }));
-    const tauntFrames = new Map(((typeof window !== "undefined" && window.NOE_TAUNT_FRAMES) || "").split("|").filter(Boolean).map(r => { const i = r.indexOf("="); return [r.slice(0, i).toLowerCase(), r.slice(i + 1).split(" ")]; })), TAUNT_LOSSES = ((typeof window !== "undefined" && window.NOE_TAUNT_LOSSES) || "").split(" ").filter(Boolean);
-    const TAUNT_LIGHT = /^(?:oof|ooh|oh|ugh|hmm|ouch|how cute|feeling|yes)\b|\b(?:mana|flask|pockets?|trinket|fanfare|lucky|tickles|sneeze|dying|finders|scraps|cat|foal|flattered|toys|handy|ok|cute|dog)\b/i;
-    function tauntsFor(e, game) {
-      if (!e || !["boss", "league", "mechanic", "mechitem", "currency", "place", "support", "ailment", "concept", "base"].includes(e.cat)) return null;
-      const key = game + "|" + e.id + "|" + (curClass || "");
-      if (!tauntSeen.has(key)) {
-        const own = voicesOf.get(e.name.toLowerCase()), re = own ? null : tauntAbout.get(e.name.toLowerCase()), him = voicesOf.get("delirium") || [];      // none yet while only the first, small list is there
-        const all = own || (re ? [...him, ...(curClass ? entries.filter(q => q.cat === "quote" && q.full.length >= 8 && q.full.length <= MAX_LEN && q.name.split(" ").length < 6 && saidBySome(q, w => w === curClass)) : [])].filter(q => re.test(q.name)) : []);
-        tauntSeen.set(key, [...new Set(all)].filter(q => q.game === "b" || q.game === game));
-      }
-      const l = tauntSeen.get(key);
-      return l.length ? l : null;
-    }
-    function tauntTale(c) {
-      const l = (tauntsFor(c.e, c.game) || []).filter(q => !c.recent.has(q.full.toLowerCase()) && !(c.tone === "epic" && (TAUNT_LIGHT.test(q.name) || SALTY.test(q.full)))), turn = ++tauntTurn, fresh = l.filter(q => !(turn - tauntSaid.get(q.id) < 40));      // each waits a good while before it is said again
-      if (!fresh.length || (l.length < 6 && dice() > (l.length + 1) / 7)) return null;
-      // Out of mana, an empty flask: what he says about it, taken further
-      const frames = tauntFrames.get(c.e.name.toLowerCase());
-      if (frames && dice() < 0.6) {
-        const form = pick(frames), x = pick(TAUNT_LOSSES), q = pick(fresh), xq = voicesOf.get("delirium").find(l => (l.game === "b" || l.game === c.game) && new RegExp("\\b" + x + "\\b", "i").test(l.name)), a = c.e.tokens.find(t => t.pos === "n" && !t.derived && !t.loose);
-        const name = a && form.replace("{a}", a.w).replace("{x}", x), ref = l => ({ id: l.id, name: l.name, cat: l.cat });
-        if (!name || name.length > MAX_LEN || tauntNames.includes(name) || c.recent.has(name.toLowerCase()) || !valid(name, [{ w: a.w, pos: "n", src: c.e }], {})) return null;
-        tauntNames.push(name); if (tauntNames.length > 45) tauntNames.shift();
-        return { name, tells: c.e.id, template: "told-remade", pattern: null, parts: name.split(new RegExp("(" + a.w + "|" + x + ")")).filter(Boolean).map(w => ({ word: w, source: ref(w === a.w ? c.e : w === x && xq || q) })), variants: variants(name, splitCamel(name), { id: "quote" }) };
-      }
-      const r = remake(fresh, wordsFor(c.e, c.game), { ...c, splice: true }, c.e.id), used = r && r.parts.find(p => p.source && p.source.cat === "quote");
-      if (used) tauntSaid.set(used.source.id, turn);
-      return r;
-    }
-    function flavourTale(game, recent, e) {
-      if (e.cat === "own") return null;
-      const own = flavourOf.get(e.name.toLowerCase()), broad = e.cat === "ailment" || e.cat === "concept", x = dice();
-      const list = own || (broad ? [...new Set(e.themes.flatMap(t => byTheme.get(t) || []))].filter(q => THEMES.themesOfText(q.name).some(t => e.themes.includes(t))) : []);      // a line about fire has to say so itself
-      const ok = list.filter(q => (q.game === "b" || q.game === game) && !recent.has(q.full.toLowerCase()));
-      if (!ok.length || x > (own ? ok.length < 2 ? 0.3 : 0.6 : Math.min(0.03 * ok.length, 0.4))) return null;       // one line wears out faster than five
-      return remake(ok, wordsFor(e, game), { game, recent, tone: curTone }, e.id);
-    }
     // The pick as the chosen ascendancy sees it: Fire and Ritualist -> TheMistsFearedFlame, OfferingAndAsh
     const NOT_THING = wordsThatAre("not a thing alone");
     const ASC_TITLE = ["{a}ForThe{t}", "{a}ForThe{t}", "The{t}Feared{a}", "The{t}Sent{a}", "The{t}Demanded{a}", "The{t}Kept{a}", "Where{a}MeetsThe{t}", "{a}BeforeThe{t}", "BetweenThe{t}And{a}", "{a}UnderThe{t}", "{a}FromThe{t}", "The{t}Answered{a}"];

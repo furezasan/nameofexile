@@ -41,6 +41,7 @@ const TESTS = {
   "patterns": [10, t => none(t, /"bad":(\d+)/g)],
   "tied": [6, t => none(t, /^bad (\d+)/gm)],
   "tied-to": [6, t => none(t, /^bad (\d+)/gm)],
+  "lines-said": [6, t => none(t, /^bad (\d+)/gm)],
   sounds: [1, t => /^ok /.test(t)],
   bodies: [1, t => /^ok /.test(t)],
   complete: [1, t => /^ok /.test(t)],
