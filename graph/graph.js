@@ -282,28 +282,56 @@
     const { a, b, t } = l; if (a.in !== b.in || ![PEOPLE, FLAVOUR, DROP, KEY, FORM, MEET].includes(t)) continue;
     const had = a.in.ties.find(x => x[0] === a && x[1] === b), w = t === PEOPLE ? 3 : t === FORM ? 6 : t === MEET ? 0.3 : 1; if (had) had[2] += w; else { a.in.ties.push([a, b, w]); a.ties++; b.ties++; }
   }
-  /* Inside a region every tie is one arc, and they all bend the same way, like petals: bend is the angle between the arc and the straight line, the same at both its ends.
-     Where just two lines meet at a dot, their arcs bend more or less than that, just enough to run through the dot without a corner */
-  const PETAL = 0.38, MOST = 1.05, joints = [];
-  for (const { a, b } of threads) { (a.meets ||= new Set()).add(b); (b.meets ||= new Set()).add(a); if (a.in === b.in && !(a.arcs ||= new Map()).has(b)) { const arc = { a, b, goal: PETAL, bend: PETAL }; a.arcs.set(b, arc); (b.arcs ||= new Map()).set(a, arc); } }
-  for (const s of spots) if (s.meets && s.meets.size === 2 && s.arcs) joints.push({ s, off: 0, ends: [...s.meets].map(o => { const arc = s.arcs.get(o); return { o, arc, side: !arc ? 0 : arc.a === s ? 1 : -1, lane: s.lanes.get(o) }; }) });
-  const TURN = Math.PI * 2, bearing = (s, { o, lane }) => { const [x, y] = !lane ? [o.x, o.y] : lane.a === s ? lane.now : lane.now.slice(-2); return Math.atan2(y - s.y, x - s.x); };
-  // What is left of a corner when both arcs have bent as far as they may. The way round it has now counts for a little, so that it doesn't jump to and fro
-  const corner = ({ off, ends: [p, q] }, now) => { const room = up => (up ? MOST - up * PETAL : 0); return Math.max(0, Math.abs(now) - room(-p.side * Math.sign(now)) - room(q.side * Math.sign(now))) + Math.abs(now) * 0.2 - (now * off > 0 ? 0.3 : 0); };
+  /* Inside a region the lines lie as they do around a magnet. A dot with many ties sends them out in a few streams, and each peels off to its own dot in one curve.
+     The ties of small groups bow around the middle of their region. The faint light behind a region is how far its field goes: strong in the middle, weak at the edge. bend: how far a line turns away from the straight way, at either end; one sign at both makes one curve.
+     Where just two lines meet at a dot, they bend more or less than that, just enough to run through the dot without a corner. Not if both come out of streams: those just end there */
+  const MANY = 5, MOST = 1.05, EDGE = 26, TURN = Math.PI * 2, wrap = e => e - TURN * Math.round(e / TURN), arcs = [], joints = [], fans = [];
+  for (const { a, b } of threads) { (a.meets ||= new Set()).add(b); (b.meets ||= new Set()).add(a); if (a.in === b.in && a !== b && !(a.arcs ||= new Map()).has(b)) { const arc = { a, b, fan: null, rest: [0, 0], goal: [0, 0], bend: [0, 0] }; arcs.push(arc); a.arcs.set(b, arc); (b.arcs ||= new Map()).set(a, arc); } }
+  for (const s of spots) if (s.arcs) {
+    const own = [...s.arcs.values()].filter(arc => arc.a === s);      // a tie belongs to the bigger of its two dots
+    if (own.length >= MANY) { const fan = { s, own: own.map(arc => ({ arc, way: 0, to: -1 })), streams: null }; fans.push(fan); for (const arc of own) arc.fan = fan; }
+  }
+  for (const s of spots) if (s.meets && s.meets.size === 2 && s.arcs && [...s.meets].some(o => !s.arcs.get(o)?.fan)) joints.push({ s, off: 0, ends: [...s.meets].map(o => { const arc = s.arcs.get(o); return { o, arc, end: arc && arc.b === s ? 1 : 0, side: !arc ? 0 : arc.a === s ? 1 : -1, lane: s.lanes.get(o) }; }) });
+  const runs = new Set(joints.map(j => j.s)), bearing = (s, { o, lane }) => { const [x, y] = !lane ? [o.x, o.y] : lane.a === s ? lane.now : lane.now.slice(-2); return Math.atan2(y - s.y, x - s.x); };
+  const field = ({ a, b }) => { const r = a.in, d = Math.hypot((a.x + b.x) / 2 - r.x, (a.y + b.y) / 2 - r.y) / (r.reach + EDGE); return 1 - 0.6 * Math.min(1, d * d); };
+  // The streams of a dot: the directions its ties go in, gathered into three, or four if there are very many. They follow the dots bit by bit
+  function gather(fan) {
+    const { s, own } = fan, first = !fan.streams; for (const o of own) o.way = Math.atan2(o.arc.b.y - s.y, o.arc.b.x - s.x);
+    if (first) {
+      const n = own.length < 30 ? 3 : 4, spread = off => Array.from({ length: n }, (_, k) => off + TURN * k / n), miss = l => own.reduce((sum, o) => sum + Math.min(...l.map(p => wrap(o.way - p) ** 2)), 0);
+      fan.streams = Array.from({ length: 12 }, (_, k) => spread(TURN * k / n / 12)).sort((a, b) => miss(a) - miss(b))[0];
+    }
+    for (let round = first ? 10 : 1; round--;) {
+      const x = fan.streams.map(() => 0), y = fan.streams.map(() => 0);
+      for (const o of own) { let best = -1, least = Infinity; fan.streams.forEach((p, k) => { const d = Math.abs(wrap(o.way - p)) - (k === o.to ? 0.2 : 0); if (d < least) { least = d; best = k; } }); o.to = best; x[best] += Math.cos(o.way); y[best] += Math.sin(o.way); }
+      fan.streams = fan.streams.map((p, k) => (x[k] || y[k] ? Math.atan2(y[k], x[k]) : p));
+    }
+    for (const { arc, way, to } of own) {      // a line that runs on through its dot follows the stream less: there the line has to run on
+      const e = Math.max(-MOST, Math.min(MOST, wrap(fan.streams[to] - way) * 1.25 * field(arc))), free = runs.has(arc.b); arc.rest[0] = free ? e * 0.7 : e; arc.rest[1] = e * (free ? 0.7 : 0.8);
+    }
+  }
+  // What is left of a corner when both lines have bent as far as they may. The way round it has now counts for a little, so that it doesn't jump to and fro
+  const room = ({ arc, end }, up) => (!up || !arc ? 0 : MOST - up * arc.rest[end]);
+  const corner = ({ off, ends: [p, q] }, now) => Math.max(0, Math.abs(now) - room(p, -p.side * Math.sign(now)) - room(q, q.side * Math.sign(now))) + Math.abs(now) * 0.2 - (now * off > 0 ? 0.3 : 0);
+  const turnBy = ({ arc, end }, d) => { if (arc) arc.goal[0] = arc.goal[1] = Math.max(-MOST, Math.min(MOST, arc.goal[end] + d)); };
   let bent = false;
   function follow() {      // the lines go along with their dots. Gives whether some arc still has a way to go
     for (const { a, b, way, pull, now } of lanes) { const ax = a.x - a.home[0], ay = a.y - a.home[1], bx = b.x - b.home[0], by = b.y - b.home[1]; for (let k = 0; k < way.length; k += 2) { now[k] = way[k] + ax * pull[k] + bx * pull[k + 1]; now[k + 1] = way[k + 1] + ay * pull[k] + by * pull[k + 1]; } }
+    for (const r of regions) { r.reach = 0; for (const d of r.dots) r.reach = Math.max(r.reach, Math.hypot(d.x - r.x, d.y - r.y)); }
+    for (const fan of fans) gather(fan);
+    for (const arc of arcs) if (!arc.fan) { const { a, b, rest } = arc, x = b.x - a.x, y = b.y - a.y, u = (a.x + b.x) / 2 - a.in.x, v = (a.y + b.y) / 2 - a.in.y; rest[0] = rest[1] = 0.75 * field(arc) * (x * v - y * u) / ((Math.hypot(x, y) || 1) * (Math.hypot(u, v) + 12)); }
+    for (const { rest, goal } of arcs) { goal[0] = rest[0]; goal[1] = rest[1]; }
     for (const j of joints) {
-      const { s, ends: [p, q] } = j; for (const e of j.ends) if (e.arc) e.arc.goal = PETAL;
-      const wide = bearing(s, p) + Math.PI - bearing(s, q) + (p.side - q.side) * PETAL, off = wide - TURN * Math.round(wide / TURN), back = off - Math.sign(off) * TURN;      // the corner two plain petals would make here, by the nearer way round or the other
+      const { s, ends: [p, q] } = j;
+      const rest = e => (e.arc ? e.side * e.arc.rest[e.end] : 0), off = wrap(bearing(s, p) + Math.PI - bearing(s, q) + rest(p) - rest(q)), back = off - Math.sign(off) * TURN;      // the corner they would make here, by the nearer way round or the other
       j.off = [off, back].sort((a, b) => corner(j, a) - corner(j, b))[0];
     }
     for (let n = 12; n--;) for (const { off, ends: [p, q] } of joints) {
-      const left = off + p.side * ((p.arc ? p.arc.goal : PETAL) - PETAL) - q.side * ((q.arc ? q.arc.goal : PETAL) - PETAL), each = left / (p.arc && q.arc ? 2 : 1);
-      if (p.arc) p.arc.goal = Math.max(-MOST, Math.min(MOST, p.arc.goal - p.side * each)); if (q.arc) q.arc.goal = Math.max(-MOST, Math.min(MOST, q.arc.goal + q.side * each));
+      const turned = e => (e.arc ? e.side * (e.arc.goal[e.end] - e.arc.rest[e.end]) : 0), each = (off + turned(p) - turned(q)) / (p.arc && q.arc ? 2 : 1);
+      turnBy(p, -p.side * each); turnBy(q, q.side * each);
     }
     const ease = moves && bent ? 0.16 : 1; let more = false; bent = true;
-    for (const { ends } of joints) for (const { arc } of ends) if (arc) { const d = arc.goal - arc.bend; if (Math.abs(d) < 0.004) arc.bend = arc.goal; else { arc.bend += d * ease; more ||= ease < 1; } }
+    for (const { goal, bend } of arcs) for (let k = 0; k < 2; k++) { const d = goal[k] - bend[k]; if (Math.abs(d) < 0.004) bend[k] = goal[k]; else { bend[k] += d * ease; more ||= ease < 1; } }
     return more;
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
@@ -379,8 +407,9 @@
   function trace({ a, b }) {
     const ax = px(a), ay = py(a), bx = px(b), by = py(b), lane = a.lanes.get(b); g.moveTo(ax, ay);
     if (!lane) {
-      const arc = a.arcs && a.arcs.get(b), e = !arc ? PETAL : arc.a === a ? arc.bend : -arc.bend, far = 1 / (3 * Math.cos(e / 2) ** 2), c = Math.cos(e) * far, z = Math.sin(e) * far, x = bx - ax, y = by - ay;      // as near to part of a circle as one curve gets
-      g.bezierCurveTo(ax + x * c - y * z, ay + x * z + y * c, bx - x * c - y * z, by + x * z - y * c, bx, by); return;
+      const arc = a.arcs && a.arcs.get(b), e = !arc ? 0.38 : arc.a === a ? arc.bend[0] : -arc.bend[1], f = !arc ? 0.38 : arc.a === a ? arc.bend[1] : -arc.bend[0], x = bx - ax, y = by - ay;
+      const p = 1 / (3 * Math.cos(e / 2) ** 2), q = 1 / (3 * Math.cos(f / 2) ** 2), c = Math.cos(e) * p, z = Math.sin(e) * p, u = Math.cos(f) * q, v = Math.sin(f) * q;      // with e and f alike, as near to part of a circle as one curve gets
+      g.bezierCurveTo(ax + x * c - y * z, ay + x * z + y * c, bx - x * u - y * v, by + x * v - y * u, bx, by); return;
     }
     const way = lane.now, n = way.length, k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k, at = i => (lane.a === a ? i : n - 2 - i); let x = way[at(0)] * k + ox, y = way[at(0) + 1] * k + oy;
     for (let i = 2; i < n; i += 2) { const u = way[at(i)] * k + ox, v = way[at(i) + 1] * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
@@ -399,9 +428,9 @@
     if (follow()) draw(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
-      let reach = 0, x = 0; for (const d of r.dots) { x += d.x; reach = Math.max(reach, Math.hypot(d.x - r.x, d.y - r.y)); }
-      const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length; r.reach = reach;
-      const X = px(r), Y = py(r), R = (reach + 26) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
+      let x = 0; for (const d of r.dots) x += d.x;
+      const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length;
+      const X = px(r), Y = py(r), R = (r.reach + EDGE) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
       const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
       g.globalAlpha = light * (near ? 0.5 : 1); g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
     }
