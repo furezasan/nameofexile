@@ -1,6 +1,6 @@
-// Runs every check, several at a time, and says what failed. About five minutes on a fast computer.
+// Runs every check, several at a time, and says what failed. Eight minutes or so on a fast computer.
 // Usage: node tests/run.mjs            all of them
-//        node tests/run.mjs quick      about a minute: broken names, search, pages, picks that don't show. After a change to data, text or looks
+//        node tests/run.mjs quick      a few minutes: broken names, search, pages, picks that don't show. After a change to data, text or looks
 //        node tests/run.mjs vaal pairs   only these
 //        node tests/run.mjs 2/8          the second of eight shares, for several computers at once
 //        --twice                         what fails runs once more: names are random, so a check can miss by chance
@@ -13,7 +13,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const nums = (text, re) => [...text.matchAll(re)].map(m => +m[1]), none = (text, re) => { const l = nums(text, re); return l.length > 0 && l.every(n => n === 0); };
 // name: how many parts it runs in, and what its output has to say to pass
 const TESTS = {
-  terms: [3, t => none(t, /\b(?:nul|bad|miss): (\d+)/g)],
+  terms: [6, t => none(t, /\b(?:nul|bad|miss): (\d+)/g)],
   pairs: [1, t => nums(t, /lost: (\d+)/g).length === 7 && nums(t, /lost: (\d+)/g).every(n => n < 90)],      // of 300; 20-60 is normal
   shorthand: [2, t => none(t, /\bbad: (\d+)/g)],
   vaal: [1, t => none(t, /\bbad (\d+)/g)],
@@ -68,7 +68,7 @@ const TESTS = {
   endings: [1, t => / bad 0 /.test(t)],
   cards: [1, t => /^ok /.test(t)],
   leagues: [1, t => /^ok /.test(t)],
-  rows: [1, t => /^ok /.test(t)],
+  rows: [3, t => /^ok /.test(t) && !/^FAILED/m.test(t)],
   labels: [1, t => none(t, /\bbad (\d+)/g)],
   site: [1, t => /^ok /.test(t)],
   graph: [1, t => /^ok /.test(t)],
@@ -102,7 +102,7 @@ if (share[1]) {      // the biggest first, each to the share with the least to d
   if (!want.length) { console.log("No share " + share.join("/")); process.exit(1); }
 }
 for (const [name, [parts, , args]] of Object.entries(TESTS)) if (!want.length || want.includes(name)) for (let i = 0; i < parts; i++) if (!ALONE.includes(name)) jobs.push({ name, args: args || (parts > 1 ? [String(i)] : []) });
-// All chance in a check comes from this, so SEED=123 node tests/run.mjs capsules has the same names again. How many of them fit into its time still differs a little
+// All chance in a check comes from this, so SEED=123 node tests/run.mjs capsules has the same names again.
 const SEED = process.env.SEED || String(Math.floor(Math.random() * 1e9));
 const out = {}, failed = new Set(), took = [];
 const run = job => new Promise(done => {
@@ -111,8 +111,9 @@ const run = job => new Promise(done => {
   p.stdout.on("data", d => { text += d; }); p.stderr.on("data", d => { text += d; });
   p.on("close", code => { clearTimeout(timer); took.push([[job.name, ...job.args].join(" "), Math.round((Date.now() - began) / 1000)]); out[job.name] = (out[job.name] || "") + text + "\n"; if (code) { failed.add(job.name + " (stopped with an error)"); console.log("FAILED " + job.name + " " + job.args.join(" ") + "\n   " + text.trim().split("\n").slice(-8).map(l => l.slice(0, 500)).join("\n   ")); } done(); });
 });
-const t0 = Date.now(), queue = jobs.slice();
-await Promise.all(Array.from({ length: Math.max(2, Math.min(17, availableParallelism() - 2)) }, async () => { while (queue.length) await run(queue.shift()); }));
+const LONGEST = ["brute", "kinds", "rows", "terms", "ties", "held", "capsules"], turnOf = j => (LONGEST.indexOf(j.name) + 1 || LONGEST.length + 1);      // first, so none of them is left for the end
+const t0 = Date.now(), queue = jobs.slice().sort((a, b) => turnOf(a) - turnOf(b));
+await Promise.all(Array.from({ length: Math.max(2, Math.min(24, availableParallelism() - 2)) }, async () => { while (queue.length) await run(queue.shift()); }));
 for (const name of ALONE) if (!want.length || want.includes(name)) await run({ name, args: [] });      // alone, so the others don't slow it down
 for (const [name, [, ok]] of Object.entries(TESTS)) {
   if (!out[name]) continue;

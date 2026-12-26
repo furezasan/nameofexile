@@ -1,7 +1,7 @@
 // A unique's words: its name, its mods and its flavour text on equal footing, then the rest: what it is about, skills > base, kind of item, attributes, colours > who drops it
 const g = require("./load.js"), ROWS = [["name", "about"], ["mods", "flavour", "skill"], ["base", "kind", "attribute", "colour"], ["other"]], bad = [], sum = {}, row = [0, 0, 0, 0], foot = { name: 0, mods: 0, flavour: 0 }; let both = 0;
-const all = g.entries.filter(e => e.cat === "unique" && !e.hidden), t0 = Date.now(); let n = 0, tried = 0;
-while (Date.now() - t0 < 20000 || n < 5000 && Date.now() - t0 < 70000) {      // colours are rare: a busy computer needs longer to meet one
+const all = g.entries.filter(e => e.cat === "unique" && !e.hidden), t0 = g.clock(); let n = 0, tried = 0;
+while (g.clock() - t0 < 20000 || n < 5000 && g.clock() - t0 < 70000) {      // colours are rare: a busy computer needs longer to meet one
   const e = all[Math.floor(Math.random() * all.length)], game = e.game === "b" ? (Math.random() < 0.5 ? "1" : "2") : e.game, has = ["mods", "flavour"].every(c => g.around(e.id, game).some(x => x.cell === c)); tried++;
   for (let i = 0; i < 12; i++) {
     const r = g.generate({ game, cls: "any", tone: ["mixed", "epic"][i % 2], chips: [e.id], avoid: [] });

@@ -1,9 +1,9 @@
 // Short forms from games at large (Resto, Pally, Nade): now and then in Mixed and Silly, never in Epic, never in a word of your own, and the list still says the whole word
-const g = require("./load.js"), S = window.NOE_SLANG, bad = new Set(), P = l => l[Math.floor(Math.random() * l.length)], T = Date.now(), seen = new Set(), n = { epic: 0, mixed: 0, silly: 0 }, used = { epic: 0, mixed: 0, silly: 0 };
+const g = require("./load.js"), S = window.NOE_SLANG, bad = new Set(), P = l => l[Math.floor(Math.random() * l.length)], T = g.clock(), seen = new Set(), n = { epic: 0, mixed: 0, silly: 0 }, used = { epic: 0, mixed: 0, silly: 0 };
 const picks = S.map(([w]) => [w, g.entries.filter(e => e.cat !== "quote" && !e.hidden && e.tokens.some(t => t.w === w))]);
 for (const [w, l] of picks) if (!l.length) bad.add("nothing in the game goes by " + w);
 for (const [w, s] of S) if (!/^[A-Z][a-z]+$/.test(w) || !/^[A-Z][a-z]+$/.test(s) || g.blocked(s)) bad.add("odd row " + w + " " + s);
-while (Date.now() - T < 25000) {
+while (g.clock() - T < 25000) {
   const e = P(P(picks)[1] || []), tone = P(["epic", "mixed", "silly"]); if (!e) continue;
   const own = Math.random() < 0.1 ? g.ownWord && g.ownWord("Restoration") : null, r = g.generate({ game: e.game === "1" ? "1" : "2", cls: "any", asc: null, tone, chips: [own ? own.id || own : e.id], avoid: [] });
   if (!r) continue;
@@ -23,8 +23,8 @@ console.log((bad.size ? "bad " + [...bad].slice(0, 12).join("; ") : "ok") + " | 
 {
   const rite = g.entries.find(e => e.name === "Rite of Restoration"), miss = [];
   for (const cls of ["any", "druid"]) {
-    const got = new Set(), t = Date.now(); let epic = 0;
-    while (Date.now() - t < 14000 && !(got.has("side") && got.has("run"))) {
+    const got = new Set(), t = g.clock(); let epic = 0;
+    while (g.clock() - t < 14000 && !(got.has("side") && got.has("run"))) {
       const r = g.generate({ game: "2", cls, asc: null, tone: P(["mixed", "silly"]), chips: [rite.id], avoid: [] });
       if (r && /RiteResto(?!r)/.test(r.name)) got.add("side"); if (r && /Restorite/.test(r.name)) got.add("run");
     }

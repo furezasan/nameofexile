@@ -3,8 +3,8 @@ const g = require("./load.js"), bad = [], part = +process.env.PART || 0, by = {}
 const kinds = Object.fromEntries(window.NOE_WORD_KINDS.split("|").map(l => { const i = l.indexOf(":"); return [l.slice(0, i), new Set(l.slice(i + 1).toLowerCase().split(" "))]; }));
 const title = w => ["called by a title", "jobs"].some(k => kinds[k] && kinds[k].has(w.toLowerCase())); if (!title("exarch")) bad.push("the list of titles is gone");
 for (const e of g.entries) if (!e.hidden && !e.extra && /^(boss|god|place|quest|concept|monster|beast|writing|unique|mechitem|viscera)$/.test(e.cat)) (by[e.cat] = by[e.cat] || []).push(e);
-const cats = Object.keys(by), T0 = Date.now(); let n = 0;
-for (let i = 0; Date.now() - T0 < 25000; i++) {
+const cats = Object.keys(by), T0 = g.clock(); let n = 0;
+for (let i = 0; g.clock() - T0 < 25000; i++) {
   const l = by[cats[i % cats.length]], e = l[Math.floor(Math.random() * l.length)], r = g.generate({ game: e.game === "b" ? String(1 + i % 2) : e.game, cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips: [e.id], avoid: [] });
   if (!r || !/^mix-(said|known|road|between|idea)$/.test(r.template)) continue; n++;
   const name = r.name, own = r.parts.filter(p => p.source);

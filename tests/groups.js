@@ -15,8 +15,8 @@ const KINDS = "unique skill god boss league mechanic concept place currency nota
 const part = +process.argv[2] || 0, parts = process.argv[2] ? 4 : 1;
 Object.entries(WANT).forEach(([what, want], at) => {
   if (at % parts !== part % parts) return;
-  const n = {}; let all = 0; const T = Date.now(), picks = { "one pick": 1, "two picks": 2 }[what] || 0;
-  for (let i = 0; i < 1400 && Date.now() - T < 100000; i++) {
+  const n = {}; let all = 0; const T = g.clock(), picks = { "one pick": 1, "two picks": 2 }[what] || 0;
+  for (let i = 0; i < 1400 && g.clock() - T < 100000; i++) {
     const game = any(["1", "2"]), chips = Array.from({ length: picks }, (_, k) => any(by[k ? any(KINDS) : KINDS[i % KINDS.length]].filter(e => e.game === "b" || e.game === game)).id);
     const r = g.generate({ game, cls: what === "a class" ? any(["witch", "ranger"]) : "any", tone: ["epic", "mixed", "silly"][i % 3], chips, avoid: [] }); if (!r || r.template === "lock") continue;      // "lock": made around a word of the pick, no group was drawn
     all++; n[r.group] = (n[r.group] || 0) + 1;

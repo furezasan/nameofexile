@@ -1,9 +1,9 @@
 // Names that say what the tie is: OlrothHoardedTriskelion, KeeperOfTheBarya, XyclucianToTrials, VaganAndVoriciAgainstTora. All five kinds come up, and what they say is what the graph says
-const g = require("./load.js"), bad = [], KIND = /^mix-(said|known|road|between|idea)$/, tally = { said: 0, known: 0, road: 0, between: 0, idea: 0 }, ex = [], T0 = Date.now();
+const g = require("./load.js"), bad = [], KIND = /^mix-(said|known|road|between|idea)$/, tally = { said: 0, known: 0, road: 0, between: 0, idea: 0 }, ex = [], T0 = g.clock();
 const of = (n, c) => g.entries.find(e => (e.name === n || e.name.startsWith(n + ",")) && (!c || e.cat === c) && !e.hidden), roll = (chips, game, i, more) => g.generate({ game, cls: "any", tone: ["epic", "mixed", "silly"][i % 3], chips, avoid: [], ...more });
 const cats = ["god", "boss", "monster", "unique", "skill", "place", "quest", "concept"].map(c => g.entries.filter(e => e.cat === c && !e.hidden && !e.extra));
 let n = 0, all = 0;
-for (let i = 0; Date.now() - T0 < 22000 || [tally.road, tally.between].includes(0) && Date.now() - T0 < 60000; i++) {
+for (let i = 0; g.clock() - T0 < 22000 || [tally.road, tally.between].includes(0) && g.clock() - T0 < 60000; i++) {
   const l = cats[i % cats.length], e = l[Math.floor(Math.random() * l.length)], v = e.game === "b" ? String(1 + i % 2) : e.game, r = roll([e.id], v, i); if (!r) continue; all++;
   const k = KIND.exec(r.template); if (!k) continue; n++; tally[k[1]]++; if (ex.length < 14 && Math.random() < 0.1) ex.push(r.name);
   if (r.name.length > 23) bad.push("too long " + r.name);

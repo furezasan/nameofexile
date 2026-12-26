@@ -1,7 +1,7 @@
 // The list under a name leaves no word out: RetiredGoodHonourhome says "Retired Good {place}", TheMavenSentAtlas names the Maven
-const g = require("./load.js"), bad = [], twice = [], t0 = Date.now(); let n = 0, left = 0, i = 0, good = 0;
+const g = require("./load.js"), bad = [], twice = [], t0 = g.clock(); let n = 0, left = 0, i = 0, good = 0;
 const small = /^(?:The|An?|Of|In|On|To|And|Or|But|My|Your|Me|I|Is|It|Its|For|With|No|Not|At|By|Be|Was|Are|Am|So|As|If|We|You|He|She|This|That|From|His|Her|Our|Us)$/;
-while (Date.now() - t0 < 20000) {
+while (g.clock() - t0 < 20000) {
   const game = String(1 + i % 2), r = g.generate({ game, cls: i % 3 ? "any" : "witch", tone: ["mixed", "silly", "epic"][i++ % 3], chips: [], avoid: [] });
   if (!r) continue;
   n++;

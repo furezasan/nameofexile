@@ -1,7 +1,7 @@
 // Two pictures of a class in one name both say where they come from: BeneathPenitenceAndVerdict
-const g = require("./load.js"), bad = [], seen = new Set(), t0 = Date.now(); let n = 0, i = 0;
+const g = require("./load.js"), bad = [], seen = new Set(), t0 = g.clock(); let n = 0, i = 0;
 const who = [["1", "templar", "inquisitor"], ["1", "witch", "necromancer"], ["2", "huntress", "ritualist"], ["2", "monk", "invoker"]];
-while (Date.now() - t0 < 60000 && (n < 40 || ![...seen].some(x => /[a-z]And[A-Z]/.test(x)))) {
+while (g.clock() - t0 < 60000 && (n < 40 || ![...seen].some(x => /[a-z]And[A-Z]/.test(x)))) {
   const [game, cls, asc] = who[i % 4], r = g.generate({ game, cls, asc, tone: ["mixed", "epic", "silly"][i++ % 3], chips: [], avoid: [] });
   if (!r || r.template !== "told-image") continue;
   n++; seen.add(r.name);

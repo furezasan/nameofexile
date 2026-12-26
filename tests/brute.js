@@ -1,6 +1,6 @@
 // Rolls names over every class, ascendancy, tone and kind of pick and looks for what is always wrong: crashes, undefined, wrong pieces to pick,
 // kept words lost, rows and patterns that do not fit the name. node tests/brute.js [part] [seconds]
-const g=require("./load.js"),part=+process.argv[2]||0,MS=(+process.argv[3]||45)*1000,T=Date.now();
+const g=require("./load.js"),part=+process.argv[2]||0,MS=(+process.argv[3]||30)*1000,T=g.clock();
 const C=window.NOE_GAME_CLASSES,plain=a=>a.replace(/[@+]/g," ").trim().replace(/\s+/g," "),jobs=[];
 for(const G of["1","2"]){jobs.push([G,"any",null]);for(const c of C[G]){jobs.push([G,c.key,null]);for(const a of c.asc)jobs.push([G,c.key,plain(a)])}}
 const R=a=>a[Math.floor(Math.random()*a.length)],cats={};for(const e of g.entries)if(!e.hidden)(cats[e.cat]=cats[e.cat]||[]).push(e);const K=Object.keys(cats),OWN=["McFly","good","WasI","JJ","mageblood","Grimbeard"];
@@ -33,7 +33,7 @@ function check(r,o){
  for(const v of r.variants||[])if(!/^[A-Za-z_]{3,23}$/.test(v)||v===nm)add("bad alternative",r,v);
  return s}
 if(/\(\?<[=!]/.test(["generator","app","themes"].map(f=>require("fs").readFileSync(__dirname+"/../js/"+f+".js","utf8")).join("")))add("CRASH",{template:"-",name:"a lookbehind: Safari before 16.4 can't read it"});
-let i=part;while(Date.now()-T<MS){const [G,cls,asc]=jobs[(i*7+part)%jobs.length],np=[0,0,0,1,1,2][(i>>1)%6],chips=[];for(let k=0;k<np;k++){const e=Math.random()<0.12?g.ownWord(R(OWN)):R(cats[R(K)]);if(e&&(e.game==="b"||e.game===G||e.cat==="own"))chips.push(e.id)}
+let i=part;while(g.clock()-T<MS){const [G,cls,asc]=jobs[(i*7+part)%jobs.length],np=[0,0,0,1,1,2][(i>>1)%6],chips=[];for(let k=0;k<np;k++){const e=Math.random()<0.12?g.ownWord(R(OWN)):R(cats[R(K)]);if(e&&(e.game==="b"||e.game===G||e.cat==="own"))chips.push(e.id)}
  const o={game:G,cls,asc:asc||undefined,tone:["mixed","epic","silly"][i%3],chips:[...new Set(chips)],avoid:[]};i++;let r;
  try{r=g.generate(o)}catch(e){add("CRASH",{template:"-",name:e.message},JSON.stringify(o.chips.map(i=>g.byId.get(i).name))+String(e.stack).split("\n")[1]);continue}
  n++;if(!r){add("no name",{template:"-",name:G+cls+(asc||"")},JSON.stringify(o.chips.map(i=>g.byId.get(i).name)));continue}

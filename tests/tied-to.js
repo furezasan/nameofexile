@@ -2,10 +2,10 @@
 const g = require("./load.js"), bad = [], by = {}, kinds = Object.fromEntries(window.NOE_WORD_KINDS.split("|").map(l => { const i = l.indexOf(":"); return [l.slice(0, i), new Set(l.slice(i + 1).toLowerCase().split(" "))]; }));
 const title = w => ["called by a title", "jobs"].some(k => kinds[k] && kinds[k].has(w.toLowerCase())); if (!title("dreamer")) bad.push("the list of titles is gone");
 for (const e of g.entries) if (!e.hidden && !e.extra && /^(boss|god|place|quest|concept|monster|beast|writing|unique|mechitem|viscera|skill)$/.test(e.cat)) (by[e.cat] = by[e.cat] || []).push(e);
-const cats = Object.keys(by), T0 = Date.now(), any = () => { const l = by[cats[Math.floor(Math.random() * cats.length)]]; return l[Math.floor(Math.random() * l.length)]; }; let n = 0;
+const cats = Object.keys(by), T0 = g.clock(), any = () => { const l = by[cats[Math.floor(Math.random() * cats.length)]]; return l[Math.floor(Math.random() * l.length)]; }; let n = 0;
 // Half the time somebody with a title, since those are where it goes wrong
 const lords = by.boss.filter(e => /^(?:The )?(Benevolent Dreamer|Shaper|Elder|Maven|Trialmaster|Searing Exarch|Prisoner)\b/.test(e.name)), lord = () => lords[Math.floor(Math.random() * lords.length)]; if (lords.length < 4) bad.push("nobody with a title");
-for (let i = 0; Date.now() - T0 < 25000 || n < 10 && Date.now() - T0 < 90000; i++) {
+for (let i = 0; g.clock() - T0 < 25000 || n < 10 && g.clock() - T0 < 90000; i++) {
   const v = String(1 + i % 2), pl = window.NOE_GAME_CLASSES[v], c = i % 3 ? pl[Math.floor(Math.random() * pl.length)].key : "any", chips = Array.from({ length: i % 4 === 3 ? 2 : i % 4 ? 1 : 0 }, () => (Math.random() < 0.5 ? lord() : any())).filter(e => e.game === "b" || e.game === v).map(e => e.id);
   const r = g.generate({ game: v, cls: c, tone: ["epic", "mixed", "silly"][i % 3], chips, avoid: [] }); if (!r || !/^(mix-(company|vow|tied)|told-(tie|story|item|kin|patron))$/.test(r.template)) continue; n++;
   const name = r.name, own = r.parts.filter(p => p.source);

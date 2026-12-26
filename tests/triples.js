@@ -3,8 +3,8 @@ const g = require("./load.js"), P = l => l[Math.floor(Math.random() * l.length)]
 const K = ["unique", "skill", "support", "notable", "keystone", "concept", "ailment", "boss", "god", "base", "currency", "card", "place", "mechanic", "monster", "beast"], by = Object.fromEntries(K.map(k => [k, g.entries.filter(e => e.cat === k)]));
 const CLS = { 1: [["witch", "necromancer"], ["marauder", "juggernaut"], ["shadow", "assassin"]], 2: [["huntress", "ritualist"], ["witch", "infernalist"], ["monk", "invoker"]] };
 for (const [picks, cls, least] of [[3, 0, 0.84], [3, 1, 0.68], [2, 1, 0.985], [2, 0, 0.985]]) {
-  let n = 0, full = 0; const shape = {}, T = Date.now();
-  while (Date.now() - T < 9000 || (picks === 2 && n < 1600 && Date.now() - T < 40000)) {      // a busy computer rolls fewer: too few to tell 98 from 99%
+  let n = 0, full = 0; const shape = {}, T = g.clock();
+  while (g.clock() - T < 9000 || (picks === 2 && n < 1600 && g.clock() - T < 40000)) {      // a busy computer rolls fewer: too few to tell 98 from 99%
     const v = P(["1", "2"]), es = [], c = cls ? P(CLS[v]) : ["any"];
     while (es.length < picks) { const e = P(by[P(K)]); if ((e.game === "b" || e.game === v) && !es.some(x => x.cat === e.cat)) es.push(e); }
     for (let i = 0; i < 4; i++) {
@@ -21,8 +21,9 @@ for (const [picks, cls, least] of [[3, 0, 0.84], [3, 1, 0.68], [2, 1, 0.985], [2
 }
 // What each kind of mix is for: linked picks say how, shared words run together, things do what they do, one thing after another. No short forms in Epic, and no one name all the time
 const find = n => g.entries.find(e => e.name === n && !["quote", "mechitem", "socket"].includes(e.cat));
-const roll = (names, tone, ms, more) => { const ids = names.map(n => find(n).id), l = [], T = Date.now(); while (Date.now() - T < ms) { const r = g.generate({ game: "1", cls: "any", tone, chips: ids, avoid: [], ...more }); if (r) l.push(r); } return l; };
+const roll = (names, tone, ms, more) => { const ids = names.map(n => find(n).id), l = [], T = g.clock(); while (g.clock() - T < ms) { const r = g.generate({ game: "1", cls: "any", tone, chips: ids, avoid: [], ...more }); if (r) l.push(r); } return l; };
 const some = (what, l, ok, least) => { const n = l.filter(ok).length; if (n / l.length < least) bad.push(`${what} only ${n} of ${l.length}`); };
+g.ofNames(4);      // the same few picks: many names, to tell a share of 5% from chance
 const mirror = roll(["Chaos Orb", "Cyclone"], "epic", 2500), rage = roll(["Blood Rage", "Rage Vortex"], "mixed", 2500), sirus = roll(["Sirus, Awakener of Worlds", "Crown of the Inward Eye"], "mixed", 2500);
 some("links", sirus, r => r.template === "mix-tied", 0.05); some("shared words", rage, r => r.template === "mix-shared", 0.02);
 some("own verbs", mirror, r => /Reroll|Spun|Spin/.test(r.name), 0.01); some("one after another", mirror, r => /Then|SoI/.test(r.name), 0.005); some("two-gap lines", mirror, r => r.template === "told-lines", 0.004);

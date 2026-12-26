@@ -26,8 +26,8 @@ for (const n of ["Headhunter", "Svalinn"]) for (const m of g.around(find(n, "uni
 { const has = n => require("fs").existsSync(require("path").join(__dirname, "../img/art", n + ".webp")), slug = s => s.replace(/[@+]/g, " ").trim().toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-");
   for (const v of ["1", "2"]) for (const c of (window.NOE_GAME_CLASSES || window.NOE_CLASSES)[v]) for (const n of c.name === "Scion" ? ["Scion"] : [...(v === "2" ? [c.name] : []), ...c.asc]) if (!has(v + "-" + slug(n))) bad.push("no picture of " + n + " in PoE" + v); }
 // A corruption says what it did, and only what it can do in that game
-const T0 = Date.now(); let n = 0, buffs = 0;
-while (Date.now() - T0 < 12000) {
+const T0 = g.clock(); let n = 0, buffs = 0;
+while (g.clock() - T0 < 12000) {
   const v = n++ % 2 ? "2" : "1", r = g.vaal("FlameOfTheShintalist", { game: v, cls: "any", tone: "mixed", chips: [], avoid: [], only: n % 4 < 2 ? "level" : "implicit" }), said = r ? r.notes.join() : "";
   if (r && /LevelOne(?![a-z])/.test(r.name) !== /gem level 1$/.test(said)) bad.push(r.name + ": " + said);
   if (r && /ExtraSocket/.test(r.name) && (v === "1" || /implicit/.test(said))) bad.push(r.name + " in PoE" + v + ": " + said);

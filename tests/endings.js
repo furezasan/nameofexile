@@ -1,9 +1,9 @@
 // "I need less of you right now" gives INeedDominusRightNow: the ending is a real one, and its line is credited for it
-const g = require("./load.js"), bad = [], seen = new Set(), t0 = Date.now(), flat = s => s.toLowerCase().replace(/[^a-z]/g, "");
+const g = require("./load.js"), bad = [], seen = new Set(), t0 = g.clock(), flat = s => s.toLowerCase().replace(/[^a-z]/g, "");
 const dominus = g.entries.find(e => e.name === "Dominus" && e.cat === "boss").id, line = g.entries.find(e => e.name === "I need less of you right now").id;
 const END = /^(?:RightNow|Now|Again|OnceMore|OnceAgain|AtLast|First|ThisTime|Tonight|Today|Soon|NoMore|Forever|ForNow|ThisDay)$/;
 let n = 0, open = 0, less = 0;
-while (Date.now() - t0 < 24000 || (seen.size < 3 || !less) && Date.now() - t0 < 130000) {      // longer on a busy computer
+while (g.clock() - t0 < 24000 || (seen.size < 3 || !less) && g.clock() - t0 < 130000) {      // longer on a busy computer
   const own = n % 2, r = g.generate({ game: "1", cls: ["any", "duelist"][(n >> 1) % 2], tone: ["mixed", "epic", "silly"][n % 3], chips: own ? [line] : (n >> 2) % 2 ? [dominus] : [], avoid: [] });
   n++;
   if (!r) continue;

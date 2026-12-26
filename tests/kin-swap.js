@@ -1,8 +1,8 @@
 // The Vaal outcome that turns a related word into another: own, locked and named words stay, one word changes, and it can be done again. "bad 0" passes
-const g = require("./load.js"), f = n => g.entries.find(e => e.name === n && !["meta", "build"].includes(e.cat)), pal = g.ownWord("Pal").id, T0 = Date.now();
+const g = require("./load.js"), f = n => g.entries.find(e => e.name === n && !["meta", "build"].includes(e.cat)), pal = g.ownWord("Pal").id, T0 = g.clock();
 const SETS = [[["Mageblood"], "2", "druid", "Oracle"], [["Headhunter"], "1", "any"], [["Kitava", "Cyclone"], "1", "marauder", "Berserker"], [["Elevore", "Fire"], "2", "any"]];
 let bad = 0, n = 0, kin = 0, twice = 0, all = 0, ops = {}; const ex = [];
-for (let i = 0; Date.now() - T0 < 20000 && n < 4000; i++) {
+for (let i = 0; g.clock() - T0 < 20000 && n < 4000; i++) {
   const [ns, game, cls, asc] = SETS[i % SETS.length], chips = [pal].concat(ns.map(x => f(x).id)), o = { game, cls, asc, tone: "mixed", chips, avoid: [] }, r = g.generate(o);
   if (!r) continue;
   n++;

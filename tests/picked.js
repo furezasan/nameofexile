@@ -1,5 +1,5 @@
 // Game data is remade: a picked line, item, boss, place or skill does not come back word for word. Only words you typed yourself stay as they are
-const g = require("./load.js"), bad = [], rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(Date.now() % 2147483646 + 1), flat = s => s.replace(/[^A-Za-z]/g, "").toLowerCase(), out = {};
+const g = require("./load.js"), bad = [], rnd = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(Math.floor(Math.random() * 2147483645) + 1), flat = s => s.replace(/[^A-Za-z]/g, "").toLowerCase(), out = {};
 for (const cat of [...new Set(g.entries.map(e => e.cat))].filter(c => !["own", "meta", "build"].includes(c))) {
   const l = g.entries.filter(e => e.cat === cat && / /.test(e.name) && e.full.length > 7 && e.full.length < 24), quote = cat === "quote"; if (l.length < 2) continue;
   let n = 0, same = 0; const roll = times => { for (let i = 0; i < times; i++) { const e = l[Math.floor(rnd() * l.length)]; for (let j = 0; j < 12; j++) { const r = g.generate({ game: e.game === "b" ? "2" : e.game, cls: "any", tone: ["epic", "mixed", "silly"][j % 3], chips: [e.id], avoid: [] }); if (r) { n++; if (flat(r.name) === flat(e.name)) same++; } } } };

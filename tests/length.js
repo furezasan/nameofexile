@@ -3,8 +3,8 @@ const g = require("./load.js"), id = (n, c) => g.entries.find(e => e.name === n 
 const words = s => s.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(" ").length, RUN = /^(?:blend|fore|clip)$/, avg = l => l.reduce((n, x) => n + x, 0) / l.length;
 const WHAT = [["nothing", {}], ["a class", { cls: "witch" }], ["an item", { chips: [mage] }], ["two picks", { chips: [mage, id("Kitava", "god")] }], ["your word", { chips: [own] }]];
 for (const size of ["long", "short"]) for (const [what, o] of WHAT) {
-  const len = []; let run = 0, off = 0, n = 0; const T = Date.now();
-  while (n < 240 && Date.now() - T < 5000) {
+  const len = []; let run = 0, off = 0, n = 0; const T = g.clock();
+  while (n < 240 && g.clock() - T < 5000) {
     const r = g.generate({ game: n % 2 ? "1" : "2", cls: "any", chips: [], avoid: [], ...o, tone: ["epic", "mixed", "silly"][n % 3], size }); if (!r) continue; n++;
     len.push(r.name.length); if (RUN.test(r.template)) run++;
     if (size === "long" ? words(r.name) < 3 || RUN.test(r.template) : words(r.name) > 3 || r.name.length > (what === "your word" ? 17 : 16)) off++;

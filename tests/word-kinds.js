@@ -8,7 +8,7 @@ for (const k of asked) if (!there.includes(k)) bad.push("there is no [" + k + "]
 const shares = [];
 for (const [n, cat] of [["Cassia", "boss"], ["Alva", "boss"], ["Kitava", "god"]]) {
   const e = g.entries.find(e => e.name === n && e.cat === cat); let by = 0, all = 0;
-  for (const T = Date.now(); Date.now() - T < 7000 && all < 300;) { const r = g.generate({ game: "1", cls: "ranger", asc: "Deadeye", tone: "mixed", size: "mixed", chips: [e.id], avoid: [], never: [] }); if (r) { all++; if (r.name.toLowerCase().includes(n.toLowerCase())) by++; } }
+  for (const T = g.clock(); g.clock() - T < 7000 && all < 300;) { const r = g.generate({ game: "1", cls: "ranger", asc: "Deadeye", tone: "mixed", size: "mixed", chips: [e.id], avoid: [], never: [] }); if (r) { all++; if (r.name.toLowerCase().includes(n.toLowerCase())) by++; } }
   shares.push(n + " " + Math.round(100 * by / all) + "%"); if (all >= 100 && (by / all < 0.25 || by / all > 0.66)) bad.push(n + " is told by name in " + by + " of " + all);
 }
 console.log(shares.join(", ") + ", " + there.length + " kinds"); console.log(bad.length ? "WRONG " + bad.join("\n") : "ok"); process.exitCode = bad.length ? 1 : 0;

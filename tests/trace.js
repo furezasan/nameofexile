@@ -1,5 +1,5 @@
 // Something you did not pick says what ties it to your pick, and says the right thing. Never a tie that is not there
-const g = require("./load.js"), bad = [], id = (n, c) => g.entries.find(e => e.name === n && (!c || e.cat === c)).id, T0 = Date.now();
+const g = require("./load.js"), bad = [], id = (n, c) => g.entries.find(e => e.name === n && (!c || e.cat === c)).id, T0 = g.clock();
 for (const [a, b, game, by] of [["Kitava's Thirst", "Svalinn", "1", "triggered skills"], ["The Shaper", "Solstice Vigil", "1", "drops"], ["The Gryphon", "Jade Hatchet", "1", "its base"], ["Jade", "Tukohama", "2", "lore"]]) {
   const t = g.trace(id(a), [id(b)], game); if (!t || t.by !== by || t.to !== id(b)) bad.push(a + " to " + b + ": " + (t && t.by));
 }
@@ -41,7 +41,7 @@ for (const [a, ac, c, v, want] of [["Dominus", "boss", "Shadow", "1", "who exile
 if (/2 huntress:[^;]*Alva/.test(window.NOE_BEATEN)) bad.push("nobody defeats Alva");
 const l = g.entries.filter(e => ["unique", "skill", "keystone", "boss", "support", "base", "notable"].includes(e.cat));
 let n = 0, out = 0, tied = 0, slow = 0;
-while (Date.now() - T0 < 20000 || out < 200 && Date.now() - T0 < 70000) {      // on a busy computer it takes longer to have enough to judge by
+while (g.clock() - T0 < 20000 || out < 200 && g.clock() - T0 < 70000) {      // on a busy computer it takes longer to have enough to judge by
   const e = l[n * 7919 % l.length], game = e.game === "b" ? "1" : e.game, r = g.generate({ game, cls: "any", tone: ["epic", "mixed", "silly"][n++ % 3], chips: [e.id], avoid: [] });
   for (const p of r ? r.parts : []) if (p.source && p.source.id !== e.id && !["quote", "prefix"].includes(p.source.cat)) {
     const t0 = performance.now(), t = g.trace(p.source.id, [e.id], game); slow = Math.max(slow, performance.now() - t0);

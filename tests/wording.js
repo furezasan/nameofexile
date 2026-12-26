@@ -1,5 +1,5 @@
 // The lines under a name, as js/app.js words them: each says something, says it once and says it the right way round. "ok" passes
-const { readFileSync } = require("node:fs"), { join } = require("node:path"), g = require("./load.js"), bad = new Map(), T0 = Date.now(), SHOW = process.argv[2] === "show";
+const { readFileSync } = require("node:fs"), { join } = require("node:path"), g = require("./load.js"), bad = new Map(), T0 = g.clock(), SHOW = process.argv[2] === "show";
 const app = readFileSync(join(__dirname, "../js/app.js"), "utf8"), cut = (a, b) => { const i = app.indexOf(a), j = app.indexOf(b, i); if (i < 0 || j < 0) throw new Error("js/app.js no longer has " + (i < 0 ? a : b)); return app.slice(i, j); };
 // The part of the page that words them, by itself, with the page's own helpers around it
 const rowsOf = new Function("gen", "state", "window", "r", `const CATS = window.NOE_CATEGORIES, CLASSES = window.NOE_GAME_CLASSES, gameNow = () => state.game, esc = s => String(s), catColor = () => "", setupNow = () => ({ ...state, chips: [] });
@@ -12,7 +12,7 @@ const CLS = [["1", "marauder", "Juggernaut"], ["1", "ranger", "Deadeye"], ["1", 
 const picks = g.entries.filter(e => ["boss", "god", "unique", "skill", "league", "place", "monster", "currency", "mechanic"].includes(e.cat)), P2 = "Sorceress|Monk|Huntress|Mercenary|Warrior|Druid";
 const RULES = [["by Class", /linked to .* by Class/], ["backwards", /, inspired by the /], ["the The", /\bthe The \w+ theme/], ["undefined", /undefined|\[object|null\b.*null/], ["built-in", /built-in/], ["glued slot", /[A-Z]\{/], ["body on", /\b(?:Body|Lair) on /], ["empty", /^\s*$|\b(?:from|by|of|on|near|to)\s*$/], ["code", /replace\(|\$[&1{]/], ["lends", /lends its wording/], ["a look for a person", /^(?:Shaper|Elder|Maven|Kitava|Alira|Dominus|Izaro) from .* MTX Set/], ["nobody", /^Pattern: .*\{who\}.*$/]];
 const seen = {}, rows = []; let n = 0, none = 0;
-while (Date.now() - T0 < (SHOW ? 40000 : 20000)) {
+while (g.clock() - T0 < (SHOW ? 40000 : 20000)) {
   const [game, cls, asc] = CLS[n % CLS.length], p = n % 3 ? null : picks[n * 7919 % picks.length]; n++;
   if (p && p.game !== "b" && p.game !== game) continue;
   const chips = p ? [p.id] : [], r = g.generate({ game, cls, asc, tone: ["epic", "mixed", "silly"][n % 3], chips, avoid: [] });

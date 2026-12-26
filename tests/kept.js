@@ -7,8 +7,8 @@ const held = g.segments({ name: "WasIAGoodHierophant", parts: [part] }, ["Good"]
 if (held !== "Was IA Good Hierophant") bad.push("with Good kept it splits as " + held);
 const PATTERN = /^(?:WasIA|WasThatA|YouWereA|IWasA|OnceA)Good[A-Z]/;
 function roll(opts, ms) {
-  const t0 = Date.now(), seen = { n: 0, pattern: 0, without: 0, own: 0 };
-  while (Date.now() - t0 < ms) {
+  const t0 = g.clock(), seen = { n: 0, pattern: 0, without: 0, own: 0 };
+  while (g.clock() - t0 < ms) {
     const r = g.generate({ game: String(1 + seen.n % 2), cls: "any", tone: ["mixed", "silly"][(seen.n >> 1) % 2], chips: [], avoid: [], ...opts });
     seen.n++;
     if (!r) continue;
@@ -29,7 +29,7 @@ for (const w of ["Was", "WasI", "AGood", "Hierophant"]) for (let i = 0; i < 25; 
 }
 // Beside other picks a typed word that is in a pattern still never drops out
 const lines = g.entries.filter(e => e.cat === "quote" || e.cat === "unique"), any = () => lines[Math.floor(Math.random() * lines.length)].id, own = ["mageblood", "the", "good"].map(w => g.ownWord(w));
-for (let i = 0, t0 = Date.now(); Date.now() - t0 < 9000; i++) { const e = own[i % 3], r = g.generate({ game: "1", cls: "any", tone: "mixed", chips: [any(), e.id, any(), any()], avoid: [] }); if (r && !r.name.includes(e.name)) bad.push(e.name + " missing in " + r.name); }
+for (let i = 0, t0 = g.clock(); g.clock() - t0 < 9000; i++) { const e = own[i % 3], r = g.generate({ game: "1", cls: "any", tone: "mixed", chips: [any(), e.id, any(), any()], avoid: [] }); if (r && !r.name.includes(e.name)) bad.push(e.name + " missing in " + r.name); }
 const wasI = roll({ chips: [was.id] }, 4000);
 if (wasI.pattern < wasI.n * 0.02) bad.push("typed WasI: " + wasI.pattern + " of " + wasI.n + " in its pattern");
 const kept = roll({ from, locks: [{ w: "Good" }] }, 6000), typed = roll({ chips: [g.ownWord("good").id] }, 6000);

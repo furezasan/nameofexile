@@ -9,8 +9,8 @@ for (const [a, b, want] of [["Runner", "Breath", "Runbreath"], ["Barrier", "Bloo
 const any = l => l[Math.floor(Math.random() * l.length)], ITEMS = g.entries.filter(e => e.cat === "unique" && !e.hidden && e.game === "b"), WHO = g.entries.filter(e => (e.cat === "god" || e.cat === "boss") && !e.extra && e.game === "b");
 const mage = id("Mageblood", "unique"), kit = id("Kitava", "god");
 for (const [what, o, least] of [["nothing", {}, 5], ["a class", { cls: "witch" }, 4], ["an item", { chips: [mage] }, 7], ["two picks", { chips: [mage, kit], pairs: true }, 4]]) {
-  let n = 0, b = 0; const T = Date.now();
-  while (n < 900 && Date.now() - T < 20000) {
+  let n = 0, b = 0; const T = g.clock();
+  while (n < 900 && g.clock() - T < 20000) {
     if (o.pairs && n % 8 === 0) o.chips = [any(ITEMS).id, any(WHO).id];      // one pair has some fifteen good blends, and they don't come straight back
     const r = g.generate({ game: n % 2 ? "1" : "2", cls: "any", chips: [], avoid: [], ...o, tone: ["epic", "mixed", "silly"][n % 3] }); if (!r) continue; n++;
     if (r.template !== "blend") continue; b++;
@@ -21,7 +21,7 @@ for (const [what, o, least] of [["nothing", {}, 5], ["a class", { cls: "witch" }
   const s = Math.round(b / n * 100); out.push(what + " " + s + "%"); if (n > 200 && (s < least || s > 35)) bad.push(what + " " + s + "% blends of " + n);
 }
 // front pieces, Dreadfrost: many letters, and the list knows the word
-{ const L = new Set(); let n = 0, f = 0; const T = Date.now(); while (n < 1200 && Date.now() - T < 20000) { const r = g.generate({ game: "1", cls: "any", tone: "mixed", chips: [mage], avoid: [] }); if (!r) continue; n++; if (r.template !== "fore") continue; f++; L.add(r.name[0]); if (!r.parts.some(p => p.source && p.source.id === mage) && !(r.via || []).length) bad.push(r.name + " lost its pick"); if (r.parts.some(p => p.word && !r.name.includes(p.word))) bad.push(r.name + " lists a word it hasn't got"); }
+{ const L = new Set(); let n = 0, f = 0; const T = g.clock(); while (n < 1200 && g.clock() - T < 20000) { const r = g.generate({ game: "1", cls: "any", tone: "mixed", chips: [mage], avoid: [] }); if (!r) continue; n++; if (r.template !== "fore") continue; f++; L.add(r.name[0]); if (!r.parts.some(p => p.source && p.source.id === mage) && !(r.via || []).length) bad.push(r.name + " lost its pick"); if (r.parts.some(p => p.word && !r.name.includes(p.word))) bad.push(r.name + " lists a word it hasn't got"); }
   out.push("front pieces " + (f / n * 100).toFixed(1) + "% " + L.size + " letters"); if (n > 400 && (f < n * 0.015 || L.size < 8)) bad.push("few front pieces"); }
 // your own words are never cut
 const own = g.ownWord("Grimbeard"); if (own) for (let i = 0; i < 150; i++) { const r = g.generate({ game: "1", cls: "any", tone: "mixed", chips: [own.id], avoid: [] }); if (r && !r.name.includes("Grimbeard")) bad.push("own word cut: " + r.name); }

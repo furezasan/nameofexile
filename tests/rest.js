@@ -1,8 +1,8 @@
 // The rest of a line with somebody else in it: DominusCantHideFromMe, PietyWithFury, DefendIzaro. What it takes is really in the line it credits
-const g = require("./load.js"), bad = [], t0 = Date.now(), flat = s => s.toLowerCase().replace(/[^a-z]/g, ""), kinds = { tail: 0, can: 0, is: 0, call: 0 }, seen = new Set();
+const g = require("./load.js"), bad = [], t0 = g.clock(), flat = s => s.toLowerCase().replace(/[^a-z]/g, ""), kinds = { tail: 0, can: 0, is: 0, call: 0 }, seen = new Set();
 const picks = ["Dominus", "Cyclone", "Mageblood"].map(n => g.entries.find(e => e.name === n).id);
 let n = 0, hits = 0, picked = 0;
-while (Date.now() - t0 < 24000 || (seen.size < 20 || !picked || Object.values(kinds).includes(0)) && Date.now() - t0 < 70000) {      // longer on a busy computer
+while (g.clock() - t0 < 24000 || (seen.size < 20 || !picked || Object.values(kinds).includes(0)) && g.clock() - t0 < 70000) {      // longer on a busy computer
   const pick = n % 2 ? picks[(n >> 1) % 3] : null, r = g.generate({ game: String(1 + (n >> 1) % 2), cls: ["any", "witch"][(n >> 2) % 2], tone: ["mixed", "epic", "silly"][n % 3], chips: pick ? [pick] : [], avoid: [] });
   n++;
   if (!r || r.template !== "told-rest") continue;

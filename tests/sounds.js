@@ -1,8 +1,8 @@
 // Names made for the ear: each kind comes up, does what it promises, and shows the pick. Only echoes and mirrors say a word twice
 const g = require("./load.js"), bad = [], seen = {}, find = n => g.entries.find(e => e.name === n && !["quote", "mechitem", "socket"].includes(e.cat)).id;
 const KINDS = ["letter", "echo", "mirror", "overlap", "vowel", "beat", "initials", "count"], SETS = [["Fire"], ["Righteous Fire"], ["Headhunter"], ["Curse", "Cyclone"], ["Fire", "Blood"], ["Chaos Orb"], ["Kitava"], []];
-let n = 0; const T = Date.now();
-while (Date.now() - T < 30000) {
+let n = 0; const T = g.clock();
+while (g.clock() - T < 30000) {
   const picks = SETS[n % SETS.length], mine = n % 3 === 0, tone = ["epic", "mixed", "silly"][n % 7 % 3], ids = picks.map(find); n++;
   const r = g.generate({ game: "1", cls: mine ? "witch" : "any", asc: mine ? "necromancer" : undefined, tone, chips: ids, avoid: [] });
   if (!r) continue;

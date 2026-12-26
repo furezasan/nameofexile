@@ -1,5 +1,5 @@
 // The one check (src/generator/making/21-worth-showing.js): every rule catches what it is there for, and no name gets past them, whichever way it was made
-const g = require("./load.js"), bad = [], T = Date.now(), find = (n, c, v) => g.entries.find(e => e.name === n && e.cat === c && (!v || e.game === v || e.game === "b")), src = e => ({ id: e.id, name: e.name, cat: e.cat });
+const g = require("./load.js"), bad = [], T = g.clock(), find = (n, c, v) => g.entries.find(e => e.name === n && e.cat === c && (!v || e.game === v || e.game === "b")), src = e => ({ id: e.id, name: e.name, cat: e.cat });
 const shaper = find("The Shaper", "boss"), kitava = find("Kitava", "god") || find("Kitava", "boss"), two = g.entries.find(e => e.game === "2" && e.cat === "unique"), O = { game: "1", cls: "any", tone: "mixed", chips: [] }, N = (name, parts, template) => ({ name, template: template || "told-fuse", parts: parts || [] });
 for (const [k, r, o] of [["letters", N("Ab")], ["letters", N("AVeryLongNameThatHasNoRoomAnywhere")], ["letters", N("Two Words")], ["blocked", N("Nazi")], ["never", N("OathOfKitava"), { never: [kitava.id] }], ["article", N("WasIAOracle")], ["article", N("AnTemplar")], ["stumbles", N("TheTheGrove")], ["stumbles", N("OathOfThe")], ["title", N("KingAtziri")],
   ["twice", N("TopazDoomedTopazPal", [{ word: "Topaz" }, { word: "Doomed" }, { word: "Topaz" }, { word: "Pal" }])], ["game", N("OathOf" + two.full.slice(0, 8), [{ word: two.full.slice(0, 8), source: src(two) }])], ["league", N("AbyssValdo", [{ word: "Abyss", source: src(shaper) }]), { chips: [shaper.id] }],
@@ -8,7 +8,7 @@ for (const [k, r, o] of [["letters", N("Ab")], ["letters", N("AVeryLongNameThatH
 for (const [r, o] of [[N("OathOfKitava", [{ word: "Kitava", source: src(kitava) }]), { chips: [kitava.id] }], [N("KingKaom")], [N("QueenAtziri")]]) if (g.allWrong(r, { ...O, ...o }).filter(k => k !== "met").length) bad.push(r.name + " is turned down: " + g.allWrong(r, { ...O, ...o }));
 const R = Math.random, P = l => l[Math.floor(R() * l.length)], CATS = /^(?:boss|god|league|unique|skill|place|concept|mechanic)$/, of = { 1: [], 2: [] }, own = ["Grimbeard", "McFly", "Pal"].map(w => g.ownWord(w).id), n = {}, slips = {}; let before = null;
 for (const e of g.entries) if (!e.hidden && CATS.test(e.cat)) for (const v of ["1", "2"]) if (e.game === "b" || e.game === v) of[v].push(e);
-while (Date.now() - T < 24000) {
+while (g.clock() - T < 24000) {
   const way = P(["plain", "pick", "picks", "typed", "never", "kept", "kept", "vaal"]), game = P(["1", "2"]), c = R() < 0.5 ? P(window.NOE_GAME_CLASSES[game]) : null, one = () => P(of[game]).id;
   let o = { game, cls: c ? c.key : "any", asc: c && R() < 0.6 ? P(c.asc).replace("@", "") : null, tone: P(["epic", "mixed", "silly"]), size: P(["mixed", "mixed", "short", "long"]), avoid: [], never: way === "never" ? [one()] : [], chips: way === "plain" || way === "vaal" ? [] : way === "picks" ? [one(), one()] : way === "typed" ? [P(own)] : [one()] }, r;
   if (way === "vaal") { if (!before) continue; o = { ...before.o, never: [], from: before.r, locks: [] }; r = g.vaal(before.r.name, o); }
