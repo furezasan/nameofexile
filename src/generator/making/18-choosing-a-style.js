@@ -18,19 +18,7 @@
     const GROUP_LEAN = { epic: { talk: 0.15, run: 0.8 }, mixed: { talk: 1.3 }, silly: { talk: 3.5, patterns: 3.5, tied: 0.65 }, sillyPick: { talk: 5, patterns: 7, tied: 0.55 }, meta: { patterns: 3.5, talk: 0.3 } };
     /* The styles of each group, weighed against each other only. The columns are those of GROUPS */
     const SHARES = {
-      ties: {
-        ties:       [  15,    14,    26,      0,       0,       0,     0,     0],     // AnglerWithoutBait: the pick by what it is tied to, without its name
-        company:    [   9,     9,    28,     10,       0,       0,     0,    10],     // SirusGuardsTheCrown: the pick and what the game ties it to
-        vow:        [  16,    16,    14,      0,       0,       0,     0,     0],     // TheKingsBurntBride, KindledByTheMists: somebody, and what is between you
-        tie:        [ 1.5,   1.5,   1.5,      0,       2,     2.1,     0,     0],     // who the class knows
-        patron:     [   0,     0,     0,      0,     7.1,     3.1,     0,     0],     // the ascendancy's patron, and what they say
-        story:      [ 1.5,   1.5,   1.5,      0,     0.5,     0.6,   0.8,     0],     // what happened to it
-        classStory: [   0,     0,     0,      0,     2.6,     2.7,     0,     0],     // RenlysFoundling: the class's own story
-        item:       [   2,     2,   2.5,      0,       0,       0,     0,     0],     // divination cards and lore ties
-        kin:        [ 1.5,   1.5,   1.5,      0,       0,       0,     0,     0],     // its relatives
-        tied:       [   0,     0,     0,     40,       0,       0,     0,    40],     // KaomLostTheFrozenHeart: two picks the game ties together
-        heir:       [   0,     0,     0,      6,       0,       0,     0,     6],     // KaomsAegis: a relative owns the other
-      },
+      ties: Object.fromEntries(Object.entries(TIES).map(([id, style]) => [id, style.shares])),      // 17-tied-to-it.js
       lines: {
         said:       [  22,    22,   110,     45,      22,      22,    28,    45],     // HeSeemsSoGentle, UnforgivingPier: what somebody says, as it is or with room for the pick
         voice:      [  25,    29,    29,     24,      21,      23,    15,    24],     // FallBeforeKaom: a real line with a word of yours in it
@@ -80,8 +68,6 @@
       fuse: { tries: 12, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 0.4 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 0.4 : 1), make: c => fuseTale(c.game, c.recent, c.picks, c.eyes) },
       capsule: { tries: 4, tune: c => (c.tone === "epic" && c.picks ? (curClass ? 0.95 : 1.3) : 1) * (c.e && ({ meta: 0.45, quote: 0.45, mtx: 0.6 })[c.e.cat] || 1), make: c => { const typed = c.picks ? c.picks.filter(e => e.cat === "own") : []; return typed.length > 1 ? null : ascTale(c.game, c.recent, typed.length ? typed : c.picks, c.eyes); } },
       said: { tries: 16, extra: true, tune: c => saidRich(c) * (curClass && c.e && ["boss", "god", "writing", "concept"].includes(c.e.cat) ? 0.4 : 1), make: saidTale },      // with a class chosen, the class is to be seen too
-      ties: { tries: 6, extra: true, tune: c => tieRich(c.e, c.game) * (c.e && ["boss", "god"].includes(c.e.cat) ? 2 : 1), make: tieTale },      // people are named often enough
-      company: { tries: 8, make: companyTale },
       voice: { tries: 14, make: voiceTale },
       reuse: { tries: 4, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 5 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 4 : 1), make: c => (c.picks && c.picks.length > 1 ? togetherTale(c) : reuseTale(c)) },
       remix: { tune: c => (c.tone === "silly" ? 0.25 : c.tone === "epic" ? 0.5 : 1), make: c => c.remix() },
@@ -91,26 +77,18 @@
       react: { make: c => reactTale(c.game, c.recent, c.e) },
       active: { tune: c => (activeOf(c.e) ? 2.7 : 1), make: c => activeTale(c.game, c.recent, c.e, c.asc || "game " + c.game) },
       broad: { make: c => broadTale(c.game, c.recent, c.e) },
-      item: { make: c => itemTale(c.game, c.recent, c.e) },
       trait: { make: c => traitTale(c.game, c.recent, c.e) },
       base: { make: c => { const e = c.e || classEntry(curAsc || curClass, c.game); return e && baseTale(c.game, c.recent, e, c.asc || curClass); } },
-      kin: { tune: c => (nextTo.has(c.game + "|" + c.e.name) ? 2.1 : 1), make: c => kinTale(c.game, c.recent, c.e) },
       branch: { make: c => branchTale(c.game, c.recent, c.e, c.asc) },
       gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
+      ...TIES,
       ...EAR,
       ...JOINED,
       ...RUN,
       ...TALK,
-      vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
       flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 5.5 : 11) : tauntsFor(c.e, c.game).length < 9 ? 6 : 2.5) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
-      story: { tune: loud, make: c => storyName(c.game, c.recent, c.e) },
-      classStory: { tune: loud, make: c => { const e = classEntry(curClass, c.game); return e && storyName(c.game, c.recent, e); } },
-      tie: { tune: c => (c.e && !["boss", "god"].includes(c.e.cat) ? 0 : loud(c) * (c.tone === "epic" && !c.e ? 1.5 : 1)), make: c => tieName(c.game, c.recent, c.e) },
-      patron: { tune: c => loud(c) * (c.tone === "epic" ? 1.67 : 1), make: c => patronTale(c.game, c.recent, c.asc) },
       line: { tries: 4, tune: c => (c.e && c.e.cat === "quote" ? (curClass ? 42 : 75) : c.picks.some(e => LINELESS.has(e.cat)) ? 0 : loud(c) * (c.tone === "epic" ? 2 : 1)), make: c => c.e && c.e.cat === "quote" ? pickedLine(c) : (p => lineTale(c.game, c.recent, [...new Set(p.themes.flatMap(t => byTheme.get(t) || []))], wordsFor(p, c.game)))(pick(c.picks)) },
-      tied: { tries: 5, tune: c => (c.picks.length > 2 ? 3 : 1), make: tiedTale },
-      lines: { tries: 14, tune: c => (c.picks.length > 2 ? 3 : 1), make: twoGaps },
-      heir: { tries: 6, tune: c => (c.picks.length > 2 ? 2 : 1), make: mixTale("heir") }
+      lines: { tries: 14, tune: c => (c.picks.length > 2 ? 3 : 1), make: twoGaps }
     };
     let groupTurn = null;      // settled for one name while it is made: { tied, name: the group, out: those with nothing to say }
     const toneLean = (tone, g, picks) => (tone === "silly" && picks > 1 ? 1 : (GROUP_LEAN[tone === "silly" && picks ? "sillyPick" : tone] || {})[g] || 1);

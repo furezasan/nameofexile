@@ -61,8 +61,6 @@
       return said.sort((a, b) => b.length - a.length)[0] || (any && l.length ? l[l.length - 1].w : null);
     }
     const KIN_DULL = wordsThatAre("dull of relatives");
-    const KIN_NAMES = ["{s}And{a}", "KinOf{s}And{a}", "{a}HeirOf{s}", "{a}Remembers{s}", "{s}Before{a}", "{a}After{s}", "Neither{s}Nor{a}", "{a}KinTo{s}", "Between{s}And{a}", "{a}Outlived{s}", "{s}Taught{a}"];
-    const KIN_JOKES = ["{s}IsJust{a}", "{s}IsFake{a}", "{a}IsBetter{s}", "{s}WithExtra{a}", "{a}OrFake{s}", "{a}LostTo{s}", "{s}BeatMy{a}", "{s}EnviesMy{a}", "{a}Dumped{s}"];
     const BRIDGE_PICK = ["{w}Of{a}", "{w}Of{a}", "{a}And{w}", "{a}Made{w}", "{w}And{a}", "The{w}Of{a}", "{a}Needs{w}", "{w}Before{a}", "The{w}And{a}", "{w}Knew{a}", "{a}BecameThe{w}", "{a}InThe{w}"];
     const BRIDGE_CLASS = ["{w}ForThe{t}", "{w}ForThe{t}", "The{t}Sent{w}", "{w}OfThe{t}", "The{t}Kept{w}", "{w}UnderThe{t}", "The{t}Feared{w}"];
     const BRIDGE_JOKES = ["My{w}Dropped{a}", "The{w}AteMy{a}", "{w}StoleMy{a}", "No{a}InMy{w}", "{a}ButWith{w}", "WhoPut{a}InMy{w}", "{w}CostMe{a}", "Bad{w}Good{a}", "{a}VersusMy{w}", "{w}Hates{a}"];
@@ -80,19 +78,6 @@
       const t = toClass ? pick(p.titles) : null;
       const forms = (toClass ? BRIDGE_CLASS : curTone === "silly" ? BRIDGE_JOKES : BRIDGE_PICK).filter(f => !named || !/(?:The|My)\{w/.test(f));
       return joinTwo(pick(forms), "w", w, src, toClass ? "t" : "a", toClass ? t : a, toClass ? whose : e, recent, "told-bridge");
-    }
-    function kinTale(game, recent, e) {
-      if (["own", "meta", "build", "quote", "mtx", "class", "league", "expansion"].includes(e.cat)) return null;
-      const near = nextTo.get(game + "|" + e.name) || [];
-      if (near.length && dice() < 0.7) {      // the passive next to it on the tree
-        const n = pick(near), x = entries.find(y => (y.cat === "notable" || y.cat === "keystone") && y.name === n && (y.game === "b" || y.game === game)), s = x && thingWord(x), a = thingWord(e);
-        return s && a && !KIN_DULL(s) ? joinTwo(pick(curTone === "silly" ? KIN_JOKES : KIN_NAMES), "s", s, x, "a", a, e, recent, "told-kin") : null;
-      }
-      const a = shortWord(e, true), list = a ? siblings(e, game) : [];
-      if (!list.length) return null;
-      const x = pick(list), s = shortWord(x);
-      if (!s || s.toLowerCase() === a.toLowerCase()) return null;
-      return joinTwo(pick(curTone === "silly" ? KIN_JOKES : KIN_NAMES), "s", s, x, "a", a, e, recent, "told-kin");
     }
     function joinTwo(form, k1, w1, src1, k2, w2, src2, recent, template) {
       if (!form.includes("{" + k1 + "}")) return null;

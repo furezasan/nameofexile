@@ -351,23 +351,6 @@
     }
     const loreOf = e => loreFor(e).filter(tieHere);
     const loreFor = e => loreTies.get(e.name.toLowerCase()) || (["boss", "god"].includes(e.cat) && !NAMESAKES.test(e.name) && loreTies.get(e.name.replace(/^(?:The|Count|Queen|King|General|High Templar) /, "").split(/[ ,]/)[0].toLowerCase())) || [];
-    function itemTale(game, recent, e) {
-      const cards = game === "1" && e.game !== "2" ? cardTies.get(e.name.toLowerCase()) || [] : [], lore = curTone === "silly" ? [] : loreOf(e);
-      if (!cards.length && !lore.length) return null;
-      const t = pick(cards.length && lore.length ? (dice() < 0.6 ? cards : lore) : cards.length ? cards : lore);
-      let tales;
-      if (t.P) tales = [`${t.I}Remembers${t.P}`, `${t.P}SpokeOf${t.I}`, `${t.I}And${t.P}`, `${t.P}Knew${t.I}`];
-      else {
-        const { C, the, n } = t, plural = /[^su]s$/.test(C), v = w => (plural ? w : w + "s"), R = t.R.includes(C) ? "" : t.R, one = !plural && !/^(?:No|One|An?|The|Last)(?=[A-Z])/.test(C), many = t.one && n > 2 && n < 13;
-        tales = curTone === "epic" ? (R ? [`${the}${C}Promised${R}`, `${R}From${the}${C}`, `${the}${C}${v("Bring")}${R}`, `${R}Awaits${the}${C}`] : [])
-          : [...(R ? [`${C}For${R}`, `${C}Became${R}`, `${C}${v("Owe")}Me${R}`] : []), `WaitingOn${the}${C}`, ...(n > 1 && one ? [`One${C}Short`] : []), ...(many ? [`${COUNT_WORDS[n - 1]}${C}sOneToGo`, `${COUNT_WORDS[n]}${C}sLater`] : [])];
-        if (curTone === "silly") tales.push(`Vendored${the}${C}`, `SoldMy${C}`, `${C}DidntDrop`, many ? `Still${COUNT_WORDS[n - 1]}${C}sShort` : `No${C}ForMe`);
-      }
-      const word = t.P && !tales[0].includes(joined(e.name)) ? t.P : joined(e.name), ok = tales.filter(x => x.length <= MAX_LEN && x.includes(word) && !recent.has(x.toLowerCase()));
-      if (!ok.length || dice() * 10 > ok.length * (cards.length + lore.length)) return null;       // Kitava has one such item, and two names from it
-      const name = pick(ok);
-      return { name, template: "told-item", pattern: null, parts: [{ word, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     const thingsOwnedBy = new Map();
     yield;
     for (const e of entries) if (e.cat !== "quote" && e.cat !== "mtx") {

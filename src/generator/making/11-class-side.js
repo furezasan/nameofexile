@@ -152,21 +152,6 @@
       if (e.full.length < MIN_LEN || e.full.length > MAX_LEN || recent.has(e.full.toLowerCase())) return null;
       return { name: e.full, template: "told-line", pattern: null, parts: [{ word: e.full, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(e.full, splitCamel(e.full), { id: "quote" }) };
     }
-    // The ascendancy's patron: ChosenByTheKing, or something they said
-    function patronTale(game, recent, asc) {
-      const here = e => (e.game === "b" || e.game === game) && !recent.has(e.full.toLowerCase()), src = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null);
-      const p = asc && THEMES.patronOf(asc, game);
-      if (!p) return null;
-      const cls = entries.find(e => e.cat === "class" && !e.isBaseClass && e.name.toLowerCase() === asc.toLowerCase()), x = dice();
-      // a patron before the class's own barks: they are many, and everyone of that class has them
-      if (x < 0.3) { const s = pick(p.speakers.filter(s => (bySpeaker.get(s) || []).some(here))) ; return s ? lineTale(game, recent, bySpeaker.get(s), [...p.images, ...p.titles].filter(w => okWord(w) && w.length < 11).map(w => ({ w, name: THEMES.NAMES.has(w), src: entryCalled(w) || cls }))) : null; }
-      const lore = [...THEMES.ascLore(game, asc).names].filter(w => THEMES.NAMES.has(w)), god = lore.length && dice() < 0.45 ? pick(lore) : null;
-      const image = x > 0.62, t = image ? pick(p.images) : god || pick(p.titles), the = !image && !god ? "The" : "", s = t + (/s$/.test(t) ? "" : "s"), from = w => entryCalled(w) || cls, src2 = from(t), others = p.images.filter(w => w !== t && !sameSaid(w, t)), two = image && others.length ? pick(others) : null, tale = pick(IMAGE_TALE.filter(f => two || !f.includes("{b}")));      // a second picture of theirs, not the same word every time: BeneathPenitenceAndVerdict
-      const name = image ? (dice() < 0.5 ? t + pick(IMAGE_KIN) : god ? pick(IMAGE_OF) + t + "Of" + god : tale.replace("{a}", t).replace("{b}", two))
-        : !(the && /s$/.test(t)) && dice() < 0.45 ? the + s + pick(OF_PATRON) : pick(FOR_PATRON) + the + t;
-      if (name.length > MAX_LEN || recent.has(name.toLowerCase()) || !valid(name, [{ w: t, pos: "n", src: src2 }], {})) return null;
-      return { name, template: image ? "told-image" : "told-patron", pattern: null, parts: [{ word: t, source: src(src2) }, ...[two, god].filter(w => w && w !== t && splitCamel(name.replace(t, " ")).join("").includes(w)).map(w => ({ word: w, source: src(from(w)) }))], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     // The entry of the chosen class or ascendancy
     const classOf = new Map(), classEntry = (name, game) => {
       const k = game + "|" + String(name).toLowerCase();

@@ -12,7 +12,7 @@ whirling gathering electrocuting freezing shattering splitting lancing dominatin
 volcanic seismic lethe agnostic third last risen abyssal void vaal weary bloody icy stormy hungry angry mighty wary hasty heavy empty dusty rusty
 gloomy murky misty smoky fiery frosty thorny stony bony hoary lofty worthy unworthy lonely lovely deadly ghostly ghastly sickly wily steady ready
 greedy needy filthy wealthy healthy crafty sturdy hardy ugly silly shiny
-wide dual big ample benevolent cool fast fireproof heartbound otherworldly radiant verdant constant fervid unlucky thick potent ornate fragile unbreakable unstoppable incorruptible
+wide dual big ample benevolent cool fast fireproof heartbound otherworldly radiant verdant constant fervid unlucky thick potent ornate fragile unbreakable unstoppable incorruptible lucky
 
 [describing in names]
 // These describe as well, but are filed as things in the game's own names
@@ -35,7 +35,7 @@ invisible abominable vulnerable feverish venomous remarkable
 [not describing]
 // They end like a describing word and are none
 lightning ring king spring wing sting string offering serpent torment descent element servant giant tyrant seed creed steed speed breed greed portal
-crystal metal relic hive ascendant harbinger covenant warden talisman bloodseeker pendant conduit essence attunement inoculation magic pact
+crystal metal relic hive ascendant harbinger covenant warden talisman bloodseeker pendant conduit essence attunement inoculation magic pact nothing
 
 [for a person]
 // Describing words that stand for somebody: KaomTheForsaken

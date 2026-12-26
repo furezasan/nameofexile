@@ -72,6 +72,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
 | `src/generator/shared/` | Patterns and word lists. `03-patterns.js` holds the general patterns, each with its odds and its own rules, and `patternOdds` below them says how often one comes up |
 | `src/generator/making/17-saying-the-tie.js` | Names told by what the graph ties a pick to: when it is their turn, which relative comes in, and the words for each kind of tie. How far each tie counts is in `09-relatives.js` |
+| `src/generator/making/17-tied-to-it.js` | Names about whom and what the game ties a pick to (vows, company, relatives, the class's own people), with the odds of each at the top. What is tied to what is in `15-what-ties-to-what.js` |
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |

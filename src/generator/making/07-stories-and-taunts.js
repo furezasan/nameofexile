@@ -15,16 +15,7 @@
       if (/^From /.test(e.desc) && /^[A-Z]/.test(e.name)) for (const t of e.themes) if (/^[a-z]/.test(t) && t !== "physical") byTheme.set(t, [...(byTheme.get(t) || []), e]);
       for (const m of e.desc.matchAll(/([^,]+) line/g)) { const k = m[1].trim(); bySpeaker.set(k, [...(bySpeaker.get(k) || []), e]); }
     }
-    const FOR_PATRON = ["ClaimedBy", "ChosenBy", "MarkedBy", "GriefedBy", "SwornTo", "TributeTo", "PromisedTo", "BoundTo", "SpurnedBy", "LostTo", "WedTo", "OrphanOf", "WidowOf", "ExiledBy", "OwedTo", "GivenTo", "TakenBy"];
-    const OF_PATRON = ["Debt", "Tribute", "Bargain", "Widow", "Oath", "Due", "Favour", "Last", "Own", "Orphan", "Bride", "Penance", "Heir", "Kin", "Thrall"];
-    const IMAGE_KIN = ["Widow", "Kin", "Debt", "Oath", "Vow", "Bride", "Orphan", "Heir", "Tithe", "Martyr", "Keeper", "Child", "Pact", "Penance", "Lament", "Dirge", "Requiem", "Sworn", "Born", "Bound", "Crowned", "Fed", "Wed"].map(x => x);
-    const IMAGE_OF = ["Last", "Final", "First", "Lost"], IMAGE_TALE = ["TheLast{a}", "NoMoreThan{a}", "Beneath{a}And{b}", "{a}And{b}", "{a}WithoutEnd", "OnlyThe{a}Knows", "The{a}Remembers", "AfterThe{a}", "{a}TakesAll", "WhatThe{a}Took", "WhatThe{a}Left", "TheThird{a}", "BeforeThe{a}"];
     // Now and then a name the game has told already: what the ascendancy answers to, its patron's own words, or a line about what was picked
-    const TIE_TALES = {
-      sister: ["SisterOf{n}", "{n}sSister", "Mourn{n}", "SorrySister{n}", "ForMySister{n}", "ACovenWith{n}", "{n}sCoven", "Avenge{n}"],
-      kin: ["KinOf{n}", "{n}sKin", "{n}sHeir", "SwornTo{n}", "OathTo{n}", "ISpeakFor{n}", "{n}WatchesOverMe", "InTheNameOf{n}", "{n}sChampion", "BledBeside{n}"],
-      foe: ["BaneOf{n}", "{n}sBane", "EndOf{n}", "NoMercyFor{n}", "{n}MustFall", "TheDay{n}Fell", "GraveFor{n}", "{n}sReckoning", "{n}sLastFoe", "VengeanceOn{n}", "{n}WillAnswer"]
-    };
     // Stories told whole. The player starts as Exile and ends as Godslayer; Sin made the Beast, and his brother Innocence can burn corruption away.
     const STORIES = [
       // What Sin says of the gods he helps you take: who they were, what they lost
@@ -76,7 +67,7 @@
       servant: ["{a}Serves{b}", "{b}sTrialmaster", "{b}SentThe{a}", "The{a}Of{b}"], foe: ["{a}Against{b}", "{a}Defied{b}", "{b}Fears{a}", "{a}Hunts{b}"], hunter: ["{a}Hunts{b}", "{a}Caught{b}", "{b}Fears{a}", "{b}Escaped{a}"], member: ["{a}OfThe{b}", "{a}sOathToThe{b}", "The{b}Sent{a}", "{a}LeftThe{b}"], slayer: ["{a}Slew{b}", "SlainBy{a}", "{b}sSlayer", "{b}FearsOnly{a}"], raiser: ["RaisedBy{a}", "{a}Raised{b}", "{b}ReturnsFor{a}"], usurper: ["{a}Overthrew{b}", "{a}Against{b}", "DownfallOf{b}"], vessel: ["VesselOf{b}", "{b}sVessel", "{b}Wears{a}"], jailer: ["{a}Chained{b}", "{b}sJailer", "{a}Against{b}", "ChainedBy{a}"], creation: ["{b}Made{a}", "MadeBy{b}", "{b}sCreation"], lover: ["{a}Loved{b}", "ForLoveOf{b}", "{a}And{b}"] };
     yield;
     for (const [a, rel, b, only] of BONDS) {
-      const R = cap(rel), tales = (BOND_TALES[rel] || [R + "Of{b}", "{b}s" + R, "{a}And{b}", "{a}" + R + "Of{b}", "{a}Mourns{b}"]).map(t => t.replace("{a}", a).replace("{b}", b).replace(/ss(?=[A-Z])/, "s")).filter(t => t.length <= MAX_LEN);
+      const R = cap(rel), tales = (BOND_TALES[rel] || [R + "Of{b}", "{b}s" + R, "{a}And{b}", "{a}" + R + "Of{b}", "{a}Mourns{b}"]).map(t => titleSaid(t.replace("{a}", a).replace("{b}", b).replace(/ss(?=[A-Z])/, "s"), [a, b])).filter(t => t.length <= MAX_LEN);
       STORIES.push({ game: only, names: [a, b], of: new RegExp("^(?:The |Count |Queen |King |Sister |Lady |Lord |Captain |Commander |Admiral |General |Emperor |High Templar |Searing )?(?:" + said(a) + (/^(servant|member)$/.test(rel) || /^(Blight|Decay|Labyrinth)$/.test(b) ? "" : "|" + said(b)) + ")(?![a-z'’])"), tales });
     }
     const NAMESAKES = /^(?:Ahuana, Architect|Nashta, The Usurper|Elder Madox|Elder Devourer|Eater of Souls)/;      // Someone else with the same first name
@@ -94,13 +85,6 @@
       if (!tieSources.has(n)) tieSources.set(n, entries.find(e => /^(boss|god|unique)$/.test(e.cat) && new RegExp("\\b" + n + "\\b").test(e.name)) || entries.find(e => new RegExp("\\b" + n + "\\b").test(e.name)));
       return tieSources.get(n);
     };
-    function tieName(game, recent, pick0) {
-      const ties = THEMES.tiesOf(game, curClass).filter(([n]) => !pick0 || pick0.name.replace(/^(?:Count|King|Captain|Viper|High Templar) /, "").split(/[ ,]/)[0] === n);
-      if (!ties.length) return null;
-      const [n, k] = pick(ties), name = pick(TIE_TALES[k]).replace("{n}", n).replace(/ss(?=[A-Z])/, "s"), e = pick0 || entryCalled(n) || tieSource(n);
-      if (name.length > MAX_LEN || recent.has(name.toLowerCase())) return null;
-      return { name, template: "told-tie", pattern: null, parts: [{ word: n, source: e ? { id: e.id, name: e.name, cat: e.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
-    }
     // An item in its own words: Radiant Grief -> NoManBurnsAlone. Something broad speaks through the items that are about it: Fire, Ignite
     const flavourOf = new Map();
     yield;
