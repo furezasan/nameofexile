@@ -58,6 +58,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `data/people.txt`, `data/class-lore.txt`, `data/bodies.txt` | Who belongs together, what a class or ascendancy has to do with, and what creatures are made of. `tools/build-people.mjs` makes `js/people.js` from them |
 | `data/fact-words.txt` | What a known fact of a name brings up: Karui make, a cave, a body armour. `tools/build-facts.mjs` collects the facts from the game files; `graph/facts.js` has them for the graph's pages |
 | `tools/fetch-creatures.mjs` | Looks up creatures the game files leave without a type, each once, for `tools/build-facts.mjs` |
+| `data/stories.txt` | The guided stories of the graph, step by step. `tools/build-stories.mjs` makes `graph/stories.js`, and stops at a step that no line from the game backs up |
 | `data/memes.txt` | Which of the players' own words are memes, and where they come from |
 | `data/dev-lore.txt` | Lore the developers told on the forum and not in the game, each with its post and whether they were sure |
 | `data/traits.txt`, `data/atlas-topics.txt` | What a unique is famous for, what an atlas passive is about, and the words for each. Also in `js/words.js` |

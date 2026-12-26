@@ -64,8 +64,12 @@ for (const [a, how, b] of [["Kaom", "slew", "Akoya"], ["Akoya", "was slain by", 
 for (const g of ["Kitava", "Sin", "Innocence", "Solaris", "Lunaris", "Hinekora", "Tukohama"]) if (D.cats[D.nodes[find(g)][1]][0] !== "God") bad.push(g + " is a god");
 const seen = new Set(); for (const n of D.nodes) { const k = n[0] + n[1]; if (seen.has(k)) bad.push("twice: " + n[0]); seen.add(k); }
 const css = readFileSync(join(root, "graph/index.html"), "utf8"); if (/wiki/i.test(css + readFileSync(join(root, "graph/graph.js"), "utf8"))) bad.push("a wiki named outside the credits");
-// A page for every kind of name has an address of its own, which no name was given
-for (const i of [...Object.values(D.ids), ...Object.values(R.ids)]) if (/^all-/.test(i)) bad.push(i + " is the address of a name and may be that of a kind");
+// Pages for the kinds of names, the regions, the stories and the search have addresses of their own, which no name was given
+for (const i of [...Object.values(D.ids), ...Object.values(R.ids)]) if (/^(?:all|region|story)-|^lore$/.test(i)) bad.push(i + " is the address of a name and may be that of another page");
+// The stories: as data/stories.txt has them, every step a tie of the graph with its line
+require(join(root, "graph/stories.js")); const told = readFileSync(join(root, "data/stories.txt"), "utf8").split(/\r?\n/).filter(l => l && !l.startsWith("//")), steps = window.NOE_STORIES.flatMap(s => s[1]), first = i => name(i).split(", ")[0];
+if (told.filter(l => l[0] === "[").map(l => l.slice(1, -1)).join() !== window.NOE_STORIES.map(s => s[0]).join() || told.filter(l => l[0] !== "[").join() !== steps.map(([a, does, b]) => [first(a), does, first(b)].join(" | ")).join()) bad.push("graph/stories.js is not data/stories.txt: node tools/build-stories.mjs");
+for (const [a, does, b] of steps) if (!D.links.some(l => l[6] >= 0 && (l[0] === a && l[1] === b && l[3] === does || l[1] === a && l[0] === b && l[4] === does))) bad.push("a step of a story without its line: " + first(a) + " " + does + " " + first(b));
 // Tracing, with the page's own code: no change of game at a place or an item, no name twice, and leagues only when nothing else joins them
 const page = readFileSync(join(root, "graph/graph.js"), "utf8"), cut = (a, b) => { const i = page.indexOf(a), j = page.indexOf(b, i); if (i < 0 || j < 0) throw new Error("graph.js has changed: " + a); return page.slice(i, j); };
 const { N, ways } = new Function("D", '"use strict";' + cut("const PEOPLE", "const GROUPS") + cut("const COST", "for (const [i, l] of D.places)") + "let game = 0;" + cut("const inGame", "const ties") + cut("const passed", "const wayTo") + "return { N, ways };")(D);

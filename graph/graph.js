@@ -52,6 +52,7 @@
   const PLURAL = { Unique: "Unique Items", Key: "Keys", Class: "Classes", Currency: "Currency", Viscera: "Viscera", "Rune & Tattoo": "Runes And Tattoos", "Letter & Journal": "Letters And Journals", "Ailment & Curse": "Ailments And Curses", "Item Prefix": "Item Prefixes", "Item Suffix": "Item Suffixes", "Event Ascendancy": "Event Ascendancies" };
   const kinds = new Map(D.cats.map(([kind, colour]) => { const name = PLURAL[kind] || kind + "s"; return [kind, { name, short: name, title: "", kind, colour, all: true, game: 0, out: [], slug: "all-" + name.toLowerCase().replace(/ /g, "-") }]; }));
   for (const k of kinds.values()) slugs.set(k.slug, k);
+  let lead = null;      // what the panel leads you through beside the map, when no name is open: a region, a story or a search
   let game = 0, me = null, end = null, turn = 0, trail = [];
   const rank = o => (o.type === FORM ? -1 : o.type), label = o => (o.type === FORM ? o.to.name : o.to.kind === "Act" || o.type === CAME && o.to.kind === "League" && o.to.game ? o.to.short + (game ? "" : " (" + GAMES[o.to.game] + ")") : o.to.short), GAMES = ["", "PoE1", "PoE2"];
   const inGame = o => !game || !o.game || o.game === game;
@@ -466,7 +467,7 @@
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     map.style.filter = shade > 0.01 ? `blur(${(shade * 5).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
     const whose = !chosen && area && area.dots.some(d => on(d) && px(d) > 0 && py(d) > 0 && px(d) < W && py(d) < H) ? area : null;      // the region whose button is pointed at, if it's in view
-    const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
+    const step = !chosen && !area && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     if (follow()) draw(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
@@ -485,26 +486,29 @@
       g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); trace(l); g.stroke();
     }
     // from one dot's colour to the other's, meeting in the middle
-    if (near) for (const l of lit) if (whose ? l.a.in === whose && l.b.in === whose : l.a === chosen || l.b === chosen) {
+    if (near && !step) for (const l of lit) if (whose ? near.has(l.a) && near.has(l.b) : l.a === chosen || l.b === chosen) {
       const ramp = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)); ramp.addColorStop(0.15, l.a.n.colour); ramp.addColorStop(0.85, l.b.n.colour);
       strokes([l], whose ? 0.65 : 0.95, whose ? 1.1 : 1.6, ramp);
     }
+    // a story so far, the step it is at the brightest
+    if (step) step.forEach(([a, b], i) => { const ramp = g.createLinearGradient(px(a), py(a), px(b), py(b)), now = i === step.length - 1; ramp.addColorStop(0.15, a.n.colour); ramp.addColorStop(0.85, b.n.colour); strokes([{ a, b }], now ? 1 : 0.4, now ? 2.4 : 1.2, ramp); });
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
     for (const s of spots) {
       if (hidden && hidden.has(s)) continue;
       const x = px(s), y = py(s); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
-      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? 0.25 : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen ? 2 : 0); g.fillStyle = s.n.colour;
+      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? 0.25 : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen || step && step[step.length - 1].includes(s) ? 2 : 0); g.fillStyle = s.n.colour;
       // Out of focus, a dot opens into a disc of light, as in a photo
       if (wideOpen > 0.1) { const R = r + wideOpen * (0.5 + (s.rank * 7 % 10) / 10), f = a / light * thin; g.globalAlpha = f * 0.1 * shade; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill(); g.globalAlpha = f * 0.15 * shade; g.lineWidth = 2; g.strokeStyle = s.n.colour; g.stroke(); }
       if (s.rank < 90 || s === chosen) { g.globalAlpha = a * 0.14; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.3); g.fill(); }
       g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
     }
-    // The region whose button is pointed at is out of view: a soft light at the edge, on the side where it lies
-    if (area && !whose && !chosen) {
-      const dx = px(area) - W / 2, dy = py(area) - H / 2, far = Math.min(W / 2 / (Math.abs(dx) || 1), H / 2 / (Math.abs(dy) || 1)), X = W / 2 + dx * far, Y = H / 2 + dy * far, R = Math.min(150, Math.min(W, H) * 0.24);
-      const glow = g.createRadialGradient(X, Y, 0, X, Y, R); for (const [at, a] of [[0, 0.6], [0.25, 0.4], [0.6, 0.12], [1, 0]]) glow.addColorStop(at, `rgba(226, 189, 116, ${a})`);
-      g.globalAlpha = light; g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
+    // The region whose button is pointed at is out of view: a hint of light along the edge, on the side where it lies. Long and shallow, and rounder into a corner
+    if (area && area.text && !whose && !chosen) {
+      const dx = px(area) - W / 2, dy = py(area) - H / 2, a = W / 2 / (Math.abs(dx) || 1), b = H / 2 / (Math.abs(dy) || 1), far = Math.min(a, b), X = W / 2 + dx * far, Y = H / 2 + dy * far;
+      const beside = a < b, room = Math.min(1, (beside ? Math.min(Y, H - Y) : Math.min(X, W - X)) / (Math.min(W, H) * 0.35)), long = mix(190, Math.min(W, H) * 0.42, room), deep = mix(190, 62, room);
+      const glow = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (let i = 0; i <= 8; i++) glow.addColorStop(i / 8, `rgba(226, 189, 116, ${(mix(0.62, 0.34, room) * (1 - i / 8) ** 2).toFixed(3)})`);
+      g.save(); g.translate(X, Y); g.scale(beside ? deep : long, beside ? long : deep); g.globalAlpha = light; g.fillStyle = glow; g.fillRect(-1, -1, 2, 2); g.restore();
     }
     const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { g.globalAlpha = 1; return; }
     // Names, the loudest first, never on top of one another
@@ -517,7 +521,8 @@
     const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
     const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near && r !== whose ? 0.35 : 1, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
-    if (near) { if (chosen) name(chosen, 20, 1); else title(whose); [...near].filter(on).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
+    if (near) { if (chosen) name(chosen, 20, 1); else if (whose && whose.text) title(whose); else if (step) step[step.length - 1].slice().sort((a, b) => px(a) - px(b)).forEach((s, i) => { g.font = "500 20px Spectral, Georgia, serif"; const wd = g.measureText(s.n.short).width; if (i || px(s) - s.r * big - 14 - wd < 0) name(s, 20, 1); else put(s.n.short, px(s) - s.r * big - 8 - wd, py(s), g.font, ink.text, 1, 20); });      // one to the left and one to the right, so neither hides the other
+      [...near].filter(s => on(s) && !(step && step[step.length - 1].includes(s))).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
     if (wide < 3.2) for (const r of regions) if (r.text && r !== whose) title(r);
     if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
@@ -531,10 +536,10 @@
   {
     const m = map, down = new Map(); let moved = 0, gap = 0, held = null;
     const drop = () => { if (held) { held.hold = null; held = null; warm = 0; } };
-    m.addEventListener("pointerdown", e => { m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(e.offsetX, e.offsetY, 9) : null; });
+    m.addEventListener("pointerdown", e => { hush(); m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(e.offsetX, e.offsetY, 9) : null; });
     m.addEventListener("pointermove", e => {
       const was = down.get(e.pointerId);
-      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9); if (s !== over) { over = s; m.classList.toggle("over", !!s); draw(); } } return; }
+      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9); if (s !== over) { over = s; m.classList.toggle("over", !!s); rest(s); draw(); } } return; }
       const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [e.offsetX, e.offsetY]); if (me) return;
       if (down.size === 2) { const [p, q] = [...down.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap) zoomAt((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d / gap); gap = d; }
       if (moved <= 5) return;
@@ -549,38 +554,129 @@
       if (!down.size) m.classList.remove("drag"); gap = 0;
     };
     m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up);
-    m.addEventListener("pointerleave", () => { if (over && !down.size) { over = null; draw(); } });
-    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+    m.addEventListener("pointerleave", () => { hush(); if (over && !down.size) { over = null; draw(); } });
+    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); hush(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
     m.addEventListener("keydown", e => { if (me) return; const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
   }
   // What the colours mean, from the data itself; the gold line is for kin, friends and foes
-  $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique Items"], ["Place", "Places And Keys"]].map(([k, text]) => `<li><i class="dot" style="--c:${D.cats.find(c => c[0] === k)[1]}"></i>${text}</li>`).join("") + '<li><i class="tie"></i>Kin, Friends And Foes</li>';
+  $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique Items"], ["Place", "Places"], ["Key", "Keys"]].map(([k, text]) => `<li><button type="button" data-go="${kinds.get(k).slug}"><i class="dot" style="--c:${kinds.get(k).colour}"></i>${text}</button></li>`).join("") + '<li><i class="tie"></i>Kin, Friends And Foes</li>';
   $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; mine(); fly(+b.dataset.zoom ? zoomed(map.w / 2, map.h / 2, +b.dataset.zoom) : whole(), 0, 320); });
-  $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (b) { mine(); area = null; const r = regions[b.dataset.region]; fly(around(r.dots.map(d => d.home), 70), 0, 800); } });
-  // Pointing at a region's button lights the region, as pointing at a dot does for the dot
-  const point = e => { const b = e.type !== "pointerout" && e.type !== "focusout" && (e.type === "focusin" ? e.target.matches(":focus-visible") : e.pointerType === "mouse") && e.target.closest("[data-region]"), r = b ? regions[b.dataset.region] : null; if (r !== area) { area = r; draw(); } };
-  for (const what of ["pointerover", "pointerout", "focusin", "focusout"]) $("told").addEventListener(what, point);
+  // Pointing at the button of a region, of a kind of name or of one name lights what it stands for, as pointing at a dot does for the dot
+  const kindDots = new Map(), dotsOf = kind => { if (!kindDots.has(kind)) kindDots.set(kind, { dots: spots.filter(s => s.n.kind === kind) }); return kindDots.get(kind); };
+  const point = e => {
+    const b = !me && e.type !== "pointerout" && e.type !== "focusout" && (e.type === "focusin" ? e.target.matches(":focus-visible") : e.pointerType === "mouse") && e.target.closest("[data-go]"), n = b && (lands.get(b.dataset.go) || slugs.get(b.dataset.go)), s = n && n.spot && on(n.spot) ? n.spot : null, r = !n || n.out && !n.all ? null : n.all ? dotsOf(n.kind) : n;
+    if (r !== area || s !== over) { hush(); area = r; over = s; draw(); }
+  };
+  for (const what of ["pointerover", "pointerout", "focusin", "focusout"]) for (const id of ["told", "key"]) $(id).addEventListener(what, point);
+
+  /* A dot the mouse rests on tells one thing of its name: what it did to somebody, with the line if it's short, else a text of its own */
+  const SHORT = 190; let resting = 0;
+  const oneThing = n => {
+    const l = ties(n).filter(o => !(hidden && twist(o))), told = l.filter(o => o.line && o.type <= VOICE && o.line[0].length <= SHORT), o = told.find(o => o.type === PEOPLE) || told[0];
+    if (o) return `<b>${esc(joined(o.does, o.to))}</b><blockquote>${esc(o.line[0])}<cite>${esc(o.line[1])}</cite></blockquote>`;
+    const own = isMastery(n) ? null : ((window.NOE_FLAVOUR || {})[N.indexOf(n)] || []).find(x => (!game || !x[1] || x[1] === game) && x[0].length <= SHORT);
+    return own ? `<blockquote>${esc(own[0])}</blockquote>` : l[0] ? `<b>${esc(joined(l[0].does, l[0].to))}</b>` : "";
+  };
+  function hush() { clearTimeout(resting); $("tip").hidden = true; }
+  function rest(s) {
+    hush(); if (!s) return; file("talk.js").catch(() => {});
+    resting = setTimeout(() => {
+      if (over !== s || me) return; const tip = $("tip"), says = oneThing(s.n); if (!says) return;
+      tip.innerHTML = `<span class="label" style="color:${s.n.colour}">${esc(s.n.kind)}</span>${says}`; tip.hidden = false;
+      // under or over the dot, to the side where it hides the fewest of the names it lit
+      const w = tip.offsetWidth, h = tip.offsetHeight, x = px(s), y = py(s), mates = s.n.out.map(o => o.to.spot).filter(Boolean), at = [[x - 10, y + 22], [x - w + 10, y + 22], [x - 10, y - h - 22], [x - w + 10, y - h - 22]].map(([a, b]) => [Math.max(8, Math.min(map.w - w - 8, a)), b, b < 8 || b + h > map.h - 8 ? 99 : 0]).map(([a, b, bad]) => [a, b, bad + mates.filter(m => px(m) + 60 > a && px(m) < a + w && py(m) > b && py(m) < b + h).length]).sort((p, q) => p[2] - q[2])[0];
+      tip.style.transform = `translate(${Math.round(at[0])}px, ${Math.round(Math.max(8, Math.min(map.h - h - 8, at[1])))}px)`;
+    }, 350);
+  }
+
+  /* ---------- beside the map: a region, a story, a search ---------- */
+  const pill = (to, text) => `<button type="button" data-go="${to}">${esc(text)}</button>`, pillRow = l => `<div class="names">${l.join("")}</div>`, BACK_ICON = icon('<path d="m5 17 4-9 6 4 4.5-7M15 12l1.5 7"/><circle cx="5" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>');
+  const leadTools = () => `<div class="does"><button type="button" data-go="">${BACK_ICON}Whole Map</button><button type="button" data-share>${LINK}Copy Link</button>${spoilers()}</div>`;
+  // A list with the rest behind a button
+  const foldList = (id, l, few) => `<ul id="${id}">${l.slice(0, few).join("")}</ul>${l.length > few ? `<p class="about words"><button type="button" class="all" data-more="${id}">All ${l.length.toLocaleString("en-GB")}</button></p>` : ""}`, rests = new Map();
+  $("told").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; const ul = $(b.dataset.more), was = ul.children.length; ul.insertAdjacentHTML("beforeend", rests.get(b.dataset.more).slice(was).join("")); b.parentNode.remove(); const next = ul.children[was]; next.tabIndex = -1; next.focus({ preventScroll: true }); });
+
+  const lands = new Map(D.map.labels.map(i => { const r = regions[i]; r.slug = "region-" + r.text.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-"); return [r.slug, r]; }));
+  function regionPage(r) {
+    const here = new Set(r.dots.map(d => d.n)), l = r.dots.filter(on).map(d => d.n), one = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); }, folk = one(l.filter(n => n.alive)), things = one(l.filter(n => !n.alive));
+    const done = l.flatMap(n => n.out.filter(o => o.first && o.type === PEOPLE && inGame(o) && here.has(o.to)).map(o => [n, o])).sort((a, b) => a[0].spot.rank + a[1].to.spot.rank - b[0].spot.rank - b[1].to.spot.rank).map(([n, o]) => `<li${twist(o) ? ' class="spoil"' : ""}><button type="button" data-go="${n.slug}"><b>${esc(n.short)}</b> <span>${esc(joined(o.does, o.to))}</span></button>${twist(o) ? COVER : ""}${quote(o)}</li>`);
+    const count = (map, k) => map.set(k, (map.get(k) || 0) + 1), papers = new Map(), beside = new Map();
+    for (const n of l) for (const o of n.out) if (inGame(o)) { if (isLetter(o.to)) count(papers, o.to); if (o.to.spot && o.to.spot.in !== r && o.to.spot.in.slug) count(beside, o.to.spot.in); }
+    const most = m => [...m].sort((a, b) => b[1] - a[1]).map(x => x[0]); rests.set("deeds", done);
+    return `<h1 class="big">${esc(r.text)}</h1><p class="about">${l.length} names${game ? " in " + GAMES[game] : ""}, grouped by this site because they're tied to each other the most.</p>` +
+      (folk.length ? `<h2 class="label">Who Matters</h2>${pillRow(folk.slice(0, 14).map(n => pill(n.slug, n.short)))}` : "") + (done.length ? `<h2 class="label">What They Did</h2>${foldList("deeds", done, 8)}` : "") +
+      (things.length ? `<h2 class="label">Items And Places</h2>${pillRow(things.slice(0, 14).map(n => pill(n.slug, n.short)))}` : "") + (papers.size ? `<h2 class="label">Letters And Journals</h2>${pillRow(most(papers).slice(0, 12).map(n => pill(n.slug, n.short)))}` : "") +
+      (beside.size ? `<h2 class="label">Tied To These Regions</h2>${pillRow(most(beside).slice(0, 6).map(x => pill(x.slug, x.text)))}` : "");
+  }
+
+  // Stories: ties the map has, in an order somebody chose (data/stories.txt), a step at a time
+  const STORIES = new Map(window.NOE_STORIES.map(([title, steps]) => { const s = { title, slug: "story-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), steps: steps.map(([a, does, b]) => [N[a], N[a].out.find(o => o.to === N[b] && o.does === does && o.line)]) }; return [s.slug, s]; }));
+  const storyPills = not => pillRow([...STORIES.values()].filter(s => s !== not).map(s => pill(s.slug, s.title)));
+  function storyPage(s, at) {
+    const [n, o] = s.steps[at], all = [...STORIES.values()], next = all[(all.indexOf(s) + 1) % all.length], last = at === s.steps.length - 1;
+    return `<h1 class="big">${esc(s.title)}</h1><p class="about">${at + 1} of ${s.steps.length}</p><div class="tale${twist(o) ? " spoil" : ""}">${twist(o) ? COVER : ""}<p>${link(n, n.short)} ${esc(o.does)} ${link(o.to, o.to.short)}</p>${quote(o)}</div>` +
+      `<div class="does turn"><button type="button" data-turn="back" data-go="${s.slug}/${at}"${at ? "" : " disabled"}>Back</button><button type="button" data-turn="next" data-go="${last ? next.slug : s.slug + "/" + (at + 2)}">${last ? "Next Story" : "Next"}</button></div>` +
+      `<h2 class="label">Other Stories</h2>${storyPills(s)}`;
+  }
+
+  // Everything that is said: the lines that tie names together, the talk in the towns, letters, flavour text. Read when somebody first looks for words
+  let said = null;
+  const everySaying = () => Promise.all([others(), file("talk.js")]).then(() => {
+    if (said) return said; const by = new Map(), put = (text, x) => { const k = text.replace(/\s+/g, " ").trim(), had = by.get(k); if (had) { for (const n of x.on) if (!had.on.includes(n)) had.on.push(n); } else by.set(k, { text, low: plain(text), ...x }); };
+    const letters = new Set(N.filter(isLetter).filter(n => (window.NOE_FLAVOUR[N.indexOf(n)] || []).length));      // whole on their own pages, so no part of one is listed again
+    for (const n of N) for (const o of n.out) if (o.first && o.line && !letters.has(N[o.line[2]])) put(o.line[0], { who: N[o.line[2]], by: o.line[1], on: [n, o.to], game: o.game, twist: twist(o) });
+    for (const [i, l] of Object.entries(window.NOE_TALK)) for (const [w, name, text, g] of l) put(text, { who: N[w], by: name, on: [N[i]], game: g, twist: true });
+    for (const [i, l] of Object.entries(window.NOE_FLAVOUR)) if (!isMastery(N[i])) for (const [text, g] of l) put(text, { who: N[i], by: N[i].name, on: [], game: g || N[i].game });
+    for (const n of N) for (const [act, text] of n.says || []) if (text) put(text, { who: n, by: n.name, on: [], game: n.game });
+    return said = [...by.values()];
+  });
+  const plain = s => s.toLowerCase().replace(/['’‘]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  function sayings(q) {      // the words as typed first, then those with every word in any order; the shortest first
+    const words = plain(q).split(" ").filter(Boolean); if (!words.length) return []; const whole = words.join(" ");
+    return said.filter(x => !game || !x.game || x.game === game).map(x => { const l = " " + x.low; return [x, l.includes(" " + whole) ? 0 : words.every(w => l.includes(" " + w)) ? 1 : 9]; }).filter(x => x[1] < 9).sort((a, b) => a[1] - b[1] || a[0].text.length - b[0].text.length).map(x => x[0]);
+  }
+  function lorePage(q) {
+    const words = plain(q).split(" ").filter(Boolean).map(w => [...w].join("['’‘]?")), cut = new RegExp("(\\b(?:" + words.join("|") + "))", "i"), mark = text => (words.length ? text.split(cut).map((x, i) => (i % 2 ? `<mark>${esc(x)}</mark>` : esc(x))).join("") : esc(text));
+    const l = said ? sayings(q).map(x => { const on = x.on.filter(n => n !== x.who); return `<li${x.twist ? ' class="spoil"' : ""}>${x.twist ? COVER : ""}<blockquote>${mark(x.text)}<cite>${link(x.who, x.by)}${on.length ? ", about " + on.slice(0, 3).map(n => link(n, n.short)).join(" and ") : ""}</cite></blockquote></li>`; }) : []; rests.set("sayings", l);
+    return `<h1 class="big">“${esc(q)}”</h1><p class="about">${!said ? "Looking through what they say..." : l.length ? `${l.length.toLocaleString("en-GB")} line${l.length === 1 ? "" : "s"} from the lore` : "Nobody says that. Try fewer words, or one of them."}</p>${foldList("sayings", l, 20)}`;
+  }
+  function openLead(place) {
+    const [head, rest] = [place.split("/")[0], place.slice(place.indexOf("/") + 1)], r = lands.get(head), s = STORIES.get(head);
+    if (r) return { slug: r.slug, title: r.text, html: () => regionPage(r), see: () => around(r.dots.map(d => d.home), 70) };
+    if (s) { const at = Math.max(0, Math.min(s.steps.length, parseInt(rest, 10) || 1) - 1), spot = s.steps.slice(0, at + 1).map(([n, o]) => [n.spot, o.to.spot]).filter(p => p[0] && p[1]), now = [s.steps[at][0].spot, s.steps[at][1].to.spot].filter(Boolean); return { slug: s.slug + (at ? "/" + (at + 1) : ""), title: s.title, html: () => storyPage(s, at), lit: spot.length ? spot : null, see: () => (now.length ? around(now.map(d => d.home), 260, view.least * 4) : whole()) }; }
+    if (head === "lore" && rest !== place) { let q = rest; try { q = decodeURIComponent(rest); } catch {} q = q.trim().slice(0, 80); if (!q) return null; return { slug: "lore/" + encodeURIComponent(q), title: q, asked: q, html: () => lorePage(q) }; }
+    return null;
+  }
+  function showLead() {
+    const mine = lead, turned = document.activeElement?.dataset?.turn; $("told").innerHTML = leadTools() + lead.html(); $("told").scrollTop = 0; document.title = lead.title + ": Name Graph";
+    if (turned) ($("told").querySelector(`[data-turn="${turned}"]:not(:disabled)`) || $("told").querySelector('[data-turn="next"]'))?.focus({ preventScroll: true });
+    if (lead.asked && !said) everySaying().then(() => { if (lead === mine && !me) showLead(); }, () => { if (lead === mine && !me) $("told").querySelector(".about").textContent = "Couldn't load. Try again."; });
+  }
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-region="${i}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 
   /* ---------- where we are: the address says it, so Back works and links can be shared ---------- */
-  let shown = false;
+  let shown = false, plainMap = false;
+  const asked = () => (me ? me.short : lead && lead.asked || "");
   function show(still) {
-    const stage = $("stage"), before = stage.classList.contains("whole") && shown; if (before && me) home = { x: view.x, y: view.y, k: view.k };
-    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = area = null; path = null;
+    const stage = $("stage"), before = stage.classList.contains("whole") && shown; if (before && plainMap && (me || lead)) home = { x: view.x, y: view.y, k: view.k };
+    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = area = null; path = null; hush(); plainMap = !me && !lead;
+    stage.classList.toggle("telling", !!(lead && lead.lit));
+    if (shown && narrow.matches && stage.getBoundingClientRect().bottom < 60) stage.scrollIntoView({ block: "start" });      // chosen far down a list on a phone: back up to where it shows
     map.tabIndex = me ? -1 : 0; if (me) map.setAttribute("aria-hidden", "true"); else map.removeAttribute("aria-hidden");
-    $("from").value = me ? me.short : ""; $("to").value = end ? end.short : "";
+    $("from").value = asked(); $("to").value = end ? end.short : "";
     const ms = still || !shown ? 0 : 950, first = !shown; shown = true;
     if (!me) {
-      showMap(); if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; }
+      if (lead) showLead(); else showMap(); if (map.w !== stage.clientWidth || map.h !== stage.clientHeight) { size(); home = null; }
       const v = whole(); view.least = v.k; if (cast) cast.leave();
       if (!cast) clear();
-      if (first) { Object.assign(view, v); if (moves) bloom(); draw(); }
-      else fly(home || v, 0, ms, clear);
+      const to = lead ? (lead.see ? lead.see() : first ? v : { x: view.x, y: view.y, k: view.k }) : home || v;
+      if (first) { Object.assign(view, to); if (moves) bloom(); draw(); }
+      else fly(to, 0, ms, clear);
       return;
     }
     if (end) { path = showWay(me, end); seePath(ms); return; }
@@ -596,6 +692,7 @@
   // The generator links by kind, name and game: unique:mageblood:1
   const keyed = place => { const [cat, name, g] = place.split(":"), l = N.filter(n => n.key === cat + ":" + name); return l.find(n => n.game === +g) || l.find(n => !n.game) || l[0]; };
   function open(place) {
+    lead = openLead(place); if (lead) { me = end = null; show(); return; }
     if (/^[a-z]+:/.test(place)) {
       const n = keyed(place); if (!n && !tried) { tried = true; others().then(() => open(place)); return; }
       place = n ? n.slug : ""; history.replaceState(null, "", place ? "#" + place : location.pathname);
@@ -636,17 +733,19 @@
       .filter(x => x[1]).sort((x, y) => y[1] - x[1]).slice(0, 7).map(x => x[0]);
     return hits.length || q.length < 4 ? hits : names.map(n => [nearMiss(n.name, q), n]).filter(x => x[0] < 5).sort((a, b) => a[0] - b[0] || b[1].out.length - a[1].out.length).slice(0, 7).map(x => x[1]);
   }
-  for (const [id, pick] of [["from", n => go(n.slug)], ["to", n => go(me && !me.all ? me.slug + "/" + n.slug : n.slug)]]) {
+  for (const [id, pick] of [["from", n => go(n.say ? "lore/" + encodeURIComponent(n.say) : n.slug)], ["to", n => go(me && !me.all ? me.slug + "/" + n.slug : n.slug)]]) {
     const box = $(id), list = $(id + "List"); let hits = [], at = 0, typed = false;
+    // After the names, the way to who says those words. First, when it's a line rather than a name
+    const offered = v => { const q = v.trim(), l = find(v, id === "from"); if (id !== "from" || q.length < 3) return l; const say = { say: q, colour: "transparent", name: `Lines With “${q}”`, kind: "Lore" }, sure = l.some(n => (n.name + " " + (n.also || "")).toLowerCase().includes(q.toLowerCase())); return !sure && q.split(/\s+/).length > 2 ? [say, ...l.slice(0, 6)] : [...l.slice(0, 7), say]; };
     const draw = () => {
       list.innerHTML = hits.map((n, i) => `<div role="option" id="${id}${i}" aria-selected="${i === at}" data-i="${i}"><i class="dot" style="--c:${n.colour}"></i>${esc(n.name)}<small>${n.all ? "Everything" : esc(n.kind)}</small></div>`).join("");
       box.setAttribute("aria-expanded", !!hits.length); if (hits.length) box.setAttribute("aria-activedescendant", id + at); else box.removeAttribute("aria-activedescendant");
     };
     const close = () => { typed = false; hits = []; draw(); };
     const take = n => { close(); if (n) pick(n); };
-    box.addEventListener("focus", () => { box.select(); others().then(() => { if (box.value && document.activeElement === box && typed) { hits = find(box.value, id === "from"); at = 0; draw(); } }); });
-    box.addEventListener("input", () => { typed = true; hits = find(box.value, id === "from"); at = 0; draw(); });
-    box.addEventListener("blur", () => { close(); box.value = id === "from" ? (me ? me.short : "") : end ? end.short : ""; });
+    box.addEventListener("focus", () => { box.select(); others().then(() => { if (box.value && document.activeElement === box && typed) { hits = offered(box.value); at = 0; draw(); } }); });
+    box.addEventListener("input", () => { typed = true; hits = offered(box.value); at = 0; draw(); });
+    box.addEventListener("blur", () => { close(); box.value = id === "from" ? asked() : end ? end.short : ""; });
     box.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (hits.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; draw(); } }
       else if (e.key === "Enter") { e.preventDefault(); take(hits[at]); }
@@ -665,7 +764,7 @@
     if (b.dataset.go !== undefined) go(b.dataset.go);
     else if (b.dataset.game) { game = +b.dataset.game; for (const x of $("games").children) x.setAttribute("aria-pressed", x === b); show(); }
     else {
-      const url = location.origin + location.pathname + "#" + (end ? wayTo(me, end, turn) : me.slug);
+      const url = location.origin + location.pathname + "#" + (end ? wayTo(me, end, turn) : (me || lead).slug);
       if (navigator.share && matchMedia("(hover: none)").matches) navigator.share({ title: document.title, url }).catch(() => {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => toast("Link copied"), () => toast("Could not copy"));
       else toast("Could not copy");

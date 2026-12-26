@@ -1,0 +1,95 @@
+// Guided stories for the graph: a title, then its steps. A step is a tie the graph has already, "who | what they did | whom", and the page shows the game's own line for it.
+// Nothing is told here that no line backs up: tools/build-stories.mjs stops at a step without its tie or its line. Names as on their pages, up to the first comma
+
+[The Making Of The Beast]
+Innocence | betrayed | Sin
+The Beast | was made by | Sin
+The Beast | put to sleep | Innocence
+Doryani | studied | The Beast
+Atziri | sought to control | The Beast
+Malachai | sought to control | The Beast
+Sin | became | The Hooded One
+
+[The Queen Of The Vaal]
+Doryani | serves | Atziri
+Zolin | serves | Doryani
+Xipocado | is a rival of | Doryani
+Atalui | serves | Atziri
+Kishara | is a foe of | Atziri
+Atziri | sought to control | The Beast
+
+[The Fall Of The Eternal Empire]
+Cadiro Perandus | is the uncle of | Chitus
+Chitus | plotted to kill | Izaro
+Chitus | learned from | Kre Faarblood
+Victario | scorns | Chitus
+Ondar | slew | Chitus
+Voll | overthrew | Chitus
+Victario | imprisoned | Malachai
+Lady Dialla | betrayed | Victario
+Malachai | betrayed | Lady Dialla
+Voll | imprisoned | Malachai
+
+[The Truth About Kaom]
+Kaom | follows | Ngamahu
+Kaom | slew | Akoya
+Kaom | is a foe of | Maata
+Kaom | slew | Kiloava
+Ikiaho | turned down | Kaom
+Kaom | slew | Rakiata
+Kaom | is an ally of | Voll
+Kaom | serves | Kitava
+
+[The Hunger Of Kitava]
+Tukohama | punished | Kitava
+Valako | punished | Kitava
+Hinekora | imprisoned | Kitava
+Innocence | is a foe of | Kitava
+Kitava | laid waste to | Oriath
+
+[The High Templar]
+Dominus | succeeded | Venarius
+Cassia | was once a friend of | Dominus
+Dominus | exiled | Cassia
+Piety | serves | Dominus
+Piety | experimented on | Kyros
+Piety | slew | Tolman
+Avarius | succeeded | Dominus
+Avarius | is the vessel of | Innocence
+
+[Lost In The Atlas]
+Venarius | imprisoned | Valdo
+Zana | is the daughter of | Valdo
+Valdo | became | The Shaper
+The Elder | is a foe of | The Shaper
+Zana | recruited | Sirus
+Zana | is a friend of | Sirus
+Sirus | imprisoned | The Elder
+Sirus | laid waste to | Oriath
+The Maven | raised from the dead | Baran
+
+[The Queen Of The Faridun]
+Oriana | leads | Twilight Order
+Cedrus | was the right hand of | Oriana
+Cedrus | betrayed | Oriana
+Count Geonor | is an ally of | Oriana
+Oriana | nurtured | The Beast
+Oriana | raised from the dead | Jamanra
+Oriana | became queen of | Faridun
+Asala | slew | Jamanra
+
+[The Expedition Of The Kalguur]
+Cadigan the First | conquered | Middengard
+King Cadigan the Third | gave a charter to | Vorana
+King Cadigan the Third | sent out | Triskelion Flame
+Olroth | slew | The Empty-Eyed Fiend
+Uhtred | is a foe of | Olroth
+Vorana | is a foe of | Uhtred
+Uhtred | drank | Verisium
+
+[The Regrets Of Varashta]
+Varashta | is a member of | Maraketh
+Varashta | is the mother of | Rashi
+Varashta | punished | Navira
+Zarokh | betrayed | Varashta
+Varashta | is a foe of | Zarokh
