@@ -47,7 +47,8 @@
 .zoom { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
 .zoom button { min-width: 40px; height: 40px; padding: 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 #motion { display: inline-flex; align-items: center; gap: 8px; }
-:is(#motion, .told .does) .ic { width: 16px; height: 16px; }
+:is(.zoom, .told .does) .ic { width: 16px; height: 16px; }
+.zoom button { display: inline-flex; align-items: center; justify-content: center; }
 .zoom button:hover { border-color: var(--gold); }
 .zoom button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .told .big { margin: 0; overflow-wrap: anywhere; font: 500 24px/1.2 var(--serif); }
