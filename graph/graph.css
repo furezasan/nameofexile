@@ -103,6 +103,10 @@ mark { background: rgba(226, 189, 116, 0.22); color: inherit; border-radius: 3px
 /* the same in words, each with the game's own line */
 .told h2 { margin: 30px 0 4px; }
 .told .does { display: flex; gap: 8px; white-space: nowrap; }
+/* the way back to the whole map: as plain to see as Reroll, and there however far down the list you are */
+.told .lead { position: sticky; top: -38px; z-index: 2; margin: -26px -28px -12px; padding: 26px 28px 12px; background: var(--panel); }
+.told .does .out { background: var(--text); border-color: var(--text); color: var(--ink); }
+.told .does .out:hover { background: #fff; border-color: #fff; }
 .told .does + p { margin: 16px 0 0; }
 .told .does + .big { margin-top: 24px; }
 .told .does :is(a, button) { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
@@ -195,6 +199,7 @@ blockquote cite { display: block; margin-top: 3px; color: var(--muted); font: 40
   .trail { display: none; }
   .key { left: 18px; right: 18px; top: 16px; bottom: auto; display: flex; flex-wrap: wrap; gap: 5px 16px; }
   .told { border-left: 0; border-top: 1px solid var(--line-soft); border-radius: 0 0 19px 19px; padding: 22px 20px; }
+  .told .lead { margin: -22px -20px -12px; padding: 22px 20px 12px; }
   .thread { position: static; margin-top: 30px; }
   .base { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
   .base > h2 { grid-row: auto; font-size: 29px; }

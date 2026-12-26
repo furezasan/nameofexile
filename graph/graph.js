@@ -602,7 +602,7 @@
 
   /* ---------- beside the map: a region, a story, a search ---------- */
   const pill = (to, text) => `<button type="button" data-go="${to}">${esc(text)}</button>`, pillRow = l => `<div class="names">${l.join("")}</div>`, BACK_ICON = icon('<path d="m5 17 4-9 6 4 4.5-7M15 12l1.5 7"/><circle cx="5" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>');
-  const leadTools = () => `<div class="does"><button type="button" data-go="">${BACK_ICON}Whole Map</button><button type="button" data-share>${LINK}Copy Link</button>${spoilers()}</div>`;
+  const leadTools = () => `<div class="does lead"><button type="button" class="out" data-go="">${BACK_ICON}Whole Map</button><button type="button" data-share>${LINK}Copy Link</button>${spoilers()}</div>`;
   // A list with the rest behind a button
   const foldList = (id, l, few) => `<ul id="${id}">${l.slice(0, few).join("")}</ul>${l.length > few ? `<p class="about words"><button type="button" class="all" data-more="${id}">All ${l.length.toLocaleString("en-GB")}</button></p>` : ""}`, rests = new Map();
   $("told").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; const ul = $(b.dataset.more), was = ul.children.length; ul.insertAdjacentHTML("beforeend", rests.get(b.dataset.more).slice(was).join("")); b.parentNode.remove(); const next = ul.children[was]; next.tabIndex = -1; next.focus({ preventScroll: true }); });
