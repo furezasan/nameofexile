@@ -402,14 +402,17 @@
 
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
-  // An arrow towards the region, a little in from the edge, and its name further in
+  // The region's name a way in from the edge, and a dashed line that runs from it towards the region and out of view
   function pointTo(r) {
-    const b = $("beyond"), [name, arrow] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, dx = px(r) - W / 2, dy = py(r) - H / 2, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
-    const far = Math.min((W / 2 - 76) / (Math.abs(ux) || 1e-6), (H / 2 - 76) / (Math.abs(uy) || 1e-6)), ax = W / 2 + ux * far; let ay = H / 2 + uy * far;
-    const gap = Math.min(w / 2 / (Math.abs(ux) || 1e-6), h / 2 / (Math.abs(uy) || 1e-6)) + 34, x = Math.max(56, Math.min(W - w - 56, ax - ux * gap - w / 2)); let y = ay - uy * gap - h / 2;
-    const left = Math.min(x, ax - 16), right = Math.max(x + w, ax + 16), low = Math.max(y + h, ay + 16); let up = 0;
-    for (const o of [$("key"), $("motion").parentNode]) if (o.offsetWidth && left < o.offsetLeft + o.offsetWidth + 12 && right > o.offsetLeft - 12 && low > o.offsetTop - 14) up = Math.max(up, low - o.offsetTop + 14);      // over the legend or the buttons, not on them
-    name.style.transform = `translate(${Math.round(x)}px, ${Math.round(y - up)}px)`; arrow.style.transform = `translate(${Math.round(ax - 16)}px, ${Math.round(ay - up - 16)}px) rotate(${Math.atan2(uy, ux).toFixed(3)}rad)`;
+    const b = $("beyond"), [name, line] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, X = px(r), Y = py(r), keep = [$("key"), $("motion").parentNode].filter(o => o.offsetWidth).map(o => [o.offsetLeft - 12, o.offsetTop - 12, o.offsetLeft + o.offsetWidth + 12]);
+    const over0 = (s, u) => s / (Math.abs(u) || 1e-6), dirOf = (x, y) => { const d = Math.hypot(X - x, Y - y) || 1; return [(X - x) / d, (Y - y) / d]; }, gapOf = (ux, uy) => Math.min(over0(w / 2, ux), over0(h / 2, uy)) + 12;
+    let [ux, uy] = dirOf(W / 2, H / 2); const far = Math.min(over0(W / 2, ux), over0(H / 2, uy)) - gapOf(ux, uy) - 100, x = Math.max(w / 2 + 40, Math.min(W - w / 2 - 40, W / 2 + ux * far)); let y = H / 2 + uy * far, gap = 0, long = 0;
+    for (let tries = 0; tries < 40; tries++, y -= 10) {      // higher, until neither lies on the legend or the buttons
+      [ux, uy] = dirOf(x, y); gap = gapOf(ux, uy); const end = Math.min(over0(ux < 0 ? x : W - x, ux), over0(uy < 0 ? y : H - y, uy)); long = end - gap;
+      for (let d = gap; d < end; d += 4) { const p = x + ux * d, q = y + uy * d; if (keep.some(k => p > k[0] && p < k[2] && q > k[1])) { long = d - gap; break; } }
+      if (long >= 60 && !keep.some(k => x - w / 2 < k[2] && x + w / 2 > k[0] && y + h / 2 > k[1])) break;
+    }
+    name.style.transform = `translate(${Math.round(x - w / 2)}px, ${Math.round(y - h / 2)}px)`; line.style.width = long.toFixed(1) + "px"; line.style.transform = `translate(${(x + ux * gap).toFixed(1)}px, ${(y + uy * gap - 1).toFixed(1)}px) rotate(${Math.atan2(uy, ux).toFixed(3)}rad)`;
   }
   function tick(now) {
     frame = 0; const dt = Math.min(50, now - last || 16); last = now;
@@ -419,7 +422,7 @@
     const open = !me && lead && lead.region || null, aim = open && open.dots.some(inSight) ? 1 : 0; if (aim) zone = open;
     if (soften !== aim) { soften = moves ? (aim ? Math.min(1, soften + dt / 600) : Math.max(0, soften - dt / 400)) : aim; draw(); }
     // The region whose button is pointed at is out of view: all that is in view goes out of focus, and its name stands at the edge on the side where it lies
-    const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond);
+    const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond); $("beyond").classList.toggle("runs", !!beyond && moves);
     if (dim !== +!!beyond) { dim = moves ? (beyond ? Math.min(1, dim + dt / 260) : Math.max(0, dim - dt / 260)) : +!!beyond; $("beyond").style.opacity = dim; draw(); }
     paint(); if (heat > 0.006 || warm || flight) draw();
   }

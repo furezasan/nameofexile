@@ -38,7 +38,9 @@
 .beyond { opacity: 0; pointer-events: none; color: var(--gold-bright); }
 .beyond > * { position: absolute; left: 0; top: 0; }
 .beyond b { white-space: nowrap; font: italic 400 26px/1.2 var(--serif); text-shadow: 0 0 12px var(--panel-deep), 0 0 4px var(--panel-deep); }
-.beyond svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.beyond i { height: 2px; transform-origin: 0 50%; background: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 18px); background-size: 18px 2px; -webkit-mask: linear-gradient(90deg, transparent, #000 45px); mask: linear-gradient(90deg, transparent, #000 45px); }
+.beyond.runs i { animation: onward 0.7s linear infinite; }
+@keyframes onward { to { background-position: 18px 0; } }
 /* what a dot has to say while the mouse rests on it */
 .tip { position: absolute; z-index: 5; left: 0; top: 0; width: max-content; max-width: 300px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); pointer-events: none; }
 .tip b { display: block; margin-top: 7px; font-weight: 600; font-size: 14px; }
