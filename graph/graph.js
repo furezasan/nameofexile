@@ -262,7 +262,7 @@
   const TRY = [["kitava", "headhunter"], ["zana", "faustus"], ["lilly-roth", "daresso"], ["kaom", "izaro"], ["shakari", "innocence"], ["sirus", "piety"], ["merveil", "atziri"]];
 
   /* ---------- the map: always there, behind everything ---------- */
-  const { step, radius, ends } = window.NOE_SETTLE, narrow = matchMedia("(max-width: 1000px)");
+  const { step, radius, ends, bundler } = window.NOE_SETTLE, narrow = matchMedia("(max-width: 1000px)");
   const regions = D.map.regions.map(([x, y, text]) => ({ x, y, text, dots: [], ties: [] }));
   const spots = D.map.at.map(([i, x, y, weight, g], rank) => { const n = N[i], s = { n, x, y, home: [x, y], lanes: new Map(), vx: 0, vy: 0, rank, r: radius(weight), ties: 0, in: regions[g] }; n.spot = s; s.in.dots.push(s); return s; });
   const loud = spots.slice().sort((a, b) => (b.n.alive - a.n.alive) || a.rank - b.rank);      // who stands out: people first
@@ -333,6 +333,32 @@
       s.cx = on.x + x; s.cy = on.y + y;
     }
   }
+  /* Every tie as a row of points, so that neighbours can run together (see bundler in settle.js) */
+  const strands = [], strand = (a, b, n, more) => { const s = { a, b, n, base: new Float32Array(n * 2), off: new Float32Array(n * 2), ...more }; strands.push(s); (a.strands ||= new Map()).set(b, s); (b.strands ||= new Map()).set(a, s); };
+  const pieces = (a, b) => Math.max(6, Math.min(16, Math.round(Math.hypot(a.home[0] - b.home[0], a.home[1] - b.home[1]) / 8))), drawn = new Set(threads.map(l => l.a.rank + " " + l.b.rank));
+  for (const lane of lanes) {      // a road is a run of bends, each from the middle between two of its points to the next: where along them each point here lies
+    const { a, b, way } = lane, bends = way.length / 2, n = Math.max(12, Math.min(48, bends * 3)), at = []; for (let i = 0; i < n; i++) { const e = i / (n - 1) * bends, j = Math.min(bends - 1, e | 0), t = e - j; at.push(j, t); }
+    strand(a, b, n, { lane, at, most: 26, seen: drawn.has(Math.min(a.rank, b.rank) + " " + Math.max(a.rank, b.rank)) });
+  }
+  for (const join of joins) strand(join.a, join.b, pieces(join.a, join.b), { bend: join.bend, most: 22, seen: true });
+  for (const [s, on] of branches) if (!s.lanes.has(on)) strand(on, s, pieces(on, s), { tip: s, most: 14, seen: true });
+  function curves() {
+    for (const { a, b, n, base, lane, at, bend, tip } of strands) {
+      if (lane) {
+        const w = lane.now, end = w.length / 2 - 1;
+        for (let i = 0; i < n; i++) { const j = at[i * 2], t = at[i * 2 + 1], u = 1 - t, x = w[j * 2], y = w[j * 2 + 1], fx = j ? (w[j * 2 - 2] + x) / 2 : a.x, fy = j ? (w[j * 2 - 1] + y) / 2 : a.y, gx = j < end ? (x + w[j * 2 + 2]) / 2 : b.x, gy = j < end ? (y + w[j * 2 + 3]) / 2 : b.y; base[i * 2] = u * u * fx + 2 * u * t * x + t * t * gx; base[i * 2 + 1] = u * u * fy + 2 * u * t * y + t * t * gy; }
+      } else for (let i = 0; i < n; i++) {
+        const t = i / (n - 1), u = 1 - t;
+        if (bend) { const p = u * u * u, q = 3 * u * u * t, r = 3 * u * t * t, s = t * t * t; base[i * 2] = p * a.x + q * bend[0] + r * bend[2] + s * b.x; base[i * 2 + 1] = p * a.y + q * bend[1] + r * bend[3] + s * b.y; }
+        else { base[i * 2] = u * u * a.x + 2 * u * t * tip.cx + t * t * b.x; base[i * 2 + 1] = u * u * a.y + 2 * u * t * tip.cy + t * t * b.y; }
+      }
+    }
+  }
+  const bundle = bundler(strands), EASE = 40; let stirred = true, loose = EASE;      // the dots moved, and how many steps until the curves have come to rest
+  function follow() {
+    if (stirred) { flow(); curves(); stirred = false; loose = EASE; }
+    if (loose) { let n = moves || heat > 0.006 || warm ? 1 : loose; loose -= n; while (n--) bundle(); if (loose) draw(); }
+  }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
   let over = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
@@ -352,14 +378,14 @@
   // The system's wish for less motion holds until you choose for yourself here
   let moves = !matchMedia("(prefers-reduced-motion: reduce)").matches; try { const m = localStorage.getItem("noe-graph-motion"); if (m) moves = m === "on"; } catch {}
   const sayMotion = () => { $("motion").innerHTML = moves ? MOVING + "Motion On" : STILL + "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
-  const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; draw(); };      // the regions open like flowers
+  const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; stirred = true; draw(); };      // the regions open like flowers
   $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion(); saySpoilers();
 
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
   function tick(now) {
     frame = 0; const dt = Math.min(50, now - last || 16); last = now;
-    if (heat > 0.006 || warm) { for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
+    if (heat > 0.006 || warm) { stirred = true; for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
     if (flight) { flight.start ??= now; flight.to(Math.min(1, (now - flight.start) / flight.ms)); if (now - flight.start >= flight.ms) { const f = flight; flight = null; if (f.done) f.done(); } }
     paint(); if (heat > 0.006 || warm || flight) draw();
   }
@@ -404,14 +430,10 @@
   const dotSize = () => Math.min(2.4, Math.sqrt(view.k));
   // Ties bend: inside a region from dot to dot, between two regions along the lanes in the gaps
   function trace({ a, b }) {
-    const lane = a.lanes.get(b), k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k; if (lane) ({ a, b } = lane);
-    g.moveTo(px(a), py(a));
-    const join = !lane && a.joins && a.joins.get(b);
-    if (join) { const [x, y, u, v] = join.bend, there = join.a === a; g.bezierCurveTo((there ? x : u) * k + ox, (there ? y : v) * k + oy, (there ? u : x) * k + ox, (there ? v : y) * k + oy, px(b), py(b)); return; }
-    if (!lane) { const c = b.on === a ? b : a; g.quadraticCurveTo(c.cx * k + ox, c.cy * k + oy, px(b), py(b)); return; }
-    const way = lane.now; let x = way[0] * k + ox, y = way[1] * k + oy;
-    for (let i = 2; i < way.length; i += 2) { const u = way[i] * k + ox, v = way[i + 1] * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
-    g.quadraticCurveTo(x, y, px(b), py(b));
+    const s = a.strands && a.strands.get(b), k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k; if (!s) { g.moveTo(px(a), py(a)); g.lineTo(px(b), py(b)); return; }
+    const { n, base, off } = s, end = n * 2 - 2; let x = (base[2] + off[2]) * k + ox, y = (base[3] + off[3]) * k + oy; g.moveTo(base[0] * k + ox, base[1] * k + oy);
+    for (let i = 4; i < end; i += 2) { const u = (base[i] + off[i]) * k + ox, v = (base[i + 1] + off[i + 1]) * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
+    g.quadraticCurveTo(x, y, base[end] * k + ox, base[end + 1] * k + oy);
   }
   function strokes(list, alpha, width, colour) {
     if (!list.length) return;
@@ -423,7 +445,7 @@
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     map.style.filter = shade > 0.01 ? `blur(${(shade * 5).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
     const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
-    flow(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
+    follow(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
       let reach = 0, x = 0; for (const d of r.dots) { x += d.x; reach = Math.max(reach, Math.hypot(d.x - r.x, d.y - r.y)); }
