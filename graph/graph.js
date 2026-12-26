@@ -402,11 +402,14 @@
 
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  // An arrow towards the region, a little in from the edge, and its name further in
   function pointTo(r) {
-    const b = $("beyond"); b.textContent = r.text; const W = map.w, H = map.h, w = b.offsetWidth, h = b.offsetHeight, dx = px(r) - W / 2, dy = py(r) - H / 2, far = Math.min(W / 2 / (Math.abs(dx) || 1), H / 2 / (Math.abs(dy) || 1));
-    const x = Math.max(24, Math.min(W - w - 24, W / 2 + dx * far - w / 2)); let y = Math.max(20, Math.min(H - h - 20, H / 2 + dy * far - h / 2));
-    for (const o of [$("key"), $("motion").parentNode]) if (o.offsetWidth && x < o.offsetLeft + o.offsetWidth + 12 && x + w > o.offsetLeft - 12 && y + h > o.offsetTop - 12) y = o.offsetTop - h - 14;      // over the legend or the buttons, not on them
-    b.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    const b = $("beyond"), [name, arrow] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, dx = px(r) - W / 2, dy = py(r) - H / 2, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const far = Math.min((W / 2 - 76) / (Math.abs(ux) || 1e-6), (H / 2 - 76) / (Math.abs(uy) || 1e-6)), ax = W / 2 + ux * far; let ay = H / 2 + uy * far;
+    const gap = Math.min(w / 2 / (Math.abs(ux) || 1e-6), h / 2 / (Math.abs(uy) || 1e-6)) + 34, x = Math.max(56, Math.min(W - w - 56, ax - ux * gap - w / 2)); let y = ay - uy * gap - h / 2;
+    const left = Math.min(x, ax - 16), right = Math.max(x + w, ax + 16), low = Math.max(y + h, ay + 16); let up = 0;
+    for (const o of [$("key"), $("motion").parentNode]) if (o.offsetWidth && left < o.offsetLeft + o.offsetWidth + 12 && right > o.offsetLeft - 12 && low > o.offsetTop - 14) up = Math.max(up, low - o.offsetTop + 14);      // over the legend or the buttons, not on them
+    name.style.transform = `translate(${Math.round(x)}px, ${Math.round(y - up)}px)`; arrow.style.transform = `translate(${Math.round(ax - 16)}px, ${Math.round(ay - up - 16)}px) rotate(${Math.atan2(uy, ux).toFixed(3)}rad)`;
   }
   function tick(now) {
     frame = 0; const dt = Math.min(50, now - last || 16); last = now;
