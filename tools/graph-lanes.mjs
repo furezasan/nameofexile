@@ -2,6 +2,7 @@
 // which are cheaper the more lines use them. Regions stand still, so tools/build-graph.mjs works this out once and the page only draws it
 const CELL = 9, SHARED = 0.2;      // SHARED: how much cheaper a lane gets by being used. Much more than this and lines go a long way round for company
 const JOIN = 90;      // how far past the edge of its region a line has come onto its lane: more makes a wider corner
+const ARC = 0.9;      // how far an arc may bend at a dot to run on into a road. The page draws the arcs (MOST in graph/graph.js)
 const WIDE = 45;      // a turn of this radius is wide enough
 const STEPS = [[1, 0], [0, 1], [1, 1], [1, 2], [2, 1]].flatMap(([a, b]) => [[a, b], [-a, b], [a, -b], [-a, -b]]).filter(([a, b], i, l) => l.findIndex(x => x[0] === a && x[1] === b) === i).map(([a, b]) => [a, b, Math.hypot(a, b)]);
 
@@ -48,24 +49,41 @@ export function lanes({ at, regions }, links) {
   roads.sort((a, b) => b.long - a.long || a.i - b.i);      // the long ones lay the roads
   for (let round = 0; round < 3; round++) for (const l of roads) { for (const k of l.cells || []) used[k]--; l.cells = way(cell(l.a), cell(l.b)); for (const k of l.cells) used[k]++; }
 
-  return roads.sort((a, b) => a.i - b.i).map((l, n) => {
+  const onLane = roads.sort((a, b) => a.i - b.i).map((l, n) => {
     let line = even([l.p, l.a, ...l.cells.slice(1, -1).map(k => ({ x: x0 + (k % W) * CELL, y: y0 + Math.floor(k / W) * CELL })), l.b, l.q].map(p => [p.x, p.y]), 8);
     const last = line.length - 1, inner = f => line.map((p, i) => (i && i < last ? f(p, line[i - 1], line[i + 1], i) : p));
     for (let k = 0; k < 110; k++) line = inner((p, a, b) => [(a[0] + 2 * p[0] + b[0]) / 4, (a[1] + 2 * p[1] + b[1]) / 4]);
     const side = ((n * 7) % 5 - 2) * 1.7;      // five tracks to a lane, so its lines lie beside one another
     line = inner((p, a, b, i) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, s = (a[0] < b[0] ? 1 : -1) * side * Math.min(1, i / 8, (last - i) / 8); return [p[0] - (b[1] - a[1]) / d * s, p[1] + (b[0] - a[0]) / d * s]; });
-    line = sweep(line, Math.hypot(l.a.x - l.p.x, l.a.y - l.p.y)); line = sweep(line.reverse(), Math.hypot(l.b.x - l.q.x, l.b.y - l.q.y)).reverse();
+    return { l, line };
+  }), flow = field(onLane.map(o => o.line));
+  // Where a road and just one other line meet at a dot, the road leans so that the two run through it: by half the corner if the other is a road too, else by what is more than an arc can turn
+  const meets = new Map(), roadOf = new Map(); for (const [a, b] of links) if (a !== b && dots.has(a) && dots.has(b)) for (const [p, q] of [[a, b], [b, a]]) { if (!meets.has(p)) meets.set(p, new Set()); meets.get(p).add(q); }
+  for (const { l, line } of onLane) { const [a, b] = l.ends, n = Math.min(12, line.length >> 1); roadOf.set(a + " " + b, line[n]); roadOf.set(b + " " + a, line[line.length - 1 - n]); }
+  const through = (a, b) => {
+    const near = meets.get(a); if (near.size !== 2) return null;
+    const other = [...near].find(o => o !== b), p = dots.get(a), to = roadOf.get(a + " " + other), o = dots.get(other), [x, y] = to || [o.x, o.y];
+    return ahead => { const off = Math.atan2(y - p.y, x - p.x) + Math.PI - ahead, corner = Math.atan2(Math.sin(off), Math.cos(off)), left = to ? Math.abs(corner) / 2 : Math.max(0, Math.abs(corner) - ARC); return Math.sign(corner) * Math.min(1.1, left); };
+  };
+  return onLane.map(({ l, line }) => {
+    line = sweep(line, Math.hypot(l.a.x - l.p.x, l.a.y - l.p.y), flow, through(...l.ends)); line = sweep(line.reverse(), Math.hypot(l.b.x - l.q.x, l.b.y - l.q.y), flow, through(l.ends[1], l.ends[0])).reverse();
     for (let k = 0; k < 40; k++) line = line.map((p, i) => { const w = Math.min(1, Math.max(0, Math.min(i, line.length - 1 - i) - 2) / 6) / 4, a = line[i - 1], b = line[i + 1]; return w ? [p[0] + (a[0] + b[0] - 2 * p[0]) * w, p[1] + (a[1] + b[1] - 2 * p[1]) * w] : p; });      // no seam where the sweep meets the lane; the ends keep their direction
     const points = few(line, 0, line.length - 1, 0.7).slice(1, -1); if (!points.length) points.push(line[line.length >> 1]); for (const p of points) { p[0] = Math.round(p[0] * 4); p[1] = Math.round(p[1] * 4); }
     return [...l.ends, ...points.flatMap(([x, y], i) => (i ? [x - points[i - 1][0], y - points[i - 1][1]] : [x, y]))];
   });
 }
-// The start of a road as one wide curve: it leaves its dot straight, and is on its lane, and in the lane's own direction, well past the edge of the region.
+// The lanes set a flow around them: at every place, the direction of those nearby, the near ones most. There and back count as one, so it's kept as twice the angle
+function field(lines) {
+  const ways = lines.flatMap(l => l.slice(1).flatMap((p, i) => { if (i % 5) return []; const x = p[0] - l[i][0], y = p[1] - l[i][1], d = Math.hypot(x, y) || 1; return [[p[0], p[1], (x * x - y * y) / d, 2 * x * y / d]]; }));
+  return (x, y) => { let c = 0, z = 0; for (const [u, v, a, b] of ways) { const w = 1 / ((u - x) ** 2 + (v - y) ** 2 + 24 ** 2) ** 1.5; c += a * w; z += b * w; } return Math.atan2(z, c) / 2; };
+}
+// The start of a road as one wide curve: it leaves its dot leaning with the flow, as far as that keeps it one single bend (or as through says), and is on its lane, and in the lane's own direction, well past the edge of the region.
 // Where exactly it comes onto the lane is tried out: the widest turn wins, and of those that are wide enough the first
-function sweep(line, edge) {
-  const most = Math.max(3, Math.floor(line.length * 0.6)), usual = Math.max(3, Math.min(most, Math.round((edge + JOIN) / 8))), [x, y] = line[0]; let best = null, wide = -1;
+function sweep(line, edge, flow, through) {
+  const most = Math.max(3, Math.floor(line.length * 0.6)), usual = Math.max(3, Math.min(most, Math.round((edge + JOIN) / 8))), [x, y] = line[0], along = flow(x, y); let best = null, wide = -1;
   for (const n of [...new Set([1, 1.25, 1.5, 0.75, 2, 2.5, 0.5, 3, 4].map(f => Math.max(3, Math.min(most, Math.round(usual * f)))))]) for (const f of [0.42, 0.3, 0.55]) {
-    const [a, b] = line[n], [c, d] = line[Math.min(line.length - 1, n + 2)], l = Math.hypot(c - a, d - b) || 1, h = Math.hypot(a - x, b - y) * f, far = Math.hypot(a - x, b - y) || 1, u = (a - x) / far, v = (b - y) / far, out = [];
+    const [a, b] = line[n], [c, d] = line[Math.min(line.length - 1, n + 2)], l = Math.hypot(c - a, d - b) || 1, h = Math.hypot(a - x, b - y) * f, far = Math.hypot(a - x, b - y) || 1, s0 = (a - x) / far, s1 = (b - y) / far, out = [];
+    const ahead = Math.atan2(s1, s0), turn = Math.atan2(s0 * (d - b) - s1 * (c - a), s0 * (c - a) + s1 * (d - b)), off = (along - ahead) - Math.PI * Math.round((along - ahead) / Math.PI), lean = through ? through(ahead) : off * turn < 0 ? Math.sign(off) * Math.min(Math.abs(off) * 0.7, Math.abs(turn), 0.6) : 0, u = Math.cos(ahead + lean), v = Math.sin(ahead + lean);
     const P = [[x, y], [x + u * h, y + v * h], [a - (c - a) / l * h, b - (d - b) / l * h], [a, b]];
     for (let i = 0; i < n; i++) { const t = i / n, s = 1 - t; out.push([0, 1].map(k => s * s * s * P[0][k] + 3 * s * s * t * P[1][k] + 3 * s * t * t * P[2][k] + t * t * t * P[3][k])); }
     const r = Math.min(WIDE, tightest(out.concat(line.slice(n, n + 8)))); if (r > wide) { wide = r; best = out.concat(line.slice(n)); } if (r === WIDE) return best;
