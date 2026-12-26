@@ -26,6 +26,13 @@ export function playerTalk(l = sections("player-talk.txt")) {
   return { rushed: { 1: l["rushed in one"].flatMap(row), 2: l["rushed in two"].flatMap(row) }, farmed: l.farmed.flatMap(row), loot: l.loot.map(s => s.split(" | ")), lootNames: pairs("loot by name"), wanted: pairs("wanted"), done: pairs("done by") };
 }
 export function frontWords(l = sections("front-words.txt")) { const words = k => l[k].flatMap(s => s.split(" ")); return { any: words("any tone"), today: words("not in epic") }; }
+export function deeds(l = sections("deeds.txt")) {
+  const row = s => { const i = s.lastIndexOf(" = "), j = s.indexOf(" = "); if (j < 0) throw new Error("data/deeds.txt: " + s); return [s.slice(0, i), s.slice(i + 3)]; }, words = k => Object.fromEntries(l[k].map(row).map(([a, b]) => [a, b.split(" ")]));
+  const does = s => s.split(" ").map(d => { const [p, base] = d.split("/"), [past, done] = p.split("="); if (!base) throw new Error("data/deeds.txt: " + s); return { past, done: done || past, base }; });
+  return { about: words("does by what it is about"), done: words("done to it"), orders: Object.fromEntries(l.orders.map(row)), foes: l.foes.map(s => s.split(" ")),
+    named: Object.keys(l).filter(k => k.startsWith("does by name for ")).map(k => [k.slice(17).split(" "), l[k].map(row).map(([a, b]) => [a, does(b)])]),
+    said: Object.fromEntries(l["said another way"].map(row).map(([a, b]) => [a, b.split(" / ").map(x => x.split(", ").map(w => ({ w })))])) };
+}
 export function handData() {
   const block = l => "\n" + l.join("\n") + "\n", row = l => l.join(";"), { classes, categories } = JSON.parse(read("classes.json"));
   const names = read("names.txt").split("\n").filter(l => !l.startsWith("//")).join("\n").trim(), jokes = sections("jokes.txt"), says = sections("sayings.txt"), taunts = sections("taunts.txt"), kinds = sections("name-kinds.txt");
@@ -35,7 +42,7 @@ export function handData() {
     NOE_LORE: row(sections("item-people.txt")[""]), NOE_MODS: block(jokes.uniques), NOE_REACTS: block(sections("class-reactions.txt")[""]),
     NOE_ACTIVE: says.active.join("\n"), NOE_SAYINGS: block(says.sayings), NOE_COLOURS: block(says.colours), NOE_ODD: row(kinds.odd), NOE_VOICES: row(taunts.voices), NOE_STATS: row(kinds.stats),
     NOE_TAUNTS: row(taunts.taunts), NOE_TAUNT_FRAMES: taunts.frames.join("|"), NOE_TAUNT_LOSSES: taunts.losses.join(" "), NOE_WELL_KNOWN: row(kinds["well known"]),
-    NOE_TALK: playerTalk(), NOE_FRONTS: frontWords(), NOE_SOUNDS: Object.values(sections("sounds.txt")).filter(l => l.length).map(l => l.join(" ")).join("|"), NOE_WORD_KINDS: wordKinds()
+    NOE_TALK: playerTalk(), NOE_FRONTS: frontWords(), NOE_DEEDS: deeds(), NOE_SOUNDS: Object.values(sections("sounds.txt")).filter(l => l.length).map(l => l.join(" ")).join("|"), NOE_WORD_KINDS: wordKinds()
   };
 }
 export function buildHand() {

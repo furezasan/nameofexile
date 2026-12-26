@@ -1,10 +1,10 @@
     const VOW_KIN = ["Widow", "Bride", "Heir", "Orphan", "Kin", "Martyr"], VOW_TO = ["SwornTo", "WedTo", "HeirOf", "OathTo", "OwedTo", "BoundTo", "GivenTo", "KeeperOf"], VOW_OWE = ["Debt", "Tithe", "Oath", "Vow", "Bargain", "Penance"];
-    const HURTS = Object.fromEntries("fire:Burnt Scorched Kindled|cold:Frozen Chilled|lightning:Struck Shocked|poison:Poisoned|curse:Cursed Hexed|chaos:Corrupted Cursed|bleed:Bloodied|undead:Buried Raised|corpse:Buried Raised|minion:Raised Summoned|hunt:Hunted Stalked|sea:Drowned|holy:Blessed Judged|night:Haunted|heist:Robbed|war:Conquered|madness:Haunted|trial:Judged|beast:Devoured Hunted|physical:Broken|trap:Snared|leech:Drained|betrayal:Betrayed|vaal:Sacrificed Corrupted|sacrifice:Sacrificed|spirit:Haunted|royal:Crowned|sun:Blinded|void:Devoured|forge:Forged"
-      .split("|").map(x => x.split(":")).map(([k, v]) => [k, v.split(" ")]));
     const VOW_GODS = { fire: ["Ngamahu", "Solerai", "Xoph"], cold: ["Tul"], lightning: ["Valako", "Esh"], sea: ["Tasalio"], war: ["Tukohama"], nature: ["Tawhoa"], chaos: ["Chayula"] };
     // One word of the pick turned into who does it: Radiant Grief -> RadiantGriever
     const TRADES = Object.fromEntries("Grief:Griever|Sorrow:Mourner|Mourning:Mourner|Lament:Lamenter|Death:Reaper|Blood:Bleeder|Dream:Dreamer|Dreams:Dreamer|Song:Singer|Dance:Dancer|Hunt:Hunter|War:Warmonger|Oath:Oathkeeper|Vow:Vowkeeper|Ruin:Ruiner|Slaughter:Slaughterer|Murder:Murderer|Theft:Thief|Gambit:Gambler|Judgement:Judge|Doom:Doombringer|Treachery:Traitor|Betrayal:Betrayer|Harvest:Harvester|Torment:Tormentor|Conquest:Conqueror|Rebellion:Rebel|Devotion:Devotee|Defiance:Defier"
       .split("|").map(x => x.split(":")));
+    /* Somebody, and what is between you: TheKingsBurntBride, SwornToMadoxsFlame, KindledByTheMists, TheKingsArsonist. The people are those the class
+       really knows: friends get the oaths and the heirs, enemies do the harm. Without a class the pick stands alone, or owes its god: PyreWidow, NgamahusDebt. */
     function vowTale(c) {
       const e = c.e;
       if (!e || ["own", "meta", "build", "quote", "class", "league", "expansion"].includes(e.cat)) return null;
@@ -44,56 +44,6 @@
     }
     // A relative has to be known by its word: Keelhaul and Kaom are, the Queen of Queen of the Forest is not
     const kinWord = s => { const w = shortWord(s); return w && (!/^(?:unique|notable|keystone)$/.test(s.cat) || THEMES.NAMES.has(w) || s.name.replace(/^The /, "") === w) ? w : null; };
-    /* Two or three close words of one pick, a set of the same kind, around a class word (or the third pick's) and what they belong to:
-       SilverBismuthPal, SilverFeralBismuthPal, RubyJadeTopazPal. Never the same word twice: only Vaal does that. */
-    const STACK_LOOSE = /^(?:Legacy|Heirloom|Collector|Bounty|Trophies|Trophy|Theory|Method|Lesson|Newt|Hydra|Starfish|Salamander|Drake|Phoenix|Kiln|Volcano|Yeti|Mammoth|Penguin|Walrus)$/, stackSets = new Map();
-    function stackOf(e, game) {
-      const key = game + "|" + e.id + turnKey(e);
-      if (stackSets.has(key)) return stackSets.get(key);
-      const ok = w => okWord(w) && w.length <= 9 && !mixBad(w) && !STACK_LOOSE.test(w) && !THEMES.NAMES.has(w) && !isPlural(w), gs = groupsOf(e, game), sets = [];
-      for (const g of gs) if ((g.kind === "sign" || g.kind === "broad" || (g.kind === "mood" && g.main)) && !sets.some(x => x.n.join() === g.n.join())) { const n = [...new Set(g.n)].filter(ok); if (n.length > 3) sets.push({ n, weight: g.weight, twice: (g.weight > 10 || g.loud) && g.kind === "sign" }); }
-      const about = linksIn(e, game)[0], said = [...new Set((about && THEMES.conceptWords(about) || [[]])[0])].filter(ok);
-      if (said.length > 2 && !gs.some(g => g.kind === "broad")) sets.push({ n: said, weight: 2 });      // what it does: Whirl, Vortex, Spiral for Cyclone
-      const ps = gs.filter(g => g.kind === "piece").map(g => [...new Set(g.n)].filter(ok)).filter(n => n.length);
-      if (ps.length > 1) sets.push({ halves: ps.slice(0, 2), weight: 4 });
-      // A unique stacks along its table too: its name said another way, its flavour text, not only what its mods do
-      if (e.cat === "unique" || TABLES[e.cat]) for (const cell of e.cat === "unique" ? ["name", "about", "flavour", "skill"] : Object.keys(TABLES[e.cat]).slice(0, 4)) { const n = [...new Set(gs.filter(g => g.cell === cell).flatMap(g => g.n))].filter(ok); if (n.length > 2 && !(cell === "name" && ps.length > 1)) sets.push({ n, weight: gs.filter(g => g.cell === cell).reduce((t, g) => t + g.weight, 0) }); }
-      if (stackSets.size > 400) stackSets.clear();
-      stackSets.set(key, sets);
-      return sets;
-    }
-    // The class can be the one that stacks: two of its own words, or one and what it fights with, beside a word of the pick. RubyRavenStaffPal, WildMoonPal
-    function capsuleStack(c, l) {
-      const y = l.find(e => MIX_KEEP.has(e.cat) && mixNoun(e)) || l.find(e => mixNoun(e)), o = y && mixNoun(y), x = l.find(e => e !== y && !MIX_KEEP.has(e.cat) && stackOf(e, c.game).length), src = capsuleSrc(c.eyes);
-      if (!o || !src || (l.length > 1 && !x)) return null;
-      const cap = classSide(c.eyes, c.game), fits = w => okWord(w) && w.length <= 9 && !THEMES.NAMES.has(w) && !NOT_THING(w), things = cap.n.filter(w => fits(w) && !isPlural(w)), looks = cap.a.filter(fits), arms = ((THEMES.gearOf(c.game, src.classes[0]) || [])[0] || []).filter(fits);
-      if (!things.length) return null;
-      const set = x && pickWeighted(stackOf(x, c.game), g => g.weight), first = set ? pick(set.halves ? pick(set.halves) : set.n) : null, end = dice() < 0.15 && arms.length ? pick(arms) : pick(things), rest = (end !== first && dice() < 0.5 && looks.length ? looks : things).filter(w => w !== end);
-      if (!rest.length) return null;
-      const mid = pick(rest), look = looks.includes(mid), at = w => (arms.includes(w) ? src : cap.src(w)), own = look && first ? [[mid, at(mid)], [first, x], [end, at(end)]] : [...(first ? [[first, x]] : []), [mid, at(mid)], [end, at(end)]];      // WildRubyRavenPal: what it looks like goes in front
-      for (let i = 0; i < own.length; i++) for (const [w] of own.slice(i + 1).concat([[o.w]])) if (sameSaid(own[i][0], w) || sameSaid(w, own[i][0])) return null;
-      const run = own.map(w => w[0]).join(""), way = dice();
-      return way > 0.85 && o.name ? mixName("stack", ownerForm(o.w) + run, [[o.w, y], ...own], c.recent, true) : mixName("stack", run + (way > 0.7 && o.name ? "Of" : "") + o.w, [...own, [o.w, y]], c.recent, true);
-    }
-    function stackTale(c) {
-      const l = shuffled(c.picks || (c.e ? [c.e] : [])), off = e => ["meta", "build", "quote", "class"].includes(e.cat);
-      if (!l.length || l.some(off)) return null;
-      if (curClass && l.length < 3 && (l.every(e => MIX_KEEP.has(e.cat)) || dice() < 0.4)) return capsuleStack(c, l);
-      const x = l.find(e => !MIX_KEEP.has(e.cat) && stackOf(e, c.game).length);
-      if (!x) return null;
-      const rest = l.filter(e => e !== x), y = rest.find(e => mixNoun(e)) || (rest.length ? null : x), z = rest.find(e => e !== y), set = pickWeighted(stackOf(x, c.game), g => g.weight), o = y && mixNoun(y);
-      if (!o) return null;
-      const side = !z && curClass ? classSide(c.eyes, c.game) : null, looks = z ? (MIX_KEEP.has(z.cat) ? [] : mixWords(z, c.game).a) : side ? side.a.filter(okWord) : [], short = looks.filter(w => w.length <= 7), n = set.halves ? set.halves.map(pick) : shuffled(set.n).slice(0, 3);
-      if (z && !short.length) return null;
-      const mid = short.length && (z || dice() < 0.45) ? pick(short) : null, three = !mid && n.length > 2 && n[0] !== n[1] && dice() < 0.3, own = three ? n : n.slice(0, 2), midSrc = z || (mid && side.src(mid));
-      if ((mid && !midSrc) || (own[0] !== own[1] && (sameSaid(own[0], own[1]) || sameSaid(own[1], own[0]))) || own.concat(mid || []).some(w => sameSaid(w, o.w) || sameSaid(o.w, w))) return null;
-      const words = own.map(w => [w, x]);
-      if (mid) words.splice(1, 0, [mid, midSrc]);
-      const run = words.map(w => w[0]).join(""), way = y === x || !o.name ? 0 : dice();
-      if (y === x && mid && run.length + o.w.length > MAX_LEN) return mixName("stack", run, words, c.recent, true);      // SilverFeralBismuth
-      return way > 0.85 ? mixName("stack", ownerForm(o.w) + run, [[o.w, y], ...words], c.recent, true) : mixName("stack", run + (way > 0.7 ? "Of" : "") + o.w, [...words, [o.w, y]], c.recent, true);
-    }
-    const mixTale = kind => c => (c.picks && c.picks.length > 1 && !c.picks.some(e => ["meta", "build", "quote", "class"].includes(e.cat)) ? MIX[kind]({ ...c, picks: shuffled(c.picks).slice(0, curClass && c.picks.length > 2 && (kind === "image" || kind === "deed") && dice() < 0.22 ? 2 : 3), capsule: !!curClass }) : null);      // now and then the capsule takes the place of a third pick
     /* ---------- What the game itself ties to a pick: who drops it, whose body it was, where they live, what it supports, what it is made on. Closest first ---------- */
     yield;
     const keepIn = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };

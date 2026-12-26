@@ -96,6 +96,20 @@ seeker sentinel archmage warlord conqueror chemist engineer merchant trader gamb
 warrior hermit pilgrim jester fool king queen lord lady widow prophet oracle magistrate general captain admiral commander sailor smith tinkerer thief
 assassin hierophant inquisitor
 
+[called by a title]
+// Somebody or some place goes by it, and it is still no name: OathOfTheReaper, not OathOfReaper. The jobs above are too
+rat ancestor rogue witch bat blackguard brute golem chimera enslaver goatman crab lion maven necromancer noble overseer phoenix purifier scout
+exarch siren archer swordmaster thaumaturge voidbearer vulture dreamer raven spymaster surgeon sadist craftsman matriarch pirate patriarch djinn
+redeemer crusader mountain mage artisan diviner researcher bloodhound candlemaker reaper thundergod weaver wildwood serpent arbiter breachlord
+guardian seraph alpha architect bear blasphemer wolfpack demigod martyr precursor scorpion prisoner tempest anvil beetle conjurer desert hound
+shaman sun storm sky titan torturer wolf wyvern zealot priest templar rose warmonger nightmare saint treasurer knight cultist father dragon cat
+lich savant aspirant river dreadnought traitor squire faun minotaur envoy tangle trickster bodach ceraunophile cryophile tyrant victor arkhon
+auspex burden burrower cauteriser crustacean embalmer gryphon gull highwayman leviathan nomad oppressor pariah peacemaker peregrine poet queller
+retch saviour scourge sentry stampede tactician utmost vertex wasp slaver runebinder runefather morrigan nun slave metalsmith soilmaker brood
+skullbreaker mangler betrayer basilisk broodmother constrictor coven dweller gondolier shipyard artillerist fissure runner furnace challenger
+giantslayer duchess advisor ferryman town crescent samurai shepherd rabbit greatwolf undertaker wickerman trialmaster viper sovereign menagerie
+necropolis sanctum spinner smuggler murderer stalker wayfarer druid watchman god lair port meek fervent remade woebegone genteel
+
 [not a person]
 // In a name of somebody, but nobody by themselves
 hag bat lion goatman adherent ancestor aristocrat bonestalker brute captain champion chimera cobra constrictor construct crustacean cutthroat despot
@@ -108,6 +122,11 @@ lunacy man mountain nature one soul storm sun war winter coward death giant alph
 order filter ester river power water timber silver amber ember chamber thunder winter number hunger anger danger fever ether splinter cinder matter
 sulphur shelter harbour armour error mirror terror horror pallor fervour vigour rancour valour splendor ardour humour labour honour favour flavour
 colour tremor manor tower letter weather feather leather never other mother father brother sister border corner
+
+[does no deeds]
+// Not TheThumbDevouredTemplar: parts of a body, and what somebody holds or wears
+thumb brow wrist tongue foot fist palm elbow shoulder shin knee heel toe ear eye finger knuckle bone skull hand arm wing leg ankle neck rib spine jaw lip hair
+hide shield helm boot glove cap mask quiver staff wand robe cloak vest road net trinket tincture
 
 [women]
 // Queen Atziri, not King Atziri
@@ -147,6 +166,7 @@ invert cultu simula civil crystalline revelatory reposition ignore passthrough l
 think seek that this what minor ones good casts remote swift begin comes
 accurate close apt eerie sharp darker sunny gelid hewn large dedalian greatest torn inimicable viscid volant stout jugular lethean tawhoan graven est
 align impale rejoice evade deflect reap waits
+wide dual big ample benevolent cool fast fireproof heartbound incorruptible otherworldly ornate radiant unstoppable unbreakable verdant kept constant fervid unlucky enough thick potent exsanguinate intimidate hallow fled other first last fragile
 
 [not a thing alone]
 // Fine beside another word, nothing by themselves
@@ -192,7 +212,7 @@ remarkable nosetotail threadbare selfcontrol blastfreeze windup windburst effici
 outcome intake display point length admixture combo payload random hit kill draw drop link edge core part rest call force will play set plunge leap
 dash sweep dodge consecrate disengage sap unbound discard absorb projectile melee spell minion totems mastermind multiple swap two three first ones
 last full empty movements worlds faces hidden inner tempered fan drain swings stun south north east west gear snap freight whirling kin shabby turn
-volley profusion foretold engage cork heat
+volley profusion foretold engage cork heat foulborn
 
 [not a first name]
 // The first word of somebody's name that is a title or a common word

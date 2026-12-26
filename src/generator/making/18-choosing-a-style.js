@@ -57,18 +57,7 @@
       run: Object.fromEntries(Object.entries(RUN).map(([id, style]) => [id, style.shares])),      // 15-run-together.js
       ear: Object.fromEntries(Object.entries(EAR).map(([id, style]) => [id, style.shares])),      // 14-made-for-the-ear.js
       talk: Object.fromEntries(Object.entries(TALK).map(([id, style]) => [id, style.shares])),      // 15-how-players-talk.js
-      mix: {
-        image:      [   0,     0,     0,     16,       0,       0,     0,    16],     // SapphireHeartOfTukohama: a word for each of three (or two and the capsule)
-        shared:     [   0,     0,     0,     15,       0,       0,     0,     15],     // BloodRageVortex: two picks with a word in common
-        knit:       [   0,     0,     0,     10,       0,       0,     0,    10],     // KingsRubyTuskOfKaom, BoneBloodAndAsh: every pick has its part in the sentence
-        deed:       [   0,     0,     0,     12,       0,       0,     0,    12],     // KitavaTorchedIce: one pick is the verb
-        swap:       [   0,     0,     0,      6,       0,       0,     0,     6],     // BlackheartVortex: a relative for one of them
-        meet:       [   0,     0,     0,      7,       0,       0,     0,     7],     // RitualTuskOfRaven: the idea they share
-        maker:      [   0,     0,     0,      7,       0,       0,     0,     7],     // StarWrecker: the trade of the other
-        bond:       [   0,     0,     0,     14,       0,       0,     0,    14],     // PalTheRubyOracle: somebody, what they wear and what they are
-        stack:      [   3,     3,     4,      8,       0,       0,     0,     8],     // SilverFeralBismuthPal: a pick's own words, two or three deep
-        combo:      [   5,     5,     0,     25,       0,       0,     0,    25],     // GiantsTraveller: two picks in one name
-      }
+      mix: Object.fromEntries(Object.entries(JOINED).map(([id, style]) => [id, style.shares]))      // 15-picks-together.js
     };
     /* Length. Mixed takes the shares as they are, which makes about half the names one or two words. Short is mostly blends, front pieces and the short forms
        players use, Long has none of those. What still comes out at the wrong length is rolled again */
@@ -109,6 +98,7 @@
       branch: { make: c => branchTale(c.game, c.recent, c.e, c.asc) },
       gear: { make: c => gearTale(c.game, c.recent, c.e, c.asc || curClass) },
       ...EAR,
+      ...JOINED,
       ...RUN,
       ...TALK,
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
@@ -118,19 +108,9 @@
       tie: { tune: c => (c.e && !["boss", "god"].includes(c.e.cat) ? 0 : loud(c) * (c.tone === "epic" && !c.e ? 1.5 : 1)), make: c => tieName(c.game, c.recent, c.e) },
       patron: { tune: c => loud(c) * (c.tone === "epic" ? 1.67 : 1), make: c => patronTale(c.game, c.recent, c.asc) },
       line: { tries: 4, tune: c => (c.e && c.e.cat === "quote" ? (curClass ? 42 : 75) : c.picks.some(e => LINELESS.has(e.cat)) ? 0 : loud(c) * (c.tone === "epic" ? 2 : 1)), make: c => c.e && c.e.cat === "quote" ? pickedLine(c) : (p => lineTale(c.game, c.recent, [...new Set(p.themes.flatMap(t => byTheme.get(t) || []))], wordsFor(p, c.game)))(pick(c.picks)) },
-      image: { tries: 14, tune: c => (c.picks.length > 2 ? 5 : 1), make: mixTale("image") },
       tied: { tries: 5, tune: c => (c.picks.length > 2 ? 3 : 1), make: tiedTale },
-      shared: { tries: 4, tune: c => (c.picks.length > 2 ? 3 : 1), make: sharedTale },
       lines: { tries: 14, tune: c => (c.picks.length > 2 ? 3 : 1), make: twoGaps },
-      knit: { tries: 2, tune: c => (c.picks.length > 2 ? (curClass ? 14 : 9) : curClass ? 1 : 0.6), make: knitTale },
-      deed: { tries: 10, tune: c => (c.picks.length > 2 ? 4 : 1), make: mixTale("deed") },
-      swap: { tries: 6, make: mixTale("swap") },
-      heir: { tries: 6, tune: c => (c.picks.length > 2 ? 2 : 1), make: mixTale("heir") },
-      meet: { tries: 8, tune: c => (c.picks.length > 2 ? 4 : 1), make: mixTale("meet") },
-      maker: { tries: 4, make: mixTale("maker") },
-      bond: { tries: 8, tune: c => (c.picks.length > 2 ? 1.5 : 1), make: mixTale("bond") },
-      stack: { tries: 8, tune: c => (c.picks && c.picks.length > 2 ? 0.6 : 1), make: stackTale },
-      combo: { tune: c => (c.picks.length > 1 || c.tone === "silly" ? 1 : 0.2), make: c => c.combo() }
+      heir: { tries: 6, tune: c => (c.picks.length > 2 ? 2 : 1), make: mixTale("heir") }
     };
     let groupTurn = null;      // settled for one name while it is made: { tied, name: the group, out: those with nothing to say }
     const toneLean = (tone, g, picks) => (tone === "silly" && picks > 1 ? 1 : (GROUP_LEAN[tone === "silly" && picks ? "sillyPick" : tone] || {})[g] || 1);

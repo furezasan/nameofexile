@@ -1,0 +1,262 @@
+// What things do, for names like KitavaTorchedIce, TheKingsBurntBride and BurnKaomWithIce. js/data.js gets it from here (tools/build-hand.mjs)
+
+[does by what it is about]
+// The theme = what a pick about it does to others
+fire = Burned Scorched Kindled
+ignite = Burned Torched
+cold = Froze Chilled
+freeze = Froze
+lightning = Struck
+shock = Struck Shocked
+poison = Poisoned
+curse = Cursed Hexed
+chaos = Cursed Corrupted
+bleed = Bled
+undead = Buried Raised
+corpse = Buried Raised
+minion = Summoned Raised
+hunt = Hunted Stalked
+bow = Hunted
+forge = Forged
+sea = Drowned
+holy = Blessed
+sacrifice = Offered
+void = Devoured
+night = Haunted
+wealth = Stole Bought
+heist = Stole
+war = Conquered
+madness = Haunted
+trial = Judged
+beast = Devoured
+physical = Broke Shattered
+slam = Shattered Broke
+sword = Cleaved
+axe = Cleaved
+dagger = Stabbed
+trap = Snared
+time = Outlived
+oath = Swore
+storm = Struck
+leech = Drained
+rage = Broke
+explode = Shattered
+betrayal = Betrayed
+vaal = Corrupted
+nature = Entangled
+spirit = Haunted
+fate = Foretold
+royal = Crowned
+sun = Blinded
+
+[does by name for currency]
+// What this very thing does. The name, or how a word of it begins = did/do, or did=done/do where those are two words
+Chaos Orb = Rerolled/Reroll
+Exalted Orb = Exalted/Exalt Slammed/Slam
+Mirror of Kalandra = Mirrored/Mirror Copied/Copy
+Annulment = Annulled/Annul
+Vaal Orb = Corrupted/Corrupt
+Scouring = Scoured/Scour
+Transmutation = Transmuted/Transmute
+Alchemy = Transmuted/Transmute
+Alteration = Altered/Alter
+Regal = Crowned/Crown
+Blessed Orb = Blessed/Bless
+Orb of Chance = Gambled/Gamble
+Fusing = Linked/Link
+Jeweller = Socketed/Socket
+Chromatic = Painted/Paint
+Fracturing = Fractured/Fracture
+Regret = Regretted/Regret
+Unmaking = Undid=Undone/Undo
+Binding = Bound/Bind
+Awakener's Orb = Merged/Merge
+Whetstone = Sharpened/Sharpen
+Armourer = Mended/Mend
+
+[does by name for boss god]
+// What this very thing does. The name, or how a word of it begins = did/do, or did=done/do where those are two words
+Sirus = Erased/Erase
+The Shaper = Shaped/Shape
+The Elder = Consumed/Consume
+Kitava = Devoured/Devour
+Atziri = Sacrificed/Sacrifice
+Izaro = Tested/Test Judged/Judge
+Malachai = Corrupted/Corrupt
+Piety = Dissected/Dissect
+Doedre = Cursed/Curse
+Maligaro = Dissected/Dissect
+Brutus = Crushed/Crush
+Merveil = Lured/Lure Drowned/Drown
+Innocence = Cleansed/Cleanse
+Sin = Tempted/Tempt
+The Maven = Witnessed/Witness
+Catarina = Raised/Raise
+The Searing Exarch = Scorched/Scorch
+The Eater of Worlds = Consumed/Consume
+Arakaali = Ensnared/Ensnare
+Solaris = Blinded/Blind
+Tukohama = Conquered/Conquer
+Hinekora = Foretold/Foretell
+Esh = Struck/Strike
+Tul = Froze=Frozen/Freeze
+Xoph = Burned/Burn
+Uul-Netol = Crushed/Crush
+Abberath = Trampled/Trample
+Gruthkul = Crushed/Crush
+The Brine King = Drowned/Drown
+Shakari = Stung/Sting
+The Trialmaster = Tested/Test
+Arbiter of Ash = Scorched/Scorch
+
+[does by name for skill support notable unique]
+// What this very thing does. The name, or how a word of it begins = did/do, or did=done/do where those are two words
+Cyclone = Spun/Spin
+Slam = Slammed/Slam
+Shot = Shot/Shoot
+Arrow = Pierced/Pierce Shot/Shoot
+Barrage = Shot/Shoot
+Strike = Struck/Strike
+Trap = Trapped/Trap
+Brand = Branded/Brand
+Mark = Marked/Mark
+Raise = Raised/Raise
+Summon = Summoned/Summon
+Detonate = Detonated/Detonate
+Explosi = Detonated/Detonate
+Cleave = Cleaved/Cleave
+Reave = Reaved/Reave
+Sunder = Sundered/Sunder
+Spear = Skewered/Skewer Speared/Spear
+Shield = Bashed/Bash
+Chain = Chained/Chain
+Drain = Drained/Drain
+Contagion = Infected/Infect
+Blight = Blighted/Blight
+Slash = Slashed/Slash
+Rake = Raked/Rake
+Stomp = Stomped/Stomp
+Maul = Mauled/Maul
+Pounce = Pounced/Pounce
+Wither = Withered/Wither
+Smite = Smote=Smitten/Smite
+Flay = Flayed/Flay
+Reap = Reaped/Reap
+Sacrifice = Sacrificed/Sacrifice
+Impal = Impaled/Impale
+Storm = Struck/Strike
+Hammer = Hammered/Hammer
+Boulder = Crushed/Crush
+Rend = Rent/Rend
+Frost = Froze=Frozen/Freeze
+Fire = Burned/Burn
+Poison = Poisoned/Poison
+Haunt = Haunted/Haunt
+Betray = Betrayed/Betray
+Steal = Stole=Stolen/Steal
+Whirl = Spun/Spin
+Tornado = Scattered/Scatter
+Earthquake = Shattered/Shatter
+Bite = Devoured/Devour
+
+[done to it]
+// The theme = what has been done to somebody or something by it
+fire = Burnt Scorched Kindled
+cold = Frozen Chilled
+lightning = Struck Shocked
+poison = Poisoned
+curse = Cursed Hexed
+chaos = Corrupted Cursed
+bleed = Bloodied
+undead = Buried Raised
+corpse = Buried Raised
+minion = Raised Summoned
+hunt = Hunted Stalked
+sea = Drowned
+holy = Blessed Judged
+night = Haunted
+heist = Robbed
+war = Conquered
+madness = Haunted
+trial = Judged
+beast = Devoured Hunted
+physical = Broken
+trap = Snared
+leech = Drained
+betrayal = Betrayed
+vaal = Sacrificed Corrupted
+sacrifice = Sacrificed
+spirit = Haunted
+royal = Crowned
+sun = Blinded
+void = Devoured
+forge = Forged
+
+[orders]
+// Did = do
+Burned = Burn
+Burnt = Burn
+Scorched = Scorch
+Torched = Torch
+Froze = Freeze
+Frozen = Freeze
+Chilled = Chill
+Struck = Strike
+Shocked = Shock
+Poisoned = Poison
+Cursed = Curse
+Hexed = Hex
+Corrupted = Corrupt
+Buried = Bury
+Raised = Raise
+Summoned = Summon
+Hunted = Hunt
+Stalked = Stalk
+Forged = Forge
+Drowned = Drown
+Blessed = Bless
+Offered = Offer
+Devoured = Devour
+Haunted = Haunt
+Stole = Steal
+Conquered = Conquer
+Judged = Judge
+Broke = Break
+Shattered = Shatter
+Cleaved = Cleave
+Stabbed = Stab
+Snared = Snare
+Drained = Drain
+Betrayed = Betray
+Crowned = Crown
+Blinded = Blind
+
+[said another way]
+// Ailments and curses whose names are no use in a sentence: looks / things / what it did
+Blind = Blinded, Sightless / Darkness, Shadow / Blinded
+Elemental Weakness = Weakened, Exposed / Weakness / Weakened
+Endurance = Enduring, Steadfast / Grit, Resolve, Stamina / Endured
+Enfeeble = Enfeebled, Feeble, Withered / Frailty / Enfeebled
+Exposure = Exposed, Bared / Exposure / Exposed
+Hypothermia = Frozen, Numb / Frostbite, Chill / Froze
+Maim = Maimed, Crippled, Lame / Limp / Maimed, Crippled
+Pin = Pinned, Nailed / Nail, Pin / Pinned
+Punishment = Punished, Punishing / Penance, Lash / Punished
+Sap = Sapped, Drained / Sap / Sapped
+Vulnerability = Vulnerable, Exposed / Wound, Weakness / Exposed
+Conductivity = Conductive, Charged / Conduit, Current / Shocked
+Flammability = Flammable, Kindled / Tinder, Kindling / Kindled
+
+[foes]
+// Themes that are at odds
+fire cold
+fire sea
+fire nature
+holy chaos
+holy undead
+holy void
+sun night
+templar vaal
+karui templar
+nature undead
+war holy

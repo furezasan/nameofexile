@@ -253,66 +253,6 @@
       return true;
     }
 
-    function comboName(chips, recent, tone) {
-      const byEntry = new Map();
-      for (const t of chips) {
-        if (!t.src || t.loose || !["a", "n", "p"].includes(t.pos)) continue;
-        if (!byEntry.has(t.src.id)) byEntry.set(t.src.id, []);
-        byEntry.get(t.src.id).push(t);
-      }
-      const ids = [...byEntry.keys()];
-      if (ids.length < 2) return null;
-      for (let attempt = 0; attempt < 60; attempt++) {
-        const [ia, ib] = [...ids].sort(() => dice() - 0.5);
-        const ta = pick(byEntry.get(ia)), tb = pick(byEntry.get(ib));
-        const A = ta.w, B = tb.w;
-        // "Giant's Blood": Giant is a thing, not a person -> "BloodOfTheGiant", not "BloodOfGiant".
-        const aThing = ta.pos === "n" || (ta.pos === "p" && NOT_PEOPLE(A.toLowerCase()));
-        const opts = [];
-        if (tb.pos === "n") {
-          opts.push([A + B, "join"], [A + B, "join"]);                                             // WearyBlood, GiantTraveller
-          if (ta.pos === "a") opts.push(["The" + A + B, "the"]);                 // TheWearyBlood
-          if (ta.pos !== "a" && !ta.meta && !tb.meta && ta.src.cat !== "own" && tb.src.cat !== "own" && canFuse(A, B)) opts.push([A + B.toLowerCase(), "fused"]);   // Bloodtraveller
-          if (ta.pos === "p") opts.push([(/s$/i.test(A) ? A : A + "s") + B, "poss"]);                  // GiantsTraveller
-        }
-        if (aThing && tb.pos === "n") opts.push([B + "OfThe" + A, "of-the"]);          // BloodOfTheTraveller
-        if (ta.pos === "a" && asGroup(A) && tb.pos === "n") opts.push([B + "OfThe" + A, "of-the"]);  // BloodOfTheWeary
-        if (!aThing && ta.pos === "p" && tb.pos === "n") opts.push([B + "Of" + A, "of"]);  // HeartOfKaom
-        // Any two things or people can share a line, in either order: "KitavaStoleMyDivine", "NoMagebloodNoHeadhunter"
-        const thing = t => t.pos === "n" || t.pos === "p" || (t.src.cat === "currency" && !byEntry.get(t.src.id).some(x => x.pos !== "a"));
-        if (ta.pos === "p" && !aThing && tb.pos === "a") opts.push([A + "The" + B, "epithet"], [B + A, "join"], ["The" + B + A, "the"]);
-        if (thing(ta) && thing(tb)) {
-          const person = ta.pos === "p" && !aThing;
-          opts.push([A + "And" + B, "and"]);
-          if (tone !== "epic") opts.push([A + "Over" + B, "over"], [A + "Or" + B, "or"], [A + "For" + B, "for"]);
-          if (tone !== "epic") opts.push(["No" + A + "No" + B, "no"], [agree(A, "Needs") + B, "needs"], [A + "Before" + B, "before"], [A + "Then" + B, "then"]);
-          if (tone !== "epic" && person && tb.pos !== "p") opts.push([A + "StoleMy" + B, "stole"], [A + "OwesMe" + B, "owes"], [A + "Wants" + B, "wants"], [A + "Has" + B, "has"]);
-        }
-        // PrivateLeague + The Well of Souls: PrivateLeagueOfSouls, WellOfSoulsPL
-        for (const t of chips) {
-          if (t.src !== tb.src || !(t.pos === "t" || t.pos === "h" || t.pos === "s")) continue;
-          if (t.pos !== "h" && ta.pos !== "a") for (let k = 0; k < 3; k++) opts.push([A + t.w, "tail", [ta, t]]);
-          if (t.pos === "h") opts.push([ta.pos === "p" && !aThing && !/s$/i.test(A) ? A + "s" + t.w : A + t.w, "phrase", [ta, t]], [t.w + A, "phrase", [t, ta]]);
-        }
-        // Short pairs have room for one more word: "KitavasDivineOath", "RighteousJuggernautMoment"
-        for (const [n, h] of opts.filter(([, h]) => h === "join" || h === "poss")) {
-          if (dice() < 0.3) opts.push([n + pick(tone === "silly" || (tone !== "epic" && dice() < 0.4) ? MEME_AFTER : RELATIONS), h + "-tail"]);
-        }
-        const open = opts.filter(([n]) => n.length <= MAX_LEN && !recent.has(n.toLowerCase()));
-        if (!open.length) continue;
-        const [name, how, own] = pick(open);
-        const parts = own || [ta, tb];
-        if (!valid(name, parts, {}) || recent.has(name.toLowerCase())) continue;
-        return {
-          name,
-          template: "combo-" + how,
-          parts: parts.map(p => ({ word: p.w, source: { id: p.src.id, name: p.src.name, cat: p.src.cat } })),
-          variants: variants(name, parts.map(p => p.w), { id: how === "fused" ? "fused" : "combo" })
-        };
-      }
-      return null;
-    }
-
     // Remix a real multi-word name: swap one word for a lore word that fits ("King in the Mists" -> KingInTheAshes).
     const REMIX_CATS = new Set(["boss", "unique", "viscera", "mechitem", "card", "quest", "writing", "place", "league", "expansion", "keystone", "notable", "skill", "quote", "god"]);
     function remixName(pool, chips, buildSeed, game, recent) {
