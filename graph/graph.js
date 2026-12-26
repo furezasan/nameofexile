@@ -314,6 +314,22 @@
   const room = ({ arc, end }, up) => (!up || !arc ? 0 : MOST - up * arc.rest[end]);
   const corner = ({ off, ends: [p, q] }, now) => Math.max(0, Math.abs(now) - room(p, -p.side * Math.sign(now)) - room(q, q.side * Math.sign(now))) + Math.abs(now) * 0.2 - (now * off > 0 ? 0.3 : 0);
   const turnBy = ({ arc, end }, d) => { if (arc) arc.goal[0] = arc.goal[1] = Math.max(-MOST, Math.min(MOST, arc.goal[end] + d)); };
+  /* A dot in the middle of things, where a line to another such dot would turn back sharply: no other line there carries it on. That line runs on past the dot and comes round, which makes an S of it.
+     The line to the biggest neighbour sets the direction and the others give way */
+  const SHARP = 0.8, ROUND = 2, middles = [];
+  for (const s of spots) if (s.arcs && s.meets.size > 1 && !fans.some(f => f.s === s) && [...s.meets].some(o => !s.arcs.get(o)?.fan)) {
+    const ends = [...s.meets].sort((a, b) => a.rank - b.rank).map(o => { const arc = s.arcs.get(o); return { o, arc, end: arc && arc.b === s ? 1 : 0, side: !arc ? 0 : arc.a === s ? 1 : -1, lane: s.lanes.get(o), gives: !!arc && o.meets.size > 1, on: null, off: 0 }; });
+    if (ends.some(e => e.gives)) middles.push({ s, ends: [...ends.slice(1), ends[0]] });
+  }
+  const leaves = (s, e) => bearing(s, e) + (e.arc ? e.side * e.arc.goal[e.end] : 0);
+  function overshoot({ s, ends }) {
+    for (const e of ends) if (e.gives) {
+      let best = null, least = Infinity, off = 0; const out = leaves(s, e) + Math.PI;
+      for (const p of ends) if (p !== e) { let d = wrap(out - leaves(s, p)); if (p === e.on && Math.abs(d) > 2.6 && d * e.off < 0) d -= Math.sign(d) * TURN; const far = Math.abs(d) - (p === e.on ? 0.25 : 0); if (far < least) { least = far; best = p; off = d; } }
+      e.on = best; e.off = off; const how = Math.min(1, Math.max(0, (Math.abs(off) - SHARP) / 0.6)); if (!how) continue;
+      const goal = e.arc.goal; goal[e.end] = Math.max(-ROUND, Math.min(ROUND, goal[e.end] - e.side * off * how * how * (3 - 2 * how) * 0.85));
+    }
+  }
   let bent = false;
   function follow() {      // the lines go along with their dots. Gives whether some arc still has a way to go
     for (const { a, b, way, pull, now } of lanes) { const ax = a.x - a.home[0], ay = a.y - a.home[1], bx = b.x - b.home[0], by = b.y - b.home[1]; for (let k = 0; k < way.length; k += 2) { now[k] = way[k] + ax * pull[k] + bx * pull[k + 1]; now[k + 1] = way[k + 1] + ay * pull[k] + by * pull[k + 1]; } }
@@ -330,13 +346,14 @@
       const turned = e => (e.arc ? e.side * (e.arc.goal[e.end] - e.arc.rest[e.end]) : 0), each = (off + turned(p) - turned(q)) / (p.arc && q.arc ? 2 : 1);
       turnBy(p, -p.side * each); turnBy(q, q.side * each);
     }
+    for (const m of middles) overshoot(m);
     const ease = moves && bent ? 0.16 : 1; let more = false; bent = true;
     for (const { goal, bend } of arcs) for (let k = 0; k < 2; k++) { const d = goal[k] - bend[k]; if (Math.abs(d) < 0.004) bend[k] = goal[k]; else { bend[k] += d * ease; more ||= ease < 1; } }
     return more;
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), g = map.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
-  let over = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
+  let over = null, area = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
   const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
   const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 
@@ -407,8 +424,8 @@
   function trace({ a, b }) {
     const ax = px(a), ay = py(a), bx = px(b), by = py(b), lane = a.lanes.get(b); g.moveTo(ax, ay);
     if (!lane) {
-      const arc = a.arcs && a.arcs.get(b), e = !arc ? 0.38 : arc.a === a ? arc.bend[0] : -arc.bend[1], f = !arc ? 0.38 : arc.a === a ? arc.bend[1] : -arc.bend[0], x = bx - ax, y = by - ay;
-      const p = 1 / (3 * Math.cos(e / 2) ** 2), q = 1 / (3 * Math.cos(f / 2) ** 2), c = Math.cos(e) * p, z = Math.sin(e) * p, u = Math.cos(f) * q, v = Math.sin(f) * q;      // with e and f alike, as near to part of a circle as one curve gets
+      const arc = a.arcs && a.arcs.get(b), e = !arc ? 0.38 : arc.a === a ? arc.bend[0] : -arc.bend[1], f = !arc ? 0.38 : arc.a === a ? arc.bend[1] : -arc.bend[0], x = bx - ax, y = by - ay, most = Math.max(0.45, 40 * view.k / (Math.hypot(x, y) || 1));      // most: one that comes round stays close to its dot
+      const p = Math.min(most, 1 / (3 * Math.cos(e / 2) ** 2)), q = Math.min(most, 1 / (3 * Math.cos(f / 2) ** 2)), c = Math.cos(e) * p, z = Math.sin(e) * p, u = Math.cos(f) * q, v = Math.sin(f) * q;      // with e and f alike, as near to part of a circle as one curve gets
       g.bezierCurveTo(ax + x * c - y * z, ay + x * z + y * c, bx - x * u - y * v, by + x * v - y * u, bx, by); return;
     }
     const way = lane.now, n = way.length, k = view.k, ox = map.w / 2 - view.x * k, oy = map.h / 2 - view.y * k, at = i => (lane.a === a ? i : n - 2 - i); let x = way[at(0)] * k + ox, y = way[at(0) + 1] * k + oy;
@@ -424,7 +441,8 @@
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     map.style.filter = shade > 0.01 ? `blur(${(shade * 5).toFixed(2)}px)` : "";      // out of focus as it dims, at the pace of the zoom
-    const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
+    const whose = !chosen && area && area.dots.some(d => on(d) && px(d) > 0 && py(d) > 0 && px(d) < W && py(d) < H) ? area : null;      // the region whose button is pointed at, if it's in view
+    const near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     if (follow()) draw(); g.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = "round";
     // a faint light under each region
     for (const r of regions) {
@@ -432,7 +450,7 @@
       const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length;
       const X = px(r), Y = py(r), R = (r.reach + EDGE) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
       const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
-      g.globalAlpha = light * (near ? 0.5 : 1); g.fillStyle = glow; g.fillRect(X - R, Y - R, R * 2, R * 2);
+      g.globalAlpha = light * (near && r !== whose ? 0.5 : 1); g.fillStyle = glow; if (r === whose) g.fillRect(X - R, Y - R, R * 2, R * 2); g.fillRect(X - R, Y - R, R * 2, R * 2);
     }
     const lit = threads.filter(l => on(l.a) && on(l.b) && (!game || !l.game || l.game === game)), inside = lit.filter(l => l.a.in === l.b.in), by = new Map();
     for (const l of inside) { const c = l.t === PEOPLE ? ink.gold : l.b.n.colour; if (!by.has(c)) by.set(c, []); by.get(c).push(l); }
@@ -443,9 +461,9 @@
       g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); trace(l); g.stroke();
     }
     // from one dot's colour to the other's, meeting in the middle
-    if (near) for (const l of lit) if (l.a === chosen || l.b === chosen) {
+    if (near) for (const l of lit) if (whose ? l.a.in === whose && l.b.in === whose : l.a === chosen || l.b === chosen) {
       const ramp = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)); ramp.addColorStop(0.15, l.a.n.colour); ramp.addColorStop(0.85, l.b.n.colour);
-      strokes([l], 0.95, 1.6, ramp);
+      strokes([l], whose ? 0.65 : 0.95, whose ? 1.1 : 1.6, ramp);
     }
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
@@ -467,11 +485,11 @@
     };
     g.textBaseline = "middle";
     const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
+    const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near && r !== whose ? 0.35 : 1, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
-    if (chosen) { name(chosen, 20, 1); [...near].sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
-    const wide = k / view.least;
-    if (wide < 3.2) for (const r of regions) if (r.text) { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near ? 0.35 : 1, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); }      // over its dots, or under them if another region's name is there and the screen has room
-    if (!chosen) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
+    if (near) { if (chosen) name(chosen, 20, 1); else title(whose); [...near].filter(on).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
+    if (wide < 3.2) for (const r of regions) if (r.text && r !== whose) title(r);
+    if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, s.rank < 40 ? 1 : 0.85, again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
   }
 
@@ -508,7 +526,10 @@
   // What the colours mean, from the data itself; the gold line is for kin, friends and foes
   $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique Items"], ["Place", "Places And Keys"]].map(([k, text]) => `<li><i class="dot" style="--c:${D.cats.find(c => c[0] === k)[1]}"></i>${text}</li>`).join("") + '<li><i class="tie"></i>Kin, Friends And Foes</li>';
   $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; mine(); fly(+b.dataset.zoom ? zoomed(map.w / 2, map.h / 2, +b.dataset.zoom) : whole(), 0, 320); });
-  $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (b) { mine(); const r = regions[b.dataset.region]; fly(around(r.dots.map(d => d.home), 70), 0, 800); } });
+  $("told").addEventListener("click", e => { const b = e.target.closest("[data-region]"); if (b) { mine(); area = null; const r = regions[b.dataset.region]; fly(around(r.dots.map(d => d.home), 70), 0, 800); } });
+  // Pointing at a region's button lights the region, as pointing at a dot does for the dot
+  const point = e => { const b = e.type !== "pointerout" && e.type !== "focusout" && (e.type === "focusin" ? e.target.matches(":focus-visible") : e.pointerType === "mouse") && e.target.closest("[data-region]"), r = b ? regions[b.dataset.region] : null; if (r !== area) { area = r; draw(); } };
+  for (const what of ["pointerover", "pointerout", "focusin", "focusout"]) $("told").addEventListener(what, point);
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
@@ -520,7 +541,7 @@
   let shown = false;
   function show(still) {
     const stage = $("stage"), before = stage.classList.contains("whole") && shown; if (before && me) home = { x: view.x, y: view.y, k: view.k };
-    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = null; path = null;
+    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = area = null; path = null;
     map.tabIndex = me ? -1 : 0; if (me) map.setAttribute("aria-hidden", "true"); else map.removeAttribute("aria-hidden");
     $("from").value = me ? me.short : ""; $("to").value = end ? end.short : "";
     const ms = still || !shown ? 0 : 950, first = !shown; shown = true;
