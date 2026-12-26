@@ -40,7 +40,7 @@
       return x.length > 4 || /[ey]$/.test(x) ? n.includes(x.slice(0, -1)) : /f$/.test(x) && n.includes(x.slice(0, -1) + "ve");
     };
     // Jokes and deaths name real bosses, areas and orbs, so they stick to the chosen game: no "FirstToKillHillock" in PoE2.
-    const literal = tpl => tpl.tone === "silly" || tpl.id === "will-die-in" || tpl.id === "will-die-for";
+    const literal = tpl => tpl.tone === "silly" || tpl.literal;
     const ownPools = new Map();
     function ownPool(pool, game) {
       if (!ownPools.has(pool)) ownPools.set(pool, pool.filter(t => !t.src || t.src.game === "b" || t.src.game === game));

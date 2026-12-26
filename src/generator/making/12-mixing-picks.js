@@ -53,7 +53,7 @@
     // What a pick does to others: fire burns, a grave buries
     function mixDeeds(e) { const mine = ownDeeds(e); const a = activeOf(e), l = a && a.did.length ? a.did : e.themes.flatMap(t => DEEDS[t.replace("#", "")] || []); const all = l.filter(w => okWord(w) && !NOT_DEED.test(w)); return mine.length && (!all.length || dice() < 0.6) ? mine.map(d => d.past) : all; }
     // Of a name, or of the thing. The King and the Reaper go by what they are, so they keep The; a word somebody typed stays as typed
-    const BY_TITLE = wordsThatAre("called by a title", "jobs"), mixOf = (w, name) => (name === "own" || (name && !BY_TITLE(w)) || (isPlural(w) && !/^(?:Atlas|Chaos)$/.test(w)) || MASS(w) || OF_HELD.has(w.toLowerCase()) || UNCOUNTED(w) ? "Of" : "OfThe") + w;
+    const mixOf = (w, name) => (name === "own" || (name && !BY_TITLE(w)) || (isPlural(w) && !/^(?:Atlas|Chaos)$/.test(w)) || MASS(w) || OF_HELD.has(w.toLowerCase()) || UNCOUNTED(w) ? "Of" : "OfThe") + w;
     const ownerForm = w => (/s$/.test(w) ? w : w + "s");
     // Fire burning fire: both words say the same element. KitavaTorchedFire, SearingEmber
     const ELEMENTS = [/^(?:Fire|Flam|Burn|Torch|Scorch|Sear|Blaz|Smok|Smould|Kindl|Crem|Char|Ember|Ash|Pyre|Cinder|Inferno|Bonfire|Wildfire|Furnace|Hearth|Brimstone|Heat|Coal|Soot|Beacon|Kiln|Magma|Volcan|Molten|Ignit|Arson|Candle|Bak|Roast|Sizzl|Firebrand|Campfire)/, /^(?:Cold|Frost|Ice|Icy|Rime|Winter|Glaci|Blizzard|Hail|Snow|Icicle|Permafrost|Hoarfrost|Tundra|Sleet|Avalanche|Shiver|Freez|Froz|Chill|Numb|Frigid)/, /^(?:Lightning|Thunder|Shock|Struck|Storm|Spark|Charged|Crackl|Tempest|Volt|Electr|Static)/, /^(?:Blood|Bloodied|Bled|Bleed|Gore|Vein|Sanguine|Ichor|Haemo)/, /^(?:Venom|Poison|Tox|Fester|Blight|Plague|Rot|Decay|Wither|Corrupt|Corrod)/],
@@ -62,7 +62,8 @@
     function mixName(kind, name, words, recent, set) {      // set: they are meant to say the same sort of thing
       if (name.length > MAX_LEN || recent.has(name.toLowerCase())) return null;
       if (!set) for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) if (sameElement(words[i][0], words[j][0]) || sameSaid(words[i][0], words[j][0]) || sameSaid(words[j][0], words[i][0])) return null;
-      const used = new Set(), parts = words.map(([w, src, kin]) => { while (src && used.has(src.id)) src = twinOf(src); if (src) used.add(src.id); return { w, pos: "n", src, kin }; });
+      const looks = w => isAdjective(w) && new RegExp(w + "(?!(?:Of|And|The|In|With|For|By|Then)(?![a-z]))[A-Z]").test(name);      // Radiant is no thing, but RadiantGriever is fine
+      const used = new Set(), parts = words.map(([w, src, kin]) => { while (src && used.has(src.id)) src = twinOf(src); if (src) used.add(src.id); return { w, pos: looks(w) ? "a" : "n", src, kin }; });
       if (!valid(name, set ? parts.filter((p, i) => parts.findIndex(q => q.w === p.w) === i) : parts, {})) return null;
       const link = x => (x ? { id: (x.real ? x.real.real || x.real : x).id, name: x.name, cat: x.cat } : null);
       return { name, template: "mix-" + kind, pattern: null, parts: parts.map(p => ({ word: p.w, source: link(p.src), ...(p.kin ? { kin: true } : {}) })), variants: variants(name, splitCamel(name), { id: "title-of-the" }) };

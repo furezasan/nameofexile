@@ -2,7 +2,7 @@
     // Runeforged, Runemastered and Synthesised bases and Foulborn uniques, some 1,900 of them: there to be picked, but no word of theirs comes up unasked
     const isVersion = e => VERSION.test(e.name) && (e.cat === "base" || e.cat === "unique"), versions = entries.filter(isVersion);
     if (versions.length) { const rest = entries.filter(e => !isVersion(e)); entries.length = 0; for (const e of rest) entries.push(e); }
-    for (const e of entries) for (const t of e.tokens) if (t.pos === "n" && DESCRIBES(t.w.toLowerCase())) t.pos = "a";
+    for (const e of entries) for (const t of e.tokens) if ((t.pos === "n" || t.pos === "p") && DESCRIBES(t.w.toLowerCase())) t.pos = "a";
     // Shorthand joins the entry it stands for: CI finds Chaos Inoculation, and a picked Chaos Inoculation can give CI
     const SHORT_CATS = ["keystone", "skill", "support", "unique", "mechanic", "class"];
     const named = new Map();

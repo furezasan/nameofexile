@@ -41,7 +41,7 @@
   function compareName(p) {
     const own = (p.themes || []).filter(t => Object.prototype.hasOwnProperty.call(THAN, t)).flatMap(t => THAN[t].split(" ")), k = kindOf(p);
     const any = k === "thing" ? (p.src && ["league", "ailment", "concept", "mechanic"].includes(p.src.cat) && !p.gear && !WIELDED.test(p.w.toLowerCase()) ? ["Worse", "Older", "Crueler", "Darker", "Longer"] : ["Sharper", "Louder", "Heavier", "Harder", "Deadlier", "Quicker", "Stronger"]) : k === "place" ? ["Darker", "Older", "Lonelier", "Colder", "Emptier", "Quieter"] : ["Older", "Crueler", "Prouder", "Meaner", "Angrier", "Richer", "Uglier", "Wiser", "Hungrier", "Braver", "Taller"];
-    return pick(own.length && dice() < 0.6 ? own : any) + "Than" + (k === "folk" ? a1(p.w) : k === "place" ? (theSpots.has(p.w.toLowerCase()) ? "The" : "") + p.w : k === "thing" && !(p.src && ["league", "ailment", "concept"].includes(p.src.cat)) ? a1(p.w) : p.w);
+    return pick(own.length && dice() < 0.6 ? own : any) + "Than" + (k === "folk" || k === "thing" && BY_TITLE(p.w) ? a1(p.w) : k === "place" ? (theSpots.has(p.w.toLowerCase()) ? "The" : "") + p.w : k === "thing" && !(p.src && ["league", "ailment", "concept"].includes(p.src.cat)) ? a1(p.w) : p.w);
   }
   const DOUBT = "Allegedly Mildly Technically Emotionally Legally Suspiciously Basically Barely Mostly Accidentally Slightly Spiritually Financially Secretly Proudly".split(" ");
   const STATES = "Tanky Corrupted Shocked Cursed Frozen Bleeding Dead Immortal Unkillable Geared Carried Bricked Poisoned Ignited Stunned Exiled Undead Maimed Blinded Divine Resistant Capped".split(" ");
@@ -89,6 +89,8 @@
   }
   const an = (a, word) => (vowelSound(word) ? a + "n" : a);
   const isPlural = w => /[^suia]s$/i.test(w);                                      // Gloves, Boots, Resists
+  const UNMANY = w => w.length > 5 && /(?:ing|ed|ous|ness|ity|ance|ence|eria)$/.test(w);      // InTheShimmering and InTheTwisted, not InTheTwisteds
+  const they = (who, does) => (isMany(who) && !NO_Y.has(who.toLowerCase()) ? does.slice(0, -1) : does);      // WolfHates, WolvesHate
   const UNCOUNTED = wordsThatAre("uncounted");      // a W for armour, not for armours
   function plural(w) {
     if (/^(quarter)?staff$/i.test(w)) return w.slice(0, -2) + "ves";

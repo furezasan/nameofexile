@@ -12,6 +12,7 @@ whirling gathering electrocuting freezing shattering splitting lancing dominatin
 volcanic seismic lethe agnostic third last risen abyssal void vaal weary bloody icy stormy hungry angry mighty wary hasty heavy empty dusty rusty
 gloomy murky misty smoky fiery frosty thorny stony bony hoary lofty worthy unworthy lonely lovely deadly ghostly ghastly sickly wily steady ready
 greedy needy filthy wealthy healthy crafty sturdy hardy ugly silly shiny
+wide dual big ample benevolent cool fast fireproof heartbound otherworldly radiant verdant constant fervid unlucky thick potent ornate fragile unbreakable unstoppable incorruptible
 
 [describing in names]
 // These describe as well, but are filed as things in the game's own names
@@ -26,6 +27,10 @@ vulgar widespread wooden circular knightly unbearable false ashen aurate callow 
 mature miserly mutant nightmarish noisome petulant putrescent rabid sandworn sandy savvy sentient shaggy sleepy slimy small stormstruck swarthy
 tangible unearthly virulent wrought young craggy deathly desolate dry eastern loathsome moonlit obscure ornate rancid remote reverent solitary
 stagnant southern northern western upper lower timeworn tranquil walledoff wayward aureate elven intrepid lucent simian pale headed
+thorough shimmering skittering charged surrounded mysterious nameless ravaging
+unbreakable indomitable fiendish flexible profitable unimaginable salvageable sluggish unstoppable inexorable untouchable venerable adaptable
+expendable impenetrable incorruptible inescapable insatiable irreparable nonflammable undeniable lavish inexplicable terrible garish aged
+invisible abominable vulnerable feverish venomous remarkable
 
 [not describing]
 // They end like a describing word and are none
@@ -109,6 +114,11 @@ retch saviour scourge sentry stampede tactician utmost vertex wasp slaver runebi
 skullbreaker mangler betrayer basilisk broodmother constrictor coven dweller gondolier shipyard artillerist fissure runner furnace challenger
 giantslayer duchess advisor ferryman town crescent samurai shepherd rabbit greatwolf undertaker wickerman trialmaster viper sovereign menagerie
 necropolis sanctum spinner smuggler murderer stalker wayfarer druid watchman god lair port meek fervent remade woebegone genteel
+lithomancer machinist mastermind mayor missionary man omnitect praetor robber servitor sphinx thane coward bestiary core ghost first
+devourer gladiator mariner fighter poacher miner overlord plaguemaw liberator sniper angler leper mother painter rotmother runeseeker slavedriver
+speaker survivor usurper witchhunter refiner armoursmith facetor originator changeling adder defender mender warcaller giant seafarer bowyer
+brother arsonist falconer geomancer headman hexer occultist scalper tiger cursespeaker hawker embezzler count groundskeeper headmaster lifegiver
+thaumaturgist vivisector bonestalker
 
 [not a person]
 // In a name of somebody, but nobody by themselves
@@ -157,6 +167,7 @@ keth rugosa qimah qimar ngakanu maokun tenebria riverhold wolvenhold rustbowl bl
 // Words of place names nobody can be in
 ezomyte maraketh azmeri karui vaal waystone abomination carcass core cortex decay deserted flotsam freight interlude null overgrown siege slash slick
 snowfall stagnation swarm momentofzen theenslaver theharvest theascent thedescent theclimb thevoyage thepale
+thespymaster
 
 [not a thing]
 // Filed as things, but never stand as one: WithinExpedition

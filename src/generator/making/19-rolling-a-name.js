@@ -184,7 +184,7 @@
         const one = !nodeToks.length && mine.length ? pick(mine).src : null;
         if (one) {
           const toks = chipTokens([one.id], game).filter(t => !t.loose && !t.derived);
-          if (one.nick) for (const pos of ["n", "n", "c"]) toks.push({ w: one.nick, pos, cls: pos === "c", src: one, weight: 1, themes: one.themes });
+          if (one.nick && curTone !== "epic") for (const pos of ["n", "n", "c"]) toks.push({ w: one.nick, pos, cls: pos === "c", src: one, weight: 1, themes: one.themes });
           chips = chips.concat(toks);
         }
       }
@@ -216,15 +216,11 @@
         const tone = opts.tone || "mixed";
         // No pattern had room for two picks: join them directly rather than lose one
         if (several && attempt === 150 && !opts.frame) { const combo = comboName(chips, recent, tone); if (combo) return combo; }
-        // One word in a fixed frame wears out quickly when that word is a pick: BlameTheTotem, TotemNotFound
-        const framed = t => (picked && /^eight/.test(t.slots[0]) ? (tone === "silly" ? 0.6 : 0.3) : 1);
         // The odds of each pattern stay the same for the whole roll, so work them out once
-        if (!tplW) { const fw = t => (opts.frame && !frameIds(opts.frame).has(t.id) ? 0 : 1) * framed(t) * ((t.game && t.game !== game) || (t.sillyOnly && tone !== "silly") ? 0 : t.needsLeague ? (chipLeagues.length ? 12 : 0)   // a picked league shows its tag often
-          : t.needsPick && !chips.some(c => c.src && slotAccepts(t.slots[0], c)) || t.needsPair && !several || t.needsKin && !kin.things.length ? 0
-          : phrased && !t.needsMeta && t.slots.some(s => s === "sfx") ? (t.tone !== "silly" ? t.w * 6 : tone === "epic" ? 0 : tone === "silly" ? t.w * 60 : t.w * 6)
-          : t.needsMeta ? (!metaPicked || (tone === "epic" && t.tone === "silly") ? 0 : tone === "silly" ? (t.id === "meta-serious" ? 4 : t.w * 5) : t.w)
-          : metaPicked && t.id === "meta-silly" ? (tone === "epic" ? 0 : tone === "silly" ? 24 : 2)
-          : t.tone !== "silly" ? (tone === "epic" && picked && t.epicPick !== undefined ? t.epicPick : tone === "epic" && t.epicW !== undefined ? t.epicW : t.w) : tone === "epic" ? 0 : tone === "silly" ? (chips.length && t.pickW || t.w) * 16 : t.w * (t.broad ? 1.2 : 0.4)); tplSum = 0; tplW = TEMPLATES.map(t => (tplSum += Math.max(0, fw(t)))); }
+        if (!tplW) {
+          const framed = opts.frame ? frameIds(opts.frame) : null, now = { tone, game, picked, chips, several, phrased, leagues: chipLeagues.length > 0, kin: kin.things.length > 0, meta: metaPicked };
+          tplSum = 0; tplW = TEMPLATES.map(t => (tplSum += framed && !framed.has(t.id) ? 0 : patternOdds(t, now)));
+        }
         if (!tplSum) return null;
         const at = dice() * tplSum; let lo = 0, hi = TEMPLATES.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (tplW[m] < at) lo = m + 1; else hi = m; }
         let tpl = TEMPLATES[lo];
@@ -273,12 +269,12 @@
         }
         if (parts.some(p => !p)) continue;
         const held = parts.filter(p => p && chips.length && (p === parts[forcedSlot] || chips.includes(p)));
-        let name = ofForm(tpl.id, parts) || (tpl.make ? tpl.make(parts) || "" : tpl.join(parts.map(p => p.w)));
-        if (parts.length === 1 && TITLED.has(parts[0].w) && parts[0].pos === "p" && /^(fate-of|kneel|act-of|book-of|book-how)$/.test(tpl.id)) name = name.replace(new RegExp("([a-z])" + parts[0].w), (m, c, at, all) => (all.slice(0, at + 1).endsWith("The") ? m : c + "The" + parts[0].w));
+        let name = ofForm(tpl, parts) || (tpl.make ? tpl.make(parts) || "" : tpl.join(parts.map(p => p.w)));
+        if (tpl.titled) name = withThe(name, parts);
         if (tone !== "epic" && dice() < REWORD_CHANCE) name = rewordings(name)[0] || name;
         if (!parts.some(p => p.src && p.src.cat === "own")) name = name.replace(OF_GROUP, (_, of, who) => of + "The" + PEOPLES[who]);   // SpawnOfKarui -> SpawnOfTheKarui
         if (held.some(p => p.src && p.src.cat === "own" && !name.includes(p.w))) continue;     // your own word stays as you wrote it
-        if (!held.every(p => holds(name, p.meta ? metaStem(p.w) : p.w) || (/^(wear|slash-own|secret-|mule-|fits-)/.test(tpl.id) && !(opts.lockTokens || []).includes(p)))) continue;   // some patterns can drop a word: a pick never gets dropped
+        if (!held.every(p => holds(name, p.meta ? metaStem(p.w) : p.w) || (tpl.unsaid && !(opts.lockTokens || []).includes(p)))) continue;   // some patterns can drop a word: a pick never gets dropped
         if (namesClass(name, otherClass)) continue;
         if (sized) { const ok = sizeFits({ name, template: tpl.id }, opts); if (!picked) sized[ok ? "yes" : "no"]++; if (!ok) continue; }
         if (!passes(valid(name, parts, tpl), "does not suit " + tpl.id, name) || !passes(!recent.has(name.toLowerCase()), "was made before", name)) continue;

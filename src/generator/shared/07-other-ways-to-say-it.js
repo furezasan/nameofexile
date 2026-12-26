@@ -108,7 +108,7 @@
     else {
       let hit = null;      // the longest frame that fits: MinMaxedThe{X}Out before MinMaxed{X}
       for (const group of SAME_THING) for (const g of group) { const m = g.re.exec(name); if (m && /^[A-Z]/.test(m[1]) && m[1].length >= 2 && !/^(My|The|A|An|Is|No)$/.test(m[1]) && (!hit || g.len > hit.len)) hit = { len: g.len, x: m[1], group, own: g.f }; }
-      if (hit && !/^(My|The|Your|A)(?=[A-Z])/.test(hit.x)) {
+      if (hit && !/^(My|The|Your|A|And|Then|For|Into)(?=[A-Z])/.test(hit.x)) {
         let x = lone(hit.x);
         if (hit.own.includes("{P}") && isMany(x)) x = /ies$/.test(x) ? x.slice(0, -3) + "y" : /staves$/i.test(x) ? x.slice(0, -3) + "ff" : x.slice(0, -1);
         if (!loose(x)) out = hit.group.filter(g => g.f !== hit.own).map(g => fill(g.f, x));

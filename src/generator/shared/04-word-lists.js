@@ -41,7 +41,7 @@
     since: { words: "Drop Drop Drop Drop Div Div Div Div Divine Mirror Exalt Tink Loot Upgrade", data: "item", chance: 0.25 },
     whereis: { words: "Divine Mirror Tink Loot Exalt Div Mageblood Headhunter Sanity Drop Stash Build Exalts Chaos Gold Spirit Life Mana Dps Resists Links Sockets Wisps Map Waystone Portal Corpse Minions Totems Flask Charm Ascendancy Uniques Currency Pants Keys Sextant Scarab Tablet", data: "item", chance: 0.35 },
     ninja: { words: "MyBuild MyTotems Minions Totems Ignite Bleed Crits Loot DropRates Everything", data: "cthing", plural: true, chance: 0.5 },
-    stand: { words: "TheBurning Degen Caustic TheFire Chilled Desecrated Shocked Fire Ice TheRed TheGlow TheGoo TheCircle Bubbles Smoke Lightning Puddles TheSlime TheBeam Ground Poison Chaos TheVoid", data: null },
+    stand: { words: "TheBurning Degen Caustic TheFire Fire Ice TheRed TheGlow TheGoo TheCircle Bubbles Smoke Lightning Puddles TheSlime TheBeam Ground Poison Chaos TheVoid", data: null },
     defence: { words: "Life Armour Evasion Resists Defence Block Dodge Movement Sleep Flasks Spirit Mana Accuracy Leech Regen Recoup Suppression Fortify Endurance Ward Es Barrier Charms Guard Parry Deflection Stun Resolve", data: null },
     feature: { words: "Desync Freeze Lag Stun Rng Death Brick Stunlock Knockback Oneshot Disconnect Rollback Crash Bug Clipping Pathing Ghosting Rubberband Desyncing Leech", data: "mechwhole", chance: 0.45 }
   };

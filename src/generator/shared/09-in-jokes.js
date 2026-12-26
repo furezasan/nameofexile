@@ -38,11 +38,18 @@
   }
   const mashLength = () => 7 + Math.floor(dice() * 13);
   const TITLED = new Set();      // The Trialmaster, The Wickerman: names that keep their "The"
+  // Somebody known by a title is not said like a name: WeaponOfTheSmuggler, TheKingDroppedASock
+  const BY_TITLE = wordsThatAre("called by a title", "jobs"), goesBy = w => TITLED.has(w) || BY_TITLE(w);
+  function withThe(name, parts) {
+    for (const p of parts) if (p.pos === "p" && !(p.src && p.src.cat === "own") && goesBy(p.w))
+      name = name.replace(new RegExp("(^|[a-z])" + p.w + "(?=[A-Z]|$)"), (m, c, at, all) => (/(?:The|Last|First|My|No)$/.test(all.slice(0, at + c.length)) ? m : c + "The" + p.w));
+    return name;
+  }
   for (const k in TALES) TALES[k] = TALES[k].split(" ");
   for (const k in TALES_WITH) TALES_WITH[k] = TALES_WITH[k].split(" ");
   const tale = (kind, a) => {
-    const who = /-who$/.test(kind) && TITLED.has(a) ? "The" + a : a;
+    const who = /-who$/.test(kind) && goesBy(a) ? "The" + a : a;
     const thing = dice() < 0.4 ? pick(BOOK_THINGS.filter(t => stemOf(t) !== stemOf(a))) : "";
-    const fits = (thing ? TALES_WITH[kind.split("-")[1]].map(t => t.replace("~", thing)) : TALES[kind]).filter(t => t.length - 1 + who.length <= MAX_LEN);
+    const fits = (thing ? TALES_WITH[kind.split("-")[1]].map(t => t.replace("~", thing)) : TALES[kind]).filter(t => t.length - 1 + who.length <= MAX_LEN && !new RegExp(a + "(?![a-z])").test(t));
     return fits.length ? pick(fits).replace("X", who).replace(/ss(?=[A-Z])/, "s") : "";
   };

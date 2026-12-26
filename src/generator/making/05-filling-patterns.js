@@ -245,7 +245,7 @@
         for (let j = 0; j < words.length; j++)
           if (i !== j && (words[j].includes(words[i]) ||
             (i < j && words[i].length >= 6 && words[i].slice(0, 5) === words[j].slice(0, 5)))) return false;   // NecromanticNecromancer
-      if (tpl.id === "head-sfx" && NEEDS_THE(words[0])) return false;
+      if (tpl.noThe && NEEDS_THE(words[0])) return false;
       if (!tpl.echo && !(parts.length === 1 && parts[0].meta && name.length >= 17) && (fullNames.has(name.toLowerCase()) || fullNames.has(name.replace(/^The/, "").toLowerCase()))) return false; // no echoing an item name
       // Two words from the very same entry usually just rebuild the original name.
       const srcs = parts.filter(p => p.src).map(p => p.src.id);

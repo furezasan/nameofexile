@@ -40,15 +40,15 @@
   const PEOPLES = { Karui: "Karui", Maraketh: "Maraketh", Azmeri: "Azmeri", Vaal: "Vaal", Faridun: "Faridun", Ezomyte: "Ezomytes", Ezomytes: "Ezomytes", Templars: "Templars", Eternals: "Eternals", Precursors: "Precursors" };
   const OF_GROUP = new RegExp("(Of|By|To|For|From|Before|Under|Beyond)(" + Object.keys(PEOPLES).sort((a, b) => b.length - a.length).join("|") + ")$");
   const isPeople = p => Object.prototype.hasOwnProperty.call(PEOPLES, p.w);
-  function ofForm(id, parts) {
+  function ofForm(tpl, parts) {
     // KaruisGhost -> GhostOfTheKarui, now and then KaruiGhost
-    if ((id === "mod-head" || id === "proper-head" || id === "person-rel" || id === "lore-rel") && parts.some(isPeople) && !parts.every(isPeople)) {
+    if (tpl.ofPeople && parts.some(isPeople) && !parts.every(isPeople)) {
       const first = isPeople(parts[0]), who = parts[first ? 0 : 1], thing = parts[first ? 1 : 0];
-      const fits = first ? id === "person-rel" || id === "lore-rel" || OF_HOLDERS.has(thing.w.toLowerCase()) : OF_HOLDERS.has(thing.w.toLowerCase());
+      const fits = first ? tpl.anyTie || OF_HOLDERS.has(thing.w.toLowerCase()) : OF_HOLDERS.has(thing.w.toLowerCase());
       if (fits && dice() < (first ? 0.75 : 0.95)) return thing.w + "OfThe" + PEOPLES[who.w];
-      if (first && (id === "proper-head" || id === "person-rel")) return who.w.replace(/s$/, "") + thing.w;
+      if (first && tpl.byName) return who.w.replace(/s$/, "") + thing.w;
     }
-    if (id !== "mod-head" && id !== "fused" && id !== "lore-rel") return null;
+    if (!tpl.ofHeld) return null;
     const [a, b] = parts, held = p => OF_HELD.has(p.w.toLowerCase()) || (p.pos === "p" && p.src && /^(boss|god|place)$/.test(p.src.cat) && !/^The/.test(p.w));
     const holds = p => OF_HOLDERS.has(p.w.toLowerCase());
     if (a.w.toLowerCase() === b.w.toLowerCase()) return null;

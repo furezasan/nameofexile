@@ -38,6 +38,7 @@ const TESTS = {
   phrases: [1, t => /^ok /.test(t)],
   triples: [1, t => /^ok /.test(t)],
   "picks-together": [10, t => none(t, /"bad":(\d+)/g)],
+  "patterns": [10, t => none(t, /"bad":(\d+)/g)],
   sounds: [1, t => /^ok /.test(t)],
   bodies: [1, t => /^ok /.test(t)],
   complete: [1, t => /^ok /.test(t)],

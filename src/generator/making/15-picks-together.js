@@ -41,8 +41,8 @@
         }
         const rest = l.length > 2 ? l.filter(e => e !== who) : l, v = rest.find(e => !MIX_KEEP.has(e.cat) && mixDeeds(e).length), y = rest.find(e => e !== v);
         if (!v || !y || (l.length > 2 && !who)) return null;
-        const b = mixThing(y, c.game, 0.65), p = who && l.length > 2 ? null : THEMES.patronOf(c.eyes, c.game), titles = p ? p.titles.filter(okWord) : [], did = pick(mixDeeds(v));
-        const side = l.length > 2 || !curClass || dice() < 0.3 ? null : classSide(c.eyes, c.game), by = side && (side.who.length && dice() < 0.4 ? pick(side.who) : pick(side.n.filter(w => okWord(w) && !isPlural(w) && !NO_DOER(w)).concat("")));      // GeonorIgnitedPal, TheRitualistIgnitedPal
+        const b = mixThing(y, c.game, 0.65), p = who && l.length > 2 ? null : THEMES.patronOf(c.eyes, c.game), titles = p ? p.titles.filter(w => okWord(w) && !NO_DOER(w)) : [], did = pick(mixDeeds(v));
+        const side = l.length > 2 || !curClass || dice() < 0.3 ? null : classSide(c.eyes, c.game), whos = side ? side.who.filter(w => !NO_DOER(w)) : [], by = side && (whos.length && dice() < 0.4 ? pick(whos) : pick(side.n.filter(w => okWord(w) && !isPlural(w) && !NO_DOER(w)).concat("")));      // GeonorIgnitedPal, TheRitualistIgnitedPal
         const a = by ? { w: by, name: false, src: side.src(by) } : l.length > 2 ? { ...mixNoun(who), src: who } : titles.length ? { w: pick(titles), name: false, src: capsuleSrc(c.eyes) } : null;
         if (!a || !b || !a.src) return null;
         const all = [[a.w, a.src], [did, v], [b.w, y]], head = (a.name || THEMES.NAMES.has(a.w) ? "" : "The") + a.w + did;
@@ -90,7 +90,7 @@
           const l = [t && [ownerForm(p[0]) + t + mixOf(q[0], at(q)), [p, [t, rs(t)], q], 3], t && MIX_KEEP.has(p[1].cat) && [p[0] + "The" + t + mixOf(q[0], at(q)), [p, [t, rs(t)], q], 1.5], t && [t + mixOf(p[0], at(p)) + "And" + q[0], [[t, rs(t)], p, q], 1], t && [p[0] + q[0] + t, [p, q, [t, rs(t)]], 1], a && [a + p[0] + mixOf(q[0], at(q)), [[a, rs(a)], p, q], 1.5], a && [p[0] + "And" + a + q[0], [p, [a, rs(a)], q], 1.5], a && [ownerForm(p[0]) + a + q[0], [p, [a, rs(a)], q], 2]].filter(w => w && w[0].length <= MAX_LEN);
           if (!r && cw.who.length) {
             const g = pick(cw.who), on = [g, rs(g)], [me, it] = MIX_KEEP.has(p[1].cat) ? [p, q] : [q, p];
-            l.push(...[[ownerForm(g) + it[0] + me[0], [on, it, me], 2.4], [me[0] + ownerForm(g) + it[0], [me, on, it], 1.4], [me[0] + it[0] + "Of" + g, [me, it, on], 1.6]].filter(w => w[0].length <= MAX_LEN));
+            l.push(...[[ownerForm(g) + it[0] + me[0], [on, it, me], 2.4], [me[0] + ownerForm(g) + it[0], [me, on, it], 1.4], [me[0] + it[0] + mixOf(g, true), [me, it, on], 1.6]].filter(w => w[0].length <= MAX_LEN));
           }
           if (!l.length) return null;
           const [name, words] = pickWeighted(l, w => w[2]);
@@ -107,7 +107,7 @@
           q && [o.w + "Of" + t.w + "And" + q, [[o.w, x], [t.w, y], [q, of(q)]], 1.2], q && [t.w + "And" + q + mixOf(o.w, o.name), [[t.w, y], [q, of(q)], [o.w, x]], 1], q && [ownerForm(o.w) + t.w + "And" + q, [[o.w, x], [t.w, y], [q, of(q)]], 1.2],
           // FrozenApocalypseOfPal: the passive as the thing; JadePainAttunementPal: all of it
           q && look && [look + q + mixOf(o.w, o.name), [[look, y], [q, of(q)], [o.w, x]], 2], q && look && [ownerForm(o.w) + look + q, [[o.w, x], [look, y], [q, of(q)]], 2],
-          !z && cap.who.length && (g => [ownerForm(g) + t.w + o.w, [[g, of(g)], [t.w, y], [o.w, x]], 2.5])(pick(cap.who)), !z && cap.who.length && (g => [ownerForm(o.w) + t.w + "Of" + g, [[o.w, x], [t.w, y], [g, of(g)]], 2])(pick(cap.who)),
+          !z && cap.who.length && (g => [ownerForm(g) + t.w + o.w, [[g, of(g)], [t.w, y], [o.w, x]], 2.5])(pick(cap.who)), !z && cap.who.length && (g => [ownerForm(o.w) + t.w + mixOf(g, true), [[o.w, x], [t.w, y], [g, of(g)]], 2])(pick(cap.who)),
           full && [t.w + full + o.w, [[t.w, y], [full, of(full)], [o.w, x]], 3], full && [o.w + t.w + full, [[o.w, x], [t.w, y], [full, of(full)]], 2],
           q && !third.name && [o.w + pick(["Between", "Beyond", "With"]) + t.w + "And" + q, [[o.w, x], [t.w, y], [q, of(q)]], 0.7]
         ].filter(l => l && l[0].length <= MAX_LEN);

@@ -70,7 +70,7 @@ Names are random, so a check can now and then miss by chance. Add `--twice` to r
 | `tools/event-trees.mjs` | Read an event's ascendancies and their passives from its tree, for the names and the graph |
 | `tools/fact-ties.mjs` | Join names by what their facts say (a base asks for Dexterity, a class starts with Strength), and those that would stand alone by whom or what their own words name |
 | `js/data.game.js`, `js/classes.game.js` | Game data. Made by `tools/build-data.mjs`, so don't edit these by hand |
-| `src/generator/shared/` | Patterns and word lists |
+| `src/generator/shared/` | Patterns and word lists. `03-patterns.js` holds the general patterns, each with its odds and its own rules, and `patternOdds` below them says how often one comes up |
 | `src/generator/making/` | How a name is made, step by step |
 | `js/app.js`, `index.html`, `css/` | The page |
 | `credits.html` | Credits and data sources |
