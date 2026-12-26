@@ -347,7 +347,7 @@
       const goal = e.arc.goal; goal[e.end] = Math.max(-ROUND, Math.min(ROUND, goal[e.end] - e.side * off * how * how * (3 - 2 * how) * 0.85));
     }
   }
-  let bent = false;
+  let bent = false, calm = false;      // calm: no dot has moved since the lines were last worked out
   function follow() {      // the lines go along with their dots. Gives whether some arc still has a way to go
     for (const { a, b, way, pull, now } of lanes) { const ax = a.x - a.home[0], ay = a.y - a.home[1], bx = b.x - b.home[0], by = b.y - b.home[1]; for (let k = 0; k < way.length; k += 2) { now[k] = way[k] + ax * pull[k] + bx * pull[k + 1]; now[k + 1] = way[k + 1] + ay * pull[k] + by * pull[k + 1]; } }
     for (const r of regions) { r.reach = 0; for (const d of r.dots) r.reach = Math.max(r.reach, Math.hypot(d.x - r.x, d.y - r.y)); }
@@ -377,8 +377,9 @@
   const inSight = s => on(s) && px(s) > 0 && py(s) > 0 && px(s) < map.w && py(s) < map.h;
   const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 
+  const grain = dpr => { if (far.dpr !== dpr) { far.dpr = dpr; far.width = map.w * dpr; far.height = map.h * dpr; } };      // how fine the sheet behind is
   function size() {
-    const dpr = Math.min(2, devicePixelRatio || 1); map.dpr = dpr; map.w = $("stage").clientWidth; map.h = $("stage").clientHeight; map.width = map.w * dpr; map.height = map.h * dpr; far.width = map.width; far.height = map.height; view.least = whole().k;
+    const dpr = Math.min(lite ? 1.5 : 2, devicePixelRatio || 1); map.dpr = dpr; map.w = $("stage").clientWidth; map.h = $("stage").clientHeight; map.width = map.w * dpr; map.height = map.h * dpr; far.dpr = 0; grain(dpr); view.least = whole().k;
   }
   function around(points, margin, most) {
     const X = points.map(p => p[0]), Y = points.map(p => p[1]), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
@@ -387,12 +388,35 @@
   const whole = () => around(spots.map(s => s.home), 84);
   function fitMap() { const v = whole(); Object.assign(view, v); view.least = v.k; }
 
+  /* Light: for older phones and tablets, where painting is what takes the time. The lines are on the sheet behind, at a lower resolution; out of focus is that sheet, smaller still and stretched, without a filter;
+     and while the map is dragged or pinched, the finished picture slides along and is only painted anew at rest. Nothing moves unless asked to. For a touch screen on little memory or few cores, and for one that turns out to be slow */
+  const touch = matchMedia("(pointer: coarse)").matches, kept0 = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  let lite = kept0("noe-graph-light") === "on" || touch && !!navigator.deviceMemory && (navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4);
   // The system's wish for less motion holds until you choose for yourself here
-  let moves = !matchMedia("(prefers-reduced-motion: reduce)").matches; try { const m = localStorage.getItem("noe-graph-motion"); if (m) moves = m === "on"; } catch {}
+  const asked0 = kept0("noe-graph-motion"); let moves = asked0 ? asked0 === "on" : !lite && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sayMotion = () => { $("motion").innerHTML = moves ? MOVING + "Motion On" : STILL + "Motion Off"; $("motion").setAttribute("aria-pressed", moves); };
   const bloom = () => { for (const s of spots) { s.x = mix(s.in.x, s.x, 0.45); s.y = mix(s.in.y, s.y, 0.45); } heat = 0.6; draw(); };      // the regions open like flowers
   $("motion").addEventListener("click", () => { moves = !moves; try { localStorage.setItem("noe-graph-motion", moves ? "on" : "off"); } catch {} sayMotion(); if (moves) bloom(); }); sayMotion();
 
+  // How long the frames take on a touch screen while something moves: when most of a dozen take over 45 ms, it's the light map from here on. Not while the page is still loading, nor in a tab that is behind another and gets a frame a second
+  const gaps = [], began = performance.now(); let ran = 0;
+  function timed(now) {
+    if (lite || !touch || !ran || now - began < 1200) return; if (now - ran > 500) { gaps.length = 0; return; }
+    gaps.push(now - ran); if (gaps.length > 11) { if (gaps.sort((a, b) => a - b)[6] > 45) lighten(); gaps.length = 0; }
+  }
+  function lighten() {
+    lite = true; try { localStorage.setItem("noe-graph-light", "on"); } catch {}
+    if (kept0("noe-graph-motion") !== "on") { moves = false; sayMotion(); heat = 0; for (const s of spots) [s.x, s.y] = s.home; calm = false; }
+    size();
+  }
+  // The painted picture goes along with a drag or a pinch, until that has gone far or comes to rest
+  let seen = { ...view }, pause = 0;
+  function slide() {
+    if (!lite || flight || heat > 0.006) { draw(); return; }
+    const x = (seen.x - view.x) * view.k, y = (seen.y - view.y) * view.k, by = view.k / seen.k; clearTimeout(pause);
+    if (Math.abs(x) > map.w * 0.35 || Math.abs(y) > map.h * 0.35 || by > 1.8 || by < 0.6) { draw(); return; }
+    map.style.transform = far.style.transform = `translate(${x}px, ${y}px) scale(${by})`; pause = setTimeout(draw, 140);
+  }
   /* One clock for all that moves: the dots settling, the camera, the names swinging out */
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
   // The region's name a way in from the edge, and a dashed line that runs from it towards the region and out of view
@@ -407,8 +431,8 @@
     name.style.transform = `translate(${Math.round(x - w / 2)}px, ${Math.round(y - h / 2)}px)`; line.style.width = long.toFixed(1) + "px"; line.style.transform = `translate(${(x + ux * gap).toFixed(1)}px, ${(y + uy * gap - 1).toFixed(1)}px) rotate(${Math.atan2(uy, ux).toFixed(3)}rad)`;
   }
   function tick(now) {
-    frame = 0; const dt = Math.min(50, now - last || 16); last = now;
-    if (heat > 0.006 || warm) { for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
+    frame = 0; const dt = Math.min(50, now - last || 16); last = now; timed(now);
+    if (heat > 0.006 || warm) { calm = false; for (let n = Math.max(1, Math.round(dt / 16.7)); n--;) { for (const r of regions) step(r, heat); heat += (warm - heat) * 0.028; } }
     if (flight) { flight.start ??= now; flight.to(Math.min(1, (now - flight.start) / flight.ms)); if (now - flight.start >= flight.ms) { const f = flight; flight = null; if (f.done) f.done(); } }
     // what lies outside an open region goes out of focus, as long as some of the region is in view
     const open = !me && lead && lead.region || null, aim = open && open.dots.some(inSight) ? 1 : 0; if (aim) zone = open;
@@ -417,7 +441,7 @@
     const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond); $("beyond").classList.toggle("runs", !!beyond && moves);
     if (dim !== +!!beyond) { dim = moves ? (beyond ? Math.min(1, dim + dt / 260) : Math.max(0, dim - dt / 260)) : +!!beyond; $("beyond").style.opacity = dim; draw(); }
     paint(); const lit = held && held.now ? 1 : 0; if (haze !== lit) { haze = moves ? (lit ? Math.min(1, haze + dt / 220) : Math.max(0, haze - dt / 160)) : lit; draw(); }
-    if (heat > 0.006 || warm || flight) draw();
+    if (heat > 0.006 || warm || flight) draw(); ran = frame ? now : 0;
   }
   // The camera zooms about one still point, so what you chose glides to the middle
   const clear = () => { cast = null; $("scene").innerHTML = ""; };
@@ -500,48 +524,58 @@
     for (let i = 2; i < n; i += 2) { const u = way[at(i)] * k + ox, v = way[at(i) + 1] * k + oy; g.quadraticCurveTo(x, y, (x + u) / 2, (y + v) / 2); x = u; y = v; }
     g.quadraticCurveTo(x, y, px(b), py(b));
   }
+  // From one dot's colour to the other's, meeting in the middle
+  const ramp = ({ a, b }) => { const c = g.createLinearGradient(px(a), py(a), px(b), py(b)); c.addColorStop(0.15, a.n.colour); c.addColorStop(0.85, b.n.colour); return c; };
   function strokes(list, alpha, width, colour) {
     if (!list.length) return;
     g.globalAlpha = alpha; g.lineWidth = width; g.strokeStyle = colour; g.beginPath();
     for (const l of list) trace(l);
     g.stroke();
   }
+  // The blur of the light map: the small sheet shrunk to half and stretched back, twice
+  const tiny = document.createElement("canvas");
+  function smear() {
+    const w = far.width, h = far.height, t = tiny.getContext("2d"); tiny.width = Math.ceil(w / 2); tiny.height = Math.ceil(h / 2);
+    for (let n = 2; n--;) { t.clearRect(0, 0, tiny.width, tiny.height); t.drawImage(far, 0, 0, tiny.width, tiny.height); behind.setTransform(1, 0, 0, 1, 0, 0); behind.globalAlpha = 1; behind.clearRect(0, 0, w, h); behind.drawImage(tiny, 0, 0, w, h); }
+  }
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
-    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5 + dim * 4); far.style.filter = blur(shade * 5 + Math.max(focus * 3.5, dim * 4, soft(haze) * 2.5)); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
+    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 && !lite ? `blur(${n.toFixed(2)}px)` : ""), all = shade * 5 + dim * 4, rest = shade * 5 + Math.max(focus * 3.5, dim * 4, soft(haze) * 2.5); map.style.filter = blur(all); far.style.filter = blur(rest); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
+    const veiled = lite && all > 1, flat = lite && rest <= 1; if (lite) grain(flat ? Math.min(1, map.dpr) : 0.3); else grain(map.dpr);      // light: all of it out of focus; none of it, with the lines on the sheet behind
+    if (lite) { clearTimeout(pause); map.style.transform = far.style.transform = ""; seen = { ...view }; }
     const whose = !chosen && area && area.dots.some(inSight) ? area : null;      // the region whose button is pointed at, if it's in view
     const step = !chosen && !area && !wire && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = whose ? 0.4 : near ? 0.25 : 1;
     held = whose ? { now: true, dots: near } : haze > 0 && !near && !focus && held ? { now: false, dots: held.dots } : null;
-    if (follow()) draw(); for (const p of [behind, sharp]) { p.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); p.clearRect(0, 0, W, H); p.lineCap = "round"; }
+    if (!calm) { calm = !follow(); if (!calm) draw(); } for (const p of [behind, sharp]) { const d = p.canvas.dpr; p.setTransform(d, 0, 0, d, 0, 0); p.clearRect(0, 0, W, H); p.lineCap = "round"; }
     // two sheets: the one behind has all that is outside the open region, or the one whose button is pointed at, but for what is lit
-    const away = s => (held ? !held.dots.has(s) : focus > 0 && s.in !== zone && s !== chosen && !(near && near.has(s))), pen = back => { g = back ? behind : sharp; };
+    const away = s => veiled || (held ? !held.dots.has(s) : focus > 0 && s.in !== zone && s !== chosen && !(near && near.has(s))), pen = back => { g = back ? behind : sharp; };
     // a faint light under each region
     for (const r of regions) {
       let x = 0; for (const d of r.dots) x += d.x;
       const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length;
       const X = px(r), Y = py(r), R = (r.reach + EDGE) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
-      pen(r !== whose && (held || focus > 0 && r !== zone)); const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
+      pen(flat || veiled || r !== whose && (held || focus > 0 && r !== zone)); const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
       g.globalAlpha = light * (near && r !== whose ? 0.5 : 1); g.fillStyle = glow; if (r === whose) g.fillRect(X - R, Y - R, R * 2, R * 2); g.fillRect(X - R, Y - R, R * 2, R * 2);
     }
     const lit = threads.filter(l => on(l.a) && on(l.b) && (!game || !l.game || l.game === game)), inside = lit.filter(l => l.a.in === l.b.in);
-    const sheets = [new Map(), new Map()]; for (const l of inside) { const c = l.t === PEOPLE ? ink.gold : l.b.n.colour, by = sheets[away(l.a) || away(l.b) ? 1 : 0]; if (!by.has(c)) by.set(c, []); by.get(c).push(l); }
-    for (const i of [0, 1]) for (const [c, l] of (pen(i), sheets[i])) strokes(l, (c === ink.gold ? 0.42 : 0.26) * light * hush, 1, c);
+    // every line goes from the colour of the one to that of the other; kin, friends and foes a little brighter. Those of one colour are drawn in one go
+    const seenAt = ({ a, b }) => { const ax = px(a), ay = py(a), bx = px(b), by = py(b), m = 50 + Math.hypot(ax - bx, ay - by) * 0.7; return Math.max(ax, bx) > -m && Math.min(ax, bx) < W + m && Math.max(ay, by) > -m && Math.min(ay, by) < H + m; };
+    const sheets = [new Map(), new Map()]; for (const l of inside) if (seenAt(l)) { const c = l.a.n.colour + l.b.n.colour + (l.t === PEOPLE ? "!" : ""), by = sheets[flat || away(l.a) || away(l.b) ? 1 : 0]; if (!by.has(c)) by.set(c, []); by.get(c).push(l); }
+    for (const i of [0, 1]) for (const [c, l] of (pen(i), sheets[i])) { const alpha = (c.endsWith("!") ? 0.42 : 0.26) * light * hush, { a, b } = l[0]; if (a.n.colour === b.n.colour) strokes(l, alpha, 1, a.n.colour); else for (const x of l) strokes([x], alpha, 1, ramp(x)); }
     // roads: bright where they leave, faint on the way
     for (const l of lit) if (l.a.in !== l.b.in) {
-      pen(away(l.a) || away(l.b)); const fade = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)), t = l.t === PEOPLE ? ink.gold : l.b.n.colour; fade.addColorStop(0, t); fade.addColorStop(0.18, t + "2c"); fade.addColorStop(0.82, t + "2c"); fade.addColorStop(1, t);
+      pen(flat || away(l.a) || away(l.b)); const fade = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)), s = l.a.n.colour, t = l.b.n.colour; fade.addColorStop(0, s); fade.addColorStop(0.18, s + "2c"); fade.addColorStop(0.82, t + "2c"); fade.addColorStop(1, t);
       g.globalAlpha = (l.t === PEOPLE ? 0.42 : l.t === MEET ? 0.09 : 0.2) * light * hush; g.lineWidth = 1; g.strokeStyle = fade; g.beginPath(); trace(l); g.stroke();
     }
-    // from one dot's colour to the other's, meeting in the middle
     pen(false);
     if (near && !step) for (const l of lit) if (whose ? near.has(l.a) && near.has(l.b) : l.a === chosen || l.b === chosen) {
-      const ramp = g.createLinearGradient(px(l.a), py(l.a), px(l.b), py(l.b)); ramp.addColorStop(0.15, l.a.n.colour); ramp.addColorStop(0.85, l.b.n.colour);
-      strokes([l], whose ? 0.65 : 0.95, whose ? 1.1 : 1.6, ramp);
+      strokes([l], whose ? 0.65 : 0.95, whose ? 1.1 : 1.6, ramp(l));
     }
     // a story so far, the step it is at the brightest
-    if (step) step.forEach(([a, b], i) => { const ramp = g.createLinearGradient(px(a), py(a), px(b), py(b)), now = i === step.length - 1; ramp.addColorStop(0.15, a.n.colour); ramp.addColorStop(0.85, b.n.colour); strokes([{ a, b }], now ? 1 : 0.4, now ? 2.4 : 1.2, ramp); });
+    if (step) step.forEach(([a, b], i) => { const now = i === step.length - 1; strokes([{ a, b }], now ? 1 : 0.4, now ? 2.4 : 1.2, ramp({ a, b })); });
     // the line the mouse is on
-    if (wire && !chosen) { const { a, b } = wire, ramp = g.createLinearGradient(px(a), py(a), px(b), py(b)); ramp.addColorStop(0.15, a.n.colour); ramp.addColorStop(0.85, b.n.colour); strokes([wire], 1, 2.4, ramp); }
-    if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
+    if (wire && !chosen) strokes([wire], 1, 2.4, ramp(wire));
+    pen(veiled); if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
     for (const s of spots) {
       if (hidden && hidden.has(s)) continue;
@@ -553,7 +587,7 @@
       g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
     }
     pen(false);
-    const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { g.globalAlpha = 1; return; }
+    const say = Math.max(0, 1 - shade * 1.8); if (say <= 0) { if (lite && !flat) smear(); g.globalAlpha = 1; return; }
     // Names, the loudest first, never on top of one another
     const taken = [], put = (text, x, y, font, colour, alpha, px, back) => {
       g.font = font; const w = g.measureText(text).width; if (x + w > W - 8) x = back === undefined ? W - 8 - w : back - w;      // no room: on the other side of its dot
@@ -570,12 +604,12 @@
     pen(!!whose); if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose) title(r);
     pen(false);
     if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s) || focus > 0.95 && away(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, (s.rank < 40 ? 1 : 0.85) * (away(s) ? 1 - focus : 1), again ? s.n.name : undefined); room--; } }
-    g.globalAlpha = 1;
+    if (lite && !flat) smear(); g.globalAlpha = 1;
   }
 
   /* ---------- hands on the map ---------- */
   const zoomed = (x, y, f) => { const k = Math.max(view.least * 0.8, Math.min(view.least * 14, view.k * f)); return { k, x: view.x + (x - map.w / 2) * (1 / view.k - 1 / k), y: view.y + (y - map.h / 2) * (1 / view.k - 1 / k) }; };
-  const zoomAt = (x, y, f) => { mine(); Object.assign(view, zoomed(x, y, f)); draw(); };
+  const zoomAt = (x, y, f) => { mine(); Object.assign(view, zoomed(x, y, f)); slide(); };
   const hit = (x, y, reach) => { let best = null, d = reach; for (const s of spots) if (on(s)) { const e = Math.hypot(px(s) - x, py(s) - y) - s.r; if (e < d) { d = e; best = s; } } return best; };
   // The line at a point: the one right under it, or else one a little to the side. Of several in one lane, the one that says most
   const wireAt = (x, y, reach) => {
@@ -590,32 +624,32 @@
   };
   const world = (x, y) => [(x - map.w / 2) / view.k + view.x, (y - map.h / 2) / view.k + view.y];
   {
+    const X = e => e.clientX - $("stage").getBoundingClientRect().left - $("stage").clientLeft, Y = e => e.clientY - $("stage").getBoundingClientRect().top - $("stage").clientTop;      // on the stage: the picture itself may have slid
     const m = map, down = new Map(); let moved = 0, gap = 0, held = null;
     const drop = () => { if (held) { held.hold = null; held = null; warm = 0; } };
-    m.addEventListener("pointerdown", e => { hush(); m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(e.offsetX, e.offsetY, 9) : null; });
+    m.addEventListener("pointerdown", e => { hush(); m.setPointerCapture(e.pointerId); down.set(e.pointerId, [X(e), Y(e)]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(X(e), Y(e), 9) : null; });
     m.addEventListener("pointermove", e => {
       const was = down.get(e.pointerId);
-      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9), l = s ? null : wireAt(e.offsetX, e.offsetY, 5); if (s !== over) { over = s; rest(s); draw(); } if (l !== wire) { wire = l; draw(); } m.classList.toggle("over", !!(s || l)); } return; }
-      const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [e.offsetX, e.offsetY]); if (me) return;
+      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(X(e), Y(e), 9), l = s ? null : wireAt(X(e), Y(e), 5); if (s !== over) { over = s; rest(s); draw(); } if (l !== wire) { wire = l; draw(); } m.classList.toggle("over", !!(s || l)); } return; }
+      const dx = X(e) - was[0], dy = Y(e) - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [X(e), Y(e)]); if (me) return;
       if (down.size === 2) { const [p, q] = [...down.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap) zoomAt((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d / gap); gap = d; }
       if (moved <= 5) return;
       m.classList.add("drag"); mine();
-      if (held) { held.hold = world(e.offsetX, e.offsetY); warm = 0.3; heat = Math.max(heat, 0.2); }      // pull a dot and what is tied to it follows
-      else { over = wire = null; view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; }
-      draw();
+      if (held) { held.hold = world(X(e), Y(e)); warm = 0.3; heat = Math.max(heat, 0.2); draw(); }      // pull a dot and what is tied to it follows
+      else { over = wire = null; view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; slide(); }
     });
     const up = e => {
       const mine = down.delete(e.pointerId); drop();
-      if (mine && e.type === "pointerup" && moved <= 5) { const s = hit(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 9 : 22); if (s && (!me || narrow.matches)) go(s.n.slug); else if (me && !narrow.matches) go(""); else if (!s) { const l = wireAt(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 5 : 11); if (l) go(l.a.n.slug + "/" + l.b.n.slug + "/tie"); } }
+      if (mine && e.type === "pointerup" && moved <= 5) { const s = hit(X(e), Y(e), e.pointerType === "mouse" ? 9 : 22); if (s && (!me || narrow.matches)) go(s.n.slug); else if (me && !narrow.matches) go(""); else if (!s) { const l = wireAt(X(e), Y(e), e.pointerType === "mouse" ? 5 : 11); if (l) go(l.a.n.slug + "/" + l.b.n.slug + "/tie"); } }
       if (!down.size) m.classList.remove("drag"); gap = 0;
     };
     m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up);
     m.addEventListener("pointerleave", () => { hush(); if ((over || wire) && !down.size) { over = wire = null; draw(); } });
-    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); hush(); wire = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); hush(); wire = null; zoomAt(X(e), Y(e), Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
     m.addEventListener("keydown", e => { if (me) return; const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
   }
-  // What the colours mean, from the data itself; the gold line is for kin, friends and foes
-  $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique Items"], ["Place", "Places"], ["Key", "Keys"]].map(([k, text]) => `<li><button type="button" data-go="${kinds.get(k).slug}"><i class="dot" style="--c:${kinds.get(k).colour}"></i>${text}</button></li>`).join("") + '<li><i class="tie"></i>Kin, Friends And Foes</li>';
+  // What the colours mean, from the data itself
+  $("key").innerHTML = [["Character", "Characters"], ["God", "Gods"], ["Group", "Groups"], ["Unique", "Unique Items"], ["Place", "Places"], ["Key", "Keys"]].map(([k, text]) => `<li><button type="button" data-go="${kinds.get(k).slug}"><i class="dot" style="--c:${kinds.get(k).colour}"></i>${text}</button></li>`).join("");
   $("stage").addEventListener("click", e => { const b = e.target.closest("[data-zoom]"); if (!b) return; mine(); fly(+b.dataset.zoom ? zoomed(map.w / 2, map.h / 2, +b.dataset.zoom) : whole(), 0, 320); });
   // Pointing at the button of a region, of a kind of name or of one name lights what it stands for, as pointing at a dot does for the dot
   const kindDots = new Map(), dotsOf = kind => { if (!kindDots.has(kind)) kindDots.set(kind, { dots: spots.filter(s => s.n.kind === kind) }); return kindDots.get(kind); };
