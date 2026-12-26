@@ -29,6 +29,7 @@
   const metaKinds = new Map();   // form -> kind, filled as the data is read
   function metaSingular(w) {
     if (/^[A-Z]+$/.test(w) || ["build", "own"].includes(metaKinds.get(w))) return w;       // DPS, MaxRes
+    const v = /^(.*?)(thie|wol|cal|hal|el|sel|shel|lea|kni|wi|li|sta)ves$/i.exec(w); if (v) return v[1] + v[2] + (/^(?:kni|wi|li)$/i.test(v[2]) ? "fe" : /^sta$/i.test(v[2]) ? "ff" : "f");      // Thief, Knife, Staff
     return /ies$/.test(w) ? w.slice(0, -3) + "y" : /(x|sh|ch)es$/.test(w) ? w.slice(0, -2) : /[^sui]s$/.test(w) ? w.slice(0, -1) : w;   // Hotfixes, Nerfs; not Tetris
   }
   function metaPhrase(w, mood) {

@@ -132,7 +132,7 @@ ardura deshar atzoatl utzaal necropolis menagerie cenote
 [places without the]
 // StuckInOriath, not StuckInTheOriath
 highgate oriath sarn theopolis utzaal wraeclast ezomyr freythorn kingsmarch maraketh ogham clearfell aggorat arastas caertarth holten grimhaven deshar
-keth rugosa qimah qimar ngakanu maokun tenebria riverhold wolvenhold rustbowl bloodwood bramblefall beyond
+keth rugosa qimah qimar ngakanu maokun tenebria riverhold wolvenhold rustbowl bloodwood bramblefall beyond phrecia middengard skothe
 
 [not a place]
 // Words of place names nobody can be in
@@ -297,6 +297,7 @@ insanity lunacy frenzy paranoia despair greed gore bile venom rot blight rime ha
 silence glory honour rum ore smoke char kindling static thunder gloom haze fog verisium dark godhood dust ash darkness water magma heresy entropy
 nature mist wealth treachery undeath pain speed defence revenge loyalty duty harm justice freedom mercy synthesis mortality violence rust gluttony
 sleep commerce bronze copper devotion suffering
+sulphite basalt
 
 [uncounted as a rule]
 // A Night and a Stone are fine, but InTheNight and OathOfStone as well

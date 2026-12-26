@@ -63,13 +63,7 @@
         letter:     [   6,     6,     7,      7,       5,       5,     5,     7],     // KaomsKeenKnife: every word with the same first letter
         sound:      [   8,     8,     9,      8,       6,       6,     7,     8],     // KingOfKings, BoneThrone, BurnBreakBleed: made for the ear
       },
-      talk: {
-        rush:       [   7,     7,     8,      0,       4,       4,     5,     0],     // ExarchRush, LabRush, ActSixRush, MavenAnyPercent: straight there, or against the clock
-        farm:       [   6,     6,     7,      0,       2,       2,     3,     0],     // DelveFarmer, FarmerKitava
-        loot:       [   5,     5,     6,      0,       2,       2,     3,     0],     // DelvingForFossils, GrindingForDivs, BreachedWhale
-        goal:       [   7,     7,     7,      0,     2.5,     2.5,     4,     0],     // MirrorGoals, AboutToHit, GodTierDrops
-        quest:      [   4,     0,     5,      0,     2.5,     2.5,     4,     0],     // NoLoveForOldDivs, DearKitava, AnEndToMercy: the shape of a quest's name, about something else
-      },
+      talk: Object.fromEntries(Object.entries(TALK).map(([id, style]) => [id, style.shares])),      // 15-how-players-talk.js
       mix: {
         image:      [   0,     0,     0,     16,       0,       0,     0,    16],     // SapphireHeartOfTukohama: a word for each of three (or two and the capsule)
         shared:     [   0,     0,     0,     15,       0,       0,     0,     15],     // BloodRageVortex: two picks with a word in common
@@ -127,11 +121,7 @@
       fore: { tries: 10, make: foreTale },
       melt: { tries: 8, make: meltTale },
       clip: { tries: 3, make: clipTale },
-      rush: { tries: 3, tune: c => (c.e && (c.e.cat === "unique" || c.e.cat === "skill") ? 0.35 : fewer(c)), make: rushTale },
-      farm: { tries: 3, tune: c => (c.e && ["unique", "card", "currency"].includes(c.e.cat) ? 0.4 : fewer(c)), make: farmTale },
-      loot: { tries: 3, tune: c => (c.e && ["unique", "card", "currency"].includes(c.e.cat) ? 0.5 : fewer(c)), make: lootTale },
-      goal: { tries: 3, tune: c => fewer(c), make: goalTale },
-      quest: { tries: 5, tune: c => (c.e && c.e.cat === "quest" ? 3 : 1), make: questTale },
+      ...TALK,
       vow: { tries: 6, tune: c => (c.tone === "silly" ? 0.3 : c.tone === "epic" ? 1.3 : 1), make: vowTale },
       flavour: { tries: 3, tune: c => (tauntsFor(c.e, c.game) ? (voicesOf.has(c.e.name.toLowerCase()) ? (curClass ? 5.5 : 11) : tauntsFor(c.e, c.game).length < 9 ? 6 : 2.5) : loud(c)), make: c => tauntTale(c) || (loud(c) ? flavourTale(c.game, c.recent, c.e) : null) },
       story: { tune: loud, make: c => storyName(c.game, c.recent, c.e) },
