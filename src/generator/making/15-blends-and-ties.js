@@ -5,9 +5,9 @@
         for (const { w } of phraseOf(e)) if (!(w === "Master" && e.cat === "boss") && w.length > 3 && w.length < 10 && okWord(w) && !mixBad(w)) (isAdjective(w) ? p.a : p.n).push({ w, named: true }, { w, named: true });      // every word of its name gets its turn
         return p;
       };      // an item by its mods or its text: those words only
-      if (c.picks) { const l = c.picks.map(of); if (curClass && l.length < 2) l.push(knitClass(c)); return l.length > 1 ? shuffled(l) : Math.random() < 0.4 ? [l[0], l[0]] : (near => (near ? shuffled([l[0], of(near)]) : [l[0], l[0]]))(pick(bondsOf(c.picks[0], c.game).filter(b => b.name && b.x && b.x.themes && b.x !== c.picks[0]).map(b => b.x))); }
-      if (curClass) { const p = knitClass(c); return Math.random() < 0.5 ? [p, p] : shuffled([p, of(anyThing(c.game))]); }
-      const p = of(anyThing(c.game)); return [p, Math.random() < 0.4 ? p : of(anyThing(c.game))];
+      if (c.picks) { const l = c.picks.map(of); if (curClass && l.length < 2) l.push(knitClass(c)); return l.length > 1 ? shuffled(l) : dice() < 0.4 ? [l[0], l[0]] : (near => (near ? shuffled([l[0], of(near)]) : [l[0], l[0]]))(pick(bondsOf(c.picks[0], c.game).filter(b => b.name && b.x && b.x.themes && b.x !== c.picks[0]).map(b => b.x))); }
+      if (curClass) { const p = knitClass(c); return dice() < 0.5 ? [p, p] : shuffled([p, of(anyThing(c.game))]); }
+      const p = of(anyThing(c.game)); return [p, dice() < 0.4 ? p : of(anyThing(c.game))];
     }
     const madeOf = (name, template, pattern, parts, c) => (name.length >= MIN_LEN && name.length <= MAX_LEN && !c.recent.has(name.toLowerCase()) ? { name, template, pattern, parts, variants: variants(name, splitCamel(name), { id: "fused" }) } : null);
     const sourceOf = e => { const x = e && (e.real ? e.real.real || e.real : e); return x ? { id: x.id, name: e.name, cat: e.cat } : null; };
@@ -16,8 +16,8 @@
       if (c.picks && (c.picks.length > 1 || /^(?:own|quote|meta|build)$/.test(c.picks[0].cat))) return null;
       const [p] = curClass && !c.picks ? [knitClass(c)] : sidesFor(c), l = [...p.n, ...p.o, ...p.w], x = l.length ? inTurn(l, p) : null;
       if (!x || HUE.test(x.w)) return null;
-      const f = pick(c.tone !== "epic" && Math.random() < 0.15 ? FORES_TODAY : FORES), joined = foreJoin(f, x.w), name = joined && (x.name || THEMES.NAMES.has(x.w)) ? f + x.w : joined, src = sourceOf(p.src(x.w)), m = src && Math.random() < 0.6 && /^[A-Z][a-z]{6,}$/.test(x.w) && !/(?:ness|ist)$/.test(x.w) ? blendWords(f, x.w, true) : null;
-      if (!m && src && x.w === "Delirium" && Math.random() < 0.6) { const d = deliriumTale(f, null, src, c); if (d) return d; }
+      const f = pick(c.tone !== "epic" && dice() < 0.15 ? FORES_TODAY : FORES), joined = foreJoin(f, x.w), name = joined && (x.name || THEMES.NAMES.has(x.w)) ? f + x.w : joined, src = sourceOf(p.src(x.w)), m = src && dice() < 0.6 && /^[A-Z][a-z]{6,}$/.test(x.w) && !/(?:ness|ist)$/.test(x.w) ? blendWords(f, x.w, true) : null;
+      if (!m && src && x.w === "Delirium" && dice() < 0.6) { const d = deliriumTale(f, null, src, c); if (d) return d; }
       if (m) return madeOf(m.w, "blend", null, [{ word: f, source: null }, { word: m.b, whole: x.w, source: src }], c);      // Protolirium
       return name && src ? madeOf(name, "fore", f + " {" + (PATTERN_SAID[src.cat] || "word") + "}", [{ word: f, source: null }, { word: x.w, source: src }], c) : null;
     }
@@ -42,14 +42,14 @@
     function rushTale(c) {
       const e = c.e; let x, src = null, time = false;
       if (!RUSH_FORMS[c.tone] || c.picks && !e || e && !CLOCK_CATS.has(e.cat)) return null;
-      const me = !e && curClass && Math.random() < 0.3 && classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game), clock = me || e && !RUSH_CATS.has(e.cat) || Math.random() < 0.45, form = (clock ? CLOCK_FORMS : RUSH_FORMS)[c.tone];
+      const me = !e && curClass && dice() < 0.3 && classEntry(curAsc && dice() < 0.6 ? curAsc : curClass, c.game), clock = me || e && !RUSH_CATS.has(e.cat) || dice() < 0.45, form = (clock ? CLOCK_FORMS : RUSH_FORMS)[c.tone];
       if (me) { if (me.full.length > 12) return null; x = me.full; src = { id: me.id, name: me.name, cat: me.cat }; }      // DruidAnyPercent
       else if (e) {
         if (/\brush/i.test(e.name)) return null;
         const w = e.name === "Labyrinth" ? { w: "Lab" } : mixNoun(e);
         if (!w || w.w.length > 12) return null;
         x = w.w; src = { id: e.id, name: e.name, cat: e.cat };
-      } else if (Math.random() < 0.5) { time = true; x = clock || Math.random() < 0.6 ? "Act" + pick(ACT_NO.slice(0, c.game === "2" ? 6 : 10)) : pick(RUSH_TIMES); }
+      } else if (dice() < 0.5) { time = true; x = clock || dice() < 0.6 ? "Act" + pick(ACT_NO.slice(0, c.game === "2" ? 6 : 10)) : pick(RUSH_TIMES); }
       else {
         const [name, w] = pick(RUSHED[c.game]).split(":"), of = entries.find(o => o.name === name && ["boss", "god", "place", "mechanic"].includes(o.cat) && (o.game === "b" || o.game === c.game));
         if (!of) return null;
@@ -64,7 +64,7 @@
         first = front.said; say(front.w, front.from);
       }
       // There are four Voidstones to get: TwoVoidRush, FirstToThreeVoids
-      if (src && src.name === "Voidstone" && Math.random() < 0.45 && !/rush|OneMore|Minute|Hour|Sub/.test(f)) { const n = pick(["One", "Two", "Two", "Three", "Four", "Four"]), last = /\{x\}$/.test(f) && n !== "One"; f = f.replace("{x}", n + "{x}"); x = last ? "Voids" : "Void"; whole = "Voidstone"; }
+      if (src && src.name === "Voidstone" && dice() < 0.45 && !/rush|OneMore|Minute|Hour|Sub/.test(f)) { const n = pick(["One", "Two", "Two", "Three", "Four", "Four"]), last = /\{x\}$/.test(f) && n !== "One"; f = f.replace("{x}", n + "{x}"); x = last ? "Voids" : "Void"; whole = "Voidstone"; }
       const name = first + f.replace("{t}", t).replace("{n}", pick(["Two", "Five", "Six", "Ten", "Twenty"])).replace("{x}", x);
       if (RUDE.test(name)) return null;
       say(x, src);
@@ -81,13 +81,13 @@
     function farmTale(c) {
       const e = c.e, forms = FARM_FORMS[c.tone]; let of = e, x = null;
       if (!forms || c.picks && !e || e && (!FARM_CATS.has(e.cat) || /\bfarm|\bharvester/i.test(e.name))) return null;
-      const me = !e && curClass && Math.random() < 0.3 ? classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game) : null, here = o => !o.hidden && (o.game === "b" || o.game === c.game);
+      const me = !e && curClass && dice() < 0.3 ? classEntry(curAsc && dice() < 0.6 ? curAsc : curClass, c.game) : null, here = o => !o.hidden && (o.game === "b" || o.game === c.game);
       if (me) { of = me; x = me.full; }
-      else if (!e && Math.random() < 0.6) { const [name, w] = pick(FARMED); x = w || name; of = entries.find(o => ["mechanic", "currency", "mechitem", "socket", "concept", "place"].includes(o.cat) && here(o) && o.name === name); }
+      else if (!e && dice() < 0.6) { const [name, w] = pick(FARMED); x = w || name; of = entries.find(o => ["mechanic", "currency", "mechitem", "socket", "concept", "place"].includes(o.cat) && here(o) && o.name === name); }
       else if (!e) { const [name, w] = pick(RUSHED[c.game]).split(":"); x = w; of = entries.find(o => o.name === name && ["boss", "god", "place", "mechanic"].includes(o.cat) && here(o)); }
       else { const w = e.name === "Labyrinth" ? { w: "Lab" } : mixNoun(e); x = w && w.w; }
       if (!of || !x || x.length > 12) return null;
-      const whole = x, short = of.cat !== "own" && Math.random() < 0.65 && FARM_SHORT.get(x); if (short) x = short;
+      const whole = x, short = of.cat !== "own" && dice() < 0.65 && FARM_SHORT.get(x); if (short) x = short;
       const who = THEMES.NAMES.has(x) || ["boss", "god", "class"].includes(of.cat);
       const f = pickWeighted(forms.map(s => s.split(":")), s => (short && !/^(?:[A-Z][a-z]+)?\{x\}[Ff]armer$/.test(s[0]) || /^The\{/.test(s[0]) && short && curClass || me && !/^(?:Farmer\{x\}|\{x\}TheFarmer)$/.test(s[0]) || /TheFarmer/.test(s[0]) && (!who || curClass && !me) || /^The\{/.test(s[0]) && (curClass || THEMES.NAMES.has(x)) || /Harvester/.test(s[0]) && /Harvest/.test(x) ||
         /\{x\}farmer/.test(s[0]) && (e && e.cat === "own" || !/^[A-Z][a-z]{2,8}$/.test(x) || /[fs]$/.test(x)) ? 0 : +s[1]))[0];
@@ -118,22 +118,22 @@
       const e = c.e, forms = LOOT_FORMS[c.tone]; let v, l, vSrc = null, lSrc = null;
       if (!forms || c.picks && !e) return null;
       const src = o => (o ? { id: o.id, name: o.name, cat: o.cat } : null), whale = e && e.cat === "meta" && e.name === "Whale";
-      if (whale || e && DONE_BY[e.name] && e.cat !== "own" && Math.random() < 0.4) {
-        const a = whale ? pick(["Breached", "Breached", "Breached", "Beached", "Blighted", "Corrupted", "Delirious"]) : DONE_BY[e.name], to = whale || e.name === "Breach" && Math.random() < 0.5 ? "Whale" : pick(DONE_TO), front = curClass ? classFirst(c, to, false) : null;
+      if (whale || e && DONE_BY[e.name] && e.cat !== "own" && dice() < 0.4) {
+        const a = whale ? pick(["Breached", "Breached", "Breached", "Beached", "Blighted", "Corrupted", "Delirious"]) : DONE_BY[e.name], to = whale || e.name === "Breach" && dice() < 0.5 ? "Whale" : pick(DONE_TO), front = curClass ? classFirst(c, to, false) : null;
         if (curClass && !front) return null;
-        return madeOf((front ? front.said : Math.random() < 0.2 ? "The" : "") + a + to, "loot", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: a, source: whale ? null : src(e) }, { word: to, source: whale ? src(e) : null }], c);
+        return madeOf((front ? front.said : dice() < 0.2 ? "The" : "") + a + to, "loot", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: a, source: whale ? null : src(e) }, { word: to, source: whale ? src(e) : null }], c);
       }
       const any = c.game === "2" ? LOOT_ANY_2 : LOOT_ANY;
       if (e) {
         const rows = LOOT_OF.filter(r => r[0] === c.game && r[1] === e.name), r = rows.length && ["league", "place", "expansion"].includes(e.cat) ? pick(rows) : null;
-        if (r) { v = r[2]; vSrc = src(e); l = Math.random() < 0.72 ? pick(r[3].split(" ")) : pick(any); }
+        if (r) { v = r[2]; vSrc = src(e); l = dice() < 0.72 ? pick(r[3].split(" ")) : pick(any); }
         else if (["currency", "mechitem", "unique", "card"].includes(e.cat)) {        // the loot itself: GrindingForMageblood
           const w = wantedNoun(e), row = LOOT_OF.find(x => x[0] === c.game && /ing$/.test(x[2]) && w && x[3].split(" ").includes(plural(w.w)));
           if (!w || w.w.length > 11 || !w.wanted && isAdjective(w.w)) return null;
-          v = row && row[2] !== "Breaching" && Math.random() < 0.6 ? row[2] : pick(LOOT_DOING); l = e.cat === "unique" || w.name || w.w === "Chaos" || isPlural(w.w) ? w.w : plural(w.w); lSrc = src(e);
-        } else if (["boss", "god", "place", "mechanic", "league"].includes(e.cat)) { const w = mixNoun(e); if (!w || w.w.length > 11 || isAdjective(w.w)) return null; v = (["boss", "god"].includes(e.cat) && Math.random() < 0.4 ? pick(["Killing", "Farming"]) : "") + w.w; vSrc = src(e); l = pick(any); }
+          v = row && row[2] !== "Breaching" && dice() < 0.6 ? row[2] : pick(LOOT_DOING); l = e.cat === "unique" || w.name || w.w === "Chaos" || isPlural(w.w) ? w.w : plural(w.w); lSrc = src(e);
+        } else if (["boss", "god", "place", "mechanic", "league"].includes(e.cat)) { const w = mixNoun(e); if (!w || w.w.length > 11 || isAdjective(w.w)) return null; v = (["boss", "god"].includes(e.cat) && dice() < 0.4 ? pick(["Killing", "Farming"]) : "") + w.w; vSrc = src(e); l = pick(any); }
         else return null;
-      } else if (c.game === "1" && Math.random() < 0.2) { v = "Delving"; l = pick(["Fossils", "Fossils", "Resonators"]); }
+      } else if (c.game === "1" && dice() < 0.2) { v = "Delving"; l = pick(["Fossils", "Fossils", "Resonators"]); }
       else { v = pick(LOOT_DOING); l = pick(any); }
       lSrc = lSrc || (l === "Splinters" && v !== "Delirium" ? null : src(lootNamed(l, c)));      // Breach and Legion have splinters of their own
       const front = curClass ? classFirst(c, v, true) : null;
@@ -152,17 +152,17 @@
     function goalTale(c) {
       const e = c.e, forms = GOAL_FORMS[c.tone]; let x, of = e;
       if (!forms || c.picks && !e || e && !GOAL_CATS.has(e.cat)) return null;
-      const me = !e && curClass && Math.random() < 0.3 ? classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game) : null;
+      const me = !e && curClass && dice() < 0.3 ? classEntry(curAsc && dice() < 0.6 ? curAsc : curClass, c.game) : null;
       if (me) { x = me.full; of = me; }
       else if (e) {
         const t = e.cat === "meta" ? e.tokens.find(t => !t.silly) : null, w = t ? t.w : (wantedNoun(e) || {}).w;
         x = w && e.cat !== "own" && !["league", "boss", "god", "unique"].includes(e.cat) && isPlural(w) && metaSingular(w) !== w ? metaSingular(w) : w;
         if (!x || !WANTED[e.name] && isAdjective(x)) return null;
-      } else if (Math.random() < 0.3) { x = ""; of = null; }
+      } else if (dice() < 0.3) { x = ""; of = null; }
       else { const [w, name] = pick(GOALS); x = w; of = name ? entries.find(o => o.name === name && !o.hidden && ["unique", "currency", "meta", "mechanic"].includes(o.cat) && (o.game === "b" || o.game === c.game)) : null; if (c.game === "2" && w === "Mageblood" && !of) return null; }
       if (x.length > 13) return null;
-      if (Math.random() < 0.3) {
-        const drops = e && ["boss", "god", "place", "league", "mechanic"].includes(e.cat) && Math.random() < 0.5;
+      if (dice() < 0.3) {
+        const drops = e && ["boss", "god", "place", "league", "mechanic"].includes(e.cat) && dice() < 0.5;
         if (!e && !me) { const [w, name] = pick(GOD_TIER); x = w; of = name ? entries.find(o => o.name === name && o.cat === "meta") : null; }
         const f = /^Drops$|^Links$|^Rolls$|^Slams$|^Crafts$|^Flips$/.test(x) ? pick(["GodTier{x}", "GodTier{x}", "GodTier{x}", "NotSoGodTier{x}"]) : drops ? pick(["GodTier{x}Drops", "{x}DropsGodTier"]) : pick(["GodTier{x}", "GodTier{x}", "GodTier{x}", e || me ? "{x}IsGodTier" : "AlmostGodTier{x}"]);
         const front = curClass && !me ? classFirst(c, x, false) : null;
@@ -170,7 +170,7 @@
         const name = (front ? front.said : "") + f.replace("{x}", x);
         return RUDE.test(name) || isPlural(x) && /{x}Is/.test(f) ? null : madeOf(name, "goal", null, [...(front ? [{ word: front.w, source: front.from }] : []), { word: x, source: of ? { id: of.id, name: of.name, cat: of.cat } : null }], c);
       }
-      const does = e && ["boss", "god", "monster"].includes(e.cat) && Math.random() < 0.3, f = !x ? pick(ABOUT_TO) : does || me && Math.random() < 0.5 ? pick(["{x}AboutToHit", "{x}IsAboutToHit"]) : me ? "{x}Goals" : pickWeighted(forms.map(s => s.split(":")), s => /^Since/.test(s[0]) && (curClass || !of || !["unique", "currency"].includes(of.cat) || !of.name.includes(x)) || /Hit|NextOne/.test(s[0]) && /^(?:GrindingGear|RNG|DPS|Exile|Uber|Hideout|Stash|Crafting)$/.test(x) ? 0 : +s[1])[0].replace(/^Since/, () => sinceWhen());
+      const does = e && ["boss", "god", "monster"].includes(e.cat) && dice() < 0.3, f = !x ? pick(ABOUT_TO) : does || me && dice() < 0.5 ? pick(["{x}AboutToHit", "{x}IsAboutToHit"]) : me ? "{x}Goals" : pickWeighted(forms.map(s => s.split(":")), s => /^Since/.test(s[0]) && (curClass || !of || !["unique", "currency"].includes(of.cat) || !of.name.includes(x)) || /Hit|NextOne/.test(s[0]) && /^(?:GrindingGear|RNG|DPS|Exile|Uber|Hideout|Stash|Crafting)$/.test(x) ? 0 : +s[1])[0].replace(/^Since/, () => sinceWhen());
       const front = curClass && !me ? classFirst(c, x || f, !/^\{x\}|^(?:Daily|Failed|Unreal|Lower)/.test(f) || does) : null;
       if (curClass && !me && !front) return null;
       const name = (front ? front.said : "") + f.replace("{x}", x);
@@ -191,8 +191,8 @@
     const QUEST_WORDS = { thing: "Sleep Loot Desync Lag Homework Gold Trade Crafting Rng Gambling Sanity Mirrors Juice Grinding".split(" "), many: "Divs Maps Flasks Chests Barrels Crabs Rhoas Goats Nerfs Portals Totems Minions Currencies Waystones Tinks".split(" ") };
     function questTale(c) {
       const e = c.e; if (c.picks && !e || e && (curClass && e.cat !== "quest" || ["meta", "build", "quote", "class", "league", "expansion", "mtx", "prefix", "suffix"].includes(e.cat))) return null;
-      const own = e && e.cat === "quest", me = curClass ? classEntry(curAsc && Math.random() < 0.6 ? curAsc : curClass, c.game) : null;
-      if (own && Math.random() < 0.015) return madeOf(camel(e.name), "quest", null, [{ word: camel(e.name), source: { id: e.id, name: e.name, cat: e.cat } }], c);      // word for word, once in a long while
+      const own = e && e.cat === "quest", me = curClass ? classEntry(curAsc && dice() < 0.6 ? curAsc : curClass, c.game) : null;
+      if (own && dice() < 0.015) return madeOf(camel(e.name), "quest", null, [{ word: camel(e.name), source: { id: e.id, name: e.name, cat: e.cat } }], c);      // word for word, once in a long while
       const forms = QUEST_FORMS.filter(f => (c.tone !== "epic" || !f.silly) && (!own || f.quest === e.name) && questAt.has(f.quest)); if (!forms.length) return null;
       let x, src = null, kind;
       if (e && !own) {
@@ -208,14 +208,14 @@
         else if (fits === "who" || fits === "place") {
           const l = entries.filter(o => (fits === "who" ? ["boss", "god"].includes(o.cat) : o.cat === "place") && !o.hidden && !o.extra && (o.game === "b" || o.game === c.game)), o = pick(l), w = o && mixNoun(o); if (!w || !THEMES.NAMES.has(w.w) && !(fits === "who" ? w.name : !/ /.test(o.name))) return null;
           x = w.w; src = { id: o.id, name: o.name, cat: o.cat };
-        } else if (c.tone === "silly" && Math.random() < 0.6) x = pick(QUEST_WORDS[fits]);
+        } else if (c.tone === "silly" && dice() < 0.6) x = pick(QUEST_WORDS[fits]);
         else x = pick(QUEST_LORE[fits]);
       }
       if (kind === "many" && src && !isPlural(x)) x = plural(x);
       if (kind === "thing" && isPlural(x)) kind = "many";
       const l = forms.filter(f => f.fits.includes(kind) && f.form.length - 3 + x.length <= MAX_LEN && !(/^\{x\}s/.test(f.form) && /s$/i.test(x) && e && e.cat === "own")); if (!l.length) return null;
       const f = pick(l), q = questAt.get(f.quest), frame = f.form.replace("{x}", "").replace(/^s(?=[A-Z])/, "");
-      if (f.quest.split(/[ ']/).some(w => w.length > 3 && sameSaid(w, x)) && Math.random() < 0.97) return null;      // that is the quest itself
+      if (f.quest.split(/[ ']/).some(w => w.length > 3 && sameSaid(w, x)) && dice() < 0.97) return null;      // that is the quest itself
       const name = f.form.startsWith("{x}s") ? ownerForm(x) + frame : f.form.replace("{x}", x), parts = [{ word: frame, source: { id: q.id, name: q.name, cat: q.cat } }, { word: x.replace(/^The(?=[A-Z])/, ""), source: src }];
       return RUDE.test(name) ? null : madeOf(name, "quest", null, f.form.startsWith("{x}") ? parts.reverse() : parts, c);
     }
@@ -255,7 +255,7 @@
     // After a hard sound Delirium needs a vowel to hold on to: Zealotrilirium, Bloodelirium
     function deliriumTale(w, from, src, c) {
       if (!/^[A-Z][a-z]{2,4}[tdkpgbmh]$/.test(w) || /(?:ed|ing)$/.test(w)) return null;
-      const [link, tail] = /m$/.test(w) || Math.random() < 0.5 ? ["", "elirium"] : ["ri", "lirium"], name = w + link + tail;
+      const [link, tail] = /m$/.test(w) || dice() < 0.5 ? ["", "elirium"] : ["ri", "lirium"], name = w + link + tail;
       return RUDE.test(name) ? null : madeOf(name, "blend", null, [{ word: w, source: from }, { word: tail, whole: "Delirium", source: src }], c);
     }
     const melted = [];      // the last blends: a pick with few words would give the same ones again and again
@@ -263,13 +263,13 @@
       if (c.picks && (c.picks.length > 2 || c.picks.length > 1 && curClass || c.picks.some(e => /^(?:own|quote|meta|build)$/.test(e.cat)))) return null;
       const [p, q] = sidesFor(c), single = x => /^[A-Z][a-z]+$/.test(x.w), A = [...p.a, ...p.n, ...p.w].filter(single), B = [...q.n, ...q.o, ...q.w].filter(single);
       if (!A.length || !B.length) return null;
-      const d = c.picks && c.picks.find(e => e.full === "Delirium"), hard = d && Math.random() < 0.3 ? [[p, A], [q, B]].flatMap(([side, l]) => l.map(x => [x.w, side])).filter(([w]) => w !== "Delirium") : [];
+      const d = c.picks && c.picks.find(e => e.full === "Delirium"), hard = d && dice() < 0.3 ? [[p, A], [q, B]].flatMap(([side, l]) => l.map(x => [x.w, side])).filter(([w]) => w !== "Delirium") : [];
       if (hard.length) { const [w, side] = pick(hard), from = sourceOf(side.src(w)), r = from && deliriumTale(w, from, sourceOf(d), c); if (r) return r; }
       let best = null, top = 0;
       for (let k = 0; k < 30; k++) {
         const a = inTurn(A, p), b = inTurn(B, q);
         if (sameSaid(a.w, b.w) || sameSaid(b.w, a.w)) continue;
-        const m = blendWords(a.w, b.w), s = m && !melted.includes(m.w) ? m.score + Math.random() : 0;
+        const m = blendWords(a.w, b.w), s = m && !melted.includes(m.w) ? m.score + dice() : 0;
         if (s > top) { top = s; best = [m, a, b]; }
       }
       if (!best) return null;
@@ -277,7 +277,7 @@
       if (!parts.every(x => x.source)) return null;
       melted.push(m.w);
       if (melted.length > 80) melted.shift();
-      return madeOf((Math.random() < 0.12 ? "The" : "") + m.w, "blend", null, parts, c);
+      return madeOf((dice() < 0.12 ? "The" : "") + m.w, "blend", null, parts, c);
     }
     const VOW_KIN = ["Widow", "Bride", "Heir", "Orphan", "Kin", "Martyr"], VOW_TO = ["SwornTo", "WedTo", "HeirOf", "OathTo", "OwedTo", "BoundTo", "GivenTo", "KeeperOf"], VOW_OWE = ["Debt", "Tithe", "Oath", "Vow", "Bargain", "Penance"];
     const HURTS = Object.fromEntries("fire:Burnt Scorched Kindled|cold:Frozen Chilled|lightning:Struck Shocked|poison:Poisoned|curse:Cursed Hexed|chaos:Corrupted Cursed|bleed:Bloodied|undead:Buried Raised|corpse:Buried Raised|minion:Raised Summoned|hunt:Hunted Stalked|sea:Drowned|holy:Blessed Judged|night:Haunted|heist:Robbed|war:Conquered|madness:Haunted|trial:Judged|beast:Devoured Hunted|physical:Broken|trap:Snared|leech:Drained|betrayal:Betrayed|vaal:Sacrificed Corrupted|sacrifice:Sacrificed|spirit:Haunted|royal:Crowned|sun:Blinded|void:Devoured|forge:Forged"
@@ -290,14 +290,14 @@
       const e = c.e;
       if (!e || ["own", "meta", "build", "quote", "class", "league", "expansion"].includes(e.cat)) return null;
       const words = mixWords(e, c.game), o = mixNoun(e), a = activeOf(e), keep = MIX_KEEP.has(e.cat);
-      const things = keep ? [] : words.n.filter(w => okWord(w) && !mixBad(w) && !THEMES.NAMES.has(w)), n = o && !o.name && (!things.length || (e.cat !== "ailment" && Math.random() < 0.55)) ? o.w : things.length ? pick(things) : null;
+      const things = keep ? [] : words.n.filter(w => okWord(w) && !mixBad(w) && !THEMES.NAMES.has(w)), n = o && !o.name && (!things.length || (e.cat !== "ailment" && dice() < 0.55)) ? o.w : things.length ? pick(things) : null;
       const hurts = a && a.hurt && a.hurt.length ? a.hurt : e.themes.flatMap(t => HURTS[t.replace("#", "")] || []); let hurt = hurts.length ? pick(hurts) : null;
-      if (/Grief/.test(e.full) && Math.random() < 0.35) hurt = "Griefed";
+      if (/Grief/.test(e.full) && dice() < 0.35) hurt = "Griefed";
       const said = splitCamel(e.full).filter(w => w.length > 2), last = said[said.length - 1], trade = said.length === 2 && TRADES[last], does = trade ? [trade] : keep ? [] : words.who.filter(okWord), who = does.length ? pick(does) : null;
       const ways = [], say = (name, l, weight) => { if (name.length <= MAX_LEN) ways.push([name, l, weight]); };
       if (curClass) {
         // The ascendancy's patron, or somebody of the class: [as said, whose, source, friend, enemy]
-        const p = curAsc && THEMES.patronOf(curAsc, c.game), titles = p ? p.titles.filter(okWord) : [], ties = THEMES.tiesOf(c.game, curClass), byTitle = titles.length && (!ties.length || Math.random() < 0.6);
+        const p = curAsc && THEMES.patronOf(curAsc, c.game), titles = p ? p.titles.filter(okWord) : [], ties = THEMES.tiesOf(c.game, curClass), byTitle = titles.length && (!ties.length || dice() < 0.6);
         if (!byTitle && !ties.length) return null;
         const [w, k] = byTitle ? [pick(titles), ""] : pick(ties), from = byTitle ? capsuleSrc(c.eyes) : byFull.get(w.toLowerCase()) || tieSource(w), the = byTitle ? "The" : "", mine = ownerForm(w), them = [w, from];
         if (!from || from.id === e.id) return null;
@@ -349,32 +349,32 @@
       if (!o || !src || (l.length > 1 && !x)) return null;
       const cap = classSide(c.eyes, c.game), fits = w => okWord(w) && w.length <= 9 && !THEMES.NAMES.has(w) && !NOT_THING.test(w), things = cap.n.filter(w => fits(w) && !isPlural(w)), looks = cap.a.filter(fits), arms = ((THEMES.gearOf(c.game, src.classes[0]) || [])[0] || []).filter(fits);
       if (!things.length) return null;
-      const set = x && pickWeighted(stackOf(x, c.game), g => g.weight), first = set ? pick(set.halves ? pick(set.halves) : set.n) : null, end = Math.random() < 0.15 && arms.length ? pick(arms) : pick(things), rest = (end !== first && Math.random() < 0.5 && looks.length ? looks : things).filter(w => w !== end);
+      const set = x && pickWeighted(stackOf(x, c.game), g => g.weight), first = set ? pick(set.halves ? pick(set.halves) : set.n) : null, end = dice() < 0.15 && arms.length ? pick(arms) : pick(things), rest = (end !== first && dice() < 0.5 && looks.length ? looks : things).filter(w => w !== end);
       if (!rest.length) return null;
       const mid = pick(rest), look = looks.includes(mid), at = w => (arms.includes(w) ? src : cap.src(w)), own = look && first ? [[mid, at(mid)], [first, x], [end, at(end)]] : [...(first ? [[first, x]] : []), [mid, at(mid)], [end, at(end)]];      // WildRubyRavenPal: what it looks like goes in front
       for (let i = 0; i < own.length; i++) for (const [w] of own.slice(i + 1).concat([[o.w]])) if (sameSaid(own[i][0], w) || sameSaid(w, own[i][0])) return null;
-      const run = own.map(w => w[0]).join(""), way = Math.random();
+      const run = own.map(w => w[0]).join(""), way = dice();
       return way > 0.85 && o.name ? mixName("stack", ownerForm(o.w) + run, [[o.w, y], ...own], c.recent, true) : mixName("stack", run + (way > 0.7 && o.name ? "Of" : "") + o.w, [...own, [o.w, y]], c.recent, true);
     }
     function stackTale(c) {
       const l = shuffled(c.picks || (c.e ? [c.e] : [])), off = e => ["meta", "build", "quote", "class"].includes(e.cat);
       if (!l.length || l.some(off)) return null;
-      if (curClass && l.length < 3 && (l.every(e => MIX_KEEP.has(e.cat)) || Math.random() < 0.4)) return capsuleStack(c, l);
+      if (curClass && l.length < 3 && (l.every(e => MIX_KEEP.has(e.cat)) || dice() < 0.4)) return capsuleStack(c, l);
       const x = l.find(e => !MIX_KEEP.has(e.cat) && stackOf(e, c.game).length);
       if (!x) return null;
       const rest = l.filter(e => e !== x), y = rest.find(e => mixNoun(e)) || (rest.length ? null : x), z = rest.find(e => e !== y), set = pickWeighted(stackOf(x, c.game), g => g.weight), o = y && mixNoun(y);
       if (!o) return null;
       const side = !z && curClass ? classSide(c.eyes, c.game) : null, looks = z ? (MIX_KEEP.has(z.cat) ? [] : mixWords(z, c.game).a) : side ? side.a.filter(okWord) : [], short = looks.filter(w => w.length <= 7), n = set.halves ? set.halves.map(pick) : shuffled(set.n).slice(0, 3);
       if (z && !short.length) return null;
-      const mid = short.length && (z || Math.random() < 0.45) ? pick(short) : null, three = !mid && n.length > 2 && n[0] !== n[1] && Math.random() < 0.3, own = three ? n : n.slice(0, 2), midSrc = z || (mid && side.src(mid));
+      const mid = short.length && (z || dice() < 0.45) ? pick(short) : null, three = !mid && n.length > 2 && n[0] !== n[1] && dice() < 0.3, own = three ? n : n.slice(0, 2), midSrc = z || (mid && side.src(mid));
       if ((mid && !midSrc) || (own[0] !== own[1] && (sameSaid(own[0], own[1]) || sameSaid(own[1], own[0]))) || own.concat(mid || []).some(w => sameSaid(w, o.w) || sameSaid(o.w, w))) return null;
       const words = own.map(w => [w, x]);
       if (mid) words.splice(1, 0, [mid, midSrc]);
-      const run = words.map(w => w[0]).join(""), way = y === x || !o.name ? 0 : Math.random();
+      const run = words.map(w => w[0]).join(""), way = y === x || !o.name ? 0 : dice();
       if (y === x && mid && run.length + o.w.length > MAX_LEN) return mixName("stack", run, words, c.recent, true);      // SilverFeralBismuth
       return way > 0.85 ? mixName("stack", ownerForm(o.w) + run, [[o.w, y], ...words], c.recent, true) : mixName("stack", run + (way > 0.7 ? "Of" : "") + o.w, [...words, [o.w, y]], c.recent, true);
     }
-    const mixTale = kind => c => (c.picks && c.picks.length > 1 && !c.picks.some(e => ["meta", "build", "quote", "class"].includes(e.cat)) ? MIX[kind]({ ...c, picks: shuffled(c.picks).slice(0, curClass && c.picks.length > 2 && (kind === "image" || kind === "deed") && Math.random() < 0.22 ? 2 : 3), capsule: !!curClass }) : null);      // now and then the capsule takes the place of a third pick
+    const mixTale = kind => c => (c.picks && c.picks.length > 1 && !c.picks.some(e => ["meta", "build", "quote", "class"].includes(e.cat)) ? MIX[kind]({ ...c, picks: shuffled(c.picks).slice(0, curClass && c.picks.length > 2 && (kind === "image" || kind === "deed") && dice() < 0.22 ? 2 : 3), capsule: !!curClass }) : null);      // now and then the capsule takes the place of a third pick
     /* ---------- What the game itself ties to a pick: who drops it, whose body it was, where they live, what it supports, what it is made on. Closest first ---------- */
     yield;
     const keepIn = (m, k, v) => { if (!m.has(k)) m.set(k, []); m.get(k).push(v); };
@@ -467,7 +467,7 @@
       if (!a) return null;
       const tie = c.tie || a.cat !== "own" && bondsOf(a, c.game).find(b => b.x === x), p = mixNoun(x), q = mixNoun(a), rel = tie ? tie.rel : "kin";
       if (!p || !q || !okWord(p.w) && x.cat !== "own" || !okWord(q.w) && a.cat !== "own" || sameSaid(p.w, q.w) || sameSaid(q.w, p.w)) return null;
-      let form = pick((c.tone === "silly" || (c.tone === "mixed" && Math.random() < 0.35) ? COMPANY_JOKES : COMPANY)[rel]);
+      let form = pick((c.tone === "silly" || (c.tone === "mixed" && dice() < 0.35) ? COMPANY_JOKES : COMPANY)[rel]);
       if ((p.name || q.name) && /The|My/.test(form)) form = form.replace(/(?:The|My)(?=\{)/g, "");
       if (/^\{o/.test(form) && !p.name) form = form.replace("{o}", "{x}");
       if (/[^su]s$/.test(/^\{x/.test(form) ? p.w : q.w) && /\}(?:Haunts|Prowls|Rules|Hides|Fears|Kneels|Guards|Remembers|Dreams|Owns|Rents|Owes|Needs|Carries|Blames|WasOnce|IsJust)/.test(form)) return null;
@@ -479,14 +479,14 @@
       const e = c.e;
       if (!e || ["own", "meta", "build", "quote", "class", "mtx", "expansion"].includes(e.cat)) return null;
       const l = bondsOf(e, c.game);
-      if (!l.length || (l.length < 3 && Math.random() < 0.6)) return null;
+      if (!l.length || (l.length < 3 && dice() < 0.6)) return null;
       let b = pickWeighted(l, x => x.weight);
       if (b.ws.length) b = { ...b, ...pick(b.ws) };
-      const two = Math.random() < 0.3 ? phrasePair(e, 15) : null, look = !two && Math.random() < 0.18 ? phraseLook(e) : null, own = two ? { w: two, name: false } : mixNoun(e), n = two || MIX_KEEP.has(e.cat) ? [] : mixWords(e, c.game).n;
+      const two = dice() < 0.3 ? phrasePair(e, 15) : null, look = !two && dice() < 0.18 ? phraseLook(e) : null, own = two ? { w: two, name: false } : mixNoun(e), n = two || MIX_KEEP.has(e.cat) ? [] : mixWords(e, c.game).n;
       if (look && !sameSaid(look, b.w)) return mixName("company", look + b.w, [[look, e], [b.w, b.x]], c.recent);      // ScreamingSirus: how the pick is, on what it is tied to
-      const o = own && (!n.length || Math.random() < 0.65) ? own : n.length ? { w: pick(n), name: false } : null;
+      const o = own && (!n.length || dice() < 0.65) ? own : n.length ? { w: pick(n), name: false } : null;
       if (!o || [...splitCamel(o.w)].some(w => sameSaid(w, b.w) || sameSaid(b.w, w))) return null;
-      let form = pick((c.tone === "silly" ? COMPANY_JOKES : c.tone === "mixed" && Math.random() < 0.35 ? COMPANY_JOKES : COMPANY)[b.rel]);
+      let form = pick((c.tone === "silly" ? COMPANY_JOKES : c.tone === "mixed" && dice() < 0.35 ? COMPANY_JOKES : COMPANY)[b.rel]);
       if (o.name && /(?:The|My)\{a/.test(form) || b.name && /(?:The|My)\{x/.test(form)) form = form.replace(/(?:The|My)(?=\{)/g, "");
       if (/^\{o/.test(form) && !b.name) form = form.replace("{o}", "{x}");
       const many = w => /[^su]s$/.test(w) && !THEMES.NAMES.has(w), lead = /^\{x/.test(form) ? b.w : o.w;

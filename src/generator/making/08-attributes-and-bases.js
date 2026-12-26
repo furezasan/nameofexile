@@ -70,19 +70,19 @@
     const TRAIT_PAIR = ["{s}And{a}", "{s}Before{a}", "{a}Of{s}", "{s}Knew{a}", "{a}Beneath{s}", "{s}Remembers{a}"], TRAIT_PAIR_JOKES = ["{s}Needs{a}", "{s}GaveMe{a}", "{s}OutOf{a}", "{s}ButMore{a}", "{a}From{s}", "{s}StoleMy{a}"];
     const TRAIT_ONE = ["{w}Of{a}", "{a}And{w}", "{w}Before{a}", "{a}Made{w}", "{a}Knew{w}", "The{w}Of{a}"], TRAIT_ONE_JOKES = ["{a}GaveMe{w}", "{a}And{w}", "{w}By{a}", "{a}But{w}", "{w}Feat{a}"];
     function traitTale(game, recent, e) {
-      const t = traitsFor(e, game), a = t && (INSET.has(e.cat) && Math.random() < 0.7 && insetWord(e) || thingWord(e));
+      const t = traitsFor(e, game), a = t && (INSET.has(e.cat) && dice() < 0.7 && insetWord(e) || thingWord(e));
       if (!a) return null;
-      const q = pick([...t]), inset = !INSET.has(e.cat) && Math.random() < 0.25 ? insetTale(game, recent, e, q, a) : null;
+      const q = pick([...t]), inset = !INSET.has(e.cat) && dice() < 0.25 ? insetTale(game, recent, e, q, a) : null;
       if (inset) return inset;
       const idea = ["concept", "mechanic"].includes(e.cat), tone = curTone === "silly" ? 1 : 0;
-      if ((idea || INSET.has(e.cat)) && Math.random() < 0.65) {      // Fire -> the things that burn: BlisteringAndFire
+      if ((idea || INSET.has(e.cat)) && dice() < 0.65) {      // Fire -> the things that burn: BlisteringAndFire
         const key = game + q;
         if (!byTrait.has(key)) byTrait.set(key, entries.filter(x => (x.cat === "unique" || x.cat === "notable" || x.cat === "keystone") && (x.game === "b" || x.game === game) && traitsFor(x, game).includes(q)));
         const list = byTrait.get(key), x = list.length ? pick(list) : null, s = x && thingWord(x);
         return s ? joinTwo(pick(tone ? TRAIT_PAIR_JOKES : TRAIT_PAIR), "s", s, x, "a", a, e, recent, "told-trait") : null;
       }
       const affixes = affixFor.get(game + q) || [];
-      if (affixes.length > 2 && Math.random() < 0.6) { const n = pick(affixes), x = entries.find(y => y.cat === "suffix" && y.name === n); return joinTwo("{a}{s}", "s", camel(n), x || e, "a", a, e, recent, "told-trait"); }      // the suffix it could have rolled: BlisteringOfTheSalamander
+      if (affixes.length > 2 && dice() < 0.6) { const n = pick(affixes), x = entries.find(y => y.cat === "suffix" && y.name === n); return joinTwo("{a}{s}", "s", camel(n), x || e, "a", a, e, recent, "told-trait"); }      // the suffix it could have rolled: BlisteringOfTheSalamander
       return joinTwo(pick(tone ? TRAIT_ONE_JOKES : TRAIT_ONE), "w", pick(TRAIT_WORDS[q][tone].split(" ")), e, "a", a, e, recent, "told-trait");
     }
     const CLOTH = /^[A-Z][a-z]*(?:silk|skin|hide|scale|steel|iron|leather|bone|wool|fur|velvet|satin|linen|brass|bronze|copper|plate|weave|feather)$/i;
@@ -95,11 +95,11 @@
       if (!names.length) {
         const whose = asc && entries.find(x => x.cat === "class" && x.name.toLowerCase() === asc.toLowerCase() && (x.game === "b" || x.game === game)), side = whose ? branchOf(whose) : branchOf(e), t = traitsFor(e, game);
         const all = baseList(game), like = t ? all.filter(x => [...t].some(q => traitsFor(x, game).includes(q))) : [], fit = side ? all.filter(x => branchOf(x) === side) : [];
-        names = (like.length > 2 && (!fit.length || Math.random() < 0.35) ? like : fit).map(x => x.name);
+        names = (like.length > 2 && (!fit.length || dice() < 0.35) ? like : fit).map(x => x.name);
       }
       if (!a || !names.length) return null;
       const name = pick(names), x = entries.find(y => y.cat === "base" && y.name === name && (y.game === "b" || y.game === game)), first = name.split(" ")[0], worn = baseKind.get(game + "|" + name) === "a";
-      const cloth = !own.length && worn && CLOTH.test(first) && Math.random() < 0.6, b = cloth ? first : camel(name);
+      const cloth = !own.length && worn && CLOTH.test(first) && dice() < 0.6, b = cloth ? first : camel(name);
       let form = pick(own.length ? (silly ? MADE_ON_JOKES : MADE_ON) : silly ? (worn ? BASE_JOKES : CARRIED_JOKES) : worn ? WORN : CARRIED);
       if (e.cat === "base" && form.includes("{a}")) return null;
       if (/(?:^|[a-z])A\{b\}/.test(form)) form = /[^s]s$/.test(b) ? form.replace("A{b}", "{b}") : /^[AEIOU]/.test(b) ? form.replace("A{b}", "An{b}") : form;
@@ -153,7 +153,7 @@
         const form = pick(its && !its.includes(k) ? CLASH_JOKES : BRANCH_JOKES);
         return form.includes("{w}") ? joinTwo(form, "w", b.short, src, "a", a, e, recent, "told-branch") : joinTwo(form, "a", a, e, "w", "", null, recent, "told-branch");
       }
-      if (Math.random() < 0.25) return joinTwo(pick(BRANCH_NAMES), "w", pick(DEFENCES[k][2].split(" ")), entries.find(x => x.name.toLowerCase() === DEFENCES[k][0]) || src, "a", a, e, recent, "told-branch");
-      const colour = Math.random() < 0.5;
+      if (dice() < 0.25) return joinTwo(pick(BRANCH_NAMES), "w", pick(DEFENCES[k][2].split(" ")), entries.find(x => x.name.toLowerCase() === DEFENCES[k][0]) || src, "a", a, e, recent, "told-branch");
+      const colour = dice() < 0.5;
       return joinTwo(pick(colour ? COLOUR_NAMES : BRANCH_NAMES), "w", pick((colour ? b.colours : b.words).split(" ")), src, "a", a, e, recent, "told-branch");
     }

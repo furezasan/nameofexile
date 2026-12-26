@@ -85,7 +85,7 @@
       const known = STORIES.filter(x => (!x.game || x.game === game) && (!pick0 || x.of.test(pick0.name))), st = pick(known);
       if (!st) return null;
       const word = pick0 && (st.names ? st.names.find(n => pick0.name.includes(n)) : pick0.name.replace(/^(?:of the|The|Ah) /, "")), ok = st.tales.filter(t => !recent.has(t.toLowerCase()) && !(curTone === "epic" && /Dad|MapNow|MappedThe|DontDrink/.test(t)) && (!word || t.includes(word)));
-      if (!ok.length || (pick0 && Math.random() * 12 > ok.length + known.reduce((n, x) => n + (x === st ? 0 : x.tales.length), 0))) return null;      // a pick with four stories tells them less often than one with twelve
+      if (!ok.length || (pick0 && dice() * 12 > ok.length + known.reduce((n, x) => n + (x === st ? 0 : x.tales.length), 0))) return null;      // a pick with four stories tells them less often than one with twelve
       const name = pick(ok), w = word || (st.names && st.names.find(n => name.includes(n))) || (name.match(/Godslayer|Exile|Innocence|Sin|Beast|Corruption/) || [name])[0], e = pick0 || byFull.get(w.toLowerCase()) || byFull.get("the " + w.toLowerCase()) || tieSource(said(w));
       return { name, template: "told-story", pattern: null, parts: [{ word: w, source: e ? { id: e.id, name: e.name, cat: e.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
@@ -131,10 +131,10 @@
     }
     function tauntTale(c) {
       const l = (tauntsFor(c.e, c.game) || []).filter(q => !c.recent.has(q.full.toLowerCase()) && !(c.tone === "epic" && (TAUNT_LIGHT.test(q.name) || SALTY.test(q.full)))), turn = ++tauntTurn, fresh = l.filter(q => !(turn - tauntSaid.get(q.id) < 40));      // each waits a good while before it is said again
-      if (!fresh.length || (l.length < 6 && Math.random() > (l.length + 1) / 7)) return null;
+      if (!fresh.length || (l.length < 6 && dice() > (l.length + 1) / 7)) return null;
       // Out of mana, an empty flask: what he says about it, taken further
       const frames = tauntFrames.get(c.e.name.toLowerCase());
-      if (frames && Math.random() < 0.6) {
+      if (frames && dice() < 0.6) {
         const form = pick(frames), x = pick(TAUNT_LOSSES), q = pick(fresh), xq = voicesOf.get("delirium").find(l => (l.game === "b" || l.game === c.game) && new RegExp("\\b" + x + "\\b", "i").test(l.name)), a = c.e.tokens.find(t => t.pos === "n" && !t.derived && !t.loose);
         const name = a && form.replace("{a}", a.w).replace("{x}", x), ref = l => ({ id: l.id, name: l.name, cat: l.cat });
         if (!name || name.length > MAX_LEN || tauntNames.includes(name) || c.recent.has(name.toLowerCase()) || !valid(name, [{ w: a.w, pos: "n", src: c.e }], {})) return null;
@@ -147,7 +147,7 @@
     }
     function flavourTale(game, recent, e) {
       if (e.cat === "own") return null;
-      const own = flavourOf.get(e.name.toLowerCase()), broad = e.cat === "ailment" || e.cat === "concept", x = Math.random();
+      const own = flavourOf.get(e.name.toLowerCase()), broad = e.cat === "ailment" || e.cat === "concept", x = dice();
       const list = own || (broad ? [...new Set(e.themes.flatMap(t => byTheme.get(t) || []))].filter(q => THEMES.themesOfText(q.name).some(t => e.themes.includes(t))) : []);      // a line about fire has to say so itself
       const ok = list.filter(q => (q.game === "b" || q.game === game) && !recent.has(q.full.toLowerCase()));
       if (!ok.length || x > (own ? ok.length < 2 ? 0.3 : 0.6 : Math.min(0.03 * ok.length, 0.4))) return null;       // one line wears out faster than five
@@ -169,14 +169,14 @@
       const p = THEMES.patronOf(asc, game), e = picks ? pick(picks) : null;
       if (p && !e) return blend(game, recent, p.titles, pick(p.images), asc, null, false);      // nothing picked: OfferingForTheKing
       if (p && e.cat === "own") {      // your own word goes in as you typed it, with whatever still fits beside it
-        if (Math.random() < 0.2) { const t = activeTale(game, recent, e, asc); if (t && t.name.includes(e.name)) return t; }
-        if (curClass && Math.random() < 0.16) {      // a whole passive: PalsAncestralBond, PainAttunementPal
-          const side = classSide(asc, game), w = side.whole.length ? pick(side.whole) : null, way = Math.random(), t = w && mixName("bond", way < 0.5 ? ownerForm(e.name) + w : way < 0.8 ? w + e.name : w + "Of" + e.name, way < 0.5 ? [[e.name, e], [w, side.src(w)]] : [[w, side.src(w)], [e.name, e]], recent);
+        if (dice() < 0.2) { const t = activeTale(game, recent, e, asc); if (t && t.name.includes(e.name)) return t; }
+        if (curClass && dice() < 0.16) {      // a whole passive: PalsAncestralBond, PainAttunementPal
+          const side = classSide(asc, game), w = side.whole.length ? pick(side.whole) : null, way = dice(), t = w && mixName("bond", way < 0.5 ? ownerForm(e.name) + w : way < 0.8 ? w + e.name : w + "Of" + e.name, way < 0.5 ? [[e.name, e], [w, side.src(w)]] : [[w, side.src(w)], [e.name, e]], recent);
           if (t && t.name.includes(e.name)) return t;
         }
-        if (curClass && Math.random() < 0.2) { const t = loreTale(game, recent, e.name, asc, e); if (t && t.name.includes(e.name)) return t; }
-        const image = Math.random() < 0.5, room = (image ? p.images : p.titles).filter(t => t.toLowerCase() !== e.name.toLowerCase());
-        const side = curClass && Math.random() < 0.75 ? classSide(asc, game) : null, list = side ? side.n : [];
+        if (curClass && dice() < 0.2) { const t = loreTale(game, recent, e.name, asc, e); if (t && t.name.includes(e.name)) return t; }
+        const image = dice() < 0.5, room = (image ? p.images : p.titles).filter(t => t.toLowerCase() !== e.name.toLowerCase());
+        const side = curClass && dice() < 0.75 ? classSide(asc, game) : null, list = side ? side.n : [];
         for (let k = 0; k < 12 && room.length; k++) { const t = list.length && k < 6 ? blend(game, recent, list, e.name, asc, e, image, side.src) : blend(game, recent, room, e.name, asc, e, image); if (t && t.name.includes(e.name)) return t; }
         return null;
       }
@@ -184,21 +184,21 @@
       const byName = ["meta", "build", "quote", "mtx"].includes(e.cat);      // known by its name and little else: RNGForTheGrave
       if (byName && picks.length > 1) return null;      // with two picks, leave the room to the other one
       const b = broadOf(e), own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.poss && !t.silly && t.w.length <= 11 && !NOT_THING.test(t.w) && !/^The[A-Z]/.test(t.w)).map(t => t.w).slice(e.cat === "meta" || e.cat === "quote" ? 0 : -1);      // Radiant Grief is about grief
-      const mood = !b && (e.cat === "unique" || TABLES[e.cat] || Math.random() < 0.8) ? pickGroup(e, game) : null, around = b ? b.things : mood && mood.n.length ? mood.n : kinOf([e]).things, words = Math.random() < (byName || !around.length ? 1 : ["god", "boss"].includes(e.cat) ? 0.6 : 0.4) ? own : around;
+      const mood = !b && (e.cat === "unique" || TABLES[e.cat] || dice() < 0.8) ? pickGroup(e, game) : null, around = b ? b.things : mood && mood.n.length ? mood.n : kinOf([e]).things, words = dice() < (byName || !around.length ? 1 : ["god", "boss"].includes(e.cat) ? 0.6 : 0.4) ? own : around;
       const a = words.length ? pick(words) : around.length && !byName ? pick(around) : null;
       if (!a) return null;
       if (/^game/.test(asc)) {      // no class: somebody the pick has to do with, and seldom just anybody: TheMillerFearedRaven
         const tied = new Map(bondsOf(e, game).filter(b => b.name).map(b => [companyWord(b.x), b.x]).filter(([w, x]) => w && THEMES.NAMES.has(w.w) && x !== e).map(([w, x]) => [w.w, x]));
-        if (tied.size && Math.random() < 0.8) return blend(game, recent, [...tied.keys()], a, asc, e, true, t => tied.get(t));
-        if (Math.random() < 0.8) return null;
+        if (tied.size && dice() < 0.8) return blend(game, recent, [...tied.keys()], a, asc, e, true, t => tied.get(t));
+        if (dice() < 0.8) return null;
       }
-      if (Math.random() < (activeOf(e) ? 0.3 : 0.2)) { const t = activeTale(game, recent, e, asc); if (t) return t; }
-      if (curClass && Math.random() < 0.2) { const t = loreTale(game, recent, a, asc, e); if (t) return t; }
-      if (Math.random() < 0.25) { const t = bridgeTale(game, recent, e, a, asc, new Set(around.map(w => w.toLowerCase()))); if (t) return t; }
-      const image = Math.random() < 0.4, near = new Set(around.concat(own).map(w => w.toLowerCase()));
-      const lore = image && Math.random() < 0.5 ? [...THEMES.ascLore(game, asc).names].filter(w => !isAdjective(w) && !NOT_THING.test(w) && !CLASS_ATTR[w.toLowerCase()]) : [];      // a Witchhunter hunts for the Templars, but the name of another class never gets through
+      if (dice() < (activeOf(e) ? 0.3 : 0.2)) { const t = activeTale(game, recent, e, asc); if (t) return t; }
+      if (curClass && dice() < 0.2) { const t = loreTale(game, recent, a, asc, e); if (t) return t; }
+      if (dice() < 0.25) { const t = bridgeTale(game, recent, e, a, asc, new Set(around.map(w => w.toLowerCase()))); if (t) return t; }
+      const image = dice() < 0.4, near = new Set(around.concat(own).map(w => w.toLowerCase()));
+      const lore = image && dice() < 0.5 ? [...THEMES.ascLore(game, asc).names].filter(w => !isAdjective(w) && !NOT_THING.test(w) && !CLASS_ATTR[w.toLowerCase()]) : [];      // a Witchhunter hunts for the Templars, but the name of another class never gets through
       const list = (lore.length ? lore : image ? p.images : p.titles).filter(t => !near.has(t.toLowerCase()) && !near.has(t.toLowerCase().replace(/s$/, "")));
       if (!list.length) return null;
-      if (curClass && Math.random() < 0.6) { const side = classSide(asc, game), n = side.n.filter(t => !near.has(t.toLowerCase())); if (n.length) return blend(game, recent, n, a, asc, e, image, side.src); }
+      if (curClass && dice() < 0.6) { const side = classSide(asc, game), n = side.n.filter(t => !near.has(t.toLowerCase())); if (n.length) return blend(game, recent, n, a, asc, e, image, side.src); }
       return blend(game, recent, list, a, asc, e, image);
     }

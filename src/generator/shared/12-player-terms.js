@@ -32,7 +32,7 @@
     return /ies$/.test(w) ? w.slice(0, -3) + "y" : /(x|sh|ch)es$/.test(w) ? w.slice(0, -2) : /[^sui]s$/.test(w) ? w.slice(0, -1) : w;   // Hotfixes, Nerfs; not Tetris
   }
   function metaPhrase(w, mood) {
-    if (w.length >= 17 && (w.length > 20 || Math.random() < (w.length === 20 ? 0.35 : 0.08))) return w;      // MinimumModifierLevel says it all by itself
+    if (w.length >= 17 && (w.length > 20 || dice() < (w.length === 20 ? 0.35 : 0.08))) return w;      // MinimumModifierLevel says it all by itself
     const frame = pick(META_PHRASES[metaKinds.get(w)][mood].split(" ").filter(f => f !== "PathOfX" || !w.startsWith("Path")))
       .replace(/InX$/, /^(DayOne|TheLadder)$/.test(w) ? "OnX" : "InX");   // BornOnDayOne
     const vowel = /^[AEIOU]/.test(w);

@@ -195,7 +195,7 @@
     const partnerHere = (e, used, extra) => {
       const sup = e.cat === "support", list = gems[sup ? "skill" : "support"].filter(x => inGameNow(x) && x.full.length + used + extra <= MAX_LEN && (sup ? gemFits(x, e) : gemFits(e, x)));
       const kindred = list.filter(x => x.classes.some(c => e.classes.includes(c)));      // the same colour of gem, more often than not
-      return list.length ? pick(kindred.length && Math.random() < 0.6 ? kindred : list) : null;
+      return list.length ? pick(kindred.length && dice() < 0.6 ? kindred : list) : null;
     };
     // What a pick does, in words that aren't its name: Cyclone -> Whirl, Dervish, SpinToWin. A boss also has the things it drops
     let kin = { things: [], who: [], jokes: [] };
@@ -235,7 +235,7 @@
       const kind = pool => pick(Object.keys(pool)), own = activeOf(e), p = asc && THEMES.patronOf(asc, game);
       const whose = asc && entries.find(x => x.cat === "class" && x.name.toLowerCase() === asc.toLowerCase() && (x.game === "b" || x.game === game));
       if (own) {
-        const t = p && Math.random() < 0.65 ? pick(p.titles) : null, pool = curTone === "silly" ? (t ? ACT_JOKES_CLASS : ACT_JOKES) : t ? ACT_CLASS : ACT_OWN;
+        const t = p && dice() < 0.65 ? pick(p.titles) : null, pool = curTone === "silly" ? (t ? ACT_JOKES_CLASS : ACT_JOKES) : t ? ACT_CLASS : ACT_OWN;
         const k = kind(pool), v = pick(own[k]), many = t && /[^s]s$|^Dead$/.test(t) && t !== "Atlas";
         const form = pick(pool[k]);
         if ((form.startsWith("I{v") && v[0] === "I") || (t === "Dead" && form === "The{v}{t}")) return null;      // IIgnited, TheKilledDead
@@ -254,7 +254,7 @@
       const b = broadOf(e);
       if (!b) return null;
       let name = "";
-      if (curTone !== "silly" && Math.random() < 0.45) {
+      if (curTone !== "silly" && dice() < 0.45) {
         const a = pick(b.things.concat(e.name.split(" ").join(""), b.things.slice(0, 5))), o = pick(b.foes);
         if (a.toLowerCase() !== o.toLowerCase()) name = pick(FOILS).replace("{a}", a).replace("{o}", o);
       } else name = pick(curTone === "epic" ? b.lines : curTone === "silly" ? b.jokeLines : b.lines.concat(b.jokeLines));
@@ -315,7 +315,7 @@
     function modTale(game, recent, e) {
       const rows = e.cat === "unique" ? (modLines.get(e.name.toLowerCase()) || []).filter(r => r.game === "b" || r.game === game) : [];
       const all = rows.flatMap(r => (curTone === "epic" ? r.grand : curTone === "silly" ? r.jokes : r.jokes.concat(r.grand))), ok = all.filter(x => !recent.has(x.toLowerCase()));
-      if (!ok.length || Math.random() * 8 > all.length) return null;       // two lines wear out faster than eight
+      if (!ok.length || dice() * 8 > all.length) return null;       // two lines wear out faster than eight
       const name = pick(ok);
       return { name, template: "told-mod", pattern: null, parts: [{ word: name, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
@@ -334,9 +334,9 @@
       if (game !== "2") return null;
       const cls = e && e.cat === "class" ? e.name.toLowerCase() : curClass;
       let rows = e && e.cat !== "class" ? reactTo.get(e.name.toLowerCase()) || [] : reactBy.get(cls) || [];
-      if (e && e.cat !== "class" && cls && rows.some(r => r.cls === cls) && Math.random() < 0.75) rows = rows.filter(r => r.cls === cls);      // the Witch's own words, when it's a Witch
+      if (e && e.cat !== "class" && cls && rows.some(r => r.cls === cls) && dice() < 0.75) rows = rows.filter(r => r.cls === cls);      // the Witch's own words, when it's a Witch
       const all = rows.flatMap(r => r.lines.map(x => ({ x, r }))).filter(o => !recent.has(o.x.toLowerCase()) && !(curTone === "epic" && SALTY.test(o.x)));
-      if (!all.length || Math.random() * 5 > all.length + 1) return null;
+      if (!all.length || dice() * 5 > all.length + 1) return null;
       const { x: name, r } = pick(all), src = e || byFull.get(r.who.toLowerCase());
       return { name, template: "told-react", pattern: null, parts: [{ word: name, source: src ? { id: src.id, name: src.name, cat: src.cat } : null }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
@@ -353,7 +353,7 @@
     function itemTale(game, recent, e) {
       const cards = game === "1" && e.game !== "2" ? cardTies.get(e.name.toLowerCase()) || [] : [], lore = curTone === "silly" ? [] : loreOf(e);
       if (!cards.length && !lore.length) return null;
-      const t = pick(cards.length && lore.length ? (Math.random() < 0.6 ? cards : lore) : cards.length ? cards : lore);
+      const t = pick(cards.length && lore.length ? (dice() < 0.6 ? cards : lore) : cards.length ? cards : lore);
       let tales;
       if (t.P) tales = [`${t.I}Remembers${t.P}`, `${t.P}SpokeOf${t.I}`, `${t.I}And${t.P}`, `${t.P}Knew${t.I}`];
       else {
@@ -363,7 +363,7 @@
         if (curTone === "silly") tales.push(`Vendored${the}${C}`, `SoldMy${C}`, `${C}DidntDrop`, many ? `Still${COUNT_WORDS[n - 1]}${C}sShort` : `No${C}ForMe`);
       }
       const word = t.P && !tales[0].includes(joined(e.name)) ? t.P : joined(e.name), ok = tales.filter(x => x.length <= MAX_LEN && x.includes(word) && !recent.has(x.toLowerCase()));
-      if (!ok.length || Math.random() * 10 > ok.length * (cards.length + lore.length)) return null;       // Kitava has one such item, and two names from it
+      if (!ok.length || dice() * 10 > ok.length * (cards.length + lore.length)) return null;       // Kitava has one such item, and two names from it
       const name = pick(ok);
       return { name, template: "told-item", pattern: null, parts: [{ word, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }

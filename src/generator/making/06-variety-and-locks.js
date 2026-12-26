@@ -71,7 +71,7 @@
       const held = locked ? opts.locks.map(l => l.w) : [], isHeld = e => held.some(w => w.includes(e.name)), room = MAX_LEN - held.join("").length;
       let spare = null;
       return mostOf(() => {
-        const order = owns.filter(e => !isHeld(e)), x = Math.random(), least = lockedOwn ? 0 : 1;
+        const order = owns.filter(e => !isHeld(e)), x = dice(), least = lockedOwn ? 0 : 1;
         let n = Math.min(order.length, x < 0.3 ? owns.length : x < 0.5 ? 2 : lockedOwn && x > 0.75 ? 0 : 1);
         while (n > least && size(order.slice(0, n)) > room) n--;
         const r = generate(without(order.slice(0, n).concat(owns.filter(isHeld))));
@@ -83,7 +83,7 @@
     function mostOf(make, opts, goes) {
       const wants = wantsOf(opts), full = 2 ** wants.length - 1, t0 = performance.now();
       let best = null, reach = -1;
-      for (let k = 0; k < goes && (k < 4 || performance.now() - t0 < 60); k++) {
+      for (let k = 0; k < goes && (k < 4 || !tooLong(t0, 60)); k++) {
         const r = make(), got = r ? showsOf(r, wants).reduce((s, x) => s * 2 + (x ? 1 : 0), 0) : -1;
         if (got > reach) { best = r; reach = got; }
         if (reach === full) break;
@@ -120,7 +120,7 @@
           const bare = r && opts.cls && opts.cls !== "any" && (opts.chips || []).length && r.parts.length === 2 &&
             r.parts.every(p => p.source) && r.parts.some(p => p.source.cat === "class" && !opts.chips.includes(p.source.id)) &&
             r.parts.some(p => opts.chips.includes(p.source.id));
-          if (r && (!bare || Math.random() < 0.25)) break;      // nothing found: try again
+          if (r && (!bare || dice() < 0.25)) break;      // nothing found: try again
           if (!r && k && (opts.chips || []).length) break;
         }
         // Nothing picked, so something always fits: forget which patterns came up lately and try again
@@ -130,7 +130,7 @@
       // Your own words always make it into the name, all of them. Other picks may miss out.
       const size = owns.reduce((n, e) => n + e.name.length, 0);
       // Your word is written into some patterns already: good -> WasIAGoodHierophant
-      if (owns.length === 1 && frameIds(owns[0].name).size && Math.random() < 0.3) {
+      if (owns.length === 1 && frameIds(owns[0].name).size && dice() < 0.3) {
         const e = owns[0], chips = (opts.chips || []).filter(id => id !== e.id);
         for (let k = 0; k < 6; k++) { const r = generateOnce({ ...opts, chips, frame: e.name }); if (r && pieceAt(r.name, e.name) >= 0) return remember({ ...r, parts: [...r.parts, { word: e.name, source: { id: e.id, name: e.name, cat: e.cat } }].sort((a, b) => r.name.indexOf(a.word) - r.name.indexOf(b.word)) }); }
       }
@@ -140,23 +140,23 @@
       }
       if (size > MAX_LEN) return null;
       for (let k = 0; k < 8 && size + 3 <= MAX_LEN; k++) {        // build around them: words before, between or after
-        const order = owns.slice().sort(() => Math.random() - 0.5), spot = Math.floor(Math.random() * (order.length + 1));
+        const order = owns.slice().sort(() => dice() - 0.5), spot = Math.floor(dice() * (order.length + 1));
         const names = order.map(e => e.name);
         names.splice(spot, 0, "Zzz");
         const r = lockedName({ ...opts, from: { name: names.join(""), parts: [] }, locks: order.map(e => ({ w: e.name, id: e.id })) });
         if (r) return remember(r);
       }
-      const names = owns.map(e => e.name).sort(() => Math.random() - 0.5), name = names.join("");      // no room for more: your word is the name
+      const names = owns.map(e => e.name).sort(() => dice() - 0.5), name = names.join("");      // no room for more: your word is the name
       return remember({ name, template: "own", pattern: null, parts: owns.map(e => ({ word: e.name, source: { id: e.id, name: e.name, cat: e.cat } })), variants: variants(name, names, { id: "own" }) });
     }
     // No pattern took any of the picks: build around one of their words, or give the voice line as it is
     function rescue(opts) {
-      const picks = (opts.chips || []).map(id => byId.get(id)).filter(Boolean).sort(() => Math.random() - 0.5);
+      const picks = (opts.chips || []).map(id => byId.get(id)).filter(Boolean).sort(() => dice() - 0.5);
       for (const e of picks) {
         if (e.cat === "quote" && e.full.length >= MIN_LEN && e.full.length <= MAX_LEN)
           return { name: e.full, template: "quote", pattern: null, parts: [{ word: e.full, source: { id: e.id, name: e.name, cat: e.cat } }], variants: variants(e.full, splitCamel(e.full), { id: "quote" }) };
         const words = [...new Set(chipTokens([e.id], opts.game || "1").filter(t => !t.loose && !t.derived && !t.quote && !t.sfx && /^[A-Z][A-Za-z]{2,18}$/.test(t.w)).map(t => t.w))].sort((a, b) => b.length - a.length);
-        for (const w of words) for (const name of Math.random() < 0.5 ? [w + "Zzz", "Zzz" + w] : ["Zzz" + w, w + "Zzz"]) {
+        for (const w of words) for (const name of dice() < 0.5 ? [w + "Zzz", "Zzz" + w] : ["Zzz" + w, w + "Zzz"]) {
           const r = lockedName({ ...opts, chips: [e.id], from: { name, parts: [] }, locks: [{ w, id: e.id }] });
           if (r) return r;
         }
@@ -240,7 +240,7 @@
       const locks = opts.locks.map(l => ({ ...l, at: pieceAt(from, l.w) })).filter(l => l.at >= 0).sort((a, b) => a.at - b.at);
       if (!locks.length) return generateOnce(opts);
       // Cassia kept in MutedForCassia: half the time with its For, HushedForCassia, half the time free of it
-      if (Math.random() < 0.5 && !frameIds(frameWord(locks[0].w)).size) {
+      if (dice() < 0.5 && !frameIds(frameWord(locks[0].w)).size) {
         const lead = splitCamel(from.slice(0, locks[0].at)); let small = "";
         while (lead.length > 1 && /^(?:Of|The|In|To|And|For|From|On|At|My|With|By)$/.test(lead[lead.length - 1])) small = lead.pop() + small;
         if (small && small !== "The") locks[0] = { ...locks[0], w: small + locks[0].w, at: locks[0].at - small.length };
@@ -274,9 +274,9 @@
         const { all, sums, sum } = weighed.get(slot);
         for (let k = 0; k < 6; k++) {
           let t;
-          if (list && Math.random() < list[0]) t = word(pick(list[1]));
+          if (list && dice() < list[0]) t = word(pick(list[1]));
           else {
-            const r = Math.random() * sum;
+            const r = dice() * sum;
             let lo = 0, hi = all.length - 1;
             while (lo < hi) { const mid = (lo + hi) >> 1; if (sums[mid] < r) lo = mid + 1; else hi = mid; }
             t = all[lo];
@@ -294,12 +294,12 @@
       // What goes in a gap: before the first locked word, between two, or after the last
       function gap(before, after, room) {
         // Room for two words: TukohamasFrostAndy, HolyBloodOfSouls
-        if (!(before && after) && room >= 12 && Math.random() < 0.4) {
-          const own = Math.random() < 0.5 && !(before && owner(before)), a = draw(own ? "person" : "adj", 8);
+        if (!(before && after) && room >= 12 && dice() < 0.4) {
+          const own = dice() < 0.5 && !(before && owner(before)), a = draw(own ? "person" : "adj", 8);
           const b = a && draw("head", room - a.w.length - 1);
           if (b) return [own ? { ...a, shown: /s$/i.test(a.w) ? a.w : a.w + "s" } : a, b];
         }
-        const r = Math.random(), silly = opts.tone === "silly" || (opts.tone !== "epic" && Math.random() < 0.4);
+        const r = dice(), silly = opts.tone === "silly" || (opts.tone !== "epic" && dice() < 0.4);
         const plain = w => ({ w, pos: "x", src: null, themes: [] });
         if (before && after) return r < 0.5 && !owner(before) ? plain(pick(CONNECTORS.filter(c => c.length <= room && !tailed(after.w)))  || "And") : draw("title", room);
         if (after) {
@@ -312,7 +312,7 @@
         return draw(r < 0.85 ? "head" : "title", room);
       }
       // A word of the pattern itself is kept: another pattern that has it, or this one with other words in it
-      const ofPattern = locks.every(l => l.id == null || ((byId.get(l.id) || {}).cat === "own" && (opts.from.parts || []).length)) ? frameWord(locks[0].w) : "", way = !ofPattern ? 1 : Math.random() * (/^(?:An?|I)[A-Z]/.test(locks[0].w) ? 0.85 : 1);      // AGood only reads well in a pattern
+      const ofPattern = locks.every(l => l.id == null || ((byId.get(l.id) || {}).cat === "own" && (opts.from.parts || []).length)) ? frameWord(locks[0].w) : "", way = !ofPattern ? 1 : dice() * (/^(?:An?|I)[A-Z]/.test(locks[0].w) ? 0.85 : 1);      // AGood only reads well in a pattern
       if (way < 0.85) {
         const framed = () => { for (let k = 0; k < 6 && frameIds(ofPattern).size; k++) { const r = generateOnce({ ...opts, locks: null, chips: others, frame: ofPattern }); if (r && placed(r.name) && hasOther(r) && !recent.has(r.name.toLowerCase())) return r; } return null; };
         const refilled = () => { for (let k = 0; k < 12; k++) { const r = refill(); if (r && placed(r.name) && hasOther(r) && !recent.has(r.name.toLowerCase())) return r; } return null; };
@@ -336,7 +336,7 @@
         return { name, template: "refill", pattern: null, parts: parts.map(p => ({ word: p.word, source: { id: p.t.src.id, name: p.t.src.name, cat: p.t.src.cat } })), variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
       }
       for (let k = 0; k < 160; k++) {
-        if (lockTokens.length && k < 60 && Math.random() < 0.6) {
+        if (lockTokens.length && k < 60 && dice() < 0.6) {
           const r = generateOnce({ ...opts, locks: null, chips: others, lockTokens });
           if (r && placed(r.name) && hasOther(r) && !recent.has(r.name.toLowerCase())) return r;
           continue;
@@ -346,7 +346,7 @@
         locks.forEach((l, i) => { if (i) seq.push(null); seq.push(l); });
         if (!last) seq.push(null);
         let room = MAX_LEN - locks.reduce((n, l) => n + l.w.length, 0);
-        const gaps = seq.map((s, i) => i).filter(i => !seq[i]).sort(() => Math.random() - 0.5);
+        const gaps = seq.map((s, i) => i).filter(i => !seq[i]).sort(() => dice() - 0.5);
         const filled = seq.slice();
         let ok = gaps.length > 0, need = others.length > owns.length && k < 130;
         const mine = new Map();
@@ -356,9 +356,9 @@
           const space = room - 2 * (gaps.length - 1 - n), b = seq[i - 1], a = seq[i + 1];
           let t = null;
           if (mine.has(i)) {                              // your word, with company when there is room: MercyOfMcFly stays possible
-            t = mine.get(i).sort(() => Math.random() - 0.5);
-            const left = space - t.reduce((n, x) => n + x.w.length, 0), x = left >= 4 && Math.random() < 0.8 && (b ? draw("title", left) : draw(Math.random() < 0.5 ? "adj" : "title", left));
-            if (x) t = x.pos === "a" || Math.random() < 0.5 ? [x, ...t] : [...t, x];
+            t = mine.get(i).sort(() => dice() - 0.5);
+            const left = space - t.reduce((n, x) => n + x.w.length, 0), x = left >= 4 && dice() < 0.8 && (b ? draw("title", left) : draw(dice() < 0.5 ? "adj" : "title", left));
+            if (x) t = x.pos === "a" || dice() < 0.5 ? [x, ...t] : [...t, x];
           }
           else if (need) {
             const fit = chipToks.filter(t => t.src.cat !== "own" && t.w.length <= space && fitsGap(t, b, a));
@@ -397,7 +397,7 @@
       const a = BAD_ARTICLE.exec(r.name);
       if (a && !mine.some(e => e.cat === "own")) return false;
       if (wholeLines.has(r.name.toLowerCase()) && !/^(?:told-line|quote)$/.test(r.template) && !mine.some(e => e.cat === "own")) return false;
-      if (r.template === "quote" && mine.some(e => e.full === r.name && e.cat === "quote") && Math.random() < 0.95) return false;
+      if (r.template === "quote" && mine.some(e => e.full === r.name && e.cat === "quote") && dice() < 0.95) return false;
       // Only the chosen game's things, and no other shield's name on a unique shield: Svalinn is no Goldworked Tower Shield
       const game = opts.game || "1", slots = new Set(mine.filter(e => e.cat === "unique").flatMap(e => e.links.filter(k => SLOT_KIND.test(k)))), worn = mine.filter(e => e.cat === "unique").flatMap(e => wornOn.get(game + "|" + e.name) || []);
       for (const p of r.parts) {

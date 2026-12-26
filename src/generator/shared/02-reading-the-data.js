@@ -207,7 +207,7 @@
   function memeVariant(p, x) {
     // Open-ended memes take the game word straight on: "IWouldLikeToBuyYour" + "Mageblood".
     if (/(Your|My|To|The|Of|For|A|An|Buy|At)$/.test(p)) return p + x;
-    const r = Math.random();
+    const r = dice();
     if (r < 0.3) return x + p;                                        // RitualistSkillIssue
     if (r < 0.5 && !/^(FirstTo|Heisted|Bend|LetMe|Took|Take|Heard|Waiting|Living|Paid|Slam|Brick|Annul|Touch|Press|Carry|Git|JustOne|OneMore|IWould|IsThis|What|Where|Who|Died|Still|Left|Vaal|Corrupt|Alch)|Again$|Me$|It$|Pls$/.test(p)) return p + pick(["Of", "OfThe"]) + x;                // SkillIssueOfKaom
     if (r < 0.75) return p + pick(MEME_AFTER);                        // SkillIssueAndy
@@ -223,9 +223,9 @@
     let total = 0;
     const ws = items.map(it => { const w = Math.max(0, weightFn(it)); total += w; return w; });
     if (total <= 0) return null;
-    let r = Math.random() * total;
+    let r = dice() * total;
     for (let i = 0; i < items.length; i++) { r -= ws[i]; if (r <= 0) return items[i]; }
     return items[items.length - 1];
   }
-  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const pick = arr => arr[Math.floor(dice() * arr.length)];
 

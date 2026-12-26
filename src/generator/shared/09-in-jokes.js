@@ -9,13 +9,13 @@
   // The Allflame league, "scuba" to its players: diving off Valerie's ship, breathing by lantern light. Epic gets the solemn half
   const SCUBA = "TheSovereignSails VesperKeepsTheFlame BoundToTheSovereign ValeriesFirstMate TheLanternsFlicker BreathOfTheAllflame SparkOfTheAllflame CrewOfTheSovereign TheAllflameStillBurns BeneathTheBlackCurrent WhatTheDivingBellSaw TheTideWitchCameFirst VelkaWantedTheFlame TheLastLanternFades FreeVesper HeartOfTheSovereign DeadMenKeepTheSulphur WhereNoLanternBurns TheDeepTookMyBreath".split(" ");
   const SCUBA_JOKES = "ScubaLeague ScubaLeagueWhen ScubaExile ScubaLeagueVeteran ForgotMyOxygen OutOfAirAgain DrownedInAllflame ScubaDivingForDivs LanternTooFarAway BathysphereLeftMe WaitForTheBathysphere PickAGhostlyCopy FourGhostsNoneGood WrongGhostlyCopy SpentMyLastDucat HoldYourBreathExile NineChartsOneDeath VesperTookMyDucats SulphurForVesper TaggIsTheFirstMate ScubaGearCheck SnorkelBuild WetsuitOfExile OneMoreChartValerie ItWasScubaLeague CameForBoatGotScuba LostMyLootAtSea".split(" ");
-  const scubaLine = () => pick(curToneNow() === "epic" || (curToneNow() !== "silly" && Math.random() < 0.5) ? SCUBA : SCUBA_JOKES);
+  const scubaLine = () => pick(curToneNow() === "epic" || (curToneNow() !== "silly" && dice() < 0.5) ? SCUBA : SCUBA_JOKES);
   // Boots without movement speed go straight to the vendor
   const BOOTS = "TheRoadWoreThemThin NoRoadIsShort TooSlowForTheHunt TheSlowRoadHome LeadenBoots BootsOfTheLongRoad WornByALongRoad OneStepBehindDeath TheBootsRemember".split(" ");
   const BOOTS_JOKES = "NoMSOnBoots NoMSOnBoots ZeroMSBoots ZeroMS IsMSAnImplicitYet MakeMSImplicit MSShouldBeImplicit MSIsNotAnImplicit BootsWithoutMS NoMSNoSale NoMSNoDeal NoMSNoBoots TenMSBoots MSOrVendor VendorTheBoots WhoCraftedTheseBoots PerfectBootsNoMS GoodBootsNoMS StillNoMSOnBoots TripleResNoMS ForgotMSOnBoots WhereIsTheMS SlowBootsExile BootsOfStandingStill MSTaxOnBoots BootsRolledTenMS WalkingEverywhere NoMSStraightToVendor SixAffixesNoMS NoMSJustVibes".split(" ");
   const bootLine = () => pick(curToneNow() === "epic" ? BOOTS : BOOTS_JOKES);
-  const krillLine = () => pick(curToneNow() === "epic" || Math.random() < 0.4 ? KRILLSON : KRILLSON_JOKES);
-  const boatLine = () => gameNow === "1" && Math.random() < 0.15 ? krillLine() : pick(curToneNow() === "epic" ? SECRETS : Math.random() < 0.35 ? SECRETS : gameNow === "1" && Math.random() < 0.4 ? BOAT_JOKES[1] : BOAT_JOKES.b);
+  const krillLine = () => pick(curToneNow() === "epic" || dice() < 0.4 ? KRILLSON : KRILLSON_JOKES);
+  const boatLine = () => gameNow === "1" && dice() < 0.15 ? krillLine() : pick(curToneNow() === "epic" ? SECRETS : dice() < 0.35 ? SECRETS : gameNow === "1" && dice() < 0.4 ? BOAT_JOKES[1] : BOAT_JOKES.b);
   let curToneNow = () => "mixed";
   // What players miss. Leagues only come up when picked, so these are mechanics
   const OLD_THINGS = {
@@ -28,21 +28,21 @@
   const LEFT_KEYS = "asdfgasdfgqwertzxcvb", RIGHT_KEYS = "hjklhjklyuiopnm";
   // Two hands taking turns, mostly on the home row: jdopfgnjhdfiugnli
   function keyMash(n) {
-    let s = "", left = Math.random() < 0.5;
+    let s = "", left = dice() < 0.5;
     while (s.length < n) {
       const keys = left ? LEFT_KEYS : RIGHT_KEYS;
-      for (let k = 1 + Math.floor(Math.random() * 3); k > 0 && s.length < n; k--) { let c = pick([...keys]); if (c === s[s.length - 1]) c = pick([...keys]); s += c; }
+      for (let k = 1 + Math.floor(dice() * 3); k > 0 && s.length < n; k--) { let c = pick([...keys]); if (c === s[s.length - 1]) c = pick([...keys]); s += c; }
       left = !left;
     }
     return s;
   }
-  const mashLength = () => 7 + Math.floor(Math.random() * 13);
+  const mashLength = () => 7 + Math.floor(dice() * 13);
   const TITLED = new Set();      // The Trialmaster, The Wickerman: names that keep their "The"
   for (const k in TALES) TALES[k] = TALES[k].split(" ");
   for (const k in TALES_WITH) TALES_WITH[k] = TALES_WITH[k].split(" ");
   const tale = (kind, a) => {
     const who = /-who$/.test(kind) && TITLED.has(a) ? "The" + a : a;
-    const thing = Math.random() < 0.4 ? pick(BOOK_THINGS.filter(t => stemOf(t) !== stemOf(a))) : "";
+    const thing = dice() < 0.4 ? pick(BOOK_THINGS.filter(t => stemOf(t) !== stemOf(a))) : "";
     const fits = (thing ? TALES_WITH[kind.split("-")[1]].map(t => t.replace("~", thing)) : TALES[kind]).filter(t => t.length - 1 + who.length <= MAX_LEN);
     return fits.length ? pick(fits).replace("X", who).replace(/ss(?=[A-Z])/, "s") : "";
   };

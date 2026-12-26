@@ -23,9 +23,9 @@
     "OriathWillRemember LetTheHeavensBurn LetTheGodsTremble ThroughAshAndRuin ThroughBloodToGlory EvenGodsBleed EvenGodsMustDie EvenKingsKneel AllThronesFall AllEmpiresFall " +
     "MyCrownIsAsh MyBladeRemembers MyOathIsIron SilenceBeforeTheStorm AshesToEmpire BuryMeWithKings DawnWillNotCome").split(" ");
   function epicLine() {
-    const r = Math.random(), lone = /^(Return|Remember|Answer|Shatter|Starve)$/;
+    const r = dice(), lone = /^(Return|Remember|Answer|Shatter|Starve)$/;
     if (r < 0.38) {
-      if (Math.random() < 0.65) return pick(SAGA_WHEN) + "The" + pick(SAGA_MANY) + pick(SAGA_DO);
+      if (dice() < 0.65) return pick(SAGA_WHEN) + "The" + pick(SAGA_MANY) + pick(SAGA_DO);
       const v = pick(SAGA_DO);
       return pick(SAGA_WHEN) + "The" + pick(SAGA_ONE) + v + (/(sh|ss|ch)$/.test(v) ? "es" : v === "Die" ? "s" : "s");
     }

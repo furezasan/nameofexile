@@ -33,10 +33,10 @@
     function tieTale(c) {
       const { e, game, recent } = c; if (!e || GROUPLESS.has(e.cat)) return null;
       // A joke that players tell about it
-      if (c.tone !== "epic" && Math.random() < (c.tone === "silly" ? 0.2 : 0.1)) { const l = linesFor(e); if (l.length) return joinTwo("{x}", "x", pick(l), e, "y", null, null, recent, "fits-line"); }
-      const { who, n } = tieWords(e, game), silly = c.tone === "silly" ? Math.random() < 0.75 : c.tone === "mixed" && Math.random() < 0.35;
-      const g = n.length ? pickWeighted(n, x => x.weight) : null, t = g && pick(g.l), h = n.length ? (Math.random() < 0.6 ? g : pickWeighted(n, x => x.weight)) : null, o = h && pick(h.l), wg = who.length ? pickWeighted(who, x => x.weight) : null, w = wg && pick(wg.l);
-      const x = Math.random(), way = w && t && x < 0.5 ? "wt" : w && x < 0.68 ? "w" : t && o && x < 0.9 ? "tt" : t ? "t" : w ? "w" : null;
+      if (c.tone !== "epic" && dice() < (c.tone === "silly" ? 0.2 : 0.1)) { const l = linesFor(e); if (l.length) return joinTwo("{x}", "x", pick(l), e, "y", null, null, recent, "fits-line"); }
+      const { who, n } = tieWords(e, game), silly = c.tone === "silly" ? dice() < 0.75 : c.tone === "mixed" && dice() < 0.35;
+      const g = n.length ? pickWeighted(n, x => x.weight) : null, t = g && pick(g.l), h = n.length ? (dice() < 0.6 ? g : pickWeighted(n, x => x.weight)) : null, o = h && pick(h.l), wg = who.length ? pickWeighted(who, x => x.weight) : null, w = wg && pick(wg.l);
+      const x = dice(), way = w && t && x < 0.5 ? "wt" : w && x < 0.68 ? "w" : t && o && x < 0.9 ? "tt" : t ? "t" : w ? "w" : null;
       if (!way) return null;
       let form = pick(TIE_FORMS[way + (silly ? "Silly" : "")]);
       if (form.includes("{m}")) form = form.replace("{m}", isPlural(t) ? "Many" : "Much");

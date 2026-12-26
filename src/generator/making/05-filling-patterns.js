@@ -7,14 +7,14 @@
       return bySlot.get(slot);
     }
     function fillSlot(slot, pool, game, seed, seedCls) {
-      if (slot === "rel" && Math.random() < 0.55) {
+      if (slot === "rel" && dice() < 0.55) {
         const kinds = [...(seed || [])].filter(t => KIN_OF[t]);
         if (kinds.length) return word(pick(KIN_OF[pick(kinds)]));
       }
       const generic = { mister: curTone === "epic" ? NOBLES : MISTERS, honorific: HONORIFICS, sillyhon: SILLY_HONORIFICS, rebirth: REBIRTH, participle: PARTICIPLES,
         cur: CURRENCY_SLANG, count: COUNTS, suffix: SUFFIXES, rel: RELATIONS, job: JOBS,
         ord: ORDINALS, broadmeme: BROAD_MEMES, one: ONES, pron: PRONOUNS, verb: VERBS, level: LEVELS, craftverb: CRAFT_VERBS, gear: GEAR };
-      if (slot === "modthing" && Math.random() < 0.7) return pickWord(MOD_THINGS, seed);
+      if (slot === "modthing" && dice() < 0.7) return pickWord(MOD_THINGS, seed);
       // A word from a real item mod, labelled as the prefix or suffix it is: "ShiningSuffix", "HalePrefix"
       if (slot === "modthing") {
         const t = pickWeighted(pool.filter(t => (t.src.cat === "prefix" || t.src.cat === "suffix") && !t.loose && !t.derived &&
@@ -22,16 +22,16 @@
         return t && { ...t, w: t.w + (t.src.cat === "prefix" ? "Prefix" : "Suffix") };
       }
       // "WillWorkFor...": currency in plural slang, or other payment
-      if (slot === "workfor") return Math.random() < 0.7 ? word(plural(pick(inThisGame(CURRENCY_SLANG).filter(c => c !== "Chaos" && c !== "Vaal"))))
+      if (slot === "workfor") return dice() < 0.7 ? word(plural(pick(inThisGame(CURRENCY_SLANG).filter(c => c !== "Chaos" && c !== "Vaal"))))
         : pickWord(["Divs", "Divs", "Chaos", "Food", "Loot", "Carries", "Exp", "Gold", "Mirrors", "TheTink", "Exposure", "Snacks", "Vaals"], seed);
       // "WillDieFor...": a god or boss, else something worth dying for
       if (slot === "diefor") {
-        if (Math.random() < 0.4) return pickWord(["Loot", "Glory", "Divines", "Mirrors", "Mageblood", "Exalts", "Honour",
+        if (dice() < 0.4) return pickWord(["Loot", "Glory", "Divines", "Mirrors", "Mageblood", "Exalts", "Honour",
           "Fashion", "TheTink", "Divs", "Nothing", "Science", "Content", "Clout", "Gold", "OneMoreMap"], seed);
-        const known = Math.random() < 0.5 && knownFolk(game); if (known) return known;
+        const known = dice() < 0.5 && knownFolk(game); if (known) return known;
         return pickWeighted(pool.filter(t => slotAccepts("killtarget", t) || slotAccepts("person", t)), t => t.weight * fit(t.themes, seed));
       }
-      if (slot === "memex" && Math.random() < 0.55) return pickWord(MEME_NOUNS, seed);
+      if (slot === "memex" && dice() < 0.55) return pickWord(MEME_NOUNS, seed);
       // Addressed to the exile, or now and then to the chosen class or ascendancy
       if (slot === "abbrev") return word(pick(ABBREVS[curGame] || ABBREVS["1"]));
       if (slot === "shortcls") {
@@ -41,7 +41,7 @@
       // Only for a league the player picked: new characters are for the league they're starting
       if (slot === "leaguetag") return chipLeagues.length ? word(pick(tagsOf(pick(chipLeagues)))) : null;
       if (slot === "leaguebase") {
-        const r = Math.random();
+        const r = dice();
         if (r < 0.45) return pickWeighted(pool.filter(t => t.cls === true && t.w.length <= 11 && (t.src.game === "b" || t.src.game === curGame)), t => t.weight * fit(t.themes, seed));
         if (r < 0.65) return word(pick(ABBREVS[curGame] || ABBREVS["1"]));
         const t = pickWeighted(pool.filter(t => t.src && t.src.cat === "skill" && t.pos === "n" && !t.loose && !t.derived && t.w.length <= 9),
@@ -49,14 +49,14 @@
         return t;
       }
       if (slot === "rolething") {
-        const r = Math.random();
+        const r = dice();
         if (r < 0.25) return pickWord(STACKABLES, seed);
         if (r < 0.5) return pickWord(PLAYSTYLES.filter(p => p.length <= 9), seed);
         return pickWeighted(pool.filter(t => t.src && ["unique", "skill", "currency", "mechanic", "boss"].includes(t.src.cat) &&
           !t.loose && !t.derived && /^(n|p)$/.test(t.pos) && t.w.length <= 10 && !/s$/.test(t.w)), t => t.weight * fit(t.themes, seed));
       }
       if (slot === "hypething") {
-        const r = Math.random();
+        const r = dice();
         if (r < 0.3) return pickWord(PLAYSTYLES.filter(p => p.length <= 10), seed);
         if (r < 0.55) return pickWeighted(pool.filter(t => t.cls === true && t.w.length <= 11 && (t.src.game === "b" || t.src.game === curGame)), t => t.weight * fit(t.themes, seed));
         return pickWeighted(pool.filter(t => t.src && ["skill", "unique", "currency", "mechanic", "boss"].includes(t.src.cat) &&
@@ -73,21 +73,21 @@
         return null;
       }
       if (slot === "readwho") {
-        if (Math.random() < 0.5) return word("Exile");
+        if (dice() < 0.5) return word("Exile");
         const t = pickWeighted(pool.filter(t => t.cls === true && t.w.length <= 10 && (t.src.game === "b" || t.src.game === curGame)), t => t.weight * fit(t.themes, seed));
         return t || word("Exile");
       }
-      if (slot === "lack") return word(lettersOnly(pick(inThisGame(Math.random() < 0.55 ? LACK_MASS : LACK_COUNT)).split(" ").map(cap).join("")));
+      if (slot === "lack") return word(lettersOnly(pick(inThisGame(dice() < 0.55 ? LACK_MASS : LACK_COUNT)).split(" ").map(cap).join("")));
       if (slot === "immunething") return word(lettersOnly(pick(IMMUNE_THINGS).split(" ").map(cap).join("")));
       if (slot === "alwaysverb") return pickWord(ALWAYS_VERBS, seed);
       if (slot === "bethings") return pickWord(BE_THINGS, seed);
       if (slot === "skipto") return pickWord(SKIP_TO, seed);
       if (slot === "swearthing") {
-        if (Math.random() < 0.4) return pickWord(["Mageblood", "Headhunter", "Mirror", "Divines", "Exalts", "Tabula", "Bots", "Rmt", "Cheese", "Leech"], seed);
+        if (dice() < 0.4) return pickWord(["Mageblood", "Headhunter", "Mirror", "Divines", "Exalts", "Tabula", "Bots", "Rmt", "Cheese", "Leech"], seed);
         return pickWeighted(pool.filter(t => t.whole === true && t.src.cat === "unique" && t.w.length <= 12), t => t.weight * fit(t.themes, seed));
       }
       if (slot === "bringback") {
-        if (Math.random() < 0.5) return word(pickWeighted(leagueTags(true), ([, w]) => w)[0]);
+        if (dice() < 0.5) return word(pickWeighted(leagueTags(true), ([, w]) => w)[0]);
         // The point is what's gone, so any game's old content will do
         return word(pick(["Harvest", "Legion", "Delve", "Bestiary", "Heist", "Sanctum", "Labyrinth", "Trials", "Ultimatum", "Valdos",
           "Fossils", "Essences", "Prophecies", "Shaper", "Elder", "Breach", "Ritual", "Blight", "Abyss", "Tujen",
@@ -97,17 +97,17 @@
       }
       if (slot === "startplace") {
         const byGame = ([, gm]) => (gm === "b" || gm === game ? 1 : OTHER_GAME * 0.25);
-        if (Math.random() < 0.3) return word(pickWeighted(START_FIXED, byGame)[0]);
+        if (dice() < 0.3) return word(pickWeighted(START_FIXED, byGame)[0]);
         const s = pick(STARTS), [p] = pickWeighted(START_PLACES, byGame);
         return word((s === "NewLeagueNew" ? s : s) + p);
       }
       if (slot === "dateperson") {
-        const known = Math.random() < 0.6 && knownFolk(game); if (known) return known;
+        const known = dice() < 0.6 && knownFolk(game); if (known) return known;
         return pickWeighted(pool.filter(t => t.w.length <= 10 && (slotAccepts("person", t) || slotAccepts("killtarget", t))),
           t => t.weight * fit(t.themes, seed));
       }
       if (slot === "verdictx") {
-        const r = Math.random();
+        const r = dice();
         if (r < 0.3) return pickWord(PLAYSTYLES, seed);
         const t = r < 0.65
           ? pickWeighted(pool.filter(t => t.src && t.src.cat === "skill" && !t.loose && !t.derived && t.src.full.length <= 13 &&
@@ -115,10 +115,10 @@
           : pickWeighted(pool.filter(t => t.cls === true && t.w.length <= 13), t => t.weight * fit(t.themes, seed));
         return t && (t.cls ? t : { ...t, w: t.src.full });
       }
-      if (slot === "deathby" && Math.random() < 0.3) return pickWord(DEATH_CAUSES, seed);
+      if (slot === "deathby" && dice() < 0.3) return pickWord(DEATH_CAUSES, seed);
       if (slot.startsWith("ph:")) {
         const p = PHRASES[slot.slice(3)];
-        if (p.data && Math.random() < p.chance) {
+        if (p.data && dice() < p.chance) {
           const accepts = p.data === "mechwhole" ? (t => t.whole === true && t.src.cat === "mechanic" && t.w.length <= 11)
             : p.data === "pet" ? (t => t.src.cat === "beast" && (t.whole || !/\s/.test(t.src.name)) && t.pos === "n" && !t.loose &&
               !t.derived && t.w.length <= 9 && !/s$/i.test(t.w) && !HEAD_BAD.has(t.w.toLowerCase()))
@@ -129,25 +129,25 @@
         return pickWord(p.words, seed);
       }
       // A whole skill name, "FrostWall" from Frost Wall
-      if (slot === "skillwhole" || (slot === "toomany" && Math.random() < 0.7)) {
+      if (slot === "skillwhole" || (slot === "toomany" && dice() < 0.7)) {
         const t = pickWeighted(pool.filter(t => t.src && t.src.cat === "skill" && !t.loose && !t.derived &&
           t.src.full.length <= 11 && t.src.name.split(/\s+/).length <= 2), t => t.weight * fit(t.themes, seed));
         return t && { ...t, w: t.src.full };
       }
-      if (slot === "toomany") return Math.random() < 0.5 ? pickWord(MEME_NOUNS, seed)
+      if (slot === "toomany") return dice() < 0.5 ? pickWord(MEME_NOUNS, seed)
         : pickWeighted(pool.filter(t => slotAccepts("memex", t)), t => t.weight * fit(t.themes, seed));
-      if (slot === "agent" && Math.random() < 0.4) return pickWord(AGENTS, seed);
-      if (slot === "memewho" && Math.random() < 0.12) return word("Exile");
+      if (slot === "agent" && dice() < 0.4) return pickWord(AGENTS, seed);
+      if (slot === "memewho" && dice() < 0.12) return word("Exile");
       // "...WasRight": a proper name as is; a thing as "TheVoidWasRight"
       if (slot === "wasright") {
         const t = pickWeighted(pool.filter(t => slotAccepts("wasright", t)), t => t.weight * fit(t.themes, seed));
-        return t && t.pos === "n" && Math.random() < 0.6 ? { ...t, w: "The" + t.w } : t;
+        return t && t.pos === "n" && dice() < 0.6 ? { ...t, w: "The" + t.w } : t;
       }
-      if (slot === "ordthing") return Math.random() < 0.7 ? pickWord(ORD_THINGS, seed)
+      if (slot === "ordthing") return dice() < 0.7 ? pickWord(ORD_THINGS, seed)
         : pickWeighted(pool.filter(t => slotAccepts("title", t) && !/s$/i.test(t.w) && t.w.length <= 7), t => t.weight * fit(t.themes, seed));
       if (slot === "lore") return loreWord(seed);
-      if ((slot === "loremix" && Math.random() < 0.5)) return loreWord(seed);
-      if (slot === "broadmeme" && Math.random() < 0.3) return word(pick(GAME_MEMES[game]));
+      if ((slot === "loremix" && dice() < 0.5)) return loreWord(seed);
+      if (slot === "broadmeme" && dice() < 0.3) return word(pick(GAME_MEMES[game]));
       if (slot === "spot" || slot === "spotin")      // a league only comes up when it was picked
         return pickWeighted(pool.filter(t => t.src && t.src.cat === "place" && slotAccepts(slot, t)), t => t.weight * fit(t.themes, seed));
       if (slot === "bookline") return word(bookLine());
@@ -158,17 +158,17 @@
       if (slot === "mainmech") return word(pick(MAINS.filter(m => m.game === "b" || m.game === game)).mech);
       if (slot === "sagaline") {            // the picked class's own story first
         const mine = SAGAS.filter(x => x.who && x.who === curClass);
-        return word(pick(pickWeighted(mine.length && Math.random() < 0.5 ? mine : SAGAS, x => x.lines.length).lines));
+        return word(pick(pickWeighted(mine.length && dice() < 0.5 ? mine : SAGAS, x => x.lines.length).lines));
       }
       // A whole skill, not half of one: TheyKilledIceNova. A class's own gear counts for more
       if (slot === "opthing" || slot === "nerfed" || slot === "chatx") {
-        const x = Math.random();
+        const x = dice();
         if (curClass && x < 0.4) { const own = gearTokens(game, curClass); if (own.length && slotAccepts(slot, own[0])) return own[0]; }
         if (x < 0.6) { const own = [...gearEntries.values()].filter(e => (e.game === "b" || e.game === game) && THEMES.isGear(e.name)); if (own.length) { const e = pick(own); return { w: e.full, pos: "n", src: e, themes: e.themes, weight: 1, gear: true }; } }
         if (x < 0.9 && slot !== "chatx") { const t = pickWeighted(pool.filter(t => t.src && t.src.cat === "skill" && !t.loose && !t.derived && !t.silly && t.src.full.length <= 13 && t.src.name.split(/\s+/).length === 2), t => t.weight * fit(t.themes, seed)); if (t) return { ...t, w: t.src.full }; }
       }
       if (slot === "gem") {
-        const own = curClass && Math.random() < 0.6 ? e => e.classes.includes(curClass) : () => true, from = gems[Math.random() < 0.7 ? "skill" : "support"].filter(e => inGameNow(e) && own(e));
+        const own = curClass && dice() < 0.6 ? e => e.classes.includes(curClass) : () => true, from = gems[dice() < 0.7 ? "skill" : "support"].filter(e => inGameNow(e) && own(e));
         const e = from.length ? pick(from) : null;
         return e && { w: e.full, pos: "n", src: e, themes: e.themes, weight: 1, free: true };
       }
@@ -187,7 +187,7 @@
       if (slot === "jobline" || slot === "jobthing") {      // the picked class's own workplace first
         const named = curAsc && curAsc.toLowerCase().split(" ").map(w => OFFICE_OF.get(w)).find(Boolean);
         const mine = OFFICES.filter(o => o === named || (!named && curClass && o.who.some(w => classGroups.get(w) === curClass)));
-        const o = pick(mine.length && Math.random() < 0.85 ? mine : OFFICES);
+        const o = pick(mine.length && dice() < 0.85 ? mine : OFFICES);
         return word(pick(slot === "jobline" ? o.lines : o.things));
       }
       if (generic[slot]) return pickWord(generic[slot], seed);
@@ -201,9 +201,9 @@
       }
       const chance = { group: [0.4, EPITHETS], item: [0.6, ITEMS], folk: [0.7, FOLK], thehead: [0.35, THE_HEADS],
         epithet: [0.5, EPITHETS], title: [0.6, TITLES] }[slot];
-      if (chance && Math.random() < chance[0]) return pickWord(chance[1], seed);
+      if (chance && dice() < chance[0]) return pickWord(chance[1], seed);
       // MTX armour sets ("AbyssalLich") stand in for the silly word now and then.
-      if (slot === "silly" && Math.random() < 0.3) {
+      if (slot === "silly" && dice() < 0.3) {
         const sets = pool.filter(t => t.whole && t.src.cat === "mtx" && t.w.length <= 12);
         if (sets.length) return pickWeighted(sets, t => t.weight * fit(t.themes, seed));
       }
@@ -214,7 +214,7 @@
         let c = cumOf.get(cands);
         if (!c) { let n = 0; cumOf.set(cands, c = cands.map(t => (n += Math.max(0, t.weight * (slot === "mod" && t.pos === "a" ? 2.5 : 1))))); }
         const top = Math.max(1, KIN_BOOST, THEME_BOOST, RELATED_BOOST) * Math.max(1, CLASS_BOOST);
-        for (let k = 0; k < 60 && !quick; k++) { const at = Math.random() * c[c.length - 1]; let lo = 0, hi = c.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < at) lo = m + 1; else hi = m; } const t = cands[lo]; if (Math.random() * top < fit(t.themes, seed) * (seedCls && seedCls.size && t.src && t.src.classes.some(c => seedCls.has(c)) ? CLASS_BOOST : 1)) quick = t; }
+        for (let k = 0; k < 60 && !quick; k++) { const at = dice() * c[c.length - 1]; let lo = 0, hi = c.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < at) lo = m + 1; else hi = m; } const t = cands[lo]; if (dice() * top < fit(t.themes, seed) * (seedCls && seedCls.size && t.src && t.src.classes.some(c => seedCls.has(c)) ? CLASS_BOOST : 1)) quick = t; }
       }
       const got = quick || pickWeighted(cands, t => t.weight * (slot === "mod" && t.pos === "a" ? 2.5 : 1) *
         fit(t.themes, seed) * (seedCls && seedCls.size && t.src && t.src.classes.some(c => seedCls.has(c)) ? CLASS_BOOST : 1));
@@ -263,7 +263,7 @@
       const ids = [...byEntry.keys()];
       if (ids.length < 2) return null;
       for (let attempt = 0; attempt < 60; attempt++) {
-        const [ia, ib] = [...ids].sort(() => Math.random() - 0.5);
+        const [ia, ib] = [...ids].sort(() => dice() - 0.5);
         const ta = pick(byEntry.get(ia)), tb = pick(byEntry.get(ib));
         const A = ta.w, B = tb.w;
         // "Giant's Blood": Giant is a thing, not a person -> "BloodOfTheGiant", not "BloodOfGiant".
@@ -296,7 +296,7 @@
         }
         // Short pairs have room for one more word: "KitavasDivineOath", "RighteousJuggernautMoment"
         for (const [n, h] of opts.filter(([, h]) => h === "join" || h === "poss")) {
-          if (Math.random() < 0.3) opts.push([n + pick(tone === "silly" || (tone !== "epic" && Math.random() < 0.4) ? MEME_AFTER : RELATIONS), h + "-tail"]);
+          if (dice() < 0.3) opts.push([n + pick(tone === "silly" || (tone !== "epic" && dice() < 0.4) ? MEME_AFTER : RELATIONS), h + "-tail"]);
         }
         const open = opts.filter(([n]) => n.length <= MAX_LEN && !recent.has(n.toLowerCase()));
         if (!open.length) continue;
@@ -330,7 +330,7 @@
         if (!e) return null;
         const words = e.name.replace(/'s\b/gi, "s").split(/\s+/).map(lettersOnly).filter(Boolean);
         if (words.length < 2 || words.length > 5) continue;
-        if (words.length === 2 && !cands && Math.random() < 0.6) continue;   // longer names keep more of their shape: SturdySand says little
+        if (words.length === 2 && !cands && dice() < 0.6) continue;   // longer names keep more of their shape: SturdySand says little
         // Only nouns get swapped ("Mists", not "Radiant"); quotes have no word tags, so a themed word stands in.
         const nouns = new Set(e.tokens.filter(t => t.pos === "n" && !t.derived && !t.loose).map(t => t.w.toLowerCase()));
         const slots = words.map((w, i) => i).filter(i => !SMALL.has(words[i].toLowerCase()) && words[i].length >= 3 &&

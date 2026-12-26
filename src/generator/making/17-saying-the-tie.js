@@ -78,7 +78,7 @@
       const no = others.filter(Boolean).map(o => flatName(typeof o.w === "string" ? o.w : o.name)), ok = v => v && !no.some(n => n.includes(flatName(v.w)) || flatName(v.w).includes(n)), l = goodWords(x).filter(ok), someone = v => THEMES.NAMES.has(v.w) || NAMED_FOLK.has(v.w), its = LIVING.has(x.cat) || x.cat === "concept" ? l : l.filter(v => !someone(v) && !(x.name.includes(v.w + "'s ") || x.name.includes(v.w + "s' "))), names = its.filter(v => v.name), o = its !== l && !its.length ? null : names.length ? pick(names) : its.length ? pick(its) : companyWord(x);
       if (!l.length && okWord(x.name) && ok({ w: x.name })) return { w: x.name, name: false };      // Fishing
       const last = !LIVING.has(x.cat) && x.name.split(/[ -]/).pop(), main = last && (its.find(v => v.w === last) || !its.length && !COMPANY_DULL.test(last) && !/^(?:Class|Item|Tree|Skill)$/.test(last) && okWord(last) && !mixBad(last) && !NOT_THING.test(last) && ok({ w: last }) && { w: last, name: false });      // a gate is a gate, whoever is behind it
-      return main && (!ok(o) || Math.random() < 0.6) ? main : ok(o) ? o : null;
+      return main && (!ok(o) || dice() < 0.6) ? main : ok(o) ? o : null;
     }
     const noThe = o => o.name || isPlural(o.w) || MIX_MASS.has(o.w) || OF_HELD.has(o.w.toLowerCase()) || UNCOUNTED.test(o.w), severalOf = o => !o.name && isPlural(o.w) && !/^(?:Atlas|Chaos)$/.test(o.w);
     // words: { a: [word, whose] }. The is left out where it makes the name too long
@@ -91,13 +91,13 @@
     }
     // Demon is what somebody is, not what they know: the kinds are told by their own row
     const KIND_ROW = SAID_AS.find(r => r.kind), rowFor = (r, b, a, game) => (r.idea && !r.kind && LIVING.has(a.cat) && sayingsOf(b, game).groups.some(g => g.row === KIND_ROW && g.side === "b" && g.l.some(x => LIVING.has(x.cat))) ? KIND_ROW : r);
-    const byShare = l => { const all = l.reduce((n, g) => n + g.w, 0); let at = Math.random() * all; return l.find(g => (at -= g.w) <= 0) || l[l.length - 1]; };
+    const byShare = l => { const all = l.reduce((n, g) => n + g.w, 0); let at = dice() * all; return l.find(g => (at -= g.w) <= 0) || l[l.length - 1]; };
     const SAY_WAYS = {
       said(c, to) {
         const { e, game, silly, recent } = c, l = sayingsOf(e, game).groups.filter(g => !to || g.l.includes(to)); if (!l.length) return null;
         const g = byShare(l), x = to || pick(g.l), we = saidWord(e, []), wx = we && saidWord(x, [we]); if (!wx) return null;
-        const a = g.side === "a" ? e : x, r = rowFor(g.row, a === e ? x : e, a, game), forms = silly && r.silly.length ? r.silly : r.living.length && LIVING.has(a.cat) && Math.random() < 0.7 ? r.living : r.catches.length && x.cat !== "boss" && e.cat !== "boss" ? r.catches : r.say, mine = g.side, form = pick(forms), whole = /\{t?a[s+]?\}/.test(form) && /\{t?b[s+]?\}/.test(form);
-        if (!whole && (to || c.free || !new RegExp("\\{t?" + mine + "[s+]?\\}").test(form) && Math.random() < 0.6)) return null;
+        const a = g.side === "a" ? e : x, r = rowFor(g.row, a === e ? x : e, a, game), forms = silly && r.silly.length ? r.silly : r.living.length && LIVING.has(a.cat) && dice() < 0.7 ? r.living : r.catches.length && x.cat !== "boss" && e.cat !== "boss" ? r.catches : r.say, mine = g.side, form = pick(forms), whole = /\{t?a[s+]?\}/.test(form) && /\{t?b[s+]?\}/.test(form);
+        if (!whole && (to || c.free || !new RegExp("\\{t?" + mine + "[s+]?\\}").test(form) && dice() < 0.6)) return null;
         const r2 = tieFilled("said", form, { [mine]: [we, e], [mine === "a" ? "b" : "a"]: [wx, x] }, recent);
         return r2 && { ...r2, via: [x.id] };
       },
@@ -108,12 +108,12 @@
         const r = tieFilled("known", pick(g.row[g.side]), { [g.side === "a" ? "b" : "a"]: [w, x] }, recent); return r && { ...r, via: [x.id] };
       },
       road(c) {
-        const { e, game, silly, recent } = c, back = Math.random() < 0.4, step = x => sayingsOf(x, game)[back ? "back" : "on"];
+        const { e, game, silly, recent } = c, back = dice() < 0.4, step = x => sayingsOf(x, game)[back ? "back" : "on"];
         // An idea starts from who or what it is about: War, The Father of War, the Book of Skill
         const first = e.cat === "concept" ? sayingsOf(e, game).groups.flatMap(g => g.l).filter(x => ["boss", "god", "quest", "mechitem", "place"].includes(x.cat)) : step(e); if (!first.length) return null;
         for (let k = 0; k < 6; k++) {
           const m = pick(first), on = step(m).filter(x => x !== e && x !== m); if (!on.length) continue;
-          let z = pick(on), way = [m, z]; const more = step(z).filter(x => x !== e && x !== m && x !== z); if (more.length && Math.random() < 0.4) way.push(z = pick(more));
+          let z = pick(on), way = [m, z]; const more = step(z).filter(x => x !== e && x !== m && x !== z); if (more.length && dice() < 0.4) way.push(z = pick(more));
           const we = saidWord(e, []), wz = we && saidWord(z, [we]), wm = wz && saidWord(m, [we, wz]); if (!wz) continue;
           const r = tieFilled("road", pick(silly && !back ? ROADS_SILLY : ROADS), back ? { a: [wz, z], z: [we, e], ...(wm ? { m: [wm, m] } : {}) } : { a: [we, e], z: [wz, z], ...(wm ? { m: [wm, m] } : {}) }, recent);
           if (r && r.parts.some(p => p.source && p.source.id === e.id)) return { ...r, via: way.map(x => x.id) };
@@ -138,7 +138,7 @@
     const SAY_SHARES = [["said", 5], ["known", 2], ["road", 5], ["between", 3], ["idea", 5]];
     // to: only of these two. free: nothing was picked, so the name has to say both
     function sayTheTie(opts, e, game, to, free) {
-      const tone = opts.tone || "mixed", c = { e, game, free, recent: new Set((opts.avoid || []).map(n => String(n).toLowerCase())), silly: tone === "silly" ? Math.random() < 0.75 : tone === "mixed" && Math.random() < 0.3 };
+      const tone = opts.tone || "mixed", c = { e, game, free, recent: new Set((opts.avoid || []).map(n => String(n).toLowerCase())), silly: tone === "silly" ? dice() < 0.75 : tone === "mixed" && dice() < 0.3 };
       curGame = gameNow = game; curTone = tone;
       const cls = wantsOf(opts).filter(w => w.cls);
       for (let k = 0; k < 6; k++) {

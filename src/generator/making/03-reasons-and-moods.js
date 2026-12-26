@@ -37,7 +37,7 @@
       if (!gs.length || ps.length > 3) return null;
       const said = i => { const g = gs.find(x => x.at === i); return g ? pick(g.n.length ? g.n : g.a) : ps[i]; }, first = gs.find(x => x.at === 0);
       if (ps.length === 1) return null;
-      const i = ps.length - 2, keep = Math.random() < 0.35 ? (Math.random() < 0.5 ? 0 : 1) : -1, a = keep === 0 ? ps[i] : said(i), b = keep === 1 ? ps[i + 1] : said(i + 1);
+      const i = ps.length - 2, keep = dice() < 0.35 ? (dice() < 0.5 ? 0 : 1) : -1, a = keep === 0 ? ps[i] : said(i), b = keep === 1 ? ps[i + 1] : said(i + 1);
       if ([a, b].some(w => w && ps.includes(w) && heldBack(e, w))) return null;
       const adj = synAdj.has(ps[i]) || isAdjective(a), of = / of /i.test(e.name);
       const forms = of ? ["{x}Of{y}", "{x}Of{y}", "The{x}Of{y}"] : adj ? ["{x}{y}", "The{x}{y}"] : ["{x}{y}", "{x}{y}", "{y}Of{x}", "The{x}{y}"];
@@ -50,22 +50,22 @@
     const sameSaid = (a, n) => { if (!a || !n) return false; const l = piecesOf(a.replace(/([a-z])(?=[A-Z])/g, "$1 ")), t = l[l.length - 1] || a; return l.some(p => single(p) === single(n)) || (synOf.get(t) || synOf.get(single(t)) || synAdj.get(t) || []).includes(n) || (synOf.get(n) || []).includes(t); };
     let seenBy = null;      // the capsule this roll is seen through, so that it stays noticeable beside a pick
     function moodTale(game, recent, e) {
-      if (seenBy && !NAMED_ONLY.has(e.cat) && Math.random() < (/^game /.test(seenBy) ? 0.25 : 0.35)) for (let k = 0; k < 3; k++) { const t = ascTale(game, recent, [e], seenBy); if (t) return t; }
+      if (seenBy && !NAMED_ONLY.has(e.cat) && dice() < (/^game /.test(seenBy) ? 0.25 : 0.35)) for (let k = 0; k < 3; k++) { const t = ascTale(game, recent, [e], seenBy); if (t) return t; }
       const m = pickGroup(e, game);
       if (!m) return null;
-      const two = pickGroup(e, game), dull = ["god", "boss"].includes(e.cat) ? null : 0, xs = Math.random() < 0.45 && m.hues.length ? m.hues : m.a.length ? m.a : m.hues, a = NAMED_ONLY.has(e.cat) ? (e.cat === "league" ? camel(e.name.replace(/^The /, "")) : (pick(e.tokens.filter(t => !t.silly && t.w.length <= 13)) || {}).w) : dull === null ? shortWord(e, true) : thingWord(e), stay = NAMED_ONLY.has(e.cat) || (dull === null && Math.random() < 0.75);
+      const two = pickGroup(e, game), dull = ["god", "boss"].includes(e.cat) ? null : 0, xs = dice() < 0.45 && m.hues.length ? m.hues : m.a.length ? m.a : m.hues, a = NAMED_ONLY.has(e.cat) ? (e.cat === "league" ? camel(e.name.replace(/^The /, "")) : (pick(e.tokens.filter(t => !t.silly && t.w.length <= 13)) || {}).w) : dull === null ? shortWord(e, true) : thingWord(e), stay = NAMED_ONLY.has(e.cat) || (dull === null && dice() < 0.75);
       if (stay && !a) return null;
-      const affixes = m.kind === "mood" && Math.random() < 0.35 ? [...traitsFor(e, game)].filter(q => moodOf(MOOD_OF[q] || "") === moodOf(m.src ? m.src.name.toLowerCase() : "") || MOOD_OF[q] === "life").flatMap(q => affixFor.get(game + q) || []).filter(n => /^of the /.test(n)).map(n => n.split(" ").pop()).filter(w => !/(?:ed|id|ent|ate|ous|ical|y)$/.test(w)) : [];
-      const n = affixes.length ? pick(affixes) : m.n.length && (Math.random() < 0.8 || !m.who.length) ? pick(m.n) : m.who.length ? pick(m.who) : null, o = two.n.length ? pick(two.n) : null, way = Math.random(), src = m.src || twinOf(e);
+      const affixes = m.kind === "mood" && dice() < 0.35 ? [...traitsFor(e, game)].filter(q => moodOf(MOOD_OF[q] || "") === moodOf(m.src ? m.src.name.toLowerCase() : "") || MOOD_OF[q] === "life").flatMap(q => affixFor.get(game + q) || []).filter(n => /^of the /.test(n)).map(n => n.split(" ").pop()).filter(w => !/(?:ed|id|ent|ate|ous|ical|y)$/.test(w)) : [];
+      const n = affixes.length ? pick(affixes) : m.n.length && (dice() < 0.8 || !m.who.length) ? pick(m.n) : m.who.length ? pick(m.who) : null, o = two.n.length ? pick(two.n) : null, way = dice(), src = m.src || twinOf(e);
       const oSrc = two.src && two.src !== m.src ? two.src : e;
       if (curTone === "silly" && way < 0.45) {
-        if (m.jokes.length && a && Math.random() < 0.3) { const j = pick(m.jokes); return j.length + a.length <= MAX_LEN ? joinTwo(pick(["{a}{x}", "{x}{a}"]), "x", j, src, "a", a, e, recent, "told-mood") : null; }
+        if (m.jokes.length && a && dice() < 0.3) { const j = pick(m.jokes); return j.length + a.length <= MAX_LEN ? joinTwo(pick(["{a}{x}", "{x}{a}"]), "x", j, src, "a", a, e, recent, "told-mood") : null; }
         const form = xs.length && !stay ? pick(HUE_JOKES) : pick(ECHO_JOKES);
         if (xs.length && !stay) return form.includes("{n}") && !n ? null : joinTwo(form, "x", pick(xs), src, form.includes("{n}") ? "n" : "a", form.includes("{n}") ? n : a || n, e, recent, "told-mood");
         return n && a && n !== a ? joinTwo(form, "n", n, src, "a", a, e, recent, "told-mood") : null;
       }
       if (a && sameSaid(a, n)) return o && !stay && !sameSaid(o, n) ? joinTwo(pick(HUE_PAIRS), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;      // not GlobeBeforeOrb
-      if (way < 0.35 && a && xs.length && (!stay || Math.random() < 0.6)) return ((x) => sameSaid(a, x) ? null : joinTwo(pick(HUE_ONE), "x", x, src, "a", a, e, recent, "told-mood"))(pick(xs));
+      if (way < 0.35 && a && xs.length && (!stay || dice() < 0.6)) return ((x) => sameSaid(a, x) ? null : joinTwo(pick(HUE_ONE), "x", x, src, "a", a, e, recent, "told-mood"))(pick(xs));
       if (!stay && way < 0.66 && xs.length && n) return joinTwo(pick(HUE_TWO), "x", pick(xs), src, "n", n, e, recent, "told-mood");
       if ((stay || way < 0.82) && a && n && n !== a) return joinTwo(THEMES.NAMES.has(n) ? pick(HUE_NAME) : pick(HUE_WITH), "n", n, src, "a", a, e, recent, "told-mood");
       return o && n && single(n) !== single(o) ? joinTwo(pick(HUE_PAIRS), "n", n, src, "o", o, oSrc, recent, "told-mood") : null;
@@ -77,14 +77,14 @@
       const srcs = [...new Map(chips.map(t => [t.src.id, t.src])).values()], can = srcs.filter(e => !["own", "meta", "build", "quote", "class", "league", "expansion", "god", "boss"].includes(e.cat));
       const mood = can.map(e => [e, pickGroup(e, gameNow)]).filter(x => x[1]);
       const turned = can.find(turnOf);
-      if (!can.length || !turned && Math.random() > (mood.length ? HIDE_MORE : 0) + (curTone === "epic" ? (srcs.length > 1 ? 0.55 : 0.5) : srcs.length > 1 ? 0.45 : 0.25)) return chips;
-      const by = mood.length && (turned || Math.random() < 0.8) ? pick(mood) : null, e = by ? by[0] : pick(can), k = kinOf([e], true), tok = (w, pos) => ({ w, pos, src: e, themes: by ? e.themes.concat(THEMES.themesOfWord(w)) : e.themes, weight: 1, named: true, standin: true });
+      if (!can.length || !turned && dice() > (mood.length ? HIDE_MORE : 0) + (curTone === "epic" ? (srcs.length > 1 ? 0.55 : 0.5) : srcs.length > 1 ? 0.45 : 0.25)) return chips;
+      const by = mood.length && (turned || dice() < 0.8) ? pick(mood) : null, e = by ? by[0] : pick(can), k = kinOf([e], true), tok = (w, pos) => ({ w, pos, src: e, themes: by ? e.themes.concat(THEMES.themesOfWord(w)) : e.themes, weight: 1, named: true, standin: true });
       if (by) {      // what its mods do: flames, a salamander, crimson
-        const m = by[1], also = pickGroup(e, gameNow), some = (l, n) => l.slice().sort(() => Math.random() - 0.5).slice(0, n);
+        const m = by[1], also = pickGroup(e, gameNow), some = (l, n) => l.slice().sort(() => dice() - 0.5).slice(0, n);
         if (m.n.length + also.n.length > 1) return chips.filter(t => t.src.id !== e.id).concat(some(m.n, 4).concat(some(also.n, 2), some(m.who, 1)).map(w => tok(w, "n")), some(m.a, 2).concat(some(m.hues, 1)).map(w => tok(w, "a")), curTone === "silly" && m.jokes.length ? [tok(pick(m.jokes), "j")] : []);
       }
       if (!k.things.length) return chips;
-      const words = [...k.things, ...k.who].sort(() => Math.random() - 0.5).slice(0, 5).map(w => tok(w, "n"));
+      const words = [...k.things, ...k.who].sort(() => dice() - 0.5).slice(0, 5).map(w => tok(w, "n"));
       const act = activeOf(e);
       if (act) words.push(tok(pick(act.ing), "a"), tok(pick(act.ed), "a"));      // BurningCrown, ScorchedThrone
       if (curTone === "silly" && k.jokes.length) words.push(tok(pick(k.jokes), "j"));
@@ -168,9 +168,9 @@
     function gearTokens(game, cls) {
       const g = THEMES.gearOf(game, cls);
       if (!g) return [];
-      const x = Math.random() * (curTone === "epic" ? 0.5 : 1), w = pick(x < 0.5 ? g[0] : x < 0.74 ? g[1] : g[2]), e = gearEntries.get(w);
+      const x = dice() * (curTone === "epic" ? 0.5 : 1), w = pick(x < 0.5 ? g[0] : x < 0.74 ? g[1] : g[2]), e = gearEntries.get(w);
       if (!e) return [];
-      const short = GEAR_SHORT[w] && Math.random() < (curTone === "epic" ? 0 : w === "EnergyShield" ? 0.6 : 0.4) ? GEAR_SHORT[w] : null;
+      const short = GEAR_SHORT[w] && dice() < (curTone === "epic" ? 0 : w === "EnergyShield" ? 0.6 : 0.4) ? GEAR_SHORT[w] : null;
       const base = { src: e, themes: e.themes, weight: 1, named: true, gear: true };
       return [{ ...base, w: short || w, pos: "n" }, ...(!short && /^(Bow|Mace|Axe|Sword|Staff|Wand|Dagger|Claw|Spear|Crossbow|Flail|Sceptre|Quarterstaff)$/.test(w) ? [{ ...base, w: plural(w), pos: "n", many: true }] : [])];
     }

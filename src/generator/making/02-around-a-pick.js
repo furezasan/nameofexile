@@ -96,7 +96,7 @@
       if (!cells.length) return;
       const cell = pickWeighted(["name", ...cells], c => ITEM_TURNS[c] * (c === "name" ? 1 : Math.min(1, (much[c] + 0.5) / 4)));      // Rivers and Veins are all there is to say of Mageblood's text: two words wear out faster than ten
       const gs = l.filter(g => g.cell === cell), ns = cell === "name" ? [] : gs.filter(g => g.n.some(turnFine)), words = new Set(gs.flatMap(g => [...g.n, ...g.a, ...g.who, ...g.jokes]));
-      itemTurn = { id: e.id, cell, ns, words, word: null, named: cell === "name" || Math.random() < TURN_NAMED, own: e.tokens.map(t => t.w).concat(e.full) };
+      itemTurn = { id: e.id, cell, ns, words, word: null, named: cell === "name" || dice() < TURN_NAMED, own: e.tokens.map(t => t.w).concat(e.full) };
       nextTurnWord();
     }
     const turnFine = w => okWord(w) && w.length <= 11 && !mixBad(w) && !THEMES.NAMES.has(w);

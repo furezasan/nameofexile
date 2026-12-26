@@ -45,7 +45,7 @@
     function saidInstead(r, c, from, who) {
       const out = new Set();
       if (r.template === "told-line") for (let k = 0; k < 30 && out.size < 3; k++) {
-        const near = who ? from.filter(x => x[1].who.join() === who) : from, [l, , cuts] = pickWeighted(near, x => x[2].length), w = camelsOf(cutAt(l, cuts, Math.floor(Math.random() * cuts.length / 3)).ws);
+        const near = who ? from.filter(x => x[1].who.join() === who) : from, [l, , cuts] = pickWeighted(near, x => x[2].length), w = camelsOf(cutAt(l, cuts, Math.floor(dice() * cuts.length / 3)).ws);
         if (w !== r.name && w.length >= 7 && w.length <= MAX_LEN && splitCamel(w).length > 1 && !blocked(w) && !(c.tone === "epic" && (SALTY.test(w) || SLANG.test(w)))) out.add(w);
       } else for (let k = 0; k < 40 && out.size < 2; k++) { const o = saidTale({ ...c, again: true }); if (o && o.template === "told-said" && o.name !== r.name) out.add(o.name); }
       return [...out];
@@ -57,18 +57,18 @@
     function saidOnce(c) {
       const several = c.picks && c.picks.length > 1, ones = several && c.picks.length < 3 ? c.picks.filter(e => e.cat !== "class" && saidOf(e, c.game)) : [];
       if (several && !ones.length) return null;
-      const mineIs = several ? pick(ones) : c.e, e = mineIs || (!c.picks && curClass && Math.random() < 0.6 ? entries.find(x => x.cat === "class" && x.name.toLowerCase() === (curAsc || curClass).toLowerCase()) : null);
+      const mineIs = several ? pick(ones) : c.e, e = mineIs || (!c.picks && curClass && dice() < 0.6 ? entries.find(x => x.cat === "class" && x.name.toLowerCase() === (curAsc || curClass).toLowerCase()) : null);
       let from, bag = { whole: 0.65 };
       if (e) { const { bags } = phrasesFor(e, c.game); if (!bags.length) return null; bag = pickWeighted(bags, b => b.w); from = bag.l; }
       else { const r = pick(wholeAll[c.game]); from = r.said.map((l, i) => [l, r, r.cuts[i]]).filter(x => x[2]); }
       if (!from.length) return null;
-      const [line, row, cuts, link] = pickWeighted(from, x => x[2].length), cut = cutAt(line, cuts, Math.floor(Math.random() * cuts.length / 3));
+      const [line, row, cuts, link] = pickWeighted(from, x => x[2].length), cut = cutAt(line, cuts, Math.floor(dice() * cuts.length / 3));
       if (cut.ws.length < 2) return null;
       const whole = camelsOf(cut.ws);
       if (whole.length < 7 || c.tone === "epic" && (SALTY.test(whole) || SLANG.test(whole))) return null;
       const q = phraseEntry(cut.text, row.game, saidIn(row), row.who); if (!q) return null;
       const ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat, ...(x === q && link ? link : {}) }), told = mineIs ? { tells: mineIs.id } : {};
-      if (!several && Math.random() < bag.whole) {
+      if (!several && dice() < bag.whole) {
         if (whole.length > MAX_LEN || saidLately.includes(whole) || c.e && c.e.full.replace(/^The/, "") === whole.replace(/^The/, "") || c.recent.has(whole.toLowerCase())) return null;
         saidLately.push(whole); if (saidLately.length > 150) saidLately.shift();
         return { from, who: row.who.join(), r: { name: whole, template: "told-line", pattern: null, parts: [{ word: whole, source: ref(q) }], variants: variants(whole, splitCamel(whole), { id: "quote" }), ...told, ...(!c.e && e ? { voice: curAsc || curClass } : {}) } };
@@ -77,14 +77,14 @@
       const ws = cut.ws.slice(), last = ws.length - 1, asX = x => { const own = x && mixNoun(x); return own && okWord(own.w) || own && x.cat === "own" ? { w: own.w, name: !!own.name || THEMES.NAMES.has(own.w), src: x } : null; };
       const mine = several ? asX(pick(c.picks.filter(x => x !== mineIs))) : c.e ? asX(c.e) : null; if (several && !mine) return null;
       const loose = x => x.name || UNCOUNTED.test(x.w) || isPlural(x.w), theirs = () => {      // the end of something else they said
-        const near = from.filter(x => x[1] === row), [l2, r2, c2] = pickWeighted(near, x => x[2].length), o = cutAt(l2, c2, Math.floor(Math.random() * c2.length / 3)); if (!SWAPS_LAST.has(o.sort) || o.text === cut.text) return null;
+        const near = from.filter(x => x[1] === row), [l2, r2, c2] = pickWeighted(near, x => x[2].length), o = cutAt(l2, c2, Math.floor(dice() * c2.length / 3)); if (!SWAPS_LAST.has(o.sort) || o.text === cut.text) return null;
         const w = o.ws[o.ws.length - 1], q2 = okWord(cap(w)) && phraseEntry(o.text, r2.game, saidIn(r2), r2.who); return q2 ? { w: cap(lettersOnly(w)), name: /^[A-Z]/.test(w) && THEMES.NAMES.has(w), src: q2 } : null;
       };
       let at = -1, x = null;
       if (SWAPS_LAST.has(cut.sort) || cut.sort === "is") {
-        if (several) x = mine; else if (!c.e || Math.random() < 0.15) x = theirs(); else { const t = tieWords(e, c.game), g = t.n.length ? pickWeighted(t.n, x => x.weight) : null; x = g && (!mine || Math.random() < 0.6) ? { w: pick(g.l), src: g.src } : mine; }
+        if (several) x = mine; else if (!c.e || dice() < 0.15) x = theirs(); else { const t = tieWords(e, c.game), g = t.n.length ? pickWeighted(t.n, x => x.weight) : null; x = g && (!mine || dice() < 0.6) ? { w: pick(g.l), src: g.src } : mine; }
         if (!x) return null;
-        at = cut.sort === "is" ? 1 : cut.sort === "both" && Math.random() < 0.5 ? 0 : cut.sort === "of" && !x.name && Math.random() < 0.3 ? 0 : last;
+        at = cut.sort === "is" ? 1 : cut.sort === "both" && dice() < 0.5 ? 0 : cut.sort === "of" && !x.name && dice() < 0.3 ? 0 : last;
         const det = at && DET_SAID.test(ws[at - 1]) ? ws[at - 1].toLowerCase() : "", many = isPlural(ws[at]);
         if (cut.sort === "is" && (x.name ? many || det !== "the" : isPlural(x.w) !== many)) return null;
         if (x.name) { if (cut.sort === "where" && !/^(?:without|beyond|against|before|beneath|behind|from|with|for|above)$/i.test(ws[0]) || /'s$/.test(ws[at - 1] || "")) return null; if (cut.sort === "look" && DET_SAID.test(ws[0]) || !at) return null; if (det) { ws.splice(at - 1, 1); at--; } else if (at && /^(?:of|with|without|from|in|into|beneath|beyond|against|before|by|for|through|among|behind|above|upon|and|or)$/i.test(ws[at - 1]) === false && cut.sort !== "look") return null; }

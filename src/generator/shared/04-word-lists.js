@@ -69,7 +69,7 @@
     // One thing at a time: no "BrickedAnotherBoots", no "SlamAGloves"
     const fits = isPlural(a) ? forms.filter(f => !/(A|Another)\{a\}/.test(f)) : forms;
     let s = pick(fits).replace(/A\{a\}/, m => (vowelSound(a) ? "An" : "A") + "{a}").replace("{a}", a);
-    if (Math.random() < 0.3 && !/(er|ed|Slam)$/.test(s)) s += pick(FORM_TAILS);
+    if (dice() < 0.3 && !/(er|ed|Slam)$/.test(s)) s += pick(FORM_TAILS);
     return s;
   }
   // Crafting, in the past tense the way players say it.
@@ -127,6 +127,6 @@
   const ROLES = ["Enjoyer", "Enjoyer", "Abuser", "Stacker", "Guy", "King", "Haver", "Lover", "Fan", "Addict", "Hoarder", "Merchant", "Truther", "Believer"];
   const ROLE_PRE = ["YourAverage", "Average", "Secret", "Proud", "Certified", "Professional", "Former", "Local", "Casual"];
   function roleName(a) {
-    const role = /(Int|Str|Dex|Es|Mirror|Armour|Evasion|Mana|Life|Charge|Power|Frenzy|Spirit|Div)$/.test(a) && Math.random() < 0.6 ? "Stacker" : pick(ROLES);
-    return (Math.random() < 0.4 ? pick(ROLE_PRE) : "") + a + role;
+    const role = /(Int|Str|Dex|Es|Mirror|Armour|Evasion|Mana|Life|Charge|Power|Frenzy|Spirit|Div)$/.test(a) && dice() < 0.6 ? "Stacker" : pick(ROLES);
+    return (dice() < 0.4 ? pick(ROLE_PRE) : "") + a + role;
   }

@@ -92,7 +92,7 @@
         const a = p.filter(k => k !== w && !small.test(k)), b = q.filter(k => k !== w && !small.test(k));
         if (!a.length || !b.length || a[0] === b[0]) continue;
         const i = p.indexOf(w), j = q.indexOf(w), first = i === 0, last = j === q.length - 1, A = pick(a), B = pick(b);
-        const name = !first && j === 0 ? A + w + B : !first && last ? A + (Math.random() < 0.4 ? "And" : "") + B + w : first && j === 0 ? w + A + (Math.random() < 0.6 ? "And" : "") + B : null;
+        const name = !first && j === 0 ? A + w + B : !first && last ? A + (dice() < 0.4 ? "And" : "") + B + w : first && j === 0 ? w + A + (dice() < 0.6 ? "And" : "") + B : null;
         if (!name || name.length > MAX_LEN || c.recent.has(name.toLowerCase())) continue;
         const words = first && j === 0 ? [[w + A, x], [B, y]] : !first && j === 0 ? [[A + w, x], [B, y]] : [[A, x], [B + w, y]], rest = restOf(c, [x, y]), t = rest.length ? addRest(name, words, rest, c, true) : { name, words };
         const r = t && mixName("shared", t.name, t.words, c.recent);
@@ -103,7 +103,7 @@
     /* A real line with two of its things swapped for yours: "Drown in a sea of vines" -> DrownInABloodOfEmbers. A third is how the second one looks, or whose it is */
     function twoGaps(c) {      // the best of a few: words that suit each other
       let best = null, top = -1;
-      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE.test(w)).length + Math.random() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
+      for (let k = 0; k < 6; k++) { const r = gapLine(c), n = r ? fitTogether(r.mine) + soundsWell(r.mine) - r.mine.filter(w => HUE.test(w)).length + dice() * 0.5 : -9; if (r && (n > top || !best)) { best = r; top = n; } }
       if (!best) return null;
       const { mine, said, ...r } = best;
       linesSaid.push(said); if (linesSaid.length > 60) linesSaid.shift();
@@ -126,7 +126,7 @@
       if (all.length > 4) return null;
       const order = shuffled(all), ws = s.ws.slice(), words = [];
       for (let k = 1; k >= 0; k--) {      // the later one first, so that the places don't move
-        const p = spots[k], from = order[k], add = order[k + 2], o = from.o.length && (!from.n.length || Math.random() < 0.6) ? pick(from.o) : from.n.length ? pick(from.n) : null;
+        const p = spots[k], from = order[k], add = order[k + 2], o = from.o.length && (!from.n.length || dice() < 0.6) ? pick(from.o) : from.n.length ? pick(from.n) : null;
         if (!o || p.who && !o.name) return null;
         const many = isPlural(o.w) && !o.name;
         if (o.name && (p.i !== ws.length - 1 || !(LINE_PREP.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase()) || LINE_ON.test(ws[p.i - (p.det ? 2 : 1)]?.toLowerCase())))) return null;
@@ -135,7 +135,7 @@
         if (add) {
           if (o.name) return null;
           const a = add.a.length ? pick(add.a) : null, by = add.o.length ? pick(add.o) : null;
-          if (by && (!a || Math.random() < 0.4)) { w = ownerForm(by.w) + w; own.unshift([by.w, add.src(by.w)]); } else if (a) { w = a.w + w; own.unshift([a.w, add.src(a.w)]); } else return null;
+          if (by && (!a || dice() < 0.4)) { w = ownerForm(by.w) + w; own.unshift([by.w, add.src(by.w)]); } else if (a) { w = a.w + w; own.unshift([a.w, add.src(a.w)]); } else return null;
         }
         const det = ws[p.i - 1], bare = o.name || (add && own[0][0] !== o.w && w.startsWith(ownerForm(own[0][0])) && THEMES.NAMES.has(own[0][0]));
         ws[p.i] = w;
@@ -175,11 +175,11 @@
     }
     function knitTale(c) {
       const l = (c.picks || []).slice(0, 3);
-      if (l.length < 2 || c.tone !== "epic" && Math.random() < 0.05 || l.some(e => ["meta", "build", "quote", "class", "league", "expansion"].includes(e.cat)) || l.filter(e => e.cat === "own").length > 1) return null;
+      if (l.length < 2 || c.tone !== "epic" && dice() < 0.05 || l.some(e => ["meta", "build", "quote", "class", "league", "expansion"].includes(e.cat)) || l.filter(e => e.cat === "own").length > 1) return null;
       const all = l.map(e => knitParts(e, c));
       if (curClass) all.push(knitClass(c));
       // CI, HH, RF: when there is much to say. Never in Epic
-      if (c.tone !== "epic") l.forEach((e, i) => { const w = SHORT_OF.get(e.name.toLowerCase()); if (w && Math.random() < (all.length > 3 ? 0.3 : 0.15)) { all[i].n = [{ w, short: true, named: true }]; all[i].o = []; } });
+      if (c.tone !== "epic") l.forEach((e, i) => { const w = SHORT_OF.get(e.name.toLowerCase()); if (w && dice() < (all.length > 3 ? 0.3 : 0.15)) { all[i].n = [{ w, short: true, named: true }]; all[i].o = []; } });
       const open = KNITS.filter(k => k[0].length === all.length);
       let best = null, top = -99, good = 0;
       for (let i = 0; i < 130 && good < 8; i++) {
@@ -194,7 +194,7 @@
         const r = mixName("knit", n, words, c.recent);
         if (!r) continue;
         good++;
-        const score = 1.1 * x.filter(p => p.named || p.name).length + 0.5 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - Math.max(0, n.length - 19) * 0.25 - x.filter(p => CLUMSY.test(p.w)).length - 0.9 * x.filter(p => HUE.test(p.w)).length + soundsWell(x.map(p => p.w)) + 0.9 * fitTogether(x.map(p => p.w)) + Math.random() * 1.6;
+        const score = 1.1 * x.filter(p => p.named || p.name).length + 0.5 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - Math.max(0, n.length - 19) * 0.25 - x.filter(p => CLUMSY.test(p.w)).length - 0.9 * x.filter(p => HUE.test(p.w)).length + soundsWell(x.map(p => p.w)) + 0.9 * fitTogether(x.map(p => p.w)) + dice() * 1.6;
         if (score > top) { top = score; best = r; }
       }
       return best;

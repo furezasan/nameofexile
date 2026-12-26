@@ -62,7 +62,7 @@
       return thingDeeds.get(e.id);
     }
     // What a pick does to others: fire burns, a grave buries
-    function mixDeeds(e) { const mine = ownDeeds(e); const a = activeOf(e), l = a && a.did.length ? a.did : e.themes.flatMap(t => DEEDS[t.replace("#", "")] || []); const all = l.filter(w => okWord(w) && !NOT_DEED.test(w)); return mine.length && (!all.length || Math.random() < 0.6) ? mine.map(d => d.past) : all; }
+    function mixDeeds(e) { const mine = ownDeeds(e); const a = activeOf(e), l = a && a.did.length ? a.did : e.themes.flatMap(t => DEEDS[t.replace("#", "")] || []); const all = l.filter(w => okWord(w) && !NOT_DEED.test(w)); return mine.length && (!all.length || dice() < 0.6) ? mine.map(d => d.past) : all; }
     const FOES = "fire cold|fire sea|fire nature|holy chaos|holy undead|holy void|sun night|templar vaal|karui templar|nature undead|war holy".split("|").map(x => x.split(" ")), FOE_DEEDS = ["Defied", "Outlived", "Swallowed", "Tamed", "Doused", "Feared"];
     const mixOf = (w, name) => (name || (isPlural(w) && !/^(?:Atlas|Chaos)$/.test(w)) || MIX_MASS.has(w) || OF_HELD.has(w.toLowerCase()) || UNCOUNTED.test(w) ? "Of" : "OfThe") + w;
     const ownerForm = w => (/s$/.test(w) ? w : w + "s");
@@ -78,11 +78,11 @@
       const link = x => (x ? { id: (x.real ? x.real.real || x.real : x).id, name: x.name, cat: x.cat } : null);
       return { name, template: "mix-" + kind, pattern: null, parts: parts.map(p => ({ word: p.w, source: link(p.src), ...(p.kin ? { kin: true } : {}) })), variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }
-    const shuffled = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    const shuffled = l => l.map(x => [dice(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     // A noun for a pick: its own name, or (if it need not be there by name) a word around it
     function mixThing(e, game, near) {
       const o = mixNoun(e), n = MIX_KEEP.has(e.cat) ? [] : mixWords(e, game).n;
-      return o && (!n.length || Math.random() < near) ? o : n.length ? { w: pick(n), name: false } : null;
+      return o && (!n.length || dice() < near) ? o : n.length ? { w: pick(n), name: false } : null;
     }
     const MIX = {
       // The quality of one, the thing of another, and the third it belongs to. With two picks the capsule gives the quality
@@ -94,22 +94,22 @@
         if (!z && !c.capsule) return null;
         const side = z ? null : classSide(c.eyes, c.game), looks = z ? (MIX_KEEP.has(z.cat) ? [] : mixWords(z, c.game).a) : side.a.filter(okWord), t = y ? mixThing(y, c.game, 0.6) : null;
         if (!t || (t.name && y.cat !== "unique")) return null;
-        if (z && (!looks.length || Math.random() < 0.18)) {      // two things in one: TuskTotemOfKitava
+        if (z && (!looks.length || dice() < 0.18)) {      // two things in one: TuskTotemOfKitava
           const f = mixThing(z, c.game, 0.5);
           if (!f || f.name) return null;
-          const all = [[f.w, z], [t.w, y], [o.w, x]], both = Math.random() < 0.65 && mixName("image", f.w + "And" + t.w + mixOf(o.w, o.name), all, c.recent);      // TuskAndTotemOfKitava when it fits
+          const all = [[f.w, z], [t.w, y], [o.w, x]], both = dice() < 0.65 && mixName("image", f.w + "And" + t.w + mixOf(o.w, o.name), all, c.recent);      // TuskAndTotemOfKitava when it fits
           return both || (f.w.length + t.w.length <= 12 && f.w.length <= 7 && !/s$/.test(f.w) ? mixName("image", f.w + t.w + mixOf(o.w, o.name), all, c.recent) : null);
         }
         if (!looks.length) return null;
         const a = pick(looks), src = z || side.src(a);
         if (!src) return null;
-        if (o.name && Math.random() < 0.45) return mixName("image", ownerForm(o.w) + a + t.w, [[o.w, x], [a, src], [t.w, y]], c.recent);      // KitavasBloodredCyclone
+        if (o.name && dice() < 0.45) return mixName("image", ownerForm(o.w) + a + t.w, [[o.w, x], [a, src], [t.w, y]], c.recent);      // KitavasBloodredCyclone
         return mixName("image", a + t.w + mixOf(o.w, o.name), [[a, src], [t.w, y], [o.w, x]], c.recent);
       },
       // One does what the other is about to the third: fire burns. Without a third the capsule does it; two that are opposites need no other verb
       deed(c) {
         const l = shuffled(c.picks), who = l.find(e => ["god", "boss", "beast", "own"].includes(e.cat) && mixNoun(e));
-        if (l.length === 2 && !c.capsule || l.length === 2 && Math.random() < 0.25) {
+        if (l.length === 2 && !c.capsule || l.length === 2 && dice() < 0.25) {
           const has = (e, t) => e.themes.includes(t), foes = FOES.map(([p, q]) => [l.find(e => has(e, p) && !has(e, q)), l.find(e => has(e, q) && !has(e, p))]).find(([p, q]) => p && q);
           if (!foes) return null;
           const [x, y] = shuffled(foes), a = mixThing(x, c.game, 0.7), b = mixThing(y, c.game, 0.7);
@@ -118,11 +118,11 @@
         const rest = l.length > 2 ? l.filter(e => e !== who) : l, v = rest.find(e => !MIX_KEEP.has(e.cat) && mixDeeds(e).length), y = rest.find(e => e !== v);
         if (!v || !y || (l.length > 2 && !who)) return null;
         const b = mixThing(y, c.game, 0.65), p = who && l.length > 2 ? null : THEMES.patronOf(c.eyes, c.game), titles = p ? p.titles.filter(okWord) : [], did = pick(mixDeeds(v));
-        const side = l.length > 2 || !curClass || Math.random() < 0.3 ? null : classSide(c.eyes, c.game), by = side && (side.who.length && Math.random() < 0.4 ? pick(side.who) : pick(side.n.filter(w => okWord(w) && !isPlural(w)).concat("")));      // GeonorIgnitedPal, TheRitualistIgnitedPal
+        const side = l.length > 2 || !curClass || dice() < 0.3 ? null : classSide(c.eyes, c.game), by = side && (side.who.length && dice() < 0.4 ? pick(side.who) : pick(side.n.filter(w => okWord(w) && !isPlural(w)).concat("")));      // GeonorIgnitedPal, TheRitualistIgnitedPal
         const a = by ? { w: by, name: false, src: side.src(by) } : l.length > 2 ? { ...mixNoun(who), src: who } : titles.length ? { w: pick(titles), name: false, src: capsuleSrc(c.eyes) } : null;
         if (!a || !b || !a.src) return null;
         const all = [[a.w, a.src], [did, v], [b.w, y]], head = (a.name || THEMES.NAMES.has(a.w) ? "" : "The") + a.w + did, the = mixOf(b.w, b.name).length > b.w.length + 2;
-        return (the && Math.random() < 0.6 && mixName("deed", head + "The" + b.w, all, c.recent)) || mixName("deed", head + b.w, all, c.recent);
+        return (the && dice() < 0.6 && mixName("deed", head + "The" + b.w, all, c.recent)) || mixName("deed", head + b.w, all, c.recent);
       },
       // A relative stands in for one pick while another keeps its name: BlackheartVortex, BurningVortexOfBlackheart
       swap(c) {
@@ -133,7 +133,7 @@
         const k = pick(kin), a = mixWords(x, c.game).a;
         if (!a.length && x.cat === "skill" && o.w.length + k.length < 19) return mixName("swap", o.name ? ownerForm(o.w) + k : o.w + k, [[o.w, y], [k, x, true]], c.recent);      // a skill's relatives do the same thing: Whirlwind for Cyclone
         if (!a.length) return null;      // any other relative alone says too little
-        const q = pick(a); if (o.name && Math.random() < 0.45) return mixName("swap", ownerForm(o.w) + q + k, [[o.w, y], [q, x], [k, x, true]], c.recent); return mixName("swap", q + k + mixOf(o.w, o.name), [[q, x], [k, x, true], [o.w, y]], c.recent);
+        const q = pick(a); if (o.name && dice() < 0.45) return mixName("swap", ownerForm(o.w) + q + k, [[o.w, y], [q, x], [k, x, true]], c.recent); return mixName("swap", q + k + mixOf(o.w, o.name), [[q, x], [k, x, true], [o.w, y]], c.recent);
       },
       // Someone close to one pick owns the other: KaomsAegis
       heir(c) {
@@ -152,7 +152,7 @@
         const w = pick(l), a = mixWords(y, c.game).a;
         if (!a.length) return null;
         const q = pick(a);
-        return o.name && Math.random() < 0.45 ? mixName("meet", ownerForm(o.w) + q + w, [[o.w, owner], [q, y], [w, x, true]], c.recent) : mixName("meet", q + w + mixOf(o.w, o.name), [[q, y], [w, x, true], [o.w, owner]], c.recent);
+        return o.name && dice() < 0.45 ? mixName("meet", ownerForm(o.w) + q + w, [[o.w, owner], [q, y], [w, x, true]], c.recent) : mixName("meet", q + w + mixOf(o.w, o.name), [[q, y], [w, x, true], [o.w, owner]], c.recent);
       },
       // Somebody, what they wear and what they are: PalTheRubyOracle, PalOfRubyAndRaven, RubyAndRavenOfPal
       bond(c) {
@@ -160,7 +160,7 @@
         if (!o || (!z && !c.capsule)) return null;
         // Two names and a thing: KitavasVortexOfPal, PalTheVortexOfKitava
         const n2 = [y, z].filter(Boolean).find(e => { const m = mixNoun(e); return m && (m.name || MIX_KEEP.has(e.cat)); });
-        if (n2 && (z || !o.name || y.cat !== "unique" || Math.random() < 0.55)) {
+        if (n2 && (z || !o.name || y.cat !== "unique" || dice() < 0.55)) {
           const m = mixNoun(n2), r = [y, z].find(e => e && e !== n2), cw = r ? mixWords(r, c.game) : classSide(c.eyes, c.game), rs = w => r || cw.src(w), rn = r && mixNoun(r), t = pick(cw.n.filter(w => okWord(w) && !THEMES.NAMES.has(w)).concat(rn && !rn.name ? [rn.w, rn.w] : [])), a = pick(cw.a.filter(okWord)), [p, q] = shuffled([[o.w, x], [m.w, n2]]);
           const l = [t && [ownerForm(p[0]) + t + "Of" + q[0], [p, [t, rs(t)], q], 3], t && MIX_KEEP.has(p[1].cat) && [p[0] + "The" + t + "Of" + q[0], [p, [t, rs(t)], q], 1.5], t && [t + "Of" + p[0] + "And" + q[0], [[t, rs(t)], p, q], 1], t && [p[0] + q[0] + t, [p, q, [t, rs(t)]], 1], a && [a + p[0] + "Of" + q[0], [[a, rs(a)], p, q], 1.5], a && [p[0] + "And" + a + q[0], [p, [a, rs(a)], q], 1.5], a && [ownerForm(p[0]) + a + q[0], [p, [a, rs(a)], q], 2]].filter(w => w && w[0].length <= MAX_LEN);
           if (!r && cw.who.length) {
@@ -195,6 +195,6 @@
         const [x, y] = shuffled(c.picks), o = mixThing(x, c.game, 0.75), who = MIX_KEEP.has(y.cat) ? [] : mixWords(y, c.game).who;
         if (!o || !who.length) return null;
         const w = pick(who), one = /[^s]s$/.test(o.w) && !o.name ? o.w.slice(0, -1) : o.w;
-        return o.w.length + w.length > 18 ? null : mixName("maker", (!o.name && Math.random() < 0.3 ? "The" : "") + (isPlural(o.w) ? one : o.w) + w, [[isPlural(o.w) ? one : o.w, x], [w, y]], c.recent);
+        return o.w.length + w.length > 18 ? null : mixName("maker", (!o.name && dice() < 0.3 ? "The" : "") + (isPlural(o.w) ? one : o.w) + w, [[isPlural(o.w) ? one : o.w, x], [w, y]], c.recent);
       }
     };

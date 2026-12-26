@@ -22,7 +22,7 @@
     speedrun: ["My", "Your", "Average", "WorldRecord", "Daily", "Casual", "Any", "Glitched"]
   };
   function frame(core, kind) {
-    if (Math.random() < 0.5) return core;
+    if (dice() < 0.5) return core;
     const f = pick(FRAMES[kind]);
     const art = /A$/.test(f) && vowelSound(core) ? "n" : "";     // ImAn, JustAn
     return f + art + core;

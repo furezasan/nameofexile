@@ -1,7 +1,7 @@
   /* Reading memes */
   const READ_THINGS = ["Tooltip", "Guide", "PatchNotes", "Wiki", "Mods", "Tree", "Filter", "Manifesto", "Quest", "Dialogue", "Map Mods", "Gem Text", "Stash"];
   function reading(who) {
-    const t = lettersOnly(pick(READ_THINGS).split(" ").map(cap).join("")), r = Math.random();
+    const t = lettersOnly(pick(READ_THINGS).split(" ").map(cap).join("")), r = dice();
     const pl = who === "Exile" ? "Exiles" : plural(who);
     const forms = [
       "ReadingIsOp", "ReadingIsOverrated", "ReadingIsHard", "ReadingIsForNerds", "LiteracyIsOp", "LiteracyIsBroken", "ICantRead",
@@ -18,7 +18,7 @@
   const MAXXABLE = ["Dps", "Life", "Block", "Res", "Es", "Armour", "Evasion", "Speed", "Crit", "Loot", "Quant", "Rarity", "Spirit", "Mana",
     "Aura", "Charge", "Leech", "Damage", "Juice", "Sanity", "Aura", "Minion", "Totem"];
   function hype(a) {
-    const r = Math.random(), isPl = /[^su]s$/.test(a);
+    const r = dice(), isPl = /[^su]s$/.test(a);
     if (r < 0.4) return pick(HYPE_PRE) + a;                                       // GigaTotems, PeakRitualist
     if (r < 0.6) return pick(TIERS_ALL) + a;                                      // STierMinions
     if (r < 0.75) return a + (isPl ? "Are" : "Is") + pick(TIERS_ALL);             // TotemsAreFTier
@@ -35,7 +35,7 @@
     "Hours", "Regrets", "Waystones", "Keys", "Supports", "Gems"];
   const isCount = a => LACK_COUNT.includes(a) || /[^s]s$/.test(a);
   function zeroName(a) {
-    const r = Math.random();
+    const r = dice();
     if (a === "Dps" && r < 0.5) return pick(["ZDPS", "ZeroDps", "ZDPS", "NoDps"]) + pick(["", "", "Andy", "Gang", "Club", "Build", "Gaming", "Enjoyer"]);
     if (r < 0.55) return "Zero" + a + pick(["", "", "", "Andy", "Gang", "Club", "Build", "Enjoyer", "Needed", "Required", "Left", "Again"]);
     if (r < 0.75) return "Zero" + a + "Zero" + pick(LACK_MASS.concat(LACK_COUNT).filter(x => x !== a && x.length <= 8));   // ZeroLifeZeroRegrets
@@ -44,8 +44,8 @@
   const DEVOTED = ["Martyr", "Martyr", "Pilgrim", "Widow", "Penitent", "Apostate", "Orphan", "Zealot", "Disciple", "Confessor", "Envoy", "Traitor"];
   // DiedToKitava, FlattenedByKitava, LostADuelToARhoa
   function deathName(p) {
-    const a = p.w, beast = p.src && p.src.cat === "beast", x = beast && !isMany(a) ? an("A", a) + a : a, r = Math.random();
-    if (r < 0.3) return "DiedTo" + a + (Math.random() < 0.3 ? "Again" : "");
+    const a = p.w, beast = p.src && p.src.cat === "beast", x = beast && !isMany(a) ? an("A", a) + a : a, r = dice();
+    if (r < 0.3) return "DiedTo" + a + (dice() < 0.3 ? "Again" : "");
     if (p.src && (beast || p.src.cat === "boss")) return pick(["FlattenedBy", "OneShotBy", "LostADuelTo", "HumbledBy", "DeletedBy", "FoldedBy", "ClappedBy", "BulliedBy", "SentToTownBy", "GotSmackedBy"]) + x;
     return pick(["BlameIt" + "On" + a, "DeletedBy" + a, "OneShotBy" + a, "Ripped" + "To" + a, "LostAgainTo" + a, "SentToTownBy" + a, a + "GotMeAgain"]);
   }
@@ -54,7 +54,7 @@
     return head + a + (/^(Too|Not|Out|Running|Who)/.test(head) ? pick(["", "", "", "Again"]) : "");
   }
   function noName(a) {
-    const r = Math.random();
+    const r = dice();
     if (r < 0.35) return "No" + a + pick(["Gang", "Club", "Build", "Squad", "Andy", "Needed", "Required", "Allowed", "Problem", "Issues", "Zone", "Life"]).replace(/^Life$/, a === "Life" ? "Club" : "Life");
     if (r < 0.55) return "No" + a + "No" + pick(["Problem", "Problems", "Regrets", "Mirror", "Loot", "Fun", "Glory", "Death", "Drama", "Mercy"].filter(x => !x.startsWith(a.replace(/s$/, "")))); // NoLifeNoProblem
     if (r < 0.7) return "NoMore" + a;
@@ -68,7 +68,7 @@
   const CANNOT_BE = ["Stunned", "Frozen", "Shocked", "Ignited", "Poisoned", "Cursed", "Chilled", "Slowed", "Killed", "Stopped",
     "Nerfed", "Saved", "Helped", "Reasoned", "Bothered", "Trusted", "Carried", "Fixed", "Healed", "Loved", "Blinded", "Leeched", "Evaded", "Blocked"];
   function immune(a) {
-    const r = Math.random();
+    const r = dice();
     if (r < 0.3) return "ImmuneTo" + a;                                                   // ImmuneToFun
     if (r < 0.45) return a + pick(["Immune", "Immunity", "Proof"]);                       // FreezeImmune
     if (r < 0.6) return pick(["Negated", "Negates", "Negating"]) + a;                     // NegatedDamage
@@ -91,7 +91,7 @@
     "Overtuned", "Underrated", "Cracked", "Cooked", "Washed", "Goated"];
   function verdict(a) {
     const plural = /[^su]s$/.test(a) && !/(chaos|arms|ssf|cwdt|glass|bliss|abyss|xesht|ares|fortress)$/i.test(a);
-    const is = plural ? "Are" : "Is", v = pick(VERDICTS), r = Math.random();
+    const is = plural ? "Are" : "Is", v = pick(VERDICTS), r = dice();
     if (r < 0.55) return a + is + v;                                   // MinionsAreOp
     if (r < 0.8) return a + is + v + "Actually";                       // FrostWallIsGoodActually
     if (r < 0.92) return a + is + "Actually" + v;                      // RitualistIsActuallyBusted
@@ -102,7 +102,7 @@
     "Reddit", "TheWiki", "TheLivestream", "Teasers", "TheGuide", "TierLists", "Showcases", "TradeChat"];
   function bait(a) {
     const plural = /[^su]s$/.test(a) && !/(chaos|arms|ssf|cwdt|glass|bliss|abyss|xesht|ares|fortress)$/i.test(a);
-    const r = Math.random();
+    const r = dice();
     if (r < 0.35) return a + (plural ? "AreBait" : "IsBait");                       // TrapsAreBait
     if (r < 0.5) return a + (plural ? "WereBait" : "WasBait");                      // ToxicRainWasBait
     if (r < 0.62) return a + (plural ? "AreBaitActually" : "IsBaitActually");

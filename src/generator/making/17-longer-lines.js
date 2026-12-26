@@ -5,7 +5,7 @@
       if (l.length < 2 || line.length > 1 || l.some(e => e.cat === "class")) return null;
       slotsOf(c.game);
       // A quote, a joke, a build or a league beside another pick, seen by the class: LuckAndHexForKitava. The other patterns leave the class out of these
-      if (curClass && !PLAIN(l) && Math.random() < (line.length ? 0.5 : 0.7)) for (let k = 0; k < 12; k++) {
+      if (curClass && !PLAIN(l) && dice() < (line.length ? 0.5 : 0.7)) for (let k = 0; k < 12; k++) {
         const r = fuseTale(c.game, c.recent, c.picks, c.eyes), ws = r && r.parts.map(p => [p.word, p.source && byId.get(p.source.id)]);
         if (!r || ws.some(w => !w[1]) || ws.map(w => w[0]).join("").length < r.name.length - 5 || !l.every(e => ws.some(w => w[1] === e))) continue;
         const t = addRest(r.name, ws, [knitClass(c)], c, true), made = t && t.words.every(w => w[1]) && mixName("rest", t.name, t.words, c.recent);
@@ -13,7 +13,7 @@
       }
       const wordsOf = e => {
         const named = ["meta", "build", "expansion", "league"].includes(e.cat), o = e.cat === "own" ? { w: e.name, name: true } : named ? (w => w && { w, name: true })(shortWord(e, true)) : mixNoun(e), out = o && okWord(o.w) ? [{ w: o.w, name: !!o.name || THEMES.NAMES.has(o.w), src: e }] : [];
-        return named || e.cat === "own" || ["boss", "god"].includes(e.cat) || out.length && Math.random() < 0.7 ? out : out.concat(wordsFor(e, c.game).slice(0, 12));
+        return named || e.cat === "own" || ["boss", "god"].includes(e.cat) || out.length && dice() < 0.7 ? out : out.concat(wordsFor(e, c.game).slice(0, 12));
       };
       const all = l.filter(e => e.cat !== "quote").map(e => ({ e, words: wordsOf(e) }));
       if (all.some(x => !x.words.length)) return null;
@@ -35,11 +35,11 @@
         if (o.some((x, j) => o.some((y, k) => k < j && sameSaid(x.w, y.w)))) continue;
         const add = (t, src) => t && bits.push({ t: cap(t), src });
         let from;
-        if (Math.random() < 0.8) {
+        if (dice() < 0.8) {
           const s = pick(P.acts); if (!s || !here(s.q) || used2.includes(s.q.id) || c.tone === "epic" && SALTY.test(s.q.full)) continue;
           const many = isPlural(A.w) && !A.name, v = many === s.many ? s.verb : flip(s.verb, many); if (!v) continue;
           from = s.q;
-          if (C && Math.random() < 0.5) { if (!C.name) continue; add(ownerForm(C.w), C.src); } else if (!much(A) && Math.random() < 0.7) add("The", s.q);
+          if (C && dice() < 0.5) { if (!C.name) continue; add(ownerForm(C.w), C.src); } else if (!much(A) && dice() < 0.7) add("The", s.q);
           add(A.w, A.src); if (C && bits.length < 2) { add("And", null); add(C.w, C.src); if (!many) continue; }
           add(v, s.q); add(s.prep, s.q); if (s.det && !B.name) add(s.det, s.q); else if (!much(B)) add("The", s.q); add(B.w, B.src);
         } else {
@@ -115,9 +115,9 @@
       const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god"].includes(word.src.cat)) || CREATURES.has(word.src.cat) && (word.src.cat !== "class" || word.src.name === word.w), the = word.name || many || MUCH.test(last) || UNCOUNTED.test(last) ? "" : "The";
       const kind = pickWeighted(["mood", "look", "order", "does", "jest"], k => ({ mood: folk && !many ? 4 : 0, look: many || !folk ? 3 : 2, order: 2, does: folk ? 1.2 : 0.8, jest: c.tone === "epic" || !folk || many ? 0 : c.tone === "silly" ? 1 : 0.4 })[k]);
       const here = q => q.game === "b" || q.game === c.game, mine = q => curClass && (q.desc || "").toLowerCase().includes(curClass + " line"), all = [...midLines[kind]].filter(([w]) => c.tone !== "epic" || !JOKED.test(w)).map(([w, l]) => [w, l.filter(here)]).filter(([, l]) => l.length), own = all.filter(([, l]) => l.some(mine));
-      const s = pick(own.length > 2 && Math.random() < 0.35 ? own : all);
+      const s = pick(own.length > 2 && dice() < 0.35 ? own : all);
       if (!s) return null;
-      const q = pick(s[1].some(mine) ? s[1].filter(mine) : s[1]), w = cap(s[0]), never = kind === "order" && LINE_WORDS.never.split(" ").includes(s[0]) && Math.random() < 0.5, ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat });
+      const q = pick(s[1].some(mine) ? s[1].filter(mine) : s[1]), w = cap(s[0]), never = kind === "order" && LINE_WORDS.never.split(" ").includes(s[0]) && dice() < 0.5, ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat });
       const a = kind === "does" ? the : (never ? "Never" : "") + w + (kind === "order" ? the : ""), b = kind !== "does" ? "" : many ? w : w + (/(?:s|sh|ch|x)$/.test(w) ? "es" : "s"), name = a + word.w + b;
       if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || fullNames.has(name.toLowerCase()) || sameSaid(w, word.w) || kind === "look" && THEMES.themesOfWord(w).some(t => THEMES.themesOfText(splitCamel(word.w).join(" ")).includes(t)) || !valid(name, [{ w, pos: kind === "mood" || kind === "look" ? "a" : "n", src: q }, { w: word.w, pos: "n", src: word.src }], {})) return null;
       return { name, template: "told-state", pattern: null, parts: [...(a && a !== "The" || !b ? [{ word: a, source: ref(q) }] : a ? [{ word: a, source: null }] : []), { word: word.w, source: ref(word.src) }, ...(b ? [{ word: b, source: ref(q) }] : [])], variants: variants(name, splitCamel(name), { id: "quote" }) };
@@ -126,8 +126,8 @@
     // The class or whom it serves, as the lines would have it: TheKing for a Ritualist, else TheHuntress
     function servedBy(c) {
       if (!curClass) return null;
-      const asc = curAsc, p = asc && THEMES.patronOf(asc, c.game), t = p && Math.random() < 0.7 ? (p.titles || []).filter(w => okWord(w) && w.length < 9 && !/s$/.test(w)) : [];
-      const w = t.length ? pick(t.slice(0, 2)) : /\W/.test(curAsc || "") || !curAsc || Math.random() < 0.3 ? cap(curClass) : cap(curAsc), src = classEntry(curAsc || curClass, c.game) || classEntry(curClass, c.game);
+      const asc = curAsc, p = asc && THEMES.patronOf(asc, c.game), t = p && dice() < 0.7 ? (p.titles || []).filter(w => okWord(w) && w.length < 9 && !/s$/.test(w)) : [];
+      const w = t.length ? pick(t.slice(0, 2)) : /\W/.test(curAsc || "") || !curAsc || dice() < 0.3 ? cap(curClass) : cap(curAsc), src = classEntry(curAsc || curClass, c.game) || classEntry(curClass, c.game);
       return src && okWord(w) ? { w, src, name: THEMES.NAMES.has(w) } : null;
     }
     /* The rest of a line, without who it was about: "...against the tide" -> CycloneAgainstTheTide, "You will not stand in my way" -> KitavaWillNotStandInMyWay,
@@ -154,7 +154,7 @@
       }
       const last = splitCamel(word.w).pop(), many = !word.name && isPlural(last), folk = word.name && (THEMES.NAMES.has(word.w) || ["boss", "god", "own"].includes(word.src.cat)) || CREATURES.has(word.src.cat), the = word.name || many || MUCH.test(last) || UNCOUNTED.test(last) ? "" : "The";
       const kind = pickWeighted(["tail", "can", "is", "call"], k => ({ tail: 4, can: folk ? 3 : 1, is: many ? 0 : folk ? 1.5 : 0.4, call: folk ? 1.2 : 0.8 })[k]);
-      const l = restLines[kind].filter(x => (x.q.game === "b" || x.q.game === c.game) && !(c.tone === "epic" && SALTY.test(x.q.full))), own = curClass ? l.filter(x => (x.q.desc || "").toLowerCase().includes(curClass + " line")) : [], x = pick(own.length > 4 && Math.random() < 0.35 ? own : l);
+      const l = restLines[kind].filter(x => (x.q.game === "b" || x.q.game === c.game) && !(c.tone === "epic" && SALTY.test(x.q.full))), own = curClass ? l.filter(x => (x.q.desc || "").toLowerCase().includes(curClass + " line")) : [], x = pick(own.length > 4 && dice() < 0.35 ? own : l);
       if (!x) return null;
       const ref = y => ({ id: (y.real || y).id, name: y.name, cat: y.cat }), said = x.w.map(w => cap(lettersOnly(w))).join(""), a = kind === "call" ? said + the : kind === "tail" ? "" : the, b = kind === "call" ? cap(x.end || "") : said, name = a + word.w + b;
       if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || fullNames.has(name.toLowerCase()) || splitCamel(said).some(w => w.length > 2 && sameSaid(w, word.w)) || !valid(name, [{ w: word.w, pos: "n", src: word.src }, { w: (b || a) + "line", pos: "n", src: x.q }], {})) return null;
@@ -170,7 +170,7 @@
         lineCloses = new Map(); const re = new RegExp(" (" + [...new Set(LINE_CLOSES.flatMap(x => x[1].split("|")))].sort((x, y) => y.length - x.length).join("|") + ")$");
         for (const q of entries) if (q.cat === "quote" && / \S+ /.test(q.name)) { const m = re.exec(q.name.toLowerCase()); if (m) keepIn(lineCloses, m[1], q); }
       }
-      const fits = row[1].split("|").map(w => [w, (lineCloses.get(w) || []).filter(here)]).filter(x => x[1].length), kept = fits.find(x => x[1].includes(from)), x = kept && Math.random() < 0.7 ? kept : pick(fits);
+      const fits = row[1].split("|").map(w => [w, (lineCloses.get(w) || []).filter(here)]).filter(x => x[1].length), kept = fits.find(x => x[1].includes(from)), x = kept && dice() < 0.7 ? kept : pick(fits);
       if (!x) return null;
       const mine = curClass ? x[1].filter(q => (q.desc || "").toLowerCase().includes(curClass + " line")) : [];
       return { w: x[0].split(" ").map(cap).join(""), q: x === kept ? from : pick(mine.length ? mine : x[1]) };
@@ -178,18 +178,18 @@
     function openTale(c, word) {
       if (!opened) { opened = true; for (const q of entries) if (q.cat === "quote" && / /.test(q.name)) { const f = LINE_OPENS.find(x => x.re.test(q.name)); if (f) { f.all.push(q); for (const m of (q.desc || "").matchAll(/([^,]+) line/g)) keepIn(f.by, m[1].trim().toLowerCase(), q); } } }
       if (REMAKE_DULL.test(word.w) && !(c.picks || []).some(e => e.full.includes(word.w))) return null;
-      const which = Math.random(), t = which < 0.3 ? stateTale(c, word) : which < (curClass && (c.picks || []).length ? 0.35 : 0.55) ? restTale(c, word) : null;      // with a pick and a class, the class has to show as well
+      const which = dice(), t = which < 0.3 ? stateTale(c, word) : which < (curClass && (c.picks || []).length ? 0.35 : 0.55) ? restTale(c, word) : null;      // with a pick and a class, the class has to show as well
       if (t) return t;
       const f = pickWeighted(LINE_OPENS.filter(x => x.all.length), x => (curClass && x.by.has(curClass) ? 5 : 1)), who = servedBy(c), here = q => (q.game === "b" || q.game === c.game) && !(c.tone === "epic" && SALTY.test(q.full)) && q.full.length < 34;
       const own = !f ? [] : curClass ? (f.by.get(curClass) || []).filter(here) : [], l = own.length || !f ? own : f.all.filter(here);
       if (!l.length) return null;
-      const form = pick(who && Math.random() < 0.6 ? f.theirs : f.mine), last = splitCamel(word.w).pop(), much = isPlural(last) || MUCH.test(last) || UNCOUNTED.test(last), many = isPlural(last) && !word.name;
+      const form = pick(who && dice() < 0.6 ? f.theirs : f.mine), last = splitCamel(word.w).pop(), much = isPlural(last) || MUCH.test(last) || UNCOUNTED.test(last), many = isPlural(last) && !word.name;
       if ((/\{m/.test(form) && !much) || (/OneMore|Last\{|No\{a|IAm|Final/.test(form) && much) || (word.name && /(?:Last|Your|My|OneMore|No|Final|Own)\{/.test(form)) || (many && /Isw|IsMy/.test(form)) || (/\{p|\{s/.test(form) && sameSaid(who.w, word.w)) || (/\{s/.test(form) && word.name)) return null;      // not TheArenasPiety
       const the = who && (who.name ? "" : "The") + who.w, put = s => s.replace("{p}", the).replace("{s}", the && (who.name ? ownerForm(who.w) : "The" + ownerForm(who.w)));
       const [a, b] = (word.name ? form.replace(/The(?=\{[am])/g, "") : form).split(/\{[am]\}/).map(put);
       if (b === undefined) return null;
       const first = (/^[A-Z][a-z]*/.exec(form) || [""])[0].toLowerCase(), same = q => q.name.toLowerCase().replace(/[^a-z ]/g, "").startsWith(first), needs = splitCamel(form.replace(/\{[^}]*\}/g, " ")).flatMap(w => w.split(" ")).filter(w => w && w !== "The"), said = q => " " + q.name.toLowerCase().replace(/[^a-z ]/g, "") + " ", has = (q, w) => said(q).includes(" " + w.toLowerCase() + " ") || /[a-z]{3}s$/.test(w) && said(q).includes(" " + w.toLowerCase().slice(0, -1) + " ") /* I want, TheMoonWants */, score = q => (first && same(q) ? 0.5 : 0) + needs.filter(w => has(q, w)).length, closest = list => { let top = 0; const s = list.map(q => { const n = score(q); if (n > top) top = n; return n; }); return top ? list.filter((q, i) => s[i] === top) : []; }, alike = closest(l), wide = alike.length ? alike : closest(f.all.filter(here)), q = pick(wide.length ? wide : l), ref = x => ({ id: (x.real || x).id, name: x.name, cat: x.cat });
-      const end = !b && Math.random() < 0.4 ? closeOf(a, q, c) : null, close = end && (a + word.w + end.w).length <= MAX_LEN && !splitCamel(end.w).some(x => sameSaid(x, word.w) || splitCamel(a).includes(x)) ? end : null, name = a + word.w + b + (close ? close.w : "");
+      const end = !b && dice() < 0.4 ? closeOf(a, q, c) : null, close = end && (a + word.w + end.w).length <= MAX_LEN && !splitCamel(end.w).some(x => sameSaid(x, word.w) || splitCamel(a).includes(x)) ? end : null, name = a + word.w + b + (close ? close.w : "");
       if (name.length > MAX_LEN || c.recent.has(name.toLowerCase()) || !valid(name, [{ w: word.w, pos: "n", src: word.src }, { w: a + "line", pos: "n", src: q }], {})) return null;
       const worded = s => { const o = []; for (const w of splitCamel(s)) { const src = w === "The" ? (has(q, w) ? ref(q) : null) : has(q, w) ? ref(q) : null, last = o[o.length - 1]; if (last && !last.source === !src) last.word += w; else o.push({ word: w, source: src }); } return o; };
       const bits = s => { const i = who && /\{[ps]/.test(form) ? s.indexOf(who.w) : -1; if (!s) return []; if (i < 0) return worded(s); const e = i + who.w.length; return [...(s.slice(0, i) ? worded(s.slice(0, i)) : []), { word: s.slice(i, e), source: ref(who.src) }, ...(s.slice(e).replace(/^s/, "") ? worded(s.slice(e).replace(/^s/, "")) : [])]; };
@@ -201,23 +201,23 @@
       if (e && ["quote", "class"].includes(e.cat)) return null;
       let word;
       if (!e) {      // nothing picked: the class's own gear, gods and skills go into what the class says
-        const side = curClass ? classSide(c.eyes, c.game) : null, god = side && side.who.length && Math.random() < 0.45, w = side ? pick(god ? side.who : side.n) : null, boss = side ? null : namedNear(c), bw = boss && companyWord(boss);
+        const side = curClass ? classSide(c.eyes, c.game) : null, god = side && side.who.length && dice() < 0.45, w = side ? pick(god ? side.who : side.n) : null, boss = side ? null : namedNear(c), bw = boss && companyWord(boss);
         word = w ? { w, name: god || THEMES.NAMES.has(w), src: side.src(w) } : bw && THEMES.NAMES.has(bw.w) ? { w: bw.w, name: true, src: boss } : null;
       } else {
-        const o = e.cat === "own" ? { w: e.name, name: true } : ["meta", "build", "expansion"].includes(e.cat) ? (x => x && { w: x, name: true })(shortWord(e, true)) : mixNoun(e), n = MIX_KEEP.has(e.cat) || ["meta", "build"].includes(e.cat) ? [] : mixWords(e, c.game).n, two = Math.random() < 0.3 ? phrasePair(e, 14) : null;
-        word = two ? { w: two, name: false } : o && (!n.length || Math.random() < 0.7) ? o : n.length ? { w: pick(n), name: false } : null;
+        const o = e.cat === "own" ? { w: e.name, name: true } : ["meta", "build", "expansion"].includes(e.cat) ? (x => x && { w: x, name: true })(shortWord(e, true)) : mixNoun(e), n = MIX_KEEP.has(e.cat) || ["meta", "build"].includes(e.cat) ? [] : mixWords(e, c.game).n, two = dice() < 0.3 ? phrasePair(e, 14) : null;
+        word = two ? { w: two, name: false } : o && (!n.length || dice() < 0.7) ? o : n.length ? { w: pick(n), name: false } : null;
         if (word) word = { ...word, src: e };
       }
       if (word && other && !["quote", "class"].includes(other.cat)) {      // two picks in one line: FearKitavaAndCyclone
         const y = other.cat === "own" ? { w: other.name } : ["meta", "build", "expansion"].includes(other.cat) ? { w: shortWord(other, true) } : mixNoun(other);
         if (y && y.w && okWord(y.w) && word.w.length + y.w.length < 16 && !sameSaid(word.w, y.w) && !sameSaid(y.w, word.w)) {
-          const by = Math.random() < 0.7 ? "And" : "Of", both = [[word.w, e], [by, null], [y.w, other]];
+          const by = dice() < 0.7 ? "And" : "Of", both = [[word.w, e], [by, null], [y.w, other]];
           word = { w: word.w + by + y.w, name: true, src: e, both };
         }
       }
       if (word && NO_THING.test(word.w) && !(e && e.cat === "own")) return null;
       if (!word || !word.w || !(word.both || okWord(word.w)) && !(e && e.cat === "own")) return null;
-      if (!word.both && Math.random() < 0.4) return openTale(c, word);
+      if (!word.both && dice() < 0.4) return openTale(c, word);
       const themes = new Set((e ? e.themes : []).filter(t => /^[a-z]/.test(t)).concat(THEMES.themesOfWord(word.w))), from = [], room = MAX_LEN + 4 - word.w.length, put = (w, list, voice) => { const k = list.filter(s => here(s) && s.q.full.length <= room); if (k.length) from.push({ w: w * Math.min(1, k.length / 6), l: k, voice }); };
       if (curClass) {
         put(10, saidBy(curClass), curClass);
@@ -234,7 +234,7 @@
       const about = [...themes].filter(t => lineSlots.theme.has(t));
       if (e && e.cat === "league") { const its = quotesIn(e, c.game); if (its.size) put(12, lineSlots.all.filter(s => its.has(s.q))); }
       if (about.length) put(e && e.cat === "league" ? 1.5 : 5, lineSlots.theme.get(pick(about)));
-      if (!from.length || Math.random() < 0.04) put(3, lineSlots.all);
+      if (!from.length || dice() < 0.04) put(3, lineSlots.all);
       }
       if (!from.length) return null;
       const f = pickWeighted(from, x => x.w), r = fillLine(pick(f.l), word, c.recent, c.tone, themes);
@@ -243,6 +243,6 @@
     // Somebody of the pick's own people, league or theme, when there is one
     function namedNear(c) {
       const l = named4(c.game), e = c.e || (c.picks || []).find(x => x.cat !== "own"), near = e && e.cat !== "quote" ? l.filter(x => x !== e && x.themes.some(t => e.themes.includes(t))) : [];
-      return pick(near.length && Math.random() < 0.9 ? near : l);
+      return pick(near.length && dice() < 0.9 ? near : l);
     }
     const bossPool = {}, named4 = game => bossPool[game] || (bossPool[game] = entries.filter(x => (x.cat === "boss" || x.cat === "god") && !x.extra && (x.game === "b" || x.game === game) && THEMES.NAMES.has((companyWord(x) || {}).w)));

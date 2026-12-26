@@ -11,8 +11,8 @@
     function loreWord(seed) {
       const themes = seed && seed.size ? [...seed].filter(t => THEMES.WORDS[t]) : [];
       let theme;
-      if (themes.length && Math.random() < 0.75) theme = pick(themes);
-      else if (themes.length && Math.random() < 0.7) {
+      if (themes.length && dice() < 0.75) theme = pick(themes);
+      else if (themes.length && dice() < 0.7) {
         const rel = [...(THEMES.RELATED[pick(themes)] || [])].filter(t => THEMES.WORDS[t]);
         theme = rel.length ? pick(rel) : pick(themes);
       } else theme = pick(Object.keys(THEMES.WORDS));

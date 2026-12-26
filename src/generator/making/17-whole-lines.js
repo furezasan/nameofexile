@@ -76,7 +76,7 @@
         if (h.own.length) hearLines(h.own.splice(0, LINES_A_ROLL));
         if (h.about.length) hearLines(h.about.splice(0, 10), e);
       }
-      if (!who.length) { const r = pick(wholeAll[game]), i = Math.floor(Math.random() * r.said.length); hearLines(r.said.slice(i, i + 6).map((l, k) => [l, r, r.cuts[i + k]])); }
+      if (!who.length) { const r = pick(wholeAll[game]), i = Math.floor(dice() * r.said.length); hearLines(r.said.slice(i, i + 6).map((l, k) => [l, r, r.cuts[i + k]])); }
     }
     // A long line someone looks for: the phrases of it that can be picked
     function findLines(q, game, most) {

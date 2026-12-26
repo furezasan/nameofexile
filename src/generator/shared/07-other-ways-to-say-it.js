@@ -22,9 +22,9 @@
   const MIN_MAX_KNOWN = "MinJoyMaxPain MinRarityMaxLoot MinFunMaxDps MinEffortMaxLoot MinSkillMaxEgo MinLifeMaxDps MinSleepMaxGrind MinBrainMaxZoom".split(" ");
   const MIN_MAX_OUT = "Fun Joy Life Soul Sleep Love Hope Magic Spirit Charm Loot".split(" ");
   function minMaxLine() {
-    const x = Math.random();
+    const x = dice();
     if (x < 0.12) return pick(MIN_MAX_KNOWN);
-    if (x < 0.65) { const [a, b] = pick(MIN_MAX), lo = pick(a), hi = pick(b); return Math.random() < 0.85 ? "Min" + lo + "Max" + hi : "Max" + hi + "Min" + lo; }
+    if (x < 0.65) { const [a, b] = pick(MIN_MAX), lo = pick(a), hi = pick(b); return dice() < 0.85 ? "Min" + lo + "Max" + hi : "Max" + hi + "Min" + lo; }
     const f = pick(MIN_MAX_OUT);
     return pick(["MinMaxedThe" + f + "Out", "MinMaxedThe" + f + "Out", "MinMaxedAll" + f + "Out", "MinMaxedMy" + f + "Away", "WeMinMaxedThe" + f, "MinMaxedTheGameOut", "MinMaxedMyFreeTime", "MinMaxedMyMarriage",
       "MinMaxedMySleep", "MinMaxedIntoATree", "MinMaxedAndStillDied", "MinMaxedThenRerolled", "MinMaxedForActOne", "MinMaxedTheWrongStat", "MostlyMinNoMax", "AllMinNoMax", "ForgotToMax", "MinMinnedMyBuild", "MaxedTheMin", "MidMaxed" + f, "MinMaxerNoRelaxer"]);
@@ -114,7 +114,7 @@
         if (!loose(x)) out = hit.group.filter(g => g.f !== hit.own).map(g => fill(g.f, x));
       }
     }
-    return [...new Set(out)].filter(x => x !== name && x.length <= MAX_LEN && x.length >= MIN_LEN).sort(() => Math.random() - 0.5);
+    return [...new Set(out)].filter(x => x !== name && x.length <= MAX_LEN && x.length >= MIN_LEN).sort(() => dice() - 0.5);
   }
   const REWORD_CHANCE = 0.55;      // how often a rolled name with such a frame is said another way
   const theSpots = new Set();      // "StuckInTheLabyrinth", but "StuckInOriath"

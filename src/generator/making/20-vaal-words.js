@@ -158,15 +158,15 @@
       const bits = bitsOf(v), endsWell = c => /[np]/.test(vaalKind(c, c.length - 1) || "");
       const NOUNS = { Dust: ["ToDust", "DustOf"], Ashes: ["ToAshes", "AshesOf"], Rubble: ["ToRubble", "RubbleOf"], Wreckage: ["WreckageOf"], Ruins: ["InRuins", "RuinsOf"], Sins: ["SinsOf"], Sinner: ["TheSinner"] };
       if (NOUNS[v]) { const f = pick(NOUNS[v]), b = bitsOf(f); return /Of$/.test(f) ? leadWith(w, b) : trail(w, b, plainName); }
-      if (/^(Oops|NoRefunds|Gg|Unlucky)$/.test(v)) return Math.random() < 0.4 ? trail(w, bits) : null;    // fits anything, so it would crowd out the rest
+      if (/^(Oops|NoRefunds|Gg|Unlucky)$/.test(v)) return dice() < 0.4 ? trail(w, bits) : null;    // fits anything, so it would crowd out the rest
       if (/^(Rip|Atziris|AtzirisOwn)$/.test(v)) return leadWith(w, bits);
       if (/^(RolledBack|TornApart|Gone|Kaput|Undone|Unmade|Disconnected|AtziriApproved)$/.test(v)) return trail(w, bits, endsWell);
-      return Math.random() < 0.6 || !/(ed|en|born|bound)$/.test(v) ? describe(w, bits) : trail(w, bits, c => endsWell(c) && plainName(c));
+      return dice() < 0.6 || !/(ed|en|born|bound)$/.test(v) ? describe(w, bits) : trail(w, bits, c => endsWell(c) && plainName(c));
     }
     function randomOf(kind, game) {
       const pool = buildPool({ game, cls: "any" });
       for (let i = 0; i < 60; i++) {
-        const t = pool[Math.floor(Math.random() * pool.length)];
+        const t = pool[Math.floor(dice() * pool.length)];
         if (t && !t.quote && !t.loose && !t.silly && /^[A-Z][a-z]{2,9}$/.test(t.w) && vaalKind([t.w], 0) === kind && !isPlural(t.w) && !(kind === "n" && HEAD_BAD.has(t.w.toLowerCase()))) return t.w;
       }
       return pick(TINY);

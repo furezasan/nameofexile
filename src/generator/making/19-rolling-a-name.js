@@ -30,22 +30,23 @@
       const n = opts.locks && opts.locks.length ? 1 : tone === "epic" ? 4 : mineToo || tone === "mixed" && (opts.chips || []).length ? 2 : 1;      // how many good ones to choose from
       const most = wants.length ? 70 : n, t0 = performance.now(), owns = (opts.chips || []).filter(id => (byId.get(id) || {}).cat === "own");
       const tied = tiedOf(opts);
-      groupTurn = { tied: tied && Math.random() < tied.chance * toneLean(opts.tone, "tied", (opts.chips || []).length) ? tied : null, name: null, out: new Set() };
+      groupTurn = { tied: tied && dice() < tied.chance * toneLean(opts.tone, "tied", (opts.chips || []).length) ? tied : null, name: null, out: new Set() };
       let best = null, top = -99, reach = -1, good = 0;
       for (let k = 0; k < most; k++) {
         // More picks than a name can hold: most goes are with the first few only
         const some = (opts.chips || []).length > 3 && k % 4 ? { ...opts, chips: [...new Set([...opts.chips.slice(0, k % 4 === 3 ? 2 : 3), ...owns.slice(0, 1)])] } : opts;
         const r = generateOnce(some);
         if (!r) { if (k) break; return null; }
-        if (ok && !ok(r)) { if (performance.now() - t0 > 60) break; continue; }
-        const got = wants.length ? showsOf(r, wants).concat(itemTurn ? turnKept(r) : []).reduce((s, x) => s * 2 + (x ? 1 : 0), 0) : full, s = n > 1 ? taste(r, opts) + Math.random() * 1.5 + (mineToo && classSeen(r, mineToo) ? 1.2 : 0) : 0;
+        if (ok && !ok(r)) { note("no", r.name, "your word is not in it"); if (tooLong(t0, 60)) break; continue; }
+        const got = wants.length ? showsOf(r, wants).concat(itemTurn ? turnKept(r) : []).reduce((s, x) => s * 2 + (x ? 1 : 0), 0) : full, s = n > 1 ? taste(r, opts) + dice() * 1.5 + (mineToo && classSeen(r, mineToo) ? 1.2 : 0) : 0;
         if (got > reach || (got === reach && s > top)) { best = r; top = s; }
         if (got > reach) { reach = got; good = 0; }
         if (got === reach) good++;
         if (reach < full && (wants.length > 2 || k % 8 === 7)) { groupTurn.name = null; groupTurn.out.clear(); }      // this group has no room for all that was picked
-        const time = performance.now() - t0;
-        if ((reach === full && (good >= n || top > 2.4 || time > 30)) || (time > 60 && k > 14) || time > 150) break;      // good enough, or a slow phone
+        note("found", r.name, r.template, got === full ? "all that was picked shows" : "not all that was picked shows", n > 1 ? "taste " + s.toFixed(1) : "");
+        if ((reach === full && (good >= n || top > 2.4 || tooLong(t0, 30))) || (k > 14 && tooLong(t0, 60)) || tooLong(t0, 150)) break;      // good enough, or a slow phone
       }
+      if (best) note("best", best.name);
       return best && { ...best, group: best.group || "patterns" };
     }
     // A league is mostly told by what is in it and what that is tied to (TangmazuRush, SimulacrumFarmer): see 09-relatives.js
@@ -78,14 +79,14 @@
       const { e, b, game, heaps } = t, said = (...a) => { const r = freely(() => sayTheTie(...a)); return r && { ...r, group: "tied" }; };
       if (t.free) return said(opts, anyTied(game), game, null, true);
       if (b) return said(opts, e, game, b);
-      if (Math.random() < t.say) { const r = said(opts, e, game); if (r) return r; }
-      for (let k = 0; k < 4 && heaps.length; k++) { const r = kinRoll(opts, e, heaps, t.stays && Math.random() < NAMED_STAYS); if (r) return r; }
+      if (dice() < t.say) { const r = said(opts, e, game); if (r) return r; }
+      for (let k = 0; k < 4 && heaps.length; k++) { const r = kinRoll(opts, e, heaps, t.stays && dice() < NAMED_STAYS); if (r) return r; }
       return null;
     }
     const freely = make => { const turn = groupTurn; groupTurn = null; try { return make(); } finally { groupTurn = turn; } };      // a name within a name draws a group of its own
     function kinRoll(opts, e, heaps, stays) {
-      let at = Math.random() * heaps.reduce((n, h) => n + h.w, 0), i = 0; while (i < heaps.length - 1 && (at -= heaps[i].w) > 0) i++;
-      const { x, kind, way } = pick(heaps[i].l), from = way.length > 1 && (kind === "story" || kind === "mention" || Math.random() < 0.4) ? way[way.length - 2] : null;      // somebody further off comes with the one they are tied to
+      let at = dice() * heaps.reduce((n, h) => n + h.w, 0), i = 0; while (i < heaps.length - 1 && (at -= heaps[i].w) > 0) i++;
+      const { x, kind, way } = pick(heaps[i].l), from = way.length > 1 && (kind === "story" || kind === "mention" || dice() < 0.4) ? way[way.length - 2] : null;      // somebody further off comes with the one they are tied to
       // A meme stays in the name, beside what the joke is on: nobody would guess Golden Door from Izaro alone
       const via = e.cat === "meta" || stays ? [e.id, x.id] : from ? [from.id, x.id] : [x.id], mine = { ...opts, chips: [...new Set(opts.chips.flatMap(id => id === e.id ? via : [id]))] }, r = freely(() => rollOnce(mine));
       return r && reads(r, mine) && showsOf(r, wantsOf(mine)).every(Boolean) && via.every(id => r.parts.some(p => p.source && p.source.id === id)) ? { ...r, group: "tied", tells: e.id, via: way.map(y => y.id) } : null;
@@ -95,13 +96,13 @@
     function generateOnce(opts) {
       let r = null;
       if (groupTurn && groupTurn.tied) {
-        for (let k = 0; k < 3; k++) { r = byItsKin(groupTurn.tied, opts); if (r && sizeFits(r, opts) && !madeLately(r, opts)) return r; }
+        for (let k = 0; k < 3; k++) { r = byItsKin(groupTurn.tied, opts); if (r) note("tied", r.name, r.template); if (r && passes(sizeFits(r, opts), "length", r.name) && passes(!madeLately(r, opts), "too like the last ones", r.name)) return r; }
         groupTurn.tied = null;
       }
       for (let k = 0; k < 8; k++) {
         r = rollOnce(opts);
-        if (r && k < 5 && longJoke(r, opts) && Math.random() < SHORTER_JOKES) continue;
-        if (!r || reads(r, opts) && (k > 5 || sizeFits(r, opts) && !madeLately(r, opts))) return r;
+        if (r && k < 5 && longJoke(r, opts) && dice() < SHORTER_JOKES) { note("no", r.name, "a long joke"); continue; }
+        if (!r || passes(reads(r, opts), "reads badly", r.name) && (k > 5 || passes(sizeFits(r, opts), "length", r.name) && passes(!madeLately(r, opts), "too like the last ones", r.name))) return r;
       }
       return r;
     }
@@ -145,25 +146,25 @@
       let chips = chipTokens(opts.chips || [], game).concat(opts.lockTokens || []);
       const picked = chips.length > 0;
       // No picks, but a class: every so often the class or an ascendancy has to be in the name
-      if (!picked && curClass && Math.random() < CLASS_NAMED) {
+      if (!picked && curClass && dice() < CLASS_NAMED) {
         chips = pool.filter(t => t.cls === true && t.src.classes.includes(curClass) && (!curAsc || t.src.name === curAsc) && (t.src.game === "b" || t.src.game === game));
         // Smith, or Kitava, or once in a while Smith of Kitava
         const split = chips.length && pick([...new Set(chips.map(t => t.src))]);
-        if (split && / /.test(split.name)) chips = [pickWeighted(chips.filter(t => t.src === split), t => t.weight), ...split.tokens.filter(t => !t.derived && !t.loose && (t.pos === "p" || (t.pos === "n" && Math.random() < 0.4)))];
+        if (split && / /.test(split.name)) chips = [pickWeighted(chips.filter(t => t.src === split), t => t.weight), ...split.tokens.filter(t => !t.derived && !t.loose && (t.pos === "p" || (t.pos === "n" && dice() < 0.4)))];
       }
       // ... or something of the class's own people. Peoples with few words to their name come up less, so they don't wear out
-      if (!picked && curClass && !chips.length && Math.random() < (curTone === "epic" ? GEAR_EPIC : GEAR_NAMED) / (1 - CLASS_NAMED)) chips = gearTokens(game, curClass);
+      if (!picked && curClass && !chips.length && dice() < (curTone === "epic" ? GEAR_EPIC : GEAR_NAMED) / (1 - CLASS_NAMED)) chips = gearTokens(game, curClass);
       const home = curClass ? THEMES.homeOf(game, curClass) : null;
       const mainAsc = curAsc || (curClass && pick(ascsOf(game, curClass))) || null;     // a class alone draws on any of its ascendancies
       const lore = mainAsc ? THEMES.ascLore(game, mainAsc) : null, nodes = mainAsc ? nodesOf(game, mainAsc) : null;
       // An ascendancy's own passives come first: Corpse Pact, Oath of the Maji, Tribute to Utula
-      if (!picked && nodes && nodes.own.length && !chips.length && Math.random() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL.test(t.w));
+      if (!picked && nodes && nodes.own.length && !chips.length && dice() < (curAsc ? NODE_NAMED : NODE_NAMED * 0.7)) chips = chipTokens([pick(nodes.own).id], game).filter(t => !t.loose && !NODE_DULL.test(t.w));
       if (!picked && (home || lore && lore.names.size) && !chips.length) {
-        const forAsc = lore && lore.names.size && (!home || Math.random() < (curAsc ? 0.7 : 0.35)), names = forAsc ? lore.names : home.names, light = forAsc ? new Set() : home.light;     // an ascendancy's patrons before the class's people
+        const forAsc = lore && lore.names.size && (!home || dice() < (curAsc ? 0.7 : 0.35)), names = forAsc ? lore.names : home.names, light = forAsc ? new Set() : home.light;     // an ascendancy's patrons before the class's people
         const by = tokensByWord(pool, game), own = [...new Set([...names, ...light])].flatMap(w => by.get(w) || []);
         const words = [...new Set(own.map(t => t.w))], strong = words.filter(w => names.has(w));
-        if (Math.random() < Math.min(HOME_NAMED, 0.06 + strong.length * (forAsc ? 0.09 : 0.04))) {
-          const from = strong.length && (strong.length === words.length || Math.random() < 0.85) ? strong : words.filter(w => light.has(w));
+        if (dice() < Math.min(HOME_NAMED, 0.06 + strong.length * (forAsc ? 0.09 : 0.04))) {
+          const from = strong.length && (strong.length === words.length || dice() < 0.85) ? strong : words.filter(w => light.has(w));
           const w = pickWeighted(from.length ? from : words, x => (forAsc && THEMES.NAMES.has(x) ? 3 : 1));   // each word as likely as the next, however many items carry it, but a patron before a tool
           if (w) chips = own.filter(t => t.w === w);
         }
@@ -172,11 +173,11 @@
       const others = curClass ? otherClassNames(curClass, curAsc) : null;
       const otherClass = others && !(picked && chips.some(t => namesClass(t.w, others))) ? others : null;
       // With picks, the class joins them every so often: PrivateLeagueNecromancer
-      if (picked && curClass && !(opts.lockTokens || []).length && Math.random() < (new Set(chips.map(t => t.src.id)).size === 1 ? CLASS_WITH_ONE : curAsc ? ASC_NAMED_PICK : CLASS_NAMED_PICK)) {
+      if (picked && curClass && !(opts.lockTokens || []).length && dice() < (new Set(chips.map(t => t.src.id)).size === 1 ? CLASS_WITH_ONE : curAsc ? ASC_NAMED_PICK : CLASS_NAMED_PICK)) {
         const mine = classTokens(pool).filter(t => t.cls === true && t.src.classes.includes(curClass) && (!curAsc || t.src.name === curAsc) &&
           (t.src.game === "b" || t.src.game === game) && !(opts.chips || []).includes(t.src.id));
         // or, a third of the time, one of its passives
-        const how = Math.random(), node = nodes && nodes.own.length && how < 0.3 ? pick(nodes.own) : null, taken = new Set(chips.map(t => t.src.id));
+        const how = dice(), node = nodes && nodes.own.length && how < 0.3 ? pick(nodes.own) : null, taken = new Set(chips.map(t => t.src.id));
         const nodeToks = node && !taken.has(node.id) ? chipTokens([node.id], game).filter(t => !t.loose && !NODE_DULL.test(t.w)) : [];
         if (!nodeToks.length && how < (curTone === "epic" ? 0.34 : 0.62)) nodeToks.push(...gearTokens(game, curClass).filter(t => !taken.has(t.src.id)));      // or its weapon, attribute or defence
         if (nodeToks.length) chips = chips.concat(nodeToks);
@@ -197,7 +198,7 @@
       if (opts.cls && opts.cls !== "any") THEMES.classThemes(opts.cls).concat(curAsc ? THEMES.classThemes(curAsc) : []).concat(home ? home.themes : [], lore ? lore.circles : [], nodes ? nodes.themes : []).forEach(t => buildSeed.add(t));
 
       // Whose eyes to see it through: the ascendancy, else the class (or one of its ascendancies), else the game. Every one of them should be noticed
-      seenBy = curAsc || (curClass ? (Math.random() < 0.9 ? curClass : mainAsc || curClass) : "game " + game);
+      seenBy = curAsc || (curClass ? (dice() < 0.9 ? curClass : mainAsc || curClass) : "game " + game);
       // Remixes sound serious, so Silly gets few. With picks, a remix is of one of them.
       const metaPicked = picked && chips.some(t => t.meta);
       const phrased = picked && chips.some(t => t.phrase || t.pos === "t");     // a pick with a phrase in it shows it often: OfSouls, WellOfSouls
@@ -207,7 +208,7 @@
         remix: () => (!metaPicked || chips.some(t => !t.meta)) && (picked || !chips.length) ? remixName(pool, picked ? chips : [], buildSeed, game, recent) : null,
         // Two or more picks in one name: "Giant's Blood" + "Weary Traveller" -> GiantsTraveller, WearyBlood, BloodOfTheTraveller
         combo: () => comboName(chips, recent, opts.tone)
-      }, t => sizeFits(t, opts) && !madeLately(t, opts) && !namesClass(t.name, otherClass) && fresh(t.name, t.template, !picked), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
+      }, t => passes(sizeFits(t, opts), "length", t.name) && passes(!madeLately(t, opts), "too like the last ones", t.name) && passes(!namesClass(t.name, otherClass), "another class", t.name) && passes(fresh(t.name, t.template, !picked), "worn out", t.name), locked || (!picked && (opts.chips || []).length) ? ["remix", "combo"] : null);
       if (styled) return styled;
 
       let tplW = null, tplSum = 0;
@@ -225,7 +226,7 @@
           : metaPicked && t.id === "meta-silly" ? (tone === "epic" ? 0 : tone === "silly" ? 24 : 2)
           : t.tone !== "silly" ? (tone === "epic" && picked && t.epicPick !== undefined ? t.epicPick : tone === "epic" && t.epicW !== undefined ? t.epicW : t.w) : tone === "epic" ? 0 : tone === "silly" ? (chips.length && t.pickW || t.w) * 16 : t.w * (t.broad ? 1.2 : 0.4)); tplSum = 0; tplW = TEMPLATES.map(t => (tplSum += Math.max(0, fw(t)))); }
         if (!tplSum) return null;
-        const at = Math.random() * tplSum; let lo = 0, hi = TEMPLATES.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (tplW[m] < at) lo = m + 1; else hi = m; }
+        const at = dice() * tplSum; let lo = 0, hi = TEMPLATES.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (tplW[m] < at) lo = m + 1; else hi = m; }
         let tpl = TEMPLATES[lo];
         const sized = curSize !== "mixed" && attempt < 300 ? sizeTried(curSize, tpl.id) : null;
         if (sized && sized.no > 15 && !sized.yes) continue;      // never that short, or that long
@@ -262,7 +263,7 @@
             parts[i] = tpl.slots[i] === "area" ? areaForm(c) : c;
           }
         }
-        const order = tpl.slots.map((_, i) => i).filter(i => !parts[i]).sort(() => Math.random() - 0.5);
+        const order = tpl.slots.map((_, i) => i).filter(i => !parts[i]).sort(() => dice() - 0.5);
         for (const i of order) {
           const by = parts.filter(Boolean);
           parts[i] = (!tpl.echo && by.length && tiedWord(tpl.slots[i], literal(tpl) ? ownPool(pool, game) : pool, game, pick(by), picked)) || fillSlot(tpl.slots[i], literal(tpl) ? ownPool(pool, game) : pool, game, seed, seedCls);
@@ -274,15 +275,15 @@
         const held = parts.filter(p => p && chips.length && (p === parts[forcedSlot] || chips.includes(p)));
         let name = ofForm(tpl.id, parts) || (tpl.make ? tpl.make(parts) || "" : tpl.join(parts.map(p => p.w)));
         if (parts.length === 1 && TITLED.has(parts[0].w) && parts[0].pos === "p" && /^(fate-of|kneel|act-of|book-of|book-how)$/.test(tpl.id)) name = name.replace(new RegExp("([a-z])" + parts[0].w), (m, c, at, all) => (all.slice(0, at + 1).endsWith("The") ? m : c + "The" + parts[0].w));
-        if (tone !== "epic" && Math.random() < REWORD_CHANCE) name = rewordings(name)[0] || name;
+        if (tone !== "epic" && dice() < REWORD_CHANCE) name = rewordings(name)[0] || name;
         if (!parts.some(p => p.src && p.src.cat === "own")) name = name.replace(OF_GROUP, (_, of, who) => of + "The" + PEOPLES[who]);   // SpawnOfKarui -> SpawnOfTheKarui
         if (held.some(p => p.src && p.src.cat === "own" && !name.includes(p.w))) continue;     // your own word stays as you wrote it
         if (!held.every(p => holds(name, p.meta ? metaStem(p.w) : p.w) || (/^(wear|slash-own|secret-|mule-|fits-)/.test(tpl.id) && !(opts.lockTokens || []).includes(p)))) continue;   // some patterns can drop a word: a pick never gets dropped
         if (namesClass(name, otherClass)) continue;
         if (sized) { const ok = sizeFits({ name, template: tpl.id }, opts); if (!picked) sized[ok ? "yes" : "no"]++; if (!ok) continue; }
-        if (!valid(name, parts, tpl) || recent.has(name.toLowerCase())) continue;
+        if (!passes(valid(name, parts, tpl), "not a good " + tpl.id, name) || !passes(!recent.has(name.toLowerCase()), "made before", name)) continue;
         if (opts.frame && (pieceAt(name, opts.frame) < 0 || parts.some(p => p.w.includes(opts.frame)))) continue;
-        if (!fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame)) continue;   // relaxed late, and when picks narrow things
+        if (!passes(fresh(name, tpl.id, attempt < 300 && !picked && !opts.frame), "worn out", name)) continue;   // relaxed late, and when picks narrow things
         const srcOf = p => p.src || byFull.get(p.w.toLowerCase()) || null;
         // The pattern, for names partly built from word lists: "No {who} {verb} Alone"
         let pattern = null;
@@ -316,19 +317,19 @@
       const add = v => { if (v && v !== name && v.length <= MAX_LEN && v.length >= MIN_LEN && !out.includes(v)) out.push(v); };
       add(splitCamel(name).join("_"));
       const tw = twistLine(name);
-      if (tw && Math.random() < 0.8) add(tw);                // NoManBurnsAlone -> NoWomanBurnsAlone, NoManBurnsWithKaom
+      if (tw && dice() < 0.8) add(tw);                // NoManBurnsAlone -> NoWomanBurnsAlone, NoManBurnsWithKaom
       rewordings(name).slice(0, 2).forEach(add);             // MaceIsStillBroken -> YepMacesAreBroken
       const seqs = SEQUELS.filter(s => name.length + s.length <= MAX_LEN && !name.endsWith(s));
       if (seqs.length) add(name + pick(seqs));
       // stretch the last letter: RFFFF, DivineSSS, Snailll
-      const last = name.slice(-1), n = Math.min(3 + Math.floor(Math.random() * 3), MAX_LEN - name.length);
+      const last = name.slice(-1), n = Math.min(3 + Math.floor(dice() * 3), MAX_LEN - name.length);
       const rest = [];
       if (n >= 2) rest.push(name + (/[A-Z]/.test(name.slice(-2, -1)) ? last.toUpperCase() : last.toLowerCase()).repeat(n));
       if (name.length < MAX_LEN) rest.push(name + last.toLowerCase());
       if (!/The/.test(name)) rest.push("The" + name);
       if (/^The[A-Z]/.test(name)) rest.push(name.slice(3));
       if (name.length < MAX_LEN) rest.push(name.replace(/([aeiou])(?!.*[aeiou])/i, "$1$1"));
-      rest.sort(() => Math.random() - 0.5).forEach(add);
+      rest.sort(() => dice() - 0.5).forEach(add);
       return out.slice(0, 4);
     }
 

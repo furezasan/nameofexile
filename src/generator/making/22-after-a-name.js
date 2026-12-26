@@ -28,7 +28,7 @@
     // DruidRestoration, now and then, as players would say it: DruidResto. Your own words, locked words, real lines and blends stay as they are
     function slangy(r, opts) {
       const size = opts && opts.size, usual = SLANG_USED[(opts && opts.tone) || "mixed"] || 0;
-      if (!r || !r.parts || !(Math.random() < (size === "long" ? 0 : size === "short" ? usual * 3 : usual)) || /^(?:fore|fused|combo)/.test(r.template)) return r;
+      if (!r || !r.parts || !(dice() < (size === "long" ? 0 : size === "short" ? usual * 3 : usual)) || /^(?:fore|fused|combo)/.test(r.template)) return r;
       const keep = ownsOf(opts.chips).map(e => e.name).concat((opts.locks || []).map(l => l.w));
       for (const p of r.parts) {
         if (!p.source || !p.word || p.whole || p.source.cat === "quote" || p.source.cat === "own" || !wholeOk(p.word) && !INITIALS.has(p.word)) continue;
@@ -149,9 +149,9 @@
       else if (does && !/^(?:A|An|No|Still|When)$/.test(low)) heads.push(...(silly ? ["Lol", "Oops", "Then"] : ["When", "Until", "Then"]));
       else if (noun && ws.length < 3 || of) heads.push(...(silly ? ["Lil", "Big", "Sir", "NotThe", "Discount", "Smol", "Certified", "Budget", "Mini", "OopsAll"] : ["Old", "Lost", "TheLast", "Lone", "Elder", "Young", "Beloved", "First", "Pale", "Hollow", "Exiled", "TheOther"]).filter(w => w !== low && !(of && /^(?:Sir|Elder|OopsAll|Hollow|Pale)$/.test(w))));
       if (!spoken && noun && ws.length < 3 && !/(?:ed|ing|ly)$/.test(end)) tails.push("Returns", "Reborn", "Again", "Awaits", "Redux", ...(silly ? ["Pls", "Maybe", "OrNot", "Moment", "Andy", "Enjoyer", "Lite"] : ["Unbound", "Undying", "Ascendant", "Unchained", "Rising"]));
-      const fresh = l => l.sort(() => Math.random() - 0.5).sort((x, y) => added.lastIndexOf(x) - added.lastIndexOf(y)), h = fresh(heads), t = fresh(tails), both = [];      // those not seen for longest
+      const fresh = l => l.sort(() => dice() - 0.5).sort((x, y) => added.lastIndexOf(x) - added.lastIndexOf(y)), h = fresh(heads), t = fresh(tails), both = [];      // those not seen for longest
       for (let i = 0; i < 3; i++) { if (h[i]) both.push([low === "The" ? "The" + h[i] + name.slice(3) : h[i] + name, h[i]]); if (t[i] && !/(?:s|ed)$/.test(name) | /^(?:Reborn|Again|Unbound|Undying|Pls|Maybe|OrNot|Moment|Redux|Ascendant|Unchained|Andy|Enjoyer|Lite)$/.test(t[i])) both.push([name + t[i], t[i]]); }
-      if (Math.random() < 0.5) both.reverse();
+      if (dice() < 0.5) both.reverse();
       out.extra = both.filter(([v]) => v.length <= MAX_LEN);
       if (low === "The" && ws.length > 2) add(name.slice(3));
       if (out.length < 3) {      // no room for more: with less
@@ -175,15 +175,15 @@
         if (!(p.source && picks.has(p.source.id))) for (const x of SYN.get(full) || []) l.add(x);
         return [...l].filter(w => /^[A-Z][a-z]{3,11}$/.test(w) && !mixBad(w) || w === full);
       };
-      const out = [], put = (w, score) => { if (w && w.toLowerCase() !== taken && w.length >= MIN_LEN && the.length + w.length <= MAX_LEN && !RUDE.test(w) && !blocked(w) && !out.some(x => x[0] === the + w)) out.push([the + w, score + Math.random() * 0.8]); };
+      const out = [], put = (w, score) => { if (w && w.toLowerCase() !== taken && w.length >= MIN_LEN && the.length + w.length <= MAX_LEN && !RUDE.test(w) && !blocked(w) && !out.some(x => x[0] === the + w)) out.push([the + w, score + dice() * 0.8]); };
       const [a, b] = ps, B = words(b);
       if (!a.source) {
-        for (const f of (silly ? FORES.concat(FORES_TODAY) : FORES).filter(f => f !== a.word).sort(() => Math.random() - 0.5).slice(0, 40)) for (const w of B) { const m = blendWords(f, w, true); if (m) put(m.w, m.score + 0.6); else { const j = foreJoin(f, w); if (j && !BAD_JOIN.test((f.slice(-3) + w.slice(0, 3)).toLowerCase())) put(j, 2); } }
+        for (const f of (silly ? FORES.concat(FORES_TODAY) : FORES).filter(f => f !== a.word).sort(() => dice() - 0.5).slice(0, 40)) for (const w of B) { const m = blendWords(f, w, true); if (m) put(m.w, m.score + 0.6); else { const j = foreJoin(f, w); if (j && !BAD_JOIN.test((f.slice(-3) + w.slice(0, 3)).toLowerCase())) put(j, 2); } }
       } else {
         const A = words(a), swap = [[A, B], [B, A]];
         for (const [x, y] of swap) for (const u of x) for (const v of y) if (!sameSaid(u, v) && !sameSaid(v, u)) { const m = blendWords(u, v); if (m) put(m.w, m.score); }
         const full = p => cap(p.whole || p.word), u = full(a), v = full(b);
-        if (wholeOk(u) && wholeOk(v) && u !== v && Math.random() < 0.6) put(u + v, 2.4);      // the two as they are: ScarabJamanra
+        if (wholeOk(u) && wholeOk(v) && u !== v && dice() < 0.6) put(u + v, 2.4);      // the two as they are: ScarabJamanra
       }
       out.sort((x, y) => y[1] - x[1]);
       const got = [], ends = new Map();      // not four that begin or end the same
@@ -197,7 +197,7 @@
       const [a, b] = ws, thing = w => !isAdjective(w) && !/^(?:Un[a-z]{4}|Open$|Lady$|Lord$|Sir$)|(?:ed|ing|ly|less|ful|ous|al|ic)$/.test(w), m = opts.size === "long" ? null : blendWords(a, b), n = opts.size === "long" ? null : blendWords(b, a);
       if (m) out.push(m.w); else if (n) out.push(n.w);
       if (thing(a) && thing(b)) { if (!/s$/.test(a)) out.push(ownerForm(a) + b); if (!/s$/.test(b) && !THEMES.NAMES.has(b)) out.push(b + "Of" + a); out.push(b + a); }
-      return out.filter(v => v.length >= MIN_LEN && v.length <= MAX_LEN && !RUDE.test(v) && !blocked(v)).sort(() => Math.random() - 0.5);
+      return out.filter(v => v.length >= MIN_LEN && v.length <= MAX_LEN && !RUDE.test(v) && !blocked(v)).sort(() => dice() - 0.5);
     }
     const PASTS = new Set("Knew Woke Taught Outlived Betrayed Became Swallowed Followed Answered Forgot Fed Awoke Dumped Ate Carried Ghosted Taxed Feared Haunts Rules Owes Blames Remembers".split(" "));
     const VERBISH = new Set("Is Are Was Were Has Have Had Will Must Can Cant Wont Isnt Knew Woke Taught Rules Fears Haunts Kneels Remembers Outlived Betrayed Became Swallowed Followed Answered Forgot Fed Awoke Guards Lost Died Owes Dumped Ate Stole Hid Blames Carried Ghosted Taxed Sat Led Awaits Returns Hungers Falls Rises Begets Kept Made Dropped Needs Took Broke Sold Told".split(" "));
@@ -211,14 +211,14 @@
       const base = flat(r.name), near = [], said = [], bad = clumsy(r.name), good = v => !bad(v);
       const mine = ownsOf(opts && opts.chips).map(e => e.name).filter(w => r.name.includes(w));      // your own word stays whole
       for (const v of (r.variants || []).filter(good)) if (flat(v).startsWith(base) || mine.every(w => v.replace(/_/g, "").includes(w))) (flat(v).startsWith(base) || base.startsWith(flat(v)) ? near : said).push(v);
-      const mix = l => l.sort(() => Math.random() - 0.5), [left, loose] = swapsOf(r, opts || {}).map(l => mix(l.filter(([v]) => good(v)))), used = new Set();
+      const mix = l => l.sort(() => dice() - 0.5), [left, loose] = swapsOf(r, opts || {}).map(l => mix(l.filter(([v]) => good(v)))), used = new Set();
       // PrivLeagueOfAnger to PrivLeagueOfBone is only another name: those wait until the closer ones have had their turn
       // StrAmongTheMarches. Epic spells things out, so there it only fills a gap
       const short = shortForms(r, opts || {}).filter(([v]) => good(v));
-      if (!opts || opts.tone !== "epic") left.splice(Math.floor(Math.random() * 3), 0, ...mix(short).slice(0, 1));
+      if (!opts || opts.tone !== "epic") left.splice(Math.floor(dice() * 3), 0, ...mix(short).slice(0, 1));
       const others = r.instead ? r.instead().filter(v => good(v) && (!opts || opts.size !== "short" || sizeFits({ name: v }, opts))) : []; delete r.instead;
       const cut = r.name.indexOf("Of"), far = cut > 0 ? said.filter(v => v.startsWith(r.name.slice(0, cut + 2)) || v.endsWith(r.name.slice(cut))) : [];
-      const out = said.filter(v => !far.includes(v)).slice(0, left.length ? 1 + Math.round(Math.random()) : 2);
+      const out = said.filter(v => !far.includes(v)).slice(0, left.length ? 1 + Math.round(dice()) : 2);
       const add = v => { if (out.length < 3 && !out.includes(v)) out.push(v); };
       for (const [v, i] of left) if (!used.has(i)) { used.add(i); add(v); }      // a different word each time, then the same ones again
       for (const [v] of left) add(v);
@@ -229,10 +229,10 @@
       if (again.length) out.splice(0, out.length, ...out.filter(v => !again.includes(v)).slice(0, 1));
       put(again, 3); put(ways, 4); put(pairAgain(r, opts || {}, mine), adds.length ? 3 : 4);
       const under = near.filter(v => /_/.test(v)), one = v => { const x = adds.find(a => a[0] === v); if (x) { added.push(x[1]); if (added.length > 40) added.shift(); } };
-      if (under.length && Math.random() < 0.25) out.length = Math.min(3, out.length);      // now and then the underscores, which the game allows
+      if (under.length && dice() < 0.25) out.length = Math.min(3, out.length);      // now and then the underscores, which the game allows
       const lead = adds.slice(0, 1).map(a => a[0]);      // one with a word in front or behind, more only when there is nothing else
       put(again, lead.length ? 3 : 4);
-      const extra = [...new Set([...(under.length && Math.random() < 0.4 ? under : []), ...lead, ...under, ...again, ...short.map(([v]) => v), ...adds.slice(1).map(a => a[0]), ...near.filter(v => /^The[A-Z]/.test(v) && adds.length && splitCamel(r.name).length < 3 || base.startsWith(flat(v)) && flat(v) !== base)])].filter(v => !out.includes(v) && good(v));
+      const extra = [...new Set([...(under.length && dice() < 0.4 ? under : []), ...lead, ...under, ...again, ...short.map(([v]) => v), ...adds.slice(1).map(a => a[0]), ...near.filter(v => /^The[A-Z]/.test(v) && adds.length && splitCamel(r.name).length < 3 || base.startsWith(flat(v)) && flat(v) !== base)])].filter(v => !out.includes(v) && good(v));
       // Misspelled only when there is hardly anything else
       if (out.length + extra.length < 2) extra.push(...[...tighter(r.name), ...near].filter(v => !out.includes(v) && !extra.includes(v) && mine.every(w => v.includes(w))).slice(0, 2 - out.length - extra.length));
       const seen = new Set();      // capitals aside, the game takes a name once
@@ -277,11 +277,11 @@
     const barred = (r, never) => holdsAny(r.name, never) || (r.parts || []).some(p => p.source && never.includes(p.source.id));
     function without(make, never, tries) {
       if (!never || !never.length) return make();
-      const until = Date.now() + 1500;
-      for (let k = 0; k < tries && Date.now() < until; k++) {
+      const t0 = performance.now();
+      for (let k = 0; k < tries && !tooLong(t0, 1500); k++) {
         const r = make();
         if (!r) return r;
-        if (!barred(r, never)) return { ...r, variants: (r.variants || []).filter(v => !holdsAny(v.replace(/_/g, ""), never)) };
+        if (passes(!barred(r, never), "has what was asked never to show", r.name)) return { ...r, variants: (r.variants || []).filter(v => !holdsAny(v.replace(/_/g, ""), never)) };
       }
       return null;
     }
@@ -313,7 +313,9 @@
       for (let k = 0; k < 30; k++) {
         r = make();
         if (!r) return r;
-        if (!blocked(r.name) && (vaaled || k === 29 || !((!/^mix-(?:echo|mirror)$/.test(r.template) && saidTwice(r)) || stumbles(r) || otherClass(r, opts) || ofToday(r, opts) || (k < (opts && opts.size === "short" ? 8 : 5) && metLately(guests(r, opts), opts && opts.size === "short"))))) return met.unshift(guests(r, opts)), met.length > MET_NAMES && met.pop(), useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), opts && opts.chips), { ...r, variants: (r.variants || []).filter(v => !blocked(v)) };
+        const n = r.name;
+        if (passes(!blocked(n), "blocked", n) && (vaaled || k === 29 || passes(/^mix-(?:echo|mirror)$/.test(r.template) || !saidTwice(r), "says a word twice", n) && passes(!stumbles(r), "hard to read", n) && passes(!otherClass(r, opts), "another class", n)
+          && passes(!ofToday(r, opts), "too modern here", n) && (k >= (opts && opts.size === "short" ? 8 : 5) || passes(!metLately(guests(r, opts), opts && opts.size === "short"), "somebody who was just here", n)))) return met.unshift(guests(r, opts)), met.length > MET_NAMES && met.pop(), useWords(r.name + (r.template === "blend" ? r.parts.map(p => p.whole || "").join(" ") : ""), opts && opts.chips), { ...r, variants: (r.variants || []).filter(v => !blocked(v)) };
       }
       return null;
     }
@@ -440,12 +442,12 @@
     function blendWords(a, b, front) {
       const x = a.toLowerCase(), y = b.toLowerCase();
       if (!/^[a-z]{4,12}$/.test(x) || !/^[a-z]{4,12}$/.test(y) || x.slice(0, 4) === y.slice(0, 4)) return null;
-      const sx = seamOf(x), sy = seamOf(y), cut = front ? null : cutOf(x), whole = p => realWords.has(p) || !CUTS.has(x);
+      const sx = seamOf(x), sy = seamOf(y), cut = front ? null : cutOf(x), modern = curTone === "epic" && (CUTS.get(x) || {}).today ? CUTS.get(x).l : [], whole = p => realWords.has(p) || !CUTS.has(x);
       let best = null, beside = null;
       for (let i = 3; i <= x.length; i++) for (let j = 0; j <= y.length - 4; j++) {
         const p = x.slice(0, i), s = y.slice(j), listed = !!cut && cut.includes(p) && (p === cut[0] ? cut.length < 2 || !stumble(p, s) : stumble(cut[0], s)), wa = i === x.length, wb = j === 0, sides = listed && wb && (realWords.has(p) || !(CUTS.get(x) || {}).today), pv = VOWEL.test(p[i - 1]), sv = VOWEL.test(s[0]), o = p + s;
         if (front && (!wa || wb || s.length < 6 || s.length / y.length < 0.7)) continue;
-        if (cut && !wa && !listed) continue;
+        if (cut && !wa && !listed || !wa && modern.includes(p)) continue;      // Deli is not for Epic, by the list or by the rule
         // Guardspark: two words side by side, each as it is
         if (sides && y.length <= 7 && p.slice(-1) !== s[0] && p.length + s.length <= 12 && !realWords.has(o) && !RUDE.test(o) && beats(o) <= 4) { const score = (whole(p) ? 2.6 : 2.4) + (/[lnrs]$/.test(p) || pv !== sv ? 0.3 : 0) - Math.max(0, o.length - 9) * 0.12; if (!beside || score > beside.score) beside = { w: cap(o), a: cap(p), b: s, score, listed }; continue; }
         if ((wa && wb) || (wa && i > 6) || (wb && y.length > 7) || (pv && sv) || (!sv && !ONSET.test(s)) || (!pv && !sv && !/[lnrs]$/.test(p)) || !VOWEL.test(p)) continue;
@@ -460,7 +462,7 @@
         if (!best || score > best.score) best = { w: cap(o), a: cap(p), b: s, score, listed };
       }
       // Skelferno and Skelinferno both read well: either, when it can be both
-      if (beside && beside.score >= BLEND_LEAST) { if (!best || best.score < BLEND_LEAST) return beside; const score = Math.max(best.score, beside.score); return { ...(Math.random() < 0.5 ? best : beside), score }; }
+      if (beside && beside.score >= BLEND_LEAST) { if (!best || best.score < BLEND_LEAST) return beside; const score = Math.max(best.score, beside.score); return { ...(dice() < 0.5 ? best : beside), score }; }
       if (!best || best.score < (front ? FRONT_LEAST : BLEND_LEAST)) return null;
       if (front && best.a.slice(-1).toLowerCase() === best.b[0]) { best.b = best.b.slice(1); best.w = best.a + best.b; }      // Angelirium, not Angellirium
       return best;
@@ -515,15 +517,37 @@
     }
     // The list as js/ties.js counts it, before any lines join it, and a mark to tell that both were made from the same data
     const AS_LISTED = [...entries, ...versions], LIST_MARK = AS_LISTED.reduce((n, e) => (n * 31 + e.name.length) % 1000003, AS_LISTED.length);
-    return { entries: AS_LISTED, byId, search, addLines, lineNamed, phrases: () => [...phraseMade.values()], partsAgain, fromName: (name, corrupted, opts) => {
+    /* Every name asked for: how, with what, its seed and where time ran out. In the same order they make the same names again, as what came before counts too (tools/why.mjs).
+       Only from the start, so past the first few thousand nothing is kept */
+    const CALLS = 3000, calls = [];
+    let stopsNext = null, seedOf = () => Math.floor(Math.random() * 4294967296);
+    function rolled(how, make) {
+      return (...given) => {
+        const seed = seedOf(), kept = calls.length < CALLS && { how, given: JSON.stringify(given), seed }; startDice(seed, stopsNext); if (kept) calls.push(kept);
+        const r = make(...given); if (kept && stops.length) kept.stops = stops;
+        return r;
+      };
+    }
+    // One of the calls once more, and all that was considered on the way if steps is asked for
+    function again(call, steps) {
+      for (const [, id] of call.given.matchAll(/"(own:[^"]+)"/g)) if (!byId.has(id)) ownWord(id.slice(4));      // typed by the player
+      const before = seedOf; seedOf = () => call.seed; stopsNext = call.stops || []; notes = steps ? [] : null;
+      try { const r = byCall[call.how](...JSON.parse(call.given)); return steps ? { name: r && r.name, made: r, steps: notes } : r; } finally { seedOf = before; stopsNext = notes = null; }
+    }
+    const byCall = {};
+    const out = { entries: AS_LISTED, byId, search, addLines: (game, text) => { calls.push({ how: "addLines", given: JSON.stringify([game]), seed: 0 }); return addLines(game, text); }, lineNamed, phrases: () => [...phraseMade.values()], partsAgain: rolled("partsAgain", partsAgain), fromName: rolled("fromName", (name, corrupted, opts) => {
         const r = suggest(fromName(name, corrupted), opts);
         return { ...r, variants: r.variants.filter(v => !holdsAny(v.replace(/_/g, ""), opts && opts.never)) };
-      }, ownWord, blocked, segments, holdsAny, listMark: () => LIST_MARK, sayings: (id, game) => { const s = sayingsOf(byId.get(id), game); return { groups: s.groups.map(g => ({ says: String(g.row.is), side: g.side, w: g.w, names: g.l.map(x => x.name) })), on: s.on.map(x => x.name), back: s.back.map(x => x.name) }; }, tiesSaid: (id, game) => [...tiesOf(byId.get(id), game).map(([x, k, s]) => [s, x.name]), ...listedWith(byId.get(id), game).map(([x, k, , s]) => [s, x.name])], heaps: (id, game) => heapsOf(byId.get(id), game).map(h => ({ d: h.l[0].d, kind: h.l[0].kind, cat: h.l[0].x.cat, w: h.w, names: h.l.map(b => b.x.name) })), shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo, wayTo, company: (id, game) => bondsOf(byId.get(id), game).map(b => b.x.id),
+      }), ownWord, blocked, segments, holdsAny, listMark: () => LIST_MARK, sayings: (id, game) => { const s = sayingsOf(byId.get(id), game); return { groups: s.groups.map(g => ({ says: String(g.row.is), side: g.side, w: g.w, names: g.l.map(x => x.name) })), on: s.on.map(x => x.name), back: s.back.map(x => x.name) }; }, tiesSaid: (id, game) => [...tiesOf(byId.get(id), game).map(([x, k, s]) => [s, x.name]), ...listedWith(byId.get(id), game).map(([x, k, , s]) => [s, x.name])], heaps: (id, game) => heapsOf(byId.get(id), game).map(h => ({ d: h.l[0].d, kind: h.l[0].kind, cat: h.l[0].x.cat, w: h.w, names: h.l.map(b => b.x.name) })), shows: (r, opts) => showsOf(r, wantsOf(opts)), around: (id, game) => groupsOf(byId.get(id), game), why: whyWord, whyLink, trace: traceTo, wayTo, company: (id, game) => bondsOf(byId.get(id), game).map(b => b.x.id),
       // for the tests: the words that belong to a class, an ascendancy or a game
       passives: (cls, game, asc) => new Set(cls && cls !== "any" ? classIds(game, cls, asc) : []),      // ids of all that the class draws on
       cell: (p, cls, game, asc) => (p.source && !p.kin && classCells(game, cls, asc).at.get(p.source.id + "|" + p.word)) || null,
       capsule: (who, game) => { const p = THEMES.patronOf(who, game) || { titles: [], images: [] }, w = capsuleWords(who, game); return [...new Set([...p.titles, ...p.images, ...w.a, ...w.n, ...(/^game/.test(who) ? [] : who.split(/[\s-]+/).map(cap).concat([...THEMES.ascLore(game, who).names]))])]; },
       gearOf: (cls, game) => [...new Set(gearTokens(game, cls).map(t => t.w))],
       wholeOk, blendWords, usedWords: (id, game) => usedWords(byId.get(id), game), usedAs: USED_AS, groups: () => ({ GROUPS, styles: Object.keys(STYLES), SHARES }),
-      generate: opts => fitting(agreed(explained(without(() => decent(() => suggest(slangy(generate(opts), opts), opts), opts), opts.never, 200), opts), opts)),
-      vaal: (name, opts) => (opts && holdsAny(name, opts.never) ? suggest(vaal(name, opts), opts) : without(() => decent(() => suggest(vaal(name, opts), opts), opts, true), opts && opts.never, 100)) };
+      generate: rolled("generate", opts => fitting(agreed(explained(without(() => decent(() => { const a = generate(opts), was = a && a.name, b = suggest(slangy(a, opts), opts); if (b && b.name !== was) note("reworded", was, b.name); return b; }, opts), opts.never, 200), opts), opts))),
+      vaal: rolled("vaal", (name, opts) => (opts && holdsAny(name, opts.never) ? suggest(vaal(name, opts), opts) : without(() => decent(() => suggest(vaal(name, opts), opts), opts, true), opts && opts.never, 100))),
+      // for looking into a name: the calls so far, one of them again, and seeds that follow from one number
+      calls: () => calls.slice(), again, seedFrom: n => { let at = n | 0; seedOf = () => nextDice(at = (at + 0x6d2b79f5) | 0); } };
+    Object.assign(byCall, { generate: out.generate, vaal: out.vaal, fromName: out.fromName, partsAgain: out.partsAgain });
+    return out;

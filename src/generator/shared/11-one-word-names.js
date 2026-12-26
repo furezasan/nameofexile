@@ -29,7 +29,7 @@
   const OPPOSITES = "Ash Sun|Saint Sinner|Wolf God|Dusk Dawn|Oath Betrayal|King Beggar|Blood Gold|Crown Grave|Sword Prayer|Salt Sky|Silence Thunder|Mercy Ruin|Flesh Stone|Dream Dust|Beast Man|Glory Grief|Martyr Tyrant|Iron Bone|Heaven Hunger|Throne Pyre|Night Fire|Angel Exile|Sin Scripture|Hope Hinekora".split("|").map(x => x.split(" "));
   function betweenLine() {
     let [a, b] = pick(OPPOSITES);
-    if (Math.random() < 0.5) [a, b] = [b, a];
+    if (dice() < 0.5) [a, b] = [b, a];
     return pick(["Between" + a + "And" + b, "Between" + a + "And" + b, "Neither" + a + "Nor" + b, "Half" + a + "Half" + b, "More" + a + "Than" + b, "From" + a + "To" + b, a + "Without" + b, "First" + a + "Then" + b, "No" + a + "Without" + b]);
   }
   function betweenName(p) {
@@ -41,12 +41,12 @@
   function compareName(p) {
     const own = (p.themes || []).filter(t => Object.prototype.hasOwnProperty.call(THAN, t)).flatMap(t => THAN[t].split(" ")), k = kindOf(p);
     const any = k === "thing" ? (p.src && ["league", "ailment", "concept", "mechanic"].includes(p.src.cat) && !p.gear && !WIELDED.test(p.w.toLowerCase()) ? ["Worse", "Older", "Crueler", "Darker", "Longer"] : ["Sharper", "Louder", "Heavier", "Harder", "Deadlier", "Quicker", "Stronger"]) : k === "place" ? ["Darker", "Older", "Lonelier", "Colder", "Emptier", "Quieter"] : ["Older", "Crueler", "Prouder", "Meaner", "Angrier", "Richer", "Uglier", "Wiser", "Hungrier", "Braver", "Taller"];
-    return pick(own.length && Math.random() < 0.6 ? own : any) + "Than" + (k === "folk" ? a1(p.w) : k === "place" ? (theSpots.has(p.w.toLowerCase()) ? "The" : "") + p.w : k === "thing" && !(p.src && ["league", "ailment", "concept"].includes(p.src.cat)) ? a1(p.w) : p.w);
+    return pick(own.length && dice() < 0.6 ? own : any) + "Than" + (k === "folk" ? a1(p.w) : k === "place" ? (theSpots.has(p.w.toLowerCase()) ? "The" : "") + p.w : k === "thing" && !(p.src && ["league", "ailment", "concept"].includes(p.src.cat)) ? a1(p.w) : p.w);
   }
   const DOUBT = "Allegedly Mildly Technically Emotionally Legally Suspiciously Basically Barely Mostly Accidentally Slightly Spiritually Financially Secretly Proudly".split(" ");
   const STATES = "Tanky Corrupted Shocked Cursed Frozen Bleeding Dead Immortal Unkillable Geared Carried Bricked Poisoned Ignited Stunned Exiled Undead Maimed Blinded Divine Resistant Capped".split(" ");
-  const doubtLine = () => (Math.random() < 0.18 ? pick("DefinitelyNotABot DefinitelyNotRMT TotallyNotLost ProbablyFine ProbablyDead AllegedlyExiled MaybeTanky NotEvenTanky AlmostAlive AlmostResCapped TankyOnPaper TankyInTown ImmortalInTown".split(" "))
-    : pick(DOUBT) + pick(STATES) + (Math.random() < 0.2 ? "Exile" : ""));
+  const doubtLine = () => (dice() < 0.18 ? pick("DefinitelyNotABot DefinitelyNotRMT TotallyNotLost ProbablyFine ProbablyDead AllegedlyExiled MaybeTanky NotEvenTanky AlmostAlive AlmostResCapped TankyOnPaper TankyInTown ImmortalInTown".split(" "))
+    : pick(DOUBT) + pick(STATES) + (dice() < 0.2 ? "Exile" : ""));
   function doubtName(p) {
     const w = p.w, k = kindOf(p), noA = k === "who" || k === "place";
     const all = ["Allegedly" + w, "Technically" + w, "Basically" + w, "TotallyNot" + w, "Barely" + w, w + "Allegedly", w + "ButWorse", w + "IGuess", "Mildly" + pick(STATES) + w, "Emotionally" + pick(["Shocked", "Frozen", "Dead", "Stunned"]) + w, "Legally" + pick(["Dead", "Blind", "Exiled"]) + w];
@@ -59,19 +59,19 @@
   function premisesName(p) {
     const w = p.w, k = kindOf(p);
     if (k === "place") return w + pick(DEPARTMENTS.concat("HQ", "HeadOffice", "Clubhouse", "Warehouse"));
-    if (k === "who") return Math.random() < 0.5 ? hers(w) + pick(PREMISES.filter(x => x !== "HQ")) : w + pick(DEPARTMENTS.concat("HQ"));
-    return w + pick(Math.random() < 0.5 ? PREMISES : DEPARTMENTS);
+    if (k === "who") return dice() < 0.5 ? hers(w) + pick(PREMISES.filter(x => x !== "HQ")) : w + pick(DEPARTMENTS.concat("HQ"));
+    return w + pick(dice() < 0.5 ? PREMISES : DEPARTMENTS);
   }
   function businessName(p) {
     const w = p.w, k = kindOf(p);
-    if (k === "who") return Math.random() < 0.2 ? w + "AndSons" : hers(w) + pick("Pizzeria Bakery Carwash LawFirm DaySpa Plumbing PawnShop Daycare Diner Laundromat FoodTruck Barbershop GiftShop FlowerShop PetShop Karaoke".split(" "));
+    if (k === "who") return dice() < 0.2 ? w + "AndSons" : hers(w) + pick("Pizzeria Bakery Carwash LawFirm DaySpa Plumbing PawnShop Daycare Diner Laundromat FoodTruck Barbershop GiftShop FlowerShop PetShop Karaoke".split(" "));
     if (k === "place") return w + pick("Airlines RealEstate Tourism CityCouncil GiftShop BusTour Hostel Airbnb ParkingLot".split(" "));
     if (k === "folk") return w + pick("ForHire Union WorkersUnion WorkersUnion Academy Rentals DaySpa Insurance LawFirm Daycare Recruitment".split(" "));
-    return Math.random() < 0.25 ? pick(["Discount", "SecondHand", "Budget", "Artisanal", "Organic", "OffBrand"]) + w : w + pick("DryCleaning Rentals RepairShop Outlet Insurance Wholesale Depot Catering Consulting Warehouse AndSons DriveThru Megastore Delivery Subscription".split(" "));
+    return dice() < 0.25 ? pick(["Discount", "SecondHand", "Budget", "Artisanal", "Organic", "OffBrand"]) + w : w + pick("DryCleaning Rentals RepairShop Outlet Insurance Wholesale Depot Catering Consulting Warehouse AndSons DriveThru Megastore Delivery Subscription".split(" "));
   }
   function familyName(p) {
     const w = p.w, k = kindOf(p);
-    if (k === "who") return Math.random() < 0.25 ? pick(["MyUncleIs", "MarriedTo", "RelatedTo", "RaisedBy", "EngagedTo", "MyDadIs", "OwesMoneyTo"]) + w : hers(w) + pick("Nephew ExWife Landlord Cousin StepDad Grandma Babysitter Dentist Godson MotherInLaw TaxiDriver Therapist Neighbour ExHusband Accountant Barber Favourite Understudy".split(" "));
+    if (k === "who") return dice() < 0.25 ? pick(["MyUncleIs", "MarriedTo", "RelatedTo", "RaisedBy", "EngagedTo", "MyDadIs", "OwesMoneyTo"]) + w : hers(w) + pick("Nephew ExWife Landlord Cousin StepDad Grandma Babysitter Dentist Godson MotherInLaw TaxiDriver Therapist Neighbour ExHusband Accountant Barber Favourite Understudy".split(" "));
     if (k === "place") return pick(["BornIn", "RaisedIn", "GroundedIn", "MarriedIn", "HomeschooledIn"]) + w;
     return pick(["MarriedTo" + a1(w), "RaisedBy" + (bare(w) ? w : plural(w)), "MyDadIs" + a1(w), "MyExIs" + a1(w), "EngagedTo" + a1(w), w + "RunsInMyFamily", w + "Dad", w + "StepMom", "Grandmas" + w, "MyUncles" + w]);
   }

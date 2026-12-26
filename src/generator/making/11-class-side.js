@@ -130,17 +130,17 @@
       return out;
     }
     function fuseTale(game, recent, picks, asc) {
-      const order = picks.slice().sort(() => Math.random() - 0.5), e = order.find(x => x.cat === "own") || order[0], f = order.find(x => x !== e);
+      const order = picks.slice().sort(() => dice() - 0.5), e = order.find(x => x.cat === "own") || order[0], f = order.find(x => x !== e);
       if (e.cat === "class" || e.cat === "meta") return null;
       const own = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.silly && !t.derived && !t.loose && !t.poss && !NOT_THING.test(t.w) && /^[A-Z][a-z]+$/.test(t.w) && t.w.length <= 12).map(t => t.w), ps = groupsOf(e, game).filter(g => g.n.length), named = e.cat === "own" ? e.name : e.cat === "league" ? camel(e.name.replace(/^The /, "")) : null;
-      const keep = named || NAMED_ONLY.has(e.cat) || ["god", "boss"].includes(e.cat) || !ps.length || Math.random() < 0.5, piece = turnOf(e) ? [] : ps.filter(g => g.kind === "piece"), b = named || (turnOf(e) || {}).word || (keep && own.length ? own[own.length - 1] : ps.length ? pick(piece.length && Math.random() < 0.7 ? pick(piece).n : pickWeighted(ps, g => g.weight).n) : null);
+      const keep = named || NAMED_ONLY.has(e.cat) || ["god", "boss"].includes(e.cat) || !ps.length || dice() < 0.5, piece = turnOf(e) ? [] : ps.filter(g => g.kind === "piece"), b = named || (turnOf(e) || {}).word || (keep && own.length ? own[own.length - 1] : ps.length ? pick(piece.length && dice() < 0.7 ? pick(piece).n : pickWeighted(ps, g => g.weight).n) : null);
       if (!b || (isAdjective(b) && !named) || /^(?:Sanguine|Crimson|Scarlet|Red)$/.test(b)) return null;
-      const g = f && Math.random() < 0.6 ? pickGroup(f, game) : null, w = g || /^game /.test(asc) ? null : classSide(asc, game);
+      const g = f && dice() < 0.6 ? pickGroup(f, game) : null, w = g || /^game /.test(asc) ? null : classSide(asc, game);
       if (!g && !w) return null;
-      const from = g || w, looks = from.a.length ? from.a : from.hues || [], adj = looks.length && (Math.random() < 0.65 || !from.n.length || ["god", "boss"].includes(e.cat)), x = adj ? pick(looks) : from.n.length ? pick(from.n) : null;
+      const from = g || w, looks = from.a.length ? from.a : from.hues || [], adj = looks.length && (dice() < 0.65 || !from.n.length || ["god", "boss"].includes(e.cat)), x = adj ? pick(looks) : from.n.length ? pick(from.n) : null;
       if (!x || sameSaid(b, x) || sameSaid(x, b) || x.length + b.length > 18) return null;
       const src = g ? twinOf(f) : w.src(x).cat !== "class" ? w.src(x) : (adj ? null : byFull.get(x.toLowerCase())) || capsuleSrc(asc);
-      return src && src.id !== e.id ? joinTwo(Math.random() < 0.15 ? "The{x}{n}" : "{x}{n}", "x", x, src, "n", b, e, recent, "told-fuse") : null;
+      return src && src.id !== e.id ? joinTwo(dice() < 0.15 ? "The{x}{n}" : "{x}{n}", "x", x, src, "n", b, e, recent, "told-fuse") : null;
     }
     // One of these lines, remade
     function lineTale(game, recent, list, words) {
@@ -157,13 +157,13 @@
       const here = e => (e.game === "b" || e.game === game) && !recent.has(e.full.toLowerCase()), src = e => (e ? { id: e.id, name: e.name, cat: e.cat } : null);
       const p = asc && THEMES.patronOf(asc, game);
       if (!p) return null;
-      const cls = entries.find(e => e.cat === "class" && !e.isBaseClass && e.name.toLowerCase() === asc.toLowerCase()), x = Math.random();
+      const cls = entries.find(e => e.cat === "class" && !e.isBaseClass && e.name.toLowerCase() === asc.toLowerCase()), x = dice();
       // a patron before the class's own barks: they are many, and everyone of that class has them
       if (x < 0.3) { const s = pick(p.speakers.filter(s => (bySpeaker.get(s) || []).some(here))) ; return s ? lineTale(game, recent, bySpeaker.get(s), [...p.images, ...p.titles].filter(w => okWord(w) && w.length < 11).map(w => ({ w, name: THEMES.NAMES.has(w), src: byFull.get(w.toLowerCase()) || cls }))) : null; }
-      const lore = [...THEMES.ascLore(game, asc).names].filter(w => THEMES.NAMES.has(w)), god = lore.length && Math.random() < 0.45 ? pick(lore) : null;
+      const lore = [...THEMES.ascLore(game, asc).names].filter(w => THEMES.NAMES.has(w)), god = lore.length && dice() < 0.45 ? pick(lore) : null;
       const image = x > 0.62, t = image ? pick(p.images) : god || pick(p.titles), the = !image && !god ? "The" : "", s = t + (/s$/.test(t) ? "" : "s"), from = w => byFull.get(w.toLowerCase()) || cls, src2 = from(t), others = p.images.filter(w => w !== t && !sameSaid(w, t)), two = image && others.length ? pick(others) : null, tale = pick(IMAGE_TALE.filter(f => two || !f.includes("{b}")));      // a second picture of theirs, not the same word every time: BeneathPenitenceAndVerdict
-      const name = image ? (Math.random() < 0.5 ? t + pick(IMAGE_KIN) : god ? pick(IMAGE_OF) + t + "Of" + god : tale.replace("{a}", t).replace("{b}", two))
-        : !(the && /s$/.test(t)) && Math.random() < 0.45 ? the + s + pick(OF_PATRON) : pick(FOR_PATRON) + the + t;
+      const name = image ? (dice() < 0.5 ? t + pick(IMAGE_KIN) : god ? pick(IMAGE_OF) + t + "Of" + god : tale.replace("{a}", t).replace("{b}", two))
+        : !(the && /s$/.test(t)) && dice() < 0.45 ? the + s + pick(OF_PATRON) : pick(FOR_PATRON) + the + t;
       if (name.length > MAX_LEN || recent.has(name.toLowerCase()) || !valid(name, [{ w: t, pos: "n", src: src2 }], {})) return null;
       return { name, template: image ? "told-image" : "told-patron", pattern: null, parts: [{ word: t, source: src(src2) }, ...[two, god].filter(w => w && w !== t && splitCamel(name.replace(t, " ")).join("").includes(w)).map(w => ({ word: w, source: src(from(w)) }))], variants: variants(name, splitCamel(name), { id: "title-of-the" }) };
     }

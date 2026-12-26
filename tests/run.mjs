@@ -66,6 +66,7 @@ const TESTS = {
   labels: [1, t => none(t, /\bbad (\d+)/g)],
   site: [1, t => /^ok /.test(t)],
   graph: [1, t => /^ok /.test(t)],
+  replay: [1, t => /^same again/m.test(t)],
   ids: [1, t => /each with its own id/.test(t)],
   ways: [1, t => /every way leads there/.test(t)],
   patches: [1, t => /every patch holds/.test(t)],
@@ -81,7 +82,7 @@ const TESTS = {
 };
 const ALONE = ["loading", "speed"];      // they measure time
 // What goes wrong when names, texts or pages change. How often each kind of name comes up is for the full run: that is only for a change to the generator, and before publishing one
-const QUICK = "pairs own-words blocked bases slang wording labels truths boxes colours credited agree graph ids ways patches site bodies kin-swap trace explained again leagues vaal kept cuts rest loading".split(" ");
+const QUICK = "pairs own-words blocked bases slang wording labels truths boxes colours credited agree graph replay ids ways patches site bodies kin-swap trace explained again leagues vaal kept cuts rest loading".split(" ");
 const asked = process.argv.slice(2), twice = asked.includes("--twice"), share = (asked.find(a => /^\d+\/\d+$/.test(a)) || "").split("/").map(Number), want = asked.includes("quick") ? [...new Set([...QUICK, ...asked.filter(a => TESTS[a])])] : asked.filter(a => TESTS[a]), jobs = [];
 const unknown = asked.filter(a => !TESTS[a] && a !== "--twice" && a !== "quick" && !/^\d+\/\d+$/.test(a));
 if (unknown.length) { console.log("No check called " + unknown.join(", ") + ". There are: " + Object.keys(TESTS).join(", ")); process.exit(1); }
@@ -92,9 +93,11 @@ if (share[1]) {      // the biggest first, each to the share with the least to d
   if (!want.length) { console.log("No share " + share.join("/")); process.exit(1); }
 }
 for (const [name, [parts, , args]] of Object.entries(TESTS)) if (!want.length || want.includes(name)) for (let i = 0; i < parts; i++) if (!ALONE.includes(name)) jobs.push({ name, args: args || (parts > 1 ? [String(i)] : []) });
+// All chance in a check comes from this, so SEED=123 node tests/run.mjs capsules has the same names again. How many of them fit into its time still differs a little
+const SEED = process.env.SEED || String(Math.floor(Math.random() * 1e9));
 const out = {}, failed = new Set(), took = [];
 const run = job => new Promise(done => {
-  const began = Date.now(), p = spawn(process.execPath, [join(HERE, job.name + ".js"), ...job.args], { env: process.env }), timer = setTimeout(() => { failed.add(job.name + " (took over 4 minutes)"); p.kill(); }, 240000);
+  const began = Date.now(), p = spawn(process.execPath, [join(HERE, job.name + ".js"), ...job.args], { env: { ...process.env, SEED } }), timer = setTimeout(() => { failed.add(job.name + " (took over 4 minutes)"); p.kill(); }, 240000);
   let text = "";
   p.stdout.on("data", d => { text += d; }); p.stderr.on("data", d => { text += d; });
   p.on("close", code => { clearTimeout(timer); took.push([[job.name, ...job.args].join(" "), Math.round((Date.now() - began) / 1000)]); out[job.name] = (out[job.name] || "") + text + "\n"; if (code) { failed.add(job.name + " (stopped with an error)"); console.log("FAILED " + job.name + " " + job.args.join(" ") + "\n   " + text.trim().split("\n").slice(-8).map(l => l.slice(0, 500)).join("\n   ")); } done(); });
@@ -149,6 +152,7 @@ if (out.mixing) {
 if (out.speed) console.log("speed\n" + out.speed.trim().split("\n").map(l => "       " + l).join("\n"));
 console.log(failed.size ? "\n" + [...failed].join(", ") + " did not pass" : "\nAll passed", "in " + Math.round((Date.now() - t0) / 1000) + " s");
 console.log("longest: " + took.sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x.join(" ") + " s").join(", "));
+if (failed.size) console.log("seed " + SEED);
 if (failed.size && twice) {
   const names = [...new Set([...failed].map(f => f.split(" ")[0]))];
   console.log("\nOnce more: " + names.join(", "));

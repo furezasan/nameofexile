@@ -6,6 +6,7 @@
   const CLASSES = window.NOE_GAME_CLASSES || window.NOE_CLASSES;
   // Starts on the short hand-picked list, so a name shows at once. The full game data takes over when it has loaded.
   let gen = window.NOE.createGenerator(window.NOE_DATA, CLASSES, "");
+  window.NOE.calls = () => gen.calls();      // for tools/why.mjs: how a name on this page was made
   let loading = true, rollWhenLoaded = false;
   const CATS = window.NOE_CATEGORIES, catOf = e => e.desc === "Player term" ? CATS.meta : e.kind || CATS[e.cat] || e.cat;      // Loot Filter is ours, not a mechanic in the game
   const STORE_KEY = "noe.state.v1";

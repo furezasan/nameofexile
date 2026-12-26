@@ -53,7 +53,7 @@
     function wordFor(e, any, ok) {      // any: the pick itself, whose word needn't mean something by itself
       const l = e.tokens.filter(t => (t.pos === "n" || t.pos === "p") && !t.derived && !t.loose && !t.silly && t.w.length > 2 && t.w.length <= 12 && /^[A-Z][a-z]+$/.test(t.w) && !NOT_THING.test(t.w) && !HEAD_BAD.has(t.w.toLowerCase()) && !NOT_ALONE.has(t.w.toLowerCase()) && (!ok || ok(t.w)));
       const who = l.find(t => t.pos === "p");
-      if (who && (!any || Math.random() < 0.6 * Math.min(1.5, owed(e, who.w)))) return who.w;
+      if (who && (!any || dice() < 0.6 * Math.min(1.5, owed(e, who.w)))) return who.w;
       const whole = e.name.replace(/^The /, "").toLowerCase(), said = l.map(t => t.w).filter(w => !KIN_DULL.test(w) && (w.toLowerCase() === whole || THEMES.themesOfWord(w).length || THEMES.conceptsOfText(w).length));      // a word that says something by itself
       if (any && l.length > 1 && phraseOf(e).length) {
         return pickWeighted(l, t => owed(e, t.w) * (said.includes(t.w) ? 1 : KIN_DULL.test(t.w) ? 0.25 : 0.6)).w;
@@ -71,12 +71,12 @@
       const whose = asc && entries.find(x => x.cat === "class" && x.name.toLowerCase() === asc.toLowerCase() && (x.game === "b" || x.game === game));
       if (!whose) return null;
       let words = THEMES.bridge(whose.themes, e.themes).map(w => [w, byFull.get(w.toLowerCase()) || whose]);
-      if (Math.random() < (words.length ? 0.2 : 1)) { const met = siblings(e, game, whose).map(x => [shortWord(x), x]).filter(x => x[0]); if (met.length) words = met; }
+      if (dice() < (words.length ? 0.2 : 1)) { const met = siblings(e, game, whose).map(x => [shortWord(x), x]).filter(x => x[0]); if (met.length) words = met; }
       const broad = !!broadOf(e);
       words = words.filter(([w]) => !(broad && (curTone === "silly" || THEMES.NAMES.has(w)) && near.has(w.toLowerCase())) && w.toLowerCase() !== a.toLowerCase() && !a.toLowerCase().startsWith(w.toLowerCase()));
       if (!words.length) return null;
       const p = THEMES.patronOf(asc, game), [w, src] = pick(words), named = THEMES.NAMES.has(w), same = broad && near.has(w.toLowerCase());      // a pyre is fire already, so it goes with the class: PyreForTheKing
-      const toClass = curTone !== "silly" && !named && (same || (broad && Math.random() < 0.35));
+      const toClass = curTone !== "silly" && !named && (same || (broad && dice() < 0.35));
       const t = toClass ? pick(p.titles) : null;
       const forms = (toClass ? BRIDGE_CLASS : curTone === "silly" ? BRIDGE_JOKES : BRIDGE_PICK).filter(f => !named || !/(?:The|My)\{w/.test(f));
       return joinTwo(pick(forms), "w", w, src, toClass ? "t" : "a", toClass ? t : a, toClass ? whose : e, recent, "told-bridge");
@@ -84,7 +84,7 @@
     function kinTale(game, recent, e) {
       if (["own", "meta", "build", "quote", "mtx", "class", "league", "expansion"].includes(e.cat)) return null;
       const near = nextTo.get(game + "|" + e.name) || [];
-      if (near.length && Math.random() < 0.7) {      // the passive next to it on the tree
+      if (near.length && dice() < 0.7) {      // the passive next to it on the tree
         const n = pick(near), x = entries.find(y => (y.cat === "notable" || y.cat === "keystone") && y.name === n && (y.game === "b" || y.game === game)), s = x && thingWord(x), a = thingWord(e);
         return s && a && !KIN_DULL.test(s) ? joinTwo(pick(curTone === "silly" ? KIN_JOKES : KIN_NAMES), "s", s, x, "a", a, e, recent, "told-kin") : null;
       }

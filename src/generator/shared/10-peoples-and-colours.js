@@ -24,10 +24,10 @@
     "WeWereGodsOnce OnceWeWereExiles ThingsLeftUnburied TheHouseIsBurning SmallGodsOfTheCoast AllOurGodsAreDead TheYearWithoutSun OneHundredWinters SevenGravesDeep ThePastIsAGrave " +
     "TheKingIsAsleep NeverWakeTheGod TheUnfinishedOath DaughtersOfNoOne SonsOfNoOne TheMapmakersGhost AfterTheLastDawn TheOtherSideOfDeath APlaceWithoutGods TheHungryYears").split(" ");
   function bookLine() {
-    const x = Math.random(), thing = pick(BOOK_THINGS), many = /s$/.test(thing) || thing === "Dead";
+    const x = dice(), thing = pick(BOOK_THINGS), many = /s$/.test(thing) || thing === "Dead";
     if (x < 0.32) return "WhatThe" + thing + pick("Took Kept Knew Buried Left Saw Forgot Remembered Gave Said Wanted".split(" "));
     if (x < 0.5) return "AllThe" + pick("Dead Lost Drowned Nameless Forgotten Sleeping Broken Hollow Buried Quiet".split(" ")) + pick("Kings Saints Gods Wolves Queens Exiles Heroes Stars Witches Sons Daughters".split(" "));
-    if (x < 0.66) return (Math.random() < 0.5 ? "Where" : "While") + (many ? "The" : "The") + thing + pick(many ? "Sleep Wait Sing Dream Die End Weep Remember".split(" ") : "Sleeps Waits Ends Sings Dreams Begins Burns Listens".split(" "));
+    if (x < 0.66) return (dice() < 0.5 ? "Where" : "While") + (many ? "The" : "The") + thing + pick(many ? "Sleep Wait Sing Dream Die End Weep Remember".split(" ") : "Sleeps Waits Ends Sings Dreams Begins Burns Listens".split(" "));
     if (x < 0.78) return pick("Notes Letters Tales Whispers Voices Songs Echoes".split(" ")) + "From" + pick("TheGrave TheAbyss TheDeep TheRuins Exile TheGallows NoOne TheTomb TheAshes TheVoid".split(" "));
     return pick(BOOK_LINES);
   }
@@ -45,15 +45,15 @@
     if ((id === "mod-head" || id === "proper-head" || id === "person-rel" || id === "lore-rel") && parts.some(isPeople) && !parts.every(isPeople)) {
       const first = isPeople(parts[0]), who = parts[first ? 0 : 1], thing = parts[first ? 1 : 0];
       const fits = first ? id === "person-rel" || id === "lore-rel" || OF_HOLDERS.has(thing.w.toLowerCase()) : OF_HOLDERS.has(thing.w.toLowerCase());
-      if (fits && Math.random() < (first ? 0.75 : 0.95)) return thing.w + "OfThe" + PEOPLES[who.w];
+      if (fits && dice() < (first ? 0.75 : 0.95)) return thing.w + "OfThe" + PEOPLES[who.w];
       if (first && (id === "proper-head" || id === "person-rel")) return who.w.replace(/s$/, "") + thing.w;
     }
     if (id !== "mod-head" && id !== "fused" && id !== "lore-rel") return null;
     const [a, b] = parts, held = p => OF_HELD.has(p.w.toLowerCase()) || (p.pos === "p" && p.src && /^(boss|god|place)$/.test(p.src.cat) && !/^The/.test(p.w));
     const holds = p => OF_HOLDERS.has(p.w.toLowerCase());
     if (a.w.toLowerCase() === b.w.toLowerCase()) return null;
-    if (holds(a) && held(b) && Math.random() < 0.85) return a.w + "Of" + b.w;                    // HeartSin -> HeartOfSin
-    if (held(a) && holds(b) && Math.random() < 0.45) return b.w + "Of" + a.w;                    // SinHerald -> HeraldOfSin, or stays
+    if (holds(a) && held(b) && dice() < 0.85) return a.w + "Of" + b.w;                    // HeartSin -> HeartOfSin
+    if (held(a) && holds(b) && dice() < 0.45) return b.w + "Of" + a.w;                    // SinHerald -> HeraldOfSin, or stays
     return null;
   }
   // What follows the faction's name
@@ -157,8 +157,8 @@
   const huesOf = keys => keys.filter(k => Object.prototype.hasOwnProperty.call(HUE_OF, k)).flatMap(k => HUE_OF[k].split(" "));
   function colourName(p) {
     const w = p.w, src = p.src, own = huesOf(p.themes || []), cls = src ? huesOf(src.classes || []) : [];
-    const from = cls.length && (!own.length || Math.random() < 0.6) ? cls : own;
-    const hue = pick(COLOURS[from.length && Math.random() < 0.9 ? pick(from) : pick(Object.keys(COLOURS))].split(" "));
+    const from = cls.length && (!own.length || dice() < 0.6) ? cls : own;
+    const hue = pick(COLOURS[from.length && dice() < 0.9 ? pick(from) : pick(Object.keys(COLOURS))].split(" "));
     const k = kindOf(p);
     if (k === "who") return pick([w + "The" + hue, hue + w, w + "In" + inHue(hue), hers(w) + hue + pick(["Crown", "Hand", "Oath", "Veil", "Tear"])]);
     if (k === "place") return pick([hue + w, inHue(hue) + "Over" + w, w + "In" + inHue(hue)]);
@@ -167,7 +167,7 @@
   const HUE_NOUN = { Golden: "Gold", Gilded: "Gold", Pale: "White", Verdant: "Green", Rusted: "Rust" }, inHue = h => HUE_NOUN[h] || h;      // OathInGold
   const HUED = "Crown Oath Vow Dawn Tide Throne Veil Star Shroud Court Knight Lotus Hour Banner Saint Widow Moon Feather Thorn Mantle Pilgrim Serpent Chalice Covenant".split(" ");
   function colourLine(cls) {
-    const keys = cls ? huesOf([cls]) : [], a = pick(COLOURS[keys.length && Math.random() < 0.8 ? pick(keys) : pick(Object.keys(COLOURS))].split(" "));
+    const keys = cls ? huesOf([cls]) : [], a = pick(COLOURS[keys.length && dice() < 0.8 ? pick(keys) : pick(Object.keys(COLOURS))].split(" "));
     const b = pick(Object.values(COLOURS).join(" ").split(" ").filter(x => x !== a)), n = pick(HUED);
     return pick([a + n, a + n, "The" + a + n, inHue(a) + "And" + inHue(b), "OathIn" + inHue(a), n + "In" + inHue(a), "Painted" + inHue(a), a + "Before" + "Dawn", "AllWas" + inHue(a), "NoMore" + a + n, "SevenShadesOf" + inHue(a), "Bleeding" + inHue(a)]);
   }
@@ -180,7 +180,7 @@
     const alone = [g => "ForgotMy" + g, g => "Wheres" + "My" + g, g => "Unlinked" + g, g => "StillNo" + g, g => "SoldMy" + g, g => "LevelOne" + g, g => "SwappedOut" + g, g => "CantFit" + g, g => "OneLinkFor" + g, g => "NeedMore" + g];
     // The support alone, when it is the pick or nothing is
     const other = gemPartner(mine, own.length, silly ? 6 : 7);
-    if (silly && (sup || p[0].free) && (!other || Math.random() < 0.4)) return pick(alone)(own);
+    if (silly && (sup || p[0].free) && (!other || dice() < 0.4)) return pick(alone)(own);
     if (!other) return silly ? pick(["FourLink", "OneLink", "NoLink", "Unlinked"]) + own : null;
     p.push({ w: other.full, pos: "n", src: other, themes: other.themes });
     const name = pick(silly ? jokes : serious)(sup ? other.full : own, sup ? own : other.full);

@@ -28,7 +28,7 @@
     }
     function tiedWord(slot, pool, game, by, far) {
       const e = by && by.src && (by.src.real || by.src), chance = TIED_CHANCE[slot];
-      if (!chance || !e || NO_ANCHOR.has(e.cat) || Math.random() > chance) return null;
+      if (!chance || !e || NO_ANCHOR.has(e.cat) || dice() > chance) return null;
       const ask = slot === "lore" ? "loremix" : slot, said = by.w.toLowerCase(), l = [];
       for (const [x, w] of partnersOf(e, game, far)) { const ts = tokensOf(pool, x.id).filter(t => slotAccepts(ask, t) && !t.silly && t.w.toLowerCase() !== said); for (const t of ts) l.push({ t, w: w / ts.length }); }
       const own = e.name.toLowerCase(), src = { ...e, id: e.id + "~", real: e }, beast = isBeast(e), words = [];
@@ -36,11 +36,11 @@
         const ts = [...g.n.map(w => ({ w, pos: "n" })), ...g.a.concat(g.hues).map(w => ({ w, pos: "a" }))].map(t => ({ ...t, src, themes: e.themes, weight: 1, named: true })).filter(t => !own.includes(t.w.toLowerCase()) && t.w.toLowerCase() !== said && !THEMES.NAMES.has(t.w) && (beast || !TIE_HUMAN.has(t.w)) && slotAccepts(ask, t));
         if (ts.length) words.push({ ts, weight: g.weight * Math.min(1, ts.length / 4) });
       }
-      if (words.length && Math.random() < (l.length ? 0.5 : 0.8)) {
+      if (words.length && dice() < (l.length ? 0.5 : 0.8)) {
         const n = words.reduce((k, g) => k + g.ts.length, 0);
-        return Math.random() < n / 5 ? pick(pickWeighted(words, g => g.weight).ts) : null;
+        return dice() < n / 5 ? pick(pickWeighted(words, g => g.weight).ts) : null;
       }
-      if (!l.length || Math.random() > l.length / 5) return null;      // the only friend somebody has isn't in every name
+      if (!l.length || dice() > l.length / 5) return null;      // the only friend somebody has isn't in every name
       const got = pickWeighted(l, x => x.w).t;
       return slot === "area" ? areaForm(got) : got;
     }

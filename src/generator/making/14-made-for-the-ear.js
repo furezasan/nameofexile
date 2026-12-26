@@ -27,8 +27,8 @@
         if (x.filter(Boolean).length < all.length) continue;
         let filled = 0;
         for (let n = 0; n < slots.length; n++) if (!x[n]) {
-          const j = Math.floor(Math.random() * all.length), mine = has[j][k][slots[n]], p = slots[n] === "a" && looks[k] && !filled && (!mine || Math.random() < 0.6) ? (filled++, shuffled(looks[k]).slice(0, 5).map(q => [fitTogether([q.w, ...x.filter(Boolean).map(y => y.w)]) + (MOODY.has(q.w.toLowerCase()) ? 0.6 : 0), q]).sort((a, b) => b[0] - a[0])[0][1]) : mine ? pick(mine) : null;
-          if (!p || p.src && filled && Math.random() < 0.8 && !MOODY.has(p.w.toLowerCase()) && !fitTogether([p.w, ...x.filter(Boolean).map(y => y.w)])) break;
+          const j = Math.floor(dice() * all.length), mine = has[j][k][slots[n]], p = slots[n] === "a" && looks[k] && !filled && (!mine || dice() < 0.6) ? (filled++, shuffled(looks[k]).slice(0, 5).map(q => [fitTogether([q.w, ...x.filter(Boolean).map(y => y.w)]) + (MOODY.has(q.w.toLowerCase()) ? 0.6 : 0), q]).sort((a, b) => b[0] - a[0])[0][1]) : mine ? pick(mine) : null;
+          if (!p || p.src && filled && dice() < 0.8 && !MOODY.has(p.w.toLowerCase()) && !fitTogether([p.w, ...x.filter(Boolean).map(y => y.w)])) break;
           x[n] = { ...p, src: p.src || all[j].src(p.w) };
         }
         if (x.filter(Boolean).length < slots.length || x.some(p => !p.src)) continue;
@@ -38,7 +38,7 @@
         const r = mixName("letter", name, x.map(p => [p.w, p.src]), c.recent, true);
         if (!r) continue;
         good++;
-        const score = 0.9 * fitTogether(ws) + x.filter(p => p.named || p.name).length * 0.6 + 0.3 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - 0.9 * x.filter(p => HUE.test(p.w)).length - x.filter(p => CLUMSY.test(p.w)).length - Math.max(0, name.length - 19) * 0.2 + Math.random() * 1.4;
+        const score = 0.9 * fitTogether(ws) + x.filter(p => p.named || p.name).length * 0.6 + 0.3 * x.filter(p => MOODY.has(p.w.toLowerCase())).length - 0.9 * x.filter(p => HUE.test(p.w)).length - x.filter(p => CLUMSY.test(p.w)).length - Math.max(0, name.length - 19) * 0.2 + dice() * 1.4;
         if (score > top) { top = score; best = r; }
       }
       return best;
@@ -55,7 +55,7 @@
     const SOUND_MAKE = {
       echo(all, c) {
         const [p, q] = shuffled(all);
-        if (Math.random() < 0.5) {      // one word ends as the next begins: WildfireFirebrand
+        if (dice() < 0.5) {      // one word ends as the next begins: WildfireFirebrand
           const A = shuffled([...p.n, ...p.w]), B = shuffled([...(q || p).n, ...(q || p).w]);
           for (const a of A) for (const b of B) { if (a.w.toLowerCase() === b.w.toLowerCase()) continue; for (let k = Math.min(a.w.length, b.w.length) - 1; k >= 4; k--) if (a.w.slice(-k).toLowerCase() === b.w.slice(0, k).toLowerCase()) return [a.w + b.w, [[a, p], [b, q || p]]]; }
         }
@@ -71,7 +71,7 @@
         const l = shuffled(all), p = l[0], q0 = l[1], q = q0 || p, x = pick(p.n.filter(x => x.w.length < 7 && !isPlural(x.w))), y = pick(q.n.concat(q.o).filter(y => y.w.length < 9 && x && y.w !== x.w && !y.the));
         if (!x || !y || (!q0 && fitTogether([x.w, y.w]))) return null;      // FireForFlameForFire says one thing twice
         const by = pick(["For", "For", "And", "To"]);
-        return Math.random() < 0.75 ? [x.w + (by === "To" ? "And" : by) + y.w, [[x, p], [y, q]]] : [x.w + by + y.w + by + x.w, [[x, p], [y, q]]];      // mostly only half of it: HasteAndMoon
+        return dice() < 0.75 ? [x.w + (by === "To" ? "And" : by) + y.w, [[x, p], [y, q]]] : [x.w + by + y.w + by + x.w, [[x, p], [y, q]]];      // mostly only half of it: HasteAndMoon
       },
       overlap(all) {
         const [p, q0] = shuffled(all), q = q0 || p, A = shuffled([...p.n, ...p.o, ...p.w, ...p.a]).slice(0, 40), B = shuffled([...q.n, ...q.w, ...q.o]).slice(0, 40);
@@ -84,9 +84,9 @@
         if (!one) return null;
         const k = soundOf(one.w), out = [[one, first]];
         let owner = null;
-        for (const p of from.length ? from : [first, first].slice(0, Math.random() < 0.3 ? 2 : 1)) {
+        for (const p of from.length ? from : [first, first].slice(0, dice() < 0.3 ? 2 : 1)) {
           const m = pick(bag(p).filter(x => soundOf(x.w) === k && !out.some(([y]) => sameSaid(x.w, y.w) || sameSaid(y.w, x.w))));
-          if (m) out.push([m, p]); else if (p.o.length && !owner && from.length && Math.random() < 0.4) owner = [pick(p.o), p]; else if (from.length) return null;
+          if (m) out.push([m, p]); else if (p.o.length && !owner && from.length && dice() < 0.4) owner = [pick(p.o), p]; else if (from.length) return null;
         }
         if (out.length < 2) { const m = pick(bag(first).filter(x => soundOf(x.w) === k && !sameSaid(x.w, one.w) && !sameSaid(one.w, x.w))); if (!m) return null; out.push([m, first]); }
         if (!out.some(([x]) => !x.look)) return null;
@@ -95,7 +95,7 @@
         return [(owner ? ownerForm(owner[0].w) : "") + out.map(([x]) => x.w).join(""), owner ? [owner, ...out] : out];
       },
       beat(all) {
-        const kind = Math.random() < 0.75 ? "b" : "n", short = p => p[kind].filter(x => x.w.length < (kind === "b" ? 8 : 6) && BEAT.test(x.w) && !isPlural(x.w)), out = [];
+        const kind = dice() < 0.75 ? "b" : "n", short = p => p[kind].filter(x => x.w.length < (kind === "b" ? 8 : 6) && BEAT.test(x.w) && !isPlural(x.w)), out = [];
         for (const p of shuffled(all)) { const x = pick(short(p)); if (!x) return null; if (!out.some(([y]) => y.w === x.w)) out.push([x, p]); }
         for (let i = 0; i < 12 && out.length < 3; i++) { const p = pick(all), x = pick(short(p)); if (x && !out.some(([y]) => sameSaid(x.w, y.w) || sameSaid(y.w, x.w))) out.push([x, p]); }
         return out.length < 3 ? null : [out.map(([x]) => x.w).join(""), out];
@@ -106,7 +106,7 @@
         const [key, own] = pick(keys), looks = looksBy(c.game), out = [];
         for (let i = 0; i < key.length; i++) {
           const last = i === key.length - 1, slot = p => (last ? [...p.n, ...p.w] : p.a).filter(x => x.w[0] === key[i] && !out.some(([y]) => sameSaid(x.w, y.w) || sameSaid(y.w, x.w))), p = shuffled(all).sort((a, b) => out.some(o => o[1] === a) - out.some(o => o[1] === b)).find(p => slot(p).length);
-          if (p && (last || !looks[key[i]] || (p.cls && !out.some(o => o[1] === p)) || Math.random() < 0.3)) out.push([pick(slot(p)), p]); else if (!last && looks[key[i]]) { const x = pick(looks[key[i]]); out.push([x, { src: () => x.src }]); } else return null;
+          if (p && (last || !looks[key[i]] || (p.cls && !out.some(o => o[1] === p)) || dice() < 0.3)) out.push([pick(slot(p)), p]); else if (!last && looks[key[i]]) { const x = pick(looks[key[i]]); out.push([x, { src: () => x.src }]); } else return null;
         }
         return out.some(([, p]) => p === own) && all.every(p => out.some(o => o[1] === p)) ? [out.map(([x]) => x.w).join(""), out] : null;
       },
@@ -135,12 +135,12 @@
       let best = null, top = -99;
       for (let i = 0; i < 14; i++) {
         const r = SOUND_MAKE[kind](all, c);
-        if (!r || r[0].length > MAX_LEN || r[1].some(([x]) => HUE.test(x.w) && Math.random() < 0.8)) continue;
+        if (!r || r[0].length > MAX_LEN || r[1].some(([x]) => HUE.test(x.w) && dice() < 0.8)) continue;
         const words = r[1].map(([x, p]) => [x.w, p.src(x.w)]);
         if (words.some(w => !w[1])) continue;
         const t = mixName(kind, r[0], words, c.recent, true);
         if (!t) continue;
-        const score = fitTogether(words.map(w => w[0])) + 0.4 * r[1].filter(([x]) => x.named || x.name).length + Math.random() * 1.4;
+        const score = fitTogether(words.map(w => w[0])) + 0.4 * r[1].filter(([x]) => x.named || x.name).length + dice() * 1.4;
         if (score > top) { top = score; best = t; }
       }
       return best;

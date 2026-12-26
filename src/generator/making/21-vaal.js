@@ -8,9 +8,9 @@
         return x && x !== w[j] ? [w.map((y, i) => (i === j ? x : y)), w[j] + " became " + x] : null;
       },
       add(w, game) {
-        if (Math.random() < 0.5) { const nw = randomOf("a", game); return [describe(w, [nw]), "gained " + nw]; }
-        const nw = randomOf(Math.random() < 0.5 ? "p" : "n", game), p = vaalKind([nw], 0) === "p";
-        return [trail(w, p ? ["Of", nw] : Math.random() < 0.6 ? ["Of", "The", nw] : ["And", nw], c => plainName(c) && !c.includes("Of") && /[np]/.test(vaalKind(c, c.length - 1) || "")), "gained " + nw];
+        if (dice() < 0.5) { const nw = randomOf("a", game); return [describe(w, [nw]), "gained " + nw]; }
+        const nw = randomOf(dice() < 0.5 ? "p" : "n", game), p = vaalKind([nw], 0) === "p";
+        return [trail(w, p ? ["Of", nw] : dice() < 0.6 ? ["Of", "The", nw] : ["And", nw], c => plainName(c) && !c.includes("Of") && /[np]/.test(vaalKind(c, c.length - 1) || "")), "gained " + nw];
       },
       // The two sides of the name change places: BoneCrusher -> CrusherOfBones
       reverse(w) {
@@ -29,7 +29,7 @@
       shuffle(w) {
         const at = things(w);
         if (at.length < 2) return null;
-        const [a, b] = at.sort(() => Math.random() - 0.5).map(j => vaalBase(w[j]));
+        const [a, b] = at.sort(() => dice() - 0.5).map(j => vaalBase(w[j]));
         const fits = BETWEEN.map(f => f.replace("{a}", a).replace("{b}", b)).filter(s => s.length <= MAX_LEN);
         return a !== b && fits.length ? [bitsOf(pick(fits)), "scrambled"] : null;
       },
@@ -42,7 +42,7 @@
       },
       // one pool: every touched form and every disaster word is equally likely
       vaal(w) {
-        const roll = Math.floor(Math.random() * (VAAL_WORDS.length + VAAL_DISASTERS.length)), lore = VAAL_WORDS[roll], v = lore ? lore[0] : VAAL_DISASTERS[roll - VAAL_WORDS.length];
+        const roll = Math.floor(dice() * (VAAL_WORDS.length + VAAL_DISASTERS.length)), lore = VAAL_WORDS[roll], v = lore ? lore[0] : VAAL_DISASTERS[roll - VAAL_WORDS.length];
         return w.join("").includes(v) ? null : [touch(w, v), lore ? "touched by " + lore[1] : splitCamel(v).join(" ").toLowerCase()];
       },
       count: countIn,
@@ -50,7 +50,7 @@
       mirror(w) {
         const at = things(w).filter(j => vaalKind(w, j) === "p" && w[j].length >= 4 && w[j].length <= 8 && !owns(w, j)).map(j => [j, cap(w[j].split("").reverse().join(""))])
           .filter(([j, m]) => m !== w[j] && sayable(m) && !/^[A-Z][a-z]*(?:eht|gn|dn|ht)$/.test(m));
-        if (at.length && Math.random() < 0.7) { const [j, m] = pick(at); return [w.map((x, i) => (i === j ? m : x)), w[j] + " turned " + m]; }
+        if (at.length && dice() < 0.7) { const [j, m] = pick(at); return [w.map((x, i) => (i === j ? m : x)), w[j] + " turned " + m]; }
         const f = pick(["Mirrored", "InTheMirror", "MirrorOf"]);
         if (w.some(x => /^Mirror/.test(x))) return null;
         return [f === "Mirrored" ? describe(w, [f]) : f === "MirrorOf" ? leadWith(w, bitsOf(f)) : trail(w, bitsOf(f), plainName), "seen in a mirror"];
@@ -73,7 +73,7 @@
       rare(w) {
         const at = things(w).filter(j => w[j].length <= 14);
         if (at.length) {
-          const kept = vaalBase(w[pick(at)]), front = Math.random() < 0.6, other = pick((front ? RARE_LAST : RARE_FIRST).filter(x => x !== kept));
+          const kept = vaalBase(w[pick(at)]), front = dice() < 0.6, other = pick((front ? RARE_LAST : RARE_FIRST).filter(x => x !== kept));
           return [front ? [kept, other] : [other, kept], "became a random rare", "kept " + kept];
         }
         const near = RARE_FIRST.filter(x => x[0] === w[0][0].toUpperCase());
@@ -85,11 +85,11 @@
         return [front ? describe(w, bits) : trail(w, /^Plus/.test(part) ? bits : ["With", ...bits], c => /^Plus/.test(part) || plainName(c)), (only ? "" : "implicit: ") + says];
       },
       level(w) {
-        const up = Math.random() < 0.5, base = w.filter(x => !/^(Twenty|Nineteen|Overlevelled|Underlevelled)$/.test(x)), f = pick(up ? ["TwentyOne", "Overlevelled", "MaxLevel"] : ["Nineteen", "Underlevelled", "LevelOne"]), bits = bitsOf(f);
+        const up = dice() < 0.5, base = w.filter(x => !/^(Twenty|Nineteen|Overlevelled|Underlevelled)$/.test(x)), f = pick(up ? ["TwentyOne", "Overlevelled", "MaxLevel"] : ["Nineteen", "Underlevelled", "LevelOne"]), bits = bitsOf(f);
         return [/^(TwentyOne|Nineteen)$/.test(f) ? trail(base, bits, c => /[np]/.test(vaalKind(c, c.length - 1) || "")) : describe(base, bits), up ? "gem level 21" : f === "LevelOne" ? "gem level 1" : "gem level 19"];
       },
       splice(w) {
-        const at = w.map((_, j) => j).filter(j => vaalKind(w, j) && vaalKind(w, j + 1) && w[j].length >= 4 && w[j + 1].length >= 4 && !owns(w, j)).sort(() => Math.random() - 0.5);
+        const at = w.map((_, j) => j).filter(j => vaalKind(w, j) && vaalKind(w, j + 1) && w[j].length >= 4 && w[j + 1].length >= 4 && !owns(w, j)).sort(() => dice() - 0.5);
         for (const j of at) { const m = spliceWords(w[j], w[j + 1], w.length > 2); if (m) return [[...w.slice(0, j), m, ...w.slice(j + 2)], w[j] + " and " + w[j + 1] + " fused"]; }
         return null;
       },
@@ -145,7 +145,7 @@
           !(/^s/.test(after) && /s$/i.test(n)) && !name.toLowerCase().includes(n.toLowerCase()));
       const own = how === "whole" ? [] : shape(e);
       let src = e, options = own;
-      if (!own.length || Math.random() < 0.6) {
+      if (!own.length || dice() < 0.6) {
         const kindOf = x => x.tokens.length ? metaKinds.get(x.tokens[0].w) : null;
         let kin = byCat.get(e.cat).filter(x => x !== e && (x.game === "b" || x.game === game) &&
           (e.cat !== "class" || !cls || (x.classes.includes(cls) && !sister(x, asc))) && (!isTerm(e.cat) || kindOf(x) === kindOf(e)) &&
@@ -240,13 +240,13 @@
     /* A mule gets what its player would have typed anyway. Locked words are kept, and the mess goes around them. */
     const MULE_OPS = {
       mash: [3, () => keyMash(mashLength()), "face rolled on keyboard"],
-      held: [2, s => pick([...(s.toLowerCase().replace(/[^a-z]/g, "") || "d")]).repeat(3 + Math.floor(Math.random() * 15)), "a key got stuck"],
-      stutter: [2, s => { const i = Math.floor(Math.random() * s.length); return s.slice(0, i) + s[i] + s[i].toLowerCase().repeat(3 + Math.floor(Math.random() * 7)) + s.slice(i + 1); }, "a key got stuck halfway"],
+      held: [2, s => pick([...(s.toLowerCase().replace(/[^a-z]/g, "") || "d")]).repeat(3 + Math.floor(dice() * 15)), "a key got stuck"],
+      stutter: [2, s => { const i = Math.floor(dice() * s.length); return s.slice(0, i) + s[i] + s[i].toLowerCase().repeat(3 + Math.floor(dice() * 7)) + s.slice(i + 1); }, "a key got stuck halfway"],
       vowels: [2, s => { const t = s.replace(/[aeiou]/gi, ""); return t === s ? "" : t; }, "all vowels deleted"],
-      twice: [2, s => s.repeat(2 + Math.floor(Math.random() * 3)), "duplicated"],
-      row: [1.2, () => { const r = pick(KEY_ROWS); return pick([r, r.slice(0, 4).repeat(2 + Math.floor(Math.random() * 3)), [...r].reverse().join(""), r.slice(0, 6)]); }, "slid along the keys"],
-      typos: [1.5, s => [...s].map(c => { const l = c.toLowerCase(), r = KEY_ROWS.find(r => r.includes(l)); if (!r || Math.random() > 0.35) return c; const n = r[r.indexOf(l) + (Math.random() < 0.5 ? -1 : 1)] || l; return c === l ? n : n.toUpperCase(); }).join(""), "typed in a hurry"],
-      tail: [1.5, s => s + keyMash(4 + Math.floor(Math.random() * 7)), "fell asleep on the keyboard"]
+      twice: [2, s => s.repeat(2 + Math.floor(dice() * 3)), "duplicated"],
+      row: [1.2, () => { const r = pick(KEY_ROWS); return pick([r, r.slice(0, 4).repeat(2 + Math.floor(dice() * 3)), [...r].reverse().join(""), r.slice(0, 6)]); }, "slid along the keys"],
+      typos: [1.5, s => [...s].map(c => { const l = c.toLowerCase(), r = KEY_ROWS.find(r => r.includes(l)); if (!r || dice() > 0.35) return c; const n = r[r.indexOf(l) + (dice() < 0.5 ? -1 : 1)] || l; return c === l ? n : n.toUpperCase(); }).join(""), "typed in a hurry"],
+      tail: [1.5, s => s + keyMash(4 + Math.floor(dice() * 7)), "fell asleep on the keyboard"]
     };
     const isMule = (name, opts) => !!opts.mule || /mule/i.test(name) || !!(opts.from && opts.from.last && opts.from.last.mule);
     function muleOnce(name, opts, only) {
@@ -271,7 +271,7 @@
     function vaalOnce(name, opts) {
       opts = opts || {};
       if (opts.ops && /^mule:/.test(opts.ops[0])) return muleOnce(name, opts, opts.ops[0].slice(5));
-      if (!opts.ops && !opts.only && isMule(name, opts) && Math.random() < 0.8) { const r = muleOnce(name, opts); if (r) return r; }
+      if (!opts.ops && !opts.only && isMule(name, opts) && dice() < 0.8) { const r = muleOnce(name, opts); if (r) return r; }
       const from = opts.from || { name, parts: [] };
       const game = opts.game || "1";
       gameNow = game;
@@ -280,7 +280,7 @@
       for (let attempt = 0; attempt < 60; attempt++) {
         let w = words, fused = false;                 // an invented word can stand alone
         const notes = [], did = [];                   // the outcomes that took effect, for a later reroll
-        const count = opts.ops ? opts.ops.length : opts.only ? 1 : Math.random() < 0.15 ? 2 : 1;
+        const count = opts.ops ? opts.ops.length : opts.only ? 1 : dice() < 0.15 ? 2 : 1;
         for (let k = 0; k < count; k++) {
           const [op] = opts.ops ? [opts.ops[k]] : opts.only ? [opts.only] : pickWeighted(fresh, ([, wt]) => wt);
           if (op === "reroll") {

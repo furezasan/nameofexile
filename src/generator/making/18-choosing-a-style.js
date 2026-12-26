@@ -110,9 +110,9 @@
       voice: { tries: 14, make: voiceTale },
       reuse: { tries: 4, tune: c => (c.picks && c.picks.length > 1 && c.picks.some(e => e.cat === "quote") ? 5 : 1) * (curClass && c.picks && c.picks.length > 1 && !PLAIN(c.picks) ? 4 : 1), make: c => (c.picks && c.picks.length > 1 ? togetherTale(c) : reuseTale(c)) },
       remix: { tune: c => (c.tone === "silly" ? 0.25 : c.tone === "epic" ? 0.5 : 1), make: c => c.remix() },
-      mood: { tune: c => (c.e && MOOD_MUCH[c.e.cat]) || 1, make: c => (c.e ? Math.random() < 0.35 && folkTale(c.game, c.recent, c.e) || Math.random() < 0.3 && echoTale(c.game, c.recent, c.e) || moodTale(c.game, c.recent, c.e) : null) },
+      mood: { tune: c => (c.e && MOOD_MUCH[c.e.cat]) || 1, make: c => (c.e ? dice() < 0.35 && folkTale(c.game, c.recent, c.e) || dice() < 0.3 && echoTale(c.game, c.recent, c.e) || moodTale(c.game, c.recent, c.e) : null) },
       mod: { make: c => { const e = c.e || pick(modItems()); return e && modTale(c.game, c.recent, e); } },
-      state: { tries: 3, make: c => { const w = c.e && c.e.cat !== "quote" && c.e.cat !== "own" && mixNoun(c.e); return w ? (Math.random() < (curClass ? 0.2 : 0.33) ? restTale : stateTale)(c, { w: w.w, name: w.name || THEMES.NAMES.has(w.w), src: c.e }) : null; } },
+      state: { tries: 3, make: c => { const w = c.e && c.e.cat !== "quote" && c.e.cat !== "own" && mixNoun(c.e); return w ? (dice() < (curClass ? 0.2 : 0.33) ? restTale : stateTale)(c, { w: w.w, name: w.name || THEMES.NAMES.has(w.w), src: c.e }) : null; } },
       react: { make: c => reactTale(c.game, c.recent, c.e) },
       active: { tune: c => (activeOf(c.e) ? 2.7 : 1), make: c => activeTale(c.game, c.recent, c.e, c.asc || "game " + c.game) },
       broad: { make: c => broadTale(c.game, c.recent, c.e) },
@@ -165,18 +165,20 @@
       const groups = new Map();
       for (const g of Object.keys(SHARES)) {
         const ids = Object.keys(SHARES[g]).filter(id => share(g, id) && (!only || only.includes(id))), all = ids.reduce((n, id) => n + SHARES[g][id][col], 0), part = only || !all ? 1 : GROUPS[g][col] / all * lean(g);
-        const l = ids.map(id => { const full = share(g, id) * part, w = full * (STYLES[id].tune ? STYLES[id].tune(c) : 1); if (!STYLES[id].extra) rest += Math.max(0, full - w) / 2; return { s: STYLES[id], w }; }).filter(x => x.w > 0);      // what a tone turns down goes to the patterns. An extra is for picks that have it: the others are as they were
+        const l = ids.map(id => { const full = share(g, id) * part, w = full * (STYLES[id].tune ? STYLES[id].tune(c) : 1); if (!STYLES[id].extra) rest += Math.max(0, full - w) / 2; return { id, s: STYLES[id], w }; }).filter(x => x.w > 0);      // what a tone turns down goes to the patterns. An extra is for picks that have it: the others are as they were
         if (l.length && !turn.out.has(g)) groups.set(g, { l, w: l.reduce((n, x) => n + x.w, 0) });
       }
       for (;;) {
         let g = turn.name;
         if (g !== "patterns" && !groups.has(g)) g = pickWeighted(["patterns", ...groups.keys()], k => (k === "patterns" ? rest : groups.get(k).w));
         if (!only) turn.name = g;
+        note("group", g);
         if (g === "patterns") return null;
         const { l } = groups.get(g);
         while (l.length) {
           const x = pickWeighted(l, x => x.w); l.splice(l.indexOf(x), 1);
-          for (let k = 0; k < (x.s.tries || 1); k++) { const t = x.s.make(c); if (t && accept(t)) return { ...t, group: g }; }
+          for (let k = 0; k < (x.s.tries || 1); k++) { const t = x.s.make(c); if (t) note("style", x.id, t.name); if (t && accept(t)) return { ...t, group: g }; }
+          note("nothing", x.id);
         }
         groups.delete(g); turn.out.add(g); turn.name = null;
       }
