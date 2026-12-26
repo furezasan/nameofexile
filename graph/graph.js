@@ -177,7 +177,7 @@
   const BACK = { people: "Of This People", tree: "Passives", league: "Also From This League", act: "Also In This Act", creature: "Creatures", tag: "Tagged With It", sort: "Of This Kind", "goes on": "Mods Found On It", piece: "Cosmetics For It", land: "Maps", attribute: "What Asks For It", since: "Added In Its Patch" };
   let backs = null;
   function back(n, K) {
-    if (me !== n || !$("back")) return;
+    if (me !== n || !$("back") || $("back").firstChild) return;
     if (!backs) {
       backs = new Map(); const version = K.fields.indexOf("version");
       for (const [i, s] of Object.entries(K.of)) { if (s.split(";").some(r => +r.split(",")[1] === version)) continue; for (const [g, f, l] of known(K, s)) for (const v of l) for (const p of pagesOf(f, f === "since" ? since(K, g, v) : v, g || N[i].game)) { if (p === N[i]) continue; if (!backs.has(p)) backs.set(p, []); backs.get(p).push([f, N[i], g]); } }
@@ -754,8 +754,20 @@
     if (me && !end) { trail = trail.filter(t => t !== me); trail.push(me); trail = trail.slice(-6); }
     show();
   }
-  const go = place => { if (location.hash.slice(1) === place) open(place); else location.hash = place; };
-  addEventListener("hashchange", () => open(location.hash.slice(1)));
+  // The page beside the map is kept as it was left, how far down and with the lists you opened, for when you come back to it: to the whole map in any way, to another by the browser's own buttons.
+  // A name you choose anew starts at its top
+  const kept = new Map(); let here = "", chose = false;
+  function keep() {
+    const told = $("told"), at = document.activeElement; kept.delete(here); kept.set(here, { all: [...told.childNodes], top: told.scrollTop, down: scrollY, game, at: told.contains(at) && at.matches(":focus-visible") ? at : null });
+    if (kept.size > 12) kept.delete([...kept.keys()].find(k => k));      // the whole map stays
+  }
+  function comeBack() {
+    const was = kept.get(here), told = $("told"); if (!was || was.game !== game) return;
+    told.replaceChildren(...was.all); for (const x of told.querySelectorAll("li.on")) x.classList.remove("on");
+    told.scrollTop = was.top; if (narrow.matches) scrollTo({ top: was.down, behavior: "instant" }); if (was.at) was.at.focus({ preventScroll: true });
+  }
+  const go = place => { if (location.hash.slice(1) === place) open(place); else { chose = true; location.hash = place; } };
+  addEventListener("hashchange", () => { const again = !chose; chose = false; keep(); open(location.hash.slice(1)); here = location.hash.slice(1); if (again || !here) comeBack(); });
 
   /* ---------- search ---------- */
   // Nothing by that name: what is a letter or two off. "unfolding dawn" finds Enfolding Dawn. Every word typed has to be close to a word of the name
@@ -846,7 +858,7 @@
   };
   $("stage").addEventListener("pointerover", light); $("stage").addEventListener("focusin", light);
 
-  size(); fitMap(); open(location.hash.slice(1));
+  size(); fitMap(); open(location.hash.slice(1)); here = location.hash.slice(1);
   new ResizeObserver(() => { if (map.w !== $("stage").clientWidth || map.h !== $("stage").clientHeight) { if (end) { seePath(0); return; } size(); home = null; if (me) show(true); else { fitMap(); draw(); } } }).observe($("stage"));
   if (document.fonts) document.fonts.ready.then(draw);
   window.NOE_GRAPH_PAGE = { names: N, way, ways, open, freeze: t => { if (flight) { flight.to(t); flight = null; paint(); } } };      // for trying it out
