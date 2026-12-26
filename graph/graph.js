@@ -374,6 +374,7 @@
   let g = sharp, zone = null, soften = 0, dim = 0;      // where the pen is; the region that is open, and how far the rest has gone out of focus; and how far all has, for a region out of view
   let held = null, haze = 0;      // the region whose button is pointed at, or was until now; and how far all the others have gone out of focus
   const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
+  const peopled = r => r.dots.some(on);      // some regions are all in one game: with the other chosen, nothing is left of them
   const inSight = s => on(s) && px(s) > 0 && py(s) > 0 && px(s) < map.w && py(s) < map.h;
   const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
 
@@ -421,7 +422,7 @@
   const draw = () => { if (!frame) frame = requestAnimationFrame(tick); };
   // The region's name a way in from the edge, and a dashed line that runs from it towards the region and out of view
   function pointTo(r) {
-    const b = $("beyond"), [name, line] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, X = px(r), Y = py(r), keep = [$("key"), $("motion").parentNode].filter(o => o.offsetWidth).map(o => [o.offsetLeft - 12, o.offsetTop - 12, o.offsetLeft + o.offsetWidth + 12]);
+    const b = $("beyond"), [name, line] = b.children; name.textContent = r.text; const W = map.w, H = map.h, w = name.offsetWidth, h = name.offsetHeight, away = s => Math.hypot(px(s) - W / 2, py(s) - H / 2), to = r.dots.filter(on).reduce((a, b) => (away(b) < away(a) ? b : a)), X = px(to), Y = py(to), keep = [$("key"), $("motion").parentNode].filter(o => o.offsetWidth).map(o => [o.offsetLeft - 12, o.offsetTop - 12, o.offsetLeft + o.offsetWidth + 12]);
     const over0 = (s, u) => s / (Math.abs(u) || 1e-6), dirOf = (x, y) => { const d = Math.hypot(X - x, Y - y) || 1; return [(X - x) / d, (Y - y) / d]; }, gapOf = (ux, uy) => Math.min(over0(w / 2, ux), over0(h / 2, uy)) + 12;
     let [ux, uy] = dirOf(W / 2, H / 2); const far = Math.min(over0(W / 2, ux), over0(H / 2, uy)) - gapOf(ux, uy) - 100, x = Math.max(w / 2 + 40, Math.min(W - w / 2 - 40, W / 2 + ux * far)); let y = H / 2 + uy * far, gap = 0, long = 0;
     for (let tries = 0; tries < 40; tries++, y -= 10) {      // higher, until the name is well clear of the legend and the buttons; the line runs on behind them
@@ -438,7 +439,7 @@
     const open = !me && lead && lead.region || null, aim = open && open.dots.some(inSight) ? 1 : 0; if (aim) zone = open;
     if (soften !== aim) { soften = moves ? (aim ? Math.min(1, soften + dt / 600) : Math.max(0, soften - dt / 400)) : aim; draw(); }
     // The region whose button is pointed at is out of view: all that is in view goes out of focus, and its name stands at the edge on the side where it lies
-    const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond); $("beyond").classList.toggle("runs", !!beyond && moves);
+    const beyond = !me && !over && area && area.text && peopled(area) && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond); $("beyond").classList.toggle("runs", !!beyond && moves);
     if (dim !== +!!beyond) { dim = moves ? (beyond ? Math.min(1, dim + dt / 260) : Math.max(0, dim - dt / 260)) : +!!beyond; $("beyond").style.opacity = dim; draw(); }
     paint(); const lit = held && held.now ? 1 : 0; if (haze !== lit) { haze = moves ? (lit ? Math.min(1, haze + dt / 220) : Math.max(0, haze - dt / 160)) : lit; draw(); }
     if (heat > 0.006 || warm || flight) draw(); ran = frame ? now : 0;
@@ -601,7 +602,7 @@
     if (wire && !chosen) for (const s of [wire.a, wire.b]) name(s, 17, 1);
     if (near) { if (chosen) name(chosen, 20, 1); else if (whose && whose.text) title(whose); else if (step) step[step.length - 1].slice().sort((a, b) => px(a) - px(b)).forEach((s, i) => { g.font = "500 20px Spectral, Georgia, serif"; const wd = g.measureText(s.n.short).width; if (i || px(s) - s.r * big - 14 - wd < 0) name(s, 20, 1); else put(s.n.short, px(s) - s.r * big - 8 - wd, py(s), g.font, ink.text, 1, 20); });      // one to the left and one to the right, so neither hides the other
       [...near].filter(s => on(s) && !(step && step[step.length - 1].includes(s))).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
-    pen(!!whose); if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose) title(r);
+    pen(!!whose); if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose && peopled(r)) title(r);
     pen(false);
     if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s) || focus > 0.95 && away(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, (s.rank < 40 ? 1 : 0.85) * (away(s) ? 1 - focus : 1), again ? s.n.name : undefined); room--; } }
     if (lite && !flat) smear(); g.globalAlpha = 1;
@@ -692,7 +693,7 @@
     const count = (map, k) => map.set(k, (map.get(k) || 0) + 1), papers = new Map(), beside = new Map();
     for (const n of l) for (const o of n.out) if (inGame(o)) { if (isLetter(o.to)) count(papers, o.to); if (o.to.spot && o.to.spot.in !== r && o.to.spot.in.slug) count(beside, o.to.spot.in); }
     const most = m => [...m].sort((a, b) => b[1] - a[1]).map(x => x[0]); rests.set("deeds", done);
-    return `<h1 class="big">${esc(r.text)}</h1><p class="about">${l.length} names${game ? " in " + GAMES[game] : ""}, grouped by this site because they're tied to each other the most.</p>` +
+    return `<h1 class="big">${esc(r.text)}</h1><p class="about">${l.length ? `${l.length} names${game ? " in " + GAMES[game] : ""}, grouped by this site because they're tied to each other the most.` : `All of its names are in ${GAMES[3 - game]}.`}</p>` +
       (folk.length ? `<h2 class="label">Who Matters</h2>${pillRow(folk.slice(0, 14).map(n => pill(n.slug, n.short)))}` : "") + (done.length ? `<h2 class="label">What They Did</h2>${foldList("deeds", done, 8)}` : "") +
       (things.length ? `<h2 class="label">Items And Places</h2>${pillRow(things.slice(0, 14).map(n => pill(n.slug, n.short)))}` : "") + (papers.size ? `<h2 class="label">Letters And Journals</h2>${pillRow(most(papers).slice(0, 12).map(n => pill(n.slug, n.short)))}` : "") +
       (beside.size ? `<h2 class="label">Tied To These Regions</h2>${pillRow(most(beside).slice(0, 6).map(x => pill(x.slug, x.text)))}` : "");
@@ -744,7 +745,7 @@
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">Who's Who In <em>Wraeclast.</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In <em>Wraeclast.</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => regions[i]).filter(peopled).map(r => pill(r.slug, r.text)).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 
