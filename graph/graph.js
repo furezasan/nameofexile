@@ -372,6 +372,7 @@
   const map = $("map"), far = $("far"), sharp = map.getContext("2d"), behind = far.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
   let over = null, wire = null, area = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
   let g = sharp, zone = null, soften = 0, dim = 0;      // where the pen is; the region that is open, and how far the rest has gone out of focus; and how far all has, for a region out of view
+  let held = null, haze = 0;      // the region whose button is pointed at, or was until now; and how far all the others have gone out of focus
   const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
   const inSight = s => on(s) && px(s) > 0 && py(s) > 0 && px(s) < map.w && py(s) < map.h;
   const mix = (a, b, e) => a + (b - a) * e, soft = t => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2);
@@ -415,7 +416,8 @@
     // The region whose button is pointed at is out of view: all that is in view goes out of focus, and its name stands at the edge on the side where it lies
     const beyond = !me && !over && area && area.text && !area.dots.some(inSight) ? area : null; if (beyond) pointTo(beyond); $("beyond").classList.toggle("runs", !!beyond && moves);
     if (dim !== +!!beyond) { dim = moves ? (beyond ? Math.min(1, dim + dt / 260) : Math.max(0, dim - dt / 260)) : +!!beyond; $("beyond").style.opacity = dim; draw(); }
-    paint(); if (heat > 0.006 || warm || flight) draw();
+    paint(); const lit = held && held.now ? 1 : 0; if (haze !== lit) { haze = moves ? (lit ? Math.min(1, haze + dt / 220) : Math.max(0, haze - dt / 160)) : lit; draw(); }
+    if (heat > 0.006 || warm || flight) draw();
   }
   // The camera zooms about one still point, so what you chose glides to the middle
   const clear = () => { cast = null; $("scene").innerHTML = ""; };
@@ -506,18 +508,19 @@
   }
   function paint() {
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
-    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5 + dim * 4); far.style.filter = blur(shade * 5 + Math.max(focus * 3.5, dim * 4)); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
+    const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5 + dim * 4); far.style.filter = blur(shade * 5 + Math.max(focus * 3.5, dim * 4, soft(haze) * 2.5)); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
     const whose = !chosen && area && area.dots.some(inSight) ? area : null;      // the region whose button is pointed at, if it's in view
-    const step = !chosen && !area && !wire && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
+    const step = !chosen && !area && !wire && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = whose ? 0.4 : near ? 0.25 : 1;
+    held = whose ? { now: true, dots: near } : haze > 0 && !near && !focus && held ? { now: false, dots: held.dots } : null;
     if (follow()) draw(); for (const p of [behind, sharp]) { p.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); p.clearRect(0, 0, W, H); p.lineCap = "round"; }
-    // two sheets: the one behind has all that is outside the open region, but for what is lit
-    const away = s => focus > 0 && s.in !== zone && s !== chosen && !(near && near.has(s)), pen = back => { g = back ? behind : sharp; };
+    // two sheets: the one behind has all that is outside the open region, or the one whose button is pointed at, but for what is lit
+    const away = s => (held ? !held.dots.has(s) : focus > 0 && s.in !== zone && s !== chosen && !(near && near.has(s))), pen = back => { g = back ? behind : sharp; };
     // a faint light under each region
     for (const r of regions) {
       let x = 0; for (const d of r.dots) x += d.x;
       const ys = r.dots.map(d => d.y).sort((a, b) => a - b), edge = Math.floor(ys.length / 9); r.top = ys[edge]; r.low = ys[ys.length - 1 - edge]; r.cx = x / r.dots.length;
       const X = px(r), Y = py(r), R = (r.reach + EDGE) * k; if (X + R < 0 || Y + R < 0 || X - R > W || Y - R > H) continue;
-      pen(focus > 0 && r !== zone && r !== whose); const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
+      pen(r !== whose && (held || focus > 0 && r !== zone)); const glow = g.createRadialGradient(X, Y, 0, X, Y, R); glow.addColorStop(0, "rgba(226, 189, 116, 0.085)"); glow.addColorStop(0.6, "rgba(226, 189, 116, 0.04)"); glow.addColorStop(1, "rgba(226, 189, 116, 0)");
       g.globalAlpha = light * (near && r !== whose ? 0.5 : 1); g.fillStyle = glow; if (r === whose) g.fillRect(X - R, Y - R, R * 2, R * 2); g.fillRect(X - R, Y - R, R * 2, R * 2);
     }
     const lit = threads.filter(l => on(l.a) && on(l.b) && (!game || !l.game || l.game === game)), inside = lit.filter(l => l.a.in === l.b.in);
@@ -543,7 +546,7 @@
     for (const s of spots) {
       if (hidden && hidden.has(s)) continue;
       const x = px(s), y = py(s); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue; pen(away(s));
-      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? 0.25 : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen || step && step[step.length - 1].includes(s) ? 2 : 0); g.fillStyle = s.n.colour;
+      const a = (!on(s) ? 0.1 : near && s !== chosen && !near.has(s) ? hush : 1) * (path && path.includes(s.n) ? mix(1, 0.6, shade) : light), r = s.r * big + (s === chosen || step && step[step.length - 1].includes(s) ? 2 : 0); g.fillStyle = s.n.colour;
       // Out of focus, a dot opens into a disc of light, as in a photo
       if (wideOpen > 0.1) { const R = r + wideOpen * (0.5 + (s.rank * 7 % 10) / 10), f = a / light * thin; g.globalAlpha = f * 0.1 * shade; g.beginPath(); g.arc(x, y, R, 0, 6.3); g.fill(); g.globalAlpha = f * 0.15 * shade; g.lineWidth = 2; g.strokeStyle = s.n.colour; g.stroke(); }
       if (s.rank < 90 || s === chosen) { g.globalAlpha = a * 0.14; g.beginPath(); g.arc(x, y, r * 2.1, 0, 6.3); g.fill(); }
@@ -557,14 +560,15 @@
       const box = [x - 5, y - px * 0.7, x + w + 5, y + px * 0.7]; if (box[2] < 0 || box[1] < 0 || box[3] > H || taken.some(t => t[0] < box[2] && t[2] > box[0] && t[1] < box[3] && t[3] > box[1])) return false;
       taken.push(box); g.globalAlpha = alpha * say; g.lineJoin = "round"; g.lineWidth = 5; g.strokeStyle = ink.bg; g.strokeText(text, x, y); g.fillStyle = colour; g.fillText(text, x, y); return true;
     };
-    g.textBaseline = "middle";
+    sharp.textBaseline = behind.textBaseline = "middle";
     const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
     const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, (near && r !== whose ? 0.35 : 1) * (r === whose ? 1 : 1 - focus), px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
     if (wire && !chosen) for (const s of [wire.a, wire.b]) name(s, 17, 1);
     if (near) { if (chosen) name(chosen, 20, 1); else if (whose && whose.text) title(whose); else if (step) step[step.length - 1].slice().sort((a, b) => px(a) - px(b)).forEach((s, i) => { g.font = "500 20px Spectral, Georgia, serif"; const wd = g.measureText(s.n.short).width; if (i || px(s) - s.r * big - 14 - wd < 0) name(s, 20, 1); else put(s.n.short, px(s) - s.r * big - 8 - wd, py(s), g.font, ink.text, 1, 20); });      // one to the left and one to the right, so neither hides the other
       [...near].filter(s => on(s) && !(step && step[step.length - 1].includes(s))).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
-    if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose) title(r);
+    pen(!!whose); if (wide < 3.2 && focus < 0.95) for (const r of regions) if (r.text && r !== whose) title(r);
+    pen(false);
     if (!near) { const said = new Set(); let room = Math.round((W < 700 ? 16 : 42) * wide * wide); for (const s of loud) { if (room <= 0) break; const x = px(s), y = py(s); if (x < 0 || y < 0 || x > W || y > H || !on(s) || focus > 0.95 && away(s)) continue; const again = said.has(s.n.short); if (again && wide < 2) continue; said.add(s.n.short); name(s, s.rank < 40 ? 17 : 14, (s.rank < 40 ? 1 : 0.85) * (away(s) ? 1 - focus : 1), again ? s.n.name : undefined); room--; } }
     g.globalAlpha = 1;
   }
