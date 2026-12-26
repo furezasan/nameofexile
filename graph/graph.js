@@ -115,7 +115,7 @@
     $("scene").innerHTML =
       `<svg aria-hidden="true">${P.map((p, i) => `<path data-p="${i}" class="${p.o.type === OURS ? "ours" : ""}" style="--c:${p.o.to.colour}" />`).join("")}</svg>` + heads +
       P.map((p, i) => `<button type="button" class="near ${p.s < 0 ? "left" : ""} ${p.o.type === OURS ? "ours" : ""}${twist(p.o) ? " spoil" : ""}" data-go="${p.o.to.slug}" data-p="${i}" style="--c:${p.o.to.colour};top:${p.y}px;${p.s < 0 ? `right:${W - p.x + 17}px;max-width:${p.x - 37}px` : `left:${p.x + 17}px;max-width:${W - p.x - 37}px`}"><b>${esc(label(p.o) + from(p.o, n))}</b><small>${esc(below(p.o))}</small></button>`).join("") +
-      `<div class="me${n.kind.length > 13 ? " long" : ""}" style="--c:${n.colour}">${over}<h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
+      `<div class="me" style="--c:${n.colour}">${over}<h1>${esc(n.short)}</h1>${n.title ? `<p>${esc(n.title)}</p>` : ""}</div>` +
       (trail.length > 1 ? `<nav class="trail" aria-label="Names you came by">${trail.map(t => (t === n ? `<span aria-current="page">${esc(t.short)}</span>` : `<button type="button" data-go="${t.slug}">${esc(t.short)}</button>`)).join("<span aria-hidden=\"true\">›</span>")}</nav>` : "");
     cast = newCast(n, P, was);
   }
@@ -136,7 +136,7 @@
     const l = N.filter(n => n.kind === k.kind && (!game || !n.game || n.game === game)), top = said(l.map(n => [n, count(n)]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || (a[0].name < b[0].name ? -1 : 1)).map(x => x[0])), fit = roomFor(), first = top.slice(0, fit * 2).map(to => ({ to, type: IN, game: 0, line: null }));
     picture(k, [...side(first.filter((o, i) => i % 2 === 0), -1), ...side(first.filter((o, i) => i % 2), 1)], `<span class="label">${num(l.length)} Name${l.length === 1 ? "" : "s"}</span>`, "", o => { const c = count(o.to); return num(c) + " connection" + (c === 1 ? "" : "s"); });
     const every = l.length > 24, names = () => l.slice().sort((a, b) => a.name.localeCompare(b.name, "en")).map(n => link(n, label({ to: n }) === n.short ? n.name : label({ to: n }))).join("&#8288;, "), all = `<button type="button" class="all" data-all>All ${num(l.length)}</button>`, less = `<button type="button" class="all" data-few>Show Fewer</button>`;
-    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button></div>${l.length ? "" : '<p class="about">Nothing in this game. Try Both.</p>'}` +
+    $("told").innerHTML = `${row("", "")}${l.length ? "" : '<p class="about">Nothing in this game. Try Both.</p>'}` +
       (top.length ? `<h2 class="label">Most Connected</h2><div class="names">${top.slice(0, 24).map(n => `<button type="button" data-go="${n.slug}">${esc(label({ to: n }))}</button>`).join("")}</div>` : "") +
       (l.length ? `<h2 class="label">From A To Z</h2><p class="about words" id="every">${every ? all : names()}</p>` : "") +
       `<h2 class="label">Other Groups</h2>${kindPills(k)}`;
@@ -239,7 +239,10 @@
   const EYE = icon('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path class="shut" d="m4 4 16 16"/>');
   const FOLD = icon('<path d="M5 12h14"/><path class="plus" d="M12 5v14"/>');      // + when closed, - when open
   const WIND = '<path d="M3 8.5h10.5a2.7 2.7 0 1 0-2.7-2.7M3 12.5h15.3a2.7 2.7 0 1 1-2.7 2.7M3 16.5h6.5a2.3 2.3 0 1 1-2.3 2.3"/>', MOVING = icon(WIND), STILL = icon(WIND + '<path d="M4 3.5 20.5 21"/>');
-  const tools = n => `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`}${spoilers()}</div><p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
+  const BACK_ICON = icon('<path d="m5 17 4-9 6 4 4.5-7M15 12l1.5 7"/><circle cx="5" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>');
+  // Beside everything but the whole map: the way back to it, the link, the eye. What only some pages can do is in a row of its own under it
+  const row = (more = "", eye = spoilers()) => `<div class="does lead"><button type="button" class="out" data-go="">${BACK_ICON}Whole Map</button><button type="button" class="only" data-share aria-label="Copy Link" title="Copy Link">${LINK}</button>${eye}</div>${more && `<div class="does">${more}</div>`}`;
+  const tools = n => `${row(!n.pick ? "" : `<a href="../#?with=${n.pick}${n.game === 2 ? "&game=2" : ""}">${SPARKLE}Make A Name</a>`)}<p class="about">${["In both games", "Path of Exile", "Path of Exile 2"][n.game]}</p>`;
 
   /* ---------- from one name to another ---------- */
   const passed = (x, n) => { for (; x; x = x.back) if (x.n === n) return true; return false; };      // never the same name twice
@@ -273,14 +276,15 @@
     }
     return all;
   }
-  const wayTo = (a, b, i) => a.slug + "/" + b.slug + (i ? "/" + (i + 1) : "");      // the second path: kaom/izaro/2
+  const wayTo = (a, b, i) => a.slug + "/" + b.slug + (i ? "/" + (i + 1) : "");      // the second path: kaom/izaro/2. A line on the map leads to kaom/akoya/tie
   function showWay(a, b) {
-    const all = ways(a, b), at = turn < all.length ? turn : 0, steps = all[at], n = steps && steps.length, again = document.activeElement?.hasAttribute("data-next"); turn = at;
+    const all = ways(a, b), tie = a.out.filter(o => o.to === b && inGame(o)).sort((p, q) => COST[p.type] - COST[q.type])[0]; if (tie && !all.some(s => s.length === 1)) all.push([tie]);      // tied to each other, though a way round tells more
+    const at = turn < 0 ? Math.max(0, all.findIndex(s => s.length === 1)) : turn < all.length ? turn : 0, steps = all[at], n = steps && steps.length, again = document.activeElement?.hasAttribute("data-next"); turn = at;
     cast = null;
     $("scene").innerHTML = steps
       ? `<div class="thread"><button type="button" data-go="${a.slug}">${esc(a.short)}</button>${steps.map((o, i) => `<div class="step ${o.type === OURS ? "ours" : ""}${twist(o) ? " spoil" : ""}" style="animation-delay:${i * 180 + 80}ms">${twist(o) ? COVER : ""}<p>${esc(o.does)}</p>${quote(o)}</div><button type="button" data-go="${o.to.slug}" style="animation-delay:${i * 180 + 160}ms">${esc(label(o))}</button>`).join("")}</div>`
       : `<div class="thread"><div class="none"><h1>No connection found</h1><p>${game ? "Not in this game alone. Try Both." : "No line found in the game that connects them yet."}</p></div></div>`;
-    $("told").innerHTML = `<div class="does"><button type="button" data-share>${LINK}Copy Link</button>${all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">${OTHER}Another Path</button>` : ""}${spoilers()}</div><p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
+    $("told").innerHTML = `${row(all.length > 1 ? `<button type="button" data-next data-go="${wayTo(a, b, (at + 1) % all.length)}">${OTHER}Another Path</button>` : "")}<p class="about">${steps ? `${n} step${n === 1 ? "" : "s"} from ${esc(a.short)} to ${esc(b.short)}${all.length > 1 ? `. Path ${at + 1} of ${all.length}` : ""}` : ""}</p><h2 class="label">Try Another</h2><ul>${TRY.filter(([x, y]) => slugs.has(x) && slugs.has(y)).map(([x, y]) => `<li><button type="button" data-go="${x}/${y}"><b>${esc(slugs.get(x).short)}</b> <span>to</span> <b>${esc(slugs.get(y).short)}</b></button></li>`).join("")}</ul>`;
     document.title = `${a.short} to ${b.short}: Name Graph`; $("scene").querySelector(".thread").scrollTop = 0; if (again) $("told").querySelector("[data-next]")?.focus();
     return steps ? [a, ...steps.map(o => o.to)] : [a, b];
   }
@@ -378,7 +382,7 @@
   }
   const ink = (() => { const c = getComputedStyle(document.documentElement), v = k => c.getPropertyValue(k).trim(); return { text: v("--text"), gold: v("--gold"), bg: v("--panel-deep") }; })();
   const map = $("map"), far = $("far"), sharp = map.getContext("2d"), behind = far.getContext("2d"), view = { x: 0, y: 0, k: 1, least: 1 };
-  let over = null, area = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
+  let over = null, wire = null, area = null, path = null, shade = 0, home = null, cast = null, flight = null, heat = 0, warm = 0, frame = 0, last = 0;
   let g = sharp, zone = null, soften = 0, dim = 0;      // where the pen is; the region that is open, and how far the rest has gone out of focus; and how far all has, for a region out of view
   const on = s => !game || !s.n.game || s.n.game === game, px = s => (s.x - view.x) * view.k + map.w / 2, py = s => (s.y - view.y) * view.k + map.h / 2;
   const inSight = s => on(s) && px(s) > 0 && py(s) > 0 && px(s) < map.w && py(s) < map.h;
@@ -486,7 +490,7 @@
     const W = map.w, H = map.h, k = view.k, small = narrow.matches, chosen = over || (small && me && !end && me.spot) || null, light = 1 - shade * 0.84, big = dotSize(), wideOpen = shade * (small ? 9 : 14);
     const focus = zone ? soft(soften) : 0, blur = n => (n > 0.05 ? `blur(${n.toFixed(2)}px)` : ""); map.style.filter = blur(shade * 5 + dim * 4); far.style.filter = blur(shade * 5 + Math.max(focus * 3.5, dim * 4)); map.style.opacity = 1 - dim * 0.4; far.style.opacity = 1 - Math.max(focus, dim) * 0.4;      // out of focus as it dims, at the pace of the zoom
     const whose = !chosen && area && area.dots.some(inSight) ? area : null;      // the region whose button is pointed at, if it's in view
-    const step = !chosen && !area && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
+    const step = !chosen && !area && !wire && lead && lead.lit || null, near = chosen ? new Set(chosen.n.out.filter(inGame).map(o => o.to.spot).filter(Boolean)) : whose ? new Set(whose.dots) : step ? new Set(step.flat()) : null, hidden = !small && cast ? cast.hides : null, hush = near ? 0.25 : 1;
     if (follow()) draw(); for (const p of [behind, sharp]) { p.setTransform(map.dpr, 0, 0, map.dpr, 0, 0); p.clearRect(0, 0, W, H); p.lineCap = "round"; }
     // two sheets: the one behind has all that is outside the open region, but for what is lit
     const away = s => focus > 0 && s.in !== zone && s !== chosen && !(near && near.has(s)), pen = back => { g = back ? behind : sharp; };
@@ -514,6 +518,8 @@
     }
     // a story so far, the step it is at the brightest
     if (step) step.forEach(([a, b], i) => { const ramp = g.createLinearGradient(px(a), py(a), px(b), py(b)), now = i === step.length - 1; ramp.addColorStop(0.15, a.n.colour); ramp.addColorStop(0.85, b.n.colour); strokes([{ a, b }], now ? 1 : 0.4, now ? 2.4 : 1.2, ramp); });
+    // the line the mouse is on
+    if (wire && !chosen) { const { a, b } = wire, ramp = g.createLinearGradient(px(a), py(a), px(b), py(b)); ramp.addColorStop(0.15, a.n.colour); ramp.addColorStop(0.85, b.n.colour); strokes([wire], 1, 2.4, ramp); }
     if (path) for (let i = 1; i < path.length; i++) if (path[i - 1].spot && path[i].spot) strokes([{ a: path[i - 1].spot, b: path[i].spot }], 0.3 * shade, 2, ink.gold);
     const inView = wideOpen > 0.1 ? spots.filter(s => { const x = px(s), y = py(s); return x > 0 && y > 0 && x < W && y < H; }).length : 0, thin = Math.min(1, Math.sqrt(70 / (inView || 1)));      // where many discs lie on one another, each is fainter
     for (const s of spots) {
@@ -537,6 +543,7 @@
     const name = (s, px0, alpha, text = s.n.short) => put(text, px(s) + s.r * big + 6, py(s), `500 ${px0}px Spectral, Georgia, serif`, ink.text, alpha, px0, px(s) - s.r * big - 6);
     const wide = k / view.least, title = r => { const px0 = Math.round(Math.max(15, Math.min(23, r.reach * k * 0.17))); g.font = `italic 400 ${px0}px Spectral, Georgia, serif`; const wd = g.measureText(r.text).width, X = (r.cx - view.x) * k + W / 2, say = y => put(r.text, X > 0 ? Math.max(8, X - wd / 2) : X - wd, y, g.font, ink.gold, near && r !== whose ? 0.35 : r === zone ? 1 : 1 - focus * 0.65, px0); say(Math.max((r.top - view.y) * k + H / 2 - px0 * 1.1, r.cx && py(r) > 0 ? px0 : -99)) || W >= 700 && say((r.low - view.y) * k + H / 2 + px0 * 1.1); };      // over its dots, or under them if another region's name is there and the screen has room
     if (small && me) taken.push([0, 0, W, 110]);      // the title is there
+    if (wire && !chosen) for (const s of [wire.a, wire.b]) name(s, 17, 1);
     if (near) { if (chosen) name(chosen, 20, 1); else if (whose && whose.text) title(whose); else if (step) step[step.length - 1].slice().sort((a, b) => px(a) - px(b)).forEach((s, i) => { g.font = "500 20px Spectral, Georgia, serif"; const wd = g.measureText(s.n.short).width; if (i || px(s) - s.r * big - 14 - wd < 0) name(s, 20, 1); else put(s.n.short, px(s) - s.r * big - 8 - wd, py(s), g.font, ink.text, 1, 20); });      // one to the left and one to the right, so neither hides the other
       [...near].filter(s => on(s) && !(step && step[step.length - 1].includes(s))).sort((a, b) => a.rank - b.rank).slice(0, 40).forEach(s => name(s, 15, 1)); }
     if (wide < 3.2) for (const r of regions) if (r.text && r !== whose) title(r);
@@ -548,6 +555,17 @@
   const zoomed = (x, y, f) => { const k = Math.max(view.least * 0.8, Math.min(view.least * 14, view.k * f)); return { k, x: view.x + (x - map.w / 2) * (1 / view.k - 1 / k), y: view.y + (y - map.h / 2) * (1 / view.k - 1 / k) }; };
   const zoomAt = (x, y, f) => { mine(); Object.assign(view, zoomed(x, y, f)); draw(); };
   const hit = (x, y, reach) => { let best = null, d = reach; for (const s of spots) if (on(s)) { const e = Math.hypot(px(s) - x, py(s) - y) - s.r; if (e < d) { d = e; best = s; } } return best; };
+  // The line at a point: the one right under it, or else one a little to the side. Of several in one lane, the one that says most
+  const wireAt = (x, y, reach) => {
+    if (soften > 0 && soften < 1) return null; const inside = s => !soften || s.in === zone, cx = x * map.dpr, cy = y * map.dpr, l = []; g = sharp;
+    for (const t of threads) {
+      if (!on(t.a) || !on(t.b) || game && t.game && t.game !== game || !inside(t.a) || !inside(t.b)) continue;
+      if (!t.a.lanes.get(t.b)) { const ax = px(t.a), ay = py(t.a), bx = px(t.b), by = py(t.b), m = Math.max(50, Math.hypot(ax - bx, ay - by) * 0.7); if (x < Math.min(ax, bx) - m || x > Math.max(ax, bx) + m || y < Math.min(ay, by) - m || y > Math.max(ay, by) + m) continue; }
+      g.beginPath(); trace(t); g.lineWidth = reach * 2; if (!g.isPointInStroke(cx, cy)) continue;
+      g.lineWidth = 4; l.push([g.isPointInStroke(cx, cy) ? 0 : 1, COST[t.t], t]);
+    }
+    return l.length ? l.sort((p, q) => p[0] - q[0] || p[1] - q[1])[0][2] : null;
+  };
   const world = (x, y) => [(x - map.w / 2) / view.k + view.x, (y - map.h / 2) / view.k + view.y];
   {
     const m = map, down = new Map(); let moved = 0, gap = 0, held = null;
@@ -555,23 +573,23 @@
     m.addEventListener("pointerdown", e => { hush(); m.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = down.size > 1 ? 99 : 0; gap = 0; held = !me && e.pointerType === "mouse" ? hit(e.offsetX, e.offsetY, 9) : null; });
     m.addEventListener("pointermove", e => {
       const was = down.get(e.pointerId);
-      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9); if (s !== over) { over = s; m.classList.toggle("over", !!s); rest(s); draw(); } } return; }
+      if (!was) { if (e.pointerType === "mouse" && !me) { const s = hit(e.offsetX, e.offsetY, 9), l = s ? null : wireAt(e.offsetX, e.offsetY, 5); if (s !== over) { over = s; rest(s); draw(); } if (l !== wire) { wire = l; draw(); } m.classList.toggle("over", !!(s || l)); } return; }
       const dx = e.offsetX - was[0], dy = e.offsetY - was[1]; moved += Math.abs(dx) + Math.abs(dy); down.set(e.pointerId, [e.offsetX, e.offsetY]); if (me) return;
       if (down.size === 2) { const [p, q] = [...down.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (gap) zoomAt((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, d / gap); gap = d; }
       if (moved <= 5) return;
       m.classList.add("drag"); mine();
       if (held) { held.hold = world(e.offsetX, e.offsetY); warm = 0.3; heat = Math.max(heat, 0.2); }      // pull a dot and what is tied to it follows
-      else { over = null; view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; }
+      else { over = wire = null; view.x -= dx / view.k / down.size; view.y -= dy / view.k / down.size; }
       draw();
     });
     const up = e => {
       const mine = down.delete(e.pointerId); drop();
-      if (mine && e.type === "pointerup" && moved <= 5) { const s = hit(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 9 : 22); if (s && (!me || narrow.matches)) go(s.n.slug); else if (me && !narrow.matches) go(""); }
+      if (mine && e.type === "pointerup" && moved <= 5) { const s = hit(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 9 : 22); if (s && (!me || narrow.matches)) go(s.n.slug); else if (me && !narrow.matches) go(""); else if (!s) { const l = wireAt(e.offsetX, e.offsetY, e.pointerType === "mouse" ? 5 : 11); if (l) go(l.a.n.slug + "/" + l.b.n.slug + "/tie"); } }
       if (!down.size) m.classList.remove("drag"); gap = 0;
     };
     m.addEventListener("pointerup", up); m.addEventListener("pointercancel", up);
-    m.addEventListener("pointerleave", () => { hush(); if (over && !down.size) { over = null; draw(); } });
-    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); hush(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
+    m.addEventListener("pointerleave", () => { hush(); if ((over || wire) && !down.size) { over = wire = null; draw(); } });
+    m.addEventListener("wheel", e => { if (me) return; e.preventDefault(); hush(); wire = null; zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016))); }, { passive: false });
     m.addEventListener("keydown", e => { if (me) return; const by = { ArrowLeft: [-60, 0], ArrowRight: [60, 0], ArrowUp: [0, -60], ArrowDown: [0, 60] }[e.key]; if (by) { view.x += by[0] / view.k; view.y += by[1] / view.k; draw(); } else if (e.key === "+" || e.key === "=") zoomAt(m.w / 2, m.h / 2, 1.4); else if (e.key === "-") zoomAt(m.w / 2, m.h / 2, 1 / 1.4); else return; e.preventDefault(); });
   }
   // What the colours mean, from the data itself; the gold line is for kin, friends and foes
@@ -581,7 +599,7 @@
   const kindDots = new Map(), dotsOf = kind => { if (!kindDots.has(kind)) kindDots.set(kind, { dots: spots.filter(s => s.n.kind === kind) }); return kindDots.get(kind); };
   const point = e => {
     const b = !me && e.type !== "pointerout" && e.type !== "focusout" && (e.type === "focusin" ? e.target.matches(":focus-visible") : e.pointerType === "mouse") && e.target.closest("[data-go]"), n = b && (lands.get(b.dataset.go) || slugs.get(b.dataset.go)), s = n && n.spot && on(n.spot) ? n.spot : null, r = !n || n.out && !n.all ? null : n.all ? dotsOf(n.kind) : n;
-    if (r !== area || s !== over) { hush(); area = r; over = s; draw(); }
+    if (r !== area || s !== over) { hush(); area = r; over = s; wire = null; draw(); }
   };
   for (const what of ["pointerover", "pointerout", "focusin", "focusout"]) for (const id of ["told", "key"]) $(id).addEventListener(what, point);
 
@@ -606,8 +624,7 @@
   }
 
   /* ---------- beside the map: a region, a story, a search ---------- */
-  const pill = (to, text) => `<button type="button" data-go="${to}">${esc(text)}</button>`, pillRow = l => `<div class="names">${l.join("")}</div>`, BACK_ICON = icon('<path d="m5 17 4-9 6 4 4.5-7M15 12l1.5 7"/><circle cx="5" cy="17" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="19.5" cy="5" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/>');
-  const leadTools = () => `<div class="does lead"><button type="button" class="out" data-go="">${BACK_ICON}Whole Map</button><button type="button" data-share>${LINK}Copy Link</button>${spoilers()}</div>`;
+  const pill = (to, text) => `<button type="button" data-go="${to}">${esc(text)}</button>`, pillRow = l => `<div class="names">${l.join("")}</div>`;
   // A list with the rest behind a button
   const foldList = (id, l, few) => `<ul id="${id}">${l.slice(0, few).join("")}</ul>${l.length > few ? `<p class="about words"><button type="button" class="all" data-more="${id}">All ${l.length.toLocaleString("en-GB")}</button></p>` : ""}`, rests = new Map();
   $("told").addEventListener("click", e => { const b = e.target.closest("[data-more]"); if (!b) return; const ul = $(b.dataset.more), was = ul.children.length; ul.insertAdjacentHTML("beforeend", rests.get(b.dataset.more).slice(was).join("")); b.parentNode.remove(); const next = ul.children[was]; next.tabIndex = -1; next.focus({ preventScroll: true }); });
@@ -664,14 +681,14 @@
     return null;
   }
   function showLead() {
-    const mine = lead, turned = document.activeElement?.dataset?.turn; $("told").innerHTML = leadTools() + lead.html(); $("told").scrollTop = 0; document.title = lead.title + ": Name Graph";
+    const mine = lead, turned = document.activeElement?.dataset?.turn; $("told").innerHTML = row() + lead.html(); $("told").scrollTop = 0; document.title = lead.title + ": Name Graph";
     if (turned) ($("told").querySelector(`[data-turn="${turned}"]:not(:disabled)`) || $("told").querySelector('[data-turn="next"]'))?.focus({ preventScroll: true });
     if (lead.asked && !said) everySaying().then(() => { if (lead === mine && !me) showLead(); }, () => { if (lead === mine && !me) $("told").querySelector(".about").textContent = "Couldn't load. Try again."; });
   }
 
   function showMap() {
     const pills = l => `<div class="names">${l.map(n => `<button type="button" data-go="${n.slug}">${esc(n.short)}</button>`).join("")}</div>`, once = l => { const had = new Set(); return l.filter(n => !had.has(n.short) && had.add(n.short)); };
-    $("told").innerHTML = `<h1 class="big">Who's Who In Wraeclast</h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
+    $("told").innerHTML = `<h1 class="big">Who's Who In <em>Wraeclast</em></h1><p class="about">Pick a name to see who and what it's connected to, or enter two names to see how they link up.</p><h2 class="label">Start Here</h2>${pills(once(loud.filter(on).map(s => s.n)).slice(0, 14))}<h2 class="label">Stories</h2>${storyPills()}<h2 class="label">Classes</h2>${pills(N.filter(n => n.kind === "Class" && !D.links.some(l => l[2] === ASC && N[l[1]] === n) && ties(n).length))}${[1, 2].filter(g => !game || g === game).map(g => `<h2 class="label">Acts In ${GAMES[g]}</h2>${pills(N.filter(n => n.kind === "Act" && n.game === g).sort((a, b) => (+a.short.slice(4) || 99) - (+b.short.slice(4) || 99)))}`).join("")}<h2 class="label">Regions</h2><div class="names">${D.map.labels.map(i => `<button type="button" data-go="${regions[i].slug}">${esc(regions[i].text)}</button>`).join("")}</div><p class="about">The regions are our own grouping: names tied to each other the most.</p><h2 class="label">Groups Of Names</h2>${kindPills()}`;
     $("told").scrollTop = 0; document.title = "Name Graph: Name of Exile";
   }
 
@@ -680,7 +697,7 @@
   const asked = () => (me ? me.short : lead && lead.asked || "");
   function show(still) {
     const stage = $("stage"), before = stage.classList.contains("whole") && shown; if (before && plainMap && (me || lead)) home = { x: view.x, y: view.y, k: view.k };
-    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = area = null; path = null; hush(); plainMap = !me && !lead;
+    stage.classList.toggle("whole", !me); stage.classList.toggle("close", !!(me && !end && me.spot)); map.classList.remove("over"); over = wire = area = null; path = null; hush(); plainMap = !me && !lead;
     stage.classList.toggle("telling", !!(lead && lead.lit));
     if (shown && narrow.matches && stage.getBoundingClientRect().bottom < 60) stage.scrollIntoView({ block: "start" });      // chosen far down a list on a phone: back up to where it shows
     map.tabIndex = me ? -1 : 0; if (me) map.setAttribute("aria-hidden", "true"); else map.removeAttribute("aria-hidden");
@@ -713,7 +730,7 @@
       const n = keyed(place); if (!n && !tried) { tried = true; others().then(() => open(place)); return; }
       place = n ? n.slug : ""; history.replaceState(null, "", place ? "#" + place : location.pathname);
     }
-    const [from, to, nth] = place.split("/"), a = slugs.get(from), b = slugs.get(to); turn = Math.max(0, (parseInt(nth, 10) || 1) - 1);
+    const [from, to, nth] = place.split("/"), a = slugs.get(from), b = slugs.get(to); turn = nth === "tie" ? -1 : Math.max(0, (parseInt(nth, 10) || 1) - 1);
     if (place && (!a || place.includes("/") && !b) && !tried) { tried = true; others().then(() => open(location.hash.slice(1))); }      // one of the many others
     me = a || null; end = a && b && b !== a && !a.all && !b.all ? b : null;
     if (me && !end) { trail = trail.filter(t => t !== me); trail.push(me); trail = trail.slice(-6); }
